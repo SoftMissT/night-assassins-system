@@ -309,3 +309,27 @@ Hoje o ataque mostra "CRÍTICO" quando o natural atinge a margem da arma, e o da
 - [ ] O +1 Fôlego vale mesmo se errar
 
 **Resposta:**
+
+---
+
+# Respostas do operador (2026-12-22)
+
+- **12:** o card "Resistência" **volta** à aba Combate. (Interpretação: resistências por tipo de dano, lidas do status, não um número único; confirmar no mockup 02.)
+- **13:** operador disse que o cálculo estava errado e pediu comparar com as Origens (2026-12-22). Achado: Origens.md (30/10) = Ninja PDV 13+VIT, PDR 14+FDV; Origens/Ninja.md (04/10) = 10+VIT e 3+FDV; Progressão v0.4: por nível PDV soma o PDV da Origem e PDR soma 1+FDV. **RESOLVIDO (2026-12-22): vale Origens.md de 30/10; código e teste dourado já batem, sem mudança.**
+- **14:** PDV/PDR máximos **nunca editáveis**; só o Mestre, pelo "Ajuste do Mestre". O campo deve ser somente-GM.
+- **15:** capa: usar a skill Ártemis e material do projeto `D:\GIthub\sob-o-eclipse`.
+- **17:** sim (Origem com 2 chances; a 2ª rolagem vale).
+- **18:** sim (`1d20 + DEX + bônus de Iniciativa`).
+- **19:** automatizado: ligar o socket, o Mestre retransmite; jogador aplica dano em token alheio pelo cartão.
+- **21:** "como está no sistema" (interpretado: sem limite; peso total e contagem de itens, sem teto). Reabrir se a regra existir em docs-sistema.
+- **22:** crítico conta pelo crítico da arma e pelos casos em que status e Formas dizem que contam.
+- **24:** Brasas Ardentes guardadas no inimigo automaticamente (o Mestre aplica via socket).
+
+- **Duas Respirações (2026-12-23):** operador confirmou Metal + Sangue = Compatível e Chamas + Neve = Incompatível. Pendentes (defaults sugeridos em plans/matriz-classes-especializacoes.md): Q1 (Secundária NR1 no nível 2 ou só com a classe no 4), Q2 (Primária de cada jogador), Q4 a Q9.
+
+- **Respirações (2026-12-23), operador aceitou os padrões:** (1) Amor: valem os 8 Estilos próprios da ficha, mesmo com título "Respiração do Corvo"; (2) Lobo: manter as Formas do catálogo marcadas "sem ficha"; (3) Grama, 5º Estilo: custo 0 PDR; (4) Nevasca: Cristais são recurso próprio, contador separado; (5) Passivas, Fluxos e Estados Supremos entram no catálogo, depois das Formas.
+
+- **Respirações, regra do operador (2026-12-23, substitui os padrões 2 e 3 acima):** as Respirações são exatamente como estão no markdown (plans/docs-sistema/03 - Respirações). Nada de padrão inventado: o que a ficha não especifica fica sem valor e entra numa lista de "ficha não especifica" para o operador decidir (ex.: Grama 5º Estilo, custo). Forma que só existe no catálogo e não está na ficha não vale (Lobo etc.): listar e remover do catálogo depois de mostrar a lista ao operador. Amor e as demais seguem a ficha como está escrita.
+
+- **Catálogo de Formas, 5 decisões (2026-12-23):** (1) Sangue 9 nível 4 ("4 × FOR ou 4 × DEX"): o jogador escolhe; o motor abre um diálogo (damage guardado como `12d20 + 4 * @for | 12d20 + 4 * @dex`); (2) Chamas, 60 Pontos de Fogo Fátuo: +100% = dano final dobrado (motor ×2; a ficha das Chamas foi alinhada; os demais bônus numéricos dos patamares do motor ainda seguem a tabela antiga, ver pendência); (3) Magma aprovada, em teste de mesa (status do arquivo atualizado; Veneno segue pendente); (4) neve_08 mantida; (5) tipos de dano escolhidos pelo tema: sangue_01 cortante, sangue_08 e sangue_09 sangramento, chamas_02 e chamas_06 fogo, chamas_05 cortante+fogo, neve_01 cortante, neve_05 concussão. Sem dano no catálogo e sem tipo: sangue_04, sangue_07, magma_08 (dano extra só em texto).
+- **Pendência achada:** `flameTier` (passives.mjs) usa a tabela antiga do Fogo Fátuo (+3/+3/1d6 em 60); a ficha diz +4 Acerto, +6 dano da arma, +3d10, 12 de Concussão por turno. Alinhar junto da fatia de status/buff.

@@ -27,6 +27,9 @@ jobs:
       - name: Build weapon compendium
         run: npm run build:weapon-pack
 
+      - name: Build macro compendium
+        run: npm run build:macro-pack
+
       - name: Validate version
         shell: bash
         run: |
@@ -64,6 +67,8 @@ jobs:
           mkdir -p dist/system/packs
           cp -R packs/armas-cacador dist/system/packs/
           rm -f dist/system/packs/armas-cacador/{LOCK,LOG,LOG.old}
+          cp -R packs/macros-sistema dist/system/packs/
+          rm -f dist/system/packs/macros-sistema/{LOCK,LOG,LOG.old}
 
           # mockups de design: fora do pacote Foundry
           rm -rf dist/system/assets/references

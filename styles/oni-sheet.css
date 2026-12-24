@@ -1,0 +1,1018 @@
+/* Night Assassins — ficha de Oni. Escopo estrito em .oni-sheet. */
+.oni-sheet {
+    --ink: #070405;
+    --panel: #120c0d;
+    --panel-2: #1b1011;
+    --bone: #e8ddc9;
+    --bone-dim: #b9aa93;
+    --gold: #c9a86a;
+    --gold-soft: #ecce9b;
+    --blood: #b40d19;
+    --blood-hot: #f03a46;
+    --toxic: #79c98a;
+    --line: rgba(201, 168, 106, 0.26);
+    --line-strong: rgba(232, 221, 201, 0.58);
+    --display: 'Cinzel', Georgia, serif;
+    --body: 'Signika', 'Trebuchet MS', system-ui, sans-serif;
+    /* Ponte para a camada visual única (styles/night-assassins.css). */
+    --na-line: var(--line);
+    --na-line-strong: var(--line-strong);
+    --na-gold: var(--gold);
+    --na-gold-soft: var(--gold-soft);
+    --na-red-hot: var(--blood-hot);
+    --na-calm: var(--toxic);
+    --na-text: var(--bone);
+    --na-muted: var(--bone-dim);
+    --na-display: var(--display);
+    --na-body: var(--body);
+    --na-radius: 8px;
+    --na-panel: var(--panel);
+    --na-panel-2: var(--panel-2);
+    --na-inner: inset 0 1px 0 rgba(255, 255, 255, 0.035), inset 0 -18px 30px rgba(0, 0, 0, 0.18);
+    color: var(--bone);
+    font-family: var(--body);
+}
+.oni-sheet .window-content {
+    padding: 0;
+    overflow: hidden;
+    container-type: inline-size;
+    background:
+        radial-gradient(70% 55% at 22% 0%, rgba(180, 13, 25, 0.2), transparent 65%),
+        radial-gradient(52% 46% at 100% 100%, rgba(121, 201, 138, 0.07), transparent 72%),
+        repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.012) 0 1px, transparent 1px 7px),
+        var(--ink);
+}
+.oni-sheet .oni-app {
+    position: relative;
+    display: grid;
+    grid-template-columns: 330px minmax(0, 1fr) 206px;
+    gap: 18px;
+    height: 100%;
+    padding: 18px;
+    overflow: hidden;
+    box-shadow:
+        inset 0 0 0 8px #040203,
+        inset 0 0 0 9px rgba(201, 168, 106, 0.12);
+}
+.oni-sheet .oni-app::after {
+    content: '鬼';
+    position: absolute;
+    right: 18px;
+    bottom: -38px;
+    z-index: 0;
+    font-family: var(--display);
+    font-size: 300px;
+    line-height: 1;
+    color: rgba(201, 168, 106, 0.035);
+    pointer-events: none;
+}
+.oni-sheet .oni-app > * {
+    position: relative;
+    z-index: 1;
+}
+.oni-sheet input,
+.oni-sheet select,
+.oni-sheet textarea {
+    font: inherit;
+    color: var(--bone);
+    background: rgba(0, 0, 0, 0.32);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+}
+.oni-sheet button:focus-visible,
+.oni-sheet input:focus-visible,
+.oni-sheet select:focus-visible,
+.oni-sheet textarea:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 2px;
+}
+.oni-sheet textarea {
+    width: 100%;
+    resize: vertical;
+    padding: 6px 8px;
+    line-height: 1.4;
+}
+
+.oni-sheet .identity {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-height: 0;
+}
+.oni-sheet .id-head {
+    display: grid;
+    grid-template-columns: 64px 54px minmax(0, 1fr);
+    align-items: stretch;
+    gap: 8px 10px;
+}
+.oni-sheet .level,
+.oni-sheet .rank {
+    display: grid;
+    place-items: center;
+    flex: none;
+    padding: 6px 4px;
+    border: 1px solid var(--line-strong);
+    border-radius: 8px;
+    background: linear-gradient(180deg, #1d1112, #0a0606);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.035);
+    font-family: var(--display);
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--bone-dim);
+}
+.oni-sheet .level input {
+    width: 100%;
+    border: 0;
+    background: transparent;
+    text-align: center;
+    font-family: var(--display);
+    font-size: 26px;
+    color: var(--bone);
+}
+.oni-sheet .rank strong {
+    font-size: 20px;
+    line-height: 1;
+    color: var(--toxic);
+}
+.oni-sheet .title {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-width: 0;
+}
+.oni-sheet .oni-name {
+    width: 100%;
+    padding: 2px 4px;
+    border-color: transparent;
+    background: transparent;
+    font-family: var(--display);
+    font-size: 24px;
+    letter-spacing: 0.03em;
+    text-overflow: ellipsis;
+    color: var(--bone);
+}
+.oni-sheet .oni-name:hover:not(:disabled) {
+    border-color: var(--line);
+}
+.oni-sheet .title p {
+    margin: 2px 0 0;
+    padding: 0 4px;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    line-height: 1.3;
+    color: var(--toxic);
+    text-wrap: balance;
+}
+.oni-sheet .portrait {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    margin: 0;
+    overflow: hidden;
+    border: 1px solid var(--line-strong);
+    border-radius: 8px;
+    background:
+        radial-gradient(62% 58% at 50% 34%, rgba(180, 13, 25, 0.22), transparent 62%), #080506;
+    box-shadow:
+        inset 0 0 80px rgba(0, 0, 0, 0.9),
+        0 16px 38px rgba(0, 0, 0, 0.5);
+}
+.oni-sheet .portrait::before {
+    content: '';
+    position: absolute;
+    inset: 9px;
+    z-index: 2;
+    border: 1px solid rgba(232, 221, 201, 0.16);
+    border-radius: 4px;
+    pointer-events: none;
+}
+.oni-sheet .portrait::after {
+    content: '';
+    position: absolute;
+    inset: 55% 0 0;
+    z-index: 2;
+    background: linear-gradient(180deg, transparent, rgba(5, 3, 4, 0.88));
+    pointer-events: none;
+}
+.oni-sheet .portrait img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 18%;
+    display: block;
+    filter: saturate(0.82) contrast(1.04) brightness(0.86);
+    cursor: pointer;
+}
+.oni-sheet .portrait figcaption {
+    position: absolute;
+    left: 14px;
+    bottom: 14px;
+    z-index: 3;
+    padding: 5px 9px;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    background: rgba(5, 3, 4, 0.82);
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold-soft);
+}
+.oni-sheet .oni-mark {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    z-index: 3;
+    font-family: var(--display);
+    font-size: 12px;
+    letter-spacing: 0.18em;
+    color: var(--blood-hot);
+    text-transform: uppercase;
+}
+
+.oni-sheet .workspace {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    gap: 16px;
+    min-width: 0;
+    min-height: 0;
+}
+
+/* A rolagem fica na aba ativa (.nas-tab), como na ficha Slayer; este bloco só dimensiona. */
+.oni-sheet .oni-main {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    overflow: hidden;
+}
+.oni-sheet .panel {
+    position: relative;
+    padding: 14px 16px 16px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.018), transparent 32%),
+        linear-gradient(180deg, var(--panel-2), var(--panel));
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.03),
+        0 10px 26px rgba(0, 0, 0, 0.2);
+}
+.oni-sheet .panel::before,
+.oni-sheet .panel::after {
+    content: '';
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    pointer-events: none;
+    opacity: 0.75;
+}
+.oni-sheet .panel::before {
+    top: 7px;
+    left: 7px;
+    border-top: 1px solid var(--line-strong);
+    border-left: 1px solid var(--line-strong);
+}
+.oni-sheet .panel::after {
+    right: 7px;
+    bottom: 7px;
+    border-right: 1px solid var(--line-strong);
+    border-bottom: 1px solid var(--line-strong);
+}
+.oni-sheet .panel h3 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 12px;
+    padding: 0 0 9px;
+    border-bottom: 1px solid var(--line);
+    font-family: var(--display);
+    font-size: 13px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+}
+.oni-sheet .panel h3 i {
+    display: grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    border: 1px solid rgba(201, 168, 106, 0.34);
+    border-radius: 50%;
+    font-style: normal;
+    font-size: 10px;
+    color: var(--gold);
+}
+.oni-sheet .meta {
+    margin-left: auto;
+    font-family: var(--body);
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    text-transform: none;
+    color: var(--bone-dim);
+}
+.oni-sheet .grid-2 {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 16px;
+}
+.oni-sheet .fields {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 12px;
+}
+.oni-sheet .fields label {
+    display: grid;
+    gap: 4px;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--bone-dim);
+}
+.oni-sheet .fields input,
+.oni-sheet .fields select {
+    height: 30px;
+    padding: 0 7px;
+    font-size: 12px;
+    letter-spacing: normal;
+    text-transform: none;
+}
+.oni-sheet .fields.corrupted {
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px solid rgba(201, 168, 106, 0.14);
+}
+.oni-sheet .readouts {
+    display: grid;
+    gap: 0;
+    margin: 12px 0 0;
+}
+.oni-sheet .readouts div {
+    display: grid;
+    grid-template-columns: 126px 1fr;
+    gap: 10px;
+    padding: 6px 0;
+    border-bottom: 1px solid rgba(201, 168, 106, 0.1);
+}
+.oni-sheet .readouts div:last-child {
+    border-bottom: 0;
+}
+.oni-sheet .readouts dt {
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--bone-dim);
+}
+.oni-sheet .readouts dd {
+    margin: 0;
+    font-size: 13px;
+}
+.oni-sheet .warn {
+    margin: 10px 0 0;
+    padding: 7px 9px;
+    border-left: 2px solid var(--blood);
+    background: rgba(180, 13, 25, 0.1);
+    font-size: 12px;
+    color: var(--bone);
+}
+.oni-sheet .hint {
+    margin: 8px 0 0;
+    font-size: 12px;
+    color: var(--bone-dim);
+}
+.oni-sheet .rolls {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5px 10px;
+}
+.oni-sheet .rolls label {
+    display: grid;
+    grid-template-columns: 1fr 64px;
+    align-items: center;
+    gap: 8px;
+    padding: 3px 0;
+    font-size: 12px;
+    color: var(--bone-dim);
+}
+.oni-sheet .rolls label.is-rolled {
+    color: var(--bone);
+}
+.oni-sheet .rolls input {
+    width: 64px;
+    height: 26px;
+    text-align: center;
+}
+.oni-sheet .kek {
+    display: grid;
+    gap: 8px;
+}
+.oni-sheet .kek article {
+    display: grid;
+    gap: 5px;
+    padding: 8px 10px;
+    border: 1px solid rgba(201, 168, 106, 0.18);
+    border-left: 2px solid var(--blood);
+    border-radius: 5px;
+    background: rgba(0, 0, 0, 0.22);
+}
+.oni-sheet .kek-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 80px 64px 28px;
+    gap: 6px;
+}
+.oni-sheet .kek-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+}
+.oni-sheet .kek input {
+    height: 28px;
+    padding: 0 7px;
+    font-size: 12px;
+}
+.oni-sheet .kek textarea {
+    font-size: 12px;
+}
+.oni-sheet .icon {
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    background: transparent;
+    color: var(--blood-hot);
+    font-size: 16px;
+    cursor: pointer;
+}
+.oni-sheet .add {
+    min-height: 28px;
+    margin-top: 10px;
+    padding: 7px 11px;
+    border: 1px solid var(--line-strong);
+    border-radius: 5px;
+    background: rgba(201, 168, 106, 0.08);
+    color: var(--gold-soft);
+    cursor: pointer;
+    font-family: var(--display);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+.oni-sheet .add:hover {
+    background: rgba(201, 168, 106, 0.16);
+}
+.oni-sheet .kek-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+}
+.oni-sheet .kek-actions .add {
+    margin-top: 0;
+}
+.oni-sheet .add.create {
+    border-color: rgba(240, 58, 70, 0.5);
+    color: #f6c9cc;
+    background: rgba(180, 13, 25, 0.12);
+}
+.oni-sheet .add.create:hover {
+    background: rgba(180, 13, 25, 0.22);
+}
+.oni-sheet .empty {
+    padding: 18px 12px;
+    border: 1px dashed rgba(201, 168, 106, 0.22);
+    border-radius: 5px;
+    color: var(--bone-dim);
+    text-align: center;
+    font-size: 12px;
+}
+.oni-sheet .check {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+    font-size: 12px;
+    color: var(--bone);
+}
+.oni-sheet .check input {
+    flex: 0 0 24px;
+    width: 24px;
+    height: 24px;
+    margin: 0;
+}
+.oni-sheet .notes {
+    min-height: 160px;
+}
+
+/* Janela estreita: a nav vira a faixa compacta de ícones (regras de nav do night-assassins.css, 1240px). */
+@container (max-width: 1240px) {
+    .oni-sheet .oni-app {
+        grid-template-columns: 300px minmax(0, 1fr) 92px;
+    }
+}
+@container (max-width: 1140px) {
+    .oni-sheet .oni-app {
+        grid-template-columns: 270px minmax(0, 1fr) 92px;
+        gap: 12px;
+        padding: 12px;
+    }
+    .oni-sheet .id-head {
+        grid-template-columns: 58px 48px minmax(0, 1fr);
+    }
+    .oni-sheet .oni-name {
+        font-size: 20px;
+    }
+    .oni-sheet .grid-2 {
+        grid-template-columns: 1fr;
+    }
+}
+@container (max-width: 900px) {
+    .oni-sheet .oni-app {
+        grid-template-columns: 220px minmax(0, 1fr) 92px;
+    }
+    .oni-sheet .id-head {
+        grid-template-columns: 1fr 1fr;
+    }
+    .oni-sheet .title {
+        grid-column: 1 / -1;
+    }
+    .oni-sheet .oni-name {
+        font-size: 18px;
+    }
+    .oni-sheet .rolls {
+        grid-template-columns: 1fr;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .oni-sheet * {
+        scroll-behavior: auto;
+    }
+}
+
+/* ---------- abas, trava da estrutura, testes e estados (fatia 1) ---------- */
+/* Rótulos da navegação lateral não caem abaixo de 12px, mesmo na janela estreita. */
+.oni-sheet .nas-navigation .nas-nav-label {
+    font-size: 12px;
+}
+.oni-sheet .oni-lock {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    min-height: 32px;
+    padding: 6px 10px;
+    border: 1px solid var(--line-strong);
+    border-radius: 6px;
+    background: rgba(201, 168, 106, 0.08);
+    color: var(--gold-soft);
+    font-family: var(--display);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+}
+.oni-sheet .oni-lock:hover {
+    background: rgba(201, 168, 106, 0.16);
+}
+.oni-sheet .oni-lock.is-unlocked {
+    border-color: rgba(240, 58, 70, 0.5);
+    background: rgba(180, 13, 25, 0.12);
+    color: #f6c9cc;
+}
+/* Cada atributo ganha um botão de teste ao lado do campo (estrutura travada não trava o teste). */
+.oni-sheet .nas-attr-cell {
+    position: relative;
+    display: grid;
+    min-width: 0;
+}
+.oni-sheet .nas-attr-cell > .nas-attr {
+    box-sizing: border-box;
+    height: 100%;
+    padding-right: 32px;
+}
+.oni-sheet .nas-attr-roll {
+    position: absolute;
+    top: 50%;
+    right: 6px;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    transform: translateY(-50%);
+    border: 1px solid var(--line-strong);
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.45);
+    color: var(--gold-soft);
+    font-size: 12px;
+    cursor: pointer;
+}
+.oni-sheet .nas-attr-roll:hover {
+    background: rgba(201, 168, 106, 0.2);
+}
+.oni-sheet .roll-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+.oni-sheet button.roll {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 48px;
+    padding: 8px 12px;
+    border: 1px solid var(--line-strong);
+    border-radius: 6px;
+    background: rgba(0, 0, 0, 0.3);
+    color: var(--bone);
+    font-family: var(--display);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-align: left;
+    cursor: pointer;
+}
+.oni-sheet button.roll > span:first-child {
+    flex: 1;
+    min-width: 0;
+}
+.oni-sheet button.roll strong {
+    font-size: 20px;
+    color: var(--gold-soft);
+}
+.oni-sheet button.roll:hover:not(:disabled) {
+    background: rgba(201, 168, 106, 0.12);
+}
+.oni-sheet button.roll:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+.oni-sheet .dmg-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(201, 168, 106, 0.1);
+}
+.oni-sheet .dmg-row:last-child {
+    border-bottom: 0;
+}
+.oni-sheet .dmg-row small {
+    display: block;
+    font-size: 12px;
+    color: var(--bone-dim);
+}
+.oni-sheet .item-list {
+    display: grid;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.oni-sheet .item-list li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 8px;
+    border: 1px solid rgba(201, 168, 106, 0.14);
+    border-radius: 5px;
+    background: rgba(0, 0, 0, 0.2);
+    font-size: 12px;
+}
+.oni-sheet .item-list li > span {
+    flex: 1;
+    min-width: 0;
+}
+.oni-sheet .item-list li > small {
+    color: var(--bone-dim);
+    font-size: 12px;
+}
+.oni-sheet .item-list li.empty {
+    display: block;
+    border-style: dashed;
+    text-align: center;
+}
+.oni-sheet .item-list .icon {
+    flex: none;
+    width: 26px;
+    height: 26px;
+    padding: 0;
+    line-height: 1;
+}
+.oni-sheet .oni-form {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) 64px auto;
+    gap: 6px;
+    margin-top: 10px;
+}
+.oni-sheet .oni-defense-form {
+    grid-template-columns: minmax(0, 1fr) auto;
+}
+.oni-sheet .oni-form select,
+.oni-sheet .oni-form input {
+    height: 30px;
+    padding: 0 7px;
+    font-size: 12px;
+}
+.oni-sheet .oni-form .add {
+    margin-top: 0;
+}
+
+/* ---------- Criador de Kekkijutsu ---------- */
+.nas-kekkijutsu-creator {
+    --kek-ink: #070405;
+    --kek-panel: #120c0d;
+    --kek-bone: #e8ddc9;
+    --kek-dim: #b9aa93;
+    --kek-gold: #c9a86a;
+    --kek-blood: #f03a46;
+    --kek-line: rgba(201, 168, 106, 0.26);
+    --kek-display: 'Cinzel', Georgia, serif;
+    --kek-body: 'Signika', 'Trebuchet MS', system-ui, sans-serif;
+}
+.nas-kekkijutsu-creator .window-content {
+    padding: 0;
+    overflow: hidden;
+    container-type: inline-size;
+    color: var(--kek-bone);
+    font-family: var(--kek-body);
+    background:
+        radial-gradient(70% 55% at 18% 0%, rgba(180, 13, 25, 0.18), transparent 65%),
+        repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.012) 0 1px, transparent 1px 7px),
+        var(--kek-ink);
+}
+.nas-kekkijutsu-creator .kek-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-height: 78vh;
+    padding: 16px;
+    overflow-y: auto;
+}
+.nas-kekkijutsu-creator .kek-form::-webkit-scrollbar {
+    width: 8px;
+}
+.nas-kekkijutsu-creator .kek-form::-webkit-scrollbar-thumb {
+    border-radius: 8px;
+    background: rgba(201, 168, 106, 0.32);
+}
+.nas-kekkijutsu-creator label {
+    display: grid;
+    gap: 4px;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--kek-dim);
+}
+.nas-kekkijutsu-creator input,
+.nas-kekkijutsu-creator select,
+.nas-kekkijutsu-creator textarea {
+    width: 100%;
+    padding: 5px 7px;
+    border: 1px solid var(--kek-line);
+    border-radius: 4px;
+    color: var(--kek-bone);
+    background: rgba(0, 0, 0, 0.34);
+    font: inherit;
+    font-size: 12px;
+    letter-spacing: normal;
+    text-transform: none;
+}
+.nas-kekkijutsu-creator input:focus-visible,
+.nas-kekkijutsu-creator select:focus-visible,
+.nas-kekkijutsu-creator textarea:focus-visible {
+    outline: 2px solid var(--kek-gold);
+    outline-offset: 1px;
+}
+.nas-kekkijutsu-creator textarea {
+    resize: vertical;
+    line-height: 1.4;
+}
+.nas-kekkijutsu-creator .kek-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 64px;
+    align-items: end;
+    gap: 12px;
+}
+.nas-kekkijutsu-creator .kek-name input {
+    height: 38px;
+    font-family: var(--kek-display);
+    font-size: 20px;
+    color: var(--kek-bone);
+}
+.nas-kekkijutsu-creator .kek-rank {
+    display: grid;
+    place-items: center;
+    height: 64px;
+    border: 1px solid var(--kek-line);
+    border-radius: 6px;
+    background: linear-gradient(180deg, #1d1112, #0a0606);
+    font-family: var(--kek-display);
+    font-size: 9px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--kek-dim);
+}
+.nas-kekkijutsu-creator .kek-rank strong {
+    font-size: 22px;
+    line-height: 1;
+    color: var(--kek-blood);
+}
+.nas-kekkijutsu-creator .kek-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 9px 12px;
+}
+.nas-kekkijutsu-creator fieldset {
+    margin: 0;
+    padding: 10px 12px 12px;
+    border: 1px solid var(--kek-line);
+    border-radius: 6px;
+    background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.018), transparent 40%), var(--kek-panel);
+}
+.nas-kekkijutsu-creator legend {
+    padding: 0 6px;
+    font-family: var(--kek-display);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--kek-gold);
+}
+.nas-kekkijutsu-creator .kek-limits {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px 12px;
+    margin-top: 10px;
+}
+.nas-kekkijutsu-creator .kek-limit {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 3px 0;
+    font-size: 11px;
+    letter-spacing: normal;
+    text-transform: none;
+    color: var(--kek-bone);
+}
+.nas-kekkijutsu-creator .kek-limit input {
+    width: auto;
+}
+.nas-kekkijutsu-creator .kek-limit em {
+    margin-left: auto;
+    font-style: normal;
+    color: var(--kek-blood);
+}
+.nas-kekkijutsu-creator .kek-preview {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+    margin-top: 10px;
+    padding: 8px 10px;
+    border-left: 2px solid var(--kek-blood);
+    background: rgba(180, 13, 25, 0.09);
+    font-size: 12px;
+    color: var(--kek-dim);
+}
+.nas-kekkijutsu-creator .kek-preview output {
+    color: var(--kek-bone);
+    font-family: var(--kek-display);
+    font-size: 14px;
+}
+.nas-kekkijutsu-creator .kek-text {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 9px 12px;
+}
+.nas-kekkijutsu-creator .wide {
+    grid-column: 1 / -1;
+}
+.nas-kekkijutsu-creator .kek-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    padding-top: 4px;
+}
+.nas-kekkijutsu-creator .kek-footer button {
+    height: 34px;
+    padding: 0 14px;
+    border: 1px solid var(--kek-line);
+    border-radius: 5px;
+    font-family: var(--kek-display);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+}
+.nas-kekkijutsu-creator .kek-cancel {
+    background: transparent;
+    color: var(--kek-dim);
+}
+.nas-kekkijutsu-creator .kek-create {
+    border-color: rgba(240, 58, 70, 0.55);
+    background: linear-gradient(180deg, #4a0b11, #24070a);
+    color: var(--kek-bone);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+.nas-kekkijutsu-creator .kek-create:hover {
+    background: linear-gradient(180deg, #641018, #2c080c);
+}
+@container (max-width: 760px) {
+    .nas-kekkijutsu-creator .kek-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+    .nas-kekkijutsu-creator .kek-text {
+        grid-template-columns: 1fr;
+    }
+    .nas-kekkijutsu-creator .kek-limits {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Ficha do Oni: rolagem de PDV, passiva/Habilidade 1, graus da Especialização e marcos por nível. */
+.oni-sheet .roll-cell {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+.oni-sheet .roll-cell label {
+    flex: 1;
+    min-width: 0;
+}
+.oni-sheet .oni-text {
+    font-size: 0.92em;
+    line-height: 1.45;
+    color: var(--bone);
+}
+.oni-sheet .oni-text p {
+    margin: 0 0 0.5em;
+}
+.oni-sheet .oni-text h4 {
+    margin: 0.6em 0 0.2em;
+    font-family: var(--display);
+    color: var(--gold-soft);
+}
+.oni-sheet .oni-text table {
+    width: 100%;
+    border-collapse: collapse;
+}
+.oni-sheet .oni-ability-name {
+    margin: 0.2em 0 0.4em;
+    font-family: var(--display);
+    color: var(--gold-soft);
+}
+.oni-sheet .grade-list,
+.oni-sheet .ability-list,
+.oni-sheet .milestones {
+    display: grid;
+    gap: 6px;
+    max-height: 60vh;
+    overflow: auto;
+    padding-right: 4px;
+}
+.oni-sheet .grade,
+.oni-sheet .milestone {
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 6px 10px;
+    background: rgba(0, 0, 0, 0.18);
+}
+.oni-sheet .grade summary,
+.oni-sheet .milestone summary {
+    cursor: pointer;
+    display: flex;
+    gap: 10px;
+    align-items: baseline;
+    min-height: 24px;
+}
+.oni-sheet .grade-level,
+.oni-sheet .milestone-level {
+    color: var(--gold);
+    font-size: 0.8em;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    white-space: nowrap;
+}
+.oni-sheet .grade-rank {
+    font-family: var(--display);
+    color: var(--gold-soft);
+    min-width: 2em;
+}
+.oni-sheet .is-locked {
+    opacity: 0.45;
+}
+.oni-sheet .is-current {
+    border-color: var(--line-strong);
+}
+.oni-sheet .milestone-feature {
+    margin-top: 6px;
+    padding-top: 6px;
+    border-top: 1px solid var(--line);
+}
+.oni-sheet .milestone-feature h4 {
+    margin: 0 0 4px;
+    font-family: var(--display);
+    color: var(--bone);
+    font-size: 0.95em;
+}
+.oni-sheet .kek-use {
+    margin-top: 6px;
+}

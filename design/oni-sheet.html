@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Night Assassins — Ficha de Oni (conceito)</title>
+<style>
+@font-face {
+  font-family: "Cinzel";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("../assets/fonts/cinzel-latin.woff2") format("woff2");
+}
+:root {
+  --ink: #070405;
+  --panel: #120c0d;
+  --panel-2: #1b1011;
+  --bone: #e8ddc9;
+  --bone-dim: #b9aa93;
+  --gold: #c9a86a;
+  --gold-soft: #ecce9b;
+  --blood: #b40d19;
+  --blood-hot: #f03a46;
+  --toxic: #79c98a;
+  --toxic-dim: rgba(121, 201, 138, 0.35);
+  --line: rgba(201, 168, 106, 0.26);
+  --line-strong: rgba(232, 221, 201, 0.58);
+  --display: "Cinzel", Georgia, serif;
+  --body: "Signika", "Trebuchet MS", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: #040203; }
+body { min-height: 100vh; display: grid; place-items: center; font-family: var(--body); color: var(--bone); }
+.oni {
+  position: relative; width: 1440px; height: 900px; overflow: hidden;
+  display: grid; grid-template-columns: 330px minmax(0, 1fr) 196px; gap: 18px; padding: 18px;
+  background:
+    radial-gradient(70% 55% at 22% 0%, rgba(180, 13, 25, 0.2), transparent 65%),
+    radial-gradient(52% 46% at 100% 100%, rgba(121, 201, 138, 0.07), transparent 72%),
+    repeating-linear-gradient(135deg, rgba(255,255,255,.012) 0 1px, transparent 1px 7px),
+    var(--ink);
+  border: 1px solid rgba(201, 168, 106, 0.24);
+  box-shadow: inset 0 0 0 8px #040203, inset 0 0 0 9px rgba(201, 168, 106, 0.12), 0 30px 80px rgba(0,0,0,.7);
+}
+.oni::after {
+  content: "鬼"; position: absolute; right: 220px; bottom: -38px; z-index: 0;
+  font-family: var(--display); font-size: 300px; line-height: 1; color: rgba(201, 168, 106, .035);
+  pointer-events: none;
+}
+.oni > * { position: relative; z-index: 1; }
+
+/* ---------- identidade ---------- */
+.identity { display: flex; flex-direction: column; gap: 12px; min-height: 0; }
+.id-head { display: grid; grid-template-columns: 58px 50px minmax(0, 1fr); align-items: stretch; gap: 8px 10px; }
+.id-head .title { grid-column: 1 / -1; }
+.level, .rank {
+  display: grid; place-items: center; flex: none; padding: 6px 4px;
+  border: 1px solid var(--line-strong); border-radius: 8px;
+  background: linear-gradient(180deg, #1d1112, #0a0606);
+  font-family: var(--display); font-size: 9px; letter-spacing: .14em; text-transform: uppercase; color: var(--bone-dim);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.035);
+}
+.level { width: 58px; }
+.level strong { font-size: 28px; line-height: 1; color: var(--bone); }
+.rank { width: 50px; }
+.rank strong { font-size: 20px; line-height: 1; color: var(--toxic); }
+.title { display: flex; flex-direction: column; justify-content: center; min-width: 0; }
+.title h1 { margin: 0; font-family: var(--display); font-size: 22px; font-weight: 600; letter-spacing: .03em; color: var(--bone); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.title p { margin: 2px 0 0; font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--toxic); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.portrait {
+  position: relative; flex: 1; min-height: 0; margin: 0; overflow: hidden;
+  border: 1px solid var(--line-strong); border-radius: 8px;
+  background: radial-gradient(62% 58% at 50% 34%, rgba(180, 13, 25, 0.22), transparent 62%), #080506;
+  box-shadow: inset 0 0 80px rgba(0,0,0,.9), 0 16px 38px rgba(0,0,0,.5);
+}
+.portrait::before { content: ""; position: absolute; inset: 9px; z-index: 2; border: 1px solid rgba(232,221,201,.16); border-radius: 4px; pointer-events: none; }
+.portrait::after { content: ""; position: absolute; inset: 55% 0 0; z-index: 2; background: linear-gradient(180deg, transparent, rgba(5,3,4,.88)); pointer-events: none; }
+.portrait svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.portrait figcaption { position: absolute; left: 14px; bottom: 14px; z-index: 3; padding: 6px 10px; border: 1px solid var(--line); border-radius: 4px; background: rgba(5,3,4,.82); font-size: 9px; letter-spacing: .16em; text-transform: uppercase; color: var(--bone-dim); }
+.oni-mark { position: absolute; top: 16px; left: 16px; z-index: 3; font-family: var(--display); font-size: 11px; letter-spacing: .2em; color: var(--blood-hot); text-transform: uppercase; }
+
+/* ---------- workspace ---------- */
+.workspace { display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 16px; min-width: 0; min-height: 0; }
+.topbar { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 16px; }
+.resources { display: grid; gap: 7px; padding: 12px 16px; border: 1px solid var(--line-strong); border-radius: 8px; background: linear-gradient(180deg, rgba(255,255,255,.018), transparent 45%), var(--panel); box-shadow: inset 0 1px 0 rgba(255,255,255,.035), 0 10px 26px rgba(0,0,0,.24); }
+.res { display: grid; grid-template-columns: 20px 70px minmax(0, 1fr) auto; align-items: center; gap: 12px; }
+.res i { font-style: normal; font-size: 15px; text-align: center; }
+.res-pdv i, .res-pdv .label { color: var(--blood-hot); }
+.res-pdk i, .res-pdk .label { color: var(--toxic); }
+.res .label { font-family: var(--display); font-size: 12px; letter-spacing: .12em; }
+.track { height: 14px; border: 1px solid rgba(255,255,255,.07); border-radius: 3px; background: rgba(0,0,0,.66); overflow: hidden; box-shadow: inset 0 1px 3px rgba(0,0,0,.8); }
+.fill { height: 100%; border-radius: 2px; }
+.res-pdv .fill { width: 100%; background: linear-gradient(90deg, #7e0812, var(--blood-hot)); box-shadow: 0 0 10px rgba(240,58,70,.5); }
+.res-pdk .fill { width: 100%; background: linear-gradient(90deg, #2b6b4a, var(--toxic)); box-shadow: 0 0 10px rgba(121,201,138,.4); }
+.values { display: flex; align-items: baseline; gap: 4px; font-size: 13px; color: var(--bone-dim); font-variant-numeric: tabular-nums; }
+.values strong { font-size: 14px; color: var(--bone); }
+.section-card { display: flex; align-items: center; gap: 14px; padding: 12px 18px; border: 1px solid var(--line-strong); border-radius: 8px; background: radial-gradient(85% 130% at 0% 50%, rgba(180,13,25,.3), transparent 72%), linear-gradient(180deg, rgba(255,255,255,.018), transparent 50%), var(--panel); box-shadow: inset 0 1px 0 rgba(255,255,255,.035); }
+.emblem { display: grid; place-items: center; width: 58px; height: 58px; flex: none; border: 2px solid var(--blood-hot); border-radius: 50%; background: radial-gradient(circle, #3a0b0f, #120708); box-shadow: 0 0 22px rgba(240,58,70,.45), inset 0 0 14px rgba(0,0,0,.7); font-family: var(--display); font-size: 17px; color: var(--bone); }
+.section-card h2 { margin: 0; font-family: var(--display); font-size: 21px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
+.section-card p { margin: 1px 0 0; font-size: 11px; color: var(--bone-dim); }
+.main { display: flex; flex-direction: column; gap: 16px; min-height: 0; overflow-y: auto; padding-right: 5px; }
+.main::-webkit-scrollbar { width: 8px; }
+.main::-webkit-scrollbar-thumb { border-radius: 8px; background: rgba(201,168,106,.32); }
+
+/* ---------- painéis ---------- */
+.panel { position: relative; padding: 14px 16px 16px; border: 1px solid var(--line); border-radius: 8px; background: linear-gradient(180deg, rgba(255,255,255,.018), transparent 32%), linear-gradient(180deg, var(--panel-2), var(--panel)); box-shadow: inset 0 1px 0 rgba(255,255,255,.03), 0 10px 26px rgba(0,0,0,.2); }
+.panel::before, .panel::after { content: ""; position: absolute; width: 18px; height: 18px; pointer-events: none; opacity: .75; }
+.panel::before { top: 7px; left: 7px; border-top: 1px solid var(--line-strong); border-left: 1px solid var(--line-strong); }
+.panel::after { right: 7px; bottom: 7px; border-right: 1px solid var(--line-strong); border-bottom: 1px solid var(--line-strong); }
+.panel h3 { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; padding: 0 0 9px; border-bottom: 1px solid var(--line); font-family: var(--display); font-size: 13px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--bone); }
+.panel h3 i { display: grid; place-items: center; width: 22px; height: 22px; border: 1px solid rgba(201,168,106,.34); border-radius: 50%; font-style: normal; font-size: 10px; color: var(--gold); }
+.meta { margin-left: auto; font-family: var(--body); font-size: 11px; letter-spacing: .04em; text-transform: none; color: var(--bone-dim); }
+.rail { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(70px, 1fr); gap: 7px; }
+.attr { display: grid; grid-template-columns: 1fr auto; grid-template-rows: auto auto; align-items: end; gap: 2px 4px; min-height: 64px; padding: 7px 9px; border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent); border-radius: 6px; background: linear-gradient(160deg, color-mix(in srgb, var(--accent) 20%, transparent), transparent 70%), #0e0909; box-shadow: inset 0 0 14px color-mix(in srgb, var(--accent) 12%, transparent); }
+.attr span { grid-column: 1 / -1; font-family: var(--display); font-size: 12px; letter-spacing: .13em; color: var(--bone); }
+.attr strong { font-family: var(--display); font-size: 32px; line-height: 1; color: var(--accent); text-shadow: 0 0 12px color-mix(in srgb, var(--accent) 45%, transparent); }
+.attr em { display: grid; place-items: center; width: 24px; height: 24px; border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent); border-radius: 50%; font-style: normal; font-size: 10px; color: var(--bone); }
+.grid-2 { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 16px; }
+.readouts { display: grid; gap: 0; margin: 0; }
+.readouts div { display: grid; grid-template-columns: 128px 1fr; gap: 10px; padding: 7px 0; border-bottom: 1px solid rgba(201,168,106,.1); }
+.readouts div:last-child { border-bottom: 0; }
+.readouts dt { font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--bone-dim); }
+.readouts dd { margin: 0; font-size: 13px; color: var(--bone); }
+.tag { display: inline-block; margin-left: 6px; padding: 1px 7px; border: 1px solid var(--toxic-dim); border-radius: 10px; font-size: 9px; letter-spacing: .08em; color: var(--toxic); }
+.kek { display: grid; gap: 8px; }
+.kek article { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; padding: 9px 11px; border: 1px solid rgba(201,168,106,.18); border-left: 2px solid var(--blood); border-radius: 5px; background: rgba(0,0,0,.22); }
+.kek article:nth-child(2) { border-left-color: var(--toxic); }
+.kek article:nth-child(3) { border-left-color: var(--gold); }
+.kek h4 { margin: 0; font-family: var(--display); font-size: 13px; letter-spacing: .05em; color: var(--bone); }
+.kek p { grid-column: 1 / -1; margin: 0; font-size: 11px; line-height: 1.45; color: var(--bone-dim); }
+.kek .cost { font-size: 10px; letter-spacing: .08em; color: var(--toxic); white-space: nowrap; }
+.metamorph { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.form { padding: 10px 12px; border: 1px solid rgba(201,168,106,.2); border-radius: 5px; background: radial-gradient(90% 100% at 0% 0%, rgba(180,13,25,.2), transparent 65%), rgba(0,0,0,.2); }
+.form strong { display: block; font-family: var(--display); font-size: 13px; letter-spacing: .06em; color: var(--bone); }
+.form span { display: block; margin-top: 3px; font-size: 11px; color: var(--bone-dim); }
+.form:nth-child(2) { background: radial-gradient(90% 100% at 0% 0%, rgba(121,201,138,.14), transparent 65%), rgba(0,0,0,.2); }
+.form .cost { color: var(--toxic); }
+.quick { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.quick button { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 8px 10px; border: 1px solid rgba(201,168,106,.24); border-radius: 5px; background: linear-gradient(180deg, rgba(255,255,255,.02), transparent), rgba(0,0,0,.22); color: var(--bone); font-family: var(--display); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
+.quick button:hover { border-color: var(--line-strong); background: rgba(180,13,25,.12); }
+.quick button b { color: var(--toxic); font-family: var(--body); font-size: 12px; }
+
+/* ---------- navegação ---------- */
+.nav { display: flex; flex-direction: column; gap: 7px; padding: 10px 6px; border-left: 1px solid rgba(201,168,106,.2); min-height: 0; }
+.nav button { display: flex; align-items: center; gap: 10px; padding: 4px 8px; border: 0; border-radius: 8px; background: transparent; color: var(--bone); text-align: left; font: inherit; }
+.nav button:hover { background: rgba(201,168,106,.06); }
+.nav .ico { display: grid; place-items: center; width: 54px; height: 54px; flex: none; border: 2px solid rgba(201,168,106,.36); border-radius: 50%; background: radial-gradient(circle at 50% 35%, #2a1d1b, #0d0909); box-shadow: inset 0 0 14px rgba(0,0,0,.85); font-family: var(--display); font-size: 16px; color: #d9cfc4; }
+.nav .txt { display: grid; min-width: 0; }
+.nav .txt b { font-family: var(--display); font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
+.nav .txt small { font-size: 10px; color: var(--bone-dim); }
+.nav button.active { background: linear-gradient(90deg, rgba(180,13,25,.28), transparent); }
+.nav button.active .ico { border-color: var(--gold); background: radial-gradient(circle at 50% 35%, #5a0d13, #1a0709); box-shadow: 0 0 20px rgba(240,58,70,.45), inset 0 0 12px rgba(0,0,0,.65); }
+.nav button.active::before { content: ""; position: absolute; left: 6px; width: 2px; height: 30px; margin-top: 12px; border-radius: 2px; background: var(--blood-hot); box-shadow: 0 0 12px rgba(240,58,70,.7); }
+.nav button { position: relative; }
+</style>
+</head>
+<body>
+<div class="oni">
+  <aside class="identity">
+    <header class="id-head">
+      <div class="level"><span>Nível</span><strong>12</strong></div>
+      <div class="rank"><span>Grau</span><strong>凶</strong></div>
+      <div class="title">
+        <h1>ONI DA CORTE PÁLIDA</h1>
+        <p>Espadachim Profano · Corte Pálida</p>
+      </div>
+    </header>
+    <figure class="portrait">
+      <span class="oni-mark">鬼 · ONI</span>
+      <svg viewBox="0 0 400 520" preserveAspectRatio="xMidYMid slice" aria-label="Máscara de Oni" role="img">
+        <defs>
+          <radialGradient id="sun" cx="50%" cy="42%" r="52%">
+            <stop offset="0%" stop-color="#b40d19" stop-opacity=".55"/>
+            <stop offset="58%" stop-color="#5e0710" stop-opacity=".22"/>
+            <stop offset="100%" stop-color="#080506" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="bone" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#f4ead7"/>
+            <stop offset="55%" stop-color="#d9c9ae"/>
+            <stop offset="100%" stop-color="#9f8d72"/>
+          </linearGradient>
+          <linearGradient id="horn" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#e9ddc9"/>
+            <stop offset="60%" stop-color="#9b8870"/>
+            <stop offset="100%" stop-color="#3a2f27"/>
+          </linearGradient>
+          <filter id="glow"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        </defs>
+        <rect width="400" height="520" fill="#080506"/>
+        <circle cx="200" cy="250" r="210" fill="url(#sun)"/>
+        <path d="M92 210 C60 140 58 92 84 58 C104 108 130 148 158 174 Z" fill="url(#horn)" opacity=".9"/>
+        <path d="M308 210 C340 140 342 92 316 58 C296 108 270 148 242 174 Z" fill="url(#horn)" opacity=".9"/>
+        <path d="M200 92 C292 92 326 178 318 268 C310 366 266 442 200 466 C134 442 90 366 82 268 C74 178 108 92 200 92 Z" fill="url(#bone)" opacity=".96"/>
+        <path d="M200 92 C150 92 118 130 108 178 C146 158 254 158 292 178 C282 130 250 92 200 92 Z" fill="#4a0710" opacity=".55"/>
+        <path d="M120 238 C144 218 174 218 192 238 C176 250 140 250 120 238 Z" fill="#080506"/>
+        <path d="M208 238 C226 218 256 218 280 238 C260 250 226 250 208 238 Z" fill="#080506"/>
+        <circle cx="154" cy="236" r="7" fill="#79c98a" filter="url(#glow)"/>
+        <circle cx="246" cy="236" r="7" fill="#79c98a" filter="url(#glow)"/>
+        <path d="M164 316 C184 300 216 300 236 316 C222 330 178 330 164 316 Z" fill="#4a0710"/>
+        <path d="M176 318 L184 344 L192 318 M208 318 L216 344 L224 318" fill="#e8ddc9"/>
+        <path d="M120 380 C154 400 246 400 280 380" fill="none" stroke="#b40d19" stroke-width="3" opacity=".65"/>
+        <path d="M200 92 L200 466" stroke="#b40d19" stroke-width="1" opacity=".14"/>
+      </svg>
+      <figcaption>Máscara de Oni · retrato</figcaption>
+    </figure>
+  </aside>
+
+  <section class="workspace">
+    <header class="topbar">
+      <div class="resources">
+        <div class="res res-pdv"><i>♥</i><span class="label">PDV</span><div class="track"><div class="fill"></div></div><span class="values"><strong>78</strong> / 78</span></div>
+        <div class="res res-pdk"><i>血</i><span class="label">PDK</span><div class="track"><div class="fill"></div></div><span class="values"><strong>127</strong> / 127</span></div>
+      </div>
+      <div class="section-card">
+        <span class="emblem">鬼</span>
+        <div><h2>Oni</h2><p>Artes de Sangue e Metamorfose</p></div>
+      </div>
+    </header>
+
+    <main class="main">
+      <section class="panel">
+        <h3><i>◆</i>Atributos <span class="meta">limite natural 12</span></h3>
+        <div class="rail">
+          <div class="attr" style="--accent:#e05663"><span>VIT</span><strong>6</strong><em>◇</em></div>
+          <div class="attr" style="--accent:#54b9e8"><span>DEX</span><strong>5</strong><em>◇</em></div>
+          <div class="attr" style="--accent:#e09a52"><span>FOR</span><strong>7</strong><em>◇</em></div>
+          <div class="attr" style="--accent:#b48be8"><span>CAR</span><strong>4</strong><em>◇</em></div>
+          <div class="attr" style="--accent:#79c98a"><span>FDV</span><strong>5</strong><em>◇</em></div>
+          <div class="attr" style="--accent:#d9c16a"><span>INT</span><strong>3</strong><em>◇</em></div>
+          <div class="attr" style="--accent:#d4d0c8"><span>SAB</span><strong>4</strong><em>◇</em></div>
+        </div>
+      </section>
+
+      <div class="grid-2">
+        <section class="panel">
+          <h3><i>◆</i>Origem &amp; Especialização</h3>
+          <dl class="readouts">
+            <div><dt>Origem</dt><dd>Oni da Corte Pálida <span class="tag">corte</span></dd></div>
+            <div><dt>Especialização</dt><dd>Espadachim Profano</dd></div>
+            <div><dt>Kekkijutsu</dt><dd>3 artes registradas</dd></div>
+            <div><dt>Metamorfose</dt><dd>Forma de Combate <span class="tag">ativa</span></dd></div>
+            <div><dt>Fraqueza</dt><dd>Glicínia · luz solar direta</dd></div>
+          </dl>
+        </section>
+        <section class="panel">
+          <h3><i>◆</i>Artes de Sangue <span class="meta">PDK</span></h3>
+          <div class="kek">
+            <article><h4>Corte do Véu</h4><span class="cost">6 PDK</span><p>Ataque em arco que ignora cobertura leve; o alvo testa DEX ou fica Desequilibrado.</p></article>
+            <article><h4>Passo entre Sombras</h4><span class="cost">4 PDK</span><p>Movimento curto entre sombras; não provoca ataque de oportunidade.</p></article>
+            <article><h4>Rugido da Corte</h4><span class="cost">8 PDK</span><p>Pressão demoníaca em área; FDV contra medo e −1 em Defesa até o próximo turno.</p></article>
+          </div>
+        </section>
+      </div>
+
+      <div class="grid-2">
+        <section class="panel">
+          <h3><i>◆</i>Metamorfose</h3>
+          <div class="metamorph">
+            <div class="form"><strong>Forma de Combate</strong><span>Garras e placas ósseas. <b class="cost">+2 FOR</b></span></div>
+            <div class="form"><strong>Forma de Caça</strong><span>Sentidos e velocidade. <b class="cost">+2 DEX</b></span></div>
+          </div>
+        </section>
+        <section class="panel">
+          <h3><i>◆</i>Julgamento do Sangue</h3>
+          <p style="margin:0;font-size:12px;line-height:1.5;color:var(--bone-dim)">O Oni escolhe entre conter a fome ou deixá-la decidir. Cada ativação registra o custo e a consequência narrada pelo Mestre.</p>
+          <div style="display:flex;gap:8px;margin-top:10px"><span class="tag">1×/cena</span><span class="tag" style="border-color:rgba(240,58,70,.35);color:var(--blood-hot)">risco</span></div>
+        </section>
+      </div>
+
+      <section class="panel">
+        <h3><i>◆</i>Ações rápidas <span class="meta">mesa</span></h3>
+        <div class="quick">
+          <button>⚔ Ataque <b>FOR/DEX</b></button>
+          <button>⛨ Defesa <b>DEX</b></button>
+          <button>血 Kekkijutsu <b>PDK</b></button>
+          <button>変 Metamorfose <b>1×/cena</b></button>
+        </div>
+      </section>
+    </main>
+  </section>
+
+  <nav class="nav" aria-label="Navegação da ficha de Oni">
+    <button class="active"><span class="ico">鬼</span><span class="txt"><b>Oni</b><small>Identidade e origem</small></span></button>
+    <button><span class="ico">血</span><span class="txt"><b>Kekkijutsu</b><small>Artes de Sangue</small></span></button>
+    <button><span class="ico">刃</span><span class="txt"><b>Combate</b><small>Ações e armas</small></span></button>
+    <button><span class="ico">変</span><span class="txt"><b>Metamorfose</b><small>Formas demoníacas</small></span></button>
+    <button><span class="ico">巻</span><span class="txt"><b>Diário</b><small>Caçadas e pactos</small></span></button>
+    <button><span class="ico">◆</span><span class="txt"><b>Ajustes</b><small>Ficha e regras</small></span></button>
+  </nav>
+</div>
+</body>
+</html>

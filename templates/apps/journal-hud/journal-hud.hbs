@@ -1,0 +1,572 @@
+{{!--
+  Diário J — Night Assassins. Visual: POWER. Contrato: docs/superpowers/specs/2026-12-24-diario-j-contrato.md
+  Um único elemento raiz (exigência do HandlebarsApplicationMixin). Parciais inline ({{#*inline}}) para não
+  depender de registro de parciais no código. Nada de triple-stash: todo texto vem escapado.
+  Helpers usados (já presentes no template anterior): eq, or, ifThen, timeSince.
+--}}
+{{#*inline "najVisibility"}}
+  {{#if @root.isGM}}{{#unless visible}}<span class="naj-hidden-tag" title="Oculto dos jogadores"><i class="fa-solid fa-eye-slash" aria-hidden="true"></i><span class="naj-sr">Oculto</span></span>{{/unless}}{{/if}}
+{{/inline}}
+
+{{#*inline "najGmBar"}}
+  {{#if @root.isGM}}
+    <div class="naj-gm-bar" role="group" aria-label="Ferramentas do Mestre">
+      <button type="button" class="naj-tool" data-action="edit" data-kind="{{kind}}" data-id="{{record.id}}"><i class="fa-solid fa-pen" aria-hidden="true"></i> Editar</button>
+      <button type="button" class="naj-tool" data-action="toggleVisible" data-kind="{{kind}}" data-id="{{record.id}}" aria-pressed="{{#if record.visible}}true{{else}}false{{/if}}">
+        {{#if record.visible}}<i class="fa-solid fa-eye" aria-hidden="true"></i> Visível aos jogadores{{else}}<i class="fa-solid fa-eye-slash" aria-hidden="true"></i> Oculto dos jogadores{{/if}}
+      </button>
+      <button type="button" class="naj-tool naj-tool-danger" data-action="delete" data-kind="{{kind}}" data-id="{{record.id}}"><i class="fa-solid fa-trash-can" aria-hidden="true"></i> Apagar</button>
+    </div>
+  {{/if}}
+{{/inline}}
+
+{{#*inline "najEmpty"}}
+  <div class="naj-empty">
+    <span class="naj-empty-mark" aria-hidden="true"><i class="fa-solid {{icon}}"></i></span>
+    <p class="naj-empty-title">{{title}}</p>
+    {{#if hint}}<p class="naj-empty-hint">{{hint}}</p>{{/if}}
+    {{!-- botão de criar via hash (addKind/addLabel): @partial-block dentro de #if some no Handlebars --}}
+    {{#if @root.isGM}}{{#if addKind}}<div class="naj-empty-actions"><button type="button" class="naj-add" data-action="create" data-kind="{{addKind}}"><i class="fa-solid fa-plus" aria-hidden="true"></i> {{addLabel}}</button></div>{{/if}}{{/if}}
+  </div>
+{{/inline}}
+
+{{#*inline "najParagraphs"}}
+  {{#if paragraphs.length}}
+    {{#each paragraphs}}<p>{{this}}</p>{{/each}}
+  {{else}}
+    {{#if fallback}}<p>{{fallback}}</p>{{else}}<p class="naj-ink-muted">Ainda sem texto.</p>{{/if}}
+  {{/if}}
+{{/inline}}
+
+{{!-- Crônica e Lore: lista à esquerda, folha de leitura à direita --}}
+{{#*inline "najCodex"}}
+  {{#unless data.entries.length}}
+    <div class="naj-page-empty">
+      {{> najEmpty icon=icon title=emptyTitle hint=emptyHint addKind=kind addLabel="Novo registro"}}
+    </div>
+  {{else}}
+  <div class="naj-split">
+    <section class="naj-list" aria-label="{{label}}">
+      <header class="naj-list-head">
+        <h2 class="naj-list-title"><i class="fa-solid {{icon}}" aria-hidden="true"></i> {{label}}</h2>
+        {{#if @root.isGM}}<button type="button" class="naj-add" data-action="create" data-kind="{{kind}}"><i class="fa-solid fa-plus" aria-hidden="true"></i> Novo registro</button>{{/if}}
+      </header>
+      {{#if data.entries.length}}
+        <ul class="naj-rows">
+          {{#each data.entries}}
+            <li>
+              <button type="button" class="naj-row {{#if (eq id ../data.selected.id)}}is-selected{{/if}} {{#unless visible}}is-hidden{{/unless}}" data-action="select" data-kind="{{../kind}}" data-id="{{id}}" {{#if (eq id ../data.selected.id)}}aria-current="true"{{/if}}>
+                {{#if image}}<img class="naj-row-thumb" src="{{image}}" alt="" loading="lazy">{{else}}<span class="naj-row-thumb naj-row-thumb-empty" aria-hidden="true"><i class="fa-solid {{../icon}}"></i></span>{{/if}}
+                <span class="naj-row-text">
+                  <span class="naj-row-title">{{title}}</span>
+                  {{#if subtitle}}<span class="naj-row-sub">{{subtitle}}</span>{{/if}}
+                </span>
+                {{> najVisibility}}
+              </button>
+            </li>
+          {{/each}}
+        </ul>
+      {{else}}
+        {{> najEmpty icon=icon title=emptyTitle hint=emptyHint}}
+      {{/if}}
+    </section>
+
+    <article class="naj-reader" aria-live="polite">
+      {{#if data.selected}}
+        {{#with data.selected}}
+          <div class="naj-sheet">
+            <header class="naj-sheet-head">
+              <p class="naj-sheet-kicker">{{../label}}</p>
+              <h2 class="naj-sheet-title">{{title}}</h2>
+              {{#if subtitle}}<p class="naj-sheet-sub">{{subtitle}}</p>{{/if}}
+              {{#if @root.isGM}}{{#unless visible}}<p class="naj-sheet-flag"><i class="fa-solid fa-eye-slash" aria-hidden="true"></i> Só o Mestre vê este registro</p>{{/unless}}{{/if}}
+            </header>
+            {{#if image}}<figure class="naj-sheet-figure"><img src="{{image}}" alt="{{title}}" loading="lazy"></figure>{{/if}}
+            <div class="naj-sheet-body">{{> najParagraphs paragraphs=paragraphs fallback=text}}</div>
+          </div>
+          {{> najGmBar kind=../kind record=this}}
+        {{/with}}
+      {{else}}
+        {{> najEmpty icon="fa-book-open" title="Nenhum registro aberto" hint="Escolha um na lista para ler aqui."}}
+      {{/if}}
+    </article>
+  </div>
+  {{/unless}}
+{{/inline}}
+
+{{!-- Linha de missão --}}
+{{#*inline "najMissionRow"}}
+  <li>
+    <button type="button" class="naj-row naj-mission-row is-{{status}} {{#if (eq id @root.missions.selected.id)}}is-selected{{/if}} {{#unless visible}}is-hidden{{/unless}}" data-action="select" data-kind="missions" data-id="{{id}}" {{#if (eq id @root.missions.selected.id)}}aria-current="true"{{/if}}>
+      <span class="naj-row-text">
+        <span class="naj-row-title">{{title}}</span>
+        {{#if giver}}<span class="naj-row-sub">{{giver}}</span>{{/if}}
+      </span>
+      {{#if (eq status "active")}}
+        <span class="naj-meter naj-meter-mini" aria-hidden="true"><span style="--naj-pct:{{progress}}%"></span></span>
+        <span class="naj-row-pct">{{progress}}%</span>
+      {{/if}}
+      {{> najVisibility}}
+    </button>
+  </li>
+{{/inline}}
+
+<div class="naj-app" data-tab-active="{{activeTab}}">
+  <div class="naj-backdrop" aria-hidden="true"></div>
+  <div class="naj-frame">
+    <header class="naj-top">
+      <div class="naj-brand" title="Diário do Caçador{{#if userName}} · {{userName}}{{/if}}">
+        <span class="naj-brand-seal" aria-hidden="true"><i class="fa-solid fa-torii-gate"></i></span>
+        <h1 class="naj-brand-title">Night Assassins<span class="naj-brand-sub">Diário{{#if userName}} de {{userName}}{{/if}}</span></h1>
+      </div>
+
+      <nav class="naj-tabs tabs" aria-label="Seções do diário">
+        {{#each tabs}}
+          <button type="button" class="naj-tab {{#if active}}active{{/if}}" data-action="tab" data-tab="{{id}}" data-group="journal" {{#if active}}aria-current="page"{{/if}}>
+            <span>{{label}}</span>
+          </button>
+        {{/each}}
+      </nav>
+
+      <button type="button" class="naj-close" data-action="close" aria-label="Fechar diário (Esc ou J)" title="Fechar (Esc ou J)"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+    </header>
+
+    <main class="naj-body">
+
+      {{!-- ================= MISSÕES ================= --}}
+      {{#if (eq activeTab "missions")}}
+        {{#unless (or missions.active.length missions.done.length missions.failed.length)}}
+          <div class="naj-page-empty">
+            {{> najEmpty icon="fa-scroll" title="Nenhuma missão" hint=(ifThen isGM "Nenhuma ordem do Corpo foi emitida ainda." "Quando o Corpo enviar uma ordem, ela aparece aqui.") addKind="missions" addLabel="Nova missão"}}
+          </div>
+        {{else}}
+        <div class="naj-split">
+          <section class="naj-list" aria-label="Missões">
+            <header class="naj-list-head">
+              <h2 class="naj-list-title"><i class="fa-solid fa-scroll" aria-hidden="true"></i> Missões</h2>
+              {{#if isGM}}<button type="button" class="naj-add" data-action="create" data-kind="missions"><i class="fa-solid fa-plus" aria-hidden="true"></i> Nova missão</button>{{/if}}
+            </header>
+            {{#if (or missions.active.length missions.done.length missions.failed.length)}}
+              <div class="naj-groups">
+                {{#if missions.active.length}}
+                  <h3 class="naj-group-title">Em andamento <span class="naj-count">{{missions.active.length}}</span></h3>
+                  <ul class="naj-rows">{{#each missions.active}}{{> najMissionRow}}{{/each}}</ul>
+                {{/if}}
+                {{#if missions.done.length}}
+                  <h3 class="naj-group-title">Concluídas <span class="naj-count">{{missions.done.length}}</span></h3>
+                  <ul class="naj-rows">{{#each missions.done}}{{> najMissionRow}}{{/each}}</ul>
+                {{/if}}
+                {{#if missions.failed.length}}
+                  <h3 class="naj-group-title">Fracassadas <span class="naj-count">{{missions.failed.length}}</span></h3>
+                  <ul class="naj-rows">{{#each missions.failed}}{{> najMissionRow}}{{/each}}</ul>
+                {{/if}}
+              </div>
+            {{else}}
+              {{> najEmpty icon="fa-scroll" title="Nenhuma ordem do Corpo por enquanto." hint=(ifThen isGM "Crie a primeira missão em Nova missão." "Quando o Mestre enviar uma ordem, ela aparece aqui.")}}
+            {{/if}}
+          </section>
+
+          <article class="naj-reader" aria-live="polite">
+            {{#if missions.selected}}
+              {{#with missions.selected}}
+                <div class="naj-sheet naj-mission is-{{status}}">
+                  <span class="naj-hanko{{#if stamp}} is-stamping{{/if}}" aria-hidden="true">{{#if (eq status "done")}}済{{else if (eq status "failed")}}敗{{else}}令{{/if}}</span>
+                  <header class="naj-sheet-head">
+                    <p class="naj-sheet-kicker">Ordem do Corpo de Exterminadores</p>
+                    <h2 class="naj-sheet-title">{{title}}</h2>
+                    <p class="naj-status naj-status-{{status}}">
+                      {{#if (eq status "done")}}<i class="fa-solid fa-circle-check" aria-hidden="true"></i> Concluída{{else if (eq status "failed")}}<i class="fa-solid fa-circle-xmark" aria-hidden="true"></i> Fracassada{{else}}<i class="fa-solid fa-hourglass-half" aria-hidden="true"></i> Em andamento{{/if}}
+                    </p>
+                    {{#if payout.survivors.length}}<p class="naj-paid-seal"><i class="fa-solid fa-coins" aria-hidden="true"></i> Paga</p>{{/if}}
+                    {{#if payout}}{{#unless payout.survivors.length}}<p class="naj-paid-seal naj-paid-seal-closed"><i class="fa-solid fa-flag-checkered" aria-hidden="true"></i> Encerrada sem pagamento</p>{{/unless}}{{/if}}
+                    {{#if @root.isGM}}{{#unless visible}}<p class="naj-sheet-flag"><i class="fa-solid fa-eye-slash" aria-hidden="true"></i> Só o Mestre vê esta missão</p>{{/unless}}{{/if}}
+                  </header>
+
+                  {{#if image}}<figure class="naj-sheet-figure naj-mission-figure"><img src="{{image}}" alt="{{title}}" loading="lazy"></figure>{{/if}}
+
+                  <div class="naj-progress">
+                    <span class="naj-progress-label" id="naj-progress-label">Progresso</span>
+                    <span class="naj-meter" role="progressbar" aria-labelledby="naj-progress-label" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{progress}}"><span style="--naj-pct:{{progress}}%"></span></span>
+                    <strong class="naj-progress-value">{{progress}}%</strong>
+                  </div>
+
+                  <dl class="naj-facts">
+                    {{#if giver}}<div><dt><i class="fa-solid fa-user-ninja" aria-hidden="true"></i> Quem ordena</dt><dd>{{giver}}</dd></div>{{/if}}
+                    {{#if objective}}<div><dt><i class="fa-solid fa-crosshairs" aria-hidden="true"></i> Objetivo</dt><dd>{{objective}}</dd></div>{{/if}}
+                    {{#if officialClass}}<div><dt><i class="fa-solid fa-medal" aria-hidden="true"></i> Classe Oficial</dt><dd>{{officialClass}} · Salário Base {{salaryBase}}</dd></div>{{/if}}
+                    {{#if rewardText}}<div><dt><i class="fa-solid fa-khanda" aria-hidden="true"></i> Recompensa</dt><dd>{{rewardText}}</dd></div>{{/if}}
+                  </dl>
+
+                  {{#if payout}}
+                    <section class="naj-payout" aria-label="Fechamento da missão">
+                      <h3 class="naj-group-title">Fechamento · {{timeSince payout.paidAt}}</h3>
+                      <p class="naj-payout-total"><strong>{{payout.perSurvivor}}</strong> Moedas de Honra por Caçador</p>
+                      <ul class="naj-breakdown">{{#each payout.breakdown}}<li><span>{{label}}</span> <strong>{{value}}</strong></li>{{/each}}</ul>
+                      <p class="naj-payout-people"><strong>Sobreviventes:</strong> {{#each payout.survivors}}{{name}}{{#unless @last}}, {{/unless}}{{/each}}</p>
+                      {{#if payout.deadNames.length}}<p class="naj-payout-people"><strong>Mortos (§17):</strong> {{#each payout.deadNames}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}. A parte deles pode ir para família, dependente, Casa de Glicínias, funeral, fundo do grupo ou vontade registrada, decidido pelo personagem ou pelo Mestre.</p>{{/if}}
+                    </section>
+                  {{/if}}
+
+                  {{#if @root.isGM}}{{#unless payout}}
+                    <section class="naj-payout naj-payout-preview" aria-label="Prévia da recompensa">
+                      <h3 class="naj-group-title">Prévia do cálculo</h3>
+                      <p class="naj-payout-total"><strong>{{rewardPreview.perSurvivor}}</strong> Moedas de Honra por Caçador <span class="naj-ink-muted">(sem ajustes; o Fechamento calcula o resto)</span></p>
+                      <ul class="naj-breakdown">{{#each rewardPreview.breakdown}}<li><span>{{label}}</span> <strong>{{value}}</strong></li>{{/each}}</ul>
+                    </section>
+                  {{/unless}}{{/if}}
+
+                  {{#if (or items.length nonMonetary.length)}}
+                    <section class="naj-reward-block" aria-label="Itens e bônus da recompensa">
+                      <h3 class="naj-group-title">Itens e bônus</h3>
+                      {{#if items.length}}
+                        <ul class="naj-item-list">
+                          {{#each items}}
+                            <li class="naj-item">{{#if img}}<img src="{{img}}" alt="" loading="lazy">{{else}}<i class="fa-solid fa-box-open" aria-hidden="true"></i>{{/if}}<span>{{name}} ×{{qty}}</span>{{#if @root.isGM}}{{#unless ../payout}}<button type="button" class="naj-tool naj-tool-danger" data-action="removeRewardItem" data-id="{{../id}}" data-index="{{@index}}" aria-label="Remover {{name}}"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>{{/unless}}{{/if}}</li>
+                          {{/each}}
+                        </ul>
+                      {{/if}}
+                      {{#if nonMonetary.length}}
+                        <ul class="naj-item-list">
+                          {{#each nonMonetary}}<li class="naj-item naj-item-nm"><i class="fa-solid fa-scroll" aria-hidden="true"></i><span>{{label}}{{#if note}} · {{note}}{{/if}}</span></li>{{/each}}
+                        </ul>
+                      {{/if}}
+                    </section>
+                  {{/if}}
+
+                  {{#if @root.isGM}}{{#unless payout}}
+                    <div class="naj-drop" data-drop-zone="items" data-id="{{id}}"><i class="fa-solid fa-hand-holding-box" aria-hidden="true"></i> Arraste um Item do mundo ou do compêndio para dar como item da recompensa.</div>
+                    <button type="button" class="naj-add" data-action="addRewardItem" data-id="{{id}}"><i class="fa-solid fa-box-open" aria-hidden="true"></i> Escolher item</button>
+                  {{/unless}}{{/if}}
+
+                  {{#if (or links.length @root.isGM)}}
+                    <section class="naj-links" aria-label="Links da missão">
+                      {{#if links.length}}
+                        <ul class="naj-link-list">
+                          {{#each links}}
+                            <li><a class="naj-link" href="{{url}}" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> {{label}}</a>{{#if @root.isGM}}<button type="button" class="naj-tool naj-tool-danger" data-action="removeLink" data-id="{{../id}}" data-index="{{@index}}" aria-label="Remover link {{label}}"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>{{/if}}</li>
+                          {{/each}}
+                        </ul>
+                      {{/if}}
+                    </section>
+                  {{/if}}
+
+                  {{#if (or paragraphs.length notes)}}
+                    <div class="naj-sheet-body">{{> najParagraphs paragraphs=paragraphs fallback=notes}}</div>
+                  {{/if}}
+                </div>
+                {{#if @root.isGM}}
+                  <div class="naj-gm-bar naj-gm-status" role="group" aria-label="Situação da missão">
+                    <button type="button" class="naj-tool {{#if (eq status "active")}}is-on{{/if}}" data-action="setStatus" data-status="active" data-kind="missions" data-id="{{id}}" aria-pressed="{{#if (eq status "active")}}true{{else}}false{{/if}}"><i class="fa-solid fa-hourglass-half" aria-hidden="true"></i> Em andamento</button>
+                    <button type="button" class="naj-tool {{#if (eq status "done")}}is-on{{/if}}" data-action="closeMission" data-status="done" data-kind="missions" data-id="{{id}}" aria-pressed="{{#if (eq status "done")}}true{{else}}false{{/if}}"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> {{#if payout}}Concluída (ver fechamento){{else}}Concluir e fechar{{/if}}</button>
+                    <button type="button" class="naj-tool {{#if (eq status "failed")}}is-on{{/if}}" data-action="closeMission" data-status="failed" data-kind="missions" data-id="{{id}}" aria-pressed="{{#if (eq status "failed")}}true{{else}}false{{/if}}"><i class="fa-solid fa-circle-xmark" aria-hidden="true"></i> {{#if payout}}Fracassada (ver fechamento){{else}}Fracassar e fechar{{/if}}</button>
+                  </div>
+                  <div class="naj-gm-bar naj-gm-media" role="group" aria-label="Imagem e links da missão">
+                    <button type="button" class="naj-tool" data-action="setMissionImage" data-id="{{id}}"><i class="fa-solid fa-image" aria-hidden="true"></i> Imagem</button>
+                    <button type="button" class="naj-tool" data-action="addLink" data-id="{{id}}"><i class="fa-solid fa-link" aria-hidden="true"></i> Adicionar link</button>
+                  </div>
+                {{/if}}
+                {{> najGmBar kind="missions" record=this}}
+              {{/with}}
+            {{else}}
+              {{> najEmpty icon="fa-scroll" title="Nenhuma missão aberta" hint="O relatório completo da missão escolhida abre aqui."}}
+            {{/if}}
+          </article>
+        </div>
+        {{/unless}}
+      {{/if}}
+
+      {{!-- ================= MAPA ================= --}}
+      {{#if (eq activeTab "map")}}
+        <div class="naj-map" data-filter="{{map.filter}}">
+          <aside class="naj-map-side" aria-label="Pontos do mapa">
+            <h2 class="naj-side-title">Pontos marcados <span class="naj-side-count">{{map.pins.length}}</span></h2>
+            {{#if map.pins.length}}
+              <ul class="naj-pin-list">
+                {{#each map.pins}}
+                  <li class="naj-pin-item" data-kind="{{kind}}">
+                    <button type="button" class="naj-row naj-pin-row naj-pin-{{kind}} {{#if (eq id @root.map.selectedPin.id)}}is-selected{{/if}} {{#unless visible}}is-hidden{{/unless}}" data-action="selectPin" data-id="{{id}}" {{#if (eq id @root.map.selectedPin.id)}}aria-current="true"{{/if}}>
+                      <span class="naj-pin-dot" aria-hidden="true"><i class="fa-solid {{#if (eq kind "local")}}fa-landmark{{else if (eq kind "exploration")}}fa-compass{{else}}fa-thumbtack{{/if}}"></i></span>
+                      <span class="naj-row-text"><span class="naj-row-title">{{label}}</span></span>
+                      {{> najVisibility}}
+                    </button>
+                  </li>
+                {{/each}}
+              </ul>
+            {{else}}
+              <p class="naj-side-empty">Nenhum ponto nesta camada.</p>
+            {{/if}}
+
+            {{#if map.selectedPin}}
+              {{#with map.selectedPin}}
+                <div class="naj-pin-card naj-pin-{{kind}}">
+                  <p class="naj-pin-card-kind">{{#if (eq kind "local")}}Local{{else if (eq kind "exploration")}}Exploração{{else}}Marcador{{/if}}</p>
+                  <h3 class="naj-pin-card-title">{{label}}</h3>
+                  {{#if (or paragraphs.length note)}}<div class="naj-pin-card-note">{{> najParagraphs paragraphs=paragraphs fallback=note}}</div>{{/if}}
+                  {{#if @root.isGM}}
+                    <div class="naj-gm-bar naj-gm-compact" role="group" aria-label="Ponto selecionado">
+                      <button type="button" class="naj-tool" data-action="editPin" data-id="{{id}}"><i class="fa-solid fa-pen" aria-hidden="true"></i> Editar</button>
+                      <button type="button" class="naj-tool naj-tool-danger" data-action="deletePin" data-id="{{id}}"><i class="fa-solid fa-trash-can" aria-hidden="true"></i> Apagar</button>
+                    </div>
+                  {{/if}}
+                </div>
+              {{/with}}
+            {{/if}}
+          </aside>
+
+          <section class="naj-map-main" aria-label="Mapa">
+            <div class="naj-subtabs" role="group" aria-label="Camadas do mapa">
+              <button type="button" class="naj-subtab {{#if (eq map.filter "all")}}is-on{{/if}}" data-action="mapFilter" data-filter="all" aria-pressed="{{#if (eq map.filter "all")}}true{{else}}false{{/if}}">Todos</button>
+              <button type="button" class="naj-subtab naj-pin-local {{#if (eq map.filter "local")}}is-on{{/if}}" data-action="mapFilter" data-filter="local" aria-pressed="{{#if (eq map.filter "local")}}true{{else}}false{{/if}}">Locais</button>
+              <button type="button" class="naj-subtab naj-pin-exploration {{#if (eq map.filter "exploration")}}is-on{{/if}}" data-action="mapFilter" data-filter="exploration" aria-pressed="{{#if (eq map.filter "exploration")}}true{{else}}false{{/if}}">Exploração</button>
+              <button type="button" class="naj-subtab naj-pin-pin {{#if (eq map.filter "pin")}}is-on{{/if}}" data-action="mapFilter" data-filter="pin" aria-pressed="{{#if (eq map.filter "pin")}}true{{else}}false{{/if}}">Marcadores</button>
+            </div>
+
+            <div class="naj-map-view">
+              {{#if map.image}}
+                <div class="naj-map-surface" {{#if isGM}}data-action="addPin" title="Alt + clique cria um ponto aqui"{{/if}}>
+                  <img class="naj-map-img" src="{{map.image}}" alt="Mapa da região" draggable="false">
+                  {{#each map.pins}}
+                    <button type="button" class="naj-pin naj-pin-{{kind}} {{#if (eq id @root.map.selectedPin.id)}}is-selected{{/if}} {{#unless visible}}is-hidden{{/unless}}" data-kind="{{kind}}" data-action="selectPin" data-id="{{id}}" style="left:{{left}};top:{{top}}" aria-label="{{label}}">
+                      <span class="naj-pin-head" aria-hidden="true"><i class="fa-solid {{#if (eq kind "local")}}fa-landmark{{else if (eq kind "exploration")}}fa-compass{{else}}fa-thumbtack{{/if}}"></i></span>
+                      <span class="naj-pin-label">{{label}}</span>
+                    </button>
+                  {{/each}}
+                </div>
+              {{else}}
+                {{> najEmpty icon="fa-map-location-dot" title="O mapa ainda está em branco." hint=(ifThen isGM "Escolha a imagem em Definir mapa." "O Mestre ainda não abriu o mapa da região.")}}
+              {{/if}}
+            </div>
+
+            <p class="naj-map-place">{{#if map.selectedPin}}{{map.selectedPin.label}}{{else}}Mapa da região{{/if}}</p>
+          </section>
+
+          {{#if isGM}}
+            <div class="naj-map-tools" role="group" aria-label="Ferramentas do mapa">
+              <button type="button" class="naj-maptool" data-action="setMapImage" title="Definir a imagem do mapa"><i class="fa-solid fa-image" aria-hidden="true"></i><span>Definir mapa</span></button>
+              {{#if map.image}}<p class="naj-map-hint"><kbd>Alt</kbd> + clique marca um ponto</p>{{/if}}
+            </div>
+          {{/if}}
+        </div>
+      {{/if}}
+
+      {{!-- ================= CRÔNICA / LORE ================= --}}
+      {{#if (eq activeTab "chronicle")}}
+        {{> najCodex data=chronicle kind="chronicle" label="Crônica" icon="fa-feather-pointed" emptyTitle="A crônica ainda não tem páginas." emptyHint=(ifThen isGM "Registre a primeira noite em Novo registro." "O Mestre escreve aqui o que já aconteceu.")}}
+      {{/if}}
+      {{#if (eq activeTab "lore")}}
+        {{> najCodex data=lore kind="lore" label="Lore" icon="fa-book-open" emptyTitle="Nenhum segredo revelado ainda." emptyHint=(ifThen isGM "Crie o primeiro texto em Novo registro." "O que o Corpo descobrir sobre o mundo fica aqui.")}}
+      {{/if}}
+
+      {{!-- ================= ONIS E NPCS (dossiês por facção) ================= --}}
+      {{#if (eq activeTab "bestiary")}}
+        {{#unless bestiary.groups.length}}
+          <div class="naj-page-empty">
+            {{> najEmpty icon="fa-book-skull" title="Nenhum rosto conhecido ainda." hint=(ifThen isGM "Crie uma facção e depois um dossiê em Novo dossiê." "Onis enfrentados e aliados encontrados aparecem aqui.") addKind="bestiary" addLabel="Novo dossiê"}}
+          </div>
+        {{else}}
+        <div class="naj-split naj-dossiers">
+          <section class="naj-list" aria-label="Onis e NPCs por facção">
+            <header class="naj-list-head">
+              <h2 class="naj-list-title"><i class="fa-solid fa-book-skull" aria-hidden="true"></i> Onis e NPCs</h2>
+              {{#if isGM}}
+                <span class="naj-head-tools">
+                  <button type="button" class="naj-add" data-action="factionCreate"><i class="fa-solid fa-flag" aria-hidden="true"></i> Nova facção</button>
+                  <button type="button" class="naj-add" data-action="create" data-kind="bestiary"><i class="fa-solid fa-plus" aria-hidden="true"></i> Novo dossiê</button>
+                </span>
+              {{/if}}
+            </header>
+            <div class="naj-groups naj-faction-groups">
+              {{#each bestiary.groups}}
+                <section class="naj-faction {{#if virtual}}is-virtual{{/if}} {{#unless visible}}is-hidden{{/unless}}" style="--naj-faction:{{#if color}}{{color}}{{else}}#8c7a70{{/if}}" data-faction-id="{{id}}">
+                  <header class="naj-faction-head">
+                    {{#if kanji}}<span class="naj-faction-kanji" aria-hidden="true">{{kanji}}</span>{{/if}}
+                    <h3 class="naj-faction-name">{{name}} <span class="naj-count">{{count}}</span></h3>
+                    {{#unless visible}}{{#if @root.isGM}}<span class="naj-hidden-tag"><i class="fa-solid fa-eye-slash" aria-hidden="true"></i><span class="naj-sr">Facção oculta</span></span>{{/if}}{{/unless}}
+                    {{#unless virtual}}{{#if @root.isGM}}
+                      <span class="naj-faction-tools" role="group" aria-label="Ferramentas da facção {{name}}">
+                        <button type="button" class="naj-tool naj-tool-icon" data-action="factionMove" data-id="{{id}}" data-dir="up" aria-label="Subir facção {{name}}" title="Subir"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+                        <button type="button" class="naj-tool naj-tool-icon" data-action="factionMove" data-id="{{id}}" data-dir="down" aria-label="Descer facção {{name}}" title="Descer"><i class="fa-solid fa-arrow-down" aria-hidden="true"></i></button>
+                        <button type="button" class="naj-tool naj-tool-icon" data-action="factionToggle" data-id="{{id}}" aria-pressed="{{#if visible}}true{{else}}false{{/if}}" aria-label="Mostrar ou ocultar {{name}}" title="{{#if visible}}Visível aos jogadores{{else}}Oculta dos jogadores{{/if}}"><i class="fa-solid {{#if visible}}fa-eye{{else}}fa-eye-slash{{/if}}" aria-hidden="true"></i></button>
+                        <button type="button" class="naj-tool naj-tool-icon" data-action="factionEdit" data-id="{{id}}" aria-label="Editar facção {{name}}" title="Editar"><i class="fa-solid fa-pen" aria-hidden="true"></i></button>
+                        <button type="button" class="naj-tool naj-tool-icon naj-tool-danger" data-action="factionDelete" data-id="{{id}}" aria-label="Apagar facção {{name}}" title="Apagar"><i class="fa-solid fa-trash-can" aria-hidden="true"></i></button>
+                      </span>
+                    {{/if}}{{/unless}}
+                  </header>
+                  {{#if entries.length}}
+                    <ul class="naj-rows">
+                      {{#each entries}}
+                        <li>
+                          <button type="button" class="naj-row naj-dossier-row {{#if (eq id @root.bestiary.selected.id)}}is-selected{{/if}} {{#unless visible}}is-hidden{{/unless}}" data-action="select" data-kind="bestiary" data-id="{{id}}" {{#if (eq id @root.bestiary.selected.id)}}aria-current="true"{{/if}}>
+                            {{#if image}}<img class="naj-row-thumb" src="{{image}}" alt="" loading="lazy">{{else}}<span class="naj-row-thumb naj-row-thumb-empty" aria-hidden="true"><i class="fa-solid fa-book-skull"></i></span>{{/if}}
+                            <span class="naj-row-text">
+                              <span class="naj-row-title">{{title}}</span>
+                              {{#if rank}}<span class="naj-row-sub">{{rank}}</span>{{/if}}
+                            </span>
+                            <span class="naj-dossier-stamp naj-stamp-{{status}}" aria-hidden="true">{{stamp}}</span>
+                            {{> najVisibility}}
+                          </button>
+                        </li>
+                      {{/each}}
+                    </ul>
+                  {{else}}
+                    <p class="naj-side-empty">Nenhum dossiê nesta facção.</p>
+                  {{/if}}
+                </section>
+              {{/each}}
+            </div>
+          </section>
+
+          <article class="naj-reader" aria-live="polite">
+            {{#if bestiary.selected}}
+              {{#with bestiary.selected}}
+                <div class="naj-sheet naj-dossier">
+                  <header class="naj-sheet-head naj-dossier-head">
+                    <span class="naj-dossier-stamp naj-stamp-{{status}}" aria-hidden="true">{{stamp}}</span>
+                    <p class="naj-sheet-kicker">Dossiê · {{statusLabel}}</p>
+                    <h2 class="naj-sheet-title">{{title}}</h2>
+                    {{#if alias}}<p class="naj-sheet-sub">“{{alias}}”</p>{{/if}}
+                    {{#if @root.isGM}}{{#unless visible}}<p class="naj-sheet-flag"><i class="fa-solid fa-eye-slash" aria-hidden="true"></i> Só o Mestre vê este dossiê</p>{{/unless}}{{/if}}
+                  </header>
+                  <div class="naj-dossier-grid">
+                    <figure class="naj-dossier-portrait">{{#if image}}<img src="{{image}}" alt="{{title}}" loading="lazy">{{else}}<span class="naj-dossier-noimg" aria-hidden="true"><i class="fa-solid fa-user-ninja"></i></span>{{/if}}</figure>
+                    <div class="naj-dossier-fields">
+                      <dl class="naj-facts">
+                        <div><dt>Situação</dt><dd>{{statusLabel}}</dd></div>
+                        {{#if rank}}<div><dt>Patamar</dt><dd>{{rank}}</dd></div>{{/if}}
+                        {{#if threat}}<div><dt>Ameaça</dt><dd>{{threat}}</dd></div>{{/if}}
+                        {{#if lastSeen}}<div><dt>Último avistamento</dt><dd>{{lastSeen}}</dd></div>{{/if}}
+                      </dl>
+                      {{#if traits.length}}
+                        <ul class="naj-traits" aria-label="Traços">{{#each traits}}<li>{{this}}</li>{{/each}}</ul>
+                      {{/if}}
+                    </div>
+                  </div>
+                  <div class="naj-sheet-body">{{> najParagraphs paragraphs=paragraphs fallback=text}}</div>
+                  {{#if hasActor}}
+                    <div class="naj-dossier-actions">
+                      <button type="button" class="naj-add" data-action="openActor" data-id="{{id}}"><i class="fa-solid fa-id-card" aria-hidden="true"></i> Abrir ficha</button>
+                    </div>
+                  {{/if}}
+                  {{#if @root.isGM}}
+                    <div class="naj-drop naj-drop-actor" data-drop-zone="actor" data-id="{{id}}"><i class="fa-solid fa-id-card" aria-hidden="true"></i> {{#if hasActor}}Ficha ligada. Arraste outra para trocar.{{else}}Arraste a ficha do Oni ou NPC aqui para ligar.{{/if}}</div>
+                    <button type="button" class="naj-add" data-action="linkActor" data-id="{{id}}"><i class="fa-solid fa-link" aria-hidden="true"></i> Escolher ficha</button>
+                  {{/if}}
+                </div>
+                {{#if @root.isGM}}{{#if hasActor}}
+                  <div class="naj-gm-bar naj-gm-compact" role="group" aria-label="Ficha ligada"><button type="button" class="naj-tool" data-action="unlinkActor" data-id="{{id}}"><i class="fa-solid fa-link-slash" aria-hidden="true"></i> Desligar ficha</button></div>
+                {{/if}}{{/if}}
+                {{> najGmBar kind="bestiary" record=this}}
+              {{/with}}
+            {{else}}
+              {{> najEmpty icon="fa-book-skull" title="Nenhum dossiê aberto" hint="Escolha um na lista de facções."}}
+            {{/if}}
+          </article>
+        </div>
+        {{/unless}}
+      {{/if}}
+
+      {{!-- ================= ANOTAÇÕES ================= --}}
+      {{#if (eq activeTab "notes")}}
+        {{#unless notes.entries.length}}
+          <div class="naj-page-empty">
+            {{#> najEmpty icon="fa-feather" title="Caderno em branco" hint="Só você vê o que escrever aqui."}}<button type="button" class="naj-add" data-action="noteCreate"><i class="fa-solid fa-plus" aria-hidden="true"></i> Nova anotação</button>{{/najEmpty}}
+          </div>
+        {{else}}
+        <div class="naj-split">
+          <section class="naj-list" aria-label="Minhas anotações">
+            <header class="naj-list-head">
+              <h2 class="naj-list-title"><i class="fa-solid fa-pen" aria-hidden="true"></i> Minhas anotações</h2>
+              <button type="button" class="naj-add" data-action="noteCreate"><i class="fa-solid fa-plus" aria-hidden="true"></i> Nova anotação</button>
+            </header>
+            {{#if notes.entries.length}}
+              <ul class="naj-rows">
+                {{#each notes.entries}}
+                  <li>
+                    <button type="button" class="naj-row {{#if (eq id @root.notes.selected.id)}}is-selected{{/if}}" data-action="select" data-kind="notes" data-id="{{id}}" {{#if (eq id @root.notes.selected.id)}}aria-current="true"{{/if}}>
+                      <span class="naj-row-text">
+                        <span class="naj-row-title">{{#if title}}{{title}}{{else}}Sem título{{/if}}</span>
+                        {{#if updated}}<span class="naj-row-sub">{{timeSince updated}}</span>{{/if}}
+                      </span>
+                    </button>
+                  </li>
+                {{/each}}
+              </ul>
+            {{else}}
+              {{> najEmpty icon="fa-pen" title="Caderno em branco." hint="Só você vê o que escrever aqui."}}
+            {{/if}}
+          </section>
+
+          <article class="naj-reader" aria-live="polite">
+            {{#if notes.selected}}
+              {{#with notes.selected}}
+                <div class="naj-sheet naj-note">
+                  <header class="naj-sheet-head">
+                    <p class="naj-sheet-kicker">Anotação pessoal</p>
+                    <h2 class="naj-sheet-title">{{#if title}}{{title}}{{else}}Sem título{{/if}}</h2>
+                    {{#if updated}}<p class="naj-sheet-sub">Atualizada {{timeSince updated}}</p>{{/if}}
+                  </header>
+                  <div class="naj-sheet-body">{{> najParagraphs paragraphs=paragraphs fallback=text}}</div>
+                </div>
+                <div class="naj-gm-bar naj-owner-bar" role="group" aria-label="Anotação">
+                  <button type="button" class="naj-tool" data-action="noteEdit" data-id="{{id}}"><i class="fa-solid fa-pen" aria-hidden="true"></i> Editar</button>
+                  <button type="button" class="naj-tool naj-tool-danger" data-action="noteDelete" data-id="{{id}}"><i class="fa-solid fa-trash-can" aria-hidden="true"></i> Apagar</button>
+                </div>
+              {{/with}}
+            {{else}}
+              {{> najEmpty icon="fa-pen" title="Nenhuma anotação aberta" hint="Escolha uma na lista ou comece outra em Nova anotação."}}
+            {{/if}}
+          </article>
+        </div>
+        {{/unless}}
+      {{/if}}
+
+      {{!-- ================= SISTEMA ================= --}}
+      {{#if (eq activeTab "system")}}
+        <div class="naj-system">
+          <section class="naj-sys-card">
+            <h2 class="naj-list-title"><i class="fa-solid fa-keyboard" aria-hidden="true"></i> Atalhos</h2>
+            {{#if system.shortcuts.length}}
+              <dl class="naj-keys">
+                {{#each system.shortcuts}}<div><dt><kbd>{{key}}</kbd></dt><dd>{{label}}</dd></div>{{/each}}
+              </dl>
+            {{else}}
+              <p class="naj-side-empty">Nenhum atalho registrado.</p>
+            {{/if}}
+          </section>
+
+          <section class="naj-sys-card naj-sys-ref" aria-label="Referência do sistema">
+            <h2 class="naj-list-title"><i class="fa-solid fa-scroll" aria-hidden="true"></i> Referência do sistema</h2>
+            <p class="naj-sys-text">Lido do código do sistema, só para consulta. Versão <strong>{{system.reference.version}}</strong>.</p>
+
+            <h3 class="naj-group-title">Classes de missão (Guia §1)</h3>
+            <table class="naj-ref-table">
+              <thead><tr><th>Classe</th><th>Perigo</th><th>Salário Base</th></tr></thead>
+              <tbody>{{#each system.reference.classes}}<tr><td>{{label}}</td><td>{{danger}}</td><td>{{base}}</td></tr>{{/each}}</tbody>
+            </table>
+
+            <h3 class="naj-group-title">Moedas de Honra</h3>
+            <p class="naj-sys-text">Total do grupo: <strong>{{system.reference.honor.total}}</strong></p>
+            {{#if system.reference.honor.byActor.length}}
+              <ul class="naj-honor-list">{{#each system.reference.honor.byActor}}<li><span>{{name}}</span> <strong>{{coins}}</strong></li>{{/each}}</ul>
+            {{/if}}
+
+            <h3 class="naj-group-title">Patentes por nível</h3>
+            <ul class="naj-ref-list">{{#each system.reference.patentes}}<li><span>Nível {{from}}{{#unless (eq from to)}}–{{to}}{{/unless}}</span> {{label}}</li>{{/each}}</ul>
+
+            <h3 class="naj-group-title">Ranks de Oni por nível</h3>
+            <ul class="naj-ref-list">{{#each system.reference.oniRanks}}<li><span>Nível {{from}}{{#unless (eq from to)}}–{{to}}{{/unless}}</span> {{label}}</li>{{/each}}</ul>
+          </section>
+
+          {{#if isGM}}{{#if system.showErrorLog}}
+            <section class="naj-sys-card naj-sys-gm">
+              <h2 class="naj-list-title"><i class="fa-solid fa-bug" aria-hidden="true"></i> Registro de Erros</h2>
+              <p class="naj-sys-text">Falhas do sistema capturadas nesta sessão, para mandar ao desenvolvedor.</p>
+              <button type="button" class="naj-add" data-action="openErrorLog"><i class="fa-solid fa-bug" aria-hidden="true"></i> Abrir Registro de Erros</button>
+            </section>
+          {{/if}}{{/if}}
+        </div>
+      {{/if}}
+
+    </main>
+  </div>
+</div>

@@ -3,26 +3,26 @@
     "type": "system",
     "title": "Night Assassins",
     "description": "Sistema nativo de Night Assassins para Foundry VTT v14: ficha Slayer, criação e progressão, Respirações, armas, inventário e combate automatizado. Em desenvolvimento.",
-    "version": "0.0.4",
+    "version": "0.1.0",
     "media": [
         {
             "type": "setup",
-            "url": "systems/night-assassins/assets/media/cover-placeholder-16x9.png",
-            "thumbnail": "systems/night-assassins/assets/media/cover-placeholder-16x9.png"
+            "url": "systems/night-assassins/assets/media/cover-night-assassins-16x9.png",
+            "thumbnail": "systems/night-assassins/assets/media/cover-night-assassins-16x9.png"
         },
         {
             "type": "cover",
-            "url": "systems/night-assassins/assets/media/cover-placeholder-2x1.png",
+            "url": "systems/night-assassins/assets/media/cover-night-assassins-2x1.png",
             "caption": "Night Assassins"
         }
     ],
     "compatibility": {
         "minimum": "14",
-        "verified": "14.367"
+        "verified": "14.999"
     },
     "authors": [{ "name": "SoftMissT", "url": "https://github.com/SoftMissT" }],
     "esmodules": ["module/night-assassins.mjs"],
-    "styles": ["styles/night-assassins.css"],
+    "styles": ["styles/night-assassins.css", "styles/oni-sheet.css", "styles/journal-hud.css"],
     "languages": [{ "lang": "pt-BR", "name": "Português (Brasil)", "path": "lang/pt-BR.json" }],
     "packs": [
         {
@@ -32,16 +32,24 @@
             "system": "night-assassins",
             "path": "packs/armas-cacador",
             "ownership": { "PLAYER": "OBSERVER", "TRUSTED": "OBSERVER", "ASSISTANT": "OWNER" }
+        },
+        {
+            "name": "macros-sistema",
+            "label": "Macros do Sistema",
+            "type": "Macro",
+            "system": "night-assassins",
+            "path": "packs/macros-sistema",
+            "ownership": { "PLAYER": "NONE", "ASSISTANT": "OWNER" }
         }
     ],
     "documentTypes": {
-        "Actor": { "slayer": {} },
+        "Actor": { "slayer": {}, "oni": {} },
         "Item": {
             "weapon": { "htmlFields": ["description"] },
             "gear": { "htmlFields": ["description"] }
         }
     },
-    "socket": false,
+    "socket": true,
     "relationships": { "requires": [{ "id": "dice-so-nice", "type": "module" }] },
     "url": "https://github.com/SoftMissT/night-assassins-system",
     "manifest": "https://github.com/SoftMissT/night-assassins-system/releases/latest/download/system.json",

@@ -1,0 +1,22 @@
+{{!-- Faixa única de atributos. Sem asInput: cada atributo é um botão de teste (Caçador).
+      Com asInput=true (Oni): cada atributo é um campo numérico, `editable` controla só o campo (estrutura travada),
+      e um botão de teste fica ao lado, sempre ativo. --}}
+<div class="nas-attrs" role="group" aria-label="Atributos">
+  {{#each attributes}}
+  {{#if ../asInput}}
+  <div class="nas-attr-cell">
+    <label class="nas-attr" style="--nas-accent:{{color}}" data-tooltip="{{full}}">
+      <span class="nas-attr-name">{{name}}</span>
+      <input class="nas-attr-value" type="number" min="0" max="12" name="system.attributes.{{id}}" value="{{value}}" aria-label="{{full}}" {{#unless ../editable}}disabled{{/unless}}>
+    </label>
+    <button type="button" class="nas-attr-roll" data-action="attribute" data-attribute="{{id}}" aria-label="Testar {{full}}: {{total}}" data-tooltip="Testar {{full}} ({{total}})"><i class="fa-solid fa-dice-d20" aria-hidden="true"></i></button>
+  </div>
+  {{else}}
+  <button type="button" class="nas-attr" style="--nas-accent:{{color}}" data-action="attribute" data-attribute="{{id}}" aria-label="Testar {{full}}: {{total}}" data-tooltip="Testar {{full}} ({{sources}})">
+    <span class="nas-attr-name">{{name}}</span>
+    <strong class="nas-attr-value">{{total}}</strong>
+    <i class="fa-solid fa-dice-d20 nas-attr-die" aria-hidden="true"></i>
+  </button>
+  {{/if}}
+  {{/each}}
+</div>

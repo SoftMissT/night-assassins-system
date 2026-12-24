@@ -7,31 +7,39 @@ import { ATTRIBUTE_IDS, GIFTS, ORIGINS } from './progression.mjs';
 /** Method A (§1.2): each value used exactly once. */
 export const STANDARD_POOL = Object.freeze([4, 3, 2, 2, 1, 1, 1]);
 export const MAX_POOL_ATTEMPTS = 3;
-export const CREATION_CATALOG_VERSION = 2;
-export const GIFT_CHOICE_FACE = 98;
-export const GIFT_CHOICE_IDS = Object.freeze(['vanilla_marechi', 'vanilla_transformacao_demoniaca']);
+/**
+ * Catalog written by the creation wizard in `system.creation.catalogVersion`.
+ * 1 (schema default) = v0.0.3, homebrew Origins on 1d12. 2 = v0.0.4, combined homebrew + vanilla table on 1d22.
+ * 3 = homebrew only, Origins on 1d12 again.
+ */
+export const CREATION_CATALOG_VERSION = 3;
+export const D22_CATALOG_VERSION = 2;
 
-/** 1d100 result → Gift id. Face 98 requires a separate choice. */
+/** Die the Origin was rolled on, by the catalog version stored at creation (only version 2 used the d22). */
+export function originDie(catalogVersion) {
+    return Number(catalogVersion) === D22_CATALOG_VERSION ? 'd22' : 'd12';
+}
+
+/** 1d100 result → Gift id (Habilidades Especiais table). */
 export function giftFromD100(n) {
     const v = Number(n);
     if (!Number.isInteger(v)) return null;
-    return Object.entries(GIFTS).find(([, gift]) => {
-        const [min, max = min] = gift.roll ?? [];
-        return v >= min && v <= max;
-    })?.[0] ?? null;
+    return (
+        Object.entries(GIFTS).find(([, gift]) => {
+            const [min, max = min] = gift.roll ?? [];
+            return v >= min && v <= max;
+        })?.[0] ?? null
+    );
 }
 /** How many d100 to roll for the Gift (§4.1): 3 for Descendente Perdido or "sangue antigo", else 2. Keep the highest. */
 export function giftRollCount(originId, ancientBlood = false) {
     return originId === 'origem_descendente_perdido' || ancientBlood ? 3 : 2;
 }
-/** 1d22 result → Origin id. The authorial entries retain faces 1–12. */
-export function originFromD22(n) {
+/** 1d12 result → Origin id (one face per Origin, "Chance de Rolagem" in Origens.md). */
+export function originFromD12(n) {
     const v = Number(n);
     if (!Number.isInteger(v)) return null;
-    return Object.entries(ORIGINS).find(([, origin]) => {
-        const [min, max = min] = origin.roll ?? [origin.d12];
-        return v >= min && v <= max;
-    })?.[0] ?? null;
+    return Object.entries(ORIGINS).find(([, origin]) => origin.d12 === v)?.[0] ?? null;
 }
 /**
  * Method B (§1.2): which choices exist after attempt N of 7d4.
@@ -110,9 +118,8 @@ export function assignPool(pool, slots) {
         duplicated,
     };
 }
-/** Gift display label for a d100 result, e.g. "87 → Tsuyoi (O Inabalável)". */
+/** Gift display label for a d100 result, e.g. "87 → Tsuyoi". */
 export function giftLabel(n) {
-    if (Number(n) === GIFT_CHOICE_FACE) return `${n} → escolha Marechi ou Transformação Demoníaca (vanilla)`;
     const id = giftFromD100(n);
     return id ? `${n} → ${GIFTS[id].name}` : String(n);
 }

@@ -1,0 +1,13 @@
+{
+  "_id": "naRegistroErros1",
+  "_key": "!macros!naRegistroErros1",
+  "name": "Registro de Erros",
+  "type": "script",
+  "scope": "global",
+  "img": "icons/svg/hazard.svg",
+  "command": "if (!game.nightAssassins?.errorLog) {\n    ui.notifications.warn('Registro de Erros indisponível: o sistema Night Assassins não carregou o registrador.');\n    return;\n}\nconst log = game.nightAssassins.errorLog;\nconst { DialogV2 } = foundry.applications.api;\nconst title = 'Registro de Erros';\n\nconst action = await DialogV2.wait({\n    window: { title },\n    content: '<p>O que deseja fazer com o registro de erros do sistema?</p>',\n    buttons: [\n        { action: 'open', label: 'Abrir', icon: 'fa-solid fa-book-open', default: true },\n        { action: 'export', label: 'Exportar', icon: 'fa-solid fa-file-export' },\n        { action: 'clear', label: 'Limpar', icon: 'fa-solid fa-trash' }\n    ],\n    rejectClose: false\n});\n\nif (action === 'open') {\n    if (!log.open()) ui.notifications.info('Nenhum erro registrado até agora.');\n} else if (action === 'export') {\n    foundry.utils.saveDataToFile(log.exportJson(), 'application/json', 'night-assassins-erros.json');\n} else if (action === 'clear') {\n    const confirmed = await DialogV2.confirm({\n        window: { title },\n        content: '<p>Apagar todos os erros registrados? Esta ação não pode ser desfeita.</p>',\n        yes: { label: 'Sim, limpar' },\n        no: { label: 'Cancelar' },\n        rejectClose: false\n    });\n    if (confirmed === true) await log.clear();\n}\n",
+  "folder": null,
+  "sort": 0,
+  "ownership": { "default": 0 },
+  "flags": {}
+}

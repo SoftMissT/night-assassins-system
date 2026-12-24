@@ -1,11 +1,14 @@
 {
-  "name": "night-assassins-system",
-  "version": "0.0.4",
-  "type": "module",
-  "private": true,
-  "engines": { "node": ">=20" },
-  "scripts": {
-    "test": "node --test tests/*.test.mjs",
-    "build:weapon-pack": "node tools/build-weapon-pack-sources.mjs && npx --yes @foundryvtt/foundryvtt-cli@3.0.4 package pack --type System --id night-assassins --compendiumName armas-cacador --inputDirectory build/compendium/armas-cacador --outputDirectory packs"
-  }
+    "name": "night-assassins-system",
+    "version": "0.1.0",
+    "type": "module",
+    "private": true,
+    "engines": {
+        "node": ">=20"
+    },
+    "scripts": {
+        "test": "node --test tests/*.test.mjs",
+        "build:weapon-pack": "node tools/build-weapon-pack-sources.mjs && npx --yes @foundryvtt/foundryvtt-cli@3.0.4 package pack --type System --id night-assassins --compendiumName armas-cacador --inputDirectory build/compendium/armas-cacador --outputDirectory packs",
+        "build:macro-pack": "npx --yes @foundryvtt/foundryvtt-cli@3.0.4 package pack --type System --id night-assassins --compendiumName macros-sistema --inputDirectory src-packs/macros-sistema --outputDirectory packs"
+    }
 }

@@ -1,0 +1,74 @@
+<form class="breath-form" autocomplete="off">
+  <header class="breath-head">
+    <label>Nome da Respiração
+      <input type="text" name="name" value="{{breathingName}}" placeholder="Ex.: Respiração da Maré de Sangue" autofocus>
+    </label>
+    <label>Descrição
+      <input type="text" name="description" value="{{breathingDescription}}" placeholder="Conceito, origem e estilo de luta">
+    </label>
+  </header>
+
+  <div class="breath-forms">
+    {{#each forms}}
+      <fieldset class="breath-form-card">
+        <legend>
+          <span>Forma {{number}}</span>
+          <button type="button" class="breath-remove" data-action="removeForm" data-index="{{index}}" aria-label="Remover Forma {{number}}">×</button>
+        </legend>
+
+        <div class="breath-grid">
+          <label>Nome
+            <input type="text" name="forms.{{index}}.name" value="{{name}}" placeholder="Primeira Forma">
+          </label>
+          <label>Nome japonês
+            <input type="text" name="forms.{{index}}.nameJp" value="{{nameJp}}" placeholder="Ichi no Kata">
+          </label>
+          <label>Nível mínimo de Respiração
+            <input type="number" name="forms.{{index}}.requiredBreathingLevel" min="1" max="10" value="{{requiredBreathingLevel}}">
+          </label>
+          <label>Ação
+            <select name="forms.{{index}}.actionId">
+              {{#each actionOptions}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
+            </select>
+          </label>
+          <label>Tipo de dano base
+            <input type="text" name="forms.{{index}}.baseDamageType" value="{{baseDamageType}}" placeholder="cortante, perfurante">
+          </label>
+        </div>
+
+        <div class="breath-text">
+          <label>Descrição da Forma
+            <textarea name="forms.{{index}}.description" rows="2" placeholder="O que a Forma faz e como aparece.">{{description}}</textarea>
+          </label>
+          <label>Requisito
+            <textarea name="forms.{{index}}.requirement" rows="2" placeholder="Condição, consumo ou limite.">{{requirement}}</textarea>
+          </label>
+        </div>
+
+        <table class="breath-levels">
+          <thead><tr><th>Nível</th><th>PDR</th><th>Dano</th><th>Efeito</th><th>Status</th></tr></thead>
+          <tbody>
+            {{#each levels}}
+              <tr>
+                <td>{{level}}</td>
+                <td><input type="number" name="forms.{{../index}}.levels.{{index}}.cost" min="0" value="{{cost}}" aria-label="Custo em PDR no nível {{level}}"></td>
+                <td><input type="text" name="forms.{{../index}}.levels.{{index}}.damage" value="{{damage}}" placeholder="2d6 + @dex" aria-label="Dano no nível {{level}}"></td>
+                <td><input type="text" name="forms.{{../index}}.levels.{{index}}.effect" value="{{effect}}" placeholder="Efeito no nível {{level}}" aria-label="Efeito no nível {{level}}"></td>
+                <td><input type="text" name="forms.{{../index}}.levels.{{index}}.status" value="{{status}}" placeholder="Status" aria-label="Status no nível {{level}}"></td>
+              </tr>
+            {{/each}}
+          </tbody>
+        </table>
+      </fieldset>
+    {{/each}}
+  </div>
+
+  <div class="breath-add-row">
+    <button type="button" class="breath-add" data-action="addForm"><i class="fa-solid fa-plus" aria-hidden="true"></i> Adicionar Forma</button>
+  </div>
+
+  <footer class="breath-footer">
+    <button type="button" class="breath-cancel" data-action="cancel">Cancelar</button>
+    <button type="submit" class="breath-save"><i class="fa-solid fa-wind" aria-hidden="true"></i> Salvar Respiração</button>
+  </footer>
+</form>

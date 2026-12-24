@@ -27,3 +27,6 @@ jobs:
 
       - name: Build weapon compendium
         run: npm run build:weapon-pack
+
+      - name: Build macro compendium
+        run: npm run build:macro-pack

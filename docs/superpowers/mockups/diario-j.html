@@ -1,0 +1,2240 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diário J — prévia estática (Night Assassins)</title>
+<!-- Prévia do overlay de tela cheia. Gerado a partir do template real (templates/apps/journal-hud/journal-hud.hbs) + buildContext de module/core/journal-data.mjs, com dados de exemplo. -->
+<!-- Font Awesome: a cópia local do Foundry instalado (licença comercial, só referenciada; não está no repositório). -->
+<link rel="stylesheet" href="file:///D:/Foundry%20vtt%20app%20data/Foundry%20Virtual%20Tabletop/resources/app/public/fonts/fontawesome/css/all.min.css">
+<link rel="stylesheet" href="../../../styles/journal-hud.css">
+<style>
+  html,body{margin:0;height:100%;overflow:hidden;background:#222;font-family:'Trebuchet MS',system-ui,sans-serif;color:#e8dcc8}
+  .pv-bar{position:fixed;right:12px;bottom:12px;z-index:10;display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px 10px;font-size:12px;background:rgba(0,0,0,.82);border:1px solid #5a4636;border-radius:6px}
+  .pv-bar button{background:#241a1b;color:#e8dcc8;border:1px solid #5a4636;border-radius:5px;padding:5px 10px;cursor:pointer}
+  .pv-bar button[aria-pressed=true]{border-color:#d9a25a;color:#f2d39e}
+  .naj-window{position:fixed;left:0;top:0;width:100vw;height:100vh}
+</style></head><body>
+<div class="pv-bar" role="toolbar" aria-label="Controles da prévia">
+  <span>Papel:</span><button data-pv="role" data-v="gm" aria-pressed="true">Mestre</button><button data-pv="role" data-v="player" aria-pressed="false">Jogador</button>
+  <span>Dados:</span><button data-pv="set" data-v="full" aria-pressed="true">Exemplo</button><button data-pv="set" data-v="empty" aria-pressed="false">Vazio</button>
+  <span>Tela:</span><button data-pv="size" data-v="full" aria-pressed="true">Cheia</button><button data-pv="size" data-v="1024x640" aria-pressed="false">1024×640</button><button data-pv="size" data-v="760x700" aria-pressed="false">760×700</button>
+</div>
+<div class="naj-window" id="night-assassins-journal"></div>
+<template id="v-gm-full-missions">
+
+
+
+
+
+<div class="naj-app" data-tab-active="missions">
+  <div class="naj-backdrop" aria-hidden="true"></div>
+  <div class="naj-frame">
+    <header class="naj-top">
+      <div class="naj-brand" title="Diário do Caçador · Kaito Enma">
+        <span class="naj-brand-seal" aria-hidden="true"><i class="fa-solid fa-torii-gate"></i></span>
+        <h1 class="naj-brand-title">Night Assassins<span class="naj-brand-sub">Diário de Kaito Enma</span></h1>
+      </div>
+
+      <nav class="naj-tabs tabs" aria-label="Seções do diário">
+          <button type="button" class="naj-tab active" data-action="tab" data-tab="missions" data-group="journal" aria-current="page">
+            <span>MISSÕES</span>
+          </button>
+          <button type="button" class="naj-tab " data-action="tab" data-tab="map" data-group="journal" >
+            <span>MAPA</span>
+          </button>
+          <button type="button" class="naj-tab " data-action="tab" data-tab="chronicle" data-group="journal" >
+            <span>CRÔNICA</span>
+          </button>
+          <button type="button" class="naj-tab " data-action="tab" data-tab="lore" data-group="journal" >
+            <span>LORE</span>
+          </button>
+          <button type="button" class="naj-tab " data-action="tab" data-tab="bestiary" data-group="journal" >
+            <span>ONIS E NPCs</span>
+          </button>
+          <button type="button" class="naj-tab " data-action="tab" data-tab="notes" data-group="journal" >
+            <span>ANOTAÇÕES</span>
+          </button>
+          <button type="button" class="naj-tab " data-action="tab" data-tab="system" data-group="journal" >
+            <span>SISTEMA</span>
+          </button>
+      </nav>
+
+      <button type="button" class="naj-close" data-action="close" aria-label="Fechar diário (Esc ou J)" title="Fechar (Esc ou J)"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+    </header>
+
+    <main class="naj-body">
+
+        <div class="naj-split">
+          <section class="naj-list" aria-label="Missões">
+            <header class="naj-list-head">
+              <h2 class="naj-list-title"><i class="fa-solid fa-scroll" aria-hidden="true"></i> Missões</h2>
+              <button type="button" class="naj-add" data-action="create" data-kind="missions"><i class="fa-solid fa-plus" aria-hidden="true"></i> Nova missão</button>
+            </header>
+              <div class="naj-groups">
+                  <h3 class="naj-group-title">Em andamento <span class="naj-count">2</span></h3>
+                  <ul class="naj-rows">  <li>
+    <button type="button" class="naj-row naj-mission-row is-active is-selected " data-action="select" data-kind="missions" data-id="m1" aria-current="true">
+      <span class="naj-row-text">
+        <span class="naj-row-title">Os sinos que tocam à meia-noite</span>
+        <span class="naj-row-sub">Corvo Kasugai do Pilar da Névoa</span>
+      </span>
+        <span class="naj-meter naj-meter-mini" aria-hidden="true"><span style="--naj-pct:60%"></span></span>
+        <span class="naj-row-pct">60%</span>
+        
+    </button>
+  </li>
+  <li>
+    <button type="button" class="naj-row naj-mission-row is-active  is-hidden" data-action="select" data-kind="missions" data-id="m3" >
+      <span class="naj-row-text">
+        <span class="naj-row-title">Rastro de sangue no rio Sumida</span>
+        <span class="naj-row-sub">Mestre</span>
+      </span>
+        <span class="naj-meter naj-meter-mini" aria-hidden="true"><span style="--naj-pct:10%"></span></span>
+        <span class="naj-row-pct">10%</span>
+        <span class="naj-hidden-tag" title="Oculto dos jogadores"><i class="fa-solid fa-eye-slash" aria-hidden="true"></i><span class="naj-sr">Oculto</span></span>
+    </button>
+  </li>
+</ul>
+                  <h3 class="naj-group-title">Concluídas <span class="naj-count">1</span></h3>
+                  <ul class="naj-rows">  <li>
+    <button type="button" class="naj-row naj-mission-row is-done  " data-action="select" data-kind="missions" data-id="m2" >
+      <span class="naj-row-text">
+        <span class="naj-row-title">Escolta até a casa de glicínias</span>
+        <span class="naj-row-sub">Mestre Urokodaki</span>
+      </span>
+        
+    </button>
+  </li>
+</ul>
+              </div>
+          </section>
+
+          <article class="naj-reader" aria-live="polite">
+                <div class="naj-sheet naj-mission is-active">
+                  <span class="naj-hanko" aria-hidden="true">令</span>
+                  <header class="naj-sheet-head">
+                    <p class="naj-sheet-kicker">Ordem do Corpo de Exterminadores</p>
+                    <h2 class="naj-sheet-title">Os sinos que tocam à meia-noite</h2>
+                    <p class="naj-status naj-status-active">
+                      <i class="fa-solid fa-hourglass-half" aria-hidden="true"></i> Em andamento
+                    </p>
+                    
+                  </header>
+
+                  <div class="naj-progress">
+                    <span class="naj-progress-label" id="naj-progress-label">Progresso</span>
+                    <span class="naj-meter" role="progressbar" aria-labelledby="naj-progress-label" aria-valuemin="0" aria-valuemax="100" aria-valuenow="60"><span style="--naj-pct:60%"></span></span>
+                    <strong class="naj-progress-value">60%</strong>
+                  </div>
+
+                  <dl class="naj-facts">
+                    <div><dt><i class="fa-solid fa-user-ninja" aria-hidden="true"></i> Quem ordena</dt><dd>Corvo Kasugai do Pilar da Névoa</dd></div>
+                    <div><dt><i class="fa-solid fa-crosshairs" aria-hidden="true"></i> Objetivo</dt><dd>Descobrir o que arrasta moradores para o templo abandonado de Asakusa.</dd></div>
+                    <div><dt><i class="fa-solid fa-khanda" aria-hidden="true"></i> Recompensa</dt><dd>300 ienes e uma bainha laqueada</dd></div>
+                  </dl>
+
+                    <div class="naj-sheet-body">    <p>Três desaparecimentos em duas semanas, sempre após o sino do templo tocar sozinho.</p><p>Uma testemunha viu uma mulher de quimono vermelho subindo a escadaria sem fazer barulho.</p>
+</div>
+                </div>
+                  <div class="naj-gm-bar naj-gm-status" role="group" aria-label="Situação da missão">
+                    <button type="button" class="naj-tool is-on" data-action="setStatus" data-status="active" data-kind="missions" data-id="m1" aria-pressed="true"><i class="fa-solid fa-hourglass-half" aria-hidden="true"></i> Em andamento</button>
+                    <button type="button" class="naj-tool " data-action="setStatus" data-status="done" data-kind="missions" data-id="m1" aria-pressed="false"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Concluída</button>
+                    <button type="button" class="naj-tool " data-action="setStatus" data-status="failed" data-kind="missions" data-id="m1" aria-pressed="false"><i class="fa-solid fa-circle-xmark" aria-hidden="true"></i> Fracassada</button>
+                  </div>
+                    <div class="naj-gm-bar" role="group" aria-label="Ferramentas do Mestre">
+                      <button type="button" class="naj-tool" data-action="edit" data-kind="missions" data-id="m1"><i class="fa-solid fa-pen" aria-hidden="true"></i> Editar</button>
+                      <button type="button" class="naj-tool" data-action="toggleVisible" data-kind="missions" data-id="m1" aria-pressed="true">
+                        <i class="fa-solid fa-eye" aria-hidden="true"></i> Visível aos jogadores
+                      </button>
+                      <button type="button" class="naj-tool naj-tool-danger" data-action="delete" data-kind="missions" data-id="m1"><i class="fa-solid fa-trash-can" aria-hidden="true"></i> Apagar</button>
+                    </div>
+          </article>
+        </div>
+
+
+
+
+
+    </main>
+  </div>
+</div>
+</template>
+<template id="v-gm-full-map">
+
+
+
+
+
+<div class="naj-app" data-tab-active="map">
+  <div class="naj-backdrop" aria-hidden="true"></div>
+  <div class="naj-frame">
+    <header class="naj-top">
+      <div class="naj-brand" title="Diário do Caçador · Kaito Enma">
+        <span class="naj-brand-seal" aria-hidden="true"><i class="fa-solid fa-torii-gate"></i></span>
+        <h1 class="naj-brand-title">Night Assassins<span class="naj-brand-sub">Diário de Kaito Enma</span></h1>
+      </div>
+
+      <nav class="naj-tabs tabs" aria-label="Seções do diário">
+          <button type="button" class="naj-tab " data-action="tab" data-tab="missions" data-group="journal" >
+            <span>MISSÕES</span>
+          </button>
+          <button type="button" class="naj-tab active" data-action="tab" data-tab="map" data-group="journal" aria-current="page">
+            <span>MAPA</span>
+          </button>
+          <button type="button" class="naj-tab " data-action="tab" data-tab="chronicle" data-group="journal" >
+            <span>CRÔNICA</span>
+          </button>
+          <button type="button" class="naj-tab " data-action="tab" data-tab="lore" data-group="journal" >
+            <span>LORE</span>
+          </button>
+          <button type="button" class="naj-tab " data-action="tab" data-tab="bestiary" data-group="journal" >
+            <span>ONIS E NPCs</span>
+          </button>
+          <button type="button" class="naj-tab " data-action="tab" data-tab="notes" data-group="journal" >
+            <span>ANOTAÇÕES</span>
+          </button>
+          <button type="button" class="naj-tab " data-action="tab" data-tab="system" data-group="journal" >
+            <span>SISTEMA</span>
+          </button>
+      </nav>
+
+      <button type="button" class="naj-close" data-action="close" aria-label="Fechar diário (Esc ou J)" title="Fechar (Esc ou J)"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+    </header>
+
+    <main class="naj-body">
+
+
+        <div class="naj-map" data-filter="all">
+          <aside class="naj-map-side" aria-label="Pontos do mapa">
+            <h2 class="naj-side-title">Pontos marcados <span class="naj-side-count">3</span></h2>
+              <ul class="naj-pin-list">
+                  <li class="naj-pin-item" data-kind="local">
+                    <button type="button" class="naj-row naj-pin-row naj-pin-local is-selected " data-action="selectPin" data-id="p1" aria-current="true">
+                      <span class="naj-pin-dot" aria-hidden="true"><i class="fa-solid fa-landmark"></i></span>
+                      <span class="naj-row-text"><span class="naj-row-title">Templo de Asakusa</span></span>
+                        
+                    </button>
+                  </li>
+                  <li class="naj-pin-item" data-kind="exploration">
+                    <button type="button" class="naj-row naj-pin-row naj-pin-exploration  " data-action="selectPin" data-id="p2" >
+                      <span class="naj-pin-dot" aria-hidden="true"><i class="fa-solid fa-compass"></i></span>
+                      <span class="naj-row-text"><span class="naj-row-title">Bosque das lanternas</span></span>
+                        
+                    </button>
+                  </li>
+                  <li class="naj-pin-item" data-kind="pin">
+                    <button type="button" class="naj-row naj-pin-row naj-pin-pin  " data-action="selectPin" data-id="p3" >
+                      <span class="naj-pin-dot" aria-hidden="true"><i class="fa-solid fa-thumbtack"></i></span>
+                      <span class="naj-row-text"><span class="naj-row-title">Barco abandonado</span></span>
+                        
+                    </button>
+                  </li>
+              </ul>
+
+                <div class="naj-pin-card naj-pin-local">
+                  <p class="naj-pin-card-kind">Local</p>
+                  <h3 class="naj-pin-card-title">Templo de Asakusa</h3>
+                  <div class="naj-pin-card-note">    <p>O sino toca sozinho à meia-noite.</p>
+</div>
+                    <div class="naj-gm-bar naj-gm-compact" role="group" aria-label="Ponto selecionado">
+                      <button type="button" class="naj-tool" data-action="editPin" data-id="p1"><i class="fa-solid fa-pen" aria-hidden="true"></i> Editar</button>
+                      <button type="button" class="naj-tool naj-tool-danger" data-action="deletePin" data-id="p1"><i class="fa-solid fa-trash-can" aria-hidden="true"></i> Apagar</button>
+                    </div>
+                </div>
+          </aside>
+
+          <section class="naj-map-main" aria-label="Mapa">
+            <div class="naj-subtabs" role="group" aria-label="Camadas do mapa">
+              <button type="button" class="naj-subtab is-on" data-action="mapFilter" data-filter="all" aria-pressed="true">Todos</button>
+              <button type="button" class="naj-subtab naj-pin-local " data-action="mapFilter" data-filter="local" aria-pressed="false">Locais</button>
+              <button type="button" class="naj-subtab naj-pin-exploration " data-action="mapFilter" data-filter="exploration" aria-pressed="false">Exploração</button>
+              <button type="button" class="naj-subtab naj-pin-pin " data-action="mapFilter" data-filter="pin" aria-pressed="false">Marcadores</button>
+            </div>
+
+            <div class="naj-map-view">
+                <div class="naj-map-surface" data-action="addPin" title="Alt + clique cria um ponto aqui">
+                  <img class="naj-map-img" src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D&#x27;http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg&#x27;%20width%3D&#x27;1200&#x27;%20height%3D&#x27;760&#x27;%20viewBox%3D&#x27;0%200%201200%20760&#x27;%3E%0A%3Cdefs%3E%3CradialGradient%20id%3D&#x27;g&#x27;%20cx%3D&#x27;50%25&#x27;%20cy%3D&#x27;40%25&#x27;%20r%3D&#x27;75%25&#x27;%3E%3Cstop%20offset%3D&#x27;0&#x27;%20stop-color%3D&#x27;%232a2430&#x27;%2F%3E%3Cstop%20offset%3D&#x27;1&#x27;%20stop-color%3D&#x27;%230d0a10&#x27;%2F%3E%3C%2FradialGradient%3E%0A%3Cpattern%20id%3D&#x27;p&#x27;%20width%3D&#x27;40&#x27;%20height%3D&#x27;40&#x27;%20patternUnits%3D&#x27;userSpaceOnUse&#x27;%3E%3Cpath%20d%3D&#x27;M0%2040%20L40%200&#x27;%20stroke%3D&#x27;%23ffffff&#x27;%20stroke-opacity%3D&#x27;.025&#x27;%2F%3E%3C%2Fpattern%3E%3C%2Fdefs%3E%0A%3Crect%20width%3D&#x27;1200&#x27;%20height%3D&#x27;760&#x27;%20fill%3D&#x27;url(%23g)&#x27;%2F%3E%3Crect%20width%3D&#x27;1200&#x27;%20height%3D&#x27;760&#x27;%20fill%3D&#x27;url(%23p)&#x27;%2F%3E%0A%3Cpath%20d%3D&#x27;M0%20520%20C180%20470%20300%20560%20460%20520%20S760%20420%20900%20470%20S1120%20560%201200%20520%20L1200%20760%20L0%20760Z&#x27;%20fill%3D&#x27;%23151b22&#x27;%2F%3E%0A%3Cpath%20d%3D&#x27;M-20%20600%20C200%20560%20330%20640%20520%20600%20S820%20500%201000%20560%20S1150%20640%201220%20610&#x27;%20stroke%3D&#x27;%233c5a6e&#x27;%20stroke-width%3D&#x27;18&#x27;%20fill%3D&#x27;none&#x27;%20stroke-opacity%3D&#x27;.7&#x27;%2F%3E%0A%3Cpath%20d%3D&#x27;M60%20300%20L170%20150%20L260%20280%20L330%20190%20L450%20320Z&#x27;%20fill%3D&#x27;%231d1820&#x27;%20stroke%3D&#x27;%235a4a3a&#x27;%20stroke-opacity%3D&#x27;.5&#x27;%2F%3E%0A%3Cpath%20d%3D&#x27;M820%20260%20L930%20120%20L1010%20230%20L1090%20160%20L1180%20290Z&#x27;%20fill%3D&#x27;%231d1820&#x27;%20stroke%3D&#x27;%235a4a3a&#x27;%20stroke-opacity%3D&#x27;.5&#x27;%2F%3E%0A%3Cg%20fill%3D&#x27;%233a2a22&#x27;%20stroke%3D&#x27;%238a6a44&#x27;%20stroke-opacity%3D&#x27;.6&#x27;%3E%3Crect%20x%3D&#x27;560&#x27;%20y%3D&#x27;330&#x27;%20width%3D&#x27;34&#x27;%20height%3D&#x27;24&#x27;%2F%3E%3Crect%20x%3D&#x27;604&#x27;%20y%3D&#x27;318&#x27;%20width%3D&#x27;40&#x27;%20height%3D&#x27;36&#x27;%2F%3E%3Crect%20x%3D&#x27;652&#x27;%20y%3D&#x27;336&#x27;%20width%3D&#x27;30&#x27;%20height%3D&#x27;20&#x27;%2F%3E%3Crect%20x%3D&#x27;590&#x27;%20y%3D&#x27;372&#x27;%20width%3D&#x27;46&#x27;%20height%3D&#x27;26&#x27;%2F%3E%3C%2Fg%3E%0A%3Cpath%20d%3D&#x27;M520%20430%20C600%20410%20700%20420%20780%20380&#x27;%20stroke%3D&#x27;%237a5a3a&#x27;%20stroke-dasharray%3D&#x27;8%208&#x27;%20stroke-width%3D&#x27;3&#x27;%20fill%3D&#x27;none&#x27;%2F%3E%0A%3Ccircle%20cx%3D&#x27;1040&#x27;%20cy%3D&#x27;90&#x27;%20r%3D&#x27;34&#x27;%20fill%3D&#x27;%23e9d7b0&#x27;%20fill-opacity%3D&#x27;.85&#x27;%2F%3E%3Ccircle%20cx%3D&#x27;1052&#x27;%20cy%3D&#x27;82&#x27;%20r%3D&#x27;30&#x27;%20fill%3D&#x27;%232a2430&#x27;%2F%3E%0A%3Cg%20fill%3D&#x27;%23c70f1a&#x27;%20fill-opacity%3D&#x27;.18&#x27;%3E%3Ccircle%20cx%3D&#x27;300&#x27;%20cy%3D&#x27;420&#x27;%20r%3D&#x27;90&#x27;%2F%3E%3C%2Fg%3E%0A%3Ctext%20x%3D&#x27;600&#x27;%20y%3D&#x27;720&#x27;%20fill%3D&#x27;%23d9a25a&#x27;%20fill-opacity%3D&#x27;.4&#x27;%20font-family%3D&#x27;Georgia&#x27;%20font-size%3D&#x27;22&#x27;%20text-anchor%3D&#x27;middle&#x27;%20letter-spacing%3D&#x27;6&#x27;%3EDISTRITO%20DE%20ASAKUSA%3C%2Ftext%3E%0A%3C%2Fsvg%3E" alt="Mapa da região" draggable="false">
+                    <button type="button" class="naj-pin naj-pin-local is-selected " data-kind="local" data-action="selectPin" data-id="p1" style="left:51%;top:43%" aria-label="Templo de Asakusa">
+                      <span class="naj-pin-head" aria-hidden="true"><i class="fa-solid fa-landmark"></i></span>
+                      <span class="naj-pin-label">Templo de Asakusa</span>
+                    </button>
+                    <button type="button" class="naj-pin naj-pin-exploration  " data-kind="exploration" data-action="selectPin" data-id="p2" style="left:25%;top:52%" aria-label="Bosque das lanternas">
+                      <span class="naj-pin-head" aria-hidden="true"><i class="fa-solid fa-compass"></i></span>
+                      <span class="naj-pin-label">Bosque das lanternas</span>
+                    </button>
+                    <button type="button" class="naj-pin naj-pin-pin  " data-kind="pin" data-action="selectPin" data-id="p3" style="left:70%;top:70%" aria-label="Barco abandonado">
+                      <span class="naj-pin-head" aria-hidden="true"><i class="fa-solid fa-thumbtack"></i></span>
+                      <span class="naj-pin-label">Barco abandonado</span>
+                    </button>
+                </div>
+            </div>
+
+            <p class="naj-map-place">Templo de Asakusa</p>
+          </section>
+
+            <div class="naj-map-tools" role="group" aria-label="Ferramentas do mapa">
+              <button type="button" class="naj-maptool" data-action="setMapImage" title="Definir a imagem do mapa"><i class="fa-solid fa-image" aria-hidden="true"></i><span>Definir mapa</span></button>
+              <p class="naj-map-hint"><kbd>Alt</kbd> + clique marca um ponto</p>
+            </div>
+        </div>
+
+
+
+
+    </main>
+  </div>
+</div>
+</template>
+<template id="v-gm-full-chronicle">
+
+
+
+
+
+<div class="naj-app" data-tab-active="chronicle">
+  <div class="naj-backdrop" aria-hidden="true"></div>
+  <div class="naj-frame">
+    <header class="naj-top">
+      <div class="naj-brand" title="Diário do Caçador · Kaito Enma">
+        <span class="naj-brand-seal" aria-hidden="true"><i class="fa-solid fa-torii-gate"></i></span>
+        <h1 class="naj-brand-title">Night Assassins<span class="naj-brand-sub">Diário de Kaito Enma</span></h1>
+      </div>
+
+      <nav class="naj-tabs tabs" aria-label="Seções do diário">
+          <button type="button" class="naj-tab " data-action="tab" data-tab="missions" data-group="journal" >
+            <span>MISSÕES</span>
+          </button>
+          <button type="button" class="naj-tab " data-action="tab" data-tab="map" data-group="journal" >
+            <span>MAPA</span>
+          </button>
+          <button type="button" class="naj-tab active" data-action="tab" data-tab="chronicle" data-group="journal" aria-current="page">
+            <span>CRÔNICA</span>
+          </button>
+          <button type="button" class="naj-tab " data-action="tab" data-tab="lore" data-group="journal" >
+            <span>LORE</span>
+          </button>
+          <button type="button" class="naj-tab " data-action="tab" data-tab="bestiary" data-group="journal" >
+            <span>ONIS E NPCs</span>
+          </button>
+          <button type="button" class="naj-tab " data-action="tab" data-tab="notes" data-group="journal" >
+            <span>ANOTAÇÕES</span>
+          </button>
+          <button type="button" class="naj-tab " data-action="tab" data-tab="system" data-group="journal" >
+            <span>SISTEMA</span>
+          </button>
+      </nav>
+
+      <button type="button" class="naj-close" data-action="close" aria-label="Fechar diário (Esc ou J)" title="Fechar (Esc ou J)"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+    </header>
+
+    <main class="naj-body">
+
+
+
+          <div class="naj-split">
+            <section class="naj-list" aria-label="Crônica">
+              <header class="naj-list-head">
+                <h2 class="naj-list-title"><i class="fa-solid fa-feather-pointed" aria-hidden="true"></i> Crônica</h2>
+                <button type="button" class="naj-add" data-action="create" data-kind="chronicle"><i class="fa-solid fa-plus" aria-hidden="true"></i> Novo registro</button>
+              </header>
+                <ul class="naj-rows">
+                    <li>
+                      <button type="button" class="naj-row is-selected " data-action="select" data-kind="chronicle" data-id="c1" aria-current="true">
+                        <span class="naj-row-thumb naj-row-thumb-empty" aria-hidden="true"><i class="fa-solid fa-feather-pointed"></i></span>
+                        <span class="naj-row-text">
+                          <span class="naj-row-title">A primeira noite em Asakusa</span>
+                          <span class="naj-row-sub">Taishō 3, outono</span>
+                        </span>
+                          
+                      </button>
+                    </li>
+                </ul>
+            </section>
+        
+            <article class="naj-reader" aria-live="polite">
+                  <div class="naj-sheet">
+                    <header class="naj-sheet-head">
+                      <p class="naj-sheet-kicker">Crônica</p>
+                      <h2 class="naj-sheet-title">A primeira noite em Asakusa</h2>
+                      <p class="naj-sheet-sub">Taishō 3, outono</p>
+                      
+                    </header>
+                    
+                    <div class="naj-sheet-body">    <p>O grupo chegou com a última luz.</p><p>As lanternas do mercado se apagaram uma a uma.</p>
+        </div>
+                  </div>
+                      <div class="naj-gm-bar" role="group" aria-label="Ferramentas do Mestre">
+                        <button type="button" class="naj-tool" data-action="edit" data-kind="chronicle" data-id="c1"><i class="fa-solid fa-pen" aria-hidden="true"></i> Editar</button>
+                        <button type="button" class="naj-tool" data-action="toggleVisible" data-kind="chronicle" data-id="c1" aria-pressed="true">
+                          <i class="fa-solid fa-eye" aria-hidden="true"></i> Visível aos jogadores
+                        </button>
+                        <button type="button" class="naj-tool naj-tool-danger" data-action="delete" data-kind="chronicle" data-id="c1"><i class="fa-solid fa-trash-can" aria-hidden="true"></i> Apagar</button>
+                      </div>
+            </article>
+          </div>
+
+
+
+    </main>
+  </div>
+</div>
+</template>
+<template id="v-gm-full-lore">
+
+
+
+
+
+<div class="naj-app" data-tab-active="lore">
+  <div class="naj-backdrop" aria-hidden="true"></div>
+  <div class="naj-frame">
+    <header class="naj-top">
+      <div class="naj-brand" title="Diário do Caçador · Kaito Enma">
+        <span class="naj-brand-seal" aria-hidden="true"><i class="fa-solid fa-torii-gate"></i></span>
+        <h1 class="naj-brand-title">Night Assassins<span class="naj-brand-sub">Diário de Kaito Enma</span></h1>
+      </div>
+
+      <nav class="naj-tabs tabs" aria-label="Seções do diário">
+          <button type="button" class="naj-tab " data-action="tab" data-tab="missions" data-group="journal" >
+            <span>MISSÕES</span>
+          </button>
+          <button type="button" class="naj-tab " data-action="tab" data-tab="map" data-group="journal" >
+            <span>MAPA</span>
+          </button>
+          <button type="button" class="naj-tab " data-action="tab" data-tab="chronicle" data-group="journal" >
+            <span>CRÔNICA</span>
+          </button>
+          <button type="button" class="naj-tab active" data-action="tab" data-tab="lore" data-group="journal" aria-current="page">
+            <span>LORE</span>
+          </button>
+          <button type="button" class="naj-tab " data-action="tab" data-tab="bestiary" data-group="journal" >
+            <span>ONIS E NPCs</span>
+          </button>
+          <button type="button" class="naj-tab " data-action="tab" data-tab="notes" data-group="journal" >
+            <span>ANOTAÇÕES</span>
+          </button>
+          <button type="button" class="naj-tab " data-action="tab" data-tab="system" data-group="journal" >
+            <span>SISTEMA</span>
+          </button>
+      </nav>
+
+      <button type="button" class="naj-close" data-action="close" aria-label="Fechar diário (Esc ou J)" title="Fechar (Esc ou J)"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+    </header>
+
+    <main class="naj-body">
+
+
+
+            <div class="naj-page-empty">
+                <div class="naj-empty">
+            <span class="naj-empty-mark" aria-hidden="true"><i class="fa-solid fa-book-open"></i></span>
+            <p class="naj-empty-title">Nenhum segredo revelado ainda.</p>
+            <p class="naj-empty-hint">Crie o primeiro texto em Novo registro.</p>
+            
+          </div>
+        
+            </div>
+
+
+
+    </main>
+  </div>
+</div>
+</template>
+<template id="v-gm-full-bestiary">
+
+
+
+
+
+<div class="naj-app" data-tab-active="bestiary">
+  <div class="naj-backdrop" aria-hidden="true"></div>
+  <div class="naj-frame">
+    <header class="naj-top">
+      <div class="naj-brand" title="Diário do Caçador · Kaito Enma">
+        <span class="naj-brand-seal" aria-hidden="true"><i class="fa-solid fa-torii-gate"></i></span>
+        <h1 class="naj-brand-title">Night Assassins<span class="naj-brand-sub">Diário de Kaito Enma</span></h1>
+      </div>
+
+      <nav class="naj-tabs tabs" aria-label="Seções do diário">
+          <button type="button" class="naj-tab " data-action="tab" data-tab="missions" data-group="journal" >
+            <span>MISSÕES</span>
+          </button>
+          <button type="button" class="naj-tab " data-action="tab" data-tab="map" data-group="journal" >
+            <span>MAPA</span>
+          </button>
+          <button type="button" class="naj-tab " data-action="tab" data-tab="chronicle" data-group="journal" >
+            <span>CRÔNICA</span>
+          </button>
+          <button type="button" class="naj-tab " data-action="tab" data-tab="lore" data-group="journal" >
+            <span>LORE</span>
+          </button>
+          <button type="button" class="naj-tab active" data-action="tab" data-tab="bestiary" data-group="journal" aria-current="page">
+            <span>ONIS E NPCs</span>
+          </button>
+          <button type="button" class="naj-tab " data-action="tab" data-tab="notes" data-group="journal" >
+            <span>ANOTAÇÕES</span>
+          </button>
+          <button type="button" class="naj-tab " data-action="tab" data-tab="system" data-group="journal" >
+            <span>SISTEMA</span>
+          </button>
+      </nav>
+
+      <button type="button" class="naj-close" data-action="close" aria-label="Fechar diário (Esc ou J)" title="Fechar (Esc ou J)"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+    </header>
+
+    <main class="naj-body">
+
+
+
+          <div class="naj-split">
+            <section class="naj-list" aria-label="Onis e NPCs">
+              <header class="naj-list-head">
+                <h2 class="naj-list-title"><i class="fa-solid fa-book-skull" aria-hidden="true"></i> Onis e NPCs</h2>
+                <button type="button" class="naj-add" data-action="create" data-kind="bestiary"><i class="fa-solid fa-plus" aria-hidden="true"></i> Novo registro</button>
+              </header>
+                <ul class="naj-rows">
+                    <li>
+                      <button type="button" class="naj-row is-selected " data-action="select" data-kind="bestiary" data-id="b1" aria-current="true">
+                        <span class="naj-row-thumb naj-row-thumb-empty" aria-hidden="true"><i class="fa-solid fa-book-skull"></i></span>
+                        <span class="naj-row-text">
+                          <span class="naj-row-title">A Dama do Sino</span>
+                          <span class="naj-row-sub">Oni de Kekkijutsu sonoro</span>
+                        </span>
+                          
+                      </button>
+                    </li>
+                </ul>
+            </section>
+        
+            <article class="naj-reader" aria-live="polite">
+                  <div class="naj-sheet">
+                    <header class="naj-sheet-head">
+                      <p class="naj-sheet-kicker">Onis e NPCs</p>
+                      <h2 class="naj-sheet-title">A Dama do Sino</h2>
+                      <p class="naj-sheet-sub">Oni de Kekkijutsu sonoro</p>
+                      
+                    </header>
+                    
+                    <div class="naj-sheet-body">    <p>Ataca quem ouve o sino três vezes.</p>
+        </div>
+                  </div>
+                      <div class="naj-gm-bar" role="group" aria-label="Ferramentas do Mestre">
+                        <button type="button" class="naj-tool" data-action="edit" data-kind="bestiary" data-id="b1"><i class="fa-solid fa-pen" aria-hidden="true"></i> Editar</button>
+                        <button type="button" class="naj-tool" data-action="toggleVisible" data-kind="bestiary" data-id="b1" aria-pressed="true">
+                          <i class="fa-solid fa-eye" aria-hidden="true"></i> Visível aos jogadores
+                        </button>
+                        <button type="button" class="naj-tool naj-tool-danger" data-action="delete" data-kind="bestiary" data-id="b1"><i class="fa-solid fa-trash-can" aria-hidden="true"></i> Apagar</button>
+                      </div>
+            </article>
+          </div>
+
+
+
+    </main>
+  </div>
+</div>
+</template>
+<template id="v-gm-full-notes">
+
+
+
+
+
+<div class="naj-app" data-tab-active="notes">
+  <div class="naj-backdrop" aria-hidden="true"></div>
+  <div class="naj-frame">
+    <header class="naj-top">
+      <div class="naj-brand" title="Diário do Caçador · Kaito Enma">
+        <span class="naj-brand-seal" aria-hidden="true"><i class="fa-solid fa-torii-gate"></i></span>
+        <h1 class="naj-brand-title">Night Assassins<span class="naj-brand-sub">Diário de Kaito Enma</span></h1>
+      </div>
+
+      <nav class="naj-tabs tabs" aria-label="Seções do diário">
+          <button type="button" class="naj-tab " data-action="tab" data-tab="missions" data-group="journal" >
+            <span>MISSÕES</span>
+          </button>
+          <button type="button" class="naj-tab " data-action="tab" data-tab="map" data-group="journal" >
+            <span>MAPA</span>
+          </button>
+          <button type="button" class="naj-tab " data-action="tab" data-tab="chronicle" data-group="journal" >
+            <span>CRÔNICA</span>
+          </button>
+          <button type="button" class="naj-tab " data-action="tab" data-tab="lore" data-group="journal" >
+            <span>LORE</span>
+          </button>
+          <button type="button" class="naj-tab " data-action="tab" data-tab="bestiary" data-group="journal" >
+            <span>ONIS E NPCs</span>
+          </button>
+          <button type="button" class="naj-tab active" data-action="tab" data-tab="notes" data-group="journal" aria-current="page">
+            <span>ANOTAÇÕES</span>
+          </button>
+          <button type="button" class="naj-tab " data-action="tab" data-tab="system" data-group="journal" >
+            <span>SISTEMA</span>
+          </button>
+      </nav>
+
+      <button type="button" class="naj-close" data-action="close" aria-label="Fechar diário (Esc ou J)" title="Fechar (Esc ou J)"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+    </header>
+
+    <main class="naj-body">
+
+
+
+
+        <div class="naj-split">
+          <section class="naj-list" aria-label="Minhas anotações">
+            <header class="naj-list-head">
+              <h2 class="naj-list-title"><i class="fa-solid fa-pen" aria-hidden="true"></i> Minhas anotações</h2>
+              <button type="button" class="naj-add" data-action="noteCreate"><i class="fa-solid fa-plus" aria-hidden="true"></i> Nova anotação</button>
+            </header>
+              <ul class="naj-rows">
+                  <li>
+                    <button type="button" class="naj-row is-selected" data-action="select" data-kind="notes" data-id="n1" aria-current="true">
+                      <span class="naj-row-text">
+                        <span class="naj-row-title">Pistas do templo</span>
+                        <span class="naj-row-sub">há 2 h</span>
+                      </span>
+                    </button>
+                  </li>
+              </ul>
+          </section>
+
+          <article class="naj-reader" aria-live="polite">
+                <div class="naj-sheet naj-note">
+                  <header class="naj-sheet-head">
+                    <p class="naj-sheet-kicker">Anotação pessoal</p>
+                    <h2 class="naj-sheet-title">Pistas do templo</h2>
+                    <p class="naj-sheet-sub">Atualizada há 2 h</p>
+                  </header>
+                  <div class="naj-sheet-body">    <p>O sino não tem badalo.</p><p>Perguntar ao monge sobre o incêndio de 1912.</p>
+</div>
+                </div>
+                <div class="naj-gm-bar naj-owner-bar" role="group" aria-label="Anotação">
+                  <button type="button" class="naj-tool" data-action="noteEdit" data-id="n1"><i class="fa-solid fa-pen" aria-hidden="true"></i> Editar</button>
+                  <button type="button" class="naj-tool naj-tool-danger" data-action="noteDelete" data-id="n1"><i class="fa-solid fa-trash-can" aria-hidden="true"></i> Apagar</button>
+                </div>
+          </article>
+        </div>
+
+
+    </main>
+  </div>
+</div>
+</template>
+<template id="v-gm-full-system">
+
+
+
+
+
+<div class="naj-app" data-tab-active="system">
+  <div class="naj-backdrop" aria-hidden="true"></div>
+  <div class="naj-frame">
+    <header class="naj-top">
+      <div class="naj-brand" title="Diário do Caçador · Kaito Enma">
+        <span class="naj-brand-seal" aria-hidden="true"><i class="fa-solid fa-torii-gate"></i></span>
+        <h1 class="naj-brand-title">Night Assassins<span class="naj-brand-sub">Diário de Kaito Enma</span></h1>
+      </div>
+
+      <nav class="naj-tabs tabs" aria-label="Seções do diário">
+          <button type="button" class="naj-tab " data-action="tab" data-tab="missions" data-group="journal" >
+            <span>MISSÕES</span>
+          </button>
+          <button type="button" class="naj-tab " data-action="tab" data-tab="map" data-group="journal" >
+            <span>MAPA</span>
+          </button>
+          <button type="button" class="naj-tab " data-action="tab" data-tab="chronicle" data-group="journal" >
+            <span>CRÔNICA</span>
+          </button>
+          <button type="button" class="naj-tab " data-action="tab" data-tab="lore" data-group="journal" >
+            <span>LORE</span>
+          </button>
+          <button type="button" class="naj-tab " data-action="tab" data-tab="bestiary" data-group="journal" >
+            <span>ONIS E NPCs</span>
+          </button>
+          <button type="button" class="naj-tab " data-action="tab" data-tab="notes" data-group="journal" >
+            <span>ANOTAÇÕES</span>
+          </button>
+          <button type="button" class="naj-tab active" data-action="tab" data-tab="system" data-group="journal" aria-current="page">
+            <span>SISTEMA</span>
+          </button>
+      </nav>
+
+      <button type="button" class="naj-close" data-action="close" aria-label="Fechar diário (Esc ou J)" title="Fechar (Esc ou J)"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+    </header>
+
+    <main class="naj-body">
+
+
+
+
+
+        <div class="naj-system">
+          <section class="naj-sys-card">
+            <h2 class="naj-list-title"><i class="fa-solid fa-keyboard" aria-hidden="true"></i> Atalhos</h2>
+              <dl class="naj-keys">
+                <div><dt><kbd>J</kbd></dt><dd>Abrir ou fechar o diário</dd></div><div><dt><kbd>Esc</kbd></dt><dd>Fechar o diário</dd></div><div><dt><kbd>Alt + clique</kbd></dt><dd>Marcar um ponto no mapa</dd></div>
+              </dl>
+          </section>
+          
+            <section class="naj-sys-card naj-sys-gm">
+              <h2 class="naj-list-title"><i class="fa-solid fa-bug" aria-hidden="true"></i> Registro de Erros</h2>
+              <p class="naj-sys-text">Falhas do sistema capturadas nesta sessão, para mandar ao desenvolvedor.</p>
+              <button type="button" class="naj-add" data-action="openErrorLog"><i class="fa-solid fa-bug" aria-hidden="true"></i> Abrir Registro de Erros</button>
+            </section>
+          
+        </div>
+
+    </main>
+  </div>
+</div>
+</template>
+<template id="v-gm-empty-missions">
+
+
+
+
+
+<div class="naj-app" data-tab-active="missions">
+  <div class="naj-backdrop" aria-hidden="true"></div>
+  <div class="naj-frame">
+    <header class="naj-top">
+      <div class="naj-brand" title="Diário do Caçador · Kaito Enma">
+        <span class="naj-brand-seal" aria-hidden="true"><i class="fa-solid fa-torii-gate"></i></span>
+        <h1 class="naj-brand-title">Night Assassins<span class="naj-brand-sub">Diário de Kaito Enma</span></h1>
+      </div>
+
+      <nav class="naj-tabs tabs" aria-label="Seções do diário">
+          <button type="button" class="naj-tab active" data-action="tab" data-tab="missions" data-group="journal" aria-current="page">
+            <span>MISSÕES</span>
+          </button>
+          <button type="button" class="naj-tab " data-action="tab" data-tab="map" data-group="journal" >
+            <span>MAPA</span>
+          </button>
+          <button type="button" class="naj-tab " data-action="tab" data-tab="chronicle" data-group="journal" >
+            <span>CRÔNICA</span>
+          </button>
+          <button type="button" class="naj-tab " data-action="tab" data-tab="lore" data-group="journal" >
+            <span>LORE</span>
+          </button>
+          <button type="button" class="naj-tab " data-action="tab" data-tab="bestiary" data-group="journal" >
+            <span>ONIS E NPCs</span>
+          </button>
+          <button type="button" class="naj-tab " data-action="tab" data-tab="notes" data-group="journal" >
+            <span>ANOTAÇÕES</span>
+          </button>
+          <button type="button" class="naj-tab " data-action="tab" data-tab="system" data-group="journal" >
+            <span>SISTEMA</span>
+          </button>
+      </nav>
+
+      <button type="button" class="naj-close" data-action="close" aria-label="Fechar diário (Esc ou J)" title="Fechar (Esc ou J)"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+    </header>
+
+    <main class="naj-body">
+
+          <div class="naj-page-empty">
+              <div class="naj-empty">
+    <span class="naj-empty-mark" aria-hidden="true"><i class="fa-solid fa-scroll"></i></span>
+    <p class="naj-empty-title">Nenhuma missão</p>
+    <p class="naj-empty-hint">Nenhuma ordem do Corpo foi emitida ainda.</p>
+    
+  </div>
+
+          </div>
+
+
+
+
+
+    </main>
+  </div>
+</div>
+</template>
+<template id="v-gm-empty-map">
+
+
+
+
+
+<div class="naj-app" data-tab-active="map">
+  <div class="naj-backdrop" aria-hidden="true"></div>
+  <div class="naj-frame">
+    <header class="naj-top">
+      <div class="naj-brand" title="Diário do Caçador · Kaito Enma">
+        <span class="naj-brand-seal" aria-hidden="true"><i class="fa-solid fa-torii-gate"></i></span>
+        <h1 class="naj-brand-title">Night Assassins<span class="naj-brand-sub">Diário de Kaito Enma</span></h1>
+      </div>
+
+      <nav class="naj-tabs tabs" aria-label="Seções do diário">
+          <button type="button" class="naj-tab " data-action="tab" data-tab="missions" data-group="journal" >
+            <span>MISSÕES</span>
+          </button>
+          <button type="button" class="naj-tab active" data-action="tab" data-tab="map" data-group="journal" aria-current="page">
+            <span>MAPA</span>
+          </button>
+          <button type="button" class="naj-tab " data-action="tab" data-tab="chronicle" data-group="journal" >
+            <span>CRÔNICA</span>
+          </button>
+          <button type="button" class="naj-tab " data-action="tab" data-tab="lore" data-group="journal" >
+            <span>LORE</span>
+          </button>
+          <button type="button" class="naj-tab " data-action="tab" data-tab="bestiary" data-group="journal" >
+            <span>ONIS E NPCs</span>
+          </button>
+          <button type="button" class="naj-tab " data-action="tab" data-tab="notes" data-group="journal" >
+            <span>ANOTAÇÕES</span>
+          </button>
+          <button type="button" class="naj-tab " data-action="tab" data-tab="system" data-group="journal" >
+            <span>SISTEMA</span>
+          </button>
+      </nav>
+
+      <button type="button" class="naj-close" data-action="close" aria-label="Fechar diário (Esc ou J)" title="Fechar (Esc ou J)"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+    </header>
+
+    <main class="naj-body">
+
+
+        <div class="naj-map" data-filter="all">
+          <aside class="naj-map-side" aria-label="Pontos do mapa">
+            <h2 class="naj-side-title">Pontos marcados <span class="naj-side-count">0</span></h2>
+              <p class="naj-side-empty">Nenhum ponto nesta camada.</p>
+
+          </aside>
+
+          <section class="naj-map-main" aria-label="Mapa">
+            <div class="naj-subtabs" role="group" aria-label="Camadas do mapa">
+              <button type="button" class="naj-subtab is-on" data-action="mapFilter" data-filter="all" aria-pressed="true">Todos</button>
+              <button type="button" class="naj-subtab naj-pin-local " data-action="mapFilter" data-filter="local" aria-pressed="false">Locais</button>
+              <button type="button" class="naj-subtab naj-pin-exploration " data-action="mapFilter" data-filter="exploration" aria-pressed="false">Exploração</button>
+              <button type="button" class="naj-subtab naj-pin-pin " data-action="mapFilter" data-filter="pin" aria-pressed="false">Marcadores</button>
+            </div>
+
+            <div class="naj-map-view">
+                  <div class="naj-empty">
+                    <span class="naj-empty-mark" aria-hidden="true"><i class="fa-solid fa-map-location-dot"></i></span>
+                    <p class="naj-empty-title">O mapa ainda está em branco.</p>
+                    <p class="naj-empty-hint">Escolha a imagem em Definir mapa.</p>
+                    
+                  </div>
+            </div>
+
+            <p class="naj-map-place">Mapa da região</p>
+          </section>
+
+            <div class="naj-map-tools" role="group" aria-label="Ferramentas do mapa">
+              <button type="button" class="naj-maptool" data-action="setMapImage" title="Definir a imagem do mapa"><i class="fa-solid fa-image" aria-hidden="true"></i><span>Definir mapa</span></button>
+              
+            </div>
+        </div>
+
+
+
+
+    </main>
+  </div>
+</div>
+</template>
+<template id="v-gm-empty-chronicle">
+
+
+
+
+
+<div class="naj-app" data-tab-active="chronicle">
+  <div class="naj-backdrop" aria-hidden="true"></div>
+  <div class="naj-frame">
+    <header class="naj-top">
+      <div class="naj-brand" title="Diário do Caçador · Kaito Enma">
+        <span class="naj-brand-seal" aria-hidden="true"><i class="fa-solid fa-torii-gate"></i></span>
+        <h1 class="naj-brand-title">Night Assassins<span class="naj-brand-sub">Diário de Kaito Enma</span></h1>
+      </div>
+
+      <nav class="naj-tabs tabs" aria-label="Seções do diário">
+          <button type="button" class="naj-tab " data-action="tab" data-tab="missions" data-group="journal" >
+            <span>MISSÕES</span>
+          </button>
+          <button type="button" class="naj-tab " data-action="tab" data-tab="map" data-group="journal" >
+            <span>MAPA</span>
+          </button>
+          <button type="button" class="naj-tab active" data-action="tab" data-tab="chronicle" data-group="journal" aria-current="page">
+            <span>CRÔNICA</span>
+          </button>
+          <button type="button" class="naj-tab " data-action="tab" data-tab="lore" data-group="journal" >
+            <span>LORE</span>
+          </button>
+          <button type="button" class="naj-tab " data-action="tab" data-tab="bestiary" data-group="journal" >
+            <span>ONIS E NPCs</span>
+          </button>
+          <button type="button" class="naj-tab " data-action="tab" data-tab="notes" data-group="journal" >
+            <span>ANOTAÇÕES</span>
+          </button>
+          <button type="button" class="naj-tab " data-action="tab" data-tab="system" data-group="journal" >
+            <span>SISTEMA</span>
+          </button>
+      </nav>
+
+      <button type="button" class="naj-close" data-action="close" aria-label="Fechar diário (Esc ou J)" title="Fechar (Esc ou J)"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+    </header>
+
+    <main class="naj-body">
+
+
+
+            <div class="naj-page-empty">
+                <div class="naj-empty">
+            <span class="naj-empty-mark" aria-hidden="true"><i class="fa-solid fa-feather-pointed"></i></span>
+            <p class="naj-empty-title">A crônica ainda não tem páginas.</p>
+            <p class="naj-empty-hint">Registre a primeira noite em Novo registro.</p>
+            
+          </div>
+        
+            </div>
+
+
+
+    </main>
+  </div>
+</div>
+</template>
+<template id="v-gm-empty-lore">
+
+
+
+
+
+<div class="naj-app" data-tab-active="lore">
+  <div class="naj-backdrop" aria-hidden="true"></div>
+  <div class="naj-frame">
+    <header class="naj-top">
+      <div class="naj-brand" title="Diário do Caçador · Kaito Enma">
+        <span class="naj-brand-seal" aria-hidden="true"><i class="fa-solid fa-torii-gate"></i></span>
+        <h1 class="naj-brand-title">Night Assassins<span class="naj-brand-sub">Diário de Kaito Enma</span></h1>
+      </div>
+
+      <nav class="naj-tabs tabs" aria-label="Seções do diário">
+          <button type="button" class="naj-tab " data-action="tab" data-tab="missions" data-group="journal" >
+            <span>MISSÕES</span>
+          </button>
+          <button type="button" class="naj-tab " data-action="tab" data-tab="map" data-group="journal" >
+            <span>MAPA</span>
+          </button>
+          <button type="button" class="naj-tab " data-action="tab" data-tab="chronicle" data-group="journal" >
+            <span>CRÔNICA</span>
+          </button>
+          <button type="button" class="naj-tab active" data-action="tab" data-tab="lore" data-group="journal" aria-current="page">
+            <span>LORE</span>
+          </button>
+          <button type="button" class="naj-tab " data-action="tab" data-tab="bestiary" data-group="journal" >
+            <span>ONIS E NPCs</span>
+          </button>
+          <button type="button" class="naj-tab " data-action="tab" data-tab="notes" data-group="journal" >
+            <span>ANOTAÇÕES</span>
+          </button>
+          <button type="button" class="naj-tab " data-action="tab" data-tab="system" data-group="journal" >
+            <span>SISTEMA</span>
+          </button>
+      </nav>
+
+      <button type="button" class="naj-close" data-action="close" aria-label="Fechar diário (Esc ou J)" title="Fechar (Esc ou J)"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+    </header>
+
+    <main class="naj-body">
+
+
+
+            <div class="naj-page-empty">
+                <div class="naj-empty">
+            <span class="naj-empty-mark" aria-hidden="true"><i class="fa-solid fa-book-open"></i></span>
+            <p class="naj-empty-title">Nenhum segredo revelado ainda.</p>
+            <p class="naj-empty-hint">Crie o primeiro texto em Novo registro.</p>
+            
+          </div>
+        
+            </div>
+
+
+
+    </main>
+  </div>
+</div>
+</template>
+<template id="v-gm-empty-bestiary">
+
+
+
+
+
+<div class="naj-app" data-tab-active="bestiary">
+  <div class="naj-backdrop" aria-hidden="true"></div>
+  <div class="naj-frame">
+    <header class="naj-top">
+      <div class="naj-brand" title="Diário do Caçador · Kaito Enma">
+        <span class="naj-brand-seal" aria-hidden="true"><i class="fa-solid fa-torii-gate"></i></span>
+        <h1 class="naj-brand-title">Night Assassins<span class="naj-brand-sub">Diário de Kaito Enma</span></h1>
+      </div>
+
+      <nav class="naj-tabs tabs" aria-label="Seções do diário">
+          <button type="button" class="naj-tab " data-action="tab" data-tab="missions" data-group="journal" >
+            <span>MISSÕES</span>
+          </button>
+          <button type="button" class="naj-tab " data-action="tab" data-tab="map" data-group="journal" >
+            <span>MAPA</span>
+          </button>
+          <button type="button" class="naj-tab " data-action="tab" data-tab="chronicle" data-group="journal" >
+            <span>CRÔNICA</span>
+          </button>
+          <button type="button" class="naj-tab " data-action="tab" data-tab="lore" data-group="journal" >
+            <span>LORE</span>
+          </button>
+          <button type="button" class="naj-tab active" data-action="tab" data-tab="bestiary" data-group="journal" aria-current="page">
+            <span>ONIS E NPCs</span>
+          </button>
+          <button type="button" class="naj-tab " data-action="tab" data-tab="notes" data-group="journal" >
+            <span>ANOTAÇÕES</span>
+          </button>
+          <button type="button" class="naj-tab " data-action="tab" data-tab="system" data-group="journal" >
+            <span>SISTEMA</span>
+          </button>
+      </nav>
+
+      <button type="button" class="naj-close" data-action="close" aria-label="Fechar diário (Esc ou J)" title="Fechar (Esc ou J)"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+    </header>
+
+    <main class="naj-body">
+
+
+
+            <div class="naj-page-empty">
+                <div class="naj-empty">
+            <span class="naj-empty-mark" aria-hidden="true"><i class="fa-solid fa-book-skull"></i></span>
+            <p class="naj-empty-title">Nenhum rosto conhecido ainda.</p>
+            <p class="naj-empty-hint">Cadastre um Oni ou NPC em Novo registro.</p>
+            
+          </div>
+        
+            </div>
+
+
+
+    </main>
+  </div>
+</div>
+</template>
+<template id="v-gm-empty-notes">
+
+
+
+
+
+<div class="naj-app" data-tab-active="notes">
+  <div class="naj-backdrop" aria-hidden="true"></div>
+  <div class="naj-frame">
+    <header class="naj-top">
+      <div class="naj-brand" title="Diário do Caçador · Kaito Enma">
+        <span class="naj-brand-seal" aria-hidden="true"><i class="fa-solid fa-torii-gate"></i></span>
+        <h1 class="naj-brand-title">Night Assassins<span class="naj-brand-sub">Diário de Kaito Enma</span></h1>
+      </div>
+
+      <nav class="naj-tabs tabs" aria-label="Seções do diário">
+          <button type="button" class="naj-tab " data-action="tab" data-tab="missions" data-group="journal" >
+            <span>MISSÕES</span>
+          </button>
+          <button type="button" class="naj-tab " data-action="tab" data-tab="map" data-group="journal" >
+            <span>MAPA</span>
+          </button>
+          <button type="button" class="naj-tab " data-action="tab" data-tab="chronicle" data-group="journal" >
+            <span>CRÔNICA</span>
+          </button>
+          <button type="button" class="naj-tab " data-action="tab" data-tab="lore" data-group="journal" >
+            <span>LORE</span>
+          </button>
+          <button type="button" class="naj-tab " data-action="tab" data-tab="bestiary" data-group="journal" >
+            <span>ONIS E NPCs</span>
+          </button>
+          <button type="button" class="naj-tab active" data-action="tab" data-tab="notes" data-group="journal" aria-current="page">
+            <span>ANOTAÇÕES</span>
+          </button>
+          <button type="button" class="naj-tab " data-action="tab" data-tab="system" data-group="journal" >
+            <span>SISTEMA</span>
+          </button>
+      </nav>
+
+      <button type="button" class="naj-close" data-action="close" aria-label="Fechar diário (Esc ou J)" title="Fechar (Esc ou J)"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+    </header>
+
+    <main class="naj-body">
+
+
+
+
+          <div class="naj-page-empty">
+              <div class="naj-empty">
+    <span class="naj-empty-mark" aria-hidden="true"><i class="fa-solid fa-feather"></i></span>
+    <p class="naj-empty-title">Caderno em branco</p>
+    <p class="naj-empty-hint">Só você vê o que escrever aqui.</p>
+    <div class="naj-empty-actions"><button type="button" class="naj-add" data-action="noteCreate"><i class="fa-solid fa-plus" aria-hidden="true"></i> Nova anotação</button></div>
+  </div>
+
+          </div>
+
+
+    </main>
+  </div>
+</div>
+</template>
+<template id="v-gm-empty-system">
+
+
+
+
+
+<div class="naj-app" data-tab-active="system">
+  <div class="naj-backdrop" aria-hidden="true"></div>
+  <div class="naj-frame">
+    <header class="naj-top">
+      <div class="naj-brand" title="Diário do Caçador · Kaito Enma">
+        <span class="naj-brand-seal" aria-hidden="true"><i class="fa-solid fa-torii-gate"></i></span>
+        <h1 class="naj-brand-title">Night Assassins<span class="naj-brand-sub">Diário de Kaito Enma</span></h1>
+      </div>
+
+      <nav class="naj-tabs tabs" aria-label="Seções do diário">
+          <button type="button" class="naj-tab " data-action="tab" data-tab="missions" data-group="journal" >
+            <span>MISSÕES</span>
+          </button>
+          <button type="button" class="naj-tab " data-action="tab" data-tab="map" data-group="journal" >
+            <span>MAPA</span>
+          </button>
+          <button type="button" class="naj-tab " data-action="tab" data-tab="chronicle" data-group="journal" >
+            <span>CRÔNICA</span>
+          </button>
+          <button type="button" class="naj-tab " data-action="tab" data-tab="lore" data-group="journal" >
+            <span>LORE</span>
+          </button>
+          <button type="button" class="naj-tab " data-action="tab" data-tab="bestiary" data-group="journal" >
+            <span>ONIS E NPCs</span>
+          </button>
+          <button type="button" class="naj-tab " data-action="tab" data-tab="notes" data-group="journal" >
+            <span>ANOTAÇÕES</span>
+          </button>
+          <button type="button" class="naj-tab active" data-action="tab" data-tab="system" data-group="journal" aria-current="page">
+            <span>SISTEMA</span>
+          </button>
+      </nav>
+
+      <button type="button" class="naj-close" data-action="close" aria-label="Fechar diário (Esc ou J)" title="Fechar (Esc ou J)"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+    </header>
+
+    <main class="naj-body">
+
+
+
+
+
+        <div class="naj-system">
+          <section class="naj-sys-card">
+            <h2 class="naj-list-title"><i class="fa-solid fa-keyboard" aria-hidden="true"></i> Atalhos</h2>
+              <dl class="naj-keys">
+                <div><dt><kbd>J</kbd></dt><dd>Abrir ou fechar o diário</dd></div><div><dt><kbd>Esc</kbd></dt><dd>Fechar o diário</dd></div><div><dt><kbd>Alt + clique</kbd></dt><dd>Marcar um ponto no mapa</dd></div>
+              </dl>
+          </section>
+          
+            <section class="naj-sys-card naj-sys-gm">
+              <h2 class="naj-list-title"><i class="fa-solid fa-bug" aria-hidden="true"></i> Registro de Erros</h2>
+              <p class="naj-sys-text">Falhas do sistema capturadas nesta sessão, para mandar ao desenvolvedor.</p>
+              <button type="button" class="naj-add" data-action="openErrorLog"><i class="fa-solid fa-bug" aria-hidden="true"></i> Abrir Registro de Erros</button>
+            </section>
+          
+        </div>
+
+    </main>
+  </div>
+</div>
+</template>
+<template id="v-player-full-missions">
+
+
+
+
+
+<div class="naj-app" data-tab-active="missions">
+  <div class="naj-backdrop" aria-hidden="true"></div>
+  <div class="naj-frame">
+    <header class="naj-top">
+      <div class="naj-brand" title="Diário do Caçador · Kaito Enma">
+        <span class="naj-brand-seal" aria-hidden="true"><i class="fa-solid fa-torii-gate"></i></span>
+        <h1 class="naj-brand-title">Night Assassins<span class="naj-brand-sub">Diário de Kaito Enma</span></h1>
+      </div>
+
+      <nav class="naj-tabs tabs" aria-label="Seções do diário">
+          <button type="button" class="naj-tab active" data-action="tab" data-tab="missions" data-group="journal" aria-current="page">
+            <span>MISSÕES</span>
+          </button>
+          <button type="button" class="naj-tab " data-action="tab" data-tab="map" data-group="journal" >
+            <span>MAPA</span>
+          </button>
+          <button type="button" class="naj-tab " data-action="tab" data-tab="chronicle" data-group="journal" >
+            <span>CRÔNICA</span>
+          </button>
+          <button type="button" class="naj-tab " data-action="tab" data-tab="lore" data-group="journal" >
+            <span>LORE</span>
+          </button>
+          <button type="button" class="naj-tab " data-action="tab" data-tab="bestiary" data-group="journal" >
+            <span>ONIS E NPCs</span>
+          </button>
+          <button type="button" class="naj-tab " data-action="tab" data-tab="notes" data-group="journal" >
+            <span>ANOTAÇÕES</span>
+          </button>
+          <button type="button" class="naj-tab " data-action="tab" data-tab="system" data-group="journal" >
+            <span>SISTEMA</span>
+          </button>
+      </nav>
+
+      <button type="button" class="naj-close" data-action="close" aria-label="Fechar diário (Esc ou J)" title="Fechar (Esc ou J)"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+    </header>
+
+    <main class="naj-body">
+
+        <div class="naj-split">
+          <section class="naj-list" aria-label="Missões">
+            <header class="naj-list-head">
+              <h2 class="naj-list-title"><i class="fa-solid fa-scroll" aria-hidden="true"></i> Missões</h2>
+              
+            </header>
+              <div class="naj-groups">
+                  <h3 class="naj-group-title">Em andamento <span class="naj-count">1</span></h3>
+                  <ul class="naj-rows">  <li>
+    <button type="button" class="naj-row naj-mission-row is-active is-selected " data-action="select" data-kind="missions" data-id="m1" aria-current="true">
+      <span class="naj-row-text">
+        <span class="naj-row-title">Os sinos que tocam à meia-noite</span>
+        <span class="naj-row-sub">Corvo Kasugai do Pilar da Névoa</span>
+      </span>
+        <span class="naj-meter naj-meter-mini" aria-hidden="true"><span style="--naj-pct:60%"></span></span>
+        <span class="naj-row-pct">60%</span>
+        
+    </button>
+  </li>
+</ul>
+                  <h3 class="naj-group-title">Concluídas <span class="naj-count">1</span></h3>
+                  <ul class="naj-rows">  <li>
+    <button type="button" class="naj-row naj-mission-row is-done  " data-action="select" data-kind="missions" data-id="m2" >
+      <span class="naj-row-text">
+        <span class="naj-row-title">Escolta até a casa de glicínias</span>
+        <span class="naj-row-sub">Mestre Urokodaki</span>
+      </span>
+        
+    </button>
+  </li>
+</ul>
+              </div>
+          </section>
+
+          <article class="naj-reader" aria-live="polite">
+                <div class="naj-sheet naj-mission is-active">
+                  <span class="naj-hanko" aria-hidden="true">令</span>
+                  <header class="naj-sheet-head">
+                    <p class="naj-sheet-kicker">Ordem do Corpo de Exterminadores</p>
+                    <h2 class="naj-sheet-title">Os sinos que tocam à meia-noite</h2>
+                    <p class="naj-status naj-status-active">
+                      <i class="fa-solid fa-hourglass-half" aria-hidden="true"></i> Em andamento
+                    </p>
+                    
+                  </header>
+
+                  <div class="naj-progress">
+                    <span class="naj-progress-label" id="naj-progress-label">Progresso</span>
+                    <span class="naj-meter" role="progressbar" aria-labelledby="naj-progress-label" aria-valuemin="0" aria-valuemax="100" aria-valuenow="60"><span style="--naj-pct:60%"></span></span>
+                    <strong class="naj-progress-value">60%</strong>
+                  </div>
+
+                  <dl class="naj-facts">
+                    <div><dt><i class="fa-solid fa-user-ninja" aria-hidden="true"></i> Quem ordena</dt><dd>Corvo Kasugai do Pilar da Névoa</dd></div>
+                    <div><dt><i class="fa-solid fa-crosshairs" aria-hidden="true"></i> Objetivo</dt><dd>Descobrir o que arrasta moradores para o templo abandonado de Asakusa.</dd></div>
+                    <div><dt><i class="fa-solid fa-khanda" aria-hidden="true"></i> Recompensa</dt><dd>300 ienes e uma bainha laqueada</dd></div>
+                  </dl>
+
+                    <div class="naj-sheet-body">    <p>Três desaparecimentos em duas semanas, sempre após o sino do templo tocar sozinho.</p><p>Uma testemunha viu uma mulher de quimono vermelho subindo a escadaria sem fazer barulho.</p>
+</div>
+                </div>
+          </article>
+        </div>
+
+
+
+
+
+    </main>
+  </div>
+</div>
+</template>
+<template id="v-player-full-map">
+
+
+
+
+
+<div class="naj-app" data-tab-active="map">
+  <div class="naj-backdrop" aria-hidden="true"></div>
+  <div class="naj-frame">
+    <header class="naj-top">
+      <div class="naj-brand" title="Diário do Caçador · Kaito Enma">
+        <span class="naj-brand-seal" aria-hidden="true"><i class="fa-solid fa-torii-gate"></i></span>
+        <h1 class="naj-brand-title">Night Assassins<span class="naj-brand-sub">Diário de Kaito Enma</span></h1>
+      </div>
+
+      <nav class="naj-tabs tabs" aria-label="Seções do diário">
+          <button type="button" class="naj-tab " data-action="tab" data-tab="missions" data-group="journal" >
+            <span>MISSÕES</span>
+          </button>
+          <button type="button" class="naj-tab active" data-action="tab" data-tab="map" data-group="journal" aria-current="page">
+            <span>MAPA</span>
+          </button>
+          <button type="button" class="naj-tab " data-action="tab" data-tab="chronicle" data-group="journal" >
+            <span>CRÔNICA</span>
+          </button>
+          <button type="button" class="naj-tab " data-action="tab" data-tab="lore" data-group="journal" >
+            <span>LORE</span>
+          </button>
+          <button type="button" class="naj-tab " data-action="tab" data-tab="bestiary" data-group="journal" >
+            <span>ONIS E NPCs</span>
+          </button>
+          <button type="button" class="naj-tab " data-action="tab" data-tab="notes" data-group="journal" >
+            <span>ANOTAÇÕES</span>
+          </button>
+          <button type="button" class="naj-tab " data-action="tab" data-tab="system" data-group="journal" >
+            <span>SISTEMA</span>
+          </button>
+      </nav>
+
+      <button type="button" class="naj-close" data-action="close" aria-label="Fechar diário (Esc ou J)" title="Fechar (Esc ou J)"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+    </header>
+
+    <main class="naj-body">
+
+
+        <div class="naj-map" data-filter="all">
+          <aside class="naj-map-side" aria-label="Pontos do mapa">
+            <h2 class="naj-side-title">Pontos marcados <span class="naj-side-count">3</span></h2>
+              <ul class="naj-pin-list">
+                  <li class="naj-pin-item" data-kind="local">
+                    <button type="button" class="naj-row naj-pin-row naj-pin-local is-selected " data-action="selectPin" data-id="p1" aria-current="true">
+                      <span class="naj-pin-dot" aria-hidden="true"><i class="fa-solid fa-landmark"></i></span>
+                      <span class="naj-row-text"><span class="naj-row-title">Templo de Asakusa</span></span>
+                        
+                    </button>
+                  </li>
+                  <li class="naj-pin-item" data-kind="exploration">
+                    <button type="button" class="naj-row naj-pin-row naj-pin-exploration  " data-action="selectPin" data-id="p2" >
+                      <span class="naj-pin-dot" aria-hidden="true"><i class="fa-solid fa-compass"></i></span>
+                      <span class="naj-row-text"><span class="naj-row-title">Bosque das lanternas</span></span>
+                        
+                    </button>
+                  </li>
+                  <li class="naj-pin-item" data-kind="pin">
+                    <button type="button" class="naj-row naj-pin-row naj-pin-pin  " data-action="selectPin" data-id="p3" >
+                      <span class="naj-pin-dot" aria-hidden="true"><i class="fa-solid fa-thumbtack"></i></span>
+                      <span class="naj-row-text"><span class="naj-row-title">Barco abandonado</span></span>
+                        
+                    </button>
+                  </li>
+              </ul>
+
+                <div class="naj-pin-card naj-pin-local">
+                  <p class="naj-pin-card-kind">Local</p>
+                  <h3 class="naj-pin-card-title">Templo de Asakusa</h3>
+                  <div class="naj-pin-card-note">    <p>O sino toca sozinho à meia-noite.</p>
+</div>
+                </div>
+          </aside>
+
+          <section class="naj-map-main" aria-label="Mapa">
+            <div class="naj-subtabs" role="group" aria-label="Camadas do mapa">
+              <button type="button" class="naj-subtab is-on" data-action="mapFilter" data-filter="all" aria-pressed="true">Todos</button>
+              <button type="button" class="naj-subtab naj-pin-local " data-action="mapFilter" data-filter="local" aria-pressed="false">Locais</button>
+              <button type="button" class="naj-subtab naj-pin-exploration " data-action="mapFilter" data-filter="exploration" aria-pressed="false">Exploração</button>
+              <button type="button" class="naj-subtab naj-pin-pin " data-action="mapFilter" data-filter="pin" aria-pressed="false">Marcadores</button>
+            </div>
+
+            <div class="naj-map-view">
+                <div class="naj-map-surface" >
+                  <img class="naj-map-img" src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D&#x27;http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg&#x27;%20width%3D&#x27;1200&#x27;%20height%3D&#x27;760&#x27;%20viewBox%3D&#x27;0%200%201200%20760&#x27;%3E%0A%3Cdefs%3E%3CradialGradient%20id%3D&#x27;g&#x27;%20cx%3D&#x27;50%25&#x27;%20cy%3D&#x27;40%25&#x27;%20r%3D&#x27;75%25&#x27;%3E%3Cstop%20offset%3D&#x27;0&#x27;%20stop-color%3D&#x27;%232a2430&#x27;%2F%3E%3Cstop%20offset%3D&#x27;1&#x27;%20stop-color%3D&#x27;%230d0a10&#x27;%2F%3E%3C%2FradialGradient%3E%0A%3Cpattern%20id%3D&#x27;p&#x27;%20width%3D&#x27;40&#x27;%20height%3D&#x27;40&#x27;%20patternUnits%3D&#x27;userSpaceOnUse&#x27;%3E%3Cpath%20d%3D&#x27;M0%2040%20L40%200&#x27;%20stroke%3D&#x27;%23ffffff&#x27;%20stroke-opacity%3D&#x27;.025&#x27;%2F%3E%3C%2Fpattern%3E%3C%2Fdefs%3E%0A%3Crect%20width%3D&#x27;1200&#x27;%20height%3D&#x27;760&#x27;%20fill%3D&#x27;url(%23g)&#x27;%2F%3E%3Crect%20width%3D&#x27;1200&#x27;%20height%3D&#x27;760&#x27;%20fill%3D&#x27;url(%23p)&#x27;%2F%3E%0A%3Cpath%20d%3D&#x27;M0%20520%20C180%20470%20300%20560%20460%20520%20S760%20420%20900%20470%20S1120%20560%201200%20520%20L1200%20760%20L0%20760Z&#x27;%20fill%3D&#x27;%23151b22&#x27;%2F%3E%0A%3Cpath%20d%3D&#x27;M-20%20600%20C200%20560%20330%20640%20520%20600%20S820%20500%201000%20560%20S1150%20640%201220%20610&#x27;%20stroke%3D&#x27;%233c5a6e&#x27;%20stroke-width%3D&#x27;18&#x27;%20fill%3D&#x27;none&#x27;%20stroke-opacity%3D&#x27;.7&#x27;%2F%3E%0A%3Cpath%20d%3D&#x27;M60%20300%20L170%20150%20L260%20280%20L330%20190%20L450%20320Z&#x27;%20fill%3D&#x27;%231d1820&#x27;%20stroke%3D&#x27;%235a4a3a&#x27;%20stroke-opacity%3D&#x27;.5&#x27;%2F%3E%0A%3Cpath%20d%3D&#x27;M820%20260%20L930%20120%20L1010%20230%20L1090%20160%20L1180%20290Z&#x27;%20fill%3D&#x27;%231d1820&#x27;%20stroke%3D&#x27;%235a4a3a&#x27;%20stroke-opacity%3D&#x27;.5&#x27;%2F%3E%0A%3Cg%20fill%3D&#x27;%233a2a22&#x27;%20stroke%3D&#x27;%238a6a44&#x27;%20stroke-opacity%3D&#x27;.6&#x27;%3E%3Crect%20x%3D&#x27;560&#x27;%20y%3D&#x27;330&#x27;%20width%3D&#x27;34&#x27;%20height%3D&#x27;24&#x27;%2F%3E%3Crect%20x%3D&#x27;604&#x27;%20y%3D&#x27;318&#x27;%20width%3D&#x27;40&#x27;%20height%3D&#x27;36&#x27;%2F%3E%3Crect%20x%3D&#x27;652&#x27;%20y%3D&#x27;336&#x27;%20width%3D&#x27;30&#x27;%20height%3D&#x27;20&#x27;%2F%3E%3Crect%20x%3D&#x27;590&#x27;%20y%3D&#x27;372&#x27;%20width%3D&#x27;46&#x27;%20height%3D&#x27;26&#x27;%2F%3E%3C%2Fg%3E%0A%3Cpath%20d%3D&#x27;M520%20430%20C600%20410%20700%20420%20780%20380&#x27;%20stroke%3D&#x27;%237a5a3a&#x27;%20stroke-dasharray%3D&#x27;8%208&#x27;%20stroke-width%3D&#x27;3&#x27;%20fill%3D&#x27;none&#x27;%2F%3E%0A%3Ccircle%20cx%3D&#x27;1040&#x27;%20cy%3D&#x27;90&#x27;%20r%3D&#x27;34&#x27;%20fill%3D&#x27;%23e9d7b0&#x27;%20fill-opacity%3D&#x27;.85&#x27;%2F%3E%3Ccircle%20cx%3D&#x27;1052&#x27;%20cy%3D&#x27;82&#x27;%20r%3D&#x27;30&#x27;%20fill%3D&#x27;%232a2430&#x27;%2F%3E%0A%3Cg%20fill%3D&#x27;%23c70f1a&#x27;%20fill-opacity%3D&#x27;.18&#x27;%3E%3Ccircle%20cx%3D&#x27;300&#x27;%20cy%3D&#x27;420&#x27;%20r%3D&#x27;90&#x27;%2F%3E%3C%2Fg%3E%0A%3Ctext%20x%3D&#x27;600&#x27;%20y%3D&#x27;720&#x27;%20fill%3D&#x27;%23d9a25a&#x27;%20fill-opacity%3D&#x27;.4&#x27;%20font-family%3D&#x27;Georgia&#x27;%20font-size%3D&#x27;22&#x27;%20text-anchor%3D&#x27;middle&#x27;%20letter-spacing%3D&#x27;6&#x27;%3EDISTRITO%20DE%20ASAKUSA%3C%2Ftext%3E%0A%3C%2Fsvg%3E" alt="Mapa da região" draggable="false">
+                    <button type="button" class="naj-pin naj-pin-local is-selected " data-kind="local" data-action="selectPin" data-id="p1" style="left:51%;top:43%" aria-label="Templo de Asakusa">
+                      <span class="naj-pin-head" aria-hidden="true"><i class="fa-solid fa-landmark"></i></span>
+                      <span class="naj-pin-label">Templo de Asakusa</span>
+                    </button>
+                    <button type="button" class="naj-pin naj-pin-exploration  " data-kind="exploration" data-action="selectPin" data-id="p2" style="left:25%;top:52%" aria-label="Bosque das lanternas">
+                      <span class="naj-pin-head" aria-hidden="true"><i class="fa-solid fa-compass"></i></span>
+                      <span class="naj-pin-label">Bosque das lanternas</span>
+                    </button>
+                    <button type="button" class="naj-pin naj-pin-pin  " data-kind="pin" data-action="selectPin" data-id="p3" style="left:70%;top:70%" aria-label="Barco abandonado">
+                      <span class="naj-pin-head" aria-hidden="true"><i class="fa-solid fa-thumbtack"></i></span>
+                      <span class="naj-pin-label">Barco abandonado</span>
+                    </button>
+                </div>
+            </div>
+
+            <p class="naj-map-place">Templo de Asakusa</p>
+          </section>
+
+        </div>
+
+
+
+
+    </main>
+  </div>
+</div>
+</template>
+<template id="v-player-full-chronicle">
+
+
+
+
+
+<div class="naj-app" data-tab-active="chronicle">
+  <div class="naj-backdrop" aria-hidden="true"></div>
+  <div class="naj-frame">
+    <header class="naj-top">
+      <div class="naj-brand" title="Diário do Caçador · Kaito Enma">
+        <span class="naj-brand-seal" aria-hidden="true"><i class="fa-solid fa-torii-gate"></i></span>
+        <h1 class="naj-brand-title">Night Assassins<span class="naj-brand-sub">Diário de Kaito Enma</span></h1>
+      </div>
+
+      <nav class="naj-tabs tabs" aria-label="Seções do diário">
+          <button type="button" class="naj-tab " data-action="tab" data-tab="missions" data-group="journal" >
+            <span>MISSÕES</span>
+          </button>
+          <button type="button" class="naj-tab " data-action="tab" data-tab="map" data-group="journal" >
+            <span>MAPA</span>
+          </button>
+          <button type="button" class="naj-tab active" data-action="tab" data-tab="chronicle" data-group="journal" aria-current="page">
+            <span>CRÔNICA</span>
+          </button>
+          <button type="button" class="naj-tab " data-action="tab" data-tab="lore" data-group="journal" >
+            <span>LORE</span>
+          </button>
+          <button type="button" class="naj-tab " data-action="tab" data-tab="bestiary" data-group="journal" >
+            <span>ONIS E NPCs</span>
+          </button>
+          <button type="button" class="naj-tab " data-action="tab" data-tab="notes" data-group="journal" >
+            <span>ANOTAÇÕES</span>
+          </button>
+          <button type="button" class="naj-tab " data-action="tab" data-tab="system" data-group="journal" >
+            <span>SISTEMA</span>
+          </button>
+      </nav>
+
+      <button type="button" class="naj-close" data-action="close" aria-label="Fechar diário (Esc ou J)" title="Fechar (Esc ou J)"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+    </header>
+
+    <main class="naj-body">
+
+
+
+          <div class="naj-split">
+            <section class="naj-list" aria-label="Crônica">
+              <header class="naj-list-head">
+                <h2 class="naj-list-title"><i class="fa-solid fa-feather-pointed" aria-hidden="true"></i> Crônica</h2>
+                
+              </header>
+                <ul class="naj-rows">
+                    <li>
+                      <button type="button" class="naj-row is-selected " data-action="select" data-kind="chronicle" data-id="c1" aria-current="true">
+                        <span class="naj-row-thumb naj-row-thumb-empty" aria-hidden="true"><i class="fa-solid fa-feather-pointed"></i></span>
+                        <span class="naj-row-text">
+                          <span class="naj-row-title">A primeira noite em Asakusa</span>
+                          <span class="naj-row-sub">Taishō 3, outono</span>
+                        </span>
+                          
+                      </button>
+                    </li>
+                </ul>
+            </section>
+        
+            <article class="naj-reader" aria-live="polite">
+                  <div class="naj-sheet">
+                    <header class="naj-sheet-head">
+                      <p class="naj-sheet-kicker">Crônica</p>
+                      <h2 class="naj-sheet-title">A primeira noite em Asakusa</h2>
+                      <p class="naj-sheet-sub">Taishō 3, outono</p>
+                      
+                    </header>
+                    
+                    <div class="naj-sheet-body">    <p>O grupo chegou com a última luz.</p><p>As lanternas do mercado se apagaram uma a uma.</p>
+        </div>
+                  </div>
+            </article>
+          </div>
+
+
+
+    </main>
+  </div>
+</div>
+</template>
+<template id="v-player-full-lore">
+
+
+
+
+
+<div class="naj-app" data-tab-active="lore">
+  <div class="naj-backdrop" aria-hidden="true"></div>
+  <div class="naj-frame">
+    <header class="naj-top">
+      <div class="naj-brand" title="Diário do Caçador · Kaito Enma">
+        <span class="naj-brand-seal" aria-hidden="true"><i class="fa-solid fa-torii-gate"></i></span>
+        <h1 class="naj-brand-title">Night Assassins<span class="naj-brand-sub">Diário de Kaito Enma</span></h1>
+      </div>
+
+      <nav class="naj-tabs tabs" aria-label="Seções do diário">
+          <button type="button" class="naj-tab " data-action="tab" data-tab="missions" data-group="journal" >
+            <span>MISSÕES</span>
+          </button>
+          <button type="button" class="naj-tab " data-action="tab" data-tab="map" data-group="journal" >
+            <span>MAPA</span>
+          </button>
+          <button type="button" class="naj-tab " data-action="tab" data-tab="chronicle" data-group="journal" >
+            <span>CRÔNICA</span>
+          </button>
+          <button type="button" class="naj-tab active" data-action="tab" data-tab="lore" data-group="journal" aria-current="page">
+            <span>LORE</span>
+          </button>
+          <button type="button" class="naj-tab " data-action="tab" data-tab="bestiary" data-group="journal" >
+            <span>ONIS E NPCs</span>
+          </button>
+          <button type="button" class="naj-tab " data-action="tab" data-tab="notes" data-group="journal" >
+            <span>ANOTAÇÕES</span>
+          </button>
+          <button type="button" class="naj-tab " data-action="tab" data-tab="system" data-group="journal" >
+            <span>SISTEMA</span>
+          </button>
+      </nav>
+
+      <button type="button" class="naj-close" data-action="close" aria-label="Fechar diário (Esc ou J)" title="Fechar (Esc ou J)"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+    </header>
+
+    <main class="naj-body">
+
+
+
+            <div class="naj-page-empty">
+                <div class="naj-empty">
+            <span class="naj-empty-mark" aria-hidden="true"><i class="fa-solid fa-book-open"></i></span>
+            <p class="naj-empty-title">Nenhum segredo revelado ainda.</p>
+            <p class="naj-empty-hint">O que o Corpo descobrir sobre o mundo fica aqui.</p>
+            
+          </div>
+        
+            </div>
+
+
+
+    </main>
+  </div>
+</div>
+</template>
+<template id="v-player-full-bestiary">
+
+
+
+
+
+<div class="naj-app" data-tab-active="bestiary">
+  <div class="naj-backdrop" aria-hidden="true"></div>
+  <div class="naj-frame">
+    <header class="naj-top">
+      <div class="naj-brand" title="Diário do Caçador · Kaito Enma">
+        <span class="naj-brand-seal" aria-hidden="true"><i class="fa-solid fa-torii-gate"></i></span>
+        <h1 class="naj-brand-title">Night Assassins<span class="naj-brand-sub">Diário de Kaito Enma</span></h1>
+      </div>
+
+      <nav class="naj-tabs tabs" aria-label="Seções do diário">
+          <button type="button" class="naj-tab " data-action="tab" data-tab="missions" data-group="journal" >
+            <span>MISSÕES</span>
+          </button>
+          <button type="button" class="naj-tab " data-action="tab" data-tab="map" data-group="journal" >
+            <span>MAPA</span>
+          </button>
+          <button type="button" class="naj-tab " data-action="tab" data-tab="chronicle" data-group="journal" >
+            <span>CRÔNICA</span>
+          </button>
+          <button type="button" class="naj-tab " data-action="tab" data-tab="lore" data-group="journal" >
+            <span>LORE</span>
+          </button>
+          <button type="button" class="naj-tab active" data-action="tab" data-tab="bestiary" data-group="journal" aria-current="page">
+            <span>ONIS E NPCs</span>
+          </button>
+          <button type="button" class="naj-tab " data-action="tab" data-tab="notes" data-group="journal" >
+            <span>ANOTAÇÕES</span>
+          </button>
+          <button type="button" class="naj-tab " data-action="tab" data-tab="system" data-group="journal" >
+            <span>SISTEMA</span>
+          </button>
+      </nav>
+
+      <button type="button" class="naj-close" data-action="close" aria-label="Fechar diário (Esc ou J)" title="Fechar (Esc ou J)"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+    </header>
+
+    <main class="naj-body">
+
+
+
+          <div class="naj-split">
+            <section class="naj-list" aria-label="Onis e NPCs">
+              <header class="naj-list-head">
+                <h2 class="naj-list-title"><i class="fa-solid fa-book-skull" aria-hidden="true"></i> Onis e NPCs</h2>
+                
+              </header>
+                <ul class="naj-rows">
+                    <li>
+                      <button type="button" class="naj-row is-selected " data-action="select" data-kind="bestiary" data-id="b1" aria-current="true">
+                        <span class="naj-row-thumb naj-row-thumb-empty" aria-hidden="true"><i class="fa-solid fa-book-skull"></i></span>
+                        <span class="naj-row-text">
+                          <span class="naj-row-title">A Dama do Sino</span>
+                          <span class="naj-row-sub">Oni de Kekkijutsu sonoro</span>
+                        </span>
+                          
+                      </button>
+                    </li>
+                </ul>
+            </section>
+        
+            <article class="naj-reader" aria-live="polite">
+                  <div class="naj-sheet">
+                    <header class="naj-sheet-head">
+                      <p class="naj-sheet-kicker">Onis e NPCs</p>
+                      <h2 class="naj-sheet-title">A Dama do Sino</h2>
+                      <p class="naj-sheet-sub">Oni de Kekkijutsu sonoro</p>
+                      
+                    </header>
+                    
+                    <div class="naj-sheet-body">    <p>Ataca quem ouve o sino três vezes.</p>
+        </div>
+                  </div>
+            </article>
+          </div>
+
+
+
+    </main>
+  </div>
+</div>
+</template>
+<template id="v-player-full-notes">
+
+
+
+
+
+<div class="naj-app" data-tab-active="notes">
+  <div class="naj-backdrop" aria-hidden="true"></div>
+  <div class="naj-frame">
+    <header class="naj-top">
+      <div class="naj-brand" title="Diário do Caçador · Kaito Enma">
+        <span class="naj-brand-seal" aria-hidden="true"><i class="fa-solid fa-torii-gate"></i></span>
+        <h1 class="naj-brand-title">Night Assassins<span class="naj-brand-sub">Diário de Kaito Enma</span></h1>
+      </div>
+
+      <nav class="naj-tabs tabs" aria-label="Seções do diário">
+          <button type="button" class="naj-tab " data-action="tab" data-tab="missions" data-group="journal" >
+            <span>MISSÕES</span>
+          </button>
+          <button type="button" class="naj-tab " data-action="tab" data-tab="map" data-group="journal" >
+            <span>MAPA</span>
+          </button>
+          <button type="button" class="naj-tab " data-action="tab" data-tab="chronicle" data-group="journal" >
+            <span>CRÔNICA</span>
+          </button>
+          <button type="button" class="naj-tab " data-action="tab" data-tab="lore" data-group="journal" >
+            <span>LORE</span>
+          </button>
+          <button type="button" class="naj-tab " data-action="tab" data-tab="bestiary" data-group="journal" >
+            <span>ONIS E NPCs</span>
+          </button>
+          <button type="button" class="naj-tab active" data-action="tab" data-tab="notes" data-group="journal" aria-current="page">
+            <span>ANOTAÇÕES</span>
+          </button>
+          <button type="button" class="naj-tab " data-action="tab" data-tab="system" data-group="journal" >
+            <span>SISTEMA</span>
+          </button>
+      </nav>
+
+      <button type="button" class="naj-close" data-action="close" aria-label="Fechar diário (Esc ou J)" title="Fechar (Esc ou J)"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+    </header>
+
+    <main class="naj-body">
+
+
+
+
+        <div class="naj-split">
+          <section class="naj-list" aria-label="Minhas anotações">
+            <header class="naj-list-head">
+              <h2 class="naj-list-title"><i class="fa-solid fa-pen" aria-hidden="true"></i> Minhas anotações</h2>
+              <button type="button" class="naj-add" data-action="noteCreate"><i class="fa-solid fa-plus" aria-hidden="true"></i> Nova anotação</button>
+            </header>
+              <ul class="naj-rows">
+                  <li>
+                    <button type="button" class="naj-row is-selected" data-action="select" data-kind="notes" data-id="n1" aria-current="true">
+                      <span class="naj-row-text">
+                        <span class="naj-row-title">Pistas do templo</span>
+                        <span class="naj-row-sub">há 2 h</span>
+                      </span>
+                    </button>
+                  </li>
+              </ul>
+          </section>
+
+          <article class="naj-reader" aria-live="polite">
+                <div class="naj-sheet naj-note">
+                  <header class="naj-sheet-head">
+                    <p class="naj-sheet-kicker">Anotação pessoal</p>
+                    <h2 class="naj-sheet-title">Pistas do templo</h2>
+                    <p class="naj-sheet-sub">Atualizada há 2 h</p>
+                  </header>
+                  <div class="naj-sheet-body">    <p>O sino não tem badalo.</p><p>Perguntar ao monge sobre o incêndio de 1912.</p>
+</div>
+                </div>
+                <div class="naj-gm-bar naj-owner-bar" role="group" aria-label="Anotação">
+                  <button type="button" class="naj-tool" data-action="noteEdit" data-id="n1"><i class="fa-solid fa-pen" aria-hidden="true"></i> Editar</button>
+                  <button type="button" class="naj-tool naj-tool-danger" data-action="noteDelete" data-id="n1"><i class="fa-solid fa-trash-can" aria-hidden="true"></i> Apagar</button>
+                </div>
+          </article>
+        </div>
+
+
+    </main>
+  </div>
+</div>
+</template>
+<template id="v-player-full-system">
+
+
+
+
+
+<div class="naj-app" data-tab-active="system">
+  <div class="naj-backdrop" aria-hidden="true"></div>
+  <div class="naj-frame">
+    <header class="naj-top">
+      <div class="naj-brand" title="Diário do Caçador · Kaito Enma">
+        <span class="naj-brand-seal" aria-hidden="true"><i class="fa-solid fa-torii-gate"></i></span>
+        <h1 class="naj-brand-title">Night Assassins<span class="naj-brand-sub">Diário de Kaito Enma</span></h1>
+      </div>
+
+      <nav class="naj-tabs tabs" aria-label="Seções do diário">
+          <button type="button" class="naj-tab " data-action="tab" data-tab="missions" data-group="journal" >
+            <span>MISSÕES</span>
+          </button>
+          <button type="button" class="naj-tab " data-action="tab" data-tab="map" data-group="journal" >
+            <span>MAPA</span>
+          </button>
+          <button type="button" class="naj-tab " data-action="tab" data-tab="chronicle" data-group="journal" >
+            <span>CRÔNICA</span>
+          </button>
+          <button type="button" class="naj-tab " data-action="tab" data-tab="lore" data-group="journal" >
+            <span>LORE</span>
+          </button>
+          <button type="button" class="naj-tab " data-action="tab" data-tab="bestiary" data-group="journal" >
+            <span>ONIS E NPCs</span>
+          </button>
+          <button type="button" class="naj-tab " data-action="tab" data-tab="notes" data-group="journal" >
+            <span>ANOTAÇÕES</span>
+          </button>
+          <button type="button" class="naj-tab active" data-action="tab" data-tab="system" data-group="journal" aria-current="page">
+            <span>SISTEMA</span>
+          </button>
+      </nav>
+
+      <button type="button" class="naj-close" data-action="close" aria-label="Fechar diário (Esc ou J)" title="Fechar (Esc ou J)"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+    </header>
+
+    <main class="naj-body">
+
+
+
+
+
+        <div class="naj-system">
+          <section class="naj-sys-card">
+            <h2 class="naj-list-title"><i class="fa-solid fa-keyboard" aria-hidden="true"></i> Atalhos</h2>
+              <dl class="naj-keys">
+                <div><dt><kbd>J</kbd></dt><dd>Abrir ou fechar o diário</dd></div><div><dt><kbd>Esc</kbd></dt><dd>Fechar o diário</dd></div>
+              </dl>
+          </section>
+          
+        </div>
+
+    </main>
+  </div>
+</div>
+</template>
+<template id="v-player-empty-missions">
+
+
+
+
+
+<div class="naj-app" data-tab-active="missions">
+  <div class="naj-backdrop" aria-hidden="true"></div>
+  <div class="naj-frame">
+    <header class="naj-top">
+      <div class="naj-brand" title="Diário do Caçador · Kaito Enma">
+        <span class="naj-brand-seal" aria-hidden="true"><i class="fa-solid fa-torii-gate"></i></span>
+        <h1 class="naj-brand-title">Night Assassins<span class="naj-brand-sub">Diário de Kaito Enma</span></h1>
+      </div>
+
+      <nav class="naj-tabs tabs" aria-label="Seções do diário">
+          <button type="button" class="naj-tab active" data-action="tab" data-tab="missions" data-group="journal" aria-current="page">
+            <span>MISSÕES</span>
+          </button>
+          <button type="button" class="naj-tab " data-action="tab" data-tab="map" data-group="journal" >
+            <span>MAPA</span>
+          </button>
+          <button type="button" class="naj-tab " data-action="tab" data-tab="chronicle" data-group="journal" >
+            <span>CRÔNICA</span>
+          </button>
+          <button type="button" class="naj-tab " data-action="tab" data-tab="lore" data-group="journal" >
+            <span>LORE</span>
+          </button>
+          <button type="button" class="naj-tab " data-action="tab" data-tab="bestiary" data-group="journal" >
+            <span>ONIS E NPCs</span>
+          </button>
+          <button type="button" class="naj-tab " data-action="tab" data-tab="notes" data-group="journal" >
+            <span>ANOTAÇÕES</span>
+          </button>
+          <button type="button" class="naj-tab " data-action="tab" data-tab="system" data-group="journal" >
+            <span>SISTEMA</span>
+          </button>
+      </nav>
+
+      <button type="button" class="naj-close" data-action="close" aria-label="Fechar diário (Esc ou J)" title="Fechar (Esc ou J)"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+    </header>
+
+    <main class="naj-body">
+
+          <div class="naj-page-empty">
+              <div class="naj-empty">
+    <span class="naj-empty-mark" aria-hidden="true"><i class="fa-solid fa-scroll"></i></span>
+    <p class="naj-empty-title">Nenhuma missão</p>
+    <p class="naj-empty-hint">Quando o Corpo enviar uma ordem, ela aparece aqui.</p>
+    
+  </div>
+
+          </div>
+
+
+
+
+
+    </main>
+  </div>
+</div>
+</template>
+<template id="v-player-empty-map">
+
+
+
+
+
+<div class="naj-app" data-tab-active="map">
+  <div class="naj-backdrop" aria-hidden="true"></div>
+  <div class="naj-frame">
+    <header class="naj-top">
+      <div class="naj-brand" title="Diário do Caçador · Kaito Enma">
+        <span class="naj-brand-seal" aria-hidden="true"><i class="fa-solid fa-torii-gate"></i></span>
+        <h1 class="naj-brand-title">Night Assassins<span class="naj-brand-sub">Diário de Kaito Enma</span></h1>
+      </div>
+
+      <nav class="naj-tabs tabs" aria-label="Seções do diário">
+          <button type="button" class="naj-tab " data-action="tab" data-tab="missions" data-group="journal" >
+            <span>MISSÕES</span>
+          </button>
+          <button type="button" class="naj-tab active" data-action="tab" data-tab="map" data-group="journal" aria-current="page">
+            <span>MAPA</span>
+          </button>
+          <button type="button" class="naj-tab " data-action="tab" data-tab="chronicle" data-group="journal" >
+            <span>CRÔNICA</span>
+          </button>
+          <button type="button" class="naj-tab " data-action="tab" data-tab="lore" data-group="journal" >
+            <span>LORE</span>
+          </button>
+          <button type="button" class="naj-tab " data-action="tab" data-tab="bestiary" data-group="journal" >
+            <span>ONIS E NPCs</span>
+          </button>
+          <button type="button" class="naj-tab " data-action="tab" data-tab="notes" data-group="journal" >
+            <span>ANOTAÇÕES</span>
+          </button>
+          <button type="button" class="naj-tab " data-action="tab" data-tab="system" data-group="journal" >
+            <span>SISTEMA</span>
+          </button>
+      </nav>
+
+      <button type="button" class="naj-close" data-action="close" aria-label="Fechar diário (Esc ou J)" title="Fechar (Esc ou J)"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+    </header>
+
+    <main class="naj-body">
+
+
+        <div class="naj-map" data-filter="all">
+          <aside class="naj-map-side" aria-label="Pontos do mapa">
+            <h2 class="naj-side-title">Pontos marcados <span class="naj-side-count">0</span></h2>
+              <p class="naj-side-empty">Nenhum ponto nesta camada.</p>
+
+          </aside>
+
+          <section class="naj-map-main" aria-label="Mapa">
+            <div class="naj-subtabs" role="group" aria-label="Camadas do mapa">
+              <button type="button" class="naj-subtab is-on" data-action="mapFilter" data-filter="all" aria-pressed="true">Todos</button>
+              <button type="button" class="naj-subtab naj-pin-local " data-action="mapFilter" data-filter="local" aria-pressed="false">Locais</button>
+              <button type="button" class="naj-subtab naj-pin-exploration " data-action="mapFilter" data-filter="exploration" aria-pressed="false">Exploração</button>
+              <button type="button" class="naj-subtab naj-pin-pin " data-action="mapFilter" data-filter="pin" aria-pressed="false">Marcadores</button>
+            </div>
+
+            <div class="naj-map-view">
+                  <div class="naj-empty">
+                    <span class="naj-empty-mark" aria-hidden="true"><i class="fa-solid fa-map-location-dot"></i></span>
+                    <p class="naj-empty-title">O mapa ainda está em branco.</p>
+                    <p class="naj-empty-hint">O Mestre ainda não abriu o mapa da região.</p>
+                    
+                  </div>
+            </div>
+
+            <p class="naj-map-place">Mapa da região</p>
+          </section>
+
+        </div>
+
+
+
+
+    </main>
+  </div>
+</div>
+</template>
+<template id="v-player-empty-chronicle">
+
+
+
+
+
+<div class="naj-app" data-tab-active="chronicle">
+  <div class="naj-backdrop" aria-hidden="true"></div>
+  <div class="naj-frame">
+    <header class="naj-top">
+      <div class="naj-brand" title="Diário do Caçador · Kaito Enma">
+        <span class="naj-brand-seal" aria-hidden="true"><i class="fa-solid fa-torii-gate"></i></span>
+        <h1 class="naj-brand-title">Night Assassins<span class="naj-brand-sub">Diário de Kaito Enma</span></h1>
+      </div>
+
+      <nav class="naj-tabs tabs" aria-label="Seções do diário">
+          <button type="button" class="naj-tab " data-action="tab" data-tab="missions" data-group="journal" >
+            <span>MISSÕES</span>
+          </button>
+          <button type="button" class="naj-tab " data-action="tab" data-tab="map" data-group="journal" >
+            <span>MAPA</span>
+          </button>
+          <button type="button" class="naj-tab active" data-action="tab" data-tab="chronicle" data-group="journal" aria-current="page">
+            <span>CRÔNICA</span>
+          </button>
+          <button type="button" class="naj-tab " data-action="tab" data-tab="lore" data-group="journal" >
+            <span>LORE</span>
+          </button>
+          <button type="button" class="naj-tab " data-action="tab" data-tab="bestiary" data-group="journal" >
+            <span>ONIS E NPCs</span>
+          </button>
+          <button type="button" class="naj-tab " data-action="tab" data-tab="notes" data-group="journal" >
+            <span>ANOTAÇÕES</span>
+          </button>
+          <button type="button" class="naj-tab " data-action="tab" data-tab="system" data-group="journal" >
+            <span>SISTEMA</span>
+          </button>
+      </nav>
+
+      <button type="button" class="naj-close" data-action="close" aria-label="Fechar diário (Esc ou J)" title="Fechar (Esc ou J)"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+    </header>
+
+    <main class="naj-body">
+
+
+
+            <div class="naj-page-empty">
+                <div class="naj-empty">
+            <span class="naj-empty-mark" aria-hidden="true"><i class="fa-solid fa-feather-pointed"></i></span>
+            <p class="naj-empty-title">A crônica ainda não tem páginas.</p>
+            <p class="naj-empty-hint">O Mestre escreve aqui o que já aconteceu.</p>
+            
+          </div>
+        
+            </div>
+
+
+
+    </main>
+  </div>
+</div>
+</template>
+<template id="v-player-empty-lore">
+
+
+
+
+
+<div class="naj-app" data-tab-active="lore">
+  <div class="naj-backdrop" aria-hidden="true"></div>
+  <div class="naj-frame">
+    <header class="naj-top">
+      <div class="naj-brand" title="Diário do Caçador · Kaito Enma">
+        <span class="naj-brand-seal" aria-hidden="true"><i class="fa-solid fa-torii-gate"></i></span>
+        <h1 class="naj-brand-title">Night Assassins<span class="naj-brand-sub">Diário de Kaito Enma</span></h1>
+      </div>
+
+      <nav class="naj-tabs tabs" aria-label="Seções do diário">
+          <button type="button" class="naj-tab " data-action="tab" data-tab="missions" data-group="journal" >
+            <span>MISSÕES</span>
+          </button>
+          <button type="button" class="naj-tab " data-action="tab" data-tab="map" data-group="journal" >
+            <span>MAPA</span>
+          </button>
+          <button type="button" class="naj-tab " data-action="tab" data-tab="chronicle" data-group="journal" >
+            <span>CRÔNICA</span>
+          </button>
+          <button type="button" class="naj-tab active" data-action="tab" data-tab="lore" data-group="journal" aria-current="page">
+            <span>LORE</span>
+          </button>
+          <button type="button" class="naj-tab " data-action="tab" data-tab="bestiary" data-group="journal" >
+            <span>ONIS E NPCs</span>
+          </button>
+          <button type="button" class="naj-tab " data-action="tab" data-tab="notes" data-group="journal" >
+            <span>ANOTAÇÕES</span>
+          </button>
+          <button type="button" class="naj-tab " data-action="tab" data-tab="system" data-group="journal" >
+            <span>SISTEMA</span>
+          </button>
+      </nav>
+
+      <button type="button" class="naj-close" data-action="close" aria-label="Fechar diário (Esc ou J)" title="Fechar (Esc ou J)"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+    </header>
+
+    <main class="naj-body">
+
+
+
+            <div class="naj-page-empty">
+                <div class="naj-empty">
+            <span class="naj-empty-mark" aria-hidden="true"><i class="fa-solid fa-book-open"></i></span>
+            <p class="naj-empty-title">Nenhum segredo revelado ainda.</p>
+            <p class="naj-empty-hint">O que o Corpo descobrir sobre o mundo fica aqui.</p>
+            
+          </div>
+        
+            </div>
+
+
+
+    </main>
+  </div>
+</div>
+</template>
+<template id="v-player-empty-bestiary">
+
+
+
+
+
+<div class="naj-app" data-tab-active="bestiary">
+  <div class="naj-backdrop" aria-hidden="true"></div>
+  <div class="naj-frame">
+    <header class="naj-top">
+      <div class="naj-brand" title="Diário do Caçador · Kaito Enma">
+        <span class="naj-brand-seal" aria-hidden="true"><i class="fa-solid fa-torii-gate"></i></span>
+        <h1 class="naj-brand-title">Night Assassins<span class="naj-brand-sub">Diário de Kaito Enma</span></h1>
+      </div>
+
+      <nav class="naj-tabs tabs" aria-label="Seções do diário">
+          <button type="button" class="naj-tab " data-action="tab" data-tab="missions" data-group="journal" >
+            <span>MISSÕES</span>
+          </button>
+          <button type="button" class="naj-tab " data-action="tab" data-tab="map" data-group="journal" >
+            <span>MAPA</span>
+          </button>
+          <button type="button" class="naj-tab " data-action="tab" data-tab="chronicle" data-group="journal" >
+            <span>CRÔNICA</span>
+          </button>
+          <button type="button" class="naj-tab " data-action="tab" data-tab="lore" data-group="journal" >
+            <span>LORE</span>
+          </button>
+          <button type="button" class="naj-tab active" data-action="tab" data-tab="bestiary" data-group="journal" aria-current="page">
+            <span>ONIS E NPCs</span>
+          </button>
+          <button type="button" class="naj-tab " data-action="tab" data-tab="notes" data-group="journal" >
+            <span>ANOTAÇÕES</span>
+          </button>
+          <button type="button" class="naj-tab " data-action="tab" data-tab="system" data-group="journal" >
+            <span>SISTEMA</span>
+          </button>
+      </nav>
+
+      <button type="button" class="naj-close" data-action="close" aria-label="Fechar diário (Esc ou J)" title="Fechar (Esc ou J)"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+    </header>
+
+    <main class="naj-body">
+
+
+
+            <div class="naj-page-empty">
+                <div class="naj-empty">
+            <span class="naj-empty-mark" aria-hidden="true"><i class="fa-solid fa-book-skull"></i></span>
+            <p class="naj-empty-title">Nenhum rosto conhecido ainda.</p>
+            <p class="naj-empty-hint">Onis enfrentados e aliados encontrados aparecem aqui.</p>
+            
+          </div>
+        
+            </div>
+
+
+
+    </main>
+  </div>
+</div>
+</template>
+<template id="v-player-empty-notes">
+
+
+
+
+
+<div class="naj-app" data-tab-active="notes">
+  <div class="naj-backdrop" aria-hidden="true"></div>
+  <div class="naj-frame">
+    <header class="naj-top">
+      <div class="naj-brand" title="Diário do Caçador · Kaito Enma">
+        <span class="naj-brand-seal" aria-hidden="true"><i class="fa-solid fa-torii-gate"></i></span>
+        <h1 class="naj-brand-title">Night Assassins<span class="naj-brand-sub">Diário de Kaito Enma</span></h1>
+      </div>
+
+      <nav class="naj-tabs tabs" aria-label="Seções do diário">
+          <button type="button" class="naj-tab " data-action="tab" data-tab="missions" data-group="journal" >
+            <span>MISSÕES</span>
+          </button>
+          <button type="button" class="naj-tab " data-action="tab" data-tab="map" data-group="journal" >
+            <span>MAPA</span>
+          </button>
+          <button type="button" class="naj-tab " data-action="tab" data-tab="chronicle" data-group="journal" >
+            <span>CRÔNICA</span>
+          </button>
+          <button type="button" class="naj-tab " data-action="tab" data-tab="lore" data-group="journal" >
+            <span>LORE</span>
+          </button>
+          <button type="button" class="naj-tab " data-action="tab" data-tab="bestiary" data-group="journal" >
+            <span>ONIS E NPCs</span>
+          </button>
+          <button type="button" class="naj-tab active" data-action="tab" data-tab="notes" data-group="journal" aria-current="page">
+            <span>ANOTAÇÕES</span>
+          </button>
+          <button type="button" class="naj-tab " data-action="tab" data-tab="system" data-group="journal" >
+            <span>SISTEMA</span>
+          </button>
+      </nav>
+
+      <button type="button" class="naj-close" data-action="close" aria-label="Fechar diário (Esc ou J)" title="Fechar (Esc ou J)"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+    </header>
+
+    <main class="naj-body">
+
+
+
+
+          <div class="naj-page-empty">
+              <div class="naj-empty">
+    <span class="naj-empty-mark" aria-hidden="true"><i class="fa-solid fa-feather"></i></span>
+    <p class="naj-empty-title">Caderno em branco</p>
+    <p class="naj-empty-hint">Só você vê o que escrever aqui.</p>
+    <div class="naj-empty-actions"><button type="button" class="naj-add" data-action="noteCreate"><i class="fa-solid fa-plus" aria-hidden="true"></i> Nova anotação</button></div>
+  </div>
+
+          </div>
+
+
+    </main>
+  </div>
+</div>
+</template>
+<template id="v-player-empty-system">
+
+
+
+
+
+<div class="naj-app" data-tab-active="system">
+  <div class="naj-backdrop" aria-hidden="true"></div>
+  <div class="naj-frame">
+    <header class="naj-top">
+      <div class="naj-brand" title="Diário do Caçador · Kaito Enma">
+        <span class="naj-brand-seal" aria-hidden="true"><i class="fa-solid fa-torii-gate"></i></span>
+        <h1 class="naj-brand-title">Night Assassins<span class="naj-brand-sub">Diário de Kaito Enma</span></h1>
+      </div>
+
+      <nav class="naj-tabs tabs" aria-label="Seções do diário">
+          <button type="button" class="naj-tab " data-action="tab" data-tab="missions" data-group="journal" >
+            <span>MISSÕES</span>
+          </button>
+          <button type="button" class="naj-tab " data-action="tab" data-tab="map" data-group="journal" >
+            <span>MAPA</span>
+          </button>
+          <button type="button" class="naj-tab " data-action="tab" data-tab="chronicle" data-group="journal" >
+            <span>CRÔNICA</span>
+          </button>
+          <button type="button" class="naj-tab " data-action="tab" data-tab="lore" data-group="journal" >
+            <span>LORE</span>
+          </button>
+          <button type="button" class="naj-tab " data-action="tab" data-tab="bestiary" data-group="journal" >
+            <span>ONIS E NPCs</span>
+          </button>
+          <button type="button" class="naj-tab " data-action="tab" data-tab="notes" data-group="journal" >
+            <span>ANOTAÇÕES</span>
+          </button>
+          <button type="button" class="naj-tab active" data-action="tab" data-tab="system" data-group="journal" aria-current="page">
+            <span>SISTEMA</span>
+          </button>
+      </nav>
+
+      <button type="button" class="naj-close" data-action="close" aria-label="Fechar diário (Esc ou J)" title="Fechar (Esc ou J)"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+    </header>
+
+    <main class="naj-body">
+
+
+
+
+
+        <div class="naj-system">
+          <section class="naj-sys-card">
+            <h2 class="naj-list-title"><i class="fa-solid fa-keyboard" aria-hidden="true"></i> Atalhos</h2>
+              <dl class="naj-keys">
+                <div><dt><kbd>J</kbd></dt><dd>Abrir ou fechar o diário</dd></div><div><dt><kbd>Esc</kbd></dt><dd>Fechar o diário</dd></div>
+              </dl>
+          </section>
+          
+        </div>
+
+    </main>
+  </div>
+</div>
+</template>
+<script>
+const st = { role: 'gm', set: 'full', tab: 'missions', size: 'full' };
+const win = document.getElementById('night-assassins-journal');
+function draw(){ const t=document.getElementById('v-'+st.role+'-'+st.set+'-'+st.tab); win.replaceChildren(t.content.cloneNode(true));
+  if (st.size==='full') { win.style.width=''; win.style.height=''; } else { const [w,h]=st.size.split('x'); win.style.width=w+'px'; win.style.height=h+'px'; }
+  document.querySelectorAll('[data-pv]').forEach(b=>b.setAttribute('aria-pressed', String(st[b.dataset.pv]===b.dataset.v))); }
+document.addEventListener('click', e => {
+  const pv = e.target.closest('[data-pv]'); if (pv) { st[pv.dataset.pv]=pv.dataset.v; return draw(); }
+  const a = e.target.closest('[data-action]'); if (!a) return;
+  if (a.dataset.action==='tab') { st.tab=a.dataset.tab; draw(); win.querySelector('.naj-tab.active')?.focus(); }
+  if (a.dataset.action==='mapFilter') { win.querySelector('.naj-map').dataset.filter=a.dataset.filter; win.querySelectorAll('.naj-filter').forEach(f=>{const on=f===a; f.classList.toggle('is-on',on); f.setAttribute('aria-pressed',String(on));}); }
+});
+const q=new URLSearchParams(location.search); for (const k of Object.keys(st)) if (q.get(k)) st[k]=q.get(k);
+draw();
+</script></body></html>

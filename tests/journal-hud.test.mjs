@@ -1,0 +1,614 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {
+    TABS, buildContext, clampPan, formHtml, zoomView, newRecord, normalizeList, paragraphs, removeRecord, upsertRecord
+} from '../module/core/journal-data.mjs';
+
+const mission = (id, extra = {}) => ({ id, title: id, status: 'active', visible: true, ...extra });
+
+test('abas na ordem do contrato', () => {
+    assert.deepEqual(TABS.map((tab) => tab.id),
+        ['missions', 'map', 'chronicle', 'lore', 'bestiary', 'notes', 'system']);
+    assert.ok(TABS.every((tab) => tab.label && tab.icon));
+});
+
+test('normalização: entrada inválida, enums, limites e visibilidade', () => {
+    assert.deepEqual(normalizeList('missions', 'lixo'), []);
+    assert.deepEqual(normalizeList('pins', [null, 3, 'x', { title: 'sem id' }]), []);
+    const [m] = normalizeList('missions', [{ id: 'm', status: 'zzz', progress: 250, visible: 'true' }]);
+    assert.equal(m.status, 'active');
+    assert.equal(m.progress, 100);
+    assert.equal(m.visible, false);
+    assert.equal(m.title, '');
+    const [p] = normalizeList('pins', [{ id: 'p', x: -1, y: 'abc', kind: 'nave' }]);
+    assert.deepEqual([p.x, p.y, p.kind], [0, 0, 'pin']);
+});
+
+test('paragraphs separa linhas e descarta vazias', () => {
+    assert.deepEqual(paragraphs(' a \r\n\r\n b\n'), ['a', 'b']);
+    assert.deepEqual(paragraphs(undefined), []);
+});
+
+test('jogador não recebe registro invisível, nem pelo id lembrado', () => {
+    const data = {
+        missions: [mission('secreta', { visible: false }), mission('aberta')],
+        lore: [{ id: 'oculto', title: 'o', visible: false }],
+        pins: [{ id: 'pin-oculto', x: 0.5, y: 0.5, visible: false }]
+    };
+    const state = { selected: { missions: 'secreta', lore: 'oculto', map: 'pin-oculto' } };
+    const player = buildContext(data, state, { isGM: false });
+    assert.deepEqual(player.missions.active.map((m) => m.id), ['aberta']);
+    assert.equal(player.missions.selected.id, 'aberta');
+    assert.deepEqual(player.lore, { entries: [], selected: null });
+    assert.deepEqual(player.map.pins, []);
+    assert.equal(player.map.selectedPin, null);
+    const gm = buildContext(data, state, { isGM: true });
+    assert.equal(gm.missions.selected.id, 'secreta');
+    assert.equal(gm.lore.selected.id, 'oculto');
+    assert.equal(gm.map.selectedPin.id, 'pin-oculto');
+});
+
+test('missões separadas por status, com paragraphs vindo de notes', () => {
+    const context = buildContext({
+        missions: [mission('a'), mission('b', { status: 'done' }), mission('c', { status: 'failed', notes: '1\n2' })]
+    }, { selected: { missions: 'c' } }, { isGM: false });
+    assert.deepEqual(['active', 'done', 'failed'].map((k) => context.missions[k].map((m) => m.id)), [['a'], ['b'], ['c']]);
+    assert.deepEqual(context.missions.selected.paragraphs, ['1', '2']);
+});
+
+test('mapa: filtro por tipo, posição em % e pin selecionado só se listado', () => {
+    const data = {
+        mapImage: 'mapa.webp',
+        pins: [
+            { id: 'l', kind: 'local', x: 0.25, y: 1, note: 'n', visible: true },
+            { id: 'e', kind: 'exploration', x: 0, y: 0, visible: true }
+        ]
+    };
+    const all = buildContext(data, {}, { isGM: false });
+    assert.equal(all.map.image, 'mapa.webp');
+    assert.equal(all.map.filter, 'all');
+    assert.equal(all.map.selectedPin, null);
+    assert.deepEqual([all.map.pins[0].left, all.map.pins[0].top], ['25%', '100%']);
+    const filtered = buildContext(data, { filter: 'exploration', selected: { map: 'l' } }, { isGM: false });
+    assert.deepEqual(filtered.map.pins.map((p) => p.id), ['e']);
+    assert.equal(filtered.map.selectedPin, null);
+});
+
+test('contexto: chaves do contrato, aba ativa, anotações recentes primeiro e sistema', () => {
+    const notes = [
+        { id: 'velha', title: 'v', updated: '2026-01-01T00:00:00.000Z' },
+        { id: 'nova', title: 'n', text: 'x', updated: '2026-02-01T00:00:00.000Z' }
+    ];
+    const context = buildContext({ notes }, { tab: 'notes' }, { isGM: false, userName: 'Ana' });
+    assert.deepEqual(Object.keys(context).sort(), ['activeTab', 'bestiary', 'chronicle', 'isGM', 'lore', 'map',
+        'missions', 'notes', 'system', 'tabs', 'userName']);
+    assert.equal(context.userName, 'Ana');
+    assert.equal(context.activeTab, 'notes');
+    assert.deepEqual(context.tabs.filter((t) => t.active).map((t) => t.id), ['notes']);
+    assert.deepEqual(context.notes.entries.map((n) => n.id), ['nova', 'velha']);
+    assert.equal(context.notes.selected.id, 'nova');
+    assert.equal(context.system.showErrorLog, false);
+    assert.ok(context.system.shortcuts.some((s) => s.key === 'J'));
+    assert.equal(buildContext({}, { tab: 'nada' }, { isGM: true }).activeTab, 'missions');
+    assert.equal(buildContext({}, {}, { isGM: true }).system.showErrorLog, true);
+});
+
+test('upsert e remove não mutam a lista; newRecord aplica o padrão', () => {
+    const list = [mission('a')];
+    const added = upsertRecord(list, mission('b'));
+    const changed = upsertRecord(added, mission('a', { title: 'novo' }));
+    assert.deepEqual(changed.map((m) => m.title), ['novo', 'b']);
+    assert.deepEqual(removeRecord(changed, 'a').map((m) => m.id), ['b']);
+    assert.equal(list.length, 1);
+    assert.equal(list[0].title, 'a');
+    assert.equal(newRecord('missions', 'z').visible, false);
+    assert.equal(newRecord('missions', 'z').id, 'z');
+});
+
+test('formulário escapa os valores e marca seleção', () => {
+    // status não vai mais no formulário da missão: sai pelo Fechamento (closeMission), não por edição
+    const html = formHtml('missions', { title: '"><img src=x>', notes: '</textarea>', officialClass: 'B', visible: true });
+    assert.ok(!html.includes('<img'));
+    assert.equal(html.split('</textarea>').length - 1, html.split('<textarea').length - 1);
+    assert.match(html, /value="B" selected/);
+    assert.ok(!html.includes('name="status"'));
+    assert.match(html, /name="visible" checked/);
+    assert.ok(!formHtml('notes', {}).includes('name="visible"'));
+});
+
+test('mapa: zoom mantém o ponto sob o cursor e o arraste não abre buraco', () => {
+    const view = zoomView({ z: 1, x: 0, y: 0 }, 2, 100, 50);
+    assert.deepEqual(view, { z: 2, x: -100, y: -50 });
+    assert.equal(zoomView(view, 100, 0, 0).z, 4);
+    assert.equal(zoomView(view, 0.01, 0, 0).z, 1);
+    assert.ok(clampPan(50, 800, 400, 0) === 0);
+    assert.equal(clampPan(-900, 800, 400, 0), -400);
+    assert.equal(clampPan(-100, 800, 400, 0), -100);
+    assert.equal(clampPan(30, 200, 400, 0), 100);
+});
+
+// --- Foundry glue (fakes: não prova o runtime do Foundry) ---
+
+/** Estado compartilhado pelos fakes: avisos, cartões de chat, documentos por uuid e atores do mundo. */
+const notices = [];
+const posted = [];
+const docs = new Map();
+const actorsStore = (() => {
+    const actors = new Map();
+    return {
+        put(actor) { actors.set(actor.id, actor); return actor; },
+        get: (id) => actors.get(id),
+        filter: (fn) => [...actors.values()].filter(fn),
+        map: (fn) => [...actors.values()].map(fn),
+        clear() { actors.clear(); }
+    };
+})();
+const fakeActor = (id, name, extra = {}) => actorsStore.put({
+    id, name, type: 'slayer', hasPlayerOwner: true, system: { honorCoins: 0 }, created: [],
+    async update(patch) { this.system.honorCoins = patch['system.honorCoins']; },
+    async createEmbeddedDocuments(type, list) { this.created.push(...list); },
+    ...extra
+});
+const resetFakes = () => {
+    actorsStore.clear();
+    notices.length = 0;
+    posted.length = 0;
+    docs.clear();
+};
+const pergaminho = () => ({
+    documentName: 'Item',
+    uuid: 'Item.pergaminho',
+    name: 'Pergaminho',
+    img: '',
+    toObject: () => ({ _id: 'x', name: 'Pergaminho', type: 'gear', system: { quantity: 1 } })
+});
+const assaltoB = () => ({
+    id: 'm1', title: 'Assalto', status: 'active', visible: true, officialClass: 'B',
+    reward: { items: [{ uuid: 'Item.pergaminho', name: 'Pergaminho', img: '', qty: 1 }] }
+});
+
+let glueCount = 0;
+
+/** Cada chamada importa uma cópia nova do módulo: a DialogV2, o ApplicationV2 e o hud ficam ligados às fakes desta chamada. */
+async function glue() {
+    const world = new Map();
+    const registered = { settings: {}, keys: {}, hooks: {}, listeners: [], emitted: [] };
+    const answers = [];
+    const confirms = [];
+    const confirmAnswers = []; // respostas dos avisos (sim por padrão)
+    class FakeApp {
+        rendered = false;
+        async _onFirstRender() {}
+        async _onRender() {}
+        renders = 0;
+        async render() { this.rendered = true; this.renders += 1; return this; }
+        async close() { this.rendered = false; return this; }
+    }
+    globalThis.foundry = {
+        applications: {
+            api: {
+                ApplicationV2: FakeApp,
+                HandlebarsApplicationMixin: (Base) => Base,
+                DialogV2: {
+                    input: async () => answers.shift()(),
+                    wait: async () => answers.shift()(),
+                    confirm: async (opts) => { confirms.push(opts.content); return confirmAnswers.length ? confirmAnswers.shift() : true; }
+                }
+            },
+            ux: { TextEditor: { getDragEventData: (event) => event.dragData ?? null } }
+        },
+        utils: { randomID: () => 'novo-id' }
+    };
+    globalThis.CONST = { KEYBINDING_PRECEDENCE: { PRIORITY: 0 } };
+    globalThis.Hooks = { once: (name, fn) => { registered.hooks[name] = fn; }, on: () => {} };
+    globalThis.game = {
+        user: { isGM: true, name: 'Mestre', getFlag: () => undefined, setFlag: async (...args) => { registered.flag = args; } },
+        keybindings: { register: (ns, key, config) => { registered.keys[key] = config; } },
+        settings: {
+            register: (ns, key, config) => { registered.settings[key] = config; world.set(key, config.default); },
+            get: (ns, key) => world.get(key),
+            set: async (ns, key, value) => { world.set(key, value); }
+        },
+        socket: {
+            on: (channel, fn) => registered.listeners.push([channel, fn]),
+            emit: (channel, payload) => registered.emitted.push([channel, payload])
+        },
+        actors: actorsStore
+    };
+    globalThis.ui = { notifications: { warn: (m) => notices.push(['warn', m]), error: (m) => notices.push(['error', m]) } };
+    globalThis.ChatMessage = { create: async (data) => { posted.push(data); } };
+    globalThis.fromUuid = async (uuid) => docs.get(uuid) ?? null;
+    const module = await import(`../module/apps/journal-hud.mjs?glue=${++glueCount}`);
+    module.registerJournalHud();
+    registered.hooks.ready();
+    return { module, registered, world, answers, confirms, confirmAnswers };
+}
+
+test('glue: settings de mundo, teclas, socket, permissões e releitura após o diálogo', async () => {
+    resetFakes();
+    const { module, registered, world, answers } = await glue();
+    assert.deepEqual(Object.keys(registered.settings).sort(), ['journal.bestiary', 'journal.chronicle',
+        'journal.factions', 'journal.lore', 'journal.mapImage', 'journal.missions', 'journal.pins']);
+    assert.ok(Object.values(registered.settings).every((s) => s.scope === 'world' && s.config === false));
+    assert.equal(registered.keys.openJournal.editable[0].key, 'KeyJ');
+    assert.equal(registered.keys.closeJournal.uneditable[0].key, 'Escape');
+    assert.equal(registered.listeners[0][0], 'system.night-assassins');
+
+    // Esc só consome com o diário aberto
+    assert.equal(registered.keys.closeJournal.onDown(), false);
+    registered.keys.openJournal.onDown();
+    const hud = module.getJournalHud();
+    assert.equal(hud.rendered, true);
+
+    // socket: ignora tipos de outros, re-renderiza no journal-refresh
+    const [, listener] = registered.listeners[0];
+    const before = hud.renders;
+    listener({ type: 'error-log' });
+    assert.equal(hud.renders, before);
+    listener({ type: 'journal-refresh' });
+    assert.equal(hud.renders, before + 1);
+
+    // outro Mestre grava enquanto o diálogo está aberto: nada se perde
+    const { actions } = module.JournalHud.DEFAULT_OPTIONS;
+    answers.push(() => {
+        world.set('journal.lore', [{ id: 'alheio', title: 'alheio' }]);
+        assert.equal(registered.keys.closeJournal.onDown(), false, 'Esc pertence ao diálogo');
+        return { title: 'meu', visible: true };
+    });
+    await actions.create.call(hud, {}, { dataset: { kind: 'lore' } });
+    assert.deepEqual(world.get('journal.lore').map((e) => e.id), ['alheio', 'novo-id']);
+    assert.deepEqual(registered.emitted.at(-1), ['system.night-assassins', { type: 'journal-refresh' }]);
+
+    // Alt+clique cria o pin na posição relativa; sem Alt não abre diálogo
+    const box = { dataset: {}, getBoundingClientRect: () => ({ left: 10, top: 20, width: 200, height: 100 }) };
+    await actions.addPin.call(hud, { altKey: false }, box);
+    answers.push(() => ({ label: 'vila', kind: 'local', visible: true }));
+    await actions.addPin.call(hud, { altKey: true, clientX: 60, clientY: 45 }, box);
+    assert.deepEqual([world.get('journal.pins')[0].x, world.get('journal.pins')[0].y], [0.25, 0.25]);
+
+    // jogador não escreve setting, mas escreve a própria anotação
+    game.user.isGM = false;
+    await actions.delete.call(hud, {}, { dataset: { kind: 'lore', id: 'alheio' } });
+    assert.equal(world.get('journal.lore').length, 2);
+    answers.push(() => ({ title: 'n', text: 't' }));
+    const emitted = registered.emitted.length;
+    await actions.noteCreate.call(hud, {}, { dataset: {} });
+    assert.equal(registered.flag[0], 'night-assassins');
+    assert.equal(registered.flag[1], 'journalNotes');
+    assert.equal(registered.flag[2][0].title, 'n');
+    assert.ok(registered.flag[2][0].updated);
+    assert.equal(registered.emitted.length, emitted);
+
+    assert.equal(registered.keys.closeJournal.onDown(), true);
+    assert.equal(hud.rendered, false);
+});
+
+test('glue: overlay de tela cheia abaixo dos diálogos; arraste não vira clique', async () => {
+    resetFakes();
+    const { module } = await glue();
+    const { window: frame, position } = module.JournalHud.DEFAULT_OPTIONS;
+    assert.deepEqual(frame, { frame: false, positioned: false });
+    assert.equal(position, undefined);
+    Object.getPrototypeOf(module.JournalHud)._maxZ = 137;
+
+    const listeners = {};
+    const surface = {
+        style: {},
+        querySelector: (selector) => selector === '.naj-map-img' ? { complete: true, getAttribute: () => 'mapa.webp' } : null,
+        getBoundingClientRect: () => {
+            const [, x = 0, y = 0, z = 1] = /translate\((.+)px, (.+)px\) scale\((.+)\)/.exec(surface.style.transform) ?? [];
+            return { left: Number(x), top: Number(y), width: 400 * z, height: 300 * z };
+        }
+    };
+    const viewport = {
+        style: {},
+        getBoundingClientRect: () => ({ left: 0, top: 0, width: 400, height: 300 }),
+        addEventListener: (type, fn) => { listeners[type] = fn; },
+        setPointerCapture: () => {}
+    };
+    const hud = new module.JournalHud();
+    surface.parentElement = viewport;
+    hud.element = {
+        style: {},
+        addEventListener: () => {},
+        querySelector: (selector) => selector === '.naj-map-surface' ? surface : null
+    };
+    await hud._onFirstRender({}, {});
+    assert.deepEqual([hud.element.style.width, hud.element.style.height, hud.element.style.zIndex],
+        ['100vw', '100vh', '137']);
+    await hud._onRender({}, {});
+
+    listeners.wheel({ preventDefault() {}, deltaY: -1, clientX: 200, clientY: 150 });
+    assert.equal(hud.mapView.z, 1.15);
+    let stopped = 0;
+    const click = () => listeners.click({ stopPropagation: () => { stopped += 1; }, preventDefault() {} });
+    listeners.pointerdown({ button: 0, pointerId: 1, clientX: 0, clientY: 0 });
+    listeners.pointerup({});
+    click();
+    assert.equal(stopped, 0);
+    listeners.pointerdown({ button: 0, pointerId: 1, clientX: 100, clientY: 100 });
+    listeners.pointermove({ pointerId: 1, buttons: 1, clientX: 110, clientY: 100 });
+    listeners.pointerup({});
+    click();
+    assert.equal(stopped, 1);
+    assert.equal(Math.round(hud.mapView.x), -20);
+});
+
+test('Fechamento: paga uma vez, grava o payout antes de creditar e não repete no segundo clique', async () => {
+    resetFakes();
+    const { module, registered, world, answers } = await glue();
+    registered.keys.openJournal.onDown();
+    const hud = module.getJournalHud();
+    const ana = fakeActor('a1', 'Ana', { system: { honorCoins: 5 } });
+    const bia = fakeActor('a2', 'Bia', { system: { honorCoins: 0 } });
+    docs.set('Item.pergaminho', pergaminho());
+    world.set('journal.missions', [assaltoB()]);
+    const { closeMission } = module.JournalHud.DEFAULT_OPTIONS.actions;
+    const target = { dataset: { id: 'm1', status: 'done', kind: 'missions' } };
+
+    // Classe B sem prova, sem civis e sem penalidade: 50 por Caçador (Guia §5, base B)
+    answers.push(() => ({ officialClass: 'B', survivor_a1: 'on', survivor_a2: 'on' }));
+    await closeMission.call(hud, {}, target);
+    const [m] = world.get('journal.missions');
+    assert.equal(m.status, 'done');
+    assert.equal(m.payout.perSurvivor, 50);
+    assert.equal(ana.system.honorCoins, 55);
+    assert.equal(bia.system.honorCoins, 50);
+    assert.deepEqual(ana.created.map((i) => i.name), ['Pergaminho']);
+    assert.equal(posted.length, 1);
+    assert.match(posted[0].content, /Fechamento de Missão/);
+    assert.equal(hud.stampId, 'm1');
+
+    // segundo clique: o Fechamento só mostra o que já foi pago
+    answers.push(() => undefined);
+    await closeMission.call(hud, {}, target);
+    assert.equal(ana.system.honorCoins, 55);
+    assert.equal(bia.system.honorCoins, 50);
+    assert.equal(posted.length, 1);
+});
+
+test('Fechamento: se outro Mestre pagou enquanto o diálogo estava aberto, não paga de novo', async () => {
+    resetFakes();
+    const { module, registered, world, answers } = await glue();
+    registered.keys.openJournal.onDown();
+    const hud = module.getJournalHud();
+    const ana = fakeActor('a1', 'Ana');
+    docs.set('Item.pergaminho', pergaminho());
+    world.set('journal.missions', [assaltoB()]);
+    answers.push(() => {
+        world.set('journal.missions', [{
+            ...assaltoB(), status: 'done',
+            payout: { paidAt: '2026-12-24T10:00:00.000Z', status: 'done', perSurvivor: 50, breakdown: [],
+                survivors: [{ actorId: 'a1', name: 'Ana', coins: 50, items: [] }], dead: [], deadNames: [] }
+        }]);
+        return { officialClass: 'B', survivor_a1: 'on' };
+    });
+    await module.JournalHud.DEFAULT_OPTIONS.actions.closeMission.call(hud, {}, { dataset: { id: 'm1', status: 'done', kind: 'missions' } });
+    assert.equal(ana.system.honorCoins, 0);
+    assert.equal(posted.length, 0);
+    assert.ok(notices.some(([kind, msg]) => kind === 'warn' && /já foi paga/.test(msg)));
+});
+
+test('Fechamento: sem sobrevivente pede confirmação; sim registra a situação com zero e sem crédito', async () => {
+    resetFakes();
+    const { module, registered, world, answers, confirms, confirmAnswers } = await glue();
+    registered.keys.openJournal.onDown();
+    const hud = module.getJournalHud();
+    const ana = fakeActor('a1', 'Ana');
+    world.set('journal.missions', [assaltoB()]);
+    answers.push(() => ({ officialClass: 'B' }));
+    confirmAnswers.push(true);
+    await module.JournalHud.DEFAULT_OPTIONS.actions.closeMission.call(hud, {}, { dataset: { id: 'm1', status: 'failed', kind: 'missions' } });
+    assert.match(confirms.at(-1), /sem pagar/);
+    const [m] = world.get('journal.missions');
+    assert.equal(m.status, 'failed');
+    assert.equal(m.payout.perSurvivor, 0);
+    assert.equal(ana.system.honorCoins, 0);
+    assert.equal(posted.length, 1);
+});
+
+test('Fechamento: sem sobrevivente e cancelado no aviso não grava nada', async () => {
+    resetFakes();
+    const { module, registered, world, answers, confirmAnswers } = await glue();
+    registered.keys.openJournal.onDown();
+    const hud = module.getJournalHud();
+    fakeActor('a1', 'Ana');
+    world.set('journal.missions', [assaltoB()]);
+    answers.push(() => ({ officialClass: 'B' }));
+    confirmAnswers.push(false);
+    await module.JournalHud.DEFAULT_OPTIONS.actions.closeMission.call(hud, {}, { dataset: { id: 'm1', status: 'done', kind: 'missions' } });
+    assert.equal(world.get('journal.missions')[0].payout, undefined);
+    assert.equal(world.get('journal.missions')[0].status, 'active');
+    assert.equal(posted.length, 0);
+});
+
+test('missão já paga: concluir de novo corrige a situação, avisa o socket e não credita', async () => {
+    resetFakes();
+    const { module, registered, world, answers } = await glue();
+    registered.keys.openJournal.onDown();
+    const hud = module.getJournalHud();
+    const ana = fakeActor('a1', 'Ana', { system: { honorCoins: 50 } });
+    const payout = { paidAt: '2026-12-24T10:00:00.000Z', status: 'done', perSurvivor: 50, breakdown: [],
+        survivors: [{ actorId: 'a1', name: 'Ana', coins: 50, items: [] }], dead: [], deadNames: [] };
+    world.set('journal.missions', [{ ...assaltoB(), status: 'active', payout }]);
+    answers.push(() => undefined);
+    await module.JournalHud.DEFAULT_OPTIONS.actions.closeMission.call(hud, {}, { dataset: { id: 'm1', status: 'done', kind: 'missions' } });
+    assert.equal(world.get('journal.missions')[0].status, 'done');
+    assert.equal(ana.system.honorCoins, 50);
+    assert.equal(posted.length, 0);
+    assert.equal(hud.stampId, 'm1');
+    assert.deepEqual(registered.emitted.at(-1), ['system.night-assassins', { type: 'journal-refresh', stamp: 'm1' }]);
+});
+
+test('pagamento: item que sumiu do mundo não credita o Caçador e o aviso diz o que faltou', async () => {
+    resetFakes();
+    const { module, registered, world, answers } = await glue();
+    registered.keys.openJournal.onDown();
+    const hud = module.getJournalHud();
+    const ana = fakeActor('a1', 'Ana');
+    world.set('journal.missions', [{ ...assaltoB(), reward: { items: [{ uuid: 'Item.sumiu', name: 'Pergaminho', img: '', qty: 1 }] } }]);
+    answers.push(() => ({ officialClass: 'B', survivor_a1: 'on' }));
+    await module.JournalHud.DEFAULT_OPTIONS.actions.closeMission.call(hud, {}, { dataset: { id: 'm1', status: 'done', kind: 'missions' } });
+    assert.equal(ana.system.honorCoins, 0);
+    assert.deepEqual(ana.created, []);
+    assert.ok(notices.some(([kind, msg]) => kind === 'error' && /Ana/.test(msg) && /não existe mais/.test(msg)));
+});
+
+test('arraste: Item vira recompensa da missão, Actor liga o dossiê; jogador e missão paga não gravam', async () => {
+    resetFakes();
+    const { module, registered, world } = await glue();
+    registered.keys.openJournal.onDown();
+    const hud = module.getJournalHud();
+    docs.set('Item.pergaminho', pergaminho());
+    docs.set('Actor.oni', { documentName: 'Actor', uuid: 'Actor.oni', name: 'Oni' });
+    world.set('journal.missions', [mission('m1', { reward: { items: [] } })]);
+    world.set('journal.bestiary', [{ id: 'd1', title: 'Oni', visible: true }]);
+    const listeners = {};
+    hud.element = { style: {}, addEventListener: (type, fn) => { listeners[type] = fn; }, querySelector: () => null };
+    await hud._onFirstRender({}, {});
+    const drop = (dataset, dragData) => listeners.drop({
+        target: { closest: (sel) => (sel === '[data-drop-zone]' ? { dataset: { ...dataset } } : null) },
+        dragData, preventDefault() {}
+    });
+
+    await drop({ dropZone: 'items', id: 'm1' }, { type: 'Item', uuid: 'Item.pergaminho' });
+    assert.deepEqual(world.get('journal.missions')[0].reward.items.map((i) => i.uuid), ['Item.pergaminho']);
+
+    await drop({ dropZone: 'actor', id: 'd1' }, { type: 'Actor', uuid: 'Actor.oni' });
+    assert.equal(world.get('journal.bestiary')[0].actorUuid, 'Actor.oni');
+
+    // missão já paga: o item não entra, e o aviso diz por quê
+    world.set('journal.missions', [{ ...assaltoB(), reward: { items: [] }, payout: { paidAt: 'x', status: 'done', perSurvivor: 0, breakdown: [], survivors: [], dead: [], deadNames: [] } }]);
+    await drop({ dropZone: 'items', id: 'm1' }, { type: 'Item', uuid: 'Item.pergaminho' });
+    assert.deepEqual(world.get('journal.missions')[0].reward.items, []);
+    assert.ok(notices.some(([kind, msg]) => kind === 'warn' && /já foi paga/.test(msg)));
+
+    // jogador não grava nada, mesmo que solte
+    game.user.isGM = false;
+    world.set('journal.bestiary', [{ id: 'd1', title: 'Oni', visible: true, actorUuid: '' }]);
+    await drop({ dropZone: 'actor', id: 'd1' }, { type: 'Actor', uuid: 'Actor.oni' });
+    game.user.isGM = true;
+    assert.equal(world.get('journal.bestiary')[0].actorUuid, '');
+});
+
+test('escolher item e ficha: o seletor grava o mesmo que o arraste', async () => {
+    resetFakes();
+    const { module, registered, world, answers } = await glue();
+    registered.keys.openJournal.onDown();
+    const hud = module.getJournalHud();
+    const { actions } = module.JournalHud.DEFAULT_OPTIONS;
+    docs.set('Item.pergaminho', pergaminho());
+    docs.set('Actor.oni', { documentName: 'Actor', uuid: 'Actor.oni', name: 'Oni' });
+    fakeActor('oni', 'Oni', { uuid: 'Actor.oni', type: 'npc' });
+    game.items = [{ uuid: 'Item.pergaminho', name: 'Pergaminho', img: '' }];
+    world.set('journal.missions', [mission('m1', { reward: { items: [] } })]);
+    world.set('journal.bestiary', [{ id: 'd1', title: 'Oni', visible: true }]);
+
+    answers.push(() => ({ uuid: 'Item.pergaminho' }));
+    await actions.addRewardItem.call(hud, {}, { dataset: { id: 'm1' } });
+    assert.deepEqual(world.get('journal.missions')[0].reward.items.map((i) => i.uuid), ['Item.pergaminho']);
+
+    answers.push(() => ({ uuid: 'Actor.oni' }));
+    await actions.linkActor.call(hud, {}, { dataset: { id: 'd1' } });
+    assert.equal(world.get('journal.bestiary')[0].actorUuid, 'Actor.oni');
+    game.items = undefined;
+});
+
+test('carimbo no socket: o aviso leva o id da missão e a tela marca antes de redesenhar', async () => {
+    resetFakes();
+    const { module, registered } = await glue();
+    registered.keys.openJournal.onDown();
+    const hud = module.getJournalHud();
+    const [, listener] = registered.listeners[0];
+    listener({ type: 'journal-refresh', stamp: 'm9' });
+    assert.equal(hud.stampId, 'm9');
+    listener({ type: 'journal-refresh' });
+    assert.equal(hud.stampId, 'm9', 'um aviso sem carimbo não limpa o que já foi marcado');
+});
+
+test('sem Caçador cadastrado: só a situação muda, sem payout, com a recompensa intacta', async () => {
+    resetFakes();
+    const { module, registered, world, confirmAnswers, confirms } = await glue();
+    registered.keys.openJournal.onDown();
+    const hud = module.getJournalHud();
+    world.set('journal.missions', [{ ...assaltoB(), reward: { items: [], text: 'Pagamento combinado', proof: 'clear' } }]);
+    confirmAnswers.push(true);
+    await module.JournalHud.DEFAULT_OPTIONS.actions.closeMission.call(hud, {}, { dataset: { id: 'm1', status: 'failed', kind: 'missions' } });
+    assert.match(confirms.at(-1), /sem pagar/);
+    const [m] = world.get('journal.missions');
+    assert.equal(m.status, 'failed');
+    assert.ok(!m.payout, 'sem payout: a missão continua pagável quando houver Caçadores');
+    assert.equal(m.officialClass, 'B');
+    assert.equal(m.reward.text, 'Pagamento combinado');
+    assert.equal(m.reward.proof, 'clear');
+    assert.equal(posted.length, 0);
+    assert.equal(hud.stampId, 'm1');
+});
+
+test('links da missão: só http e https entram; javascript: é recusado com aviso', async () => {
+    resetFakes();
+    const { module, registered, world, answers } = await glue();
+    world.set('journal.missions', [mission('m1')]);
+    registered.keys.openJournal.onDown();
+    const hud = module.getJournalHud();
+    const { addLink } = module.JournalHud.DEFAULT_OPTIONS.actions;
+    answers.push(() => ({ label: 'Mal', url: 'javascript:alert(1)' }));
+    await addLink.call(hud, {}, { dataset: { id: 'm1' } });
+    assert.equal(world.get('journal.missions')[0].links?.length ?? 0, 0);
+    assert.ok(notices.some(([kind]) => kind === 'warn'));
+    answers.push(() => ({ label: 'Wiki', url: 'https://example.com/ficha' }));
+    await addLink.call(hud, {}, { dataset: { id: 'm1' } });
+    assert.deepEqual(world.get('journal.missions')[0].links.map((l) => ({ label: l.label, url: l.url })),
+        [{ label: 'Wiki', url: 'https://example.com/ficha' }]);
+});
+
+test('facções: semeadas só com lista vazia, e reabrir não muda nada', async () => {
+    resetFakes();
+    const { registered, world } = await glue();
+    registered.keys.openJournal.onDown(); // abre e semeia
+    assert.deepEqual(world.get('journal.factions').map((f) => f.id),
+        ['corpo-exterminadores', 'onis', 'luas-inferiores', 'luas-superiores', 'civis']);
+    const before = JSON.stringify(world.get('journal.factions'));
+    registered.keys.openJournal.onDown(); // fecha
+    registered.keys.openJournal.onDown(); // reabre
+    assert.equal(JSON.stringify(world.get('journal.factions')), before);
+});
+
+test('facções: apagar reatribui os dossiês para Sem facção, não apaga nenhum e informa a contagem', async () => {
+    resetFakes();
+    const { module, world, confirms } = await glue();
+    world.set('journal.factions', [{ id: 'f1', name: 'Clã', visible: true, order: 0 }]);
+    world.set('journal.bestiary', [
+        { id: 'd1', title: 'Um', factionId: 'f1', visible: true },
+        { id: 'd2', title: 'Dois', factionId: 'f1', visible: true }
+    ]);
+    const hud = new module.JournalHud();
+    await module.JournalHud.DEFAULT_OPTIONS.actions.factionDelete.call(hud, {}, { dataset: { id: 'f1' } });
+    assert.match(confirms.at(-1), /2 dossiês vão/);
+    assert.deepEqual(world.get('journal.factions'), []);
+    assert.deepEqual(world.get('journal.bestiary').map((d) => [d.id, d.factionId]), [['d1', ''], ['d2', '']]);
+});
+
+test('facção oculta: o jogador não vê o grupo, os dossiês dele nem a contagem', async () => {
+    resetFakes();
+    const { module, world } = await glue();
+    world.set('journal.factions', [
+        { id: 'aberta', name: 'Civis', visible: true, order: 0 },
+        { id: 'oculta', name: 'Segredo', visible: false, order: 1 }
+    ]);
+    world.set('journal.bestiary', [
+        { id: 'd1', title: 'Visível', factionId: 'aberta', visible: true },
+        { id: 'd2', title: 'Secreto', factionId: 'oculta', visible: true }
+    ]);
+    const hud = new module.JournalHud();
+    game.user.isGM = false;
+    const player = hud.contextFor();
+    assert.deepEqual(player.bestiary.groups.map((g) => g.name), ['Civis']);
+    assert.deepEqual(player.bestiary.groups[0].entries.map((e) => e.id), ['d1']);
+    assert.deepEqual(player.bestiary.entries.map((e) => e.id), ['d1']);
+    game.user.isGM = true;
+    const gm = hud.contextFor();
+    // o Mestre vê também o grupo virtual Sem facção (vazio aqui); o jogador não vê grupo vazio
+    assert.deepEqual(gm.bestiary.groups.map((g) => [g.name, g.count]), [['Civis', 1], ['Segredo', 1], ['Sem facção', 0]]);
+    assert.deepEqual(player.bestiary.groups.map((g) => g.name), ['Civis']);
+});

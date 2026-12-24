@@ -6,7 +6,8 @@
 
 **Caçadores • Onis • Respirações • Combate • Progressão**
 
-[![Versões](https://img.shields.io/badge/Foundry-v14-red)](https://foundryvtt.com/)
+[![Foundry](https://img.shields.io/badge/Foundry-14.x-red)](https://foundryvtt.com/)
+[![Sistema](https://img.shields.io/badge/vers%C3%A3o-0.0.4-orange)](CHANGELOG.md)
 [![Licença](https://img.shields.io/badge/Licen%C3%A7a-MIT-gold)](LICENSE)
 [![GitHub](https://img.shields.io/badge/GitHub-Reposit%C3%B3rio-black)](https://github.com/SoftMissT/night-assassins-system)
 
@@ -14,15 +15,26 @@
 |
 [**REPORTAR ERRO**](https://github.com/SoftMissT/night-assassins-system/issues)
 |
-[**DOCUMENTAÇÃO**](plans/night-assassins-system-blueprint.md)
+[**CHANGELOG**](CHANGELOG.md)
 </div>
 
 > [!WARNING]
-> **Em desenvolvimento.** Exige Foundry v14 e o
-> módulo Dice So Nice. Validado em uma instância
-> isolada do Foundry 14.367 pelo lado do Mestre;
-> a visão de jogador sem permissão de edição ainda
-> não foi exercitada.
+> **Em desenvolvimento.** Exige Foundry v14 e o módulo Dice So Nice.
+> Testado em instância isolada (14.367 e 14.371) pelo lado do Mestre;
+> a visão de jogador sem permissão de edição ainda não foi exercitada.
+
+## Compatibilidade
+
+| Item | Valor |
+|---|---|
+| Foundry | **14.x** (mínimo `14`, sem versão máxima) |
+| Builds exercitadas | 14.367 e 14.371 |
+| APIs | só ApplicationV2 e DialogV2; teste automático barra APIs legadas |
+| Idioma | Português (Brasil) |
+
+Builds 14.x que ainda não foram abertas na prática estão cobertas pelo manifesto,
+mas não foram exercitadas. Relate qualquer diferença em
+[Issues](https://github.com/SoftMissT/night-assassins-system/issues).
 
 ---
 
@@ -100,7 +112,8 @@ https://github.com/SoftMissT/night-assassins-system/releases/latest/download/sys
 | Passivas das Respirações | 5 automáticas; 19 só com o texto da regra |
 | Armas, crítico e inventário | Funcional |
 | Combate e dano com Aplicar/Metade/Curar | Funcional |
-| Estados e condições | 40 status; dano contínuo pendente |
+| Estados e condições | 40 status; dano contínuo (Sangramento, Veneno, Chamas) por turno |
+| Buffs e status das Formas | Em implementação: hoje aparecem como texto no cartão |
 | Diário interativo | Pendente |
 | Fichas Oni e NPC | Pendente |
 | Migração do CSB | Pendente |

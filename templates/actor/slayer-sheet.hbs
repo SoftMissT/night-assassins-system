@@ -3,11 +3,11 @@
     <header class="nas-identity-head">
       <label class="nas-level">
         <span>Nível</span>
-        <input type="number" min="0" max="14" name="system.level" value="{{system.level}}" aria-label="Nível" {{#unless gmEditable}}disabled data-tooltip="Use Subir de nível"{{/unless}}>
+        <input type="number" min="0" max="20" name="system.level" value="{{system.level}}" aria-label="Nível" {{#unless gmEditable}}disabled data-tooltip="Use Subir de nível"{{/unless}}>
       </label>
       <div class="nas-name">
         <input class="nas-name-input" name="name" value="{{actor.name}}" aria-label="Nome do personagem" {{#unless editable}}disabled{{/unless}}>
-        <span class="nas-name-sub">{{d.patente}}{{#if identityLine}} · {{identityLine}}{{/if}}</span>
+        <span class="nas-name-sub">{{#if d.stage}}Estágio {{/if}}{{d.patente}}{{#if identityLine}} · {{identityLine}}{{/if}}</span>
         {{#if canLevelUp}}<button type="button" class="nas-levelup-btn" data-action="levelUp"><i class="fa-solid fa-angles-up" aria-hidden="true"></i> Subir de nível</button>{{/if}}
       </div>
     </header>
@@ -19,23 +19,21 @@
 
   <div class="nas-workspace">
     <header class="nas-topbar">
-      <div class="nas-resources" aria-label="Recursos do personagem">
+      <div class="nas-bars" role="group" aria-label="Recursos do personagem">
         {{#each resources}}
-          <div class="nas-resource nas-resource-{{className}}">
-            <i class="fa-solid {{icon}} nas-resource-icon" aria-hidden="true"></i>
-            <span class="nas-resource-label">{{name}}</span>
-            <div class="nas-resource-track" role="progressbar" aria-label="{{name}}" aria-valuemin="0" aria-valuemax="{{max}}" aria-valuenow="{{value}}"><div class="nas-resource-fill" style="width:{{percent}}%"></div></div>
-            <span class="nas-resource-values">
+          <div class="nas-bar nas-bar-{{className}}">
+            <span class="nas-bar-label"><i class="fa-solid {{icon}}" aria-hidden="true"></i> {{name}}</span>
+            <div class="nas-bar-track" role="progressbar" aria-label="{{name}}" aria-valuemin="0" {{#if hasMax}}aria-valuemax="{{max}}"{{/if}} aria-valuenow="{{value}}"><div class="nas-bar-fill" data-bar="{{id}}" style="--nas-bar:{{percent}}%"></div></div>
+            <span class="nas-bar-values">
               <input aria-label="{{name}} atual" type="number" min="0" name="system.resources.{{id}}.value" value="{{value}}" {{#unless ../editable}}disabled{{/unless}}>
               <span aria-hidden="true">/</span>
-              <strong class="nas-resource-max" data-tooltip="Máximo calculado pela regra">{{#if hasMax}}{{max}}{{else}}—{{/if}}</strong>
+              <strong data-tooltip="Máximo calculado pela regra">{{#if hasMax}}{{max}}{{else}}—{{/if}}</strong>
             </span>
           </div>
         {{/each}}
       </div>
-      <div class="nas-section-badge">
-        <span class="nas-emblem"><i class="fa-solid {{currentTab.icon}}" aria-hidden="true"></i></span>
-        <div><h2>{{currentTab.name}}</h2><span>{{currentTab.subtitle}}</span></div>
+      <div class="nas-quickroll">
+        {{> nas-attribute-strip}}
       </div>
     </header>
 
@@ -48,25 +46,14 @@
             {{#if editable}}<button type="button" class="nas-primary" data-action="startCreation"><i class="fa-solid fa-dice" aria-hidden="true"></i> Criar personagem</button>{{/if}}
           </section>
         {{/if}}
-        <section class="nas-panel">
-          <h3 class="nas-panel-title"><i class="fa-solid fa-khanda" aria-hidden="true"></i> Atributos <span class="nas-panel-meta">total = criação + nível + Dom + temporário</span></h3>
-          <div class="nas-attribute-rail" aria-label="Sete atributos do personagem">
-            {{#each attributes}}
-              <div class="nas-attribute" style="--nas-accent:{{color}}" data-tooltip="{{full}}: {{sources}}">
-                <span class="nas-attr-label">{{name}}</span>
-                <strong class="nas-attr-total">{{total}}</strong>
-                <button type="button" class="nas-die" data-action="attribute" data-attribute="{{id}}" aria-label="Testar {{full}}"><i class="fa-solid fa-dice-d20" aria-hidden="true"></i></button>
-              </div>
-            {{/each}}
-          </div>
-        </section>
         <div class="nas-grid nas-grid-2">
           <section class="nas-panel">
             <h3 class="nas-panel-title"><i class="fa-solid fa-user-ninja" aria-hidden="true"></i> Persona</h3>
             <dl class="nas-readouts">
-              <div><dt>Patente</dt><dd>{{d.patente}}</dd></div>
+              <div><dt>{{#if d.stage}}Estágio{{else}}Patente{{/if}}</dt><dd>{{d.patente}}</dd></div>
+              <div><dt>Deslocamento</dt><dd>{{d.movement}} m</dd></div>
               <div><dt>Origem</dt><dd>{{#if originName}}{{originName}}{{#if system.creation.originMethod}} <small class="nas-muted">({{system.creation.originMethod}}{{#if (eq system.creation.originMethod "rolada")}} · {{originDie}}{{/if}})</small>{{/if}}{{else}}—{{/if}}</dd></div>
-              <div><dt>Habilidade Especial</dt><dd>{{#if milestones.gift}}{{milestones.gift}}{{#if system.creation.giftMethod}} <small class="nas-muted">({{system.creation.giftMethod}})</small>{{/if}}{{#if milestones.giftEffect}}<br>{{milestones.giftEffect}}{{/if}}{{else}}—{{/if}}</dd></div>
+              <div><dt>Habilidade Especial</dt><dd>{{#if milestones.gift}}{{milestones.gift}}{{#if system.creation.giftMethod}} <small class="nas-muted">({{system.creation.giftMethod}})</small>{{/if}}{{else}}—{{/if}}</dd></div>
               {{#if classShown}}<div><dt>Classe</dt><dd>{{#if className}}{{className}}{{#if d.classRank}} · Rank {{d.classRank}}{{/if}}{{else}}Escolha ao subir para o nível 4{{/if}}</dd></div>{{/if}}
               <div><dt>Arma proficiente</dt><dd>{{#if system.proficientWeapon}}{{system.proficientWeapon}}{{else}}—{{/if}}</dd></div>
               <div><dt>Metal e Cor</dt><dd>
@@ -81,17 +68,22 @@
           </section>
           <section class="nas-panel">
             <h3 class="nas-panel-title"><i class="fa-solid fa-flag" aria-hidden="true"></i> Marcos do nível <span class="nas-panel-meta">Respiração nível {{milestones.breathingLevel}}</span></h3>
-            {{#if milestones.current.length}}
-              <p class="nas-subhead">Nível {{system.level}} · {{milestones.patente}}</p>
-              <ul class="nas-events">{{#each milestones.current}}<li><i class="fa-solid fa-check" aria-hidden="true"></i> {{label}}</li>{{/each}}</ul>
-            {{/if}}
-            {{#if milestones.next.length}}
+            {{!-- Subtitles show for every created level; levels without catalog milestones (5, 9) just have no list. --}}
+            {{#unless notCreated}}
+              <p class="nas-subhead">Nível {{system.level}} · {{#if d.stage}}Estágio {{/if}}{{milestones.patente}}</p>
+              {{#if milestones.current.length}}<ul class="nas-events">{{#each milestones.current}}<li><i class="fa-solid fa-check" aria-hidden="true"></i> {{label}}</li>{{/each}}</ul>{{/if}}
+            {{/unless}}
+            {{#if milestones.nextPatente}}
               <p class="nas-subhead">Próximo nível · {{milestones.nextPatente}}</p>
-              <ul class="nas-events nas-events-next">{{#each milestones.next}}<li><i class="fa-solid fa-lock" aria-hidden="true"></i> {{label}}</li>{{/each}}</ul>
+              {{#if milestones.next.length}}<ul class="nas-events nas-events-next">{{#each milestones.next}}<li><i class="fa-solid fa-lock" aria-hidden="true"></i> {{label}}</li>{{/each}}</ul>{{/if}}
             {{/if}}
             {{#if milestones.origin.length}}
               <p class="nas-subhead">Habilidades da Origem</p>
-              <ul class="nas-events">{{#each milestones.origin}}<li class="{{#unless unlocked}}is-locked{{/unless}}"><i class="fa-solid {{#if unlocked}}fa-check{{else}}fa-lock{{/if}}" aria-hidden="true"></i> {{name}} <small class="nas-muted">nível {{level}}</small>{{#if effect}}<br>{{effect}}{{/if}}</li>{{/each}}</ul>
+              <ul class="nas-events">{{#each milestones.origin}}<li class="{{#unless unlocked}}is-locked{{/unless}}"><i class="fa-solid {{#if unlocked}}fa-check{{else}}fa-lock{{/if}}" aria-hidden="true"></i> {{name}}{{#if subtitle}} <span class="nas-ability-sub">{{subtitle}}</span>{{/if}} <small class="nas-muted">nível {{level}}</small>{{#if effect}}<div class="nas-effect nas-ability-text">{{{effect}}}</div>{{/if}}</li>{{/each}}</ul>
+            {{/if}}
+            {{#if milestones.giftLevels.length}}
+              <p class="nas-subhead">Habilidade Especial · {{milestones.gift}}</p>
+              <ul class="nas-events">{{#each milestones.giftLevels}}<li class="{{#unless unlocked}}is-locked{{/unless}}"><i class="fa-solid {{#if unlocked}}fa-check{{else}}fa-lock{{/if}}" aria-hidden="true"></i> {{name}} <small class="nas-muted">nível {{level}}</small><div class="nas-effect nas-ability-text">{{{effect}}}</div></li>{{/each}}</ul>
             {{/if}}
             {{#if notCreated}}<p class="nas-muted nas-note">Os marcos aparecem depois da criação.</p>{{/if}}
           </section>
@@ -106,24 +98,36 @@
           {{else}}
             <div class="nas-empty"><i class="fa-solid fa-wind" aria-hidden="true"></i><strong>Nenhuma Respiração definida</strong><p>A Respiração Primária é escolhida na criação.</p></div>
           {{/if}}
+          {{#if breathingDescription}}<p class="nas-muted nas-note">{{breathingDescription}}</p>{{/if}}
+          {{#if editable}}<button type="button" class="nas-inline-btn" data-action="createBreathing"><i class="fa-solid fa-wind" aria-hidden="true"></i> {{#if hasCustomBreathing}}Editar Respiração{{else}}Criar Respiração{{/if}}</button>{{/if}}
+        </section>
+        {{> nas-dual-breathing}}
+        <section class="nas-panel">
+          <h3 class="nas-panel-title"><i class="fa-solid fa-khanda" aria-hidden="true"></i> Resumo de combate</h3>
+          <div class="nas-stat-row">
+            {{#each combatStats}}
+              <button type="button" class="nas-stat nas-stat-roll" data-action="combat" data-test="{{test}}" data-tooltip="{{hint}}"><i class="fa-solid {{icon}}" aria-hidden="true"></i><span>{{label}}</span><strong>{{value}}</strong></button>
+            {{/each}}
+            <button type="button" class="nas-stat nas-stat-roll" data-action="initiative" data-tooltip="{{initiative.hint}}"><i class="fa-solid fa-angles-up" aria-hidden="true"></i><span>Iniciativa</span><strong>{{initiative.value}}</strong></button>
+          </div>
         </section>
       </section>
 
       {{!-- COMBATE --}}
       <section class="tab nas-tab {{tabs.combate.cssClass}}" data-group="primary" data-tab="combate">
-        <section class="nas-panel nas-panel-compact">
-          <div class="nas-attribute-rail nas-attribute-rail-mini" aria-label="Atributos">
-            {{#each attributes}}
-              <button type="button" class="nas-attribute nas-attribute-mini" style="--nas-accent:{{color}}" data-action="attribute" data-attribute="{{id}}" data-tooltip="{{full}}: {{sources}}"><span class="nas-attr-label">{{name}}</span><strong class="nas-attr-total">{{total}}</strong></button>
-            {{/each}}
-          </div>
-        </section>
         <div class="nas-stat-row">
           {{#each combatStats}}
             <button type="button" class="nas-stat nas-stat-roll" data-action="combat" data-test="{{test}}" data-tooltip="{{hint}}"><i class="fa-solid {{icon}}" aria-hidden="true"></i><span>{{label}}</span><strong>{{value}}</strong></button>
           {{/each}}
           <button type="button" class="nas-stat nas-stat-roll" data-action="initiative" data-tooltip="{{initiative.hint}}"><i class="fa-solid fa-angles-up" aria-hidden="true"></i><span>Iniciativa</span><strong>{{initiative.value}}</strong></button>
         </div>
+        <section class="nas-panel nas-panel-compact nas-action-strip" aria-label="Ações do turno">
+          <span class="nas-subhead"><i class="fa-solid fa-hourglass-half" aria-hidden="true"></i> Ações do turno</span>
+          <div class="nas-slot-row">
+            {{#each actionSlots}}<span class="nas-slot-chip {{#if used}}is-used{{/if}}"><i class="fa-solid {{icon}}" aria-hidden="true"></i> {{label}}</span>{{/each}}
+          </div>
+          <small class="nas-muted">resetam no início do seu turno</small>
+        </section>
         {{#if reminders.length}}
           <section class="nas-panel nas-panel-compact nas-reminder-strip">
             <span class="nas-subhead"><i class="fa-solid fa-bell" aria-hidden="true"></i> Lembretes</span>
@@ -149,7 +153,7 @@
         <section class="nas-panel">
           <h3 class="nas-panel-title nas-title-stack"><span><i class="fa-solid fa-fire" aria-hidden="true"></i> Técnicas</span>
             <span class="nas-panel-meta">{{#if breathingName}}{{breathingName}} · nível {{d.breathingLevel}}{{else}}sem Respiração{{/if}}</span></h3>
-          {{#if formsMissing}}<p class="nas-muted nas-note">As Formas desta Respiração não estão no catálogo do legado; o Mestre aplica pela regra escrita.</p>{{/if}}
+          {{#if formsMissing}}<p class="nas-muted nas-note">As Formas desta Respiração não estão no catálogo do sistema; o Mestre aplica pela regra escrita.</p>{{/if}}
           {{#if breathingForms.length}}
             <div class="nas-table-wrap">
               <table class="nas-table">
@@ -162,7 +166,7 @@
                       <td>{{action}}</td>
                       <td class="nas-num">{{cost}}</td>
                       <td>{{damage}}</td>
-                      <td class="nas-effect">{{effect}}</td>
+                      <td class="nas-effect">{{{effect}}}</td>
                       <td>{{#if unlocked}}<button type="button" class="nas-use" data-action="useForm" data-form="{{id}}" {{#unless affordable}}disabled data-tooltip="PDR insuficiente"{{/unless}}>Usar</button>{{else}}<small class="nas-muted">Resp. nível {{req}}</small>{{/if}}</td>
                     </tr>
                   {{/each}}
@@ -190,45 +194,86 @@
             {{/each}}
           </section>
         {{/if}}
-        <div class="nas-grid nas-grid-2">
-          <section class="nas-panel">
-            <h3 class="nas-panel-title"><i class="fa-solid fa-bolt" aria-hidden="true"></i> Combate rápido <span class="nas-panel-meta">abre o bônus manual; Shift rola direto</span></h3>
-            <div class="nas-quick">
-              <button type="button" data-action="attackWeapon"><i class="fa-solid fa-khanda" aria-hidden="true"></i> {{#if equippedWeapon}}Atacar: {{equippedWeapon.name}}{{else}}Ataque básico{{/if}} (gasta Ataque)</button>
-              <button type="button" data-action="combat" data-test="bloqueio"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> Bloqueio</button>
-              <button type="button" data-action="combat" data-test="esquiva"><i class="fa-solid fa-person-running" aria-hidden="true"></i> Esquiva</button>
-              <button type="button" data-action="rollDamageDialog"><i class="fa-solid fa-dice" aria-hidden="true"></i> Rolar dano{{#if damagePresetCount}} <small>({{damagePresetCount}} presets)</small>{{/if}}</button>
-              <button type="button" data-action="selfDamage" data-mode="damage"><i class="fa-solid fa-burst" aria-hidden="true"></i> Receber dano</button>
-              <button type="button" data-action="selfDamage" data-mode="heal"><i class="fa-solid fa-heart" aria-hidden="true"></i> Curar</button>
+        <section class="nas-panel">
+          <h3 class="nas-panel-title"><i class="fa-solid fa-bolt" aria-hidden="true"></i> Combate rápido <span class="nas-panel-meta">abre o bônus manual; Shift rola direto</span></h3>
+          <div class="nas-quick">
+            <button type="button" data-action="attackWeapon"><i class="fa-solid fa-khanda" aria-hidden="true"></i> {{#if equippedWeapon}}Atacar: {{equippedWeapon.name}}{{else}}Ataque básico{{/if}} (gasta Ataque)</button>
+            <button type="button" data-action="combat" data-test="bloqueio"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> Bloqueio</button>
+            <button type="button" data-action="combat" data-test="esquiva"><i class="fa-solid fa-person-running" aria-hidden="true"></i> Esquiva</button>
+            <button type="button" data-action="rollDamageDialog"><i class="fa-solid fa-dice" aria-hidden="true"></i> Rolar dano{{#if damagePresetCount}} <small>({{damagePresetCount}} presets)</small>{{/if}}</button>
+            <button type="button" data-action="selfDamage" data-mode="damage"><i class="fa-solid fa-burst" aria-hidden="true"></i> Receber dano</button>
+            <button type="button" data-action="selfDamage" data-mode="heal"><i class="fa-solid fa-heart" aria-hidden="true"></i> Curar</button>
+          </div>
+        </section>
+        {{#if abilities.corpoTemperado}}
+          <section class="nas-panel nas-stage-abilities">
+            <h3 class="nas-panel-title"><i class="fa-solid fa-mountain-sun" aria-hidden="true"></i> Habilidades de Estágio <span class="nas-panel-meta">15–20 · extensão em avaliação</span></h3>
+            <ul class="nas-events">
+              <li><i class="fa-solid fa-check" aria-hidden="true"></i> <strong>Corpo Temperado</strong> — deslocamento normal {{d.movement}} m.</li>
+              {{#if abilities.intencaoMarcial}}<li><i class="fa-solid fa-brain" aria-hidden="true"></i> <strong>Intenção Marcial</strong> — 3 PDR, 1×/combate. O botão aparece no cartão de um teste de FDV falhado.{{#if abilities.used.intencao}} <small class="nas-muted">(usada)</small>{{/if}}</li>{{/if}}
+              {{#if abilities.iluminacaoMarcial}}<li><i class="fa-solid fa-lightbulb" aria-hidden="true"></i> <strong>Iluminação Marcial</strong> — Forma:
+                <select name="system.abilities.illuminationForm" {{#unless editable}}disabled{{/unless}}>
+                  <option value="">—</option>
+                  {{#each abilities.forms}}<option value="{{id}}" {{#if (eq id ../abilities.illuminationForm)}}selected{{/if}}>{{name}}</option>{{/each}}
+                </select>
+                Maestria:
+                <select name="system.abilities.illuminationMastery" {{#unless editable}}disabled{{/unless}}>
+                  <option value="">—</option>
+                  {{#each abilities.masteries}}<option value="{{id}}" {{#if (eq id ../abilities.illuminationMastery)}}selected{{/if}}>{{label}}</option>{{/each}}
+                </select>
+                {{#if abilities.used.iluminacao}}<small class="nas-muted">(usada neste combate)</small>{{/if}}
+              </li>{{/if}}
+              {{#if abilities.campoMarcial}}<li><i class="fa-solid fa-circle-nodes" aria-hidden="true"></i> <strong>Campo Marcial</strong> — 6 PDR, 1×/combate. <button type="button" class="nas-inline-btn" data-action="field" {{#unless editable}}disabled{{/unless}} {{#if abilities.used.campo}}disabled{{/if}}>Ativar Campo</button></li>{{/if}}
+              {{#if abilities.unidadeCorpoAlma}}<li><i class="fa-solid fa-hand-fist" aria-hidden="true"></i> <strong>Unidade de Corpo e Alma</strong> — 4 PDR, 1×/combate. O botão aparece em uma falha por 1–3.{{#if abilities.used.unidade}} <small class="nas-muted">(usada)</small>{{/if}}</li>{{/if}}
+              {{#if abilities.formaAbsoluta}}<li><i class="fa-solid fa-sun" aria-hidden="true"></i> <strong>Forma Absoluta</strong> — 8 PDR, 1×/combate. <button type="button" class="nas-inline-btn" data-action="absoluteForm" {{#unless editable}}disabled{{/unless}} {{#if abilities.used.formaAbsoluta}}disabled{{/if}}>Ativar Forma</button></li>{{/if}}
+            </ul>
+          </section>
+        {{/if}}
+        {{#if mundoTransparente.visible}}
+          <section class="nas-panel nas-stage-abilities">
+            <h3 class="nas-panel-title"><i class="fa-solid fa-eye" aria-hidden="true"></i> Mundo Transparente <span class="nas-panel-meta">v3.1 · graus 7 / 12 / 17</span></h3>
+            <div class="nas-stack">
+              {{#if isGM}}
+                <label class="nas-check">
+                  <input type="checkbox" name="system.mundoTransparente.gmAcknowledged" {{checked mundoTransparente.gmAcknowledged}} {{#unless editable}}disabled{{/unless}}>
+                  <span>Reconhecido pelo Mestre (despertar / evolução)</span>
+                </label>
+              {{/if}}
+              {{#if mundoTransparente.awakened}}
+                <ul class="nas-events">
+                  <li><i class="fa-solid fa-eye" aria-hidden="true"></i> <strong>Grau {{mundoTransparente.info.roman}} — {{mundoTransparente.info.name}}</strong>: <strong>+{{mundoTransparente.bonus}}</strong> em Acerto, Esquiva e Bloqueio contra criaturas legíveis (passivo, sem PDR).</li>
+                  <li><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> <strong>Situacional:</strong> +2 em Diagnóstico/Consciência/Leitura corporal{{#if mundoTransparente.info.advantage}}; Grau III concede <strong>Vantagem</strong> em Antecipação Instintiva e Domínio Corporal (sem somar +2){{/if}}.</li>
+                  {{#if mundoTransparente.info.pontoVital}}
+                    <li><i class="fa-solid fa-crosshairs" aria-hidden="true"></i> <strong>Crítico Anatômico:</strong> 19–20 em ataques físicos diretos (melhor margem). <strong>Ponto Vital:</strong> +1d6 físico 1×/turno na Ação de Ataque{{#if mundoTransparente.pontoVitalUsed}} <small class="nas-muted">(usado neste turno)</small>{{/if}}.</li>
+                  {{/if}}
+                  {{#if mundoTransparente.info.corteAntecipado}}
+                    <li><i class="fa-solid fa-bolt" aria-hidden="true"></i> <strong>Defesa Perfeita &amp; Corte Antecipado:</strong> defesa ≥ ataque + 3 libera contra-ataque (2 PDR + Reação, +1d6 físico, 1×/combate){{#if mundoTransparente.corteAntecipadoUsed}} <small class="nas-muted">(usado neste combate)</small>{{/if}}.</li>
+                  {{/if}}
+                </ul>
+                {{#if mundoTransparente.nextGrade}}
+                  <p>
+                    <button type="button" class="nas-inline-btn" data-action="evolveMundoTransparente" {{#unless editable}}disabled{{/unless}} {{#unless mundoTransparente.canEvolve}}disabled{{/unless}}>
+                      Evoluir para Grau {{mundoTransparente.nextGrade}} (FDV CD 20 · nível {{mundoTransparente.nextMinLevel}}+)
+                    </button>
+                  </p>
+                {{/if}}
+              {{else}}
+                <p class="nas-muted">Não desperto. Exige nível 7+, INT/SAB/FDV permanente ≥ 5 e reconhecimento do Mestre.</p>
+                <p>
+                  <button type="button" class="nas-inline-btn" data-action="awakenMundoTransparente" {{#unless editable}}disabled{{/unless}} {{#unless mundoTransparente.canAwaken}}disabled{{/unless}}>
+                    Despertar Mundo Transparente (Grau I)
+                  </button>
+                </p>
+              {{/if}}
             </div>
           </section>
-          <section class="nas-panel">
-            <h3 class="nas-panel-title"><i class="fa-solid fa-hourglass-half" aria-hidden="true"></i> Ações do turno <span class="nas-panel-meta">resetam no início do seu turno</span></h3>
-            <div class="nas-slot-row">
-              {{#each actionSlots}}<span class="nas-slot-chip {{#if used}}is-used{{/if}}"><i class="fa-solid {{icon}}" aria-hidden="true"></i> {{label}}</span>{{/each}}
-            </div>
-          </section>
-        </div>
+        {{/if}}
       </section>
 
       {{!-- TESTES --}}
       <section class="tab nas-tab {{tabs.testes.cssClass}}" data-group="primary" data-tab="testes">
         <section class="nas-panel">
-          <h3 class="nas-panel-title"><i class="fa-solid fa-dice" aria-hidden="true"></i> Modo de rolagem <span class="nas-panel-meta">status Vantagem/Desvantagem ajustam sozinhos</span></h3>
-          <div class="nas-segmented" role="group" aria-label="Modo de rolagem">
-            {{#each rollModes}}<button type="button" class="{{#if active}}is-active{{/if}}" data-action="rollMode" data-mode="{{id}}" aria-pressed="{{#if active}}true{{else}}false{{/if}}">{{label}}</button>{{/each}}
-          </div>
-        </section>
-        <section class="nas-panel">
-          <h3 class="nas-panel-title"><i class="fa-solid fa-dice-d20" aria-hidden="true"></i> Testes de atributos <span class="nas-panel-meta">1d20 + atributo total + bônus de teste</span></h3>
-          <div class="nas-attribute-rail" aria-label="Testes dos sete atributos">
-            {{#each attributes}}
-              <button type="button" class="nas-attribute nas-attribute-test" style="--nas-accent:{{color}}" data-action="attribute" data-attribute="{{id}}" data-tooltip="{{full}}: {{sources}}"><span class="nas-attr-label">{{name}}</span><strong>{{total}}</strong><span class="nas-attr-cta">Testar</span></button>
-            {{/each}}
-          </div>
-        </section>
-        <section class="nas-panel">
-          <h3 class="nas-panel-title"><i class="fa-solid fa-list-check" aria-hidden="true"></i> Testes de perícias <span class="nas-panel-meta">regra de mesa: 1d20 + atributo</span></h3>
+          <h3 class="nas-panel-title"><i class="fa-solid fa-list-check" aria-hidden="true"></i> Perícias <span class="nas-panel-meta">regra de mesa: 1d20 + atributo</span></h3>
           <div class="nas-skill-grid">
             {{#each skills}}
               <button type="button" class="nas-skill" data-action="skill" data-skill="{{name}}" style="--nas-accent:{{color}}"><span>{{name}}</span><em>{{attrLabel}} +{{value}}</em></button>
@@ -240,7 +285,7 @@
       {{!-- ESTADOS --}}
       <section class="tab nas-tab {{tabs.estados.cssClass}}" data-group="primary" data-tab="estados">
         <section class="nas-panel">
-          <h3 class="nas-panel-title"><i class="fa-solid fa-bell" aria-hidden="true"></i> Lembretes de bônus <span class="nas-panel-meta">aparecem marcados no diálogo da rolagem certa; os de uso limitado somem quando gastos</span></h3>
+          <h3 class="nas-panel-title"><i class="fa-solid fa-bell" aria-hidden="true"></i> Lembretes de bônus</h3>
           {{#if reminders.length}}
             <ul class="nas-reminder-list">
               {{#each reminders}}
@@ -255,14 +300,14 @@
           {{/if}}
           {{#if editable}}
             <div class="nas-reminder-form">
-              <input type="text" class="r-label" placeholder="Nome (ex.: Manobra de Combate)" aria-label="Nome do lembrete">
-              <select class="r-scope" aria-label="Onde vale">{{#each reminderScopes}}<option value="{{id}}">{{label}}</option>{{/each}}</select>
-              <select class="r-mode" aria-label="Modo">{{#each reminderModes}}<option value="{{id}}">{{label}}</option>{{/each}}</select>
-              <input type="text" class="r-bonus" placeholder="+2, -1, 1d4" aria-label="Bônus">
-              <label class="nas-reminder-uses">Usos <input type="number" class="r-uses" min="0" value="1" aria-label="Usos (0 = permanente)"></label>
-              <button type="button" class="nas-inline-btn" data-action="addReminder"><i class="fa-solid fa-plus" aria-hidden="true"></i> Adicionar</button>
+              <label class="nas-rem-field nas-rem-name"><span>Nome</span><input type="text" class="r-label" placeholder="Ex.: Manobra de Combate"></label>
+              <label class="nas-rem-field"><span>Onde vale</span><select class="r-scope">{{#each reminderScopes}}<option value="{{id}}">{{label}}</option>{{/each}}</select></label>
+              <label class="nas-rem-field"><span>Modo</span><select class="r-mode">{{#each reminderModes}}<option value="{{id}}">{{label}}</option>{{/each}}</select></label>
+              <label class="nas-rem-field"><span>Bônus</span><input type="text" class="r-bonus" placeholder="Ex.: +2 ou 1d4"></label>
+              <label class="nas-rem-field"><span>Usos</span><input type="number" class="r-uses" min="0" value="1"></label>
+              <button type="button" class="nas-inline-btn nas-rem-add" data-action="addReminder"><i class="fa-solid fa-plus" aria-hidden="true"></i> Adicionar</button>
             </div>
-            <p class="nas-muted nas-note">Usos 0 = permanente até remover. Vantagem e Desvantagem se anulam com os status.</p>
+            <p class="nas-muted nas-note">O lembrete aparece marcado no diálogo da rolagem escolhida e some quando os usos acabam. Usos 0 = fica até você remover. Vantagem e Desvantagem se anulam com os status.</p>
           {{/if}}
         </section>
         <section class="nas-panel">
@@ -285,8 +330,23 @@
           </dl>
         </section>
         <section class="nas-panel">
+          <h3 class="nas-panel-title"><i class="fa-solid fa-bed" aria-hidden="true"></i> Descanso
+            {{#if isGM}}<span class="nas-title-actions"><button type="button" class="nas-inline-btn" data-action="restRelease" {{#unless editable}}disabled{{/unless}}><i class="fa-solid fa-unlock" aria-hidden="true"></i> Liberar (nova cena)</button></span>{{/if}}
+          </h3>
+          <div class="nas-quick">
+            <button type="button" data-action="rest" data-type="campo" {{#if system.rest.done}}disabled data-tooltip="Descanso já usado nesta cena"{{/if}} {{#unless editable}}disabled{{/unless}}><i class="fa-solid fa-campground" aria-hidden="true"></i> Campo (2h)</button>
+            <button type="button" data-action="rest" data-type="completo" {{#if system.rest.done}}disabled data-tooltip="Descanso já usado nesta cena"{{/if}} {{#unless editable}}disabled{{/unless}}><i class="fa-solid fa-moon" aria-hidden="true"></i> Completo (8h)</button>
+            <button type="button" data-action="rest" data-type="profunda" {{#if system.rest.done}}disabled data-tooltip="Descanso já usado nesta cena"{{/if}} {{#unless editable}}disabled{{/unless}}><i class="fa-solid fa-sun" aria-hidden="true"></i> Profunda (24h+)</button>
+          </div>
+          <p class="nas-muted nas-note">1 benefício por cena: depois de um descanso, só nova cena de combate, exploração perigosa, missão, desgaste ou avanço de tempo aprovado pelo Mestre libera outro (o Mestre usa "Liberar" acima).</p>
+        </section>
+        <section class="nas-panel">
           <h3 class="nas-panel-title"><i class="fa-solid fa-skull" aria-hidden="true"></i> Vida e morte</h3>
           <div class="nas-death">
+            <div class="nas-death-row">
+              <span class="nas-death-label">Estabilizar</span>
+              <button type="button" class="nas-inline-btn" data-action="stabilize" {{#unless editable}}disabled{{/unless}} data-tooltip="Ação Única do aliado: 1d20 + INT ou SAB contra CD 12 nos alvos marcados. Pausa os Testes de Morte."><i class="fa-solid fa-shield" aria-hidden="true"></i> Estabilizar alvo</button>
+            </div>
             <div class="nas-death-row">
               <span class="nas-death-label">Marcas de morte</span>
               <span class="nas-pips" aria-label="{{system.death.marks}} de 3 Marcas de Morte">{{#each deathPips}}<i class="fa-solid fa-skull {{#if on}}is-on{{/if}}" aria-hidden="true"></i>{{/each}}</span>
@@ -320,20 +380,59 @@
             {{/each}}
           </div>
         </section>
+        {{#if gmEditable}}
+          <section class="nas-panel">
+            <h3 class="nas-panel-title"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> Resistências / Vulnerabilidades <span class="nas-panel-meta">por tipo de dano · só o Mestre edita</span></h3>
+            <div class="nas-resv-grid">
+              <div class="nas-resv-col">
+                <p class="nas-subhead">Resistências <small>metade do dano do tipo</small></p>
+                {{#if resistances.length}}
+                  <ul>
+                    {{#each resistances}}
+                      <li class="nas-resv-res"><span>{{label}}</span><button type="button" class="nas-icon-btn" data-action="removeResistance" data-type="{{id}}" aria-label="Remover resistência a {{label}}"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button></li>
+                    {{/each}}
+                  </ul>
+                {{else}}
+                  <p class="nas-muted nas-note">Nenhuma resistência.</p>
+                {{/if}}
+                <div class="nas-resv-form">
+                  <select class="resv-type" aria-label="Tipo para resistência">{{#each damageTypes}}<option value="{{id}}">{{label}}</option>{{/each}}</select>
+                  <button type="button" class="nas-inline-btn" data-action="addResistance"><i class="fa-solid fa-plus" aria-hidden="true"></i> Adicionar</button>
+                </div>
+              </div>
+              <div class="nas-resv-col">
+                <p class="nas-subhead">Vulnerabilidades <small>dobro do dano do tipo</small></p>
+                {{#if vulnerabilities.length}}
+                  <ul>
+                    {{#each vulnerabilities}}
+                      <li class="nas-resv-vuln"><span>{{label}}</span><button type="button" class="nas-icon-btn" data-action="removeVulnerability" data-type="{{id}}" aria-label="Remover vulnerabilidade a {{label}}"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button></li>
+                    {{/each}}
+                  </ul>
+                {{else}}
+                  <p class="nas-muted nas-note">Nenhuma vulnerabilidade.</p>
+                {{/if}}
+                <div class="nas-resv-form">
+                  <select class="resv-type" aria-label="Tipo para vulnerabilidade">{{#each damageTypes}}<option value="{{id}}">{{label}}</option>{{/each}}</select>
+                  <button type="button" class="nas-inline-btn" data-action="addVulnerability"><i class="fa-solid fa-plus" aria-hidden="true"></i> Adicionar</button>
+                </div>
+              </div>
+            </div>
+            <p class="nas-muted nas-note">Aplicado no botão "Aplicar dano": Resistência divide por 2 (arredonda para baixo); Vulnerável dobra. Trovejante nunca é reduzido; Sonoro usa teste de VIT contra a CD do cartão.</p>
+          </section>
+        {{/if}}
       </section>
 
       {{!-- INVENTÁRIO --}}
       <section class="tab nas-tab {{tabs.inventario.cssClass}}" data-group="primary" data-tab="inventario">
-        <section class="nas-panel nas-panel-compact">
-          <div class="nas-attribute-rail nas-attribute-rail-mini" aria-label="Testes de atributos">
-            {{#each attributes}}
-              <button type="button" class="nas-attribute nas-attribute-mini" style="--nas-accent:{{color}}" data-action="attribute" data-attribute="{{id}}" data-tooltip="Testar {{full}}: {{sources}}"><span class="nas-attr-label">{{name}}</span><strong class="nas-attr-total">{{total}}</strong></button>
-            {{/each}}
+        <div class="nas-inv-weight" role="group" aria-label="Moedas de Honra">
+          <i class="fa-solid fa-coins" aria-hidden="true"></i>
+          <div><span>Moedas de Honra</span>
+            {{#if editable}}<input type="number" min="0" step="1" name="system.honorCoins" value="{{system.honorCoins}}" aria-label="Moedas de Honra">{{else}}<strong>{{system.honorCoins}}</strong>{{/if}}
           </div>
-        </section>
+        </div>
         <div class="nas-inv-layout">
           <section class="nas-panel nas-inv-list">
-            <h3 class="nas-panel-title"><i class="fa-solid fa-suitcase" aria-hidden="true"></i> Inventário
+            <h3 class="nas-panel-title"><i class="fa-solid fa-suitcase" aria-hidden="true"></i> Itens
               {{#if editable}}<span class="nas-title-actions">
                 <button type="button" class="nas-inline-btn" data-action="addCatalogWeapon"><i class="fa-solid fa-khanda" aria-hidden="true"></i> Arma do catálogo</button>
                 <button type="button" class="nas-inline-btn" data-action="createItem"><i class="fa-solid fa-plus" aria-hidden="true"></i> Novo item</button>
@@ -415,11 +514,7 @@
 
       {{!-- DIÁRIO --}}
       <section class="tab nas-tab {{tabs.diario.cssClass}}" data-group="primary" data-tab="diario">
-        <div class="nas-grid nas-grid-2 nas-journal">
-          <section class="nas-panel nas-paper">
-            <h3 class="nas-panel-title"><i class="fa-solid fa-scroll" aria-hidden="true"></i> Missões ativas</h3>
-            <div class="nas-empty"><i class="fa-solid fa-torii-gate" aria-hidden="true"></i><strong>Nenhuma missão registrada</strong><p>As missões ficarão num Journal compartilhado; a ficha só aponta para ele.</p></div>
-          </section>
+        <div class="nas-grid nas-journal">
           <section class="nas-panel nas-paper">
             <h3 class="nas-panel-title"><i class="fa-solid fa-feather" aria-hidden="true"></i> Anotações do jogador</h3>
             <div class="nas-empty"><i class="fa-solid fa-pen-nib" aria-hidden="true"></i><strong>Caderno em branco</strong><p>Pistas, rumores e anotações terão editor persistente.</p></div>

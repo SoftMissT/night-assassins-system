@@ -1,0 +1,38 @@
+<div class="oni-creation">
+  <section class="panel">
+    <h3><i>◆</i>Origem, nível e especialização</h3>
+    <div class="fields">
+      <label>Origem<select data-field="originId"><option value="">—</option>{{#each origins}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{name}}</option>{{/each}}</select></label>
+      <label>Nível<input type="number" min="1" max="20" value="{{level}}" data-field="level"></label>
+      <label>Especialização<select data-field="specializationId"><option value="">—</option>{{#each specializations}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{name}}</option>{{/each}}</select></label>
+    </div>
+    {{#if origin}}<p class="hint">Passiva: {{origin.passive}} · Habilidade 1: {{origin.ability}}</p>{{/if}}
+  </section>
+
+  <section class="panel">
+    <h3><i>◆</i>Reserva de atributos</h3>
+    <p class="hint">Reserva {{pool}}: cada valor entra uma vez, teto {{cap}}. Pontos de atributo ganhos até o nível {{level}}: {{pointsUpTo}}, a distribuir na ficha depois da criação.</p>
+    <div class="fields">
+      {{#each attributes}}
+        <label>{{full}} ({{id}})<select data-field="att_{{id}}">{{#each options}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{value}}</option>{{/each}}</select></label>
+      {{/each}}
+    </div>
+  </section>
+
+  <section class="panel">
+    <h3><i>◆</i>+{{bonusValue}} em três atributos diferentes</h3>
+    <p class="hint">Depois da reserva, escolha três atributos diferentes para receber +{{bonusValue}} cada. Não é permitido repetir um atributo.</p>
+    <div class="fields">
+      {{#each bonusSlots}}
+        <label>{{label}}<select data-field="{{field}}">{{#each options}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{name}}</option>{{/each}}</select></label>
+      {{/each}}
+    </div>
+    <p class="hint">Total final: {{#each finals}}{{id}} {{value}} · {{/each}}</p>
+  </section>
+
+  {{#if errors.length}}<p class="warn">{{#each errors}}{{this}} {{/each}}</p>{{/if}}
+
+  <footer class="oni-creation-actions">
+    <button type="button" class="add" data-action="apply" {{#unless ok}}disabled{{/unless}}>Gravar no Oni</button>
+  </footer>
+</div>

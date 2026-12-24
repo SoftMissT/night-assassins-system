@@ -1,0 +1,98 @@
+<form class="kek-form" autocomplete="off">
+  <header class="kek-head">
+    <label class="kek-name">Nome do Kekkijutsu
+      <input type="text" name="name" placeholder="Ex.: Lágrimas da Fênix" autofocus>
+    </label>
+    <div class="kek-rank" title="Rank atual do Oni">
+      <span>Rank</span>
+      <strong>{{#if rank}}{{rank}}{{else}}—{{/if}}</strong>
+    </div>
+  </header>
+
+  <div class="kek-grid">
+    <label>Escala
+      <select name="scale">{{#each scales}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select>
+    </label>
+    <label>Tipo
+      <select name="type">{{#each types}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select>
+    </label>
+    <label>Ferida dominante
+      <select name="wound">{{#each wounds}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select>
+    </label>
+    <label>Ação
+      <select name="action">{{#each actions}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select>
+    </label>
+    <label>Atributo de acerto
+      <select name="attackAttribute">{{#each attributes}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select>
+    </label>
+    <label>Característica de conjuração
+      <select name="castingAttribute">{{#each casting}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select>
+    </label>
+    <label>Valor da característica
+      <input type="number" name="attributeValue" min="0" value="{{defaultAttributeValue}}">
+    </label>
+    <label>Alcance
+      <input type="text" name="range" placeholder="Corpo a corpo, 9 m, cone...">
+    </label>
+    <label>Alvo ou área
+      <input type="text" name="target" placeholder="Uma criatura, raio de 6 m...">
+    </label>
+    <label>Teste
+      <input type="text" name="test" placeholder="Ataque contra Defesa ou resistência contra CD">
+    </label>
+  </div>
+
+  <fieldset class="kek-damage">
+    <legend>Dano e custo</legend>
+    <div class="kek-grid">
+      <label>Tipo de dano
+        <select name="damageType">{{#each damageTypes}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select>
+      </label>
+      <label>Dado
+        <select name="die">{{#each dice}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select>
+      </label>
+      <label>Quantidade de dados
+        <input type="number" name="dice" min="1" max="20" value="1">
+      </label>
+      <label>Custo extra (status, área, alvos, duração)
+        <input type="number" name="extras" min="0" value="0">
+      </label>
+    </div>
+    <div class="kek-limits">
+      {{#each limitations}}
+        <label class="kek-limit"><input type="checkbox" name="limitations" value="{{id}}"> {{name}} <em>−{{reduction}}</em></label>
+      {{/each}}
+    </div>
+    <div class="kek-preview" aria-live="polite">
+      <span>Custo <output data-preview="cost">1 PDK</output></span>
+      <span>CD <output data-preview="cd">10</output></span>
+      <span>Dano <output data-preview="damage">—</output></span>
+    </div>
+  </fieldset>
+
+  <div class="kek-text">
+    <label class="wide">Efeito
+      <textarea name="effect" rows="4" placeholder="Sucesso, falha, falha por 5 ou mais, crítico e limites."></textarea>
+    </label>
+    <label>Duração
+      <input type="text" name="duration" placeholder="Instantânea, 3 rodadas, cena...">
+    </label>
+    <label>Limite
+      <input type="text" name="limit" placeholder="1 vez por combate...">
+    </label>
+    <label>Contrajogo
+      <textarea name="counterplay" rows="2" placeholder="Como o alvo percebe, resiste ou interrompe."></textarea>
+    </label>
+    <label>Sinal narrativo
+      <textarea name="signal" rows="2" placeholder="O que aparece antes da técnica."></textarea>
+    </label>
+    <label class="wide">Nota do Mestre
+      <textarea name="note" rows="2" placeholder="Como usar sem travar a cena."></textarea>
+    </label>
+  </div>
+
+  <footer class="kek-footer">
+    <button type="button" class="kek-cancel" data-action="cancel">Cancelar</button>
+    <button type="submit" class="kek-create"><i class="fa-solid fa-droplet" aria-hidden="true"></i> Criar Kekkijutsu</button>
+  </footer>
+</form>

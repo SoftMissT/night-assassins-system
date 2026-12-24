@@ -1,0 +1,63 @@
+{{#with dual}}
+<section class="nas-panel nas-dual">
+  <h3 class="nas-panel-title"><i class="fa-solid fa-code-branch" aria-hidden="true"></i> {{localize "NA.Dual.Title"}} <span class="nas-panel-meta">{{localize "NA.Dual.Level"}} {{level}}</span></h3>
+  {{#unless unlocked}}<p class="nas-muted nas-note"><i class="fa-solid fa-lock" aria-hidden="true"></i> {{localize "NA.Dual.Locked"}}</p>{{/unless}}
+  <div class="nas-fields">
+    <label class="nas-dual-wide">{{localize "NA.Dual.Choose"}}
+      <select class="nas-dual-secondary" {{#unless canChoose}}disabled{{/unless}}>
+        <option value="">—</option>
+        {{#each options}}<option value="{{name}}" {{#if selected}}selected{{/if}} {{#if disabled}}disabled{{/if}}>{{name}}{{#if own}} ({{localize "NA.Dual.Own"}}){{/if}}</option>{{/each}}
+      </select>
+    </label>
+  </div>
+  {{#if canChoose}}<button type="button" class="nas-inline-btn" data-action="createSecondaryBreathing"><i class="fa-solid fa-wind" aria-hidden="true"></i> {{#if hasOwn}}{{localize "NA.Dual.EditOwn"}}{{else}}{{localize "NA.Dual.CreateOwn"}}{{/if}}</button>{{/if}}
+  {{#if nextLevel}}<p class="nas-muted nas-note">{{localize "NA.Dual.NextLevel"}} {{nextLevel.secondaryLevel}}: {{localize "NA.Dual.AtLevel"}} {{nextLevel.level}}.</p>{{/if}}
+  {{#each errors}}<p class="nas-dual-alert is-error"><i class="fa-solid fa-circle-xmark" aria-hidden="true"></i> {{localize this}}</p>{{/each}}
+  {{#each warnings}}<p class="nas-dual-alert"><i class="fa-solid fa-hourglass-half" aria-hidden="true"></i> {{localize this}}</p>{{/each}}
+
+  {{#if hasSecondary}}
+    <h4 class="nas-subhead">{{localize "NA.Dual.PairTitle"}}</h4>
+    <dl class="nas-readouts">
+      <div><dt>{{localize "NA.Dual.InEffect"}}</dt><dd>{{localize compat.label}}{{#if compat.fromGM}} <small class="nas-muted">{{localize "NA.Dual.ByGM"}}</small>{{/if}}</dd></div>
+      <div><dt>{{localize "NA.Dual.Table"}}</dt><dd>{{localize compat.table}}</dd></div>
+      <div><dt>{{localize "NA.Dual.ExtraCost"}}</dt><dd>{{#if cost.pending}}{{localize "NA.Dual.CostPending"}}{{else}}+{{cost.pdr}} PDR{{#if cost.pdv}} · +{{cost.pdv}} PDV{{/if}}{{/if}}</dd></div>
+      <div><dt>{{localize "NA.Dual.Approval"}}</dt><dd>{{#if compat.approved}}{{localize "NA.Dual.Approved"}}{{else}}{{localize "NA.Dual.NotApproved"}}{{/if}}</dd></div>
+    </dl>
+    {{#if gmEditable}}
+      <div class="nas-fields">
+        <label>{{localize "NA.Dual.Override.label"}}<select name="system.breathingPair.compat">{{#each compat.choices}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{localize label}}</option>{{/each}}</select></label>
+        <label>{{localize "NA.Dual.Note"}}<input type="text" name="system.breathingPair.compatNote" value="{{compat.note}}"></label>
+      </div>
+      <label class="nas-check"><input type="checkbox" name="system.breathingPair.approved" {{#if compat.approved}}checked{{/if}}> {{localize "NA.Dual.ApprovePair"}}</label>
+    {{else}}{{#if compat.note}}<p class="nas-muted nas-note">{{compat.note}}</p>{{/if}}{{/if}}
+  {{/if}}
+
+  <h4 class="nas-subhead">{{localize "NA.Dual.Variations"}}</h4>
+  <ul class="nas-dual-slots">{{#each slots}}<li class="{{#if over}}is-over{{/if}}">{{localize label}} <strong>{{used}}/{{total}}</strong></li>{{/each}}</ul>
+  {{#if overLimit}}<p class="nas-dual-alert is-error"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> {{localize "NA.Dual.OverLimit"}}</p>{{/if}}
+  {{#if variations.length}}
+    <ul class="nas-dual-list">
+      {{#each variations}}
+        <li data-variation-id="{{id}}" class="{{#unless approved}}is-pending{{/unless}}">
+          <div class="nas-dual-entry">
+            <strong>{{name}}</strong> <small>{{localize typeLabel}} · {{#if approved}}{{localize "NA.Dual.Approved"}}{{else}}{{localize "NA.Dual.NotApproved"}}{{/if}}</small>
+            <p>{{localize "NA.Dual.Field.base"}}: {{baseName}} ({{localize baseSide}}{{#if baseMissing}}, {{localize "NA.Dual.BaseMissing"}}{{/if}}) · {{localize "NA.Dual.Influence"}}: {{localize influenceSide}}</p>
+            <p>{{#if traitLabels.length}}{{localize "NA.Dual.Field.traits"}}: {{#each traitLabels}}{{#unless @first}}, {{/unless}}{{localize this}}{{/each}} · {{/if}}{{localize "NA.Dual.ExtraCost"}}: {{#if cost.formula}}{{localize "NA.Dual.CompostaCost"}}{{else}}+{{cost.pdr}} PDR{{#if cost.pdv}} · +{{cost.pdv}} PDV{{/if}}{{#if cost.pending}} ({{localize "NA.Dual.CostPending"}}){{/if}}{{/if}}{{#if action}} · {{action}}{{/if}}{{#if targetArea}} · {{targetArea}}{{/if}}</p>
+            {{#if effect}}<p>{{effect}}</p>{{/if}}
+            {{#if limitation}}<p class="nas-muted">{{localize "NA.Dual.Field.limitation"}}: {{limitation}}</p>{{/if}}
+            {{#if description}}<p class="nas-muted">{{description}}</p>{{/if}}
+          </div>
+          {{#if ../editable}}<div class="nas-dual-actions">
+            <button type="button" class="nas-icon-btn" data-action="editVariation" aria-label="{{localize "NA.Dual.EditTitle"}}: {{name}}" data-tooltip><i class="fa-solid fa-pen" aria-hidden="true"></i></button>
+            <button type="button" class="nas-icon-btn" data-action="removeVariation" aria-label="{{localize "NA.Dual.RemoveTitle"}}: {{name}}" data-tooltip><i class="fa-solid fa-trash" aria-hidden="true"></i></button>
+          </div>{{/if}}
+        </li>
+      {{/each}}
+    </ul>
+  {{else}}<p class="nas-muted nas-note">{{localize "NA.Dual.NoVariations"}}</p>{{/if}}
+  {{#if editable}}
+    <button type="button" class="nas-inline-btn" data-action="addVariation" {{#unless canAdd}}disabled{{/unless}}><i class="fa-solid fa-plus" aria-hidden="true"></i> {{localize "NA.Dual.AddTitle"}}</button>
+    {{#if noFreeSlot}}<p class="nas-muted nas-note">{{localize "NA.Dual.NoSlot"}}</p>{{/if}}
+  {{/if}}
+</section>
+{{/with}}

@@ -1,0 +1,429 @@
+<div class="oni-app">
+  <aside class="identity">
+    <header class="id-head">
+      <label class="level"><span>Nível</span><input type="number" name="system.level" min="1" max="20" value="{{system.level}}" aria-label="Nível do Oni" {{#unless structureEditable}}disabled{{/unless}}></label>
+      <div class="rank" aria-label="Rank da Especialização"><span>Rank</span><strong>{{#if d.specializationRank}}{{d.specializationRank}}{{else}}—{{/if}}</strong></div>
+      <div class="title">
+        <input class="oni-name" name="name" value="{{actor.name}}" aria-label="Nome do Oni" {{#unless editable}}disabled{{/unless}}>
+        <p>{{d.originName}}{{#if d.specializationName}} · {{d.specializationName}}{{/if}}</p>
+      </div>
+    </header>
+    {{#if canToggleLock}}
+    <button type="button" class="oni-lock{{#if structureEditable}} is-unlocked{{/if}}" data-action="toggleLock" aria-pressed="{{#if structureEditable}}true{{else}}false{{/if}}" data-tooltip="{{#if structureEditable}}{{localize 'NA.Oni.Lock.hintUnlocked'}}{{else}}{{localize 'NA.Oni.Lock.hintLocked'}}{{/if}}">
+      <i class="fa-solid {{#if structureEditable}}fa-lock-open{{else}}fa-lock{{/if}}" aria-hidden="true"></i>
+      <span>{{#if structureEditable}}{{localize 'NA.Oni.Lock.lock'}}{{else}}{{localize 'NA.Oni.Lock.unlock'}}{{/if}}</span>
+    </button>
+    {{/if}}
+    <figure class="portrait">
+      <span class="oni-mark">鬼 · ONI</span>
+      <img src="{{actor.img}}" alt="Retrato de {{actor.name}}" {{#if editable}}data-action="editImage" data-edit="img"{{/if}}>
+      <figcaption>{{d.title}}</figcaption>
+    </figure>
+  </aside>
+
+  <div class="workspace">
+    <header class="nas-topbar">
+      <div class="nas-bars" role="group" aria-label="Recursos do Oni">
+        <div class="nas-bar nas-bar-pdv">
+          <span class="nas-bar-label"><i class="fa-solid fa-heart" aria-hidden="true"></i> PDV</span>
+          <div class="nas-bar-track" role="progressbar" aria-label="PDV" aria-valuemin="0" {{#if system.resources.pdv.max}}aria-valuemax="{{system.resources.pdv.max}}"{{/if}} aria-valuenow="{{system.resources.pdv.value}}"><div class="nas-bar-fill" data-bar="pdv" style="--nas-bar:{{pctPdv}}%"></div></div>
+          <span class="nas-bar-values"><input type="number" name="system.resources.pdv.value" min="0" value="{{system.resources.pdv.value}}" aria-label="PDV atual" {{#unless editable}}disabled{{/unless}}><span aria-hidden="true">/</span><strong>{{#if system.resources.pdv.max}}{{system.resources.pdv.max}}{{else}}—{{/if}}</strong></span>
+        </div>
+        <div class="nas-bar nas-bar-pdk">
+          <span class="nas-bar-label"><i class="fa-solid fa-droplet" aria-hidden="true"></i> PDK</span>
+          <div class="nas-bar-track" role="progressbar" aria-label="PDK" aria-valuemin="0" {{#if system.resources.pdk.max}}aria-valuemax="{{system.resources.pdk.max}}"{{/if}} aria-valuenow="{{system.resources.pdk.value}}"><div class="nas-bar-fill" data-bar="pdk" style="--nas-bar:{{pctPdk}}%"></div></div>
+          <span class="nas-bar-values"><input type="number" name="system.resources.pdk.value" min="0" value="{{system.resources.pdk.value}}" aria-label="PDK atual" {{#unless editable}}disabled{{/unless}}><span aria-hidden="true">/</span><strong>{{#if system.resources.pdk.max}}{{system.resources.pdk.max}}{{else}}—{{/if}}</strong></span>
+        </div>
+      </div>
+      {{> nas-attribute-strip asInput=true editable=structureEditable}}
+    </header>
+
+    <main class="nas-main oni-main">
+      {{!-- ONI: origem, especialização, PDV por dados --}}
+      <section class="tab nas-tab {{tabs.oni.cssClass}}" data-group="primary" data-tab="oni">
+        <div class="grid-2">
+          <section class="panel">
+            <h3><i>◆</i>Origem &amp; Especialização</h3>
+            <div class="fields">
+              <label>Origem<select name="system.originId" {{#unless structureEditable}}disabled{{/unless}}>{{#each origins}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{name}}</option>{{/each}}</select></label>
+              <label>Especialização<select name="system.specializationId" {{#unless structureEditable}}disabled{{/unless}}><option value="">—</option>{{#each specializations}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{name}}</option>{{/each}}</select></label>
+            </div>
+            {{#if isCorrupted}}
+              <div class="fields corrupted">
+                <label>Nível de Queda<input type="number" name="system.fallLevel" min="0" value="{{system.fallLevel}}" aria-label="Nível de Queda" {{#unless structureEditable}}disabled{{/unless}}></label>
+                <label>PDR Máximo Anterior<input type="number" name="system.formerPdrMax" min="0" value="{{system.formerPdrMax}}" aria-label="PDR máximo anterior" {{#unless structureEditable}}disabled{{/unless}}></label>
+              </div>
+            {{/if}}
+            <dl class="readouts">
+              <div><dt>Nível</dt><dd>{{system.level}}</dd></div>
+              <div><dt>Rank da Especialização</dt><dd>{{#if d.specializationRank}}{{d.specializationRank}}{{else}}—{{/if}}</dd></div>
+              <div><dt>Kekkijutsu</dt><dd>{{#if d.kekkijutsuRank}}Rank {{d.kekkijutsuRank}}{{else}}—{{/if}}</dd></div>
+              <div><dt>Título</dt><dd>{{#if d.title}}{{d.title}}{{else}}—{{/if}}</dd></div>
+            </dl>
+            <button type="button" class="add" data-action="openCreation" aria-label="Abrir a Criação do Oni: origem, nível, especialização e reserva de atributos" {{#unless structureEditable}}disabled{{/unless}}>Criação do Oni (origem, nível, reserva)</button>
+            {{#if d.pdvMissing.length}}<p class="warn">PDV pendente nos níveis {{#each d.pdvMissing}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}. Role os dados ao lado.</p>{{/if}}
+          </section>
+
+          <section class="panel">
+            <h3><i>◆</i>Rolos de PDV <span class="meta">níveis 2–12</span></h3>
+            <div class="rolls">
+              {{#each pdvRollFields}}
+                <div class="roll-cell">
+                  <label class="{{#if value}}is-rolled{{/if}}"><span>Nv {{level}} · {{dice}}</span><input type="number" name="system.pdvRolls.{{level}}" min="0" max="60" value="{{value}}" aria-label="PDV rolado no nível {{level}}" {{#unless ../editable}}disabled{{/unless}}></label>
+                  <button type="button" class="icon" data-action="rollPdv" data-level="{{level}}" aria-label="Rolar {{dice}} de PDV do nível {{level}}" {{#unless ../editable}}disabled{{/unless}}><i class="fa-solid fa-dice" aria-hidden="true"></i></button>
+                </div>
+              {{/each}}
+            </div>
+            <p class="hint">Rolar usa o dado do nível (fonte) e grava o valor; níveis 13+ usam ganho fixo. O total é Origem + VIT/FDV + rolagens.</p>
+          </section>
+        </div>
+
+        {{#if origin}}
+        <div class="grid-2">
+          <section class="panel">
+            <h3><i>◆</i>Passiva da Origem <span class="meta">{{origin.name}}</span></h3>
+            <h4 class="oni-ability-name">{{origin.passiveName}}</h4>
+            <div class="oni-text">{{{origin.passiveHtml}}}</div>
+          </section>
+
+          {{#if specialization}}
+          <section class="panel">
+            <h3><i>◆</i>Especialização <span class="meta">{{specialization.name}}</span></h3>
+            <p class="hint">{{specialization.function}}</p>
+            <p class="hint">Atributos principais: {{specialization.attributes}}</p>
+            <div class="grade-list">
+              {{#each specialization.grades}}
+              <details class="grade{{#if unlocked}} is-open{{else}} is-locked{{/if}}{{#if current}} is-current{{/if}}"{{#if current}} open{{/if}}>
+                <summary><span class="grade-level">Grau {{level}}</span><span class="grade-rank">{{rank}}</span><strong>{{name}}</strong></summary>
+                <div class="oni-text">{{{html}}}</div>
+              </details>
+              {{/each}}
+            </div>
+          </section>
+          {{else}}
+          <section class="panel">
+            <h3><i>◆</i>Especialização</h3>
+            <p class="hint">Escolha uma Especialização para ver os 20 graus.</p>
+          </section>
+          {{/if}}
+        </div>
+        {{/if}}
+
+        <section class="panel">
+          <h3><i>◆</i>Marcos da progressão <span class="meta">nível {{system.level}} de 20</span></h3>
+          <div class="milestones">
+            {{#each milestones}}
+            <details class="milestone{{#if reached}} is-reached{{else}} is-locked{{/if}}{{#if current}} is-current{{/if}}"{{#if current}} open{{/if}}>
+              <summary><span class="milestone-level">Nível {{level}}</span><strong>{{title}}</strong></summary>
+              {{#each gains}}<p class="hint">+ {{this}}</p>{{/each}}
+              {{#each features}}
+                <div class="milestone-feature"><h4>{{name}}</h4><div class="oni-text">{{{html}}}</div></div>
+              {{/each}}
+            </details>
+            {{/each}}
+          </div>
+          <p class="hint">Marcos são texto da fonte. As rolagens automáticas são PDV, dano desarmado, Regeneração Oni, Habilidade 1, Defesa e Kekkijutsu; o resto fica com o Mestre até ser automatizado.</p>
+        </section>
+      </section>
+
+      {{!-- KEKKIJUTSU: lista travada por inteiro (tudo ou nada: o array vai inteiro no submit) --}}
+      <section class="tab nas-tab {{tabs.kekkijutsu.cssClass}}" data-group="primary" data-tab="kekkijutsu">
+        <section class="panel">
+          <h3><i>◆</i>Kekkijutsu <span class="meta">artes de sangue</span></h3>
+          {{#unless structureEditable}}<p class="hint">Lista travada. Use "Editar estrutura" no retrato para alterar as artes.</p>{{/unless}}
+          <div class="kek">
+            {{#each kekkijutsu}}
+              <article>
+                <div class="kek-head">
+                  <input type="text" name="system.kekkijutsu.{{index}}.name" value="{{name}}" placeholder="Nome da arte" aria-label="Nome do Kekkijutsu" {{#unless ../structureEditable}}disabled{{/unless}}>
+                  <input type="text" name="system.kekkijutsu.{{index}}.rank" value="{{rank}}" placeholder="Rank" aria-label="Rank do Kekkijutsu" {{#unless ../structureEditable}}disabled{{/unless}}>
+                  <input type="number" name="system.kekkijutsu.{{index}}.cost" min="0" value="{{cost}}" placeholder="PDK" aria-label="Custo em PDK" {{#unless ../structureEditable}}disabled{{/unless}}>
+                  <button type="button" class="icon" data-action="removeKekkijutsu" data-index="{{index}}" aria-label="Remover Kekkijutsu" {{#unless ../structureEditable}}disabled{{/unless}}>×</button>
+                </div>
+                <div class="kek-row">
+                  <input type="text" name="system.kekkijutsu.{{index}}.action" value="{{action}}" placeholder="Ação" aria-label="Ação" {{#unless ../structureEditable}}disabled{{/unless}}>
+                  <input type="text" name="system.kekkijutsu.{{index}}.damage" value="{{damage}}" placeholder="Dano, por exemplo 2d6 Cortante" aria-label="Dano" {{#unless ../structureEditable}}disabled{{/unless}}>
+                </div>
+                <textarea name="system.kekkijutsu.{{index}}.effect" rows="6" placeholder="Efeito, teste, alcance e limites" aria-label="Efeito" {{#unless ../structureEditable}}disabled{{/unless}}>{{effect}}</textarea>
+                <div class="kek-use"><button type="button" class="add" data-action="useKekkijutsu" data-index="{{index}}" aria-label="Usar {{name}}" {{#unless ../editable}}disabled{{/unless}}>Usar{{#if cost}} · {{cost}} PDK{{/if}}</button></div>
+              </article>
+            {{else}}
+              <div class="empty">Nenhuma Arte de Sangue registrada. O primeiro Kekkijutsu nasce no nível 3.</div>
+            {{/each}}
+          </div>
+          <div class="kek-actions">
+            <button type="button" class="add" data-action="addKekkijutsu" {{#unless structureEditable}}disabled{{/unless}}>+ Adicionar Kekkijutsu</button>
+            <button type="button" class="add create" data-action="createKekkijutsu" {{#unless structureEditable}}disabled{{/unless}}><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i> Criar Kekkijutsu</button>
+          </div>
+        </section>
+      </section>
+
+      {{!-- COMBATE: Acerto, dano desarmado, Defesa, Regeneração Oni, Habilidade 1 da Origem e dano de arte. --}}
+      <section class="tab nas-tab {{tabs.combate.cssClass}}" data-group="primary" data-tab="combate">
+        <div class="grid-2">
+          <section class="panel">
+            <h3><i>◆</i>Acerto <span class="meta">FOR ou DEX</span></h3>
+            <div class="roll-row">
+              <button type="button" class="roll" data-action="combatRoll" data-attribute="for" aria-label="Acerto com Força: {{d.attributes.for}}" {{#unless editable}}disabled{{/unless}}><span>Acerto FOR</span><strong>{{d.attributes.for}}</strong><i class="fa-solid fa-dice-d20" aria-hidden="true"></i></button>
+              <button type="button" class="roll" data-action="combatRoll" data-attribute="dex" aria-label="Acerto com Destreza: {{d.attributes.dex}}" {{#unless editable}}disabled{{/unless}}><span>Acerto DEX</span><strong>{{d.attributes.dex}}</strong><i class="fa-solid fa-dice-d20" aria-hidden="true"></i></button>
+            </div>
+            <dl class="readouts">
+              <div><dt>Ajuste de Acerto</dt><dd>{{#if d.bonuses.acerto.total}}{{d.bonuses.acerto.total}}{{else}}0{{/if}}</dd></div>
+            </dl>
+          </section>
+
+          <section class="panel">
+            <h3><i>◆</i>Dano de Kekkijutsu <span class="meta">fórmula da arte</span></h3>
+            {{#each kekkijutsu}}
+              <div class="dmg-row">
+                <div><strong>{{name}}</strong> <small>{{damage}}</small>{{#unless rollable}}<small class="hint">{{damageNote}}</small>{{/unless}}</div>
+                {{#if rollable}}<button type="button" class="roll" data-action="kekkijutsuDamage" data-index="{{index}}" aria-label="Rolar dano de {{name}}" {{#unless ../editable}}disabled{{/unless}}><i class="fa-solid fa-dice" aria-hidden="true"></i> Rolar dano</button>{{/if}}
+              </div>
+            {{else}}
+              <div class="empty">Nenhuma arte para rolar.</div>
+            {{/each}}
+          </section>
+          <section class="panel">
+            <h3><i>◆</i>Dano desarmado <span class="meta">nível {{system.level}}</span></h3>
+            {{#if unarmed}}
+            <div class="roll-row">
+              <button type="button" class="roll" data-action="unarmedDamage" data-kind="luta" aria-label="Dano desarmado de luta" {{#unless editable}}disabled{{/unless}}><span>Luta · {{unarmed.luta}}</span><i class="fa-solid fa-dice" aria-hidden="true"></i></button>
+              <button type="button" class="roll" data-action="unarmedDamage" data-kind="garras" aria-label="Dano desarmado de garras" {{#unless editable}}disabled{{/unless}}><span>Garras · {{unarmed.garras}}</span><i class="fa-solid fa-dice" aria-hidden="true"></i></button>
+            </div>
+            <p class="hint">{{unarmed.feature}} (nível {{unarmed.level}}). Dano fixo da Exaustão entra depois dos dados.</p>
+            {{/if}}
+          </section>
+        </div>
+
+        <div class="grid-2">
+          <section class="panel">
+            <h3><i>◆</i>Defesa <span class="meta">Esquiva DEX · Bloqueio FOR</span></h3>
+            <div class="roll-row">
+              <button type="button" class="roll" data-action="defenseRoll" data-channel="esquiva" aria-label="Esquiva: {{d.attributes.dex}}" {{#unless editable}}disabled{{/unless}}><span>Esquiva</span><strong>{{d.attributes.dex}}</strong><i class="fa-solid fa-dice-d20" aria-hidden="true"></i></button>
+              <button type="button" class="roll" data-action="defenseRoll" data-channel="bloqueio" aria-label="Bloqueio: {{d.attributes.for}}" {{#unless editable}}disabled{{/unless}}><span>Bloqueio</span><strong>{{d.attributes.for}}</strong><i class="fa-solid fa-dice-d20" aria-hidden="true"></i></button>
+            </div>
+          </section>
+
+          <section class="panel">
+            <h3><i>◆</i>Regeneração Oni <span class="meta">teste de VIT, CD 12</span></h3>
+            {{#if regeneration.available}}
+              <button type="button" class="roll" data-action="regeneration" aria-label="Regeneração Oni: VIT mais {{regeneration.dice}}" {{#unless editable}}disabled{{/unless}}><span>Regenerar · VIT + {{regeneration.dice}}</span><i class="fa-solid fa-dice-d20" aria-hidden="true"></i></button>
+              {{#if regeneration.blocked}}<p class="warn">{{regeneration.blocked}}</p>{{/if}}
+              <p class="hint">Uma vez por turno fica com o Mestre. Dano Solar, Glicínia ou Nichirin desde o último turno: marque na aba Estados. A marca Solar sai sozinha ao fim da janela; as outras, limpe à mão depois do turno do Oni.</p>
+            {{else}}
+              <p class="hint">A Regeneração Oni começa no nível 2.</p>
+            {{/if}}
+          </section>
+        </div>
+
+        {{#if origin}}
+        <div class="grid-2">
+          <section class="panel">
+            <h3><i>◆</i>Habilidade 1 <span class="meta">{{origin.name}}</span></h3>
+            <h4 class="oni-ability-name">{{origin.abilityName}}</h4>
+            <dl class="readouts">
+              <div><dt>Custo</dt><dd>{{#if origin.abilityCostPdk}}{{origin.abilityCostPdk}} PDK{{else}}{{origin.abilityCost}}{{/if}}</dd></div>
+              <div><dt>Ação</dt><dd>{{origin.abilityAction}}</dd></div>
+              {{#each origin.abilityFields}}<div><dt>{{label}}</dt><dd>{{value}}</dd></div>{{/each}}
+            </dl>
+            <div class="oni-text">{{{origin.abilityHtml}}}</div>
+            <button type="button" class="add" data-action="useOriginAbility" {{#unless editable}}disabled{{/unless}}>Usar e postar no chat</button>
+          </section>
+        </div>
+        {{/if}}
+        <div class="grid-2">
+          <section class="panel">
+            <h3><i>◆</i>Habilidades de Oni <span class="meta">custo em PDK · uso limitado</span></h3>
+            <div class="ability-list">
+              {{#each abilities}}
+              <details class="grade{{#unless unlocked}} is-locked{{/unless}}{{#if used}} is-current{{/if}}">
+                <summary><span class="grade-level">Nv {{level}}</span><strong>{{name}}</strong>{{#if cost}}<span class="meta">{{cost}} PDK</span>{{/if}}</summary>
+                <p class="hint">{{limitLabel}}{{#if testLine}} · {{testLine}}{{/if}}</p>
+                <div class="oni-text">{{{html}}}</div>
+                <button type="button" class="add" data-action="useAbility" data-id="{{id}}" aria-label="Usar {{name}}" {{#unless usable}}disabled{{/unless}}>{{#if used}}Já usada{{else}}Usar e postar{{/if}}{{#unless usable}}{{#unless used}} · {{reason}}{{/unless}}{{/unless}}</button>
+              </details>
+              {{/each}}
+            </div>
+          </section>
+
+          <section class="panel">
+            <h3><i>◆</i>Rodada e Ações Lendárias</h3>
+            {{#if legendary.max}}
+              <dl class="readouts">
+                <div><dt>Ações Lendárias</dt><dd>{{legendary.left}} de {{legendary.max}} livres</dd></div>
+              </dl>
+              <button type="button" class="roll" data-action="useLegendary" aria-label="Usar uma Ação Lendária" {{#unless editable}}disabled{{/unless}} {{#unless legendary.left}}disabled{{/unless}}><span>Usar Ação Lendária</span><i class="fa-solid fa-star" aria-hidden="true"></i></button>
+              <div class="oni-text">{{{legendary.html}}}</div>
+            {{else}}
+              <p class="hint">Ações Lendárias começam no nível 13.</p>
+            {{/if}}
+            <div class="roll-row">
+              <button type="button" class="add" data-action="newRound" aria-label="Nova rodada: libera habilidades de 1 vez por rodada e Ações Lendárias" {{#unless editable}}disabled{{/unless}}>Nova rodada</button>
+              <button type="button" class="add" data-action="newCombat" aria-label="Novo combate: libera todas as habilidades limitadas" {{#unless editable}}disabled{{/unless}}>Novo combate</button>
+            </div>
+            <p class="hint">Nova rodada libera o que é 1 vez por rodada (Pressão Demoníaca) e as Ações Lendárias. Novo combate libera o resto. A fonte não automatiza o início de turno; isso fica com o Mestre.</p>
+          </section>
+        </div>
+      </section>
+
+      {{!-- ESTADOS: o que OniData já guarda (death, ticks, resistências, vulnerabilidades, Brasas). --}}
+      <section class="tab nas-tab {{tabs.estados.cssClass}}" data-group="primary" data-tab="estados">
+        <div class="grid-2">
+          <section class="panel">
+            <h3><i>◆</i>Dano e exaustão <span class="meta">estado do Oni</span></h3>
+            <div class="fields">
+              <label>Dano de Ferida<input type="number" name="system.death.wounds" min="0" value="{{system.death.wounds}}" {{#unless editable}}disabled{{/unless}}></label>
+              <label>Necrótico pendente<input type="number" name="system.death.necrotic" min="0" value="{{system.death.necrotic}}" {{#unless editable}}disabled{{/unless}}></label>
+              <label>Exaustão (0–8)<input type="number" name="system.death.exhaustion" min="0" max="8" value="{{system.death.exhaustion}}" {{#unless editable}}disabled{{/unless}}></label>
+              <label>Regeneração suprimida (Solar)<input type="number" name="system.death.solarLock" min="0" max="4" value="{{system.death.solarLock}}" {{#unless editable}}disabled{{/unless}}></label>
+              <label>Dano Solar, Glicínia ou Nichirin desde o último turno (0 ou 1)<input type="number" name="system.death.hitSinceTurn" min="0" max="1" value="{{system.death.hitSinceTurn}}" {{#unless editable}}disabled{{/unless}}></label>
+              <label>Brasas Ardentes<input type="number" name="system.passives.flameHeat" min="0" max="60" value="{{system.passives.flameHeat}}" {{#unless editable}}disabled{{/unless}}></label>
+            </div>
+            <p class="hint">Automático nas rolagens: Acerto e dano −1 no nível 1, Destreza −2 no nível 2, Acerto −3 no nível 8. Desvantagem (nível 4), cura bloqueada e demais efeitos de nível ficam com o Mestre.</p>
+          </section>
+
+          <section class="panel">
+            <h3><i>◆</i>Dano por turno <span class="meta">início do turno</span></h3>
+            <ul class="item-list">
+              {{#each ticks}}
+                <li><span>{{label}}</span><small>{{formula}} · {{turns}} turno(s)</small><button type="button" class="icon" data-action="removeTick" data-index="{{index}}" aria-label="Remover {{label}}" {{#unless ../editable}}disabled{{/unless}}>×</button></li>
+              {{else}}
+                <li class="empty">Nenhum dano por turno.</li>
+              {{/each}}
+            </ul>
+            <div class="oni-form oni-tick-form">
+              <select class="oni-tick-id" aria-label="Dano por turno" {{#unless editable}}disabled{{/unless}}>{{#each tickOptions}}<option value="{{id}}">{{label}}</option>{{/each}}</select>
+              <input class="oni-tick-formula" type="text" value="1d4" placeholder="1d4" aria-label="Fórmula do dano por turno" {{#unless editable}}disabled{{/unless}}>
+              <input class="oni-tick-turns" type="number" min="1" value="3" aria-label="Turnos" {{#unless editable}}disabled{{/unless}}>
+              <button type="button" class="add" data-action="addTick" {{#unless editable}}disabled{{/unless}}>Adicionar</button>
+            </div>
+          </section>
+        </div>
+
+        <div class="grid-2">
+          <section class="panel">
+            <h3><i>◆</i>Resistências <span class="meta">só o Mestre</span></h3>
+            <ul class="item-list">
+              {{#each resistances}}
+                <li><span>{{label}}</span><button type="button" class="icon" data-action="removeDefense" data-list="resistances" data-type="{{id}}" aria-label="Remover resistência a {{label}}" {{#unless ../gmEditable}}disabled{{/unless}}>×</button></li>
+              {{else}}
+                <li class="empty">Nenhuma resistência.</li>
+              {{/each}}
+            </ul>
+            <div class="oni-form oni-defense-form" data-list="resistances">
+              <select class="oni-defense-type" aria-label="Tipo para resistência" {{#unless gmEditable}}disabled{{/unless}}>{{#each damageTypes}}<option value="{{id}}">{{label}}</option>{{/each}}</select>
+              <button type="button" class="add" data-action="addDefense" data-list="resistances" {{#unless gmEditable}}disabled{{/unless}}>Adicionar</button>
+            </div>
+          </section>
+
+          <section class="panel">
+            <h3><i>◆</i>Vulnerabilidades <span class="meta">só o Mestre</span></h3>
+            <ul class="item-list">
+              {{#each vulnerabilities}}
+                <li><span>{{label}}</span><button type="button" class="icon" data-action="removeDefense" data-list="vulnerabilities" data-type="{{id}}" aria-label="Remover vulnerabilidade a {{label}}" {{#unless ../gmEditable}}disabled{{/unless}}>×</button></li>
+              {{else}}
+                <li class="empty">Nenhuma vulnerabilidade.</li>
+              {{/each}}
+            </ul>
+            <div class="oni-form oni-defense-form" data-list="vulnerabilities">
+              <select class="oni-defense-type" aria-label="Tipo para vulnerabilidade" {{#unless gmEditable}}disabled{{/unless}}>{{#each damageTypes}}<option value="{{id}}">{{label}}</option>{{/each}}</select>
+              <button type="button" class="add" data-action="addDefense" data-list="vulnerabilities" {{#unless gmEditable}}disabled{{/unless}}>Adicionar</button>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      {{!-- METAMORFOSE: campos atuais do Julgamento do Sangue --}}
+      {{!-- METAMORFOSE: Julgamento do Sangue (3 testes, CD da fonte), Estabilidade, Compulsões e texto da fonte --}}
+      <section class="tab nas-tab {{tabs.metamorfose.cssClass}}" data-group="primary" data-tab="metamorfose">
+        <div class="grid-2">
+          <section class="panel">
+            <h3><i>◆</i>Julgamento do Sangue <span class="meta">CD {{metamorphosis.cd}}</span></h3>
+            <label class="check"><input type="checkbox" name="system.metamorphosis.active" {{#if system.metamorphosis.active}}checked{{/if}} {{#unless editable}}disabled{{/unless}}> Julgamento ativo</label>
+            <div class="fields">
+              <label>Forma<input type="text" name="system.metamorphosis.form" value="{{system.metamorphosis.form}}" placeholder="Forma demoníaca" {{#unless editable}}disabled{{/unless}}></label>
+              <label>Fonte do Sangue<select name="system.metamorphosis.bloodSource" {{#unless editable}}disabled{{/unless}}>{{#each metamorphosis.bloodSources}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{label}} (+{{modifier}})</option>{{/each}}</select></label>
+            </div>
+            <dl class="readouts">
+              <div><dt>CD do ritual</dt><dd>{{metamorphosis.cd}}</dd></div>
+              <div><dt>Testes</dt><dd>{{metamorphosis.tests}} de 3</dd></div>
+              <div><dt>Sucessos</dt><dd>{{metamorphosis.successes}}</dd></div>
+              <div><dt>Falhas</dt><dd>{{metamorphosis.failures}}</dd></div>
+            </dl>
+            {{#if metamorphosis.outcome}}<p class="warn">Resultado: {{metamorphosis.outcome.title}}, {{metamorphosis.outcome.resultado}}.</p>{{/if}}
+            <h4 class="oni-ability-name">Testes do ritual</h4>
+            <div class="roll-row">
+              {{#each metamorphosis.paths}}
+                <button type="button" class="roll" data-action="metamorphosisTest" data-path="{{id}}" aria-label="Teste do Julgamento: {{full}}" {{#unless ../editable}}disabled{{/unless}}><span>{{label}} · {{full}}</span><i class="fa-solid fa-dice-d20" aria-hidden="true"></i></button>
+              {{/each}}
+            </div>
+            <p class="hint">Escolha o caminho antes de cada teste (força e destreza não servem). Testes feitos: {{metamorphosis.tests}} de 3; restam {{metamorphosis.testsLeft}}. Natural 20 conta 2 sucessos; natural 1 conta 2 falhas.</p>
+            <div class="roll-row">
+              <button type="button" class="roll" data-action="metamorphosisStability" aria-label="Teste de Estabilidade, FDV contra CD {{metamorphosis.stability.cd}}" {{#unless editable}}disabled{{/unless}}><span>Estabilidade · FDV CD {{metamorphosis.stability.cd}}</span><i class="fa-solid fa-dice-d20" aria-hidden="true"></i></button>
+              <button type="button" class="add" data-action="metamorphosisReset" aria-label="Reiniciar o Julgamento do Sangue" {{#unless editable}}disabled{{/unless}}>Reiniciar ritual</button>
+            </div>
+            <details class="grade">
+              <summary>Ajuste manual</summary>
+              <div class="fields">
+                <label>Sucessos<input type="number" name="system.metamorphosis.successes" min="0" max="3" value="{{system.metamorphosis.successes}}" {{#unless editable}}disabled{{/unless}}></label>
+                <label>Falhas<input type="number" name="system.metamorphosis.failures" min="0" max="3" value="{{system.metamorphosis.failures}}" {{#unless editable}}disabled{{/unless}}></label>
+              </div>
+            </details>
+            <textarea name="system.metamorphosis.note" rows="3" placeholder="Caminhos usados, marcas e consequências" {{#unless editable}}disabled{{/unless}}>{{system.metamorphosis.note}}</textarea>
+          </section>
+
+          <section class="panel">
+            <h3><i>◆</i>Compulsões <span class="meta">resultado A Cicatriz (2 sucessos)</span></h3>
+            <p class="hint">A Compulsão é escolhida no resultado. Cada uma pede um teste de FDV quando o gatilho acontece.</p>
+            <ul class="compulsions">
+              {{#each metamorphosis.compulsions}}
+                <li><strong>{{name}}</strong> · FDV CD {{cd}}: {{effect}}</li>
+              {{/each}}
+            </ul>
+            <p class="hint">Marcas Grotescas (1 natural) e Caminhos de Resistência ficam no texto da fonte abaixo.</p>
+          </section>
+        </div>
+
+        <section class="panel">
+          <h3><i>◆</i>Texto da fonte <span class="meta">seções 1 a 12</span></h3>
+          <div class="milestones">
+            {{#each metamorphosis.sections}}
+              <details class="milestone">
+                <summary><span class="milestone-level">Seção {{number}}</span><strong>{{title}}</strong></summary>
+                <div class="oni-text">{{{html}}}</div>
+              </details>
+            {{/each}}
+          </div>
+        </section>
+      </section>
+
+      {{!-- DIÁRIO: notas do Oni --}}
+      <section class="tab nas-tab {{tabs.diario.cssClass}}" data-group="primary" data-tab="diario">
+        <section class="panel">
+          <h3><i>◆</i>Notas do Oni</h3>
+          <textarea class="notes" name="system.notes" rows="12" placeholder="Fome, pactos, inimigo jurado, marcas grotescas..." {{#unless editable}}disabled{{/unless}}>{{system.notes}}</textarea>
+        </section>
+      </section>
+
+      {{!-- AJUSTES: bônus fixos de PDV e PDK (já existem no schema) --}}
+      <section class="tab nas-tab {{tabs.ajustes.cssClass}}" data-group="primary" data-tab="ajustes">
+        <section class="panel">
+          <h3><i>◆</i>Bônus manuais <span class="meta">somam ao máximo calculado</span></h3>
+          <div class="fields">
+            <label>Bônus de PDV<input type="number" name="system.resources.pdv.bonus" value="{{system.resources.pdv.bonus}}" {{#unless editable}}disabled{{/unless}}></label>
+            <label>Bônus de PDK<input type="number" name="system.resources.pdk.bonus" value="{{system.resources.pdk.bonus}}" {{#unless editable}}disabled{{/unless}}></label>
+          </div>
+          <p class="hint">Bônus fixos, sem mudar a Origem nem os níveis.</p>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <nav class="nas-navigation" aria-label="Navegação principal da ficha">
+    <div class="tabs nas-tabs-list">
+      {{#each nav}}
+        <button type="button" class="nas-nav-item {{#if active}}is-active active{{/if}}" data-action="nav" data-group="primary" data-tab="{{id}}" aria-label="{{name}}" aria-current="{{#if active}}page{{else}}false{{/if}}"><span class="nas-nav-icon"><i class="fa-solid {{icon}}" aria-hidden="true"></i></span><span class="nas-nav-text"><span class="nas-nav-label">{{name}}</span><span class="nas-nav-subtitle">{{subtitle}}</span></span></button>
+      {{/each}}
+    </div>
+  </nav>
+</div>
