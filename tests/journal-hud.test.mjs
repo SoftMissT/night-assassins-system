@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
-    TABS, buildContext, clampPan, formHtml, zoomView, newRecord, normalizeList, paragraphs, removeRecord, upsertRecord
+    TABS, addActorToFaction, buildContext, clampPan, formHtml, zoomView, newRecord, normalizeList, paragraphs,
+    removeFromFaction, removeRecord, upsertRecord, withNoteDraft
 } from '../module/core/journal-data.mjs';
 
 const mission = (id, extra = {}) => ({ id, title: id, status: 'active', visible: true, ...extra });
@@ -270,12 +271,15 @@ test('glue: settings de mundo, teclas, socket, permissões e releitura após o d
     game.user.isGM = false;
     await actions.delete.call(hud, {}, { dataset: { kind: 'lore', id: 'alheio' } });
     assert.equal(world.get('journal.lore').length, 2);
-    answers.push(() => ({ title: 'n', text: 't' }));
     const emitted = registered.emitted.length;
+    const pending = answers.length;
     await actions.noteCreate.call(hud, {}, { dataset: {} });
+    assert.equal(answers.length, pending, 'nova anotação não abre diálogo');
     assert.equal(registered.flag[0], 'night-assassins');
     assert.equal(registered.flag[1], 'journalNotes');
-    assert.equal(registered.flag[2][0].title, 'n');
+    assert.equal(registered.flag[2][0].title, '');
+    assert.equal(hud.selected.notes, registered.flag[2][0].id);
+    assert.equal(hud.focusNote, 'noteTitle');
     assert.ok(registered.flag[2][0].updated);
     assert.equal(registered.emitted.length, emitted);
 
@@ -611,4 +615,139 @@ test('facção oculta: o jogador não vê o grupo, os dossiês dele nem a contag
     // o Mestre vê também o grupo virtual Sem facção (vazio aqui); o jogador não vê grupo vazio
     assert.deepEqual(gm.bestiary.groups.map((g) => [g.name, g.count]), [['Civis', 1], ['Segredo', 1], ['Sem facção', 0]]);
     assert.deepEqual(player.bestiary.groups.map((g) => g.name), ['Civis']);
+});
+
+test('facções: pôr Actor cria dossiê oculto ligado; repetir só muda a facção; tirar preserva o dossiê', () => {
+    const actor = { uuid: 'Actor.tanjiro', name: 'Tanjiro', img: 'tanjiro.webp' };
+    const first = addActorToFaction([], 'corpo', actor, 'd1');
+    assert.equal(first.created, true);
+    assert.deepEqual(first.bestiary.map((d) => [d.id, d.title, d.factionId, d.actorUuid, d.image, d.visible]),
+        [['d1', 'Tanjiro', 'corpo', 'Actor.tanjiro', 'tanjiro.webp', false]]);
+    const again = addActorToFaction(first.bestiary, 'civis', actor, 'd2');
+    assert.equal(again.created, false);
+    assert.equal(again.id, 'd1');
+    assert.deepEqual(again.bestiary.map((d) => [d.id, d.factionId]), [['d1', 'civis']]);
+    const out = removeFromFaction(again.bestiary, 'd1');
+    assert.deepEqual(out.map((d) => [d.id, d.factionId, d.actorUuid]), [['d1', '', 'Actor.tanjiro']]);
+    assert.equal(addActorToFaction([], 'corpo', { uuid: 'javascript:x' }, 'd3').id, null);
+});
+
+test('anotação: o rascunho cobre o gravado só na anotação aberta', () => {
+    const notes = [{ id: 'a', title: 'velho', text: 'v' }, { id: 'b', title: 'outro', text: 'o' }];
+    assert.equal(withNoteDraft(notes, null), notes);
+    assert.deepEqual(withNoteDraft(notes, { id: 'a', title: 'novo', text: 'digitando' }).map((n) => [n.title, n.text]),
+        [['novo', 'digitando'], ['outro', 'o']]);
+});
+
+/** Editor de anotação falso: o mínimo de DOM que o diário lê (data-note-id e os dois campos). */
+function noteEditor(id, title, text) {
+    const fields = { noteTitle: { name: 'noteTitle', value: title }, noteText: { name: 'noteText', value: text } };
+    const editor = { dataset: { noteId: id }, querySelector: (sel) => fields[/name="(\w+)"/.exec(sel)?.[1]] ?? null };
+    return { fields, editor };
+}
+
+test('anotação: jogador digita na página, o refresh do socket não apaga e sair do campo grava sem socket', async () => {
+    resetFakes();
+    const { module, registered } = await glue();
+    let stored = [{ id: 'n1', title: 'Pista', text: 'antes', updated: '2026-01-01' }];
+    game.user.isGM = false;
+    game.user.getFlag = () => stored;
+    game.user.setFlag = async (scope, key, value) => { registered.flag = [scope, key, value]; stored = value; };
+    registered.keys.openJournal.onDown();
+    const hud = module.getJournalHud();
+    const { fields, editor } = noteEditor('n1', 'Pista', 'antes');
+    const listeners = {};
+    hud.element = {
+        style: {},
+        addEventListener: (type, fn) => { listeners[type] = fn; },
+        querySelector: (sel) => (sel === '[data-note-id]' ? editor : null),
+        querySelectorAll: () => []
+    };
+    await hud._onFirstRender({}, {});
+
+    fields.noteText.value = 'antes e depois';
+    listeners.input({ target: fields.noteText });
+    assert.deepEqual(hud.noteDraft, { id: 'n1', title: 'Pista', text: 'antes e depois' });
+
+    // GM grava algo no mundo: o socket redesenha, e o contexto mostra o rascunho, não o gravado
+    const [, socket] = registered.listeners[0];
+    socket({ type: 'journal-refresh' });
+    assert.equal(hud.contextFor().notes.selected.text, 'antes e depois');
+
+    const emitted = registered.emitted.length;
+    const renders = hud.renders;
+    await listeners.change({ target: fields.noteText });
+    assert.equal(stored[0].text, 'antes e depois');
+    assert.equal(hud.noteDraft, null);
+    assert.equal(registered.emitted.length, emitted, 'anotação não avisa o socket');
+    assert.equal(hud.renders, renders, 'sair do campo não redesenha');
+
+    // fechar com rascunho pendente grava antes de fechar
+    fields.noteTitle.value = 'Pista nova';
+    listeners.input({ target: fields.noteTitle });
+    await hud.close();
+    assert.equal(stored[0].title, 'Pista nova');
+    game.user.isGM = true;
+    game.user.getFlag = () => undefined;
+});
+
+test('facções: o Mestre põe Actor por seletor e por arraste (também em Sem facção); jogador não grava', async () => {
+    resetFakes();
+    const { module, world, answers } = await glue();
+    const { actions } = module.JournalHud.DEFAULT_OPTIONS;
+    world.set('journal.factions', [{ id: 'f1', name: 'Clã', visible: true, order: 0 }]);
+    world.set('journal.bestiary', []);
+    const hud = new module.JournalHud();
+    const listeners = {};
+    hud.element = { style: {}, addEventListener: (type, fn) => { listeners[type] = fn; }, querySelector: () => null };
+    await hud._onFirstRender({}, {});
+    docs.set('Actor.a', { documentName: 'Actor', uuid: 'Actor.a', name: 'Aoi', img: '' });
+    docs.set('Actor.b', { documentName: 'Actor', uuid: 'Actor.b', name: 'Bento', img: '' });
+    fakeActor('a', 'Aoi', { uuid: 'Actor.a' });
+
+    answers.push(() => ({ uuid: 'Actor.a' }));
+    await actions.factionAddActor.call(hud, {}, { dataset: { id: 'f1' } });
+    assert.deepEqual(world.get('journal.bestiary').map((d) => [d.title, d.factionId, d.actorUuid]), [['Aoi', 'f1', 'Actor.a']]);
+    assert.equal(hud.selected.bestiary, world.get('journal.bestiary')[0].id);
+
+    const drop = (id, uuid) => listeners.drop({
+        target: { closest: (sel) => (sel === '[data-drop-zone]' ? { dataset: { dropZone: 'faction', id } } : null) },
+        dragData: { type: 'Actor', uuid }, preventDefault() {}
+    });
+    await drop('', 'Actor.a'); // o mesmo Actor solto em Sem facção: muda de grupo, não duplica
+    assert.deepEqual(world.get('journal.bestiary').map((d) => [d.title, d.factionId]), [['Aoi', '']]);
+
+    await drop('sumida', 'Actor.b'); // facção que não existe: não grava, avisa
+    assert.equal(world.get('journal.bestiary').length, 1);
+    assert.ok(notices.some(([kind, msg]) => kind === 'warn' && /Facção não encontrada/.test(msg)));
+
+    world.set('journal.bestiary', [{ id: 'd9', title: 'Aoi', factionId: 'f1', actorUuid: 'Actor.a', visible: true }]);
+    game.user.isGM = false;
+    await drop('f1', 'Actor.b');
+    await actions.factionRemoveActor.call(hud, {}, { dataset: { id: 'd9' } });
+    assert.deepEqual(world.get('journal.bestiary').map((d) => [d.id, d.factionId]), [['d9', 'f1']]);
+    game.user.isGM = true;
+    await actions.factionRemoveActor.call(hud, {}, { dataset: { id: 'd9' } });
+    assert.deepEqual(world.get('journal.bestiary').map((d) => [d.id, d.factionId, d.actorUuid]), [['d9', '', 'Actor.a']]);
+});
+
+test('anotação: trocar de anotação grava o rascunho da anterior mesmo sem sair do campo', async () => {
+    resetFakes();
+    const { module, registered } = await glue();
+    let stored = [{ id: 'a', title: 'A', text: '', updated: '2026-01-02' }, { id: 'b', title: 'B', text: '', updated: '2026-01-01' }];
+    game.user.getFlag = () => stored;
+    game.user.setFlag = async (scope, key, value) => { stored = value; };
+    registered.keys.openJournal.onDown();
+    const hud = module.getJournalHud();
+    hud.noteDraft = { id: 'a', title: 'A', text: 'pista importante' }; // digitado, refresh no meio, sem change
+    await module.JournalHud.DEFAULT_OPTIONS.actions.select.call(hud, {}, { dataset: { kind: 'notes', id: 'b' } });
+    assert.equal(stored.find((n) => n.id === 'a').text, 'pista importante');
+    assert.equal(hud.noteDraft, null);
+    assert.equal(hud.selected.notes, 'b');
+    game.user.getFlag = () => undefined;
+});
+
+test('formulário: o primeiro campo recebe o foco, não o botão Salvar', () => {
+    assert.match(formHtml('notes', {}), /^<div class="form-group"><label>Título<\/label><div class="form-fields"><input autofocus type="text" name="title"/);
+    assert.equal(formHtml('bestiary', {}).split('autofocus').length - 1, 1);
 });

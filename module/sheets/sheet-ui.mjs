@@ -23,6 +23,17 @@ export function makeTabs(nav, active) {
 }
 
 /**
+ * Height to apply when a minimized sheet is restored, or null to keep the window as it is. The sheet's panels use
+ * height: 100% with overflow hidden, so an "auto" or header-only window collapses to its frame (empty sheet).
+ * `renderedHeight` 0 means "not measured": the stored height is trusted then.
+ */
+export function restoredSheetHeight(storedHeight, renderedHeight, fallback) {
+    const storedUsable = Number.isFinite(storedHeight) && storedHeight >= 300;
+    const collapsed = renderedHeight > 0 && renderedHeight < 300;
+    return storedUsable && !collapsed ? null : fallback;
+}
+
+/**
  * A re-render replaces the DOM, so CSS alone never sees the previous value of a bar.
  * Start each changed bar from the last drawn percentage; the CSS transition does the rest.
  */

@@ -1,0 +1,91 @@
+{
+  "_id": "92cc10d9253bd2ab",
+  "_key": "!items!92cc10d9253bd2ab",
+  "name": "5º Estilo - Tigre Ardente",
+  "type": "form",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "breathing": "chamas",
+    "catalogId": "chamas_05",
+    "order": 5,
+    "name": "Tigre Ardente",
+    "nameJp": "",
+    "sheet": "Respiração da Chamas.md:179",
+    "maneuver": {
+      "label": "Ataque",
+      "mode": "one",
+      "keys": [
+        "ataque"
+      ]
+    },
+    "requiredBreathingLevel": 1,
+    "levelsShared": false,
+    "note": "Go no Kata - Enko Tipo de Manobra: Ataque O praticante executa uma sequência feroz de cortes, envolvendo sua arma em chamas que assumem a aparência de um gigantesco tigre. Apesar dos múltiplos golpes, a técnica utiliza apenas uma rolagem de Acerto, causando o dano total indicado. Ao utilizar a técnica, recebe 6 Pontos de Fogo Fátuo na arma. Caso acerte, o inimigo recebe 9 Pontos de Brasas Ardentes, incluindo o ponto normal da passiva Esquentar. Com pelo menos 30 Pontos de Fogo Fátuo, realiza o ataque com Vantagem. Os golpes representam uma única execução da técnica. Seus efeitos não são aplicados individualmente a cada corte narrado. Os bônus de dano do Fogo Fátuo são acrescentados conforme o patamar alcançado.",
+    "levels": [
+      {
+        "level": 1,
+        "gap": "",
+        "pdr": 3,
+        "mechanic": "ataque",
+        "damage": "4d10 de dano total (3 golpes)",
+        "damageTypes": [],
+        "test": "",
+        "apply": "",
+        "buff": "",
+        "resource": "",
+        "limits": "",
+        "note": "Nível 1 - Executa uma sequência de 3 golpes flamejantes, causando 4d10 de dano total. 3 PDR."
+      },
+      {
+        "level": 2,
+        "gap": "",
+        "pdr": 3,
+        "mechanic": "ataque",
+        "damage": "5d10 de dano total (4 golpes)",
+        "damageTypes": [],
+        "test": "",
+        "apply": "",
+        "buff": "",
+        "resource": "",
+        "limits": "",
+        "note": "Nível 2 - Executa uma sequência de 4 golpes flamejantes, causando 5d10 de dano total. 3 PDR."
+      },
+      {
+        "level": 3,
+        "gap": "",
+        "pdr": 4,
+        "mechanic": "ataque",
+        "damage": "6d10 de dano total (5 golpes)",
+        "damageTypes": [],
+        "test": "",
+        "apply": "",
+        "buff": "",
+        "resource": "",
+        "limits": "",
+        "note": "Nível 3 - Executa uma sequência de 5 golpes flamejantes, causando 6d10 de dano total. 4 PDR."
+      },
+      {
+        "level": 4,
+        "gap": "",
+        "pdr": 5,
+        "mechanic": "ataque",
+        "damage": "6d10 de dano total (5 golpes)",
+        "damageTypes": [],
+        "test": "",
+        "apply": "",
+        "buff": "",
+        "resource": "",
+        "limits": "",
+        "note": "Nível 4 - Executa uma sequência de 5 golpes flamejantes, causando 6d10 de dano total. Caso o dano causado ultrapasse 30 pontos, o inimigo recebe 1 Ponto de Exaustão. 5 PDR."
+      }
+    ],
+    "variants": [],
+    "effects": [],
+    "uncertain": []
+  },
+  "folder": "26ff01884e6dc8c3",
+  "sort": 30,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

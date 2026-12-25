@@ -1,0 +1,93 @@
+{
+  "_id": "455e737abd0e2d31",
+  "_key": "!items!455e737abd0e2d31",
+  "name": "6º Estilo - Tormenta de Chamas",
+  "type": "form",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "breathing": "chamas",
+    "catalogId": "chamas_06",
+    "order": 6,
+    "name": "Tormenta de Chamas",
+    "nameJp": "",
+    "sheet": "Respiração da Chamas.md:206",
+    "maneuver": {
+      "label": "Ataque",
+      "mode": "one",
+      "keys": [
+        "ataque"
+      ]
+    },
+    "requiredBreathingLevel": 3,
+    "levelsShared": false,
+    "note": "Roku no Kata - Honō Arashi Tipo de Manobra: Ataque O praticante realiza um corte horizontal que libera uma violenta tempestade de chamas, atingindo todos os personagens próximos, incluindo aliados. Ao utilizar a técnica, recebe 7 Pontos de Fogo Fátuo na arma. Os inimigos atingidos recebem 11 Pontos de Brasas Ardentes, incluindo o ponto normal da passiva Esquentar. O dano adicional do Nível 4 é calculado separadamente para cada inimigo, considerando os Pontos de Brasas Ardentes que possuir após a aplicação dos pontos concedidos pela própria técnica. Aliados dentro da área também sofrem o dano da tempestade, mas não recebem automaticamente os Pontos adicionais de Brasas Ardentes destinados aos inimigos.",
+    "levels": [
+      {
+        "level": 1,
+        "gap": "intencional",
+        "pdr": null,
+        "mechanic": null,
+        "damage": "",
+        "damageTypes": [],
+        "test": "",
+        "apply": "",
+        "buff": "",
+        "resource": "",
+        "limits": "",
+        "note": "Nível 1 - Não é possível utilizar esta técnica."
+      },
+      {
+        "level": 2,
+        "gap": "intencional",
+        "pdr": null,
+        "mechanic": null,
+        "damage": "",
+        "damageTypes": [],
+        "test": "",
+        "apply": "",
+        "buff": "",
+        "resource": "",
+        "limits": "",
+        "note": "Nível 2 - Não é possível utilizar esta técnica."
+      },
+      {
+        "level": 3,
+        "gap": "",
+        "pdr": 6,
+        "mechanic": "zona",
+        "damage": "8d8 de dano na área (metade com Esquiva bem-sucedida)",
+        "damageTypes": [],
+        "test": "Esquiva contra CD 16",
+        "apply": "",
+        "buff": "",
+        "resource": "",
+        "limits": "",
+        "note": "Nível 3 - Cria uma tempestade de chamas em um raio de 10 metros, causando 8d8 de dano. Todos na área realizam um teste de Esquiva contra CD 16. Em caso de sucesso, recebem metade do dano. 6 PDR."
+      },
+      {
+        "level": 4,
+        "gap": "",
+        "pdr": 8,
+        "mechanic": "zona",
+        "damage": "8d8 de dano na área + 1d8 por Ponto de Brasas Ardentes acumulado em cada inimigo atingido",
+        "damageTypes": [],
+        "test": "Esquiva contra CD 16",
+        "apply": "",
+        "buff": "",
+        "resource": "",
+        "limits": "",
+        "note": "Nível 4 - Igual ao nível anterior, porém acrescenta +1d8 de dano para cada Ponto de Brasas Ardentes acumulado em cada inimigo atingido. 8 PDR."
+      }
+    ],
+    "variants": [],
+    "effects": [],
+    "uncertain": [
+      "Coeficientes pendentes de auditoria de balanceamento: a própria ficha (Respiração das Chamas, linhas 362–370) diz que as fórmulas próprias ainda exigem essa auditoria."
+    ]
+  },
+  "folder": "26ff01884e6dc8c3",
+  "sort": 40,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

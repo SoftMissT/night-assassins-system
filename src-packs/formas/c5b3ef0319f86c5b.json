@@ -1,0 +1,91 @@
+{
+  "_id": "c5b3ef0319f86c5b",
+  "_key": "!items!c5b3ef0319f86c5b",
+  "name": "8ª Forma - Ofuscamento",
+  "type": "form",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "breathing": "nevoa",
+    "catalogId": "nevoa_08",
+    "order": 8,
+    "name": "Ofuscamento",
+    "nameJp": "",
+    "sheet": "Respiração da Névoa.md:230",
+    "maneuver": {
+      "label": "Única",
+      "mode": "one",
+      "keys": [
+        "única"
+      ]
+    },
+    "requiredBreathingLevel": 2,
+    "levelsShared": false,
+    "note": "Hachi no Kata - Nandoku-ka Tipo de Manobra: Única O praticante intensifica a névoa diante de um inimigo específico, dificultando sua pontaria e protegendo a si mesmo e um aliado. Duração: 3 turnos. A Exaustão já existente não é removida. Efeito de Ofuscamento: A penalidade de -3 não se soma com as penalidades de Véu Nebuloso ou Oboro; usa-se apenas a maior. O +2 em Acerto no Nível 3 não se soma ao Instinto Nebuloso do praticante quando ambas as fontes se aplicarem; utiliza-se somente o maior. O aliado recebe seu +2 normalmente, conforme as regras de acumulação de bônus da mesa. Proteção Crítica: A proteção de Nível 4 vale apenas contra o inimigo escolhido, não contra todos os combatentes. Névoa Gerada: Véu Nebuloso comum, 4,5 metros de raio. Os benefícios direcionados ao inimigo persistem durante os três turnos mesmo que a nuvem comum desapareça antes.",
+    "levels": [
+      {
+        "level": 1,
+        "gap": "intencional",
+        "pdr": null,
+        "mechanic": null,
+        "damage": "",
+        "damageTypes": [],
+        "test": "",
+        "apply": "",
+        "buff": "",
+        "resource": "",
+        "limits": "",
+        "note": "Nível 1 - Não é possível utilizar esta Forma."
+      },
+      {
+        "level": 2,
+        "gap": "",
+        "pdr": 5,
+        "mechanic": "texto",
+        "damage": "",
+        "damageTypes": [],
+        "test": "",
+        "apply": "",
+        "buff": "",
+        "resource": "",
+        "limits": "",
+        "note": "Nível 2 - Um inimigo escolhido recebe -3 em Acerto contra o praticante e um aliado escolhido. Ambos não recebem novos níveis de Exaustão durante o efeito. 5 PDR."
+      },
+      {
+        "level": 3,
+        "gap": "",
+        "pdr": 5,
+        "mechanic": "texto",
+        "damage": "",
+        "damageTypes": [],
+        "test": "",
+        "apply": "",
+        "buff": "",
+        "resource": "",
+        "limits": "",
+        "note": "Nível 3 - Mantém os efeitos anteriores. O praticante e o aliado recebem +2 em Acerto contra o inimigo afetado. 5 PDR."
+      },
+      {
+        "level": 4,
+        "gap": "",
+        "pdr": 6,
+        "mechanic": "texto",
+        "damage": "",
+        "damageTypes": [],
+        "test": "",
+        "apply": "",
+        "buff": "",
+        "resource": "",
+        "limits": "",
+        "note": "Nível 4 - Mantém os efeitos anteriores. Os Acertos Críticos desse inimigo contra o praticante ou aliado causam dano normal, sem multiplicador de Crítico. 6 PDR."
+      }
+    ],
+    "variants": [],
+    "effects": [],
+    "uncertain": []
+  },
+  "folder": "b5fb94a439d23bbf",
+  "sort": 70,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

@@ -1,0 +1,91 @@
+{
+  "_id": "8abda8e7325ad562",
+  "_key": "!items!8abda8e7325ad562",
+  "name": "6ª Forma - Batida de Martelo Sobre Batida de Martelo",
+  "type": "form",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "breathing": "metal",
+    "catalogId": "metal_07",
+    "order": 6,
+    "name": "Batida de Martelo Sobre Batida de Martelo",
+    "nameJp": "",
+    "sheet": "Respiração do Metal.md:245",
+    "maneuver": {
+      "label": "Ataque",
+      "mode": "one",
+      "keys": [
+        "ataque"
+      ]
+    },
+    "requiredBreathingLevel": 1,
+    "levelsShared": false,
+    "note": "Roku no Kata: Tettsui no Renzuchi Tipo de Manobra: Ataque O usuário concentra toda a força de seu corpo e de sua Nichirin em um ataque esmagador, semelhante a um martelo atingindo uma bigorna. A intensidade do impacto compromete a postura do inimigo e pode derrubá-lo, permitindo que golpes posteriores causem ainda mais destruição. A Forma utiliza uma única rolagem de Acerto. Os efeitos de controle exigem o teste indicado, não sendo aplicados automaticamente pelo dano.",
+    "levels": [
+      {
+        "level": 1,
+        "gap": "",
+        "pdr": 3,
+        "mechanic": "texto",
+        "damage": "",
+        "damageTypes": [],
+        "test": "",
+        "apply": "",
+        "buff": "",
+        "resource": "",
+        "limits": "",
+        "note": "Nível 1 - Causa 2d8 + FOR de dano de Concussão. Se o ataque acertar, o alvo realiza um teste de VIT com CD igual a 10 + FOR do usuário. Caso falhe, recebe Desequilibrado. 3 PDR."
+      },
+      {
+        "level": 2,
+        "gap": "",
+        "pdr": 4,
+        "mechanic": "texto",
+        "damage": "",
+        "damageTypes": [],
+        "test": "",
+        "apply": "",
+        "buff": "",
+        "resource": "",
+        "limits": "",
+        "note": "Nível 2 - Causa 3d8 + FOR de dano de Concussão. Se o ataque acertar, o alvo realiza um teste de VIT com CD igual a 10 + FOR do usuário. Caso falhe, recebe Derrubado. 4 PDR."
+      },
+      {
+        "level": 3,
+        "gap": "",
+        "pdr": 5,
+        "mechanic": "texto",
+        "damage": "",
+        "damageTypes": [],
+        "test": "",
+        "apply": "",
+        "buff": "",
+        "resource": "",
+        "limits": "",
+        "note": "Nível 3 - Causa 4d8 + FOR de dano de Concussão. Se o ataque acertar, o alvo realiza um teste de VIT com CD igual a 10 + FOR do usuário. Caso falhe, recebe Derrubado. Se o alvo já estava Derrubado antes de receber o golpe, o dano aumenta em +1d8 de Concussão. 5 PDR."
+      },
+      {
+        "level": 4,
+        "gap": "",
+        "pdr": 6,
+        "mechanic": "texto",
+        "damage": "",
+        "damageTypes": [],
+        "test": "",
+        "apply": "",
+        "buff": "",
+        "resource": "",
+        "limits": "",
+        "note": "Nível 4 - Causa 5d8 + FOR de dano de Concussão. Se o ataque acertar, o alvo realiza um teste de VIT com CD igual a 10 + FOR do usuário. Caso falhe, recebe Derrubado. Se já estava Derrubado antes do golpe, o dano aumenta em +2d8 de Concussão e a falha no teste também provoca Atordoamento durante 1 turno. 6 PDR."
+      }
+    ],
+    "variants": [],
+    "effects": [],
+    "uncertain": []
+  },
+  "folder": "5bb42fa33e8d08a4",
+  "sort": 50,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

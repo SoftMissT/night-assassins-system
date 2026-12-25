@@ -73,6 +73,12 @@ export class WeaponData extends foundry.abstract.TypeDataModel {
             }),
             /** Reforge done on the weapon (Rank SS): 0 none, 16 or 20. */
             reforja: int(0, { choices: [0, 16, 20] }),
+            /** Proficiency of this weapon for its Slayer. null = absent (old weapons: legacy rule); see weaponProficient. */
+            proficient: new f.BooleanField({
+                required: false,
+                nullable: true,
+                initial: null,
+            }),
             special: new f.ObjectField({
                 required: false,
                 nullable: true,

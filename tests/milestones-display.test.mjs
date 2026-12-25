@@ -39,7 +39,10 @@ test('sheet milestone subtitles do not depend on the list having items', () => {
 test('level-up dialog and chat card skip empty milestone markup', () => {
     const js = file('module/apps/level-up.mjs');
     assert.match(js, /\$\{events\.length \? `<ul class="nas-events">/);
-    assert.match(js, /\$\{events\.length \? `<p>\$\{events\.map/);
+    // O card de chat resume os marcos pelo levelUpChatLine; marcos vazios são omitidos lá dentro.
+    assert.match(js, /levelUpChatLine\(\{[\s\S]*?marks,\s*\}\)/);
+    // Ligação dos marcos ao card: os eventos do nível entram em `marks` com o nome curto.
+    assert.match(js, /const marks = \[[\s\S]*?\.\.\.events\.map\(\(e\) => shortMilestoneLabel\(e\.label\)\),/);
     assert.doesNotMatch(js, /^\s*<ul class="nas-events">/m);
     assert.doesNotMatch(js, /<p>\$\{levelEvents/);
 });

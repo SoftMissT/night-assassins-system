@@ -1,0 +1,100 @@
+{
+  "_id": "e3f57b094e29d1fa",
+  "_key": "!items!e3f57b094e29d1fa",
+  "name": "5º Estilo - Coração da Montanha",
+  "type": "form",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "breathing": "pedra",
+    "catalogId": "pedra_05",
+    "order": 5,
+    "name": "Coração da Montanha",
+    "nameJp": "",
+    "sheet": "Respiração da Pedra.md:192",
+    "maneuver": {
+      "label": "Especial",
+      "mode": "one",
+      "keys": [
+        "especial"
+      ]
+    },
+    "requiredBreathingLevel": 1,
+    "levelsShared": false,
+    "note": "Go no Kata - Kaifuku-ryoku Tipo de Manobra: Especial Custo Fixo: 5 PDR. Duração: 3 turnos, contando o turno da ativação. Limite: Uma utilização por combate. O praticante estabiliza sua respiração e firma o corpo no terreno, transformando sua postura em uma fortaleza. As vibrações do solo ampliam sua percepção, enquanto sua força permite absorver e devolver impactos. Os benefícios são cumulativos conforme o Nível de Respiração.",
+    "levels": [
+      {
+        "level": 1,
+        "gap": "",
+        "pdr": 5,
+        "mechanic": "texto",
+        "damage": "",
+        "damageTypes": [],
+        "test": "",
+        "apply": "",
+        "buff": "",
+        "resource": "",
+        "limits": "",
+        "note": "Nível 1 - Corpo de Pedra Recebe Resistência a Dano Cortante, Perfurante e de Concussão, sofrendo metade do dano dessas fontes. Enquanto estiver apoiado no solo, também recebe Vantagem nos testes para resistir a Derrubado e Empurrado. 5 PDR."
+      },
+      {
+        "level": 2,
+        "gap": "",
+        "pdr": 5,
+        "mechanic": "texto",
+        "damage": "",
+        "damageTypes": [],
+        "test": "",
+        "apply": "",
+        "buff": "",
+        "resource": "",
+        "limits": "",
+        "note": "Nível 2 - Sentido Sísmico Mantém os benefícios anteriores e percebe a posição aproximada de criaturas em movimento, num raio de 6m, desde que estejam em contato com o mesmo terreno. A percepção não funciona contra criaturas voadoras ou sem contato adequado com o solo. 5 PDR."
+      },
+      {
+        "level": 3,
+        "gap": "",
+        "pdr": 5,
+        "mechanic": "texto",
+        "damage": "",
+        "damageTypes": [],
+        "test": "",
+        "apply": "",
+        "buff": "",
+        "resource": "",
+        "limits": "",
+        "note": "Nível 3 - Contra-Impacto Sísmico Mantém os benefícios anteriores. Uma vez por rodada, após um Bloqueio bem-sucedido, poderá gastar 1 PDR para transmitir uma onda de Concussão contra o agressor, desde que ele esteja a até 3m e em contato com o solo. O inimigo realiza FOR contra CD 10 + FOR do praticante. Falha - Recebe 1d6 de Concussão e é empurrado 1,5m. Sucesso - Evita o dano e o empurrão. O Contra-Impacto não exige uma nova Reação. 5 PDR na ativação + 1 PDR por Contra-Impacto."
+      },
+      {
+        "level": 4,
+        "gap": "",
+        "pdr": 5,
+        "mechanic": "texto",
+        "damage": "",
+        "damageTypes": [],
+        "test": "",
+        "apply": "",
+        "buff": "",
+        "resource": "",
+        "limits": "",
+        "note": "Nível 4 - Terremoto de Retaliação Mantém os benefícios anteriores. O Contra-Impacto passa a causar 2d6 de Concussão. Caso o inimigo falhe no teste de FOR, o praticante poderá escolher entre: Empurrar - Desloca o inimigo até 3m. Derrubar - Aplica Derrubado ao inimigo. O impacto também poderá tornar o solo em um raio de 1,5m ao redor do alvo um Terreno Difícil até o início do próximo turno do praticante. 5 PDR na ativação + 1 PDR por Contra-Impacto."
+      }
+    ],
+    "variants": [],
+    "effects": [
+      {
+        "name": "Regras do Coração da Montanha",
+        "note": "Resistência: O dano físico comum é reduzido à metade após as reduções numéricas aplicáveis, arredondando o resultado final para baixo. Sentido Sísmico: Revela posições aproximadas e movimentações, mas não identifica automaticamente características, habilidades ou intenções dos inimigos. Contra-Impacto: Pode gerar 1 acúmulo de Quebra quando causar Concussão efetiva, respeitando o limite de um acúmulo por ação ou evento defensivo que o originou. Retaliações: Um mesmo Bloqueio não poderá gerar simultaneamente o Contra-Impacto desta Forma e o contra-ataque da 3ª Forma. O praticante deverá escolher um deles. Contato com o Solo: A perda de contato com o terreno suspende apenas os benefícios que dependem dele. A Resistência física continua funcionando."
+      },
+      {
+        "name": "Sinergia - Marca do Exterminador",
+        "note": "Caso o praticante ative a Marca do Exterminador durante um combate em que já tenha utilizado Coração da Montanha, poderá reativar esta técnica automaticamente. Essa reativação não exige uma nova ação nem custo adicional de ativação. Os benefícios permanecerão ativos até o final do combate, encerrando-se antecipadamente caso uma regra específica da Marca ou do personagem determine o contrário. O custo de 1 PDR por Contra-Impacto continua sendo aplicado normalmente."
+      }
+    ],
+    "uncertain": []
+  },
+  "folder": "3f88f30b98888555",
+  "sort": 40,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

@@ -1,0 +1,286 @@
+{
+  "_id": "bb4a92222c351fa0",
+  "_key": "!journal!bb4a92222c351fa0",
+  "name": "Respiração do Som",
+  "pages": [
+    {
+      "_id": "7e17a96722ecd0df",
+      "_key": "!journal.pages!bb4a92222c351fa0.7e17a96722ecd0df",
+      "name": "Respiração do Som",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 1
+      },
+      "image": {},
+      "text": {
+        "format": 1,
+        "content": "<p><strong>Oto no Kokyū 「音の呼吸」</strong></p>\n<p>Criada por Tengen Uzui, combina movimentos shinobi, lâminas encadeadas, explosivos e percepção auditiva extraordinária.</p>\n<p>Suas técnicas seguem a estrutura:</p>\n<p><strong>[Nível de Respiração] - [Efeito] - [Custo de PDR]</strong></p>\n<hr>"
+      },
+      "video": {
+        "controls": true,
+        "volume": 0.5
+      },
+      "src": null,
+      "system": {},
+      "sort": 100,
+      "flags": {}
+    },
+    {
+      "_id": "216868b27f80cac2",
+      "_key": "!journal.pages!bb4a92222c351fa0.216868b27f80cac2",
+      "name": "Passiva Especial - Partitura Musical",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 2
+      },
+      "image": {},
+      "text": {
+        "format": 1,
+        "content": "<p><strong>Fumen 「譜面」</strong></p>\n<p><strong>Requisito:</strong> Possuir a Habilidade Especial <strong>Audição Aguçada</strong> ou <strong>Audição Sobrenatural</strong>.</p>\n<p>A Partitura permite reconhecer padrões de combate e antecipar os movimentos adversários. O praticante acumula <strong>BPM</strong>, representando sua adaptação ao ritmo da batalha.</p>\n<h3>Acúmulo de BPM</h3>\n<p><strong>Máximo:</strong> 200 BPM.</p>\n<ul>\n<li><strong>+5 BPM:</strong> No início de cada turno.</li>\n</ul>\n<ul>\n<li><strong>+10 BPM:</strong> Ao acertar pelo menos um ataque ou Forma, uma vez por turno.</li>\n</ul>\n<ul>\n<li><strong>+15 BPM:</strong> Ao Esquivar ou Bloquear com sucesso, uma vez por rodada.</li>\n</ul>\n<ul>\n<li><strong>+20 BPM:</strong> Ao utilizar Defesa Sonora: Estrondo com sucesso, substituindo os +15 da defesa comum.</li>\n</ul>\n<ul>\n<li><strong>+50 BPM:</strong> Ao realizar um Acerto Crítico, uma vez por rodada.</li>\n</ul>\n<ul>\n<li><strong>−15 BPM:</strong> Sempre que sofrer dano diretamente no PDV.</li>\n</ul>\n<ul>\n<li><strong>−30 BPM:</strong> Ao errar um ataque, uma vez por turno.</li>\n</ul>\n<p><strong>Atordoamento ou Inconsciência:</strong> BPM zerado.</p>\n<p>BPM nunca fica negativo, não substitui PDR e não é acumulado por ataques adicionais gerados pela própria Partitura.</p>\n<h3>Estados da Partitura Musical</h3>\n<p>Os benefícios são <strong>acumulativos</strong>: cada estágio mantém os efeitos dos anteriores.</p>\n<table>\n<thead>\n<tr><th>BPM</th><th>Estado</th><th>Benefícios</th></tr>\n</thead>\n<tbody>\n<tr><td>0–49</td><td>Aquecimento</td><td>+1 em Esquiva e Bloqueio.</td></tr>\n<tr><td>50–99</td><td>Ritmo Constante</td><td>+2 no primeiro Acerto de cada turno; +1d6 Trovejante no primeiro ataque bem-sucedido do turno.</td></tr>\n<tr><td>100–149</td><td>Nightcore</td><td>+3m de deslocamento; permite um Ataque Padrão adicional na Ação de Ataque, uma vez por turno, com −2 em Acerto e metade do dano.</td></tr>\n<tr><td>150–199</td><td>Sinfonia Perfeita</td><td>RD 3 contra dano físico; uma vez por rodada, pode anular a Vantagem de um ataque dirigido contra si.</td></tr>\n<tr><td>200</td><td>A Partitura</td><td>O bônus do primeiro Acerto passa de +2 para +3; desbloqueia Tomorrowland.</td></tr>\n</tbody>\n</table>\n<p>O ataque adicional de Nightcore não aplica efeitos de contato adicionais nem gera BPM. Não funciona com Ações Completas ou ataques concedidos por Reação.</p>\n<p>Os benefícios mudam imediatamente quando o BPM aumenta ou diminui.</p>\n<h3>Ouvido Absoluto</h3>\n<p>O praticante consegue identificar a direção de movimentos e sons em até 9m, mediante teste de SAB quando necessário.</p>\n<p>Não detecta automaticamente criaturas perfeitamente silenciosas nem elimina as regras de Furtividade.</p>\n<h3>Antecipação Cinestésica</h3>\n<p><strong>Tipo de Manobra:</strong> Reação<br>\n<strong>Custo:</strong> 2 PDR.</p>\n<p>Uma vez por rodada, quando for atacado por um inimigo que consegue perceber, poderá realizar SAB contra o Acerto do agressor.</p>\n<p>Em caso de sucesso, recebe +2 na Defesa contra aquele ataque. Não concede Reação adicional.</p>\n<h3>Defesa Sonora: Estrondo</h3>\n<p><strong>Tipo de Manobra:</strong> Reação<br>\n<strong>Custo:</strong> 15 BPM.</p>\n<p>Recebe +3 em Esquiva ou Bloqueio contra um ataque.</p>\n<p>Se a defesa for bem-sucedida, o atacante a até 3m sofre 1d6 de Dano Sonoro, resistível normalmente, e o praticante recupera 20 BPM após resolver o custo e a defesa.</p>\n<h3>Requiem: O Grande Final</h3>\n<p><strong>Tipo de Manobra:</strong> Especial<br>\n<strong>Custo:</strong> 35 BPM.</p>\n<p>O próximo ataque contra um único alvo, realizado neste turno, considera <strong>dois de seus dados de dano como resultados máximos</strong>.</p>\n<p>Não funciona com ataques em área ou Tomorrowland.</p>\n<p><strong>Bis:</strong> Se derrotar o alvo com o ataque, recupera 15 BPM.</p>\n<p><strong>Limite:</strong> Uma utilização por combate.</p>\n<h3>Sinfonia Explosiva</h3>\n<p><strong>Tipo de Manobra:</strong> Ataque<br>\n<strong>Custo:</strong> 40 BPM.</p>\n<p>Produz uma explosão em cone de 4,5m, causando:</p>\n<p><strong>2d8 de Concussão + 2d6 de Dano Sonoro.</strong></p>\n<p>O componente de Concussão exige Acerto contra a Defesa de cada alvo. O componente Sonoro é resistido por VIT, recebendo metade em caso de sucesso.</p>\n<p>Cada inimigo que falhar na resistência sonora também recebe Desequilibrado.</p>\n<hr>"
+      },
+      "video": {
+        "controls": true,
+        "volume": 0.5
+      },
+      "src": null,
+      "system": {},
+      "sort": 200,
+      "flags": {}
+    },
+    {
+      "_id": "cfe255a813894db2",
+      "_key": "!journal.pages!bb4a92222c351fa0.cfe255a813894db2",
+      "name": "1º Estilo - Rugido",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 2
+      },
+      "image": {},
+      "text": {
+        "format": 1,
+        "content": "<p><strong>Ichi no Kata - Todoroki</strong></p>\n<p><strong>Tipo de Manobra:</strong> Única</p>\n<p>O praticante desfere um golpe acompanhado por uma explosão ensurdecedora. O bônus se aplica ao próximo Ataque Padrão realizado no mesmo turno.</p>\n<ul>\n<li><strong>Nível 1:</strong> +1d4 Concussão e +2 Trovejante. <strong>2 PDR.</strong></li>\n</ul>\n<ul>\n<li><strong>Nível 2:</strong> +1d6 Concussão e +3 Trovejante. <strong>3 PDR.</strong></li>\n</ul>\n<ul>\n<li><strong>Nível 3:</strong> +2d4 Concussão e +4 Trovejante. <strong>4 PDR.</strong></li>\n</ul>\n<ul>\n<li><strong>Nível 4:</strong> +2d6 Concussão e +5 Trovejante. <strong>5 PDR.</strong></li>\n</ul>\n<p>Se o ataque acertar, o alvo realiza VIT contra <strong>CD 10 + DEX ou FOR</strong> do praticante.</p>\n<p>Uma falha aplica Desequilibrado nos Níveis 1 e 2, ou Desorientado nos Níveis 3 e 4.</p>\n<p>O efeito não causa Atordoamento.</p>"
+      },
+      "video": {
+        "controls": true,
+        "volume": 0.5
+      },
+      "src": null,
+      "system": {},
+      "sort": 300,
+      "flags": {}
+    },
+    {
+      "_id": "46db7c3919090e34",
+      "_key": "!journal.pages!bb4a92222c351fa0.46db7c3919090e34",
+      "name": "2º Estilo - Silêncio",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 2
+      },
+      "image": {},
+      "text": {
+        "format": 1,
+        "content": "<p><strong>Ni no Kata - Chinmoku</strong></p>\n<p><strong>Tipo de Manobra:</strong> Especial</p>\n<p>O praticante concentra sua audição, isolando mentalmente ruídos irrelevantes e percebendo pequenas alterações no ritmo do combate.</p>\n<ul>\n<li><strong>Nível 1:</strong> +1 em Acerto, Esquiva e Bloqueio. <strong>2 PDR.</strong></li>\n</ul>\n<ul>\n<li><strong>Nível 2:</strong> +2 nos mesmos testes. <strong>3 PDR.</strong></li>\n</ul>\n<ul>\n<li><strong>Nível 3:</strong> +2 nos mesmos testes, por 3 turnos. <strong>4 PDR.</strong></li>\n</ul>\n<ul>\n<li><strong>Nível 4:</strong> +3 nos mesmos testes, por 3 turnos. <strong>5 PDR.</strong></li>\n</ul>\n<p><strong>Duração:</strong> 2 turnos nos Níveis 1 e 2; 3 turnos nos Níveis 3 e 4, incluindo a ativação.</p>\n<p>Não pode ser reativada enquanto estiver ativa.</p>\n<p>O Silêncio não anula o Dano Sonoro nem impede a execução de outras Formas.</p>"
+      },
+      "video": {
+        "controls": true,
+        "volume": 0.5
+      },
+      "src": null,
+      "system": {},
+      "sort": 400,
+      "flags": {}
+    },
+    {
+      "_id": "d5d47391fe4dc76f",
+      "_key": "!journal.pages!bb4a92222c351fa0.d5d47391fe4dc76f",
+      "name": "3º Estilo - Resquício Sonoro",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 2
+      },
+      "image": {},
+      "text": {
+        "format": 1,
+        "content": "<p><strong>San no Kata - Saundoremunanto</strong></p>\n<p><strong>Tipo de Manobra:</strong> Única</p>\n<p>O praticante cria imagens residuais que reproduzem seus movimentos, confundindo a percepção inimiga.</p>\n<ul>\n<li><strong>Nível 1:</strong> 2 clones. <strong>3 PDR.</strong></li>\n</ul>\n<ul>\n<li><strong>Nível 2:</strong> 3 clones. <strong>4 PDR.</strong></li>\n</ul>\n<ul>\n<li><strong>Nível 3:</strong> 4 clones. <strong>5 PDR.</strong></li>\n</ul>\n<ul>\n<li><strong>Nível 4:</strong> 5 clones. <strong>6 PDR.</strong></li>\n</ul>\n<p><strong>Duração:</strong> 3 turnos, incluindo a ativação, ou até todos os clones desaparecerem.</p>\n<p>Uma vez por rodada, ao ser alvo de um ataque direcionado, role 1d6:</p>\n<ul>\n<li><strong>1–3:</strong> O ataque continua contra o praticante.</li>\n</ul>\n<ul>\n<li><strong>4–6:</strong> Um clone recebe o ataque e desaparece.</li>\n</ul>\n<p>Um clone destruído causa <strong>1d4 de Dano Sonoro</strong> ao atacante a até 3m; no Nível 4, causa <strong>2d4</strong>. O dano permite resistência normal de VIT.</p>\n<p>Os clones não atacam, não funcionam contra ataques em área e não se acumulam com outra ativação.</p>"
+      },
+      "video": {
+        "controls": true,
+        "volume": 0.5
+      },
+      "src": null,
+      "system": {},
+      "sort": 500,
+      "flags": {}
+    },
+    {
+      "_id": "edc57cb88ba4f3b4",
+      "_key": "!journal.pages!bb4a92222c351fa0.edc57cb88ba4f3b4",
+      "name": "4º Estilo - Cortes Ressonantes Incessantes",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 2
+      },
+      "image": {},
+      "text": {
+        "format": 1,
+        "content": "<p><strong>Shi no Kata - Kyōzan Muken</strong></p>\n<p><strong>Tipo de Manobra:</strong> Reação</p>\n<p>O praticante gira suas Nichirin para interceptar um ataque e detonar bombinhas explosivas contra o agressor.</p>\n<ul>\n<li><strong>Nível 1:</strong> +2 Bloqueio; 1d4 Concussão + 1d4 Sonoro. <strong>3 PDR.</strong></li>\n</ul>\n<ul>\n<li><strong>Nível 2:</strong> +3 Bloqueio; 1d6 Concussão + 1d4 Sonoro. <strong>4 PDR.</strong></li>\n</ul>\n<ul>\n<li><strong>Nível 3:</strong> +4 Bloqueio; 1d8 Concussão + 1d6 Sonoro. <strong>5 PDR.</strong></li>\n</ul>\n<ul>\n<li><strong>Nível 4:</strong> +5 Bloqueio; 2d6 Concussão + 1d6 Sonoro. <strong>6 PDR.</strong></li>\n</ul>\n<p>Se Bloquear com sucesso, realiza um contra-ataque explosivo contra o agressor a até 3m.</p>\n<p>A Concussão exige uma rolagem de Acerto. O Dano Sonoro exige resistência de VIT contra <strong>CD 10 + DEX + FDV</strong>, causando metade em caso de sucesso.</p>\n<p><strong>Nível 3:</strong> Pode utilizar o Bloqueio para proteger um aliado a até 1,5m.</p>\n<p><strong>Nível 4:</strong> Se o inimigo falhar na resistência sonora, recebe Desorientado por 1 turno.</p>\n<p>Uma execução permite somente uma detonação. Não concede Reações adicionais.</p>"
+      },
+      "video": {
+        "controls": true,
+        "volume": 0.5
+      },
+      "src": null,
+      "system": {},
+      "sort": 600,
+      "flags": {}
+    },
+    {
+      "_id": "6716c2bb37f2883e",
+      "_key": "!journal.pages!bb4a92222c351fa0.6716c2bb37f2883e",
+      "name": "5º Estilo - Sinfonia das Cordas Estridentes",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 2
+      },
+      "image": {},
+      "text": {
+        "format": 1,
+        "content": "<p><strong>Go no Kata - Meigen Sōsō</strong></p>\n<p><strong>Tipo de Manobra:</strong> Especial</p>\n<p>O praticante executa ataques giratórios contínuos, produzindo explosões sonoras contra até três inimigos a até 9m.</p>\n<ul>\n<li><strong>Nível 1:</strong> 2d6 Sonoro; um alvo recebe ataque adicional de 1d8 Cortante. <strong>3 PDR.</strong></li>\n</ul>\n<ul>\n<li><strong>Nível 2:</strong> 2d8 Sonoro; um alvo recebe 2d8 Cortante. <strong>4 PDR.</strong></li>\n</ul>\n<ul>\n<li><strong>Nível 3:</strong> 3d8 Sonoro; um alvo recebe 2d8 Cortante. <strong>5 PDR.</strong></li>\n</ul>\n<ul>\n<li><strong>Nível 4:</strong> 4d8 Sonoro; um alvo recebe 3d8 Cortante. <strong>6 PDR.</strong></li>\n</ul>\n<p>Cada alvo realiza VIT contra <strong>CD 10 + DEX + FDV</strong> para reduzir o Dano Sonoro à metade.</p>\n<p>O componente Cortante exige uma rolagem de Acerto contra um dos alvos escolhidos.</p>\n<p><strong>Limite:</strong> Uma utilização por turno. Não pode ser repetida usando Ação de Movimento ou Ataque.</p>"
+      },
+      "video": {
+        "controls": true,
+        "volume": 0.5
+      },
+      "src": null,
+      "system": {},
+      "sort": 700,
+      "flags": {}
+    },
+    {
+      "_id": "486b2e76a75a436f",
+      "_key": "!journal.pages!bb4a92222c351fa0.486b2e76a75a436f",
+      "name": "6º Estilo - Sinfonia Imortal",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 2
+      },
+      "image": {},
+      "text": {
+        "format": 1,
+        "content": "<p><strong>Roku no Kata - Dedari Symphony</strong></p>\n<p><strong>Tipo de Manobra:</strong> Completa</p>\n<p>O praticante produz uma frequência sonora extrema, combinada com um corte devastador.</p>\n<ul>\n<li><strong>Nível 1:</strong> 3d6 Sonoro + 2d6 Cortante. <strong>4 PDR.</strong></li>\n</ul>\n<ul>\n<li><strong>Nível 2:</strong> 4d6 Sonoro + 2d8 Cortante. <strong>5 PDR.</strong></li>\n</ul>\n<ul>\n<li><strong>Nível 3:</strong> 5d6 Sonoro + 3d8 Cortante. <strong>6 PDR.</strong></li>\n</ul>\n<ul>\n<li><strong>Nível 4:</strong> 6d6 Sonoro + 4d8 Cortante. <strong>8 PDR.</strong></li>\n</ul>\n<p>O ataque Cortante exige Acerto contra um único alvo. O Dano Sonoro exige VIT contra <strong>CD 10 + DEX + FDV</strong>, causando metade em caso de sucesso.</p>\n<p>Se o alvo falhar na resistência, recebe Surdez Parcial. O praticante também sofre Surdez Parcial devido à intensidade da técnica.</p>\n<p>A Surdez Parcial provocada por esta Forma termina após um turno, sem impedir métodos normais de remoção antecipada.</p>\n<h3>Passiva Especial - O Canto dos Pássaros</h3>\n<p><strong>Tipo de Manobra:</strong> Reação<br>\n<strong>Custo:</strong> 4 PDR.<br>\n<strong>Limite:</strong> Uma vez por combate.</p>\n<p>Ao receber uma técnica ou Kekkijutsu que permita defesa normal, o praticante pode ganhar <strong>+3 em Esquiva ou Bloqueio</strong> contra ela.</p>\n<p>Se a defesa for bem-sucedida, evita os efeitos normalmente anulados por esse tipo de defesa.</p>\n<p>Não anula ataques inevitáveis ou efeitos que não permitam Esquiva ou Bloqueio.</p>"
+      },
+      "video": {
+        "controls": true,
+        "volume": 0.5
+      },
+      "src": null,
+      "system": {},
+      "sort": 800,
+      "flags": {}
+    },
+    {
+      "_id": "845dc28f51c6ffe4",
+      "_key": "!journal.pages!bb4a92222c351fa0.845dc28f51c6ffe4",
+      "name": "7º Estilo - Sete Batidas Concêntricas",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 2
+      },
+      "image": {},
+      "text": {
+        "format": 1,
+        "content": "<p><strong>Shichi no Kata - Shichion-ren</strong></p>\n<p><strong>Tipo de Manobra:</strong> Ataque</p>\n<p>Executa sete golpes ritmados que pressionam a guarda inimiga até encontrar uma abertura.</p>\n<ul>\n<li><strong>Nível 1:</strong> Indisponível.</li>\n</ul>\n<ul>\n<li><strong>Nível 2:</strong> 3d8 + DEX Cortante. <strong>5 PDR.</strong></li>\n</ul>\n<ul>\n<li><strong>Nível 3:</strong> 4d8 + DEX Cortante. <strong>6 PDR.</strong></li>\n</ul>\n<ul>\n<li><strong>Nível 4:</strong> 5d8 + DEX Cortante. <strong>7 PDR.</strong></li>\n</ul>\n<p>Os sete movimentos são resolvidos como um único ataque.</p>\n<p>Nos Níveis 3 e 4, se acertar, o inimigo realiza VIT contra <strong>CD 10 + DEX</strong>. Uma falha aplica Desequilibrado.</p>\n<p>Um Acerto Crítico com esta Forma concede +10 BPM adicionais, além do ganho normal da Partitura.</p>"
+      },
+      "video": {
+        "controls": true,
+        "volume": 0.5
+      },
+      "src": null,
+      "system": {},
+      "sort": 900,
+      "flags": {}
+    },
+    {
+      "_id": "5c00e1ea16433c3d",
+      "_key": "!journal.pages!bb4a92222c351fa0.5c00e1ea16433c3d",
+      "name": "8º Estilo - Rajada Final do Drop Sonoro",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 2
+      },
+      "image": {},
+      "text": {
+        "format": 1,
+        "content": "<p><strong>Hachi no Kata - Onkyō Rakka Kesshō</strong></p>\n<p><strong>Tipo de Manobra:</strong> Completa</p>\n<p><strong>Requisitos:</strong> Nível 4 de Respiração e pelo menos 100 BPM.</p>\n<p>O praticante sincroniza suas lâminas com o ritmo acumulado, produzindo uma sequência de cortes seguida de uma explosão sonora concentrada.</p>\n<p><strong>Nível 4:</strong> 3d10 de Dano Cortante + 2d10 de Dano Trovejante. <strong>9 PDR + 50 BPM.</strong></p>\n<p>O dano Cortante exige Acerto normal contra um único alvo.</p>\n<p>Se acertar, o alvo sofre também <strong>Ressoando</strong>, recebendo 1d4 de Dano Sonoro no início de seu próximo turno, resistível normalmente.</p>\n<p>A técnica não provoca Atordoamento automático.</p>\n<p>Após executá-la, o praticante recebe <strong>1 nível de Exaustão</strong>.</p>\n<p><strong>Limite:</strong> Uma utilização por combate.</p>\n<hr>"
+      },
+      "video": {
+        "controls": true,
+        "volume": 0.5
+      },
+      "src": null,
+      "system": {},
+      "sort": 1000,
+      "flags": {}
+    },
+    {
+      "_id": "5eefdaaeb8e708b9",
+      "_key": "!journal.pages!bb4a92222c351fa0.5eefdaaeb8e708b9",
+      "name": "Técnica Final da Partitura - Tomorrowland",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 2
+      },
+      "image": {},
+      "text": {
+        "format": 1,
+        "content": "<p><strong>Tipo de Manobra:</strong> Completa</p>\n<p><strong>Requisito:</strong> Alcançar 200 BPM.</p>\n<p><strong>Custo:</strong> Todos os 200 BPM acumulados.</p>\n<p>O praticante lê completamente a sequência de movimentos do inimigo e executa seis golpes sincronizados, finalizando com uma explosão devastadora.</p>\n<h3>Seis Golpes</h3>\n<p>Cada golpe exige uma rolagem de Acerto independente contra um único inimigo.</p>\n<ul>\n<li><strong>Nível 1:</strong> 1d4 Cortante por golpe.</li>\n</ul>\n<ul>\n<li><strong>Nível 2:</strong> 1d6 Cortante por golpe.</li>\n</ul>\n<ul>\n<li><strong>Nível 3:</strong> 1d8 Cortante por golpe.</li>\n</ul>\n<ul>\n<li><strong>Nível 4:</strong> 1d8 Cortante por golpe.</li>\n</ul>\n<p>Não existem críticos automáticos. Os resultados seguem as regras normais.</p>\n<h3>Explosão Final</h3>\n<p>Após os seis golpes, o alvo sofre uma explosão sonora.</p>\n<ul>\n<li><strong>Nível 1:</strong> 2d8 Sonoro.</li>\n</ul>\n<ul>\n<li><strong>Nível 2:</strong> 3d8 Sonoro.</li>\n</ul>\n<ul>\n<li><strong>Nível 3:</strong> 4d8 Sonoro.</li>\n</ul>\n<ul>\n<li><strong>Nível 4:</strong> 4d10 Sonoro.</li>\n</ul>\n<p>O alvo realiza VIT contra <strong>CD 10 + DEX + FDV</strong>, recebendo metade do Dano Sonoro em caso de sucesso.</p>\n<p>Essa explosão ocorre mesmo que alguns golpes anteriores errem.</p>\n<p><strong>Após a execução:</strong> BPM zerado e 2 níveis de Exaustão.</p>\n<p><strong>Limite:</strong> Uma utilização por combate.</p>\n<p>Os benefícios da Partitura permanecem válidos durante a resolução de Tomorrowland, sendo encerrados ao final da técnica.</p>\n<hr>"
+      },
+      "video": {
+        "controls": true,
+        "volume": 0.5
+      },
+      "src": null,
+      "system": {},
+      "sort": 1100,
+      "flags": {}
+    },
+    {
+      "_id": "2a3c1fe3005c73f1",
+      "_key": "!journal.pages!bb4a92222c351fa0.2a3c1fe3005c73f1",
+      "name": "Regras Gerais",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 2
+      },
+      "image": {},
+      "text": {
+        "format": 1,
+        "content": "<p><strong>BPM:</strong> Recurso exclusivo da Partitura. Não substitui PDR. Não pode ultrapassar 200.</p>\n<p><strong>Acúmulo de bônus:</strong> Bônus repetidos da mesma técnica não se acumulam.</p>\n<p><strong>Dano Trovejante:</strong> Não pode ser reduzido, mas pode ser anulado por técnicas que anulem o ataque.</p>\n<p><strong>Dano Sonoro:</strong> Não pode ser Esquivado ou Bloqueado. VIT contra CD 10 + DEX + FDV reduz o dano à metade.</p>\n<p><strong>Concussão:</strong> Dano físico comum.</p>\n<p><strong>Desorientado:</strong> −2 em Ataques e impossibilidade de usar Reações por 1 turno.</p>\n<p><strong>Desequilibrado:</strong> −2 na próxima Defesa.</p>\n<p><strong>Surdez Parcial:</strong> Aplica as penalidades auditivas previstas pelo sistema, com a duração específica da 6ª Forma.</p>\n<p><strong>Economia de ações:</strong> Nenhuma técnica permite Ações Únicas adicionais. Reações e Ações Especiais respeitam seus limites normais.</p>\n<p><strong>Arsenal Shinobi:</strong> As bombinhas da 4ª Forma estão incluídas no custo da técnica. O sistema separado de Cargas de Makimoto presente em <code>Som.md</code> não foi incorporado.</p>\n<hr>\n<p><strong>Respiração do Som | Adaptação híbrida para Night Assassin's V2.5.1</strong></p>"
+      },
+      "video": {
+        "controls": true,
+        "volume": 0.5
+      },
+      "src": null,
+      "system": {},
+      "sort": 1200,
+      "flags": {}
+    }
+  ],
+  "folder": null,
+  "sort": 3500,
+  "flags": {}
+}

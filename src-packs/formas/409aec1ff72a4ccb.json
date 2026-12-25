@@ -1,0 +1,105 @@
+{
+  "_id": "409aec1ff72a4ccb",
+  "_key": "!items!409aec1ff72a4ccb",
+  "name": "9º Estilo - Tufão Idaten",
+  "type": "form",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "breathing": "vento",
+    "catalogId": "vento_10",
+    "order": 9,
+    "name": "Tufão Idaten",
+    "nameJp": "",
+    "sheet": "Respiração do Vento.md:493",
+    "maneuver": {
+      "label": "Completa, com preparação por Ação Especial",
+      "mode": "and",
+      "keys": [
+        "completa",
+        "especial"
+      ]
+    },
+    "requiredBreathingLevel": 4,
+    "levelsShared": false,
+    "note": "Ku no Kata - Idaten Taifū Tipo de Manobra: Completa, com preparação por Ação Especial Requisitos: DEX 4 ou superior e Nível 4 de Respiração. O praticante salta em alta velocidade, executa uma cambalhota para trás e posiciona o corpo de cabeça para baixo. Durante a rotação, realiza uma sequência devastadora de cortes descendentes que convergem sobre um único adversário. A técnica concentra a experiência adquirida em combate, utilizando a velocidade, a força do movimento e todas as Cicatrizes acumuladas pelo praticante. Como uma Ação Especial, o praticante realiza um teste de DEX contra CD 17. Em caso de sucesso, poderá executar o Tufão Idaten utilizando sua Ação Completa. Em caso de falha, a execução não acontece e o custo de PDR da Forma não é pago. A Ação Especial utilizada na preparação permanece gasta. Não existe limite máximo de Cicatrizes consideradas no dano. O escalonamento de DEX é integralmente preservado.",
+    "levels": [
+      {
+        "level": 1,
+        "gap": "intencional",
+        "pdr": null,
+        "mechanic": null,
+        "damage": "",
+        "damageTypes": [],
+        "test": "",
+        "apply": "",
+        "buff": "",
+        "resource": "",
+        "limits": "",
+        "note": "Nível 1 - Não é possível utilizar esta técnica."
+      },
+      {
+        "level": 2,
+        "gap": "intencional",
+        "pdr": null,
+        "mechanic": null,
+        "damage": "",
+        "damageTypes": [],
+        "test": "",
+        "apply": "",
+        "buff": "",
+        "resource": "",
+        "limits": "",
+        "note": "Nível 2 - Não é possível utilizar esta técnica."
+      },
+      {
+        "level": 3,
+        "gap": "intencional",
+        "pdr": null,
+        "mechanic": null,
+        "damage": "",
+        "damageTypes": [],
+        "test": "",
+        "apply": "",
+        "buff": "",
+        "resource": "",
+        "limits": "",
+        "note": "Nível 3 - Não é possível utilizar esta técnica."
+      },
+      {
+        "level": 4,
+        "gap": "",
+        "pdr": 8,
+        "mechanic": "ataque",
+        "damage": "10d10 de Dano Cortante + 2d10 por Cicatriz permanente + 2d10 por ponto de DEX",
+        "damageTypes": [],
+        "test": "",
+        "apply": "",
+        "buff": "",
+        "resource": "",
+        "limits": "",
+        "note": "Nível 4 - Realiza um ataque contra um único inimigo, causando: 10d10 de Dano Cortante + 2d10 por Cicatriz permanente + 2d10 por ponto de DEX. 8 PDR."
+      }
+    ],
+    "variants": [],
+    "effects": [
+      {
+        "name": "Efeito Especial - Sangramento Profundo",
+        "note": "Caso o ataque seja bem-sucedido, o inimigo deverá realizar um teste de VIT contra CD 12 + FOR do praticante. Em caso de falha, sofre Sangramento adicional equivalente à FOR do praticante, no início de cada um de seus próximos três turnos. Esse Sangramento poderá intensificar outros ferimentos já provocados por Formas diferentes do Vento."
+      },
+      {
+        "name": "Efeito Especial - Recuperação por Dano Alto",
+        "note": "Caso cause dano equivalente a pelo menos 10% do PDV máximo do inimigo, o praticante recupera no mínimo 5 PDV. Se utilizar Fôlego da Tempestade nessa mesma execução e sua recuperação for superior a 5 PDV, utilizará o valor maior. As duas recuperações não são somadas sobre o mesmo ataque."
+      },
+      {
+        "name": "Consequência Física",
+        "note": "Após executar Tufão Idaten, o praticante recebe 1 ponto de Exaustão. O ganho de Exaustão ocorre após a resolução do ataque."
+      }
+    ],
+    "uncertain": []
+  },
+  "folder": "ca8acdbe6e9ac05c",
+  "sort": 80,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

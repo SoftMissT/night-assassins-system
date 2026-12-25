@@ -2,6 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
     answerDialogs,
+    clickCard,
+    lastChatButtonDataset,
     log,
     makeActor,
     nextRolls,
@@ -20,9 +22,11 @@ import {
     sheetsAvailable,
 } from './helpers/breathing-sheet-parser.mjs';
 
-const { BREATHINGS, FORMS, actionsToSpend, formDamage, formLevel, formsFor } =
+const { BREATHINGS, FORMS, actionsToSpend, formDamage, formHitRule, formLevel, formsFor } =
     await import('../module/core/breathing.mjs');
-const { useForm } = await import('../module/apps/combat-actions.mjs');
+const { useForm, registerCombatAutomation } = await import('../module/apps/combat-actions.mjs');
+// O botão "Dano da Forma" do cartão só existe com os listeners registrados (usado no teste de execução simulada).
+registerCombatAutomation();
 
 const ALL_FORMS = Object.values(FORMS).flat();
 const formById = new Map(ALL_FORMS.map((form) => [form.id, form]));
@@ -708,7 +712,10 @@ test('execução simulada: usar cada Forma em cada nível gasta PDR e ação, po
                 const label = `${form.id} nível ${level}`;
                 reset();
                 if (entry.damage.includes('|')) answerDialogs(damage);
-                nextRolls({ total: 10 }, { total: 5 });
+                // Forma que rola acerto: a 1ª rolagem é o acerto; o dano sai depois, pelo botão do cartão.
+                const hitFirst = Boolean(damage) && form.id !== 'veneno_04' && formHitRule(form, entry).rollsHit;
+                if (hitFirst) nextRolls({ total: 15 }, { total: 10 }, { total: 5 });
+                else nextRolls({ total: 10 }, { total: 5 });
                 setTargets(makeActor({ name: 'Alvo de treino' }));
                 const actor = makeActor({
                     name: 'Slayer',
@@ -719,6 +726,12 @@ test('execução simulada: usar cada Forma em cada nível gasta PDR e ação, po
                 });
                 await useForm(actor, form, level);
                 assert.deepEqual(log.errors, [], label);
+                if (hitFirst && !form.passive) {
+                    assert.equal(log.rolls.length, 1, `${label}: antes do botão só rola o acerto`);
+                    assert.match(log.rolls[0], /^1d20 \+ /, label);
+                    log.rolls.length = 0;
+                    await clickCard('[data-nas-form-damage]', lastChatButtonDataset('data-nas-form-damage'));
+                }
                 if (form.passive) {
                     assert.equal(log.cards.length, 0, `${label}: passiva não se usa`);
                     continue;

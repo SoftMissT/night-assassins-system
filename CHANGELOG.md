@@ -4,6 +4,26 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
 ## [Não publicado]
 
+## [0.2.0] - 2026-12-25
+
+### Adicionado
+
+- **Compêndios:** `livro-base` (9 capítulos, 96 páginas), `livro-respiracoes` (43 Respirações, 522 páginas) e `livro-mestre` (5 páginas, invisível para jogadores) gerados a partir das regras do sistema; `armas-cacador` com as 49 armas do catálogo. Fontes em `src-packs/`, build em `tools/`, verificação em `npm run check:packs`; CI e release compilam e copiam todos os packs.
+- **Formas como Itens (fase 1):** tipos de Item `form`, `breathing-passive` e `form-combo` com 4 níveis tipados por Forma, e pack `formas` com Vento, Chamas, Neve, Nevasca, Pedra, Metal, Sangue e Névoa (68 Formas, 23 passivas, 7 combos). Lacunas de nível do documento ficam marcadas como intencionais; 6 casos incertos listados em `tools/build-formas-sources.mjs`. A ficha ainda usa o catálogo: os Itens são só leitura por enquanto. Auditoria em `docs/superpowers/specs/2026-12-25-formas-fase0-auditoria.md`.
+- **Proficiência por Item de arma:** campo `proficient` (três estados) editável na ficha e no Item; arma nova num Slayer nasce não proficiente; personagens antigos não mudam.
+- **Diário J:** editor de anotações na própria página (salva ao sair do campo, rascunho protegido); facções ganham "Pôr personagem", arrastar Actor e "Tirar da facção" (só o Mestre grava).
+
+### Alterado
+
+- **Criação:** sem "Arma proficiente" (armas são Itens depois da criação); classe no nível 1 só Companheiro de Oni ou Usuário de Duas Respirações, ou escolher no nível 4.
+- **Ficha e chat:** marcos de nível em resumo curto (texto completo no Diário J); subida de nível vira uma linha no chat.
+- **Formas em combate:** usar uma Forma rola o acerto antes do dano (1d20 + melhor de FOR/DEX + Acerto), com cartão compacto e botão "Dano da Forma"; sem crítico da Forma. Formas passivas e as que fazem o alvo testar contra CD ou causam dano automático não rolam acerto (classificação pelo texto de cada Forma; relatório em `node tools/form-hit-report.mjs`).
+
+### Corrigido
+
+- Ficha vazia ao minimizar e restaurar (altura restaurada na maximização).
+- Nome do ator sem escape no cartão de subida de nível.
+
 ## [0.1.0] - 2026-12-24
 
 ### Adicionado

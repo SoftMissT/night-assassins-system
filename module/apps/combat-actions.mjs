@@ -30,6 +30,9 @@ import {
     damageFormula,
     damageLabel,
     formDamage,
+    formEffectLine,
+    formHitFormula,
+    formHitRule,
     formLevel,
 } from '../core/breathing.mjs';
 import {
@@ -112,12 +115,12 @@ import {
     hitAttributes,
     isConcussion,
     isCritical,
-    isProficient,
     nextStoneBreak,
     stoneCritThreshold,
     weaponDamageFormula,
     weaponHitBonus,
     weaponItemData,
+    weaponProficient,
 } from '../core/weapons.mjs';
 import { guard } from './error-log.mjs';
 import { messageModeField, postCard, rollToChat, SYSTEM_ID } from './rolls.mjs';
@@ -391,7 +394,7 @@ export async function rollCheck(
         })
     ) {
         const eq = actor.items.find((i) => i.type === 'weapon' && i.system.equipped);
-        const prof = !eq || isProficient(sys.proficientWeapon, eq.name);
+        const prof = !eq || weaponProficient(sys, eq);
         const canCorte =
             game.combat?.started &&
             canUseCorteAntecipado({
@@ -610,20 +613,6 @@ export async function useForm(actor, form, level, manual = '', { reminders, mess
       <button type="button" data-nas-veneno="gas" data-actor="${actor.uuid}" data-level="${entry.level}"><i class="fa-solid fa-wind"></i> Acertar (+2 · crítico 18–20)</button></div>`,
             veneno_06: `<div class="nas-chat-buttons"><button type="button" data-nas-veneno="lunge" data-actor="${actor.uuid}"><i class="fa-solid fa-bolt"></i> Estocada: 5 tentativas opostas</button></div>`,
         }[form.id] ?? '';
-    await postCard(
-        actor,
-        `<div class="nas-chat-card"><h3>${esc(form.name)}</h3>
-      <p><em>${esc(form.nameJp)}</em> · Forma nível ${entry.level} (Respiração ${sys.derived.breathingLevel}) · ${cost} PDR${illumination ? ` · Iluminação: ${esc(ILLUMINATION_MASTERIES[illumination]?.label ?? illumination)}` : ''} · ${esc(actionText)}</p>
-      ${effectHtml(entry.effect || form.description)}
-      ${illumination ? `<p class="nas-muted"><strong>Iluminação Marcial:</strong> ${esc(ILLUMINATION_MASTERIES[illumination]?.effect ?? '')}</p>` : ''}
-      ${entry.status ? `<p><strong>Status:</strong> ${esc(entry.status)}</p>` : ''}
-      ${plan.applied.length ? `<p><strong>Aplicado:</strong> ${esc(plan.applied.join(' · '))}</p>` : ''}
-      ${plan.manual ? `<p class="nas-muted"><strong>Sem automação (aplicar à mão):</strong> ${esc(plan.manual)}</p>` : ''}
-      ${form.requirement ? `<p class="nas-muted">${esc(form.requirement)}</p>` : ''}
-      ${freezeHit ? `<div class="nas-chat-buttons"><button type="button" data-nas-freeze="${actor.uuid}"><i class="fa-solid fa-snowflake"></i> Acertou: +1 Congelar</button></div>` : ''}
-      ${venenoCard}</div>`,
-        messageMode
-    );
     // Chamas · Fogo Fátuo: the technique uses the weapon's current tier, then heats it.
     const flame = sys.derived.breathing?.key === 'chamas' ? equippedWeapon(actor) : null;
     const tier = flame ? flameTier(flame.system.heat) : null;
@@ -633,19 +622,60 @@ export async function useForm(actor, form, level, manual = '', { reminders, mess
     );
     let { formula } = damage;
     if (formula && tier?.techniqueDie) formula = `${formula} + ${tier.techniqueDie}`;
-    // Bomba de Gás: the damage is rolled only after the hit confirm (crítico especial 18–20, sem dobra) — botão no card.
-    if (formula && form.id !== 'veneno_04') {
-        // Damage reminders ("+2 no próximo dano") and visibility, like the damage dialog.
-        // A própria Forma não leva os buffs que ela acabou de dar (neve_06 N4: o FDV é do ataque com a arma, não da explosão).
-        const ids = (reminders ?? readReminderIds(null, actor, 'dano')).filter(
-            (id) => !plan.reminders.some((r) => r.id === id)
+    // Forma que rola acerto antes do dano (formHitRule): o dano sai pelo botão do card, depois do acerto.
+    // Bomba de Gás (veneno_04) tem o próprio botão de acerto no card; Forma sem acerto rola o dano já, como antes.
+    const hitFirst = Boolean(formula) && form.id !== 'veneno_04' && formHitRule(form, entry).rollsHit;
+    // Damage reminders ("+2 no próximo dano") and visibility, like the damage dialog.
+    // A própria Forma não leva os buffs que ela acabou de dar (neve_06 N4: o FDV é do ataque com a arma, não da explosão).
+    const ids = (reminders ?? readReminderIds(null, actor, 'dano')).filter(
+        (id) => !plan.reminders.some((r) => r.id === id)
+    );
+    const baseLabel = [
+        `${form.name} (nível ${entry.level})`,
+        tier?.techniqueDie ? `Fogo Fátuo +${tier.techniqueDie}` : '',
+    ]
+        .filter(Boolean)
+        .join(' · ');
+    let hit = null;
+    if (hitFirst) {
+        const roll = await rollToChat(
+            formHitFormula(sys.derived.attributes, sys.derived.bonuses?.acerto?.total ?? 0),
+            actor,
+            `${form.name} (nível ${entry.level}): acerto`,
+            { messageMode }
         );
+        const natural = Number(roll.dice?.[0]?.results?.[0]?.result);
+        // Acerto puro: a Forma não tem crítico nem dobra o dano; o natural fica só como informação.
+        hit = {
+            total: roll.total,
+            natural: Number.isFinite(natural) ? natural : null,
+        };
+    }
+    const hitButton = hitFirst
+        ? `<div class="nas-chat-buttons"><button type="button" data-nas-form-damage="${actor.uuid}" data-formula="${esc(formula)}" data-label="${esc(baseLabel)}" data-types="${esc(JSON.stringify(entry.damageTypes ?? []))}" data-wound="${wound == null ? '' : esc(String(wound))}" data-wound-formula="${esc(woundFormula)}" data-multiplier="${tier?.multiplier ?? 1}" data-manual="${esc(manual)}" data-reminders="${esc(JSON.stringify(ids))}" data-mode="${esc(messageMode ?? '')}"><i class="fa-solid fa-burst"></i> Dano da Forma</button></div>`
+        : '';
+    const hitHtml = hit
+        ? `<p class="nas-hit"><strong>Acerto:</strong> ${hit.total}${hit.natural === null ? '' : ` (d20 ${hit.natural})`} · confirme o acerto antes do dano.</p>`
+        : '';
+    // Card: name, level, cost, action, one effect line, hit result and damage button. The full Form text is not posted here.
+    await postCard(
+        actor,
+        `<div class="nas-chat-card"><h3>${esc(form.name)}</h3>
+      <p><em>${esc(form.nameJp)}</em> · Nível ${entry.level} (Respiração ${sys.derived.breathingLevel}) · ${cost} PDR${illumination ? ` · Iluminação: ${esc(ILLUMINATION_MASTERIES[illumination]?.label ?? illumination)}` : ''} · ${esc(actionText)}</p>
+      <p class="nas-effect">${effectHtml(formEffectLine(form, entry))}</p>
+      ${hitHtml}
+      ${illumination ? `<p class="nas-muted"><strong>Iluminação Marcial:</strong> ${esc(ILLUMINATION_MASTERIES[illumination]?.effect ?? '')}</p>` : ''}
+      ${entry.status ? `<p><strong>Status:</strong> ${esc(entry.status)}</p>` : ''}
+      ${plan.applied.length ? `<p><strong>Aplicado:</strong> ${esc(plan.applied.join(' · '))}</p>` : ''}
+      ${plan.manual ? `<p class="nas-muted"><strong>Sem automação (aplicar à mão):</strong> ${esc(plan.manual)}</p>` : ''}
+      ${form.requirement ? `<p class="nas-muted">${esc(form.requirement)}</p>` : ''}
+      ${freezeHit ? `<div class="nas-chat-buttons"><button type="button" data-nas-freeze="${actor.uuid}"><i class="fa-solid fa-snowflake"></i> Acertou: +1 Congelar</button></div>` : ''}
+      ${venenoCard}${hitButton}</div>`,
+        messageMode
+    );
+    if (formula && !hitFirst && form.id !== 'veneno_04') {
         const mods = rollModifiers(actor, { scope: 'dano', ids });
-        const label = [
-            `${form.name} (nível ${entry.level})`,
-            tier?.techniqueDie ? `Fogo Fátuo +${tier.techniqueDie}` : '',
-            ...mods.chosen.map((r) => `${r.label} ${r.bonus}`),
-        ]
+        const label = [baseLabel, ...mods.chosen.map((r) => `${r.label} ${r.bonus}`)]
             .filter(Boolean)
             .join(' · ');
         await rollDamage(actor, formula, label, entry.damageTypes, manual, {
@@ -887,7 +917,7 @@ export async function askAttack(
     const sys = actor.system;
     const profile = weaponProfile(item);
     const { attrs, best } = hitChoices(actor, item, profile);
-    const proficient = !item || isProficient(sys.proficientWeapon, item.name);
+    const proficient = !item || weaponProficient(sys, item);
     const ch = sys.derived.bonuses.acerto;
     const radios = attrs
         .map(
@@ -1005,7 +1035,7 @@ async function attackRoll(
 ) {
     const sys = actor.system;
     const profile = weaponProfile(item);
-    const proficient = !item || isProficient(sys.proficientWeapon, item.name);
+    const proficient = !item || weaponProficient(sys, item);
     const flame = flameTierOf(actor, item);
     const hit =
         (item
@@ -1153,7 +1183,7 @@ export async function attackWithWeapon(actor, item, opts = {}) {
 function weaponEntry(actor, item, secondary = false) {
     const sys = actor.system;
     const profile = weaponProfile(item);
-    const proficient = isProficient(sys.proficientWeapon, item.name);
+    const proficient = weaponProficient(sys, item);
     const flame = flameTierOf(actor, item);
     return {
         label: `${item.name} · ${profile.name}${secondary ? ' (2º golpe)' : ''}${flame?.weaponDamage ? ` · Fogo Fátuo +${flame.weaponDamage}` : ''}`,
@@ -2481,7 +2511,7 @@ async function useCorteAntecipado(actor, messageMode) {
         return ui.notifications.warn(
             'Corte Antecipado exige uma arma equipada na qual seja proficiente.'
         );
-    const prof = isProficient(sys.proficientWeapon, item.name);
+    const prof = weaponProficient(sys, item);
     const available = canUseCorteAntecipado({
         ...(sys.derived?.mundoTransparente ?? {}),
         used: sys.mundoTransparente?.corteAntecipadoUsed,
@@ -2677,6 +2707,36 @@ async function rollAbsolute(actor, profile) {
 }
 
 /** Wire chat buttons and the turn hooks. Called once from the system init/ready. */
+/** Dano de uma Forma depois do acerto: o botão do card rola com o que foi guardado ao usar a Forma. */
+async function rollFormDamageCard(btn) {
+    const actor = fromUuidSync(btn.dataset.nasFormDamage);
+    if (!actor) return ui.notifications.warn('Ficha da Forma não encontrada.');
+    if (!actor.isOwner) return ui.notifications.error('Só o dono da ficha rola o dano da Forma.');
+    if (blockedByDeath(actor, 'tecnica')) return;
+    const ids = JSON.parse(btn.dataset.reminders || '[]');
+    const mods = rollModifiers(actor, { scope: 'dano', ids });
+    const label = [btn.dataset.label, ...mods.chosen.map((r) => `${r.label} ${r.bonus}`)]
+        .filter(Boolean)
+        .join(' · ');
+    const raw = btn.dataset.wound ?? '';
+    const wound = raw === '' ? null : raw === 'half' ? 'half' : Number(raw);
+    await rollDamage(
+        actor,
+        btn.dataset.formula,
+        label,
+        JSON.parse(btn.dataset.types || '[]'),
+        btn.dataset.manual || '',
+        {
+            multiplier: Number(btn.dataset.multiplier) || 1,
+            extraTerms: mods.terms,
+            messageMode: btn.dataset.mode || undefined,
+            wound,
+            woundFormula: btn.dataset.woundFormula || '',
+        }
+    );
+    await consumeUsed(actor, ids);
+}
+
 export function registerCombatAutomation() {
     Hooks.on('renderChatMessageHTML', guard((message, html) => {
         // System messages carry a flag: theme the whole chat card (dark/crimson/gold) without touching other messages.
@@ -2712,6 +2772,18 @@ export function registerCombatAutomation() {
                 ev.preventDefault();
                 const actor = fromUuidSync(btn.dataset.nasTreatFracture);
                 if (actor) await treatFracture(actor);
+            })
+        );
+        html.querySelectorAll('[data-nas-form-damage]').forEach((btn) =>
+            btn.addEventListener('click', async (ev) => {
+                ev.preventDefault();
+                btn.disabled = true;
+                try {
+                    await rollFormDamageCard(btn);
+                } catch (err) {
+                    btn.disabled = false;
+                    throw err;
+                }
             })
         );
         html.querySelectorAll('[data-nas-freeze]').forEach((btn) =>

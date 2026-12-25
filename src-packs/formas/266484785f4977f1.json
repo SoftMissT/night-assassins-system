@@ -1,0 +1,230 @@
+{
+  "_id": "266484785f4977f1",
+  "_key": "!items!266484785f4977f1",
+  "name": "6º PACTO GENÉTICA APRIMORADA",
+  "type": "form",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "breathing": "sangue",
+    "catalogId": "sangue_07",
+    "order": 6,
+    "name": "PACTO GENÉTICA APRIMORADA",
+    "nameJp": "",
+    "sheet": "Respiração do Sangue.md:273",
+    "maneuver": {
+      "label": "Especial",
+      "mode": "one",
+      "keys": [
+        "especial"
+      ]
+    },
+    "requiredBreathingLevel": 1,
+    "levelsShared": false,
+    "note": "Dai Roku Kyotei Kyōka Sareta Iden-gaku Tipo de Manobra: Especial Alcance: usuário; no Modo Regeneração, pode atingir um aliado por toque a partir do nível 2. A Respiração comprime e acelera o sangue, ampliando a resposta muscular e a capacidade de recuperação. Veios carmesins tornam-se visíveis sob a pele e se projetam para fora do corpo durante a execução. Escolha um modo ao ativar. Os modos não se acumulam entre si, e apenas um efeito desta técnica pode permanecer ativo por usuário.",
+    "levels": [
+      {
+        "level": 1,
+        "gap": "",
+        "pdr": 2,
+        "mechanic": "texto",
+        "damage": "",
+        "damageTypes": [],
+        "test": "",
+        "apply": "",
+        "buff": "",
+        "resource": "",
+        "limits": "",
+        "note": "Nível 1 - Recebe +1 de Esquiva ou Bloqueio (à escolha) e 1 de redução de dano por acerto redutível. Custo: 2 PDR"
+      },
+      {
+        "level": 2,
+        "gap": "",
+        "pdr": 3,
+        "mechanic": "texto",
+        "damage": "",
+        "damageTypes": [],
+        "test": "",
+        "apply": "",
+        "buff": "",
+        "resource": "",
+        "limits": "",
+        "note": "Nível 2 - Recebe +2 de Esquiva ou Bloqueio (à escolha) e 2 de redução de dano por acerto redutível. Custo: 3 PDR"
+      },
+      {
+        "level": 3,
+        "gap": "",
+        "pdr": 3,
+        "mechanic": "texto",
+        "damage": "",
+        "damageTypes": [],
+        "test": "",
+        "apply": "",
+        "buff": "",
+        "resource": "",
+        "limits": "",
+        "note": "Nível 3 - Recebe +2 de Esquiva ou Bloqueio (à escolha) e 2 de redução de dano por acerto redutível. Imune a novas aplicações de Vulnerável e Exaustão provenientes de ataques ou técnicas durante a duração. Custo: 3 PDR"
+      },
+      {
+        "level": 4,
+        "gap": "",
+        "pdr": 4,
+        "mechanic": "texto",
+        "damage": "",
+        "damageTypes": [],
+        "test": "",
+        "apply": "",
+        "buff": "",
+        "resource": "",
+        "limits": "",
+        "note": "Nível 4 - Recebe +2 de Esquiva ou Bloqueio (à escolha) e 2 de redução de dano por acerto redutível. É imune a novas aplicações de Vulnerável e Exaustão provenientes de ataques ou técnicas durante o efeito e tem o deslocamento padrão dobrado. Custo: 4 PDR"
+      }
+    ],
+    "variants": [
+      {
+        "label": "Modo Fortalecimento",
+        "maneuver": {
+          "label": "Especial",
+          "mode": "one",
+          "keys": [
+            "especial"
+          ]
+        },
+        "levels": [
+          {
+            "level": 1,
+            "gap": "",
+            "pdr": 2,
+            "mechanic": "texto",
+            "damage": "",
+            "damageTypes": [],
+            "test": "",
+            "apply": "",
+            "buff": "",
+            "resource": "",
+            "limits": "",
+            "note": "Nível 1 - Recebe +1 de Esquiva ou Bloqueio (à escolha) e 1 de redução de dano por acerto redutível. Custo: 2 PDR"
+          },
+          {
+            "level": 2,
+            "gap": "",
+            "pdr": 3,
+            "mechanic": "texto",
+            "damage": "",
+            "damageTypes": [],
+            "test": "",
+            "apply": "",
+            "buff": "",
+            "resource": "",
+            "limits": "",
+            "note": "Nível 2 - Recebe +2 de Esquiva ou Bloqueio (à escolha) e 2 de redução de dano por acerto redutível. Custo: 3 PDR"
+          },
+          {
+            "level": 3,
+            "gap": "",
+            "pdr": 3,
+            "mechanic": "texto",
+            "damage": "",
+            "damageTypes": [],
+            "test": "",
+            "apply": "",
+            "buff": "",
+            "resource": "",
+            "limits": "",
+            "note": "Nível 3 - Recebe +2 de Esquiva ou Bloqueio (à escolha) e 2 de redução de dano por acerto redutível. Imune a novas aplicações de Vulnerável e Exaustão provenientes de ataques ou técnicas durante a duração. Custo: 3 PDR"
+          },
+          {
+            "level": 4,
+            "gap": "",
+            "pdr": 4,
+            "mechanic": "texto",
+            "damage": "",
+            "damageTypes": [],
+            "test": "",
+            "apply": "",
+            "buff": "",
+            "resource": "",
+            "limits": "",
+            "note": "Nível 4 - Recebe +2 de Esquiva ou Bloqueio (à escolha) e 2 de redução de dano por acerto redutível. É imune a novas aplicações de Vulnerável e Exaustão provenientes de ataques ou técnicas durante o efeito e tem o deslocamento padrão dobrado. Custo: 4 PDR"
+          }
+        ],
+        "note": "Os bônus duram um número de turnos igual à VIT do praticante na ativação, não se acumulam consigo mesmos e seguem a progressão original: A imunidade não apaga Exaustão já existente nem cancela as consequências especiais de ser curado após chegar a 0 PDV. Não reduz Dano Trovejante, Dano de Sangramento contínuo ou outros tipos que proíbam redução."
+      },
+      {
+        "label": "Modo Regeneração",
+        "maneuver": {
+          "label": "Especial",
+          "mode": "one",
+          "keys": [
+            "especial"
+          ]
+        },
+        "levels": [
+          {
+            "level": 1,
+            "gap": "",
+            "pdr": 2,
+            "mechanic": "texto",
+            "damage": "",
+            "damageTypes": [],
+            "test": "",
+            "apply": "",
+            "buff": "",
+            "resource": "",
+            "limits": "",
+            "note": "Nível 1 - Recupera 1d4 PDV no início de cada um dos dois turnos do alvo indicados na técnica. Custo: 2 PDR"
+          },
+          {
+            "level": 2,
+            "gap": "",
+            "pdr": 3,
+            "mechanic": "texto",
+            "damage": "",
+            "damageTypes": [],
+            "test": "",
+            "apply": "",
+            "buff": "",
+            "resource": "",
+            "limits": "",
+            "note": "Nível 2 - Recupera 1d6 PDV no início de cada um dos dois turnos do alvo indicados na técnica. Custo: 3 PDR"
+          },
+          {
+            "level": 3,
+            "gap": "",
+            "pdr": 3,
+            "mechanic": "texto",
+            "damage": "",
+            "damageTypes": [],
+            "test": "",
+            "apply": "",
+            "buff": "",
+            "resource": "",
+            "limits": "",
+            "note": "Nível 3 - Recupera 1d8 PDV no início de cada um dos dois turnos do alvo indicados na técnica. Custo: 3 PDR"
+          },
+          {
+            "level": 4,
+            "gap": "",
+            "pdr": 4,
+            "mechanic": "texto",
+            "damage": "",
+            "damageTypes": [],
+            "test": "",
+            "apply": "",
+            "buff": "",
+            "resource": "",
+            "limits": "",
+            "note": "Nível 4 - Recupera 1d10 PDV no início de cada um dos dois turnos do alvo indicados na técnica. Custo: 4 PDR"
+          }
+        ],
+        "note": "Substitui os bônus de Fortalecimento por recuperação de PDV no início dos próximos dois turnos do alvo, a partir do primeiro início de turno após a ativação. Esse efeito não acumula consigo mesmo. Termina se o alvo chegar a 0 PDV e não se aplica a PDV perdido por dano Necrótico durante o combate ou a PDV máximo reduzido por Ferida. Sob Regeneração Suprimida, a regeneração natural é anulada; esta regeneração de Pacto, se considerada cura de técnica, sofre a redução de 50% à cura recebida. Amplificação opcional do Modo Regeneração: pague 2 PDV para adicionar +2 PDV à primeira recuperação do alvo. Não se aplica ao Modo Fortalecimento."
+      }
+    ],
+    "effects": [],
+    "uncertain": []
+  },
+  "folder": "cb728f733de015f5",
+  "sort": 50,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

@@ -1,0 +1,96 @@
+{
+  "_id": "ec66f4e7a3d5a0e8",
+  "_key": "!items!ec66f4e7a3d5a0e8",
+  "name": "4º Estilo - Ondulação da Chama Fluorescente",
+  "type": "form",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "breathing": "chamas",
+    "catalogId": "chamas_04",
+    "order": 4,
+    "name": "Ondulação da Chama Fluorescente",
+    "nameJp": "",
+    "sheet": "Respiração da Chamas.md:158",
+    "maneuver": {
+      "label": "Reação",
+      "mode": "one",
+      "keys": [
+        "reação"
+      ]
+    },
+    "requiredBreathingLevel": 1,
+    "levelsShared": false,
+    "note": "Shi no Kata - Sei En no Uneri Tipo de Manobra: Reação O praticante gira sua arma ou projétil, formando uma barreira circular de chamas para interceptar ataques inimigos. Ao utilizar a técnica, recebe 4 Pontos de Fogo Fátuo na arma.",
+    "levels": [
+      {
+        "level": 1,
+        "gap": "",
+        "pdr": 1,
+        "mechanic": "reação-defensiva",
+        "damage": "",
+        "damageTypes": [],
+        "test": "",
+        "apply": "",
+        "buff": "+1 Bloqueio contra o ataque anunciado",
+        "resource": "",
+        "limits": "",
+        "note": "Nível 1 - Recebe +1 em Bloqueio contra o ataque anunciado. 1 PDR."
+      },
+      {
+        "level": 2,
+        "gap": "",
+        "pdr": 1,
+        "mechanic": "reação-defensiva",
+        "damage": "",
+        "damageTypes": [],
+        "test": "",
+        "apply": "",
+        "buff": "+2 Bloqueio contra o ataque anunciado",
+        "resource": "",
+        "limits": "",
+        "note": "Nível 2 - O bônus aumenta para +2 em Bloqueio. 1 PDR."
+      },
+      {
+        "level": 3,
+        "gap": "",
+        "pdr": 2,
+        "mechanic": "reação-defensiva",
+        "damage": "",
+        "damageTypes": [],
+        "test": "",
+        "apply": "",
+        "buff": "+3 Bloqueio contra o ataque anunciado",
+        "resource": "",
+        "limits": "",
+        "note": "Nível 3 - O bônus aumenta para +3 em Bloqueio. 2 PDR."
+      },
+      {
+        "level": 4,
+        "gap": "",
+        "pdr": 3,
+        "mechanic": "reação-defensiva",
+        "damage": "",
+        "damageTypes": [],
+        "test": "",
+        "apply": "",
+        "buff": "+4 Bloqueio contra o ataque anunciado",
+        "resource": "",
+        "limits": "",
+        "note": "Nível 4 - O bônus aumenta para +4 em Bloqueio. 3 PDR."
+      }
+    ],
+    "variants": [],
+    "effects": [
+      {
+        "name": "Proteção de Aliados",
+        "note": "Caso a arma possua pelo menos 30 Pontos de Fogo Fátuo, o praticante poderá interceptar um ataque direcionado a um aliado que esteja a até 3 metros de distância. Nesse caso, passa a ser o alvo do ataque e realiza normalmente o teste de Bloqueio, recebendo o bônus correspondente ao Nível da técnica. A interceptação consome a Reação e o PDR da Forma."
+      }
+    ],
+    "uncertain": []
+  },
+  "folder": "26ff01884e6dc8c3",
+  "sort": 20,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

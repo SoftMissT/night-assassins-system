@@ -119,6 +119,7 @@ globalThis.Hooks = {
     once: () => {},
 };
 globalThis.fromUuidSync = (uuid) => actorsByUuid.get(uuid) ?? null;
+globalThis.fromUuid = async (uuid) => actorsByUuid.get(uuid) ?? null;
 
 const setPath = (root, path, value) => {
     const keys = path.split('.');
@@ -241,6 +242,23 @@ export async function clickCard(selector, dataset) {
     if (!listeners.length) throw new Error(`Nenhum listener para ${selector}`);
     for (const fn of listeners) await fn({ preventDefault() {} });
     return btn;
+}
+
+/** Dataset (camelCase) of the button carrying `attr` in the last posted chat card, as the browser hands it over. */
+export function lastChatButtonDataset(attr) {
+    const html = log.cards
+        .map((c) => (typeof c === 'string' ? c : c.content))
+        .filter((c) => c.includes(attr))
+        .at(-1);
+    const tag = html?.match(new RegExp(`<button[^>]*${attr}="[^"]*"[^>]*>`))?.[0];
+    if (!tag) throw new Error(`Sem botão ${attr} no último cartão`);
+    const dataset = {};
+    for (const [, name, value] of tag.matchAll(/data-([\w-]+)="([^"]*)"/g))
+        dataset[name.replace(/-(\w)/g, (_, c) => c.toUpperCase())] = value
+            .replace(/&quot;/g, '"')
+            .replace(/&#39;/g, "'")
+            .replace(/&amp;/g, '&');
+    return dataset;
 }
 
 /** Fire a registered hook and wait for its listeners. */

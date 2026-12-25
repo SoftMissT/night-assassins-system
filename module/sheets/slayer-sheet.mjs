@@ -13,11 +13,12 @@ import {
 import { ILLUMINATION_MASTERIES, stageAbilities } from '../core/abilities.mjs';
 import { originDie } from '../core/creation.mjs';
 import { BONUS_CHANNELS, CHANNEL_LABELS, METALS } from '../core/bonuses.mjs';
-import { damageLabel, formsFor } from '../core/breathing.mjs';
+import { damageLabel, formEffectLine, formsFor } from '../core/breathing.mjs';
 import { effectHtml } from '../core/effect-text.mjs';
 import { giftMilestones, originAbilityText } from '../core/origin-texts.mjs';
 import { COMBAT_TESTS, ROLL_MODES, manualTerm } from '../core/checks.mjs';
 import { levelEvents, LEVELS } from '../core/levels.mjs';
+import { shortMilestoneLabel } from '../core/milestone-summary.mjs';
 import { STATUSES } from '../core/statuses.mjs';
 import { SlayerCreationApp } from '../apps/slayer-creation.mjs';
 import { BreathingCreator } from '../apps/breathing-creator.mjs';
@@ -55,8 +56,8 @@ import { FREEZE_STACKS, flameTier } from '../core/passives.mjs';
 import { REMINDER_MODES, REMINDER_SCOPES, reminderSummary } from '../core/reminders.mjs';
 import { INITIATIVE_FORMULA } from '../core/combat.mjs';
 import { breathingOptions, dualBreathingContext, secondaryUpdate } from './dual-breathing-ui.mjs';
-import { animateBars, makeTabs } from './sheet-ui.mjs';
-import { isProficient, profileLabel } from '../core/weapons.mjs';
+import { animateBars, makeTabs, restoredSheetHeight } from './sheet-ui.mjs';
+import { proficientByLegacyName, profileLabel, weaponProficient } from '../core/weapons.mjs';
 import { GEAR_CATEGORIES, RARITIES } from '../data/items.mjs';
 import { DAMAGE_TYPES } from '../core/damage.mjs';
 import { guardActions } from '../apps/error-log.mjs';
@@ -294,6 +295,12 @@ const INV_FILTERS = Object.freeze([
 const kg = (n) =>
     `${(Math.round(n * 10) / 10).toLocaleString('pt-BR', { minimumFractionDigits: 1 })} kg`;
 const pct = (value, max) => (max > 0 ? Math.min(100, Math.max(0, (value / max) * 100)) : 0);
+/** Milestone shown on the sheet: short name, full catalog label kept as the tooltip. */
+const shortEvent = (event) => ({
+    ...event,
+    label: shortMilestoneLabel(event.label),
+    full: event.label,
+});
 const sourcesText = (sources) =>
     sources.map((s) => `${s.label} ${s.value > 0 ? '+' : ''}${s.value}`).join(' · ');
 export class SlayerSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
@@ -344,6 +351,7 @@ export class SlayerSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
             invFilter: this._onInvFilter,
             invSelect: this._onInvSelect,
             equipItem: this._onEquipItem,
+            toggleProficient: this._onToggleProficient,
             attackWeapon: this._onAttackWeapon,
             useItem: this._onUseItem,
             editItem: this._onEditItem,
@@ -481,7 +489,9 @@ export class SlayerSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
                             ? `${Math.min(...f.available.map((l) => l.cost))}–${Math.max(...f.available.map((l) => l.cost))}`
                             : (f.entry?.cost ?? '—'),
                     damage: damageLabel(f.entry?.damage) || '—',
-                    effect: effectHtml(f.description || f.entry?.effect),
+                    // One mechanical line in the table; the full Form text is collapsed in the row.
+                    effect: effectHtml(formEffectLine(f, f.entry)),
+                    detail: effectHtml(f.description || f.entry?.effect || ''),
                     action: f.action.keys.length ? f.action.label : '—',
                     affordable: f.available.some((l) => data.resources.pdr.value >= l.cost),
                 })),
@@ -564,8 +574,9 @@ export class SlayerSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
             milestones: {
                 patente: d.patente,
                 breathingLevel: d.breathingLevel,
-                current: level >= 1 ? levelEvents(level) : [],
-                next: nextEvents,
+                // Short names on the sheet; the full catalog label stays in the tooltip.
+                current: (level >= 1 ? levelEvents(level) : []).map(shortEvent),
+                next: nextEvents.map(shortEvent),
                 nextPatente:
                     level >= 1 && level < MAX_SLAYER_LEVEL
                         ? LEVELS[String(level + 1)]?.patente
@@ -734,7 +745,7 @@ export class SlayerSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
                       }
                     : (GEAR_CATEGORIES[s.category] ?? GEAR_CATEGORIES.equipamento);
                 const profile = isWeapon ? s.profile : null;
-                const proficient = isWeapon && isProficient(sys.proficientWeapon, item.name);
+                const proficient = isWeapon && weaponProficient(sys, item);
                 const facts = isWeapon
                     ? [
                           {
@@ -822,6 +833,8 @@ export class SlayerSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
                     crit: profile ? weaponThreshold(actor, item, profile) : null,
                     twoStrikes: (profile?.attacks ?? 1) > 1,
                     proficient,
+                    // Legacy name on the sheet text: the weapon is proficient by name and the toggle stays locked.
+                    proficientLocked: isWeapon && proficientByLegacyName(sys, item),
                     descriptionHTML: await enrich(s.description, item),
                 };
             })
@@ -853,6 +866,21 @@ export class SlayerSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
         const empty = this.element.querySelector('.nas-inv-noresult');
         if (empty) empty.hidden = shown > 0 || !this.document.items.size;
     }
+    /**
+     * Restoring a minimized sheet: a window left at "auto" or header-only height collapses the sheet to its frame.
+     * Bring back the sheet's drawn height when the stored one is not usable.
+     */
+    async maximize(...args) {
+        const result = await super.maximize?.(...args);
+        const height = restoredSheetHeight(
+            this.position?.height,
+            this.element?.offsetHeight,
+            SlayerSheet.DEFAULT_OPTIONS.position.height
+        );
+        if (height !== null) await this.setPosition({ height });
+        return result;
+    }
+
     async _onRender(context, options) {
         await super._onRender(context, options);
         animateBars(this);
@@ -905,6 +933,15 @@ export class SlayerSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
     static async _onEquipItem(event, target) {
         const item = this._itemFrom(target);
         if (item && this.isEditable) await toggleEquip(this.document, item);
+    }
+    /** Liga/desliga a proficiência da arma (flag do item). Com o nome escrito na ficha legada, fica travado. */
+    static async _onToggleProficient(event, target) {
+        const item = this._itemFrom(target);
+        if (!item || !this.isEditable || item.type !== 'weapon') return;
+        if (proficientByLegacyName(this.document.system, item)) return;
+        await item.update({
+            'system.proficient': !weaponProficient(this.document.system, item),
+        });
     }
     /** Attack with the clicked weapon, else the equipped one, else bare Acerto (crit 20). Shift skips the dialog. */
     static async _onAttackWeapon(event, target) {

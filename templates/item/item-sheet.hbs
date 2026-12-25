@@ -1,3 +1,18 @@
+{{#if isFormData}}
+<div class="nas-item-app">
+  <header class="nas-item-head">
+    <div class="nas-item-title">
+      <h1 class="nas-item-name-ro">{{item.name}}</h1>
+      <span class="nas-item-kind">{{formTypeLabel}} · {{system.breathing}}</span>
+    </div>
+  </header>
+  <section class="nas-item-body">
+    {{#if isForm}}<dl class="nas-item-stats"><dt>Manobra</dt><dd>{{system.maneuver.label}}</dd><dt>Desbloqueio</dt><dd>Nível {{system.requiredBreathingLevel}} de Respiração</dd></dl>{{/if}}
+    <p class="nas-item-desc">{{system.note}}</p>
+    <p class="nas-muted">Somente leitura. As Formas da ficha ainda vêm do catálogo.</p>
+  </section>
+</div>
+{{else}}
 <div class="nas-item-app">
   <header class="nas-item-head">
     <img class="nas-item-img" src="{{item.img}}" alt="" data-action="editImage" data-edit="img" data-tooltip="Trocar imagem">
@@ -37,6 +52,12 @@
             {{/each}}
           </tbody>
         </table>
+        {{#if showProficiency}}
+          <p class="nas-item-prof">
+            <button type="button" data-action="toggleProficient" aria-pressed="{{#if proficient}}true{{else}}false{{/if}}" {{#if proficientLocked}}disabled{{/if}} {{#unless editable}}disabled{{/unless}}><i class="fa-solid fa-star" aria-hidden="true"></i> {{#if proficient}}Proficiente{{else}}Não proficiente{{/if}}</button>
+            <span class="nas-muted">{{#if proficientLocked}}Proficiente pelo nome escrito na ficha (proficiência legada do personagem).{{else}}Sem proficiência: sem atributo no acerto e no dano; o dano fixo da arma continua.{{/if}}</span>
+          </p>
+        {{/if}}
       </section>
       {{#if isSpecial}}
         <section class="nas-panel">
@@ -67,3 +88,4 @@
     </section>
   </div>
 </div>
+{{/if}}

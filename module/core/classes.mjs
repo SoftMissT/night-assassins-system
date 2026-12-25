@@ -16,6 +16,15 @@ export const CLASS_IDS = Object.freeze({
 /** Levels reserved by the progression for the classes, without any mechanical benefit. */
 export const RESERVED_CLASS_LEVELS = Object.freeze([16, 20]);
 
+/**
+ * The only classes a table exception may set at character creation (level 1). The base rule chooses the class at
+ * level 4 (Classes.md, Companheiro de Oni and Usuário de Duas Respirações are the exceptions).
+ */
+export const EARLY_CREATION_CLASS_IDS = Object.freeze([
+    CLASS_IDS.companheiroOni,
+    CLASS_IDS.duasRespiracoes,
+]);
+
 const UNLOCK_PREFIX = 'class:unlock-';
 
 /** [{ rank, level }] in ascending order, read from the progression catalog. */

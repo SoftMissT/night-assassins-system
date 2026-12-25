@@ -1,0 +1,230 @@
+{
+  "_id": "cd774db18b4d0050",
+  "_key": "!items!cd774db18b4d0050",
+  "name": "8º Estilo - Corte da Primeira Ventania",
+  "type": "form",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "breathing": "vento",
+    "catalogId": "vento_09",
+    "order": 8,
+    "name": "Corte da Primeira Ventania",
+    "nameJp": "",
+    "sheet": "Respiração do Vento.md:450",
+    "maneuver": {
+      "label": "Completa",
+      "mode": "one",
+      "keys": [
+        "completa"
+      ]
+    },
+    "requiredBreathingLevel": 3,
+    "levelsShared": false,
+    "note": "Hachi no Kata - Sho Rekkaza Kiri Tipo de Manobra: Completa O praticante salta e realiza movimentos circulares extremamente rápidos, criando correntes cortantes que se expandem ao redor de sua arma. Esta técnica possui duas variações.",
+    "levels": [
+      {
+        "level": 1,
+        "gap": "intencional",
+        "pdr": null,
+        "mechanic": null,
+        "damage": "",
+        "damageTypes": [],
+        "test": "",
+        "apply": "",
+        "buff": "",
+        "resource": "",
+        "limits": "",
+        "note": "Nível 1 - Não é possível utilizar esta técnica."
+      },
+      {
+        "level": 2,
+        "gap": "intencional",
+        "pdr": null,
+        "mechanic": null,
+        "damage": "",
+        "damageTypes": [],
+        "test": "",
+        "apply": "",
+        "buff": "",
+        "resource": "",
+        "limits": "",
+        "note": "Nível 2 - Não é possível utilizar esta técnica."
+      },
+      {
+        "level": 3,
+        "gap": "",
+        "pdr": 6,
+        "mechanic": "ataque",
+        "damage": "4d12 de Dano Cortante por Cicatriz permanente (mínimo 4d12)",
+        "damageTypes": [],
+        "test": "",
+        "apply": "",
+        "buff": "",
+        "resource": "",
+        "limits": "",
+        "note": "Nível 3 - Realiza um ataque contra um inimigo a até 18m, causando 4d12 de Dano Cortante para cada Cicatriz permanente. Mesmo sem Cicatrizes, causa no mínimo 4d12. 6 PDR."
+      },
+      {
+        "level": 4,
+        "gap": "",
+        "pdr": 6,
+        "mechanic": "ataque",
+        "damage": "6d12 de Dano Cortante por Cicatriz permanente (mínimo 6d12)",
+        "damageTypes": [],
+        "test": "",
+        "apply": "",
+        "buff": "",
+        "resource": "",
+        "limits": "",
+        "note": "Nível 4 - O dano aumenta para 6d12 Cortante por Cicatriz permanente. Mesmo sem Cicatrizes, causa no mínimo 6d12. 6 PDR."
+      }
+    ],
+    "variants": [
+      {
+        "label": "1ª Variação - Corte da Primeira Ventania",
+        "maneuver": {
+          "label": "Completa",
+          "mode": "one",
+          "keys": [
+            "completa"
+          ]
+        },
+        "levels": [
+          {
+            "level": 1,
+            "gap": "intencional",
+            "pdr": null,
+            "mechanic": null,
+            "damage": "",
+            "damageTypes": [],
+            "test": "",
+            "apply": "",
+            "buff": "",
+            "resource": "",
+            "limits": "",
+            "note": "Nível 1 - Não é possível utilizar esta técnica."
+          },
+          {
+            "level": 2,
+            "gap": "intencional",
+            "pdr": null,
+            "mechanic": null,
+            "damage": "",
+            "damageTypes": [],
+            "test": "",
+            "apply": "",
+            "buff": "",
+            "resource": "",
+            "limits": "",
+            "note": "Nível 2 - Não é possível utilizar esta técnica."
+          },
+          {
+            "level": 3,
+            "gap": "",
+            "pdr": 6,
+            "mechanic": "ataque",
+            "damage": "4d12 de Dano Cortante por Cicatriz permanente (mínimo 4d12)",
+            "damageTypes": [],
+            "test": "",
+            "apply": "",
+            "buff": "",
+            "resource": "",
+            "limits": "",
+            "note": "Nível 3 - Realiza um ataque contra um inimigo a até 18m, causando 4d12 de Dano Cortante para cada Cicatriz permanente. Mesmo sem Cicatrizes, causa no mínimo 4d12. 6 PDR."
+          },
+          {
+            "level": 4,
+            "gap": "",
+            "pdr": 6,
+            "mechanic": "ataque",
+            "damage": "6d12 de Dano Cortante por Cicatriz permanente (mínimo 6d12)",
+            "damageTypes": [],
+            "test": "",
+            "apply": "",
+            "buff": "",
+            "resource": "",
+            "limits": "",
+            "note": "Nível 4 - O dano aumenta para 6d12 Cortante por Cicatriz permanente. Mesmo sem Cicatrizes, causa no mínimo 6d12. 6 PDR."
+          }
+        ],
+        "note": "O praticante concentra sua tempestade em um único alvo. O dano aumenta conforme a quantidade de Cicatrizes permanentes adquiridas pela passiva Sangue Especial. Não existe limite máximo de Cicatrizes consideradas no cálculo."
+      },
+      {
+        "label": "2ª Variação - Cortes Circulares",
+        "maneuver": {
+          "label": "Completa",
+          "mode": "one",
+          "keys": [
+            "completa"
+          ]
+        },
+        "levels": [
+          {
+            "level": 1,
+            "gap": "intencional",
+            "pdr": null,
+            "mechanic": null,
+            "damage": "",
+            "damageTypes": [],
+            "test": "",
+            "apply": "",
+            "buff": "",
+            "resource": "",
+            "limits": "",
+            "note": "Nível 1 - Não é possível utilizar esta técnica."
+          },
+          {
+            "level": 2,
+            "gap": "intencional",
+            "pdr": null,
+            "mechanic": null,
+            "damage": "",
+            "damageTypes": [],
+            "test": "",
+            "apply": "",
+            "buff": "",
+            "resource": "",
+            "limits": "",
+            "note": "Nível 2 - Não é possível utilizar esta técnica."
+          },
+          {
+            "level": 3,
+            "gap": "",
+            "pdr": 6,
+            "mechanic": "zona",
+            "damage": "6d8 de Dano Cortante por alvo atingido (até três alvos)",
+            "damageTypes": [],
+            "test": "",
+            "apply": "",
+            "buff": "",
+            "resource": "",
+            "limits": "",
+            "note": "Nível 3 - Atinge até três inimigos em um raio de 4,5m. Cada alvo atingido sofre 6d8 de Dano Cortante. 6 PDR."
+          },
+          {
+            "level": 4,
+            "gap": "",
+            "pdr": 6,
+            "mechanic": "zona",
+            "damage": "8d8 de Dano Cortante por alvo atingido",
+            "damageTypes": [],
+            "test": "",
+            "apply": "",
+            "buff": "",
+            "resource": "",
+            "limits": "",
+            "note": "Nível 4 - O alcance aumenta para 6m, e cada inimigo atingido sofre 8d8 de Dano Cortante. 6 PDR."
+          }
+        ],
+        "note": "O praticante distribui a força de seus movimentos em várias direções, criando uma tempestade capaz de atingir diversos adversários próximos. Cada inimigo possui sua própria rolagem de Acerto e Defesa. Esta variação utiliza o dano fixado por Nível, sem multiplicá-lo pela quantidade de Cicatrizes. Os Pontos de Corrente poderão fortalecer qualquer uma das variações, respeitando as regras de distribuição de dano quando houver vários alvos."
+      }
+    ],
+    "effects": [],
+    "uncertain": []
+  },
+  "folder": "ca8acdbe6e9ac05c",
+  "sort": 70,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

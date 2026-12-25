@@ -1,0 +1,44 @@
+{
+  "_id": "f59eee59529419cf",
+  "_key": "!items!f59eee59529419cf",
+  "name": "Passiva Especial - Corrente do Vendaval",
+  "type": "breathing-passive",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "breathing": "vento",
+    "order": 2,
+    "name": "Passiva Especial - Corrente do Vendaval",
+    "nameJp": "",
+    "sheet": "Respiração do Vento.md:48",
+    "kind": "passiva",
+    "note": "Kaze no Rensa Tipo de Manobra: Passiva A Respiração do Vento transforma cada movimento bem-sucedido em impulso para o próximo. Quanto mais o praticante ataca, bloqueia e contra-ataca, maior se torna a intensidade de sua tempestade. Essa força é representada pelos Pontos de Corrente, acumulados durante o combate.",
+    "effects": [
+      {
+        "name": "Acúmulo de Corrente",
+        "note": "O praticante recebe 1 Ponto de Corrente quando: Acerta pelo menos um inimigo utilizando uma Forma ofensiva. Realiza um Bloqueio bem-sucedido utilizando uma Forma defensiva. Acerta um contra-ataque de uma Forma. Caso utilize uma Forma diferente da última Forma executada com sucesso, recebe +1 Ponto de Corrente adicional se a nova execução também for bem-sucedida. Cada execução poderá gerar uma vez seu ganho normal e uma vez o bônus por alternância. Ataques múltiplos não multiplicam esses ganhos. Bloquear e contra-atacar dentro da mesma execução não conta como duas execuções diferentes. Os Pontos de Corrente são acumulativos e não possuem limite máximo. Caso o praticante passe uma rodada inteira sem acertar, bloquear ou contra-atacar utilizando uma Forma do Vento, a Corrente acumulada será perdida. A Corrente também desaparece ao término do combate."
+      },
+      {
+        "name": "Furacão Controlado",
+        "note": "O praticante conserva sua postura, distribuindo a força do vento entre ataques e defesas. Para cada Ponto de Corrente consumido, recebe +2 em uma rolagem de Acerto, Bloqueio ou Esquiva. A quantidade de pontos consumidos deverá ser declarada antes da rolagem correspondente. Quando utilizar esses pontos para fortalecer um Bloqueio da 3ª Forma, caso o Bloqueio seja bem-sucedido, seu contra-ataque recebe +1d6 de Dano Cortante para cada Ponto de Corrente consumido naquele Bloqueio."
+      },
+      {
+        "name": "Furacão Descontrolado",
+        "note": "O praticante libera movimentos violentos e imprevisíveis, sacrificando parte de sua defesa para concentrar poder nos ataques. Para cada Ponto de Corrente consumido, acrescenta +2d6 de Dano Cortante à execução ofensiva de uma Forma. Quando uma técnica realizar vários ataques, o dano adicional deverá ser distribuído entre os golpes bem-sucedidos, sem multiplicar novamente os dados pela quantidade de ataques ou de inimigos atingidos. Enquanto estiver nesse estado, o praticante sofre −2 em Bloqueio e Esquiva."
+      },
+      {
+        "name": "Alternância entre Estados",
+        "note": "O praticante poderá escolher Furacão Controlado ou Furacão Descontrolado no início de cada um de seus turnos. Alternar o estado exige uma ação especial, Os Pontos de Corrente acumulados são preservados ao alternar entre os estados."
+      },
+      {
+        "name": "Recuperação - Fôlego da Tempestade",
+        "note": "A Corrente do Vendaval também permite ao praticante transformar o sofrimento suportado em recuperação física. Todo dano efetivamente recebido no PDV, proveniente de inimigos ou efeitos hostis, alimenta uma reserva chamada Dano Suportado. Uma vez por rodada, após causar dano direto com uma Forma ofensiva ou contra-ataque, o praticante poderá recuperar PDV equivalente a 50% do menor valor entre o Dano Suportado disponível e o dano direto efetivamente causado pela execução. O resultado é arredondado para baixo. A parcela de Dano Suportado utilizada no cálculo é consumida da reserva e não poderá ser utilizada novamente. A recuperação não possui limite numérico adicional, mas não poderá ultrapassar o PDV máximo normal do praticante. O Sangramento causado nos turnos dos inimigos não ativa essa recuperação sozinho. Custos voluntários de PDV, autolesões e dano deliberadamente provocado por aliados não alimentam a reserva. A reserva desaparece ao término do combate. Exemplo: O praticante sofreu 100 pontos de dano e possui essa quantidade de Dano Suportado. Ao causar 80 pontos de dano direto com uma Forma, recupera 40 PDV, consome 80 pontos da reserva e permanece com 20 pontos disponíveis. O Fôlego da Tempestade funciona nos dois estados do Furacão e não exige o consumo de Pontos de Corrente."
+      }
+    ],
+    "uncertain": []
+  },
+  "folder": "ca8acdbe6e9ac05c",
+  "sort": 100,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

@@ -2868,6 +2868,24 @@
     }
 }
 
+/* ---------- Marcos e Formas: resumo em uma linha, texto completo recolhido ---------- */
+.nas-milestone-text {
+    margin-top: 4px;
+}
+.nas-milestone-text > summary {
+    cursor: pointer;
+    color: var(--na-muted);
+    font-size: 0.85em;
+    letter-spacing: 0.02em;
+}
+.nas-milestone-text > summary:hover {
+    color: var(--na-gold-soft);
+}
+.nas-hit {
+    margin: 6px 0;
+    color: var(--na-gold-soft);
+}
+
 /* ---------- Criador de Respiração (homebrew) ---------- */
 .nas-breathing-creator {
     --bc-ink: #100a0b;

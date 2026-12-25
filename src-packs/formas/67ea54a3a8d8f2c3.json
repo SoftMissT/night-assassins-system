@@ -1,0 +1,91 @@
+{
+  "_id": "67ea54a3a8d8f2c3",
+  "_key": "!items!67ea54a3a8d8f2c3",
+  "name": "3º PACTO DOSE DE HEMORRAGIA",
+  "type": "form",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "breathing": "sangue",
+    "catalogId": "sangue_03",
+    "order": 3,
+    "name": "PACTO DOSE DE HEMORRAGIA",
+    "nameJp": "",
+    "sheet": "Respiração do Sangue.md:193",
+    "maneuver": {
+      "label": "Única",
+      "mode": "one",
+      "keys": [
+        "única"
+      ]
+    },
+    "requiredBreathingLevel": 1,
+    "levelsShared": false,
+    "note": "Dai San Kyotei Shukketsu-ryō Tipo de Manobra: Única Requisito: ter acertado um ataque padrão ou técnica ofensiva válida no alvo neste turno. Alcance: o mesmo alvo do ataque bem-sucedido. O sangue aderido à arma penetra na abertura produzida pelo golpe. Um fio carmesim marca o ritmo do coração do inimigo e dificulta a coagulação. A técnica transforma um acerto preciso em Sangramento contínuo. Após resolver o ataque bem-sucedido, gaste sua Ação Única e o PDR desta técnica. O alvo faz um teste de VIT contra CD 12 + CAR. Em falha, sofre o Sangramento abaixo. Em sucesso, evita o Sangramento, mas não anula o ataque já acertado. Não cumulativo consigo mesmo: outro uso bem-sucedido desse Pacto renova a duração, sem duplicar seus dados. O Sangramento causado alimenta a Aura de Sangue quando efetivamente causar perda de PDV, conforme os limiares de Gotas de Vida definidos na passiva. Amplificação opcional: pague 2 PDV na ativação. Se o alvo falhar na resistência, além do Sangramento recebe Regeneração Suprimida até o fim do próximo turno dele. Não aumenta o dano do Sangramento.",
+    "levels": [
+      {
+        "level": 1,
+        "gap": "",
+        "pdr": 2,
+        "mechanic": "texto",
+        "damage": "",
+        "damageTypes": [],
+        "test": "",
+        "apply": "",
+        "buff": "",
+        "resource": "",
+        "limits": "",
+        "note": "Nível 1 - Causa 1d6 de Sangramento no início de cada turno do alvo durante 2 turnos. Custo: 2 PDR"
+      },
+      {
+        "level": 2,
+        "gap": "",
+        "pdr": 2,
+        "mechanic": "texto",
+        "damage": "",
+        "damageTypes": [],
+        "test": "",
+        "apply": "",
+        "buff": "",
+        "resource": "",
+        "limits": "",
+        "note": "Nível 2 - Causa 2d6 de Sangramento no início de cada turno do alvo durante 2 turnos. Custo: 2 PDR"
+      },
+      {
+        "level": 3,
+        "gap": "",
+        "pdr": 3,
+        "mechanic": "texto",
+        "damage": "",
+        "damageTypes": [],
+        "test": "",
+        "apply": "",
+        "buff": "",
+        "resource": "",
+        "limits": "",
+        "note": "Nível 3 - Causa 3d6 de Sangramento no início de cada turno do alvo durante 2 turnos. Custo: 3 PDR"
+      },
+      {
+        "level": 4,
+        "gap": "",
+        "pdr": 3,
+        "mechanic": "texto",
+        "damage": "",
+        "damageTypes": [],
+        "test": "",
+        "apply": "",
+        "buff": "",
+        "resource": "",
+        "limits": "",
+        "note": "Nível 4 - Causa 3d6 de Sangramento no início de cada turno do alvo durante 3 turnos. Custo: 3 PDR"
+      }
+    ],
+    "variants": [],
+    "effects": [],
+    "uncertain": []
+  },
+  "folder": "cb728f733de015f5",
+  "sort": 20,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

@@ -1,0 +1,231 @@
+{
+  "_id": "9bebb6ffce99ca0d",
+  "_key": "!items!9bebb6ffce99ca0d",
+  "name": "4º Estilo - Tempestade Crescente de Poeira",
+  "type": "form",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "breathing": "vento",
+    "catalogId": "vento_05",
+    "order": 4,
+    "name": "Tempestade Crescente de Poeira",
+    "nameJp": "",
+    "sheet": "Respiração do Vento.md:284",
+    "maneuver": {
+      "label": "Única ou Reação",
+      "mode": "or",
+      "keys": [
+        "única",
+        "reação"
+      ]
+    },
+    "requiredBreathingLevel": 1,
+    "levelsShared": false,
+    "note": "Shi no Kata - Shōjō Sajinran Tipo de Manobra: Única ou Reação O praticante executa sucessivos cortes em diferentes direções, criando uma tempestade capaz de impedir a recuperação de seus adversários ou proteger aliados próximos. Esta técnica possui duas utilizações.",
+    "levels": [
+      {
+        "level": 1,
+        "gap": "",
+        "pdr": 4,
+        "mechanic": "texto",
+        "damage": "",
+        "damageTypes": [],
+        "test": "",
+        "apply": "",
+        "buff": "",
+        "resource": "",
+        "limits": "",
+        "note": "Nível 1 - Recebe um Ataque Padrão adicional e aplica a interrupção de cura ao acertar. 4 PDR."
+      },
+      {
+        "level": 2,
+        "gap": "",
+        "pdr": 4,
+        "mechanic": "texto",
+        "damage": "",
+        "damageTypes": [],
+        "test": "",
+        "apply": "",
+        "buff": "",
+        "resource": "",
+        "limits": "",
+        "note": "Nível 2 - Mantém os efeitos anteriores. 4 PDR."
+      },
+      {
+        "level": 3,
+        "gap": "",
+        "pdr": 5,
+        "mechanic": "texto",
+        "damage": "",
+        "damageTypes": [],
+        "test": "",
+        "apply": "",
+        "buff": "",
+        "resource": "",
+        "limits": "",
+        "note": "Nível 3 - Mantém os efeitos anteriores. Além disso, o alvo afetado deverá gastar +2 PDK para utilizar cada Kekkijutsu enquanto a interrupção de cura permanecer ativa. 5 PDR."
+      },
+      {
+        "level": 4,
+        "gap": "",
+        "pdr": 5,
+        "mechanic": "texto",
+        "damage": "",
+        "damageTypes": [],
+        "test": "",
+        "apply": "",
+        "buff": "",
+        "resource": "",
+        "limits": "",
+        "note": "Nível 4 - Mantém os efeitos anteriores, incluindo o aumento de custo das Kekkijutsus. 5 PDR."
+      }
+    ],
+    "variants": [
+      {
+        "label": "1º Uso - Ofensiva Crescente",
+        "maneuver": {
+          "label": "Única",
+          "mode": "one",
+          "keys": [
+            "única"
+          ]
+        },
+        "levels": [
+          {
+            "level": 1,
+            "gap": "",
+            "pdr": 4,
+            "mechanic": "texto",
+            "damage": "",
+            "damageTypes": [],
+            "test": "",
+            "apply": "",
+            "buff": "",
+            "resource": "",
+            "limits": "",
+            "note": "Nível 1 - Recebe um Ataque Padrão adicional e aplica a interrupção de cura ao acertar. 4 PDR."
+          },
+          {
+            "level": 2,
+            "gap": "",
+            "pdr": 4,
+            "mechanic": "texto",
+            "damage": "",
+            "damageTypes": [],
+            "test": "",
+            "apply": "",
+            "buff": "",
+            "resource": "",
+            "limits": "",
+            "note": "Nível 2 - Mantém os efeitos anteriores. 4 PDR."
+          },
+          {
+            "level": 3,
+            "gap": "",
+            "pdr": 5,
+            "mechanic": "texto",
+            "damage": "",
+            "damageTypes": [],
+            "test": "",
+            "apply": "",
+            "buff": "",
+            "resource": "",
+            "limits": "",
+            "note": "Nível 3 - Mantém os efeitos anteriores. Além disso, o alvo afetado deverá gastar +2 PDK para utilizar cada Kekkijutsu enquanto a interrupção de cura permanecer ativa. 5 PDR."
+          },
+          {
+            "level": 4,
+            "gap": "",
+            "pdr": 5,
+            "mechanic": "texto",
+            "damage": "",
+            "damageTypes": [],
+            "test": "",
+            "apply": "",
+            "buff": "",
+            "resource": "",
+            "limits": "",
+            "note": "Nível 4 - Mantém os efeitos anteriores, incluindo o aumento de custo das Kekkijutsus. 5 PDR."
+          }
+        ],
+        "note": "Tipo de Manobra: Única O praticante recebe um Ataque Padrão adicional durante o próprio turno. Caso acerte um inimigo, seus cortes impedem o alvo de utilizar habilidades, ações ou itens que recuperem PDV até o início do próximo turno do praticante. A restrição impede as ações destinadas à recuperação de PDV, não todas as ações de combate do alvo. O Ataque Padrão adicional não representa uma Ação de Ataque completa."
+      },
+      {
+        "label": "2º Uso - Tempestade Protetora",
+        "maneuver": {
+          "label": "Reação",
+          "mode": "one",
+          "keys": [
+            "reação"
+          ]
+        },
+        "levels": [
+          {
+            "level": 1,
+            "gap": "",
+            "pdr": 3,
+            "mechanic": "reação-defensiva",
+            "damage": "",
+            "damageTypes": [],
+            "test": "",
+            "apply": "",
+            "buff": "+1 no Bloqueio do aliado protegido",
+            "resource": "",
+            "limits": "",
+            "note": "Nível 1 - Protege um aliado a até 1,5m, recebendo +1 no Bloqueio. 3 PDR."
+          },
+          {
+            "level": 2,
+            "gap": "",
+            "pdr": 3,
+            "mechanic": "reação-defensiva",
+            "damage": "",
+            "damageTypes": [],
+            "test": "",
+            "apply": "",
+            "buff": "+2 no Bloqueio do aliado protegido",
+            "resource": "",
+            "limits": "",
+            "note": "Nível 2 - Protege um aliado a até 1,5m, recebendo +2 no Bloqueio. 3 PDR."
+          },
+          {
+            "level": 3,
+            "gap": "",
+            "pdr": 4,
+            "mechanic": "reação-defensiva",
+            "damage": "",
+            "damageTypes": [],
+            "test": "",
+            "apply": "",
+            "buff": "+3 no Bloqueio do aliado protegido",
+            "resource": "",
+            "limits": "",
+            "note": "Nível 3 - Protege um aliado a até 3m, recebendo +3 no Bloqueio. 4 PDR."
+          },
+          {
+            "level": 4,
+            "gap": "",
+            "pdr": 5,
+            "mechanic": "reação-defensiva",
+            "damage": "",
+            "damageTypes": [],
+            "test": "",
+            "apply": "",
+            "buff": "+4 no Bloqueio do aliado protegido",
+            "resource": "",
+            "limits": "",
+            "note": "Nível 4 - Protege um aliado a até 4,5m, recebendo +4 no Bloqueio. 5 PDR."
+          }
+        ],
+        "note": "Tipo de Manobra: Reação Quando um aliado próximo for alvo de um ataque que permita Bloqueio, o praticante poderá utilizar sua Reação para interceptar esse ataque. Caso obtenha sucesso no Bloqueio, o ataque não atingirá o aliado protegido. Esta variação não concede contra-ataque, mas poderá gerar Corrente do Vendaval."
+      }
+    ],
+    "effects": [],
+    "uncertain": []
+  },
+  "folder": "ca8acdbe6e9ac05c",
+  "sort": 30,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

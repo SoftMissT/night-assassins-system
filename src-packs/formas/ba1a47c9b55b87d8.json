@@ -1,0 +1,91 @@
+{
+  "_id": "ba1a47c9b55b87d8",
+  "_key": "!items!ba1a47c9b55b87d8",
+  "name": "1º Estilo - Fogo Desconhecido / Tempestade Ígnea",
+  "type": "form",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "breathing": "chamas",
+    "catalogId": "chamas_02",
+    "order": 1,
+    "name": "Fogo Desconhecido / Tempestade Ígnea",
+    "nameJp": "",
+    "sheet": "Respiração da Chamas.md:26",
+    "maneuver": {
+      "label": "Especial",
+      "mode": "one",
+      "keys": [
+        "especial"
+      ]
+    },
+    "requiredBreathingLevel": 1,
+    "levelsShared": false,
+    "note": "Ichi no Kata - Shiranui Tipo de Manobra: Especial O praticante envolve sua arma ou projétil em chamas, aumentando o dano de seus próximos ataques. Ao utilizar a técnica, recebe 4 Pontos de Fogo Fátuo na arma, independentemente de acertar o inimigo. Os dados adicionais são aplicados somente aos ataques bem-sucedidos. O Ataque Padrão adicional é concedido pela própria técnica e não exige uma segunda Ação de Ataque. Combinação com Rengoku: A 1ª Forma poderá ser utilizada no mesmo turno de Rengoku. O golpe de Rengoku recebe os dados adicionais da 1ª Forma, e o Ataque Padrão adicional poderá ser realizado mesmo que Rengoku consuma uma Ação Completa. Essa combinação é uma exceção específica às regras normais de ações.",
+    "levels": [
+      {
+        "level": 1,
+        "gap": "",
+        "pdr": 2,
+        "mechanic": "dano-extra-próximo-ataque",
+        "damage": "2d4 de dano ao próximo Ataque Padrão ou técnica de ataque bem-sucedida neste turno",
+        "damageTypes": [],
+        "test": "",
+        "apply": "",
+        "buff": "",
+        "resource": "",
+        "limits": "",
+        "note": "Nível 1 - Acrescenta 2d4 de dano ao próximo Ataque Padrão ou técnica de ataque bem-sucedida neste turno. 2 PDR."
+      },
+      {
+        "level": 2,
+        "gap": "",
+        "pdr": 3,
+        "mechanic": "dano-extra-próximo-ataque",
+        "damage": "2d4 de dano (igual ao nível 1)",
+        "damageTypes": [],
+        "test": "",
+        "apply": "",
+        "buff": "",
+        "resource": "",
+        "limits": "",
+        "note": "Nível 2 - Igual ao nível anterior, porém poderá realizar um Ataque Padrão adicional neste turno. 3 PDR."
+      },
+      {
+        "level": 3,
+        "gap": "",
+        "pdr": 3,
+        "mechanic": "dano-extra-próximo-ataque",
+        "damage": "2d4 de dano (igual ao nível 1) e +1d4 no Ataque Padrão adicional",
+        "damageTypes": [],
+        "test": "",
+        "apply": "",
+        "buff": "",
+        "resource": "",
+        "limits": "",
+        "note": "Nível 3 - Igual ao nível anterior, porém o Ataque Padrão adicional recebe +1d4 de dano. 3 PDR."
+      },
+      {
+        "level": 4,
+        "gap": "",
+        "pdr": 4,
+        "mechanic": "dano-extra-próximo-ataque",
+        "damage": "+2d4 no ataque principal e +2d4 no Ataque Padrão adicional",
+        "damageTypes": [],
+        "test": "",
+        "apply": "",
+        "buff": "",
+        "resource": "",
+        "limits": "",
+        "note": "Nível 4 - O ataque principal e o Ataque Padrão adicional recebem +2d4 de dano cada. 4 PDR."
+      }
+    ],
+    "variants": [],
+    "effects": [],
+    "uncertain": []
+  },
+  "folder": "26ff01884e6dc8c3",
+  "sort": 0,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

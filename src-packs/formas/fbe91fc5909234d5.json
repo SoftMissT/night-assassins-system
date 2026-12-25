@@ -1,0 +1,96 @@
+{
+  "_id": "fbe91fc5909234d5",
+  "_key": "!items!fbe91fc5909234d5",
+  "name": "2º Estilo - Garras do Vento Puro",
+  "type": "form",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "breathing": "vento",
+    "catalogId": "vento_03",
+    "order": 2,
+    "name": "Garras do Vento Puro",
+    "nameJp": "",
+    "sheet": "Respiração do Vento.md:176",
+    "maneuver": {
+      "label": "Única",
+      "mode": "one",
+      "keys": [
+        "única"
+      ]
+    },
+    "requiredBreathingLevel": 2,
+    "levelsShared": false,
+    "note": "Ni no Kata - Sōsō Shinato Kaze Tipo de Manobra: Única O praticante ergue a arma acima da cabeça e realiza um movimento vertical violento, criando quatro lâminas de vento que atingem o inimigo como as garras de uma fera. A técnica fortalece o primeiro Ataque Padrão realizado após sua ativação. As quatro lâminas representam um único ataque, exigindo apenas uma rolagem de Acerto. O multiplicador incide sobre o dano normal da arma, incluindo DEX no Nível 4. Dados extras de Corrente e outros efeitos independentes são acrescentados após a multiplicação.",
+    "levels": [
+      {
+        "level": 1,
+        "gap": "intencional",
+        "pdr": null,
+        "mechanic": null,
+        "damage": "",
+        "damageTypes": [],
+        "test": "",
+        "apply": "",
+        "buff": "",
+        "resource": "",
+        "limits": "",
+        "note": "Nível 1 - Não é possível utilizar esta técnica."
+      },
+      {
+        "level": 2,
+        "gap": "",
+        "pdr": 4,
+        "mechanic": "dano-extra-próximo-ataque",
+        "damage": "dano da arma × 3",
+        "damageTypes": [],
+        "test": "",
+        "apply": "",
+        "buff": "",
+        "resource": "",
+        "limits": "",
+        "note": "Nível 2 - O dano da arma no ataque fortalecido é triplicado. 4 PDR."
+      },
+      {
+        "level": 3,
+        "gap": "",
+        "pdr": 4,
+        "mechanic": "dano-extra-próximo-ataque",
+        "damage": "dano da arma × 4",
+        "damageTypes": [],
+        "test": "",
+        "apply": "",
+        "buff": "",
+        "resource": "",
+        "limits": "",
+        "note": "Nível 3 - O dano da arma no ataque fortalecido é quadruplicado. 4 PDR."
+      },
+      {
+        "level": 4,
+        "gap": "",
+        "pdr": 5,
+        "mechanic": "dano-extra-próximo-ataque",
+        "damage": "(dano da arma + DEX) × 4",
+        "damageTypes": [],
+        "test": "",
+        "apply": "",
+        "buff": "",
+        "resource": "",
+        "limits": "",
+        "note": "Nível 4 - Acrescenta DEX ao dano da arma antes de multiplicar o resultado por quatro. 5 PDR."
+      }
+    ],
+    "variants": [],
+    "effects": [
+      {
+        "name": "Efeito Especial - Movimento sem Atrito",
+        "note": "A partir do Nível 3 de Respiração, o praticante poderá receber Vantagem em uma rolagem de Acerto por turno, desde que esteja realizando um Ataque Padrão ou o ataque fortalecido por Garras do Vento Puro. A Vantagem não elimina a necessidade de realizar a rolagem de Acerto."
+      }
+    ],
+    "uncertain": []
+  },
+  "folder": "ca8acdbe6e9ac05c",
+  "sort": 10,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

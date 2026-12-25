@@ -2,9 +2,10 @@
 // refresh por socket.
 import { computeReward } from '../core/mission-rewards.mjs';
 import {
-    SEM_FACCAO, TABS, breakdownHtml, buildContext, buildPayout, clampPan, closingCardHtml, closingFormHtml,
-    closingPlan, deleteFactionPlan, escapeHtml, formHtml, formRecord, isSafeUrl, moveFaction, newRecord,
-    normalizeList, removeRecord, seedFactions, sortFactions, upsertRecord, zoomView
+    SEM_FACCAO, TABS, addActorToFaction, breakdownHtml, buildContext, buildPayout, clampPan, closingCardHtml,
+    closingFormHtml, closingPlan, deleteFactionPlan, escapeHtml, formHtml, formRecord, isSafeUrl, moveFaction,
+    newRecord, normalizeList, removeFromFaction, removeRecord, seedFactions, sortFactions, upsertRecord,
+    withNoteDraft, zoomView
 } from '../core/journal-data.mjs';
 import { guard, guardActions, reportError } from './error-log.mjs';
 import { SYSTEM_ID } from './rolls.mjs';
@@ -43,9 +44,13 @@ async function write(key, value, extra = {}) {
 
 /** Re-reads at write time, so another GM's changes made while a dialog was open survive. */
 const change = (kind, edit, extra) => write(kind, edit(normalizeList(kind, read(kind))), extra);
-const changeNotes = async (edit) => {
+/**
+ * Anotações: flag do próprio User (o jogador pode gravar no seu User). `render: false` grava sem redesenhar,
+ * para o salvamento ao sair do campo não trocar o botão que o usuário está clicando.
+ */
+const changeNotes = async (edit, { render = true } = {}) => {
     await game.user.setFlag(SYSTEM_ID, NOTES_FLAG, edit(normalizeList('notes', readNotes())));
-    await refresh();
+    if (render) await refresh();
 };
 
 /** Patches one record, by id, on the freshest copy. */
@@ -153,6 +158,57 @@ async function patchRecord(app, target, patch) {
 }
 
 const noteRecord = (id, data) => newRecord('notes', id, { ...data, updated: new Date().toISOString() });
+
+/** Campos do editor de anotação na própria página (sem diálogo). */
+const NOTE_FIELDS = { noteTitle: 'title', noteText: 'text' };
+
+/** Lê o editor da anotação aberta: { id, title, text }, ou null se a aba não está nas anotações. */
+function readNoteEditor(root) {
+    const editor = root?.querySelector?.('[data-note-id]');
+    if (!editor) return null;
+    return {
+        id: editor.dataset.noteId,
+        title: editor.querySelector('[name="noteTitle"]')?.value ?? '',
+        text: editor.querySelector('[name="noteText"]')?.value ?? ''
+    };
+}
+
+/**
+ * Grava o rascunho da anotação, se houver e se mudou. O rascunho só sai da memória depois de gravado, e só se
+ * ninguém digitou mais nada enquanto isso: o render seguinte mostra o texto certo nos dois casos.
+ */
+async function saveNoteDraft(app, { render = false } = {}) {
+    const draft = app.noteDraft;
+    if (!draft) return false;
+    const record = normalizeList('notes', readNotes()).find((note) => note.id === draft.id);
+    let saved = false;
+    if (record && (record.title !== draft.title || record.text !== draft.text)) {
+        await changeNotes((list) => upsertRecord(list, noteRecord(draft.id, draft)), { render });
+        saved = true;
+    }
+    if (app.noteDraft === draft) app.noteDraft = null;
+    return saved;
+}
+
+/** Facção existente (ou '' = Sem facção). */
+const factionExists = (id) => id === '' || factionsNow().some((f) => f.id === id);
+
+/** Ator na facção: o mesmo caminho para o arraste e para o seletor. Só o Mestre grava. */
+async function addActorToFactionNow(app, factionId, doc) {
+    if (!game.user.isGM || doc?.documentName !== 'Actor') return false;
+    if (!factionExists(factionId ?? '')) {
+        ui.notifications.warn('Facção não encontrada.');
+        return false;
+    }
+    let placed = null;
+    await change('bestiary', (list) => {
+        const result = addActorToFaction(list, factionId ?? '', doc, foundry.utils.randomID());
+        placed = result.id;
+        if (placed) app.selected.bestiary = placed;
+        return result.bestiary;
+    });
+    return Boolean(placed);
+}
 
 /** Atores Caçador para o Fechamento. Dono jogador vem marcado (e vira morto se o Mestre desmarcar). */
 const slayerCandidates = () => game.actors
@@ -323,6 +379,7 @@ function bindClosingPreview(args, mission, candidates, status) {
 
 const ACTIONS = {
     async select(event, target) {
+        await saveNoteDraft(this); // rascunho de outra anotação não se perde ao trocar
         const { kind, id } = target.dataset;
         this.selected[kind ?? this.tab] = id;
         await this.render();
@@ -524,6 +581,36 @@ const ACTIONS = {
     async factionCreate() {
         if (game.user.isGM) await createFaction(this);
     },
+    /** Põe um personagem (Actor) na facção: seletor, porque o diário cobre o diretório. */
+    async factionAddActor(event, target) {
+        if (!game.user.isGM) return;
+        const factionId = target.dataset.id ?? '';
+        const options = actorChoices();
+        if (!options.length) return ui.notifications.warn('Nenhum Ator no mundo para pôr na facção.');
+        const doc = await pickDocument(this, {
+            title: 'Pôr personagem na facção', options, ok: { label: 'Pôr na facção', icon: 'fa-solid fa-user-plus' }
+        });
+        if (!doc) return;
+        if (doc.documentName !== 'Actor') return ui.notifications.warn('Ator não encontrado.');
+        await addActorToFactionNow(this, factionId, doc);
+    },
+    /** Tira o dossiê da facção (vai para Sem facção). Não apaga o dossiê nem desliga a ficha. */
+    async factionRemoveActor(event, target) {
+        if (!game.user.isGM) return;
+        const { id } = targetOf(this, target, 'bestiary');
+        if (!id) return;
+        await change('bestiary', (list) => removeFromFaction(list, id));
+    },
+    /** Lista de Atores em janela própria, por cima do diário: dá para arrastar um Ator até a facção. */
+    async openActorDirectory() {
+        if (!game.user.isGM) return;
+        const popout = await ui.actors?.renderPopout?.();
+        // Já aberto e "na frente" para o core, bringToFront não sobe o z-index e o diário reaberto fica por cima.
+        // Tirar o activeWindow força o core a dar um z-index novo (e guardado na posição da janela).
+        if (!popout?.bringToFront) return;
+        if (ui.activeWindow === popout) ui.activeWindow = null;
+        popout.bringToFront();
+    },
     async factionEdit(event, target) {
         if (!game.user.isGM) return;
         const id = target.dataset.id;
@@ -570,24 +657,26 @@ const ACTIONS = {
         await write('factions', latest.factions);
         if (latest.moved) await write('bestiary', latest.bestiary);
     },
+    /** Nova anotação: nasce vazia, abre no editor da página e o cursor vai para o título. Sem diálogo. */
     async noteCreate() {
-        const data = await ask(this, 'notes', {}, 'Nova anotação');
-        if (!data) return;
-        const note = noteRecord(foundry.utils.randomID(), data);
+        await saveNoteDraft(this);
+        const note = noteRecord(foundry.utils.randomID(), { title: '', text: '' });
         this.selected.notes = note.id;
+        this.focusNote = 'noteTitle';
         await changeNotes((list) => upsertRecord(list, note));
     },
-    async noteEdit(event, target) {
-        const id = target.dataset.id ?? this.contextFor().notes.selected?.id;
-        const record = normalizeList('notes', readNotes()).find((note) => note.id === id);
-        if (!record) return;
-        const data = await ask(this, 'notes', record, 'Editar anotação');
-        if (data) await changeNotes((list) => upsertRecord(list, noteRecord(id, data)));
+    /** Salvar explícito (o texto também salva ao sair do campo e ao fechar o diário). */
+    async noteSave() {
+        const editor = readNoteEditor(this.element);
+        if (editor) this.noteDraft = editor;
+        await saveNoteDraft(this);
+        await this.render();
     },
     async noteDelete(event, target) {
         const id = target.dataset.id ?? this.contextFor().notes.selected?.id;
         const record = normalizeList('notes', readNotes()).find((note) => note.id === id);
-        if (!record || !(await confirmDelete(this, record.title))) return;
+        if (!record || !(await confirmDelete(this, record.title || 'Sem título'))) return;
+        if (this.noteDraft?.id === id) this.noteDraft = null;
         await changeNotes((list) => removeRecord(list, id));
     },
     async openErrorLog() {
@@ -617,11 +706,21 @@ export class JournalHud extends HandlebarsApplicationMixin(ApplicationV2) {
     picker = null;
     stampId = null;
     mapView = { z: 1, x: 0, y: 0, image: '' };
+    /** Anotação sendo digitada e ainda não gravada: { id, title, text }. */
+    noteDraft = null;
+    /** Campo do editor que recebe o cursor no próximo render (nova anotação). */
+    focusNote = null;
+    /** Cursor do editor antes de um re-render (o core devolve o foco, não a posição). */
+    noteCaret = null;
 
-    /** A frameless element has no core transition: waiting for one would stall the close. */
+    /** A frameless element has no core transition: waiting for one would stall the close. Grava o rascunho antes. */
     async close(options = {}) {
         this.stampId = null;
-        return super.close({ animate: false, ...options });
+        // O rascunho já está em memória: grava em paralelo, sem segurar o fechamento.
+        const saving = saveNoteDraft(this).catch((error) => reportError(error, { app: 'JournalHud', action: 'saveNoteOnClose' }));
+        const closed = super.close({ animate: false, ...options });
+        await saving;
+        return closed;
     }
 
     /**
@@ -640,12 +739,57 @@ export class JournalHud extends HandlebarsApplicationMixin(ApplicationV2) {
             if (game.user.isGM && event.target.closest?.('[data-drop-zone]')) event.preventDefault();
         });
         this.element.addEventListener('drop', guard((event) => this.#onDrop(event), { app: 'JournalHud', action: 'drop' }));
+        // Editor de anotação: delegação no elemento raiz, ligada uma vez (o conteúdo troca a cada render).
+        this.element.addEventListener('input', (event) => {
+            if (!NOTE_FIELDS[event.target?.name]) return;
+            this.noteDraft = readNoteEditor(this.element); // objeto novo a cada tecla: saveNoteDraft compara por identidade
+        });
+        this.element.addEventListener('change', guard((event) => this.#onNoteChange(event), { app: 'JournalHud', action: 'noteSave' }));
+    }
+
+    /** Sair do campo grava sem redesenhar; o título da linha na lista é trocado direto. */
+    async #onNoteChange(event) {
+        if (!NOTE_FIELDS[event.target?.name]) return;
+        const editor = readNoteEditor(this.element);
+        if (!editor) return;
+        this.noteDraft = editor;
+        await saveNoteDraft(this);
+        const rows = this.element?.querySelectorAll?.('[data-action="select"][data-kind="notes"]') ?? [];
+        const row = [...rows].find((el) => el.dataset.id === editor.id)?.querySelector('.naj-row-title');
+        if (row) row.textContent = editor.title.trim() || 'Sem título';
+    }
+
+    /** Guarda o cursor do editor: um refresh pelo socket no meio da digitação não o manda para o começo. */
+    async _preRender(context, options) {
+        await super._preRender?.(context, options);
+        const active = this.element?.ownerDocument?.activeElement;
+        this.noteCaret = active && NOTE_FIELDS[active.name] && this.element.contains(active)
+            ? { name: active.name, start: active.selectionStart, end: active.selectionEnd }
+            : null;
     }
 
     async _onRender(context, options) {
         await super._onRender(context, options);
         this.#bindMap();
+        this.#restoreNoteFocus();
         this.stampId = null; // o carimbo vale só para o render que segue a transição
+    }
+
+    #restoreNoteFocus() {
+        const { focusNote, noteCaret } = this;
+        this.focusNote = null;
+        this.noteCaret = null;
+        const name = focusNote ?? noteCaret?.name;
+        const field = name ? this.element?.querySelector?.(`[data-note-id] [name="${name}"]`) : null;
+        if (!field) return;
+        if (focusNote) {
+            field.focus();
+            const end = field.value.length;
+            field.setSelectionRange?.(end, end);
+        } else if (noteCaret.start != null) {
+            if (field.ownerDocument?.activeElement !== field) field.focus();
+            field.setSelectionRange?.(noteCaret.start, noteCaret.end ?? noteCaret.start);
+        }
     }
 
     /**
@@ -665,6 +809,10 @@ export class JournalHud extends HandlebarsApplicationMixin(ApplicationV2) {
         } else if (zone.dataset.dropZone === 'actor' && data?.type === 'Actor') {
             const doc = await fromUuid(data.uuid);
             if (doc?.documentName === 'Actor') await linkDossierActor(id, doc);
+        } else if (zone.dataset.dropZone === 'faction' && data?.type === 'Actor') {
+            // Grupo virtual Sem facção tem id vazio: vale soltar nele também.
+            const doc = await fromUuid(data.uuid);
+            if (doc?.documentName === 'Actor') await addActorToFactionNow(this, id ?? '', doc);
         }
     }
 
@@ -739,7 +887,7 @@ export class JournalHud extends HandlebarsApplicationMixin(ApplicationV2) {
 
     contextFor() {
         const data = Object.fromEntries(Object.keys(SETTINGS).map((key) => [key, read(key)]));
-        data.notes = readNotes();
+        data.notes = withNoteDraft(readNotes(), this.noteDraft);
         return buildContext(data, this, {
             isGM: game.user.isGM,
             userName: game.user.name,
@@ -755,6 +903,7 @@ export class JournalHud extends HandlebarsApplicationMixin(ApplicationV2) {
     /** `tab` is a core action: ApplicationV2 routes it here instead of `actions`. */
     _onClickTab(event) {
         if (event.button !== 0) return;
+        saveNoteDraft(this).catch((error) => reportError(error, { app: 'JournalHud', action: 'saveNoteOnTab' }));
         const tab = event.target.closest('[data-tab]')?.dataset.tab;
         if (!TABS.some((entry) => entry.id === tab)) return;
         this.tab = tab;

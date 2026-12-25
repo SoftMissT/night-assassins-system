@@ -1,0 +1,104 @@
+{
+  "_id": "eb46b9849dfd4110",
+  "_key": "!items!eb46b9849dfd4110",
+  "name": "4ª Forma - Coração de Gelo",
+  "type": "form",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "breathing": "neve",
+    "catalogId": "neve_04",
+    "order": 4,
+    "name": "Coração de Gelo",
+    "nameJp": "",
+    "sheet": "Respiração da Neve.md:116",
+    "maneuver": {
+      "label": "Especial",
+      "mode": "one",
+      "keys": [
+        "especial"
+      ]
+    },
+    "requiredBreathingLevel": 1,
+    "levelsShared": false,
+    "note": "Shi no Kata - Aisu Hāto Tipo de Manobra: Especial O usuário reduz a temperatura de seu próprio corpo, desacelerando a circulação sanguínea e alcançando um estado de concentração excepcional. Durante os próximos 2 turnos, seus movimentos tornam-se mais precisos e controlados, permitindo antecipar ataques e defender-se com maior eficiência.",
+    "levels": [
+      {
+        "level": 1,
+        "gap": "",
+        "pdr": 3,
+        "mechanic": "texto",
+        "damage": "",
+        "damageTypes": [],
+        "test": "",
+        "apply": "",
+        "buff": "",
+        "resource": "",
+        "limits": "",
+        "note": "Nível 1 - Recebe +1 em testes de Esquiva e Bloqueio durante 2 turnos. 3 PDR."
+      },
+      {
+        "level": 2,
+        "gap": "",
+        "pdr": 3,
+        "mechanic": "texto",
+        "damage": "",
+        "damageTypes": [],
+        "test": "",
+        "apply": "",
+        "buff": "",
+        "resource": "",
+        "limits": "",
+        "note": "Nível 2 - O bônus em Esquiva e Bloqueio aumenta para +2 durante 2 turnos. 3 PDR."
+      },
+      {
+        "level": 3,
+        "gap": "",
+        "pdr": 3,
+        "mechanic": "texto",
+        "damage": "",
+        "damageTypes": [],
+        "test": "",
+        "apply": "",
+        "buff": "",
+        "resource": "",
+        "limits": "",
+        "note": "Nível 3 - Efeitos anteriores + Recebe +1 em testes de Acerto durante 2 turnos. Desbloqueia o Estado de Frio Extremo. 3 PDR."
+      },
+      {
+        "level": 4,
+        "gap": "",
+        "pdr": 3,
+        "mechanic": "texto",
+        "damage": "",
+        "damageTypes": [],
+        "test": "",
+        "apply": "",
+        "buff": "",
+        "resource": "",
+        "limits": "",
+        "note": "Nível 4 - Recebe +2 em testes de Esquiva, Bloqueio e Acerto durante 2 turnos. Pode utilizar a intensificação aprimorada do Estado de Frio Extremo. 3 PDR."
+      }
+    ],
+    "variants": [],
+    "effects": [
+      {
+        "name": "Estado de Frio Extremo",
+        "note": "A partir do Nível 3 de Respiração, ao conjurar Coração de Gelo ou Abaixo de Zero, o usuário pode escolher entrar no Estado de Frio Extremo. Nesse estado, reduz sua temperatura corporal a níveis extremamente perigosos, ampliando seu domínio sobre o gelo e intensificando temporariamente suas técnicas. Ao ativar esse estado, recebe imediatamente 1 nível de Exaustão. O Estado de Frio Extremo possui duração proposta de 2 turnos, incluindo o turno da ativação, e pode ser ativado apenas uma vez por combate. Quando termina, o corpo do usuário sofre os efeitos do reaquecimento: Nível 3 - Recebe 2d8 de dano físico inevitável ao PDV atual. Nível 4 - Recebe 3d8 de dano físico inevitável ao PDV atual. Esse dano não pode ser reduzido por Resistência ou Redução de Dano, não aplica Hipotermia e não é considerado Dano de Ferida. O dano também ocorre caso o Estado seja encerrado antecipadamente. O Estado não exige PDR adicional além do custo da Forma utilizada."
+      },
+      {
+        "name": "Intensificação de Coração de Gelo",
+        "note": "Ao ativar o Estado de Frio Extremo por meio de Coração de Gelo, o usuário provoca uma queda térmica súbita nos inimigos próximos. Nível 3 - Até 3 inimigos a 5 metros devem realizar um teste de VIT contra CD 8 + CAR do usuário. Em caso de falha, recebem 2 Congelar; em caso de sucesso, recebem 1 Congelar. Nível 4 - Efeito anterior, porém a onda térmica pode atingir até 4 inimigos a 5 metros. A onda térmica acontece somente no momento da ativação."
+      },
+      {
+        "name": "Ressonância Glacial",
+        "note": "Enquanto estiver no Estado de Frio Extremo, o usuário também pode fortalecer outras Formas da Respiração da Neve, utilizando um dos benefícios abaixo uma vez por intervalo entre o início de seu turno e o início de seu próximo turno, inclusive ao usar uma Reação. Congelamento Direcionado: Ao afetar um inimigo com sucesso utilizando outra Forma, acrescenta 1 acúmulo de Congelar a esse alvo. Proteção Térmica: Ao proteger ou ocultar um aliado com outra Forma, concede RD 3 contra o próximo ataque que ele receber, até o início do próximo turno do usuário. A Ressonância não concede ações adicionais e não pode beneficiar vários alvos simultaneamente."
+      }
+    ],
+    "uncertain": []
+  },
+  "folder": "d51ddbce958499b7",
+  "sort": 30,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

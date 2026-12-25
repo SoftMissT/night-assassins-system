@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { animateBars, makeTabs } from '../module/sheets/sheet-ui.mjs';
+import { animateBars, makeTabs, restoredSheetHeight } from '../module/sheets/sheet-ui.mjs';
 
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
 
@@ -64,4 +64,12 @@ test('as duas fichas usam a mesma faixa de atributos, uma vez só', () => {
         const html = read(`templates/actor/${sheet}.hbs`);
         assert.equal(html.match(/\{\{> nas-attribute-strip/g)?.length, 1, sheet);
     }
+});
+
+test('restore: a usable stored height is kept; auto, header-only or unmeasured-small heights fall back', () => {
+    assert.equal(restoredSheetHeight(860, 860, 860), null);
+    assert.equal(restoredSheetHeight(700, 0, 860), null, 'not measured: trust the stored height');
+    assert.equal(restoredSheetHeight('auto', 40, 860), 860);
+    assert.equal(restoredSheetHeight(undefined, 0, 860), 860);
+    assert.equal(restoredSheetHeight(860, 40, 860), 860, 'stored height but collapsed frame');
 });

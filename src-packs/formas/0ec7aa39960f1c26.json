@@ -1,0 +1,96 @@
+{
+  "_id": "0ec7aa39960f1c26",
+  "_key": "!items!0ec7aa39960f1c26",
+  "name": "6ª Forma - Abaixo de Zero",
+  "type": "form",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "breathing": "neve",
+    "catalogId": "neve_06",
+    "order": 6,
+    "name": "Abaixo de Zero",
+    "nameJp": "",
+    "sheet": "Respiração da Neve.md:204",
+    "maneuver": {
+      "label": "Especial",
+      "mode": "one",
+      "keys": [
+        "especial"
+      ]
+    },
+    "requiredBreathingLevel": 1,
+    "levelsShared": false,
+    "note": "Roku no Kata - Zero Ika Tipo de Manobra: Especial O usuário cobre sua Nichirin ou seus projéteis com gelo verdadeiro, reduzindo drasticamente sua temperatura e aumentando a capacidade de corte e perfuração de seus ataques. A técnica permanece ativa durante os próximos 3 turnos. Durante sua duração, o primeiro ataque bem-sucedido com a arma revestida em cada turno também aplica 1 Congelar ao inimigo. Os bônus dessa técnica não são cumulativos consigo mesmos.",
+    "levels": [
+      {
+        "level": 1,
+        "gap": "",
+        "pdr": 2,
+        "mechanic": "texto",
+        "damage": "",
+        "damageTypes": [],
+        "test": "",
+        "apply": "",
+        "buff": "",
+        "resource": "",
+        "limits": "",
+        "note": "Nível 1 - Adiciona FDV como bônus nas rolagens de Acerto realizadas com a arma revestida. 2 PDR."
+      },
+      {
+        "level": 2,
+        "gap": "",
+        "pdr": 3,
+        "mechanic": "texto",
+        "damage": "",
+        "damageTypes": [],
+        "test": "",
+        "apply": "",
+        "buff": "",
+        "resource": "",
+        "limits": "",
+        "note": "Nível 2 - Efeitos anteriores + Adiciona FDV ao dano causado por cada ataque com a arma revestida. 3 PDR."
+      },
+      {
+        "level": 3,
+        "gap": "",
+        "pdr": 3,
+        "mechanic": "texto",
+        "damage": "",
+        "damageTypes": [],
+        "test": "",
+        "apply": "",
+        "buff": "",
+        "resource": "",
+        "limits": "",
+        "note": "Nível 3 - Efeitos anteriores + Ao aplicar Congelar com sucesso, o usuário pode recuperar 2 PDV ou 1 PDR, à sua escolha. Essa recuperação pode acontecer uma vez por turno, até duas vezes durante a mesma ativação. Desbloqueia a intensificação extrema. 3 PDR."
+      },
+      {
+        "level": 4,
+        "gap": "",
+        "pdr": 4,
+        "mechanic": "texto",
+        "damage": "",
+        "damageTypes": [],
+        "test": "",
+        "apply": "",
+        "buff": "",
+        "resource": "",
+        "limits": "",
+        "note": "Nível 4 - Efeitos anteriores + Quando um inimigo alcançar 5 Congelar enquanto essa Forma estiver ativa, uma explosão de gelo causa automaticamente 6d4 de dano de Concussão. A explosão pode acontecer uma vez por ativação e não desfaz a Prisão Glacial. 4 PDR."
+      }
+    ],
+    "variants": [],
+    "effects": [
+      {
+        "name": "Intensificação de Abaixo de Zero",
+        "note": "A partir do Nível 3 de Respiração, o usuário pode ativar essa técnica em Estado de Frio Extremo, seguindo os custos corporais apresentados em Coração de Gelo. Durante esse estado, o primeiro ataque bem-sucedido com a arma revestida em cada turno passa a aplicar 2 Congelar ao todo, em vez de 1. Essa aplicação não pode receber outro acúmulo adicional pelo Congelamento Direcionado da Ressonância Glacial."
+      }
+    ],
+    "uncertain": []
+  },
+  "folder": "d51ddbce958499b7",
+  "sort": 50,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

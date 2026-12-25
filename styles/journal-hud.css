@@ -828,3 +828,40 @@
 @media (max-width: 640px) {
     .naj-dossier-grid { grid-template-columns: 1fr; }
 }
+
+/* ---------- anotação: editor na própria página (sem diálogo) ---------- */
+.naj-note-editor { display: flex; flex-direction: column; gap: 14px; }
+.naj-note-editor .naj-note-title,
+.naj-note-editor .naj-note-text {
+    width: 100%;
+    margin: 0;
+    padding: 8px 10px;
+    font: inherit;
+    color: var(--naj-text);
+    background: rgba(7, 4, 5, 0.55);
+    border: 1px solid var(--naj-line);
+    border-radius: 6px;
+    box-shadow: none;
+    user-select: text;
+    pointer-events: auto;
+}
+.naj-note-editor .naj-note-title {
+    height: auto;
+    font-family: var(--naj-display);
+    font-size: clamp(20px, 2.2cqw, 30px);
+    font-weight: 700;
+    color: var(--naj-gold-soft);
+}
+.naj-note-editor .naj-note-text {
+    min-height: 320px;
+    height: calc(100cqh - 330px);
+    resize: vertical;
+    font-size: 15px;
+    line-height: 1.6;
+}
+.naj-note-editor :is(.naj-note-title, .naj-note-text)::placeholder { color: var(--naj-muted); opacity: 0.8; }
+.naj-note-editor :is(.naj-note-title, .naj-note-text):focus {
+    outline: 2px solid var(--naj-gold-soft);
+    outline-offset: 1px;
+    border-color: var(--naj-line-strong);
+}

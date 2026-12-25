@@ -207,19 +207,27 @@ test('formDamage: metade, atributo do componente, dados próprios ou nada', () =
 
 // ---------------------------------------------------------------- Card and actor
 
-/** Dataset of a button of the last posted damage card, as the browser would hand it over. */
-function cardButton(kind) {
+/** Dataset of a button of the last posted card containing `marker`, as the browser would hand it over. */
+function cardTag(marker, buttonAttr) {
     const html = log.cards
         .map((c) => (typeof c === 'string' ? c : c.content))
-        .filter((c) => c.includes('nas-damage-card'))
+        .filter((c) => c.includes(marker))
         .at(-1);
-    const tag = html.match(new RegExp(`<button[^>]*data-nas-apply="${kind}"[^>]*>`))[0];
+    const tag = html.match(new RegExp(`<button[^>]*${buttonAttr}[^>]*>`))[0];
     const dataset = {};
     for (const [, name, value] of tag.matchAll(/data-([\w-]+)="([^"]*)"/g))
         dataset[name.replace(/-(\w)/g, (_, c) => c.toUpperCase())] = value
             .replace(/&quot;/g, '"')
             .replace(/&amp;/g, '&');
     return { html, dataset };
+}
+/** Button of the last damage card (`data-nas-apply`). */
+function cardButton(kind) {
+    return cardTag('nas-damage-card', `data-nas-apply="${kind}"`);
+}
+/** Forms that roll the hit first: the "Dano da Forma" button of the form card (`data-nas-form-damage`). */
+function formDamageButton() {
+    return cardTag('data-nas-form-damage', 'data-nas-form-damage="');
 }
 const apply = async (target, dataset) => {
     setTargets(target);
@@ -381,17 +389,19 @@ const formOf = (id) => ({
 });
 // Magma N1–N2 não têm Ferida (docs-sistema, Respiração do Magma): o dano inteiro é comum.
 // Ferida do Magma só existe em N3–N4 e é condicional (≥2 ondas acertam); o catálogo ainda não modela isso.
+// magma_04 N2 não rola acerto próprio: o VIT dos alvos decide o dano, então o dano sai direto (sem "Dano da Forma").
 test('magma_03 N1 e magma_04 N2: sem Ferida pelos docs, o dano inteiro é comum', async () => {
-    for (const [id, level, total] of [
-        ['magma_03', 1, 9],
-        ['magma_04', 2, 20],
+    for (const [id, level, total, comAcerto] of [
+        ['magma_03', 1, 9, true],
+        ['magma_04', 2, 20, false],
     ]) {
         reset();
         const actor = makeActor({
             system: { derived: { breathingLevel: 5, breathing: { key: 'magma' } } },
         });
-        nextRolls({ total });
+        nextRolls(...(comAcerto ? [{ total: 15 }] : []), { total });
         await actions.useForm(actor, formOf(id), level);
+        if (comAcerto) await clickCard('[data-nas-form-damage]', formDamageButton().dataset);
         const { html, dataset } = cardButton('damage');
         assert.doesNotMatch(html, /parte em Ferida/, id);
         const target = makeActor();
@@ -410,8 +420,9 @@ test('sol_05 N2 e sol_07 N1: sem Ferida pelos docs, o dano inteiro é comum', as
         const actor = makeActor({
             system: { derived: { breathingLevel: 5, breathing: { key: 'sol' } } },
         });
-        nextRolls({ total });
+        nextRolls({ total: 15 }, { total });
         await actions.useForm(actor, formOf(id), level);
+        await clickCard('[data-nas-form-damage]', formDamageButton().dataset);
         const { html, dataset } = cardButton('damage');
         assert.doesNotMatch(html, /parte em Ferida/, id);
         assert.deepEqual(formOf(id).levels.find((l) => l.level === level).damageTypes, [type], id);
@@ -426,6 +437,7 @@ test('pedra_01 N4 (Base 48): 2d4 são Ferida, 4d6 + FOR são Concussão; N1 é 1
     const stoneUser = () =>
         makeActor({ system: { derived: { breathingLevel: 5, breathing: { key: 'pedra' } } } });
     // docs-sistema, Respiração da Pedra, Nível 4: "2d4 de Ferida + 4d6 + FOR de Concussão".
+    // Segundo Impacto: sem rolagem de acerto própria ("Após acertar um ataque... Não exige nova rolagem de Acerto"), o dano sai direto.
     nextRolls({ total: 10 }, { total: 7 });
     await actions.useForm(stoneUser(), formOf('pedra_01'), 4);
     assert.deepEqual(log.rolls, ['4d6 + 3', '2d4']);

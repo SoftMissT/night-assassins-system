@@ -17,6 +17,8 @@ import {
 import { giftAttributeBonuses, resolveBonuses } from '../core/bonuses.mjs';
 import { CLASSES, findClass } from '../core/classes.mjs';
 import { breathingLevel, isStage, levelEvents, patente } from '../core/levels.mjs';
+import { levelUpChatLine, shortMilestoneLabel } from '../core/milestone-summary.mjs';
+import { escapeHtml } from '../core/journal-data.mjs';
 import { chatNotice, rollToChat } from './rolls.mjs';
 
 const { DialogV2 } = foundry.applications.api;
@@ -140,7 +142,7 @@ export async function levelUp(actor) {
       <p><strong>${stageLabel}:</strong> ${patente(from)} → ${patente(to)} · <strong>Respiração:</strong> nível ${breathingLevel(to)}${breathingLevel(to) > breathingLevel(from) ? ' (sobe!)' : ''}</p>
       ${rank ? `<p><strong>Rank da Classe:</strong> ${rank}</p>` : ''}${giftNote}${fixedNote}${stageNote}
       ${needMb ? `<p><strong>Mestre de Batalha Rank S:</strong> ao confirmar, rolam-se <strong>2d6</strong> que entram uma única vez no PDV máximo.</p>` : ''}
-      ${events.length ? `<ul class="nas-events">${events.map((e) => `<li><i class="fa-solid fa-flag"></i> ${e.label}</li>`).join('')}</ul>` : ''}
+      ${events.length ? `<ul class="nas-events">${events.map((e) => `<li><i class="fa-solid fa-flag"></i> ${shortMilestoneLabel(e.label)}</li>`).join('')}</ul>` : ''}
       <div class="nas-fields">${attrSelect}${classSelect}${l14Select}${l20Select}</div>
     </div>`,
         buttons: [
@@ -191,22 +193,27 @@ export async function levelUp(actor) {
     };
     if (needClass && result.classId) update['system.classId'] = result.classId;
     await actor.update(update);
-    const extra = [
+    // Chat: one mechanical line (numbers, patente, respiração, short milestone names). Rule prose lives in the Diário J.
+    const marks = [
         needGain ? `+1 ${ATTR_LABELS[result.gain]}` : null,
         needClass ? `Classe: ${findClass(result.classId)?.name}` : null,
-        needMb ? `Mestre de Batalha Rank S: +${progression.mb2d6} PDV máximo` : null,
+        needMb ? `Mestre de Batalha Rank S: +${progression.mb2d6} PDV` : null,
         rank ? `Rank ${rank}` : null,
         need14 ? `Nível 14: ${result.level14 === 'pdv' ? '+VIT×3 PDV' : '+FDV×2 PDR'}` : null,
         need20 ? `Nível 20: ${result.level20 === 'pdv' ? '+VIT×3 PDV' : '+FDV×2 PDR'}` : null,
-    ]
-        .filter(Boolean)
-        .join(' · ');
+        ...events.map((e) => shortMilestoneLabel(e.label)),
+    ];
     await chatNotice(
         actor,
-        `<h3>${actor.name} subiu para o nível ${to}</h3>
-    <p>PDV máximo ${before.pdv} → ${after.pdv} (+${dPdv}) · PDR máximo ${before.pdr} → ${after.pdr} (+${dPdr}) · Fôlego ${after.folego}</p>
-    <p>${stageLabel}: <strong>${patente(to)}</strong> · Respiração nível ${breathingLevel(to)}</p>
-    ${extra ? `<p>${extra}</p>` : ''}
-    ${events.length ? `<p>${events.map((e) => e.label).join(' · ')}</p>` : ''}`
+        `<div class="nas-chat-card nas-chat-card--levelup"><h3>${escapeHtml(actor.name)} · nível ${to}</h3>
+      <p>${levelUpChatLine({
+          before,
+          after,
+          folego: after.folego,
+          stageLabel,
+          patente: patente(to),
+          breathingLevel: breathingLevel(to),
+          marks,
+      })}</p></div>`
     );
 }

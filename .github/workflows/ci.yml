@@ -30,3 +30,11 @@ jobs:
 
       - name: Build macro compendium
         run: npm run build:macro-pack
+
+      - name: Pack livro compendiums
+        run: npm run pack:livros
+      - name: Pack formas compendium
+        run: npm run pack:formas
+
+      - name: Check compiled packs
+        run: npm run check:packs

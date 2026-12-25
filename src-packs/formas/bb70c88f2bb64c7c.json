@@ -1,0 +1,96 @@
+{
+  "_id": "bb70c88f2bb64c7c",
+  "_key": "!items!bb70c88f2bb64c7c",
+  "name": "2º Estilo - Céu em Chamas Ascendentes",
+  "type": "form",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "breathing": "chamas",
+    "catalogId": "chamas_03",
+    "order": 2,
+    "name": "Céu em Chamas Ascendentes",
+    "nameJp": "",
+    "sheet": "Respiração da Chamas.md:51",
+    "maneuver": {
+      "label": "Ataque",
+      "mode": "one",
+      "keys": [
+        "ataque"
+      ]
+    },
+    "requiredBreathingLevel": 1,
+    "levelsShared": false,
+    "note": "Ni no Kata - Nobori En Ten Tipo de Manobra: Ataque O praticante desfere um poderoso corte ascendente, concentrando suas chamas em um único golpe capaz de dilacerar e incendiar o inimigo. Ao utilizar a técnica, recebe 5 Pontos de Fogo Fátuo na arma, independentemente de acertar. Caso acerte, o inimigo recebe 7 Pontos de Brasas Ardentes, incluindo o ponto normal concedido pela passiva Esquentar. Se a arma possuir pelo menos 10 Pontos de Fogo Fátuo, recebe +2 em Acerto nesta técnica.",
+    "levels": [
+      {
+        "level": 1,
+        "gap": "",
+        "pdr": 3,
+        "mechanic": "ataque",
+        "damage": "dano da arma + 2d10 de Dano de Fogo",
+        "damageTypes": [],
+        "test": "",
+        "apply": "",
+        "buff": "",
+        "resource": "",
+        "limits": "",
+        "note": "Nível 1 - Realiza um único ataque que causa o dano da arma + 2d10 de Dano de Fogo. Caso acerte, o golpe será automaticamente considerado um Acerto Crítico. 3 PDR."
+      },
+      {
+        "level": 2,
+        "gap": "",
+        "pdr": 3,
+        "mechanic": "ataque",
+        "damage": "dano da arma + 4d10 de Dano de Fogo",
+        "damageTypes": [],
+        "test": "",
+        "apply": "",
+        "buff": "",
+        "resource": "",
+        "limits": "",
+        "note": "Nível 2 - O dano aumenta para dano da arma + 4d10 de Dano de Fogo. O inimigo atingido também recebe −2 em Bloqueio durante seus próximos 2 turnos. Mantém o Crítico Automático. 3 PDR."
+      },
+      {
+        "level": 3,
+        "gap": "",
+        "pdr": 3,
+        "mechanic": "ataque",
+        "damage": "dano da arma + 6d10 de Dano de Fogo + FOR",
+        "damageTypes": [],
+        "test": "",
+        "apply": "",
+        "buff": "",
+        "resource": "",
+        "limits": "",
+        "note": "Nível 3 - O dano aumenta para dano da arma + 6d10 de Dano de Fogo + FOR. Recebe +1 adicional em Acerto, mantendo os efeitos anteriores. 3 PDR."
+      },
+      {
+        "level": 4,
+        "gap": "",
+        "pdr": 3,
+        "mechanic": "ataque",
+        "damage": "dano da arma + 8d10 de Dano de Fogo + FOR + FDV",
+        "damageTypes": [],
+        "test": "",
+        "apply": "",
+        "buff": "",
+        "resource": "",
+        "limits": "",
+        "note": "Nível 4 - O dano aumenta para dano da arma + 8d10 de Dano de Fogo + FOR + FDV. O bônus adicional de Acerto aumenta para +2, mantendo os efeitos anteriores. 3 PDR."
+      }
+    ],
+    "variants": [],
+    "effects": [
+      {
+        "name": "Efeito Especial - Chamas Ascendentes",
+        "note": "O Acerto Crítico Automático é aplicado somente se o ataque atingir o inimigo. O crítico dobra o dano final do golpe, incluindo os dados adicionais de Fogo e os bônus aplicáveis, conforme as regras de Night Assassin's V2.5.1. Os bônus de Acerto da técnica e de Fogo Fátuo podem ser somados. O praticante realiza apenas um ataque com esta Forma durante o turno."
+      }
+    ],
+    "uncertain": []
+  },
+  "folder": "26ff01884e6dc8c3",
+  "sort": 10,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

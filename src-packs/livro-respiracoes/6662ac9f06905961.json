@@ -1,0 +1,562 @@
+{
+  "_id": "6662ac9f06905961",
+  "_key": "!journal!6662ac9f06905961",
+  "name": "Respiração da Nevasca",
+  "pages": [
+    {
+      "_id": "077b33276518205d",
+      "_key": "!journal.pages!6662ac9f06905961.077b33276518205d",
+      "name": "Respiração da Nevasca",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 1
+      },
+      "image": {},
+      "text": {
+        "format": 1,
+        "content": "<p><strong>Fubuki no Kokyū 「吹雪の呼吸」</strong></p>\n<p><strong>Criadora:</strong> Yeonhwa Jung<br>\n<strong>Origem:</strong> Hanseong, Coreia de Joseon<br>\n<strong>Especialidade:</strong> Velocidade, precisão e controle territorial<br>\n<strong>Recurso Exclusivo:</strong> Cristais de Gelo</p>\n<p>A Respiração da Nevasca foi desenvolvida por Yeonhwa Jung a partir da observação da neve e de seus movimentos.</p>\n<p>Suas técnicas utilizam três princípios: <strong>precisão, velocidade e acúmulo</strong>. O praticante enfraquece progressivamente seus adversários, acumula Cristais de Gelo e combina Formas para executar ataques cada vez mais poderosos.</p>\n<p>As técnicas seguem a estrutura:</p>\n<p><strong>[ Nível de Respiração Requerido ] - [ Efeito Aplicado ] - [ Custo de PDR ]</strong></p>\n<hr>"
+      },
+      "video": {
+        "controls": true,
+        "volume": 0.5
+      },
+      "src": null,
+      "system": {},
+      "sort": 100,
+      "flags": {}
+    },
+    {
+      "_id": "9111108efb760dcf",
+      "_key": "!journal.pages!6662ac9f06905961.9111108efb760dcf",
+      "name": "Regras Especiais da Nevasca",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 2
+      },
+      "image": {},
+      "text": {
+        "format": 1,
+        "content": "<h3>CD da Nevasca</h3>\n<p>Sempre que uma técnica exigir um teste contra a CD da Nevasca, utilize:</p>\n<p><strong>CD = 10 + metade do Nível de Personagem, arredondada para baixo + FDV.</strong></p>\n<h3>Progressão</h3>\n<p><strong>Nível 1 -</strong> Personagem de Nível 1 ou superior.</p>\n<p><strong>Nível 2 -</strong> Personagem de Nível 4 ou superior.</p>\n<p><strong>Nível 3 -</strong> Personagem de Nível 8 ou superior.</p>\n<p><strong>Nível 4 -</strong> Personagem de Nível 12 ou superior.</p>\n<h3>Passiva - Dança das Lâminas de Geada</h3>\n<p><strong>Tipo de Manobra:</strong> Passiva</p>\n<p><strong>Tōtatsu no Hyōjin</strong></p>\n<p>O praticante aplica frio progressivamente aos inimigos. Sua passiva possui três efeitos: Hipotermia, Cristalizar e Crítico Congelante.</p>\n<p><strong>Hipotermia:</strong> Todo ataque bem-sucedido aplica Hipotermia, reduzindo o Deslocamento do alvo em 3m. Cada novo acerto enquanto a condição estiver ativa reduz o Deslocamento em mais 1,5m, até o mínimo de 1,5m.</p>\n<p>No final de cada um de seus turnos, o inimigo poderá realizar um teste de VIT contra a CD da Nevasca para remover a condição. Uma fonte de calor direta também poderá removê-la.</p>\n<p><strong>Cristalizar:</strong> Ao atingir um inimigo que já possuía Hipotermia antes do ataque, o praticante causa <strong>+1d6 + FDV de Dano Congelante</strong>.</p>\n<p><strong>Crítico Congelante:</strong> Os Acertos Críticos da Nevasca substituem a duplicação normal do dano pelos seguintes efeitos:</p>\n<ul>\n<li>Aplicam Restrição de Movimentos ao alvo até o início do próximo turno dele.</li>\n</ul>\n<ul>\n<li>Caso o alvo já possuísse Hipotermia, os dados adicionais de Cristalizar causam seu valor máximo.</li>\n</ul>\n<p>O primeiro ataque contra um inimigo sem Hipotermia não ativa Cristalizar, mesmo que seja crítico.</p>\n<p><strong>Golpes Múltiplos:</strong> Técnicas com rolagens de Acerto independentes podem aplicar Hipotermia, Cristalizar e gerar Cristais a cada golpe bem-sucedido. Essa exceção não se estende automaticamente a outros Efeitos de Contato.</p>\n<p>Danos automáticos de áreas, auras e terrenos não ativam esta passiva, salvo indicação específica.</p>\n<hr>"
+      },
+      "video": {
+        "controls": true,
+        "volume": 0.5
+      },
+      "src": null,
+      "system": {},
+      "sort": 200,
+      "flags": {}
+    },
+    {
+      "_id": "5a06051285800cc3",
+      "_key": "!journal.pages!6662ac9f06905961.5a06051285800cc3",
+      "name": "Sistema de Cristais de Gelo",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 2
+      },
+      "image": {},
+      "text": {
+        "format": 1,
+        "content": "<p><strong>Limite Máximo:</strong> 5 Cristais.</p>\n<p>O praticante recebe 1 Cristal sempre que cumprir uma das seguintes condições:</p>\n<ul>\n<li>Acertar um inimigo que já possuía Hipotermia.</li>\n<li>Realizar uma Esquiva ou Bloqueio bem-sucedido.</li>\n<li>Percorrer pelo menos 4,5m durante seu turno e terminar o movimento fora do alcance corpo a corpo de todos os inimigos.</li>\n</ul>\n<p>Cada ocorrência válida concede 1 Cristal, respeitando o limite máximo.</p>\n<p><strong>Perda de Cristais:</strong></p>\n<ul>\n<li>Receber Dano de Fogo: perde 2 Cristais.</li>\n<li>Ser Agarrado: perde 3 Cristais.</li>\n<li>Receber Atordoamento ou ficar Inconsciente: perde todos os Cristais.</li>\n</ul>\n<h3>Estados da Geada</h3>\n<p>Os benefícios abaixo permanecem ativos enquanto o praticante possuir a quantidade necessária de Cristais.</p>\n<p><strong>2 Cristais - Passo Gélido</strong></p>\n<p>Recebe +1,5m de Deslocamento. Inimigos sob Hipotermia não poderão realizar Ataques de Oportunidade contra sua movimentação.</p>\n<p><strong>4 Cristais - Valsa Cortante</strong></p>\n<p>Uma vez por turno, ao atravessar o espaço de um inimigo durante um movimento permitido, causa automaticamente 1d6 de Dano Congelante.</p>\n<p>Esse dano não ativa Hipotermia, Cristalizar ou geração de Cristais.</p>\n<p><strong>5 Cristais - Olho da Tempestade</strong></p>\n<p>O dano de Cristalizar aumenta para <strong>+2d6 + FDV de Dano Congelante</strong>, substituindo o valor anterior.</p>\n<p>Também permite ativar a Rajada da Nevasca.</p>\n<p>Os benefícios dos estados anteriores continuam ativos enquanto seus requisitos forem atendidos.</p>\n<hr>"
+      },
+      "video": {
+        "controls": true,
+        "volume": 0.5
+      },
+      "src": null,
+      "system": {},
+      "sort": 300,
+      "flags": {}
+    },
+    {
+      "_id": "c3bee3ca34a9eb8e",
+      "_key": "!journal.pages!6662ac9f06905961.c3bee3ca34a9eb8e",
+      "name": "Técnica Suprema - Rajada da Nevasca",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 2
+      },
+      "image": {},
+      "text": {
+        "format": 1,
+        "content": "<p><strong>Estado: Zero Absoluto</strong></p>\n<p><strong>Tipo de Manobra:</strong> Única</p>\n<p><strong>Requisito:</strong> 5 Cristais de Gelo.</p>\n<p><strong>Custo:</strong> Todos os 5 Cristais.</p>\n<p>O praticante libera toda a energia congelante acumulada, entrando em um estado de velocidade extrema até o início de seu próximo turno.</p>\n<p><strong>Barragem Gélida:</strong> Sua próxima Ação de Ataque durante esse período realiza 3 Ataques Padrão, cada um com uma rolagem de Acerto independente.</p>\n<p>Esses golpes substituem os ataques normais daquela Ação de Ataque, não podendo ser combinados com outra Forma para multiplicar ataques.</p>\n<p><strong>Patinação Sônica:</strong> Seu Deslocamento máximo é dobrado. Poderá atravessar espaços ocupados por inimigos sem provocar Ataques de Oportunidade.</p>\n<p><strong>Exaustão:</strong> Recebe imediatamente 1 Ponto de Exaustão.</p>\n<p><strong>Recuperação:</strong> Não poderá gerar Cristais durante seu próximo turno completo, mesmo que cumpra os requisitos normais de geração.</p>\n<hr>"
+      },
+      "video": {
+        "controls": true,
+        "volume": 0.5
+      },
+      "src": null,
+      "system": {},
+      "sort": 400,
+      "flags": {}
+    },
+    {
+      "_id": "66f2a64f7ebf3d03",
+      "_key": "!journal.pages!6662ac9f06905961.66f2a64f7ebf3d03",
+      "name": "1ª Forma - Corte de Vendaval Gelado",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 2
+      },
+      "image": {},
+      "text": {
+        "format": 1,
+        "content": "<h1>Formas da Respiração da Nevasca</h1>\n<p><strong>Ichi no Kata - Hyōfu Giri 「一の型・氷風斬り」</strong></p>\n<p><strong>Tipo de Manobra:</strong> Ataque</p>\n<p>O praticante avança rapidamente e executa um corte horizontal, liberando uma cortina de névoa congelante.</p>\n<p><strong>Nível 1 -</strong> Causa 3d6 de Dano Congelante. <strong>2 PDR.</strong></p>\n<p><strong>Nível 2 -</strong> O dano aumenta para 4d6. <strong>3 PDR.</strong></p>\n<p><strong>Nível 3 -</strong> O dano aumenta para 5d6. <strong>4 PDR.</strong></p>\n<p><strong>Nível 4 -</strong> O dano aumenta para 6d6. <strong>5 PDR.</strong></p>\n<p><strong>Patinação Ofensiva:</strong> Caso tenha percorrido pelo menos 3m antes do ataque, recebe +2 na rolagem de Acerto.</p>\n<p><strong>Nevoeiro:</strong> Caso acerte, aplica Cegueira Parcial durante 1 turno.</p>\n<p>O inimigo afetado recebe -2 em Acerto e Defesa, além de Desvantagem nos testes de SAB relacionados à percepção visual.</p>\n<hr>"
+      },
+      "video": {
+        "controls": true,
+        "volume": 0.5
+      },
+      "src": null,
+      "system": {},
+      "sort": 500,
+      "flags": {}
+    },
+    {
+      "_id": "2d7323b7cf3f3fd5",
+      "_key": "!journal.pages!6662ac9f06905961.2d7323b7cf3f3fd5",
+      "name": "2ª Forma - Roda de Turbilhão Glacial",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 2
+      },
+      "image": {},
+      "text": {
+        "format": 1,
+        "content": "<p><strong>Ni no Kata - Hyōka Rin 「二の型・氷花輪」</strong></p>\n<p><strong>Tipo de Manobra:</strong> Ataque</p>\n<p>O praticante gira sua arma para formar um vórtice defensivo, encerrando o movimento com uma poderosa estocada.</p>\n<p><strong>Nível 1 -</strong> Causa 3d8 de Dano Perfurante. <strong>3 PDR.</strong></p>\n<p><strong>Nível 2 -</strong> O dano aumenta para 4d8. <strong>4 PDR.</strong></p>\n<p><strong>Nível 3 -</strong> O dano aumenta para 5d10. <strong>6 PDR.</strong></p>\n<p><strong>Nível 4 -</strong> O dano aumenta para 6d10. <strong>8 PDR.</strong></p>\n<p><strong>Broca Glacial:</strong> Ignora a Redução de Dano Física do inimigo, mas não impede suas Defesas normais.</p>\n<p><strong>Choque Perfurante:</strong> Caso acerte, o inimigo deverá realizar VIT contra a CD da Nevasca. Em caso de falha, ficará Atordoado durante 1 turno.</p>\n<p><strong>Guarda Frontal:</strong> Recebe +2 em Esquiva ou Bloqueio até o início de seu próximo turno.</p>\n<p>A técnica utiliza uma única rolagem de Acerto.</p>\n<hr>"
+      },
+      "video": {
+        "controls": true,
+        "volume": 0.5
+      },
+      "src": null,
+      "system": {},
+      "sort": 600,
+      "flags": {}
+    },
+    {
+      "_id": "ec8596254d2fa098",
+      "_key": "!journal.pages!6662ac9f06905961.ec8596254d2fa098",
+      "name": "3ª Forma - Barreira da Lua Cheia",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 2
+      },
+      "image": {},
+      "text": {
+        "format": 1,
+        "content": "<p><strong>San no Kata - Getsu Heki 「三の型・月壁」</strong></p>\n<p><strong>Tipo de Manobra:</strong> Reação</p>\n<p>O praticante movimenta sua arma em um arco circular, criando uma barreira congelante para interceptar um ataque.</p>\n<p><strong>Nível 1 -</strong> Recebe +2 em Esquiva ou Bloqueio e Redução de Dano 3. <strong>2 PDR.</strong></p>\n<p><strong>Nível 2 -</strong> Os bônus aumentam para +4 em Defesa e Redução de Dano 5. <strong>3 PDR.</strong></p>\n<p><strong>Nível 3 -</strong> Os bônus aumentam para +6 em Defesa e Redução de Dano 8. <strong>5 PDR.</strong></p>\n<p><strong>Nível 4 -</strong> Os bônus aumentam para +8 em Defesa e Redução de Dano 12. <strong>7 PDR.</strong></p>\n<p>O bônus defensivo se aplica ao ataque anunciado. Caso ainda receba o golpe, a Redução de Dano será aplicada.</p>\n<p><strong>Absorção Gélida:</strong> Caso bloqueie completamente o ataque ou reduza seu dano a zero, poderá recuperar 1 PDR ou receber 1 Cristal.</p>\n<p><strong>Reflexão Lunar:</strong> Após um Bloqueio bem-sucedido, poderá gastar 1 Cristal para realizar imediatamente um Ataque Padrão contra o agressor, com Vantagem.</p>\n<p>Esse contra-ataque integra a mesma Reação.</p>\n<hr>"
+      },
+      "video": {
+        "controls": true,
+        "volume": 0.5
+      },
+      "src": null,
+      "system": {},
+      "sort": 700,
+      "flags": {}
+    },
+    {
+      "_id": "bf347c82b1b037ae",
+      "_key": "!journal.pages!6662ac9f06905961.bf347c82b1b037ae",
+      "name": "4ª Forma - Saque da Nevasca",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 2
+      },
+      "image": {},
+      "text": {
+        "format": 1,
+        "content": "<p><strong>Shi no Kata - Petaru Doriru 「四の型・ペタルドリル」</strong></p>\n<p><strong>Tipo de Manobra:</strong> Completa</p>\n<p>O praticante avança envolto em um vórtice de gelo, atravessando os inimigos em sua trajetória.</p>\n<p><strong>Nível 1 -</strong> Causa 3d8 de dano em uma linha de 4,5m. <strong>4 PDR.</strong></p>\n<p><strong>Nível 2 -</strong> O dano aumenta para 4d8 em uma linha de 6m. <strong>5 PDR.</strong></p>\n<p><strong>Nível 3 -</strong> O dano aumenta para 5d8 em uma linha de 7,5m. <strong>6 PDR.</strong></p>\n<p><strong>Nível 4 -</strong> O dano aumenta para 6d10 em uma linha de 9m. <strong>8 PDR.</strong></p>\n<p>Metade do dano é Perfurante e metade Congelante. Caso o resultado seja ímpar, o ponto excedente será Congelante.</p>\n<p>Realize uma rolagem de Acerto contra cada inimigo presente na trajetória.</p>\n<p><strong>Atravessar:</strong> Poderá atravessar os espaços ocupados pelos inimigos e encerrar o deslocamento na extremidade escolhida.</p>\n<p><strong>Congelamento Flash:</strong> Inimigos atingidos recebem Hipotermia. Aqueles que já possuíam Hipotermia também ativam Cristalizar.</p>\n<p><strong>Super Armadura:</strong> Durante a investida, fica imune aos efeitos de Derrubado e Empurrado.</p>\n<hr>"
+      },
+      "video": {
+        "controls": true,
+        "volume": 0.5
+      },
+      "src": null,
+      "system": {},
+      "sort": 800,
+      "flags": {}
+    },
+    {
+      "_id": "7db0d767d9cba704",
+      "_key": "!journal.pages!6662ac9f06905961.7db0d767d9cba704",
+      "name": "Fluxo - Dezembro",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 2
+      },
+      "image": {},
+      "text": {
+        "format": 1,
+        "content": "<p><strong>Ryūha - Shimotsuki 「流派・霜月」</strong></p>\n<p><strong>Requisito:</strong> Executar imediatamente após a 4ª Forma.</p>\n<p><strong>Custo:</strong> 2 Cristais.</p>\n<p>O praticante transforma o impulso da investida em uma explosão de estilhaços congelantes com raio de 3m, centrada no ponto onde encerrou seu movimento.</p>\n<p><strong>Nível 1 -</strong> Causa 2d6 de Dano Congelante.</p>\n<p><strong>Nível 2 -</strong> O dano aumenta para 3d6.</p>\n<p><strong>Nível 3 -</strong> O dano aumenta para 4d6.</p>\n<p><strong>Nível 4 -</strong> O dano aumenta para 5d6.</p>\n<p>Realize uma rolagem de Acerto contra cada inimigo na área.</p>\n<p><strong>Queda Glacial:</strong> Inimigos atingidos realizam um teste de DEX contra a CD da Nevasca. Em caso de falha, recebem Derrubado.</p>\n<p>O Fluxo poderá ser executado mesmo que a 4ª Forma não tenha acertado nenhum inimigo.</p>\n<hr>"
+      },
+      "video": {
+        "controls": true,
+        "volume": 0.5
+      },
+      "src": null,
+      "system": {},
+      "sort": 900,
+      "flags": {}
+    },
+    {
+      "_id": "61c9d7eceef230bd",
+      "_key": "!journal.pages!6662ac9f06905961.61c9d7eceef230bd",
+      "name": "5ª Forma - Dança da Lua e Gelo",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 2
+      },
+      "image": {},
+      "text": {
+        "format": 1,
+        "content": "<p><strong>Go no Kata - Gekhyō no Mai 「五の型・月氷の舞」</strong></p>\n<p><strong>Tipo de Manobra:</strong> Especial</p>\n<p>O praticante executa três cortes ascendentes consecutivos, envolvendo o adversário em lâminas de gelo.</p>\n<p>Cada golpe utiliza uma rolagem de Acerto independente.</p>\n<p><strong>Nível 1 -</strong> Realiza 3 ataques, causando 1d8 de Dano Congelante por acerto. <strong>4 PDR.</strong></p>\n<p><strong>Nível 2 -</strong> O dano aumenta para 2d6 por acerto. <strong>5 PDR.</strong></p>\n<p><strong>Nível 3 -</strong> O dano aumenta para 2d8 por acerto. <strong>7 PDR.</strong></p>\n<p><strong>Nível 4 -</strong> O dano aumenta para 3d8 por acerto. <strong>9 PDR.</strong></p>\n<p><strong>Cristalização Progressiva:</strong> A Hipotermia aplicada pelo primeiro golpe poderá ativar Cristalizar nos golpes seguintes.</p>\n<p>Cada ataque bem-sucedido verifica separadamente a geração de Cristais.</p>\n<p><strong>Flutuação:</strong> Caso o terceiro golpe ultrapasse a Defesa do inimigo em pelo menos 2 pontos, o alvo será lançado ao ar e receberá Flutuando durante 1 turno.</p>\n<p><strong>Flutuando:</strong> Condição especial equivalente a Atordoamento. O inimigo perde seu turno enquanto permanecer afetado.</p>\n<hr>"
+      },
+      "video": {
+        "controls": true,
+        "volume": 0.5
+      },
+      "src": null,
+      "system": {},
+      "sort": 1000,
+      "flags": {}
+    },
+    {
+      "_id": "84735cf3059a1b33",
+      "_key": "!journal.pages!6662ac9f06905961.84735cf3059a1b33",
+      "name": "Fluxo - Corrida do Luar",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 2
+      },
+      "image": {},
+      "text": {
+        "format": 1,
+        "content": "<p><strong>Ryūha - Gekkō Hashiri 「流派・月光走り」</strong></p>\n<p><strong>Requisito:</strong> Executar imediatamente após a 5ª Forma.</p>\n<p><strong>Custo:</strong> 2 Cristais.</p>\n<p>O praticante aproveita o impulso dos golpes ascendentes para deslizar rapidamente entre os inimigos.</p>\n<p><strong>Patinação Instantânea:</strong> Poderá percorrer imediatamente até 3m sem provocar Ataques de Oportunidade ou consumir sua Ação de Movimento.</p>\n<p><strong>Corte de Passagem:</strong> Cada inimigo cujo espaço for atravessado recebe Dano Congelante automático.</p>\n<p><strong>Nível 1 -</strong> Causa 2d6 de dano.</p>\n<p><strong>Nível 2 -</strong> O dano aumenta para 2d8.</p>\n<p><strong>Nível 3 -</strong> O dano aumenta para 3d8.</p>\n<p><strong>Nível 4 -</strong> O dano aumenta para 4d8.</p>\n<p>Cada inimigo poderá receber esse dano somente uma vez por execução do Fluxo.</p>\n<p>O dano automático não ativa Hipotermia, Cristalizar ou geração de Cristais.</p>\n<hr>"
+      },
+      "video": {
+        "controls": true,
+        "volume": 0.5
+      },
+      "src": null,
+      "system": {},
+      "sort": 1100,
+      "flags": {}
+    },
+    {
+      "_id": "a5a4511f269d42da",
+      "_key": "!journal.pages!6662ac9f06905961.a5a4511f269d42da",
+      "name": "6ª Forma - Labirinto de Gelo",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 2
+      },
+      "image": {},
+      "text": {
+        "format": 1,
+        "content": "<p><strong>Roku no Kata - Hyōketsu Meikyū 「六の型・氷結迷宮」</strong></p>\n<p><strong>Tipo de Manobra:</strong> Movimento + Especial</p>\n<p>O praticante cria um labirinto de gelo em uma área de 6m de raio.</p>\n<p>O Labirinto dura 3 turnos e poderá permanecer fixo no local ou acompanhar o praticante. A escolha é feita na ativação.</p>\n<p><strong>Nível 1 -</strong> Causa 1d6 de Dano Congelante por turno. <strong>7 PDR + 2 Cristais.</strong></p>\n<p><strong>Nível 2 -</strong> O dano aumenta para 1d8. <strong>8 PDR + 2 Cristais.</strong></p>\n<p><strong>Nível 3 -</strong> O dano aumenta para 2d6. <strong>9 PDR + 2 Cristais.</strong></p>\n<p><strong>Nível 4 -</strong> O dano aumenta para 2d8. <strong>10 PDR + 2 Cristais.</strong></p>\n<p><strong>Dano Contínuo:</strong> Inimigos dentro do Labirinto recebem o dano indicado no início de seus turnos.</p>\n<p><strong>Pista de Patinação:</strong> O praticante recebe +3m de Deslocamento enquanto estiver dentro da área.</p>\n<p><strong>Terreno Difícil:</strong> O deslocamento dos inimigos custa o dobro da distância normalmente percorrida.</p>\n<p><strong>Saída do Labirinto:</strong> Ao tentar sair da área, o inimigo deverá realizar DEX contra a CD da Nevasca.</p>\n<p>Em caso de falha, recebe Derrubado e interrompe seu deslocamento.</p>\n<p>O dano automático do Labirinto não ativa Cristalizar nem gera Cristais.</p>\n<hr>"
+      },
+      "video": {
+        "controls": true,
+        "volume": 0.5
+      },
+      "src": null,
+      "system": {},
+      "sort": 1200,
+      "flags": {}
+    },
+    {
+      "_id": "25bc2decdf417834",
+      "_key": "!journal.pages!6662ac9f06905961.25bc2decdf417834",
+      "name": "7ª Forma - Vórtice Absoluto",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 2
+      },
+      "image": {},
+      "text": {
+        "format": 1,
+        "content": "<p><strong>Shichi no Kata - Zettai Uzumaki 「七の型・絶対渦巻き」</strong></p>\n<p><strong>Tipo de Manobra:</strong> Ataque</p>\n<p>O praticante cria um vórtice congelante que atinge e atrai os inimigos em sua direção.</p>\n<p>Realize uma rolagem de Acerto contra cada inimigo no alcance da técnica.</p>\n<p><strong>Nível 1 -</strong> Causa 3d8 de Dano Congelante e poderá puxar os inimigos por até 3m. <strong>4 PDR.</strong></p>\n<p><strong>Nível 2 -</strong> O dano aumenta para 4d8 e o puxão para 4,5m. <strong>5 PDR.</strong></p>\n<p><strong>Nível 3 -</strong> O dano aumenta para 5d8 e o puxão para 6m. <strong>6 PDR.</strong></p>\n<p><strong>Nível 4 -</strong> O dano aumenta para 6d8 e o puxão para 9m. <strong>8 PDR.</strong></p>\n<p><strong>Atração Glacial:</strong> Inimigos atingidos realizam FOR contra a CD da Nevasca.</p>\n<p>Em caso de falha, são puxados até ficarem adjacentes ao praticante ou alcançarem o limite de deslocamento da técnica.</p>\n<p>Em caso de sucesso, recebem o dano, mas resistem ao puxão.</p>\n<p><strong>Colisão:</strong> Caso dois inimigos puxados colidam, ambos recebem 2d6 de Dano de Concussão adicional.</p>\n<hr>"
+      },
+      "video": {
+        "controls": true,
+        "volume": 0.5
+      },
+      "src": null,
+      "system": {},
+      "sort": 1300,
+      "flags": {}
+    },
+    {
+      "_id": "3a3f3e46e3a7f5bf",
+      "_key": "!journal.pages!6662ac9f06905961.3a3f3e46e3a7f5bf",
+      "name": "8ª Forma - Ceifador da Geada",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 2
+      },
+      "image": {},
+      "text": {
+        "format": 1,
+        "content": "<p><strong>Hachi no Kata - Shimo no Karite 「八の型・霜の刈り手」</strong></p>\n<p><strong>Tipo de Manobra:</strong> Completa</p>\n<p><strong>Requisito:</strong> O inimigo deverá possuir Hipotermia ou estar sob Congelamento.</p>\n<p>O praticante concentra toda a energia congelante de sua arma em um golpe vertical devastador.</p>\n<p><strong>Nível 1 -</strong> Causa 4d8 de Dano Congelante. <strong>5 PDR.</strong></p>\n<p><strong>Nível 2 -</strong> O dano aumenta para 5d10. <strong>7 PDR.</strong></p>\n<p><strong>Nível 3 -</strong> O dano aumenta para 7d10. <strong>9 PDR.</strong></p>\n<p><strong>Nível 4 -</strong> O dano aumenta para 9d10. <strong>12 PDR.</strong></p>\n<p><strong>Consumo de Cristais:</strong> Ao declarar a técnica, consome todos os Cristais disponíveis. Cada Cristal acrescenta +1d8 de Dano Congelante, até o máximo de +5d8.</p>\n<p>Os Cristais são consumidos mesmo que o ataque falhe.</p>\n<p><strong>Estilhaçar:</strong> Caso o golpe reduza o inimigo a 0 PDV, todos os outros inimigos a até 1,5m do alvo recebem 3d6 de Dano Congelante.</p>\n<p>A explosão não gera Cristais.</p>\n<hr>"
+      },
+      "video": {
+        "controls": true,
+        "volume": 0.5
+      },
+      "src": null,
+      "system": {},
+      "sort": 1400,
+      "flags": {}
+    },
+    {
+      "_id": "8a5923175e426823",
+      "_key": "!journal.pages!6662ac9f06905961.8a5923175e426823",
+      "name": "9ª Forma - Ilusão de Granizo",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 2
+      },
+      "image": {},
+      "text": {
+        "format": 1,
+        "content": "<p><strong>Ku no Kata - Mizore Ashi 「九の型・霙足」</strong></p>\n<p><strong>Tipo de Manobra:</strong> Reação</p>\n<p>Ao receber um ataque, o praticante utiliza sua velocidade para escapar, deixando uma réplica de gelo em sua posição original.</p>\n<p><strong>Nível 1 -</strong> Recebe +2 em Esquiva. A réplica causa 2d6 de Dano Congelante ao explodir. <strong>2 PDR.</strong></p>\n<p><strong>Nível 2 -</strong> O bônus aumenta para +3 e o dano da réplica para 3d6. <strong>3 PDR.</strong></p>\n<p><strong>Nível 3 -</strong> O bônus aumenta para +6 e o dano da réplica para 4d6. <strong>5 PDR.</strong></p>\n<p><strong>Nível 4 -</strong> O bônus aumenta para +8 e o dano da réplica para 5d6. <strong>7 PDR.</strong></p>\n<p><strong>Estátua de Granizo:</strong> A réplica possui 1 PDV e permanece até ser destruída ou até o início do próximo turno do praticante.</p>\n<p>Caso seja destruída por um ataque, explode contra o atacante e aplica Hipotermia automaticamente.</p>\n<p><strong>Preservação:</strong> Durante o turno em que utilizar esta Forma, receber dano não provocará perda de Cristais.</p>\n<p>Essa proteção não impede perdas provocadas por Atordoamento, Inconsciência ou outras condições independentes do dano recebido.</p>\n<hr>"
+      },
+      "video": {
+        "controls": true,
+        "volume": 0.5
+      },
+      "src": null,
+      "system": {},
+      "sort": 1500,
+      "flags": {}
+    },
+    {
+      "_id": "c2e5fc902217bbe2",
+      "_key": "!journal.pages!6662ac9f06905961.c2e5fc902217bbe2",
+      "name": "10ª Forma - Enterro de Avalanche",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 2
+      },
+      "image": {},
+      "text": {
+        "format": 1,
+        "content": "<p><strong>Jū no Kata - Petaru Bureido 「十の型・ペタルブレイド」</strong></p>\n<p><strong>Tipo de Manobra:</strong> Completa</p>\n<p>O praticante libera uma avalanche congelante em forma de cone, atingindo os inimigos e transformando o solo em uma superfície escorregadia.</p>\n<p><strong>Nível 1 -</strong> Causa 4d6 de Dano Congelante em um cone de 6m. <strong>6 PDR.</strong></p>\n<p><strong>Nível 2 -</strong> O dano aumenta para 5d8 em um cone de 9m. <strong>8 PDR.</strong></p>\n<p><strong>Nível 3 -</strong> O dano aumenta para 6d10 em um cone de 12m. <strong>10 PDR.</strong></p>\n<p><strong>Nível 4 -</strong> O dano aumenta para 7d12 em um cone de 15m. <strong>12 PDR.</strong></p>\n<p>Todos os inimigos na área realizam FOR contra a CD da Nevasca.</p>\n<p><strong>Falha -</strong> Recebem o dano completo e Restrição de Movimentos até o final de seu próximo turno.</p>\n<p><strong>Sucesso -</strong> Recebem metade do dano e Hipotermia.</p>\n<p><strong>Terreno Congelado:</strong> A área atingida transforma-se em Terreno Difícil durante 3 rodadas.</p>\n<p>A técnica não utiliza rolagens de Acerto e, portanto, não produz Críticos Congelantes.</p>\n<hr>"
+      },
+      "video": {
+        "controls": true,
+        "volume": 0.5
+      },
+      "src": null,
+      "system": {},
+      "sort": 1600,
+      "flags": {}
+    },
+    {
+      "_id": "8c518f982b9ce383",
+      "_key": "!journal.pages!6662ac9f06905961.8c518f982b9ce383",
+      "name": "11ª Forma - Coração de Gelo",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 2
+      },
+      "image": {},
+      "text": {
+        "format": 1,
+        "content": "<p><strong>Jū Ichi no Kata - Hyōnagi 「十一の型・氷凪」</strong></p>\n<p><strong>Tipo de Manobra:</strong> Especial</p>\n<p><strong>Requisito:</strong> Possuir pelo menos 3 Cristais.</p>\n<p>O praticante estabiliza a própria respiração, utilizando a energia congelante para recuperar vitalidade e eliminar condições prejudiciais.</p>\n<p><strong>Nível 1 -</strong> Recupera 1d6 + FDV de PDV. <strong>5 PDR + 3 Cristais.</strong></p>\n<p><strong>Nível 2 -</strong> A recuperação aumenta para 2d6 + FDV. <strong>6 PDR + 3 Cristais.</strong></p>\n<p><strong>Nível 3 -</strong> A recuperação aumenta para 3d6 + FDV. <strong>7 PDR + 3 Cristais.</strong></p>\n<p><strong>Nível 4 -</strong> A recuperação aumenta para 4d6 + FDV. <strong>8 PDR + 3 Cristais.</strong></p>\n<p><strong>Imunidade Biológica:</strong> Remove Sangramento, Hemorragia, Envenenamento e Em Chamas.</p>\n<p><strong>Clareza Invernal:</strong> Remove Confuso e Amedrontado.</p>\n<p>A remoção acontece imediatamente após pagar os custos, sem teste adicional.</p>\n<p>A técnica não remove Exaustão, Dano de Ferida ou consequências permanentes.</p>\n<hr>"
+      },
+      "video": {
+        "controls": true,
+        "volume": 0.5
+      },
+      "src": null,
+      "system": {},
+      "sort": 1700,
+      "flags": {}
+    },
+    {
+      "_id": "1610782bd79b8589",
+      "_key": "!journal.pages!6662ac9f06905961.1610782bd79b8589",
+      "name": "12ª Forma - Dente do Dragão",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 2
+      },
+      "image": {},
+      "text": {
+        "format": 1,
+        "content": "<p><strong>Jū Ni no Kata - Ryūtō 「十二の型・龍刀」</strong></p>\n<p><strong>Tipo de Manobra:</strong> Ataque</p>\n<p>O praticante desfere uma estocada extremamente precisa, liberando uma trajetória perfurante que ultrapassa o alcance físico da arma.</p>\n<p><strong>Alcance:</strong> 6m.</p>\n<p><strong>Nível 1 -</strong> Causa 3d8 de Dano Perfurante. <strong>2 PDR.</strong></p>\n<p><strong>Nível 2 -</strong> O dano aumenta para 4d8. <strong>4 PDR.</strong></p>\n<p><strong>Nível 3 -</strong> O dano aumenta para 5d10. <strong>5 PDR.</strong></p>\n<p><strong>Nível 4 -</strong> O dano aumenta para 6d10. <strong>6 PDR.</strong></p>\n<p><strong>Quebra-Guarda:</strong> Recebe Vantagem no Acerto quando o inimigo utilizar Bloqueio.</p>\n<p><strong>Ponto Vital:</strong> Resultados naturais de 18, 19 ou 20 serão considerados Acertos Críticos.</p>\n<p>Esses críticos utilizam Crítico Congelante, substituindo a duplicação normal de dano.</p>\n<p><strong>Silenciamento:</strong> Caso acerte, o inimigo recebe Silenciado durante 1 turno.</p>\n<p>A remoção antecipada de Silenciado segue as regras normais do status, quando aplicáveis.</p>\n<hr>"
+      },
+      "video": {
+        "controls": true,
+        "volume": 0.5
+      },
+      "src": null,
+      "system": {},
+      "sort": 1800,
+      "flags": {}
+    },
+    {
+      "_id": "815e4c9d95ed7d89",
+      "_key": "!journal.pages!6662ac9f06905961.815e4c9d95ed7d89",
+      "name": "13ª Forma - Névoa Espectral",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 2
+      },
+      "image": {},
+      "text": {
+        "format": 1,
+        "content": "<p><strong>Jū San no Kata - Tsuiseki 「十三の型・追跡」</strong></p>\n<p><strong>Tipo de Manobra:</strong> Especial</p>\n<p><strong>Custo de Manutenção:</strong> 2 PDR por turno.</p>\n<p>O praticante utiliza movimentos contínuos e imprevisíveis, dificultando ataques durante seus deslocamentos e fortalecendo golpes realizados após uma aproximação.</p>\n<p><strong>Evasiva:</strong> Recebe +4 em Esquiva ou Bloqueio contra Ataques de Oportunidade.</p>\n<p><strong>Carga Cinética:</strong> Ao terminar um deslocamento adjacente a um inimigo e atacá-lo imediatamente, o primeiro ataque bem-sucedido recebe Dano de Concussão adicional.</p>\n<p><strong>Nível 1 -</strong> Acrescenta 1d6 de dano.</p>\n<p><strong>Nível 2 -</strong> O bônus aumenta para 2d6.</p>\n<p><strong>Nível 3 -</strong> O bônus aumenta para 3d6.</p>\n<p><strong>Nível 4 -</strong> O bônus aumenta para 4d6.</p>\n<p>O dano adicional poderá ser aplicado uma vez por turno.</p>\n<p>Para manter a Forma ativa, deverá utilizar sua Ação Especial e pagar 2 PDR a cada turno.</p>\n<p>A técnica termina quando o praticante deixar de cumprir sua manutenção.</p>\n<hr>"
+      },
+      "video": {
+        "controls": true,
+        "volume": 0.5
+      },
+      "src": null,
+      "system": {},
+      "sort": 1900,
+      "flags": {}
+    },
+    {
+      "_id": "00c0bf5aee10ae49",
+      "_key": "!journal.pages!6662ac9f06905961.00c0bf5aee10ae49",
+      "name": "14ª Forma - Domínio do Zero Absoluto",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 2
+      },
+      "image": {},
+      "text": {
+        "format": 1,
+        "content": "<p><strong>Jū Shi no Kata - Zettai Reikaku 「十四の型・絶対零覚」</strong></p>\n<p><strong>Tipo de Manobra:</strong> Completa</p>\n<p><strong>Requisito:</strong> Possuir 5 Cristais.</p>\n<p><strong>Duração:</strong> 3 turnos.</p>\n<p><strong>Área:</strong> Raio de 9m.</p>\n<p>O praticante transforma o campo de batalha em um território congelado, fortalecendo suas próprias defesas e enfraquecendo os inimigos.</p>\n<p>Os 5 Cristais são necessários para ativar a técnica, mas não são consumidos.</p>\n<p><strong>Nível 1 -</strong> Inimigos na área recebem 1d6 de Dano Congelante por turno. <strong>9 PDR.</strong></p>\n<p><strong>Nível 2 -</strong> O dano aumenta para 2d6. <strong>10 PDR.</strong></p>\n<p><strong>Nível 3 -</strong> O dano aumenta para 3d6. <strong>11 PDR.</strong></p>\n<p><strong>Nível 4 -</strong> O dano aumenta para 4d6. <strong>12 PDR.</strong></p>\n<p><strong>Frio do Domínio:</strong> Inimigos dentro da área recebem o dano indicado no início de seus turnos.</p>\n<p><strong>Frio Penetrante:</strong> Todos os inimigos que iniciarem seus turnos dentro do Domínio recebem Hipotermia automaticamente.</p>\n<p><strong>Orbes Infinitos:</strong> O praticante recebe 1 Cristal no início de cada turno enquanto o Domínio estiver ativo, respeitando o máximo de cinco.</p>\n<p><strong>Armadura de Gelo:</strong> Recebe Redução de Dano igual à sua FDV enquanto o Domínio permanecer ativo.</p>\n<p><strong>Permanência:</strong> O Domínio continua funcionando mesmo que o praticante consuma seus Cristais depois da ativação.</p>\n<p>Caso fique Inconsciente, o Domínio termina imediatamente.</p>\n<p>O dano contínuo da área não ativa Cristalizar nem gera Cristais.</p>\n<hr>"
+      },
+      "video": {
+        "controls": true,
+        "volume": 0.5
+      },
+      "src": null,
+      "system": {},
+      "sort": 2000,
+      "flags": {}
+    },
+    {
+      "_id": "7c00999fb9a6fd3c",
+      "_key": "!journal.pages!6662ac9f06905961.7c00999fb9a6fd3c",
+      "name": "15ª Forma - O Dragão Levanta a Cabeça",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 2
+      },
+      "image": {},
+      "text": {
+        "format": 1,
+        "content": "<p><strong>Jū Go no Kata - Hiryū no Atama 「十五の型・飛龍の頭」</strong></p>\n<p><strong>Tipo de Manobra:</strong> Completa</p>\n<p>A técnica suprema da Respiração da Nevasca.</p>\n<p>O praticante anuncia uma estocada frontal, induzindo o inimigo a escolher sua Defesa. No instante seguinte, altera violentamente a trajetória da arma, transformando a reação do adversário em uma abertura.</p>\n<h3>Primeira Fase - Escolha Defensiva</h3>\n<p>Antes da rolagem de Acerto, o inimigo deverá escolher uma das seguintes respostas:</p>\n<p><strong>Bloqueio -</strong> Prepara sua arma ou escudo para interceptar o ataque.</p>\n<p><strong>Esquiva -</strong> Tenta escapar lateralmente da estocada.</p>\n<p><strong>Nenhuma Defesa -</strong> Decide não realizar uma defesa ativa.</p>\n<p>Após essa declaração, a escolha não poderá ser alterada.</p>\n<h3>Segunda Fase - O Ataque</h3>\n<p><strong>Contra Bloqueio:</strong> Ignora bônus defensivos concedidos especificamente por escudos, armas ou posturas de Bloqueio.</p>\n<p>O inimigo ainda realiza sua rolagem defensiva. Caso seja atingido, deverá realizar FOR contra a CD da Nevasca. Em caso de falha, recebe Derrubado.</p>\n<p><strong>Contra Esquiva:</strong> O praticante recebe +4 no Acerto. Caso atinja o inimigo, causa +1d8 de Dano Congelante adicional.</p>\n<p><strong>Contra Nenhuma Defesa:</strong> O praticante realiza seu Acerto contra CD 10 + DEX do inimigo. Caso acerte, aplica Congelamento Parcial automaticamente, mesmo sem um Acerto Crítico.</p>\n<h3>Dano Base</h3>\n<p><strong>Nível 1 -</strong> Causa 5d8 de Dano Congelante. <strong>10 PDR.</strong></p>\n<p><strong>Nível 2 -</strong> O dano aumenta para 6d10. <strong>11 PDR.</strong></p>\n<p><strong>Nível 3 -</strong> O dano aumenta para 7d10. <strong>12 PDR.</strong></p>\n<p><strong>Nível 4 -</strong> O dano aumenta para 8d10. <strong>13 PDR.</strong></p>\n<h3>Consumo de Cristais</h3>\n<p>Após o inimigo escolher sua Defesa, o praticante poderá consumir até 5 Cristais.</p>\n<p>Cada Cristal consumido acrescenta <strong>+2 de Dano Congelante</strong>, além dos benefícios abaixo.</p>\n<p><strong>1 ou 2 Cristais -</strong> Acrescenta +1d6 de Dano Congelante.</p>\n<p><strong>3 ou 4 Cristais -</strong> Acrescenta +2d6 de Dano Congelante e aplica Hipotermia automaticamente, mesmo que o ataque principal não acerte.</p>\n<p><strong>5 Cristais -</strong> Acrescenta +3d6 de Dano Congelante. Caso o ataque acerte, o inimigo não poderá utilizar Reações até o início de seu próximo turno.</p>\n<p>Os dados adicionais acumulam-se com o bônus fixo de +2 por Cristal consumido.</p>\n<h3>Efeito Supremo - Dragão Acordado</h3>\n<p><strong>Limite:</strong> Uma utilização por combate.</p>\n<p>Caso consuma 5 Cristais e acerte o inimigo com a 15ª Forma, poderá ativar Dragão Acordado.</p>\n<p>O inimigo será lançado ao ar e receberá Flutuando, equivalente a Atordoamento durante 1 turno.</p>\n<p>Em seguida, o praticante poderá executar imediatamente um Fluxo aprendido, Dezembro ou Corrida do Luar, sem gastar Cristais adicionais.</p>\n<p>Dragão Acordado permite ignorar o requisito de executar a 4ª ou a 5ª Forma antes do Fluxo escolhido.</p>\n<p>A 15ª Forma poderá ser utilizada novamente durante o combate, mas Dragão Acordado somente poderá ser ativado uma vez.</p>\n<hr>"
+      },
+      "video": {
+        "controls": true,
+        "volume": 0.5
+      },
+      "src": null,
+      "system": {},
+      "sort": 2100,
+      "flags": {}
+    },
+    {
+      "_id": "f2082d85d53651c9",
+      "_key": "!journal.pages!6662ac9f06905961.f2082d85d53651c9",
+      "name": "Regras Gerais dos Fluxos",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 2
+      },
+      "image": {},
+      "text": {
+        "format": 1,
+        "content": "<p>Os Fluxos são movimentos complementares que continuam imediatamente a execução de uma Forma.</p>\n<p>Não são considerados Formas independentes.</p>\n<p><strong>Ativação:</strong> Devem ser declarados imediatamente após a Forma correspondente, durante o mesmo turno.</p>\n<p><strong>Acerto:</strong> Não exigem que a Forma anterior tenha acertado algum inimigo.</p>\n<p><strong>Ações:</strong> Não consomem uma nova Ação de Ataque, Especial ou Movimento, salvo indicação específica.</p>\n<p><strong>Limite:</strong> Cada execução de uma Forma permite ativar seu Fluxo uma única vez.</p>\n<p><strong>Custo:</strong> Cada Fluxo consome os Cristais indicados em sua descrição.</p>\n<hr>"
+      },
+      "video": {
+        "controls": true,
+        "volume": 0.5
+      },
+      "src": null,
+      "system": {},
+      "sort": 2200,
+      "flags": {}
+    },
+    {
+      "_id": "32211d3e490a7447",
+      "_key": "!journal.pages!6662ac9f06905961.32211d3e490a7447",
+      "name": "Referência Rápida de Condições",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 2
+      },
+      "image": {},
+      "text": {
+        "format": 1,
+        "content": "<p><strong>Hipotermia -</strong> Reduz o Deslocamento do alvo em 3m no primeiro acerto e em mais 1,5m nos seguintes, respeitando o mínimo de 1,5m. Pode ser removida por calor direto ou teste de VIT contra a CD da Nevasca no final do turno.</p>\n<p><strong>Congelamento Parcial -</strong> Equivale à Restrição de Movimentos. Impede deslocamento e Ações de Movimento, mas não bloqueia automaticamente Ataques, Ações Especiais ou Reações.</p>\n<p><strong>Flutuando -</strong> Condição personalizada equivalente a Atordoamento. O personagem perde completamente seu turno durante o efeito.</p>\n<p><strong>Derrubado -</strong> O personagem fica caído, recebendo as penalidades normais do status. Levantar-se custa metade da Ação de Movimento.</p>\n<p><strong>Cegueira Parcial -</strong> Aplica -2 em Acerto e Defesa e Desvantagem nos testes de SAB relacionados à visão.</p>\n<p><strong>Silenciado -</strong> Impede a utilização de técnicas de Respiração e poderes espirituais abrangidos pelo status.</p>\n<hr>"
+      },
+      "video": {
+        "controls": true,
+        "volume": 0.5
+      },
+      "src": null,
+      "system": {},
+      "sort": 2300,
+      "flags": {}
+    },
+    {
+      "_id": "80ddf5fe9423232f",
+      "_key": "!journal.pages!6662ac9f06905961.80ddf5fe9423232f",
+      "name": "Identidade da Respiração",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 2
+      },
+      "image": {},
+      "text": {
+        "format": 1,
+        "content": "<p>A Respiração da Nevasca é um estilo avançado de velocidade, precisão e controle territorial.</p>\n<p>Seu poder aumenta progressivamente conforme o praticante aplica Hipotermia e acumula Cristais de Gelo.</p>\n<p>Os Fluxos permitem encadear técnicas, enquanto o Zero Absoluto utiliza os recursos acumulados para produzir uma ofensiva extrema.</p>\n<p>Sua principal limitação está no consumo de PDR, no risco de Exaustão e na necessidade de administrar cuidadosamente os Cristais.</p>"
+      },
+      "video": {
+        "controls": true,
+        "volume": 0.5
+      },
+      "src": null,
+      "system": {},
+      "sort": 2400,
+      "flags": {}
+    }
+  ],
+  "folder": null,
+  "sort": 1200,
+  "flags": {}
+}

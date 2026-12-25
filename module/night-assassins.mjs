@@ -3,6 +3,7 @@ import { OniData } from './data/oni.mjs';
 import { SlayerSheet } from './sheets/slayer-sheet.mjs';
 import { OniSheet } from './sheets/oni-sheet.mjs';
 import { GearData, WeaponData } from './data/items.mjs';
+import { formsDataModels } from './data/forms.mjs';
 import { NasItemSheet } from './sheets/item-sheet.mjs';
 import { SYSTEM_ID } from './apps/rolls.mjs';
 import { installErrorLog } from './apps/error-log.mjs';
@@ -11,6 +12,7 @@ import { registerCombatAutomation } from './apps/combat-actions.mjs';
 import { registerJournalHud } from './apps/journal-hud.mjs';
 import { STATUSES } from './core/statuses.mjs';
 import { INITIATIVE_FORMULA } from './core/combat.mjs';
+import { weaponCreateSource } from './core/weapons.mjs';
 /** World settings (GM-only): which creation steps players may choose instead of rolling. */
 const GM_PERMISSIONS = Object.freeze({
     allowChooseOrigin: {
@@ -32,6 +34,7 @@ Hooks.once('init', () => {
     CONFIG.Actor.dataModels.oni = OniData;
     CONFIG.Item.dataModels.weapon = WeaponData;
     CONFIG.Item.dataModels.gear = GearData;
+    Object.assign(CONFIG.Item.dataModels, formsDataModels(foundry.data.fields, foundry.abstract.TypeDataModel));
     // Night Assassins conditions (Tipos de Status) replace the core list; they appear on the token HUD too.
     CONFIG.statusEffects = STATUSES.map(({ id, name, img }) => ({
         id,
@@ -77,7 +80,7 @@ Hooks.once('init', () => {
         game.system.id,
         NasItemSheet,
         {
-            types: ['weapon', 'gear'],
+            types: ['weapon', 'gear', 'form', 'breathing-passive', 'form-combo'],
             makeDefault: true,
             label: 'Night Assassins | Item',
         }
@@ -98,3 +101,8 @@ Hooks.on('preCreateActor', guard((actor, data) => {
         });
     }
 }, { app: 'hook:preCreateActor' }));
+// Weapon created on a Slayer with no explicit proficiency (catalog add, compendium drop) starts not proficient.
+Hooks.on('preCreateItem', guard((item) => {
+    const patch = weaponCreateSource(item.type, item.parent?.type, item.system);
+    if (patch) item.updateSource(patch);
+}, { app: 'hook:preCreateItem' }));

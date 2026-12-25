@@ -274,13 +274,18 @@ export const formRecord = (kind, record) => (kind === 'missions'
     ? { ...record, rewardText: record.reward?.text ?? '' }
     : record);
 
-/** Edit form of one record, for DialogV2 content. `choices[name]` replaces the options of a select. */
+/**
+ * Edit form of one record, for DialogV2 content. `choices[name]` replaces the options of a select.
+ * O primeiro campo leva `autofocus`: sem ele o DialogV2 foca o botão Salvar, o que se digita logo ao abrir
+ * não entra em campo nenhum e Enter/Espaço salva o formulário vazio.
+ */
 export const formHtml = (kind, record, choices = {}) => FIELDS[kind]
-    .map(([name, label, type, options]) => {
+    .map(([name, label, type, options], index) => {
         const picked = choices[name] ?? (type === 'select' ? options : undefined);
-        const control_ = picked
+        let control_ = picked
             ? control(name, 'select', record[name], picked)
             : control(name, type === 'ref' ? 'text' : type, record[name]);
+        if (index === 0) control_ = control_.replace(/^<(input|textarea|select) /, '<$1 autofocus ');
         return `<div class="form-group"><label>${escapeHtml(label)}</label><div class="form-fields">${control_}</div></div>`;
     })
     .join('');
@@ -342,6 +347,39 @@ export function deleteFactionPlan(factions, bestiary, id) {
         bestiary: bestiary.map((b) => (b.factionId === id ? { ...b, factionId: '' } : b)),
         moved
     };
+}
+
+/**
+ * Põe um Actor numa facção (id vazio = Sem facção). Se já existe dossiê ligado a esse Actor, ele só muda de
+ * facção (nunca duplica). Senão nasce um dossiê com nome, retrato e ficha do Actor, oculto dos jogadores como
+ * todo dossiê novo. Devolve a lista nova, o id do dossiê e se foi criado. UUID inválido: lista igual e id null.
+ */
+export function addActorToFaction(bestiary, factionId, actor, newId) {
+    const uuid = safeUuid(actor?.uuid);
+    if (!uuid) return { bestiary, id: null, created: false };
+    const faction = text(factionId);
+    const existing = bestiary.find((b) => b.actorUuid === uuid);
+    if (existing) {
+        return {
+            bestiary: bestiary.map((b) => (b.id === existing.id ? newRecord('bestiary', b.id, { ...b, factionId: faction }) : b)),
+            id: existing.id,
+            created: false
+        };
+    }
+    const record = newRecord('bestiary', newId, {
+        title: clip(actor.name, 120) || 'Sem nome', image: actor.img, actorUuid: uuid, factionId: faction,
+        status: 'desconhecido', visible: false
+    });
+    return { bestiary: [...bestiary, record], id: record.id, created: true };
+}
+
+/** Tira o dossiê da facção: volta para Sem facção. O dossiê e a ficha ligada continuam. */
+export const removeFromFaction = (bestiary, id) => bestiary.map((b) => (b.id === id ? { ...b, factionId: '' } : b));
+
+/** Rascunho da anotação aberta por cima do que está gravado: um re-render não apaga o que ainda não foi salvo. */
+export function withNoteDraft(notes, draft) {
+    if (!draft?.id || !Array.isArray(notes)) return notes;
+    return notes.map((note) => (note?.id === draft.id ? { ...note, title: text(draft.title), text: text(draft.text) } : note));
 }
 
 /** Fechamento: formulário e leitura do que foi preenchido. Ids e rótulos são escapados. */
@@ -596,7 +634,6 @@ export function buildContext(data = {}, state = {}, { isGM = false, userName = '
         { key: 'Esc', label: 'Fechar o diário' }
     ];
     if (isGM) shortcuts.push({ key: 'Alt + clique', label: 'Marcar um ponto no mapa' });
-
     return {
         isGM,
         userName,

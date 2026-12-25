@@ -3,7 +3,7 @@
     "type": "system",
     "title": "Night Assassins",
     "description": "Sistema nativo de Night Assassins para Foundry VTT v14: ficha Slayer, criação e progressão, Respirações, armas, inventário e combate automatizado. Em desenvolvimento.",
-    "version": "0.1.0",
+    "version": "0.2.0",
     "media": [
         {
             "type": "setup",
@@ -40,13 +40,48 @@
             "system": "night-assassins",
             "path": "packs/macros-sistema",
             "ownership": { "PLAYER": "NONE", "ASSISTANT": "OWNER" }
+        },
+        {
+            "name": "formas",
+            "label": "Formas — Night Assassin's",
+            "type": "Item",
+            "system": "night-assassins",
+            "path": "packs/formas",
+            "ownership": { "PLAYER": "OBSERVER", "TRUSTED": "OBSERVER", "ASSISTANT": "OWNER" }
+        },
+        {
+            "name": "livro-base",
+            "label": "Livro Base — Night Assassin's",
+            "type": "JournalEntry",
+            "system": "night-assassins",
+            "path": "packs/livro-base",
+            "ownership": { "PLAYER": "OBSERVER", "TRUSTED": "OBSERVER", "ASSISTANT": "OWNER" }
+        },
+        {
+            "name": "livro-respiracoes",
+            "label": "Livro das Respirações",
+            "type": "JournalEntry",
+            "system": "night-assassins",
+            "path": "packs/livro-respiracoes",
+            "ownership": { "PLAYER": "OBSERVER", "TRUSTED": "OBSERVER", "ASSISTANT": "OWNER" }
+        },
+        {
+            "name": "livro-mestre",
+            "label": "Livro do Mestre",
+            "type": "JournalEntry",
+            "system": "night-assassins",
+            "path": "packs/livro-mestre",
+            "ownership": { "PLAYER": "NONE", "ASSISTANT": "OWNER" }
         }
     ],
     "documentTypes": {
         "Actor": { "slayer": {}, "oni": {} },
         "Item": {
             "weapon": { "htmlFields": ["description"] },
-            "gear": { "htmlFields": ["description"] }
+            "gear": { "htmlFields": ["description"] },
+            "form": { "htmlFields": [] },
+            "breathing-passive": { "htmlFields": [] },
+            "form-combo": { "htmlFields": [] }
         }
     },
     "socket": true,

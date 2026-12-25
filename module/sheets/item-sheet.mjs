@@ -1,6 +1,8 @@
 /** Item sheet for `weapon` and `gear` (ItemSheetV2). Rules stay in module/core; this only edits fields. */
 import { GEAR_CATEGORIES, RARITIES } from '../data/items.mjs';
-import { profileLabel } from '../core/weapons.mjs';
+import { proficientByLegacyName, profileLabel, weaponProficient } from '../core/weapons.mjs';
+import { guardActions } from '../apps/error-log.mjs';
+import { FORM_ITEM_LABELS } from '../core/forms-item.mjs';
 const { HandlebarsApplicationMixin } = foundry.applications.api;
 const { ItemSheetV2 } = foundry.applications.sheets;
 const ATTR = {
@@ -15,6 +17,12 @@ const ATTR = {
 export class NasItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
     static DEFAULT_OPTIONS = {
         classes: ['nas-sheet', 'nas-item-sheet'],
+        actions: guardActions(
+            {
+                toggleProficient: this._onToggleProficient,
+            },
+            'NasItemSheet'
+        ),
         position: {
             width: 560,
             height: 640,
@@ -38,13 +46,21 @@ export class NasItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
         const item = this.document;
         const sys = item.system;
         const level = item.actor?.system?.level ?? 1;
+        // Proficiency is asked only for weapons of a Slayer; the lock shows when the legacy name already grants it.
+        const onSlayer = item.type === 'weapon' && item.actor?.type === 'slayer';
         return {
             ...context,
             item,
             system: sys,
             editable: this.isEditable,
             isWeapon: item.type === 'weapon',
+            isForm: item.type === 'form',
+            isFormData: FORM_ITEM_LABELS[item.type] !== undefined,
+            formTypeLabel: FORM_ITEM_LABELS[item.type] ?? '',
             isSpecial: item.type === 'weapon' && sys.category === 'especial',
+            showProficiency: onSlayer,
+            proficient: onSlayer && weaponProficient(item.actor.system, item),
+            proficientLocked: onSlayer && proficientByLegacyName(item.actor.system, item),
             categories: Object.entries(GEAR_CATEGORIES).map(([id, c]) => ({
                 id,
                 label: c.label,
@@ -76,5 +92,15 @@ export class NasItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
                 }
             ),
         };
+    }
+    /** Button, not a form field: the sheet submits on change and would write the absent flag as false. */
+    static async _onToggleProficient() {
+        const item = this.document;
+        const actor = item.actor;
+        if (!this.isEditable || item.type !== 'weapon' || actor?.type !== 'slayer') return;
+        if (proficientByLegacyName(actor.system, item)) return;
+        await item.update({
+            'system.proficient': !weaponProficient(actor.system, item),
+        });
     }
 }

@@ -1,0 +1,424 @@
+{
+  "_id": "ecb843ee9c5a8864",
+  "_key": "!journal!ecb843ee9c5a8864",
+  "name": "Respiração da Ameixeira",
+  "pages": [
+    {
+      "_id": "f67f445d57ae7552",
+      "_key": "!journal.pages!ecb843ee9c5a8864.f67f445d57ae7552",
+      "name": "Respiração da Ameixeira",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 1
+      },
+      "image": {},
+      "text": {
+        "format": 1,
+        "content": "<p><strong>Maehwa no Kokkyū</strong></p>\n<p>A Respiração da Ameixeira é especializada em resistência, proteção de aliados e controle territorial. Seu praticante acumula Raízes ao defender uma posição, fortalecendo suas técnicas e dificultando o avanço inimigo.</p>\n<p>As técnicas seguem a estrutura:</p>\n<p><strong>[ Nível de Respiração Requerido ] - [ Efeito Aplicado ] - [ Custo de PDR ]</strong></p>\n<hr>"
+      },
+      "video": {
+        "controls": true,
+        "volume": 0.5
+      },
+      "src": null,
+      "system": {},
+      "sort": 100,
+      "flags": {}
+    },
+    {
+      "_id": "fd633e0065ba809f",
+      "_key": "!journal.pages!ecb843ee9c5a8864.fd633e0065ba809f",
+      "name": "Passiva Especial - Raízes da Resiliência",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 2
+      },
+      "image": {},
+      "text": {
+        "format": 1,
+        "content": "<p><strong>Tipo de Manobra:</strong> Passiva</p>\n<p>O praticante acumula Raízes durante o combate, fortalecendo suas defesas e habilidades.</p>\n<p>Começa cada combate com <strong>0 Raízes</strong>, podendo acumular até <strong>5</strong>.</p>\n<p><strong>Acúmulo:</strong> Poderá receber até 2 Raízes por ciclo, contado do início de seu turno até o início do próximo:</p>\n<ul>\n<li><strong>Postura Firme:</strong> +1 Raiz ao terminar o turno sem se deslocar voluntariamente mais de 1,5m, desde que participe ativamente do combate.</li>\n</ul>\n<ul>\n<li><strong>Proteção Efetiva:</strong> +1 Raiz ao impedir ou reduzir o dano que um aliado receberia.</li>\n</ul>\n<ul>\n<li><strong>Domínio de Campo:</strong> +1 Raiz ao reduzir o deslocamento, derrubar ou restringir um inimigo. Zonas persistentes contam somente na primeira aplicação efetiva por ativação.</li>\n</ul>\n<p>Proteção Efetiva e Domínio de Campo compartilham o limite de <strong>1 Raiz por ciclo</strong>. A outra Raiz poderá vir de Postura Firme.</p>\n<p><strong>Perda de Raízes:</strong></p>\n<ul>\n<li>Deslocar-se voluntariamente mais de 1,5m: perde 2 Raízes, uma vez por turno.</li>\n</ul>\n<ul>\n<li>Ser empurrado ou derrubado: perde 1 Raiz por evento, até 2 por ciclo. Um mesmo golpe que empurre e derrube provoca apenas uma perda.</li>\n</ul>\n<ul>\n<li>Ficar Inconsciente: perde todas as Raízes.</li>\n</ul>\n<ul>\n<li>Encerrar o combate: todas as Raízes desaparecem.</li>\n</ul>\n<p>Deslocamentos forçados não impedem o ganho de Postura Firme. Quando houver ganhos e perdas simultâneos, resolva o evento inteiro antes de verificar os estágios.</p>\n<p>Os estágios são cumulativos e estão disponíveis desde o Nível 1 de Respiração.</p>\n<hr>"
+      },
+      "video": {
+        "controls": true,
+        "volume": 0.5
+      },
+      "src": null,
+      "system": {},
+      "sort": 200,
+      "flags": {}
+    },
+    {
+      "_id": "725dfcfe1fc7fe75",
+      "_key": "!journal.pages!ecb843ee9c5a8864.725dfcfe1fc7fe75",
+      "name": "Passiva Especial - Solo Sagrado",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 2
+      },
+      "image": {},
+      "text": {
+        "format": 1,
+        "content": "<p><strong>Tipo de Manobra:</strong> Passiva</p>\n<p>Ao terminar seu turno sem utilizar a Ação de Movimento, o praticante recebe um bônus em Esquiva ou Bloqueio até o início de seu próximo turno.</p>\n<p><strong>Nível 1 -</strong> +1 em Esquiva ou Bloqueio.</p>\n<p><strong>Nível 2 -</strong> +2 em Esquiva ou Bloqueio.</p>\n<p><strong>Nível 3 -</strong> +2 em Esquiva ou Bloqueio.</p>\n<p><strong>Nível 4 -</strong> +3 em Esquiva ou Bloqueio.</p>\n<p>Não consome PDR. Deslocamentos forçados não cancelam o benefício. Defender a si mesmo com esse bônus não gera Raízes por Proteção Efetiva.</p>\n<hr>"
+      },
+      "video": {
+        "controls": true,
+        "volume": 0.5
+      },
+      "src": null,
+      "system": {},
+      "sort": 300,
+      "flags": {}
+    },
+    {
+      "_id": "8f39cd9518217bc5",
+      "_key": "!journal.pages!ecb843ee9c5a8864.8f39cd9518217bc5",
+      "name": "Passiva Especial - Interposição",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 2
+      },
+      "image": {},
+      "text": {
+        "format": 1,
+        "content": "<p><strong>Tipo de Manobra:</strong> Passiva</p>\n<p>Ao posicionar-se diretamente entre um inimigo e um aliado, o praticante poderá utilizar seu corpo como cobertura contra ataques diretos cuja trajetória atravesse sua posição.</p>\n<p>A cobertura segue as regras de cenário do Mestre, sem conceder bônus numérico próprio.</p>\n<p>Caso impeça efetivamente o dano contra o aliado, poderá gerar 1 Raiz por Proteção Efetiva.</p>\n<hr>"
+      },
+      "video": {
+        "controls": true,
+        "volume": 0.5
+      },
+      "src": null,
+      "system": {},
+      "sort": 400,
+      "flags": {}
+    },
+    {
+      "_id": "469f513c54d28732",
+      "_key": "!journal.pages!ecb843ee9c5a8864.469f513c54d28732",
+      "name": "Estágios das Raízes da Resiliência",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 2
+      },
+      "image": {},
+      "text": {
+        "format": 1,
+        "content": "<h3>2 Raízes - Enraizamento</h3>\n<p><strong>Estabilidade:</strong> Recebe Vantagem nos testes de FOR para resistir a deslocamentos forçados.</p>\n<p><strong>Sombra Protetora:</strong> Aliados adjacentes recebem +1 em Esquiva ou Bloqueio.</p>\n<p>Bônus de Sombra Protetora de diferentes praticantes não se acumulam. Entretanto, se duas Ameixeiras protegerem efetivamente o mesmo aliado, ambas poderão gerar uma Raiz, respeitando seus limites individuais.</p>\n<p>Os benefícios permanecem enquanto possuir pelo menos 2 Raízes.</p>\n<h3>4 Raízes - Casca Espiritual</h3>\n<p><strong>Absorção:</strong> Recebe Redução de Dano 2 contra danos Cortantes, Perfurantes e de Concussão.</p>\n<p>A redução é aplicada por acerto e, quando combinada com Resistência, ocorre antes da redução percentual.</p>\n<p><strong>Compartilhar Vigor</strong></p>\n<p><strong>Tipo de Manobra:</strong> Especial</p>\n<p>Gasta 1 Raiz para recuperar <strong>1d4 + FDV de PDV</strong> de um aliado adjacente.</p>\n<h3>5 Raízes - Florescer Invernal</h3>\n<p><strong>Jardim do Inverno</strong></p>\n<p><strong>Tipo de Manobra:</strong> Especial</p>\n<p>Cria uma área de raízes espirituais em um raio de 3m, centrada no praticante.</p>\n<p>Inimigos dentro dela sofrem <strong>Terreno Difícil</strong>, gastando 2m de Deslocamento para percorrer cada 1m.</p>\n<p>Não consome PDR adicional. O Jardim permanece enquanto o praticante conservar 5 Raízes.</p>\n<p>Caso fique com menos de 5 Raízes após a resolução de qualquer evento, o Jardim desaparece. Recuperar as Raízes exige uma nova Ação Especial para reativá-lo.</p>\n<p><strong>Sacrifício Supremo:</strong> Possuir 5 Raízes também permite utilizar a 12ª Forma, desde que o praticante possua Nível 4 de Respiração.</p>\n<hr>"
+      },
+      "video": {
+        "controls": true,
+        "volume": 0.5
+      },
+      "src": null,
+      "system": {},
+      "sort": 500,
+      "flags": {}
+    },
+    {
+      "_id": "8c36805619abda5f",
+      "_key": "!journal.pages!ecb843ee9c5a8864.8c36805619abda5f",
+      "name": "1º Estilo - Dança da Ameixeira de Somei",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 2
+      },
+      "image": {},
+      "text": {
+        "format": 1,
+        "content": "<h1>Técnicas da Respiração da Ameixeira</h1>\n<p><strong>Ichi no Kata - Somei no Mai</strong></p>\n<p><strong>Tipo de Manobra:</strong> Reação</p>\n<p>O praticante intercepta um ataque contra um aliado adjacente, utilizando movimentos precisos para fortalecer sua Defesa.</p>\n<p>A técnica deve ser declarada antes da rolagem defensiva do aliado.</p>\n<p><strong>Nível 1 -</strong> Concede +2 em Esquiva ou Bloqueio contra o ataque anunciado. <strong>2 PDR.</strong></p>\n<p><strong>Nível 2 -</strong> O bônus aumenta para +3. <strong>2 PDR.</strong></p>\n<p><strong>Nível 3 -</strong> O bônus aumenta para +4. <strong>3 PDR.</strong></p>\n<p><strong>Nível 4 -</strong> O bônus aumenta para +5. <strong>3 PDR.</strong></p>\n<p>Caso a proteção impeça um ataque que acertaria o aliado, ele receberá +2 em sua próxima rolagem de Acerto até o final de seu próximo turno.</p>\n<p>Uma proteção efetiva também poderá gerar 1 Raiz.</p>\n<hr>"
+      },
+      "video": {
+        "controls": true,
+        "volume": 0.5
+      },
+      "src": null,
+      "system": {},
+      "sort": 600,
+      "flags": {}
+    },
+    {
+      "_id": "a5e200dcc7efa853",
+      "_key": "!journal.pages!ecb843ee9c5a8864.a5e200dcc7efa853",
+      "name": "2º Estilo - Quebra do Caule",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 2
+      },
+      "image": {},
+      "text": {
+        "format": 1,
+        "content": "<p><strong>Ni no Kata - Kuki Kudaki</strong></p>\n<p><strong>Tipo de Manobra:</strong> Ataque</p>\n<p>O praticante golpeia as pernas ou os pontos de apoio do inimigo, prejudicando sua movimentação.</p>\n<p><strong>Nível 1 -</strong> Causa 2d6 de Concussão e reduz o Deslocamento em 1,5m. <strong>2 PDR.</strong></p>\n<p><strong>Nível 2 -</strong> Causa 3d6 de Concussão e reduz o Deslocamento em 3m. <strong>3 PDR.</strong></p>\n<p><strong>Nível 3 -</strong> Causa 4d6 de Concussão e reduz o Deslocamento em 4,5m. <strong>4 PDR.</strong></p>\n<p><strong>Nível 4 -</strong> Causa 5d6 de Concussão e aplica Restrição de Movimentos. <strong>5 PDR.</strong></p>\n<p>Os efeitos de movimentação duram até o final do próximo turno do inimigo.</p>\n<p><strong>Poda:</strong> Caso o alvo já esteja com Deslocamento reduzido por qualquer efeito, o golpe causa +1d4 de Concussão.</p>\n<p>Uma aplicação bem-sucedida de controle poderá gerar 1 Raiz.</p>\n<hr>"
+      },
+      "video": {
+        "controls": true,
+        "volume": 0.5
+      },
+      "src": null,
+      "system": {},
+      "sort": 700,
+      "flags": {}
+    },
+    {
+      "_id": "5ff0231cdba0a787",
+      "_key": "!journal.pages!ecb843ee9c5a8864.5ff0231cdba0a787",
+      "name": "3º Estilo - Redemoinho de Raízes Duplas",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 2
+      },
+      "image": {},
+      "text": {
+        "format": 1,
+        "content": "<p><strong>San no Kata - Futae Ne no Uzumaki</strong></p>\n<p><strong>Tipo de Manobra:</strong> Ataque</p>\n<p>O praticante realiza cortes circulares próximos ao solo, atingindo as pernas dos inimigos em um raio de 3m.</p>\n<p><strong>Nível 1 -</strong> Causa 2d4 de Dano Cortante por inimigo atingido. <strong>3 PDR.</strong></p>\n<p><strong>Nível 2 -</strong> O dano aumenta para 2d6. <strong>4 PDR.</strong></p>\n<p><strong>Nível 3 -</strong> O dano aumenta para 3d6. <strong>5 PDR.</strong></p>\n<p><strong>Nível 4 -</strong> O dano aumenta para 4d6. <strong>6 PDR.</strong></p>\n<p>Realize uma rolagem de Acerto contra cada inimigo na área. Os alvos atingidos deverão realizar um teste de FOR contra a CD da Ameixeira.</p>\n<p>Em caso de falha, ficam <strong>Derrubados</strong>.</p>\n<p>Aliados não são atingidos. Derrubar um inimigo poderá gerar 1 Raiz.</p>\n<hr>"
+      },
+      "video": {
+        "controls": true,
+        "volume": 0.5
+      },
+      "src": null,
+      "system": {},
+      "sort": 800,
+      "flags": {}
+    },
+    {
+      "_id": "597560ec6db6184f",
+      "_key": "!journal.pages!ecb843ee9c5a8864.597560ec6db6184f",
+      "name": "4º Estilo - Salto da Raiz Profunda",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 2
+      },
+      "image": {},
+      "text": {
+        "format": 1,
+        "content": "<p><strong>Shi no Kata - Shin no Ne</strong></p>\n<p><strong>Tipo de Manobra:</strong> Movimento</p>\n<p>O praticante realiza um salto explosivo e, ao aterrissar, provoca um impacto que desestabiliza os inimigos próximos.</p>\n<p><strong>Nível 1 -</strong> Salta até 9m. <strong>2 PDR.</strong></p>\n<p><strong>Nível 2 -</strong> O alcance aumenta para 12m. <strong>3 PDR.</strong></p>\n<p><strong>Nível 3 -</strong> O alcance aumenta para 15m. <strong>4 PDR.</strong></p>\n<p><strong>Nível 4 -</strong> O alcance aumenta para 18m. <strong>5 PDR.</strong></p>\n<p>Todos os inimigos adjacentes ao ponto de pouso recebem Desvantagem em seu próximo ataque até o início do próximo turno do praticante.</p>\n<p>O salto ignora Terreno Difícil e não provoca perda de Raízes por deslocamento voluntário.</p>\n<p>Entretanto, não concede Postura Firme nem permite receber Solo Sagrado nesse turno.</p>\n<hr>"
+      },
+      "video": {
+        "controls": true,
+        "volume": 0.5
+      },
+      "src": null,
+      "system": {},
+      "sort": 900,
+      "flags": {}
+    },
+    {
+      "_id": "2c2cd6703a69508e",
+      "_key": "!journal.pages!ecb843ee9c5a8864.2c2cd6703a69508e",
+      "name": "5º Estilo - Emaranhado de Mil Raízes",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 2
+      },
+      "image": {},
+      "text": {
+        "format": 1,
+        "content": "<p><strong>Go no Kata - Sen no Ne no Motsure</strong></p>\n<p><strong>Tipo de Manobra:</strong> Especial</p>\n<p>O praticante finca sua arma no solo, fazendo raízes espirituais envolverem as pernas dos inimigos.</p>\n<p><strong>Nível 1 -</strong> Afeta um inimigo a até 6m. <strong>2 PDR.</strong></p>\n<p><strong>Nível 2 -</strong> Afeta até dois inimigos a até 6m. <strong>3 PDR.</strong></p>\n<p><strong>Nível 3 -</strong> Afeta até três inimigos a até 6m. <strong>4 PDR.</strong></p>\n<p><strong>Nível 4 -</strong> Afeta todos os inimigos em um raio de 3m. <strong>6 PDR.</strong></p>\n<p>Cada alvo realiza um teste de FOR contra a CD da Ameixeira.</p>\n<p>Em caso de falha, recebe <strong>Restrição de Movimentos</strong> até o início do próximo turno do praticante, permanecendo capaz de realizar ações que não exijam deslocamento.</p>\n<p>Restringir efetivamente um inimigo poderá gerar 1 Raiz.</p>\n<hr>"
+      },
+      "video": {
+        "controls": true,
+        "volume": 0.5
+      },
+      "src": null,
+      "system": {},
+      "sort": 1000,
+      "flags": {}
+    },
+    {
+      "_id": "69bccc5d34bae3bd",
+      "_key": "!journal.pages!ecb843ee9c5a8864.69bccc5d34bae3bd",
+      "name": "6º Estilo - Esmagamento Gêmeo",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 2
+      },
+      "image": {},
+      "text": {
+        "format": 1,
+        "content": "<p><strong>Roku no Kata - Sōgo Assatsu</strong></p>\n<p><strong>Tipo de Manobra:</strong> Ataque</p>\n<p>O praticante executa dois golpes consecutivos contra o mesmo inimigo, utilizando o primeiro para pressionar sua guarda e o segundo para explorar a abertura.</p>\n<p><strong>Nível 1 -</strong> Realiza dois ataques, causando 1d4 de Concussão por acerto. <strong>3 PDR.</strong></p>\n<p><strong>Nível 2 -</strong> O dano aumenta para 1d6 por acerto. <strong>4 PDR.</strong></p>\n<p><strong>Nível 3 -</strong> O dano aumenta para 1d8 por acerto. <strong>5 PDR.</strong></p>\n<p><strong>Nível 4 -</strong> O dano aumenta para 1d10 por acerto. <strong>6 PDR.</strong></p>\n<p>Os ataques exigem rolagens de Acerto independentes.</p>\n<p><strong>Quebra-Guarda:</strong> Caso o inimigo utilize Bloqueio contra o primeiro golpe, o segundo recebe +2 no Acerto contra seu Bloqueio.</p>\n<hr>"
+      },
+      "video": {
+        "controls": true,
+        "volume": 0.5
+      },
+      "src": null,
+      "system": {},
+      "sort": 1100,
+      "flags": {}
+    },
+    {
+      "_id": "edde19c5f652efa7",
+      "_key": "!journal.pages!ecb843ee9c5a8864.edde19c5f652efa7",
+      "name": "7º Estilo - Tempestade de Pétalas Cortantes",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 2
+      },
+      "image": {},
+      "text": {
+        "format": 1,
+        "content": "<p><strong>Shichi no Kata - Hanabira no Arashi</strong></p>\n<p><strong>Tipo de Manobra:</strong> Reação</p>\n<p>O praticante gira sua arma para interceptar um ataque, formando uma tempestade de pétalas cortantes que pode ferir o agressor.</p>\n<p>Deve declarar a técnica antes da resolução da Defesa.</p>\n<p><strong>Nível 1 -</strong> Recebe +2 em Esquiva ou Bloqueio. Se a defesa for bem-sucedida graças ao bônus, causa 1d4 Cortante ao atacante. <strong>3 PDR.</strong></p>\n<p><strong>Nível 2 -</strong> O bônus aumenta para +3 e a retaliação causa 1d6 Cortante. <strong>3 PDR.</strong></p>\n<p><strong>Nível 3 -</strong> O bônus aumenta para +4 e a retaliação causa 1d8 Cortante. <strong>4 PDR.</strong></p>\n<p><strong>Nível 4 -</strong> O bônus aumenta para +5 e a retaliação causa 1d10 Cortante. <strong>5 PDR.</strong></p>\n<p><strong>Retaliação:</strong> O dano somente ocorre quando o bônus desta Forma for necessário para impedir o ataque. Se a defesa já seria bem-sucedida sem ele, não há retaliação.</p>\n<hr>"
+      },
+      "video": {
+        "controls": true,
+        "volume": 0.5
+      },
+      "src": null,
+      "system": {},
+      "sort": 1200,
+      "flags": {}
+    },
+    {
+      "_id": "80f70991663813f5",
+      "_key": "!journal.pages!ecb843ee9c5a8864.80f70991663813f5",
+      "name": "8º Estilo - Perfurador de Solo",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 2
+      },
+      "image": {},
+      "text": {
+        "format": 1,
+        "content": "<p><strong>Hachi no Kata - Tsuchi Ugachi</strong></p>\n<p><strong>Tipo de Manobra:</strong> Ataque</p>\n<p>O praticante realiza uma estocada ascendente, atingindo as aberturas inferiores da defesa inimiga e perfurando armaduras.</p>\n<p><strong>Nível 1 -</strong> Causa 2d8 de Dano Perfurante. <strong>2 PDR.</strong></p>\n<p><strong>Nível 2 -</strong> O dano aumenta para 3d8. <strong>3 PDR.</strong></p>\n<p><strong>Nível 3 -</strong> O dano aumenta para 4d8. <strong>4 PDR.</strong></p>\n<p><strong>Nível 4 -</strong> O dano aumenta para 5d8. <strong>5 PDR.</strong></p>\n<p>O ataque ignora Redução de Dano concedida por armaduras físicas, mas não ignora resistências naturais ou reduções provenientes de técnicas e status.</p>\n<p><strong>Sacrifício das Raízes:</strong> Antes do ataque, poderá gastar 2 Raízes. Caso acerte, o dano será calculado como um Acerto Crítico, sem transformar o resultado natural da rolagem em 20.</p>\n<hr>"
+      },
+      "video": {
+        "controls": true,
+        "volume": 0.5
+      },
+      "src": null,
+      "system": {},
+      "sort": 1300,
+      "flags": {}
+    },
+    {
+      "_id": "610b8b4dfc1c9076",
+      "_key": "!journal.pages!ecb843ee9c5a8864.610b8b4dfc1c9076",
+      "name": "9º Estilo - Colheita de Raízes Vermelhas",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 2
+      },
+      "image": {},
+      "text": {
+        "format": 1,
+        "content": "<p><strong>Ku no Kata - Akai Ne no Shūkaku</strong></p>\n<p><strong>Tipo de Manobra:</strong> Completa</p>\n<p>O praticante libera raízes espirituais que avançam em cone, drenando a vitalidade dos inimigos e restaurando seus aliados.</p>\n<p><strong>Nível 1 -</strong> Causa 3d6 de Dano Necrótico em um cone de 4,5m. <strong>4 PDR.</strong></p>\n<p><strong>Nível 2 -</strong> O dano aumenta para 4d6, mantendo o alcance. <strong>5 PDR.</strong></p>\n<p><strong>Nível 3 -</strong> O dano aumenta para 5d6, em um cone de 6m. <strong>6 PDR.</strong></p>\n<p><strong>Nível 4 -</strong> O dano aumenta para 6d6, mantendo o alcance de 6m. <strong>7 PDR.</strong></p>\n<p>Realize uma rolagem de Acerto contra cada inimigo na área. Aliados não recebem dano.</p>\n<p><strong>Drenagem Vital:</strong> Para cada inimigo atingido, o praticante e os aliados presentes no cone recuperam 2 PDV, uma única vez por alvo.</p>\n<p><strong>Supressão de Cura:</strong> Inimigos atingidos não poderão recuperar PDV até o final de seu próximo turno.</p>\n<hr>"
+      },
+      "video": {
+        "controls": true,
+        "volume": 0.5
+      },
+      "src": null,
+      "system": {},
+      "sort": 1400,
+      "flags": {}
+    },
+    {
+      "_id": "0456e128b56a701c",
+      "_key": "!journal.pages!ecb843ee9c5a8864.0456e128b56a701c",
+      "name": "10º Estilo - Chuva de Néctar Curativo",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 2
+      },
+      "image": {},
+      "text": {
+        "format": 1,
+        "content": "<p><strong>Jū no Kata - Kanro no Ame</strong></p>\n<p><strong>Tipo de Manobra:</strong> Especial</p>\n<p>O praticante envolve um aliado adjacente em uma chuva de energia espiritual, restaurando seus ferimentos.</p>\n<p><strong>Nível 1 -</strong> Recupera 1d6 + SAB de PDV. <strong>3 PDR.</strong></p>\n<p><strong>Nível 2 -</strong> A cura aumenta para 2d6 + SAB. <strong>4 PDR.</strong></p>\n<p><strong>Nível 3 -</strong> A cura aumenta para 3d6 + SAB. <strong>5 PDR.</strong></p>\n<p><strong>Nível 4 -</strong> A cura aumenta para 4d6 + SAB. <strong>6 PDR.</strong></p>\n<p>Além da recuperação, remove uma condição de Sangramento ou Envenenamento tratável por cura comum.</p>\n<p><strong>Néctar Fortalecido:</strong> Poderá gastar 1 Raiz para acrescentar FDV ao valor total da cura.</p>\n<p>A técnica não exige rolagem de Acerto.</p>\n<hr>"
+      },
+      "video": {
+        "controls": true,
+        "volume": 0.5
+      },
+      "src": null,
+      "system": {},
+      "sort": 1500,
+      "flags": {}
+    },
+    {
+      "_id": "5b3ed82d278fd109",
+      "_key": "!journal.pages!ecb843ee9c5a8864.5b3ed82d278fd109",
+      "name": "11º Estilo - Pomar Eterno",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 2
+      },
+      "image": {},
+      "text": {
+        "format": 1,
+        "content": "<p><strong>Jū Ichi no Kata - Eien no Kajuen</strong></p>\n<p><strong>Tipo de Manobra:</strong> Completa</p>\n<p>O praticante expande suas raízes espirituais pelo campo de batalha, criando uma área defensiva que protege aliados e dificulta a movimentação inimiga.</p>\n<p><strong>Duração:</strong> Até 3 rodadas.</p>\n<p><strong>Nível 1 -</strong> Cria um Pomar com raio de 3m. <strong>6 PDR + 1 Raiz.</strong></p>\n<p><strong>Nível 2 -</strong> O raio aumenta para 4,5m. <strong>7 PDR + 1 Raiz.</strong></p>\n<p><strong>Nível 3 -</strong> O raio aumenta para 6m. <strong>8 PDR + 2 Raízes.</strong></p>\n<p><strong>Nível 4 -</strong> O raio aumenta para 9m. <strong>9 PDR + 2 Raízes.</strong></p>\n<p><strong>Santuário:</strong> Aliados dentro do Pomar recebem Redução de Dano 2 contra danos Cortantes, Perfurantes e de Concussão, além de imunidade a Amedrontado.</p>\n<p><strong>Terreno Hostil:</strong> Inimigos dentro da área sofrem Terreno Difícil.</p>\n<p>A técnica termina antecipadamente se o praticante ficar Inconsciente, deslocar-se voluntariamente mais de 1,5m ou sofrer, em um único golpe, dano superior à metade de seu PDV máximo.</p>\n<p>O Pomar acompanha a posição do praticante. Seus efeitos de Terreno Difícil não se multiplicam com os do Jardim do Inverno.</p>\n<hr>"
+      },
+      "video": {
+        "controls": true,
+        "volume": 0.5
+      },
+      "src": null,
+      "system": {},
+      "sort": 1600,
+      "flags": {}
+    },
+    {
+      "_id": "8e6859b9c5fc6c75",
+      "_key": "!journal.pages!ecb843ee9c5a8864.8e6859b9c5fc6c75",
+      "name": "12º Estilo - Colheitora de Raízes Ancestrais",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 2
+      },
+      "image": {},
+      "text": {
+        "format": 1,
+        "content": "<p><strong>Jū Ni no Kata - Kodai Ne no Karite</strong></p>\n<p><strong>Tipo de Manobra:</strong> Completa</p>\n<p><strong>Requisitos:</strong> Nível 4 de Respiração e 5 Raízes acumuladas.</p>\n<p>O praticante libera todas as suas Raízes em uma explosão de energia espiritual, fazendo raízes gigantescas emergirem do solo e esmagarem os inimigos próximos.</p>\n<p><strong>Nível 1 -</strong> Não é possível utilizar esta técnica.</p>\n<p><strong>Nível 2 -</strong> Não é possível utilizar esta técnica.</p>\n<p><strong>Nível 3 -</strong> Não é possível utilizar esta técnica.</p>\n<p><strong>Nível 4 -</strong> Causa 8d10 de Concussão contra todos os inimigos em um raio de 6m. <strong>10 PDR + 5 Raízes.</strong></p>\n<p>Cada inimigo realiza um teste de FOR contra a CD da Ameixeira.</p>\n<p><strong>Falha -</strong> Recebe o dano completo e sofre Paralisia por 1 turno.</p>\n<p><strong>Sucesso -</strong> Recebe metade do dano e sofre Restrição de Movimentos por 1 turno.</p>\n<p><strong>Sacrifício Supremo:</strong> Consome todas as 5 Raízes, encerrando seus benefícios até que sejam novamente acumuladas.</p>\n<p><strong>Rebote:</strong> Após a execução, recebe 1 Ponto de Exaustão.</p>\n<p><strong>Limite:</strong> Uma utilização por combate.</p>\n<hr>"
+      },
+      "video": {
+        "controls": true,
+        "volume": 0.5
+      },
+      "src": null,
+      "system": {},
+      "sort": 1700,
+      "flags": {}
+    },
+    {
+      "_id": "f966ef911fac0af0",
+      "_key": "!journal.pages!ecb843ee9c5a8864.f966ef911fac0af0",
+      "name": "Sinergia Especial - Vínculo das Irmãs",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 2
+      },
+      "image": {},
+      "text": {
+        "format": 1,
+        "content": "<p><strong>Respiração da Ameixeira + Respiração da Nevasca</strong></p>\n<p>Soo-jin e Yeonhwa desenvolveram Respirações complementares: a Ameixeira representa permanência e proteção; a Nevasca, velocidade e movimento.</p>\n<p><strong>Proteção da Tempestade:</strong> Uma vez por combate, quando a praticante da Nevasca utilizar sua Rajada após acumular 5 Cristais, a Ameixeira poderá gastar 1 Raiz e uma Reação.</p>\n<p>A praticante da Nevasca e seus aliados em um raio de 3m recebem Redução de Dano 2 contra danos Cortantes, Perfurantes e de Concussão até o início do próximo turno da Ameixeira.</p>\n<p><strong>Florescimento Compartilhado:</strong> Quando uma técnica da Ameixeira recuperar PDV de uma praticante da Nevasca, acrescentará FDV ao valor da cura.</p>\n<p>Esta sinergia exige a versão personalizada da Nevasca com Cristais e Rajada. Não modifica a Respiração da Neve original do Night Assassin's.</p>"
+      },
+      "video": {
+        "controls": true,
+        "volume": 0.5
+      },
+      "src": null,
+      "system": {},
+      "sort": 1800,
+      "flags": {}
+    }
+  ],
+  "folder": null,
+  "sort": 200,
+  "flags": {}
+}

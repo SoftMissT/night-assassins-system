@@ -371,19 +371,26 @@
               {{#if isGM}}
                 <span class="naj-head-tools">
                   <button type="button" class="naj-add" data-action="factionCreate"><i class="fa-solid fa-flag" aria-hidden="true"></i> Nova facção</button>
+                  <button type="button" class="naj-add" data-action="openActorDirectory" title="Abre a lista de Atores por cima do diário, para arrastar até uma facção"><i class="fa-solid fa-users" aria-hidden="true"></i> Lista de Atores</button>
                   <button type="button" class="naj-add" data-action="create" data-kind="bestiary"><i class="fa-solid fa-plus" aria-hidden="true"></i> Novo dossiê</button>
                 </span>
               {{/if}}
             </header>
             <div class="naj-groups naj-faction-groups">
               {{#each bestiary.groups}}
-                <section class="naj-faction {{#if virtual}}is-virtual{{/if}} {{#unless visible}}is-hidden{{/unless}}" style="--naj-faction:{{#if color}}{{color}}{{else}}#8c7a70{{/if}}" data-faction-id="{{id}}">
+                <section class="naj-faction {{#if virtual}}is-virtual{{/if}} {{#unless visible}}is-hidden{{/unless}}" style="--naj-faction:{{#if color}}{{color}}{{else}}#8c7a70{{/if}}" data-faction-id="{{id}}" {{#if @root.isGM}}data-drop-zone="faction" data-id="{{id}}"{{/if}}>
                   <header class="naj-faction-head">
                     {{#if kanji}}<span class="naj-faction-kanji" aria-hidden="true">{{kanji}}</span>{{/if}}
                     <h3 class="naj-faction-name">{{name}} <span class="naj-count">{{count}}</span></h3>
                     {{#unless visible}}{{#if @root.isGM}}<span class="naj-hidden-tag"><i class="fa-solid fa-eye-slash" aria-hidden="true"></i><span class="naj-sr">Facção oculta</span></span>{{/if}}{{/unless}}
+                    {{#if @root.isGM}}{{#if virtual}}
+                      <span class="naj-faction-tools" role="group" aria-label="Ferramentas de {{name}}">
+                        <button type="button" class="naj-tool naj-tool-icon" data-action="factionAddActor" data-id="" aria-label="Pôr personagem em {{name}}" title="Pôr personagem"><i class="fa-solid fa-user-plus" aria-hidden="true"></i></button>
+                      </span>
+                    {{/if}}{{/if}}
                     {{#unless virtual}}{{#if @root.isGM}}
                       <span class="naj-faction-tools" role="group" aria-label="Ferramentas da facção {{name}}">
+                        <button type="button" class="naj-tool naj-tool-icon" data-action="factionAddActor" data-id="{{id}}" aria-label="Pôr personagem na facção {{name}}" title="Pôr personagem"><i class="fa-solid fa-user-plus" aria-hidden="true"></i></button>
                         <button type="button" class="naj-tool naj-tool-icon" data-action="factionMove" data-id="{{id}}" data-dir="up" aria-label="Subir facção {{name}}" title="Subir"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
                         <button type="button" class="naj-tool naj-tool-icon" data-action="factionMove" data-id="{{id}}" data-dir="down" aria-label="Descer facção {{name}}" title="Descer"><i class="fa-solid fa-arrow-down" aria-hidden="true"></i></button>
                         <button type="button" class="naj-tool naj-tool-icon" data-action="factionToggle" data-id="{{id}}" aria-pressed="{{#if visible}}true{{else}}false{{/if}}" aria-label="Mostrar ou ocultar {{name}}" title="{{#if visible}}Visível aos jogadores{{else}}Oculta dos jogadores{{/if}}"><i class="fa-solid {{#if visible}}fa-eye{{else}}fa-eye-slash{{/if}}" aria-hidden="true"></i></button>
@@ -409,7 +416,7 @@
                       {{/each}}
                     </ul>
                   {{else}}
-                    <p class="naj-side-empty">Nenhum dossiê nesta facção.</p>
+                    <p class="naj-side-empty">Nenhum dossiê nesta facção.{{#if @root.isGM}} Arraste um Ator até aqui ou use <i class="fa-solid fa-user-plus" aria-label="Pôr personagem"></i>.{{/if}}</p>
                   {{/if}}
                 </section>
               {{/each}}
@@ -452,8 +459,11 @@
                     <button type="button" class="naj-add" data-action="linkActor" data-id="{{id}}"><i class="fa-solid fa-link" aria-hidden="true"></i> Escolher ficha</button>
                   {{/if}}
                 </div>
-                {{#if @root.isGM}}{{#if hasActor}}
-                  <div class="naj-gm-bar naj-gm-compact" role="group" aria-label="Ficha ligada"><button type="button" class="naj-tool" data-action="unlinkActor" data-id="{{id}}"><i class="fa-solid fa-link-slash" aria-hidden="true"></i> Desligar ficha</button></div>
+                {{#if @root.isGM}}{{#if (or hasActor factionId)}}
+                  <div class="naj-gm-bar naj-gm-compact" role="group" aria-label="Ficha e facção">
+                    {{#if hasActor}}<button type="button" class="naj-tool" data-action="unlinkActor" data-id="{{id}}"><i class="fa-solid fa-link-slash" aria-hidden="true"></i> Desligar ficha</button>{{/if}}
+                    {{#if factionId}}<button type="button" class="naj-tool" data-action="factionRemoveActor" data-id="{{id}}"><i class="fa-solid fa-user-minus" aria-hidden="true"></i> Tirar da facção</button>{{/if}}
+                  </div>
                 {{/if}}{{/if}}
                 {{> najGmBar kind="bestiary" record=this}}
               {{/with}}
@@ -499,16 +509,18 @@
           <article class="naj-reader" aria-live="polite">
             {{#if notes.selected}}
               {{#with notes.selected}}
-                <div class="naj-sheet naj-note">
+                <div class="naj-sheet naj-note naj-note-editor" data-note-id="{{id}}">
                   <header class="naj-sheet-head">
-                    <p class="naj-sheet-kicker">Anotação pessoal</p>
-                    <h2 class="naj-sheet-title">{{#if title}}{{title}}{{else}}Sem título{{/if}}</h2>
+                    <p class="naj-sheet-kicker">Anotação pessoal · só você vê</p>
+                    <label class="naj-sr" for="naj-note-title">Título da anotação</label>
+                    <input id="naj-note-title" class="naj-note-title" type="text" name="noteTitle" value="{{title}}" placeholder="Sem título" maxlength="120" autocomplete="off">
                     {{#if updated}}<p class="naj-sheet-sub">Atualizada {{timeSince updated}}</p>{{/if}}
                   </header>
-                  <div class="naj-sheet-body">{{> najParagraphs paragraphs=paragraphs fallback=text}}</div>
+                  <label class="naj-sr" for="naj-note-text">Texto da anotação</label>
+                  <textarea id="naj-note-text" class="naj-note-text" name="noteText" placeholder="Escreva aqui. O texto é salvo ao sair do campo, em Salvar ou ao fechar o diário." spellcheck="true">{{text}}</textarea>
                 </div>
                 <div class="naj-gm-bar naj-owner-bar" role="group" aria-label="Anotação">
-                  <button type="button" class="naj-tool" data-action="noteEdit" data-id="{{id}}"><i class="fa-solid fa-pen" aria-hidden="true"></i> Editar</button>
+                  <button type="button" class="naj-tool" data-action="noteSave" data-id="{{id}}"><i class="fa-solid fa-floppy-disk" aria-hidden="true"></i> Salvar</button>
                   <button type="button" class="naj-tool naj-tool-danger" data-action="noteDelete" data-id="{{id}}"><i class="fa-solid fa-trash-can" aria-hidden="true"></i> Apagar</button>
                 </div>
               {{/with}}

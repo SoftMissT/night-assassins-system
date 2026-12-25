@@ -1,0 +1,52 @@
+{
+  "_id": "fcce1b89d2c1b21b",
+  "_key": "!items!fcce1b89d2c1b21b",
+  "name": "Regras Gerais da Respiração do Vento",
+  "type": "breathing-passive",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "breathing": "vento",
+    "order": 3,
+    "name": "Regras Gerais da Respiração do Vento",
+    "nameJp": "",
+    "sheet": "Respiração do Vento.md:542",
+    "kind": "regra",
+    "note": "",
+    "effects": [
+      {
+        "name": "Sangramento",
+        "note": "O Sangramento causa dano no início do turno do inimigo, conforme as regras de Night Assassin's V2.5.1. Quando duas Formas diferentes do Vento aplicarem Sangramento ao mesmo inimigo, seus valores poderão ser somados em uma única condição, renovando sua duração conforme o efeito mais recente. Reaplicar a mesma Forma renova sua duração, mas não acrescenta novamente o dano daquela Forma enquanto sua contribuição já estiver ativa. Quando a condição terminar, os valores acumulados são perdidos. Essa regra permite aprofundar os ferimentos com ataques e contra-ataques diferentes, sem multiplicar Sangramento por cada golpe individual de uma técnica."
+      },
+      {
+        "name": "Corrente do Vendaval",
+        "note": "A Corrente não possui limite máximo de pontos acumulados. Cada execução gera seus pontos conforme os requisitos descritos na passiva. Os bônus de Acerto, Bloqueio, Esquiva e dano exigem o consumo dos pontos correspondentes. Pontos consumidos são retirados da reserva."
+      },
+      {
+        "name": "Furacão Controlado e Descontrolado",
+        "note": "Os dois estados pertencem à Corrente do Vendaval e não constituem passivas adicionais. A alternância ocorre no início do turno, sem custo de ação ou PDR."
+      },
+      {
+        "name": "Fôlego da Tempestade",
+        "note": "A recuperação utiliza dano efetivamente recebido e dano direto causado. Cada parcela de Dano Suportado pode ser utilizada apenas uma vez. A recuperação não remove Exaustão, Sangramento, Dano de Ferida ou outros status negativos."
+      },
+      {
+        "name": "Cicatrizes",
+        "note": "As Cicatrizes são permanentes, adquiridas pela passiva Sangue Especial. Não possuem teto numérico para o dano do 8º e do 9º Estilos. A bonificação de VIT concedida por Sangue Especial continua limitada a +4."
+      },
+      {
+        "name": "Contra-ataques",
+        "note": "Os contra-ataques da 3ª Forma consomem uma Reação. O Contra-ataque Selvagem não depende de Bloqueio, enquanto o Contra-ataque Controlado exige um Bloqueio bem-sucedido."
+      },
+      {
+        "name": "Ações e Custos",
+        "note": "As técnicas utilizam os tipos de ação e custos especificados em suas descrições. Uma Ação de Ataque adicional não deve ser confundida com um Ataque Padrão adicional. Ação Única, Reação e Ação Completa seguem suas regras oficiais, exceto quando uma Forma estabelece explicitamente uma interação especial. Respiração do Vento Reconstrução V2.0 para Night Assassin's V2.5.1."
+      }
+    ],
+    "uncertain": []
+  },
+  "folder": "ca8acdbe6e9ac05c",
+  "sort": 110,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

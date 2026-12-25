@@ -1,0 +1,239 @@
+{
+  "_id": "2ea6f0ecdcee68f5",
+  "_key": "!items!2ea6f0ecdcee68f5",
+  "name": "3º Estilo - Pele de Pedra / Flechas de Pedra",
+  "type": "form",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "breathing": "pedra",
+    "catalogId": "pedra_03",
+    "order": 3,
+    "name": "Pele de Pedra / Flechas de Pedra",
+    "nameJp": "",
+    "sheet": "Respiração da Pedra.md:100",
+    "maneuver": {
+      "label": "Reação",
+      "mode": "one",
+      "keys": [
+        "reação"
+      ]
+    },
+    "requiredBreathingLevel": 1,
+    "levelsShared": false,
+    "note": "San no Kata - Ganku no Hadae / Sutōn'arō Tipo de Manobra: Reação O praticante utiliza movimentos circulares ou vibrações sísmicas para interceptar ataques dirigidos contra si ou contra um aliado a até 3m. Ao ativar a técnica, deverá escolher uma das duas modalidades abaixo.",
+    "levels": [
+      {
+        "level": 1,
+        "gap": "",
+        "pdr": 3,
+        "mechanic": "texto",
+        "damage": "",
+        "damageTypes": [],
+        "test": "",
+        "apply": "",
+        "buff": "",
+        "resource": "",
+        "limits": "",
+        "note": "Nível 1 - Reduz o Acerto de um ataque inimigo em 1 + FOR ou DEX. 3 PDR."
+      },
+      {
+        "level": 2,
+        "gap": "",
+        "pdr": 3,
+        "mechanic": "texto",
+        "damage": "",
+        "damageTypes": [],
+        "test": "",
+        "apply": "",
+        "buff": "",
+        "resource": "",
+        "limits": "",
+        "note": "Nível 2 - A redução aumenta para 2 + FOR ou DEX e poderá afetar até 2 ataques da mesma sequência. 3 PDR."
+      },
+      {
+        "level": 3,
+        "gap": "",
+        "pdr": 3,
+        "mechanic": "texto",
+        "damage": "",
+        "damageTypes": [],
+        "test": "",
+        "apply": "",
+        "buff": "",
+        "resource": "",
+        "limits": "",
+        "note": "Nível 3 - Igual ao nível anterior, afetando até 3 ataques. Também recebe +1 em Bloqueio contra o agressor durante 2 turnos. 3 PDR."
+      },
+      {
+        "level": 4,
+        "gap": "",
+        "pdr": 4,
+        "mechanic": "texto",
+        "damage": "",
+        "damageTypes": [],
+        "test": "",
+        "apply": "",
+        "buff": "",
+        "resource": "",
+        "limits": "",
+        "note": "Nível 4 - Igual ao nível anterior, afetando até 4 ataques. Caso o agressor erre um ataque afetado, poderá realizar imediatamente um Ataque Padrão contra ele. 4 PDR."
+      }
+    ],
+    "variants": [
+      {
+        "label": "Modalidade 1 - Defesa Circular",
+        "maneuver": {
+          "label": "Reação",
+          "mode": "one",
+          "keys": [
+            "reação"
+          ]
+        },
+        "levels": [
+          {
+            "level": 1,
+            "gap": "",
+            "pdr": 3,
+            "mechanic": "texto",
+            "damage": "",
+            "damageTypes": [],
+            "test": "",
+            "apply": "",
+            "buff": "",
+            "resource": "",
+            "limits": "",
+            "note": "Nível 1 - Reduz o Acerto de um ataque inimigo em 1 + FOR ou DEX. 3 PDR."
+          },
+          {
+            "level": 2,
+            "gap": "",
+            "pdr": 3,
+            "mechanic": "texto",
+            "damage": "",
+            "damageTypes": [],
+            "test": "",
+            "apply": "",
+            "buff": "",
+            "resource": "",
+            "limits": "",
+            "note": "Nível 2 - A redução aumenta para 2 + FOR ou DEX e poderá afetar até 2 ataques da mesma sequência. 3 PDR."
+          },
+          {
+            "level": 3,
+            "gap": "",
+            "pdr": 3,
+            "mechanic": "texto",
+            "damage": "",
+            "damageTypes": [],
+            "test": "",
+            "apply": "",
+            "buff": "",
+            "resource": "",
+            "limits": "",
+            "note": "Nível 3 - Igual ao nível anterior, afetando até 3 ataques. Também recebe +1 em Bloqueio contra o agressor durante 2 turnos. 3 PDR."
+          },
+          {
+            "level": 4,
+            "gap": "",
+            "pdr": 4,
+            "mechanic": "texto",
+            "damage": "",
+            "damageTypes": [],
+            "test": "",
+            "apply": "",
+            "buff": "",
+            "resource": "",
+            "limits": "",
+            "note": "Nível 4 - Igual ao nível anterior, afetando até 4 ataques. Caso o agressor erre um ataque afetado, poderá realizar imediatamente um Ataque Padrão contra ele. 4 PDR."
+          }
+        ],
+        "note": "O praticante movimenta sua arma continuamente, desviando os ataques de uma mesma sequência ofensiva. A penalidade é aplicada às rolagens de Acerto inimigas, antes da resolução das Defesas. Execução: O praticante escolhe FOR para interceptações firmes ou DEX para desvios precisos. A técnica protege contra uma única ação ofensiva inimiga, mesmo que ela possua vários golpes. Cada ataque continua sendo resolvido individualmente. O contra-ataque do Nível 4 somente poderá ocorrer uma vez por ativação e exige que o agressor esteja ao alcance da arma."
+      },
+      {
+        "label": "Modalidade 2 - Barreira Sísmica",
+        "maneuver": {
+          "label": "Reação",
+          "mode": "one",
+          "keys": [
+            "reação"
+          ]
+        },
+        "levels": [
+          {
+            "level": 1,
+            "gap": "",
+            "pdr": 3,
+            "mechanic": "texto",
+            "damage": "",
+            "damageTypes": [],
+            "test": "",
+            "apply": "",
+            "buff": "",
+            "resource": "",
+            "limits": "",
+            "note": "Nível 1 - Reduz o dano recebido em 1d6 + FOR. 3 PDR."
+          },
+          {
+            "level": 2,
+            "gap": "",
+            "pdr": 3,
+            "mechanic": "texto",
+            "damage": "",
+            "damageTypes": [],
+            "test": "",
+            "apply": "",
+            "buff": "",
+            "resource": "",
+            "limits": "",
+            "note": "Nível 2 - A redução aumenta para 2d6 + FOR. 3 PDR."
+          },
+          {
+            "level": 3,
+            "gap": "",
+            "pdr": 3,
+            "mechanic": "texto",
+            "damage": "",
+            "damageTypes": [],
+            "test": "",
+            "apply": "",
+            "buff": "",
+            "resource": "",
+            "limits": "",
+            "note": "Nível 3 - A redução aumenta para 3d6 + FOR. 3 PDR."
+          },
+          {
+            "level": 4,
+            "gap": "",
+            "pdr": 4,
+            "mechanic": "texto",
+            "damage": "",
+            "damageTypes": [],
+            "test": "",
+            "apply": "",
+            "buff": "",
+            "resource": "",
+            "limits": "",
+            "note": "Nível 4 - A redução aumenta para 4d6 + FOR. 4 PDR."
+          }
+        ],
+        "note": "O praticante concentra energia no solo, erguendo uma breve barreira ou produzindo uma onda contrária para amortecer um ataque físico. Proteção: A redução se aplica a um único ataque ou efeito que cause Dano Cortante, Perfurante ou de Concussão. Poderá proteger o próprio praticante ou um aliado a até 3m, incluindo contra efeitos físicos em área que não exijam rolagem de Acerto. Limitação: Não reduz Dano Trovejante nem Dano de Impacto que ignore reduções provenientes de barreiras."
+      }
+    ],
+    "effects": [
+      {
+        "name": "Regras de Proteção",
+        "note": "As duas modalidades são alternativas. Uma única ativação não poderá executar ambas. Defesa Circular não concede Reações adicionais. Barreira Sísmica não anula automaticamente o ataque ou suas condições negativas. Caso a 5ª Forma esteja ativa, a redução da Barreira Sísmica será aplicada antes da Resistência de Coração da Montanha."
+      },
+      {
+        "name": "Sinergia - Recuperação de PDR",
+        "note": "Quando a técnica proteger um aliado de uma Respiração compatível, ele poderá realizar um teste de FDV contra CD 16 − CAR do praticante da Pedra. Em caso de sucesso, recupera PDR igual à metade da CAR do praticante, arredondada para cima. Respirações de Sinergia: Metal, Cristal e Madeira."
+      }
+    ],
+    "uncertain": []
+  },
+  "folder": "3f88f30b98888555",
+  "sort": 20,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

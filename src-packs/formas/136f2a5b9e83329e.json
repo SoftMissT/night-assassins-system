@@ -1,0 +1,92 @@
+{
+  "_id": "136f2a5b9e83329e",
+  "_key": "!items!136f2a5b9e83329e",
+  "name": "4º Estilo - Riólito, Subjugação Rápida / Ravina",
+  "type": "form",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "breathing": "pedra",
+    "catalogId": "pedra_04",
+    "order": 4,
+    "name": "Riólito, Subjugação Rápida / Ravina",
+    "nameJp": "",
+    "sheet": "Respiração da Pedra.md:166",
+    "maneuver": {
+      "label": "Ataque + Especial",
+      "mode": "and",
+      "keys": [
+        "ataque",
+        "especial"
+      ]
+    },
+    "requiredBreathingLevel": 3,
+    "levelsShared": false,
+    "note": "Shi no Kata - Ryūmongan, Sokusei / Keikoku Tipo de Manobra: Ataque + Especial O praticante desfere dois golpes esmagadores em rápida sucessão, atacando o inimigo por diferentes ângulos. Cada golpe exige uma rolagem de Acerto independente contra Esquiva ou Bloqueio. Recuperação por Crítico: Caso obtenha pelo menos um Acerto Crítico durante a execução, recupera 2 PDR. A recuperação somente poderá ocorrer uma vez por utilização, mesmo que ambos os ataques sejam críticos. Status de Quebra: Como a técnica utiliza uma Ação de Ataque e uma Ação Especial, poderá gerar até 2 acúmulos de Quebra, desde que ambos os golpes causem Concussão efetiva.",
+    "levels": [
+      {
+        "level": 1,
+        "gap": "intencional",
+        "pdr": null,
+        "mechanic": null,
+        "damage": "",
+        "damageTypes": [],
+        "test": "",
+        "apply": "",
+        "buff": "",
+        "resource": "",
+        "limits": "",
+        "note": "Nível 1 - Não é possível utilizar esta técnica."
+      },
+      {
+        "level": 2,
+        "gap": "intencional",
+        "pdr": null,
+        "mechanic": null,
+        "damage": "",
+        "damageTypes": [],
+        "test": "",
+        "apply": "",
+        "buff": "",
+        "resource": "",
+        "limits": "",
+        "note": "Nível 2 - Não é possível utilizar esta técnica."
+      },
+      {
+        "level": 3,
+        "gap": "",
+        "pdr": 6,
+        "mechanic": "texto",
+        "damage": "",
+        "damageTypes": [],
+        "test": "",
+        "apply": "",
+        "buff": "",
+        "resource": "",
+        "limits": "",
+        "note": "Nível 3 - Realiza 2 ataques, causando 6d6 de Dano de Concussão por acerto. 6 PDR."
+      },
+      {
+        "level": 4,
+        "gap": "",
+        "pdr": 6,
+        "mechanic": "texto",
+        "damage": "",
+        "damageTypes": [],
+        "test": "",
+        "apply": "",
+        "buff": "",
+        "resource": "",
+        "limits": "",
+        "note": "Nível 4 - O dano aumenta para 8d6 de Concussão por acerto. 6 PDR."
+      }
+    ],
+    "variants": [],
+    "effects": [],
+    "uncertain": []
+  },
+  "folder": "3f88f30b98888555",
+  "sort": 30,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

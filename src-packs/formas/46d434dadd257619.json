@@ -1,0 +1,92 @@
+{
+  "_id": "46d434dadd257619",
+  "_key": "!items!46d434dadd257619",
+  "name": "6ª Forma - Labirinto de Gelo",
+  "type": "form",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "breathing": "nevasca",
+    "catalogId": "",
+    "order": 6,
+    "name": "Labirinto de Gelo",
+    "nameJp": "",
+    "sheet": "Respiração da Nevasca.md:321",
+    "maneuver": {
+      "label": "Movimento + Especial",
+      "mode": "and",
+      "keys": [
+        "movimento",
+        "especial"
+      ]
+    },
+    "requiredBreathingLevel": 1,
+    "levelsShared": false,
+    "note": "Roku no Kata - Hyōketsu Meikyū 「六の型・氷結迷宮」 Tipo de Manobra: Movimento + Especial O praticante cria um labirinto de gelo em uma área de 6m de raio. O Labirinto dura 3 turnos e poderá permanecer fixo no local ou acompanhar o praticante. A escolha é feita na ativação. Dano Contínuo: Inimigos dentro do Labirinto recebem o dano indicado no início de seus turnos. Pista de Patinação: O praticante recebe +3m de Deslocamento enquanto estiver dentro da área. Terreno Difícil: O deslocamento dos inimigos custa o dobro da distância normalmente percorrida. Saída do Labirinto: Ao tentar sair da área, o inimigo deverá realizar DEX contra a CD da Nevasca. Em caso de falha, recebe Derrubado e interrompe seu deslocamento. O dano automático do Labirinto não ativa Cristalizar nem gera Cristais.",
+    "levels": [
+      {
+        "level": 1,
+        "gap": "",
+        "pdr": 7,
+        "mechanic": "texto",
+        "damage": "",
+        "damageTypes": [],
+        "test": "",
+        "apply": "",
+        "buff": "",
+        "resource": "",
+        "limits": "",
+        "note": "Nível 1 - Causa 1d6 de Dano Congelante por turno. 7 PDR + 2 Cristais."
+      },
+      {
+        "level": 2,
+        "gap": "",
+        "pdr": 8,
+        "mechanic": "texto",
+        "damage": "",
+        "damageTypes": [],
+        "test": "",
+        "apply": "",
+        "buff": "",
+        "resource": "",
+        "limits": "",
+        "note": "Nível 2 - O dano aumenta para 1d8. 8 PDR + 2 Cristais."
+      },
+      {
+        "level": 3,
+        "gap": "",
+        "pdr": 9,
+        "mechanic": "texto",
+        "damage": "",
+        "damageTypes": [],
+        "test": "",
+        "apply": "",
+        "buff": "",
+        "resource": "",
+        "limits": "",
+        "note": "Nível 3 - O dano aumenta para 2d6. 9 PDR + 2 Cristais."
+      },
+      {
+        "level": 4,
+        "gap": "",
+        "pdr": 10,
+        "mechanic": "texto",
+        "damage": "",
+        "damageTypes": [],
+        "test": "",
+        "apply": "",
+        "buff": "",
+        "resource": "",
+        "limits": "",
+        "note": "Nível 4 - O dano aumenta para 2d8. 10 PDR + 2 Cristais."
+      }
+    ],
+    "variants": [],
+    "effects": [],
+    "uncertain": []
+  },
+  "folder": "9f299ee1578d89dc",
+  "sort": 50,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

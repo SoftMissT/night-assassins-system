@@ -1,0 +1,92 @@
+{
+  "_id": "a5fb2cbf9542dc5c",
+  "_key": "!items!a5fb2cbf9542dc5c",
+  "name": "2º PACTO HEMODIÁLISE",
+  "type": "form",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "breathing": "sangue",
+    "catalogId": "sangue_02",
+    "order": 2,
+    "name": "PACTO HEMODIÁLISE",
+    "nameJp": "",
+    "sheet": "Respiração do Sangue.md:168",
+    "maneuver": {
+      "label": "Ataque ou Única",
+      "mode": "or",
+      "keys": [
+        "ataque",
+        "única"
+      ]
+    },
+    "requiredBreathingLevel": 1,
+    "levelsShared": false,
+    "note": "Dai Ni Kyotei Ketsueki Tōseki Tipo de Manobra: Ataque ou Única, à escolha no momento de usar. A partir do nível 3, também pode ser usada como Reação. Alcance: usuário ou um aliado por toque (1,5 m). Frequência: até uma utilização por rodada, qualquer que seja o tipo de ação escolhido. A pulsação do usuário se alinha com a do paciente. O sangue visível se organiza em finas fitas que envolvem o ferimento, retiram impurezas sobrenaturais e restabelecem a circulação. A técnica cura PDV e remove as condições indicadas para seu nível. Uso como Reação, a partir do nível 3: quando o usuário ou um aliado ao alcance sofrer dano ou receber uma condição que a técnica possa tratar, é possível conjurar Hemodiálise depois de aplicar a ocorrência, gastando a Reação disponível. A cura não impede retroativamente o ataque nem a aplicação de Dano de Ferida. Amplificação opcional: pague 2 PDV para adicionar +1d6 de cura ao alvo. Essa ativação não devolve os PDV sacrificados ao próprio usuário. Limites: não cura Dano Necrótico durante combate; não restaura PDV máximo reduzido por Ferida; não remove Corrupção, maldições permanentes ou morte consumada, salvo regra específica que permita. Caso cure um aliado a 0 PDV, aplique integralmente a regra de Cura em 0 PDV, inclusive +1 Exaustão, Desequilibrado e perda temporária da Reação.",
+    "levels": [
+      {
+        "level": 1,
+        "gap": "",
+        "pdr": 2,
+        "mechanic": "texto",
+        "damage": "",
+        "damageTypes": [],
+        "test": "",
+        "apply": "",
+        "buff": "",
+        "resource": "",
+        "limits": "",
+        "note": "Nível 1 - Recupera 1d6 + VIT de PDV e remove Envenenamento ativo. Custo: 2 PDR"
+      },
+      {
+        "level": 2,
+        "gap": "",
+        "pdr": 2,
+        "mechanic": "texto",
+        "damage": "",
+        "damageTypes": [],
+        "test": "",
+        "apply": "",
+        "buff": "",
+        "resource": "",
+        "limits": "",
+        "note": "Nível 2 - Recupera 1d8 + VIT de PDV e remove Envenenamento e Sangramento ativos. Custo: 2 PDR"
+      },
+      {
+        "level": 3,
+        "gap": "",
+        "pdr": 3,
+        "mechanic": "texto",
+        "damage": "",
+        "damageTypes": [],
+        "test": "",
+        "apply": "",
+        "buff": "",
+        "resource": "",
+        "limits": "",
+        "note": "Nível 3 - Recupera 2d6 + VIT de PDV. Remove Envenenamento e Sangramento ativos, além de 1 efeito negativo removível aplicado por técnica ou Kekkijutsu. Custo: 3 PDR"
+      },
+      {
+        "level": 4,
+        "gap": "",
+        "pdr": 4,
+        "mechanic": "texto",
+        "damage": "",
+        "damageTypes": [],
+        "test": "",
+        "apply": "",
+        "buff": "",
+        "resource": "",
+        "limits": "",
+        "note": "Nível 4 - Recupera 2d8 + VIT de PDV. Remove Envenenamento, Sangramento, 1 efeito negativo removível de técnica ou Kekkijutsu e 1 nível de Exaustão. Não reverte morte já consumada. Custo: 4 PDR"
+      }
+    ],
+    "variants": [],
+    "effects": [],
+    "uncertain": []
+  },
+  "folder": "cb728f733de015f5",
+  "sort": 10,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

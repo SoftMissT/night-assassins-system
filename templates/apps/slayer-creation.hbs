@@ -112,16 +112,13 @@
     {{/if}}
 
     {{#if isStep.[3]}}
-      <h3 class="nas-panel-title"><i class="fa-solid fa-wind" aria-hidden="true"></i> Respiração e arma</h3>
+      <h3 class="nas-panel-title"><i class="fa-solid fa-wind" aria-hidden="true"></i> Respiração</h3>
       <div class="nas-fields">
         <label class="nas-field-wide">Respiração Primária <small>(com aprovação do Mestre)</small>
           <select name="breathing">
             <option value="">Escolher…</option>
             {{#each breathings}}<option value="{{name}}" {{#if selected}}selected{{/if}}>{{name}}{{#if missing}} (Formas pela regra escrita){{/if}}</option>{{/each}}
           </select>
-        </label>
-        <label class="nas-field-wide">Arma proficiente
-          <input name="weapon" value="{{s.weapon}}" placeholder="Katana">
         </label>
         {{#if earlyClasses}}
           <label class="nas-field-wide">Classe no nível 1 <small>(exceção de mesa autorizada pelo Mestre)</small>
@@ -142,7 +139,6 @@
         <div><dt>Origem</dt><dd>{{origin.name}} ({{lookup methodText s.originMethod}})</dd></div>
         <div><dt>Habilidade Especial</dt><dd>{{gift.name}} ({{lookup methodText s.giftMethod}})</dd></div>
         <div><dt>Respiração</dt><dd>{{s.breathing}}</dd></div>
-        <div><dt>Arma proficiente</dt><dd>{{#if s.weapon}}{{s.weapon}}{{else}}—{{/if}}</dd></div>
         {{#if preview}}<div><dt>Nível 1</dt><dd>PDV {{preview.pdv}} · PDR {{preview.pdr}} · Fôlego {{preview.folego}}</dd></div>{{/if}}
       </dl>
     {{/if}}

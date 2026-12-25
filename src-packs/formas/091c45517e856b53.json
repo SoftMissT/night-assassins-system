@@ -1,0 +1,114 @@
+{
+  "_id": "091c45517e856b53",
+  "_key": "!items!091c45517e856b53",
+  "name": "9º Estilo - Rengoku",
+  "type": "form",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "breathing": "chamas",
+    "catalogId": "chamas_09",
+    "order": 9,
+    "name": "Rengoku",
+    "nameJp": "",
+    "sheet": "Respiração da Chamas.md:274",
+    "maneuver": {
+      "label": "Completa",
+      "mode": "one",
+      "keys": [
+        "completa"
+      ]
+    },
+    "requiredBreathingLevel": 2,
+    "levelsShared": false,
+    "note": "Ku no Kata - Rengoku 「玖ノ型・煉獄」 Tipo de Manobra: Completa Tipos de Dano: Cortante e Fogo Limite: Uma vez por combate. O usuário concentra suas chamas e avança contra um inimigo, realizando um corte devastador acompanhado por um gigantesco dragão de fogo. Ao anunciar Rengoku, recebe 8 Pontos de Fogo Fátuo, mesmo que erre, e todos os aliados, incluindo o usuário, recebem Encorajado até o fim do combate. Se acertar o inimigo, aplica 13 Brasas Ardentes, já contando o ponto normal da passiva Esquentar.",
+    "levels": [
+      {
+        "level": 1,
+        "gap": "intencional",
+        "pdr": null,
+        "mechanic": null,
+        "damage": "",
+        "damageTypes": [],
+        "test": "",
+        "apply": "",
+        "buff": "",
+        "resource": "",
+        "limits": "",
+        "note": "Nível 1 - Não é possível utilizar esta técnica."
+      },
+      {
+        "level": 2,
+        "gap": "",
+        "pdr": 9,
+        "mechanic": "ataque",
+        "damage": "12d12 de Dano Cortante + 4d10 de Fogo + FOR + FDV + 3 de dano por Ponto de Fogo Fátuo",
+        "damageTypes": [],
+        "test": "FDV contra CD 25 + FOR + FDV",
+        "apply": "",
+        "buff": "",
+        "resource": "",
+        "limits": "",
+        "note": "Nível 2 - Causa 12d12 Cortante + 4d10 Fogo + FOR + FDV + 3 de dano por Ponto de Fogo Fátuo. CD do teste de FDV: 25 + FOR + FDV. 9 PDR."
+      },
+      {
+        "level": 3,
+        "gap": "",
+        "pdr": 11,
+        "mechanic": "ataque",
+        "damage": "21d12 de Dano Cortante + 8d10 de Fogo + 6 × FOR + 6 × FDV + 10 de dano por Ponto de Fogo Fátuo",
+        "damageTypes": [],
+        "test": "FDV contra CD 33 + FOR + FDV",
+        "apply": "",
+        "buff": "",
+        "resource": "",
+        "limits": "",
+        "note": "Nível 3 - Causa 21d12 Cortante + 8d10 Fogo + 6 × FOR + 6 × FDV + 10 de dano por Ponto de Fogo Fátuo. CD do teste de FDV: 33 + FOR + FDV. 11 PDR."
+      },
+      {
+        "level": 4,
+        "gap": "",
+        "pdr": 13,
+        "mechanic": "ataque",
+        "damage": "42d12 de Dano Cortante + 12d10 de Fogo + 6 × FOR + 6 × FDV + 10 de dano por Ponto de Fogo Fátuo + 1d12 de Fogo por Ponto de Brasas Ardentes no inimigo",
+        "damageTypes": [],
+        "test": "FDV contra CD 40 + FOR + FDV",
+        "apply": "",
+        "buff": "",
+        "resource": "",
+        "limits": "",
+        "note": "Nível 4 - Causa 42d12 Cortante + 12d10 Fogo + 6 × FOR + 6 × FDV + 10 de dano por Ponto de Fogo Fátuo + 1d12 de Fogo por Ponto de Brasas Ardentes no inimigo. CD do teste de FDV: 40 + FOR + FDV. Se acertar, também aplica 1 Exaustão ao inimigo. 13 PDR."
+      }
+    ],
+    "variants": [],
+    "effects": [
+      {
+        "name": "Como Acertar",
+        "note": "Antes do ataque, o inimigo faz um teste de FDV contra a CD do nível utilizado. Se falhar: Rengoku acerta automaticamente, é um Acerto Crítico e o inimigo fica Vulnerável a esse golpe. O dano é dobrado pelo crítico e dobrado novamente pela Vulnerabilidade. Se passar: O usuário faz uma rolagem de Acerto com +4, além dos bônus de Fogo Fátuo. O inimigo pode Esquivar ou Bloquear normalmente."
+      },
+      {
+        "name": "Dano por Nível",
+        "note": "Dano adicional: Em todos os níveis, acrescente +6 de dano fixo da arma. Os 8 Pontos de Fogo Fátuo recebidos na ativação já contam para o dano. No Nível 4, conte também as 13 Brasas aplicadas pelo próprio Rengoku."
+      },
+      {
+        "name": "Efeitos Especiais",
+        "note": "Brasas Supremas: Se o inimigo alcançar pelo menos 60 Brasas Ardentes, incluindo as recebidas por Rengoku, acrescente FDV × FOR ao dano antes dos multiplicadores. Regeneração Suprimida: Se Rengoku acertar, o inimigo fica com Regeneração Suprimida por 2 turnos. Em Chamas: Se Rengoku acertar e causar dano de Fogo, o inimigo faz um teste de VIT contra a mesma CD do teste de FDV. Se falhar, fica Em Chamas, recebendo 1d4 de Fogo no início de cada turno. Pode apagar as chamas gastando uma Ação de Movimento, Ataque ou Especial, ou recebendo Água ou Dano Congelante. Esse dano é separado do dano contínuo das Brasas Ardentes."
+      },
+      {
+        "name": "Sinergia",
+        "note": "Aliados das Respirações do Amor, Vento, Magma e Sol podem gastar 2 PDR cada para acrescentar +5 de dano por participante, caso Rengoku acerte. Esse bônus é aplicado depois dos multiplicadores, sem ser dobrado."
+      },
+      {
+        "name": "Combinação com Fogo Desconhecido",
+        "note": "Rengoku pode ser combinado com o 1º Estilo - Fogo Desconhecido no mesmo turno. Os Pontos de Fogo Fátuo das duas técnicas são somados antes do dano. Rengoku recebe os dados adicionais do 1º Estilo, e o Ataque Padrão extra continua disponível conforme o nível utilizado. Essa combinação permite utilizar as duas técnicas mesmo com o gasto de Ação Completa de Rengoku. Importante: Rengoku não gasta os Pontos de Fogo Fátuo, não remove as Brasas Ardentes do inimigo e não recebe o antigo bônus de +100% de dano final da passiva Esquentar."
+      }
+    ],
+    "uncertain": [
+      "Coeficientes pendentes de auditoria de balanceamento: a própria ficha (Respiração das Chamas, linhas 362–370) diz que as fórmulas próprias ainda exigem essa auditoria."
+    ]
+  },
+  "folder": "26ff01884e6dc8c3",
+  "sort": 70,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

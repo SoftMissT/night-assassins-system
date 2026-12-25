@@ -219,3 +219,51 @@ test('proficiency: empty = all; otherwise the weapon name must match', async () 
     assert.equal(isProficient('Katana', 'Naginata'), false);
     assert.equal(isProficient('Yamato', "Yamato The Rift-Walker's Legacy"), true);
 });
+
+const weaponItem = (name, proficient) => ({
+    name,
+    system: proficient === undefined ? {} : { proficient },
+});
+
+test('weaponProficient: legacy text names the weapon, or the item flag turns it on', async () => {
+    const { weaponProficient } = await import('../module/core/weapons.mjs');
+    const legacy = { proficientWeapon: 'Katana' };
+    assert.equal(weaponProficient(legacy, weaponItem('Katana', null)), true, 'nome, flag ausente');
+    assert.equal(weaponProficient(legacy, weaponItem('Katana', false)), true, 'nome vence flag desligado');
+    assert.equal(weaponProficient(legacy, weaponItem('Naginata', null)), false, 'texto não cita, sem flag');
+    assert.equal(weaponProficient(legacy, weaponItem('Naginata', false)), false, 'texto não cita, flag desligado');
+    assert.equal(weaponProficient(legacy, weaponItem('Naginata', true)), true, 'flag ligado');
+});
+
+test('weaponProficient: empty text follows the item flag; an absent flag keeps the old "proficient"', async () => {
+    const { weaponProficient } = await import('../module/core/weapons.mjs');
+    for (const text of ['', '   ', ' , ; ']) {
+        const actor = { proficientWeapon: text };
+        assert.equal(weaponProficient(actor, weaponItem('Katana', undefined)), true, `ausente, texto ${JSON.stringify(text)}`);
+        assert.equal(weaponProficient(actor, weaponItem('Katana', null)), true, `null, texto ${JSON.stringify(text)}`);
+        assert.equal(weaponProficient(actor, weaponItem('Katana', true)), true, `true, texto ${JSON.stringify(text)}`);
+        assert.equal(weaponProficient(actor, weaponItem('Katana', false)), false, `false, texto ${JSON.stringify(text)}`);
+    }
+    assert.equal(weaponProficient({}, weaponItem('Katana', false)), false, 'ator sem campo legado');
+    assert.equal(weaponProficient({}, weaponItem('Katana', null)), true, 'ator sem campo legado, flag ausente');
+});
+
+test('proficientByLegacyName: only a name written in the sheet text counts', async () => {
+    const { proficientByLegacyName } = await import('../module/core/weapons.mjs');
+    assert.equal(proficientByLegacyName({ proficientWeapon: 'Katana' }, weaponItem('Katana')), true);
+    assert.equal(proficientByLegacyName({ proficientWeapon: 'Katana' }, weaponItem('Naginata')), false);
+    assert.equal(proficientByLegacyName({ proficientWeapon: '' }, weaponItem('Katana')), false);
+    assert.equal(proficientByLegacyName({ proficientWeapon: ' , ' }, weaponItem('Katana')), false);
+    assert.equal(proficientByLegacyName({}, weaponItem('Katana')), false);
+});
+
+test('weaponCreateSource: a weapon created on a Slayer without a flag starts not proficient', async () => {
+    const { weaponCreateSource } = await import('../module/core/weapons.mjs');
+    assert.deepEqual(weaponCreateSource('weapon', 'slayer', { proficient: null }), { 'system.proficient': false });
+    assert.deepEqual(weaponCreateSource('weapon', 'slayer', {}), { 'system.proficient': false });
+    assert.equal(weaponCreateSource('weapon', 'slayer', { proficient: true }), null, 'flag explícito preservado');
+    assert.equal(weaponCreateSource('weapon', 'slayer', { proficient: false }), null, 'flag explícito preservado');
+    assert.equal(weaponCreateSource('weapon', 'oni', { proficient: null }), null, 'Oni não tem proficiência de ficha');
+    assert.equal(weaponCreateSource('weapon', undefined, { proficient: null }), null, 'item do mundo');
+    assert.equal(weaponCreateSource('gear', 'slayer', { proficient: null }), null, 'gear');
+});

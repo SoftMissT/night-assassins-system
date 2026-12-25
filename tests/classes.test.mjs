@@ -3,6 +3,7 @@ import { test } from 'node:test';
 import {
     CLASSES,
     CLASS_IDS,
+    EARLY_CREATION_CLASS_IDS,
     RANK_MILESTONES,
     RESERVED_CLASS_LEVELS,
     activeBenefits,
@@ -122,5 +123,15 @@ test('classes: milestones expose level and state; unknown class is empty', () =>
     for (const id of ['', undefined, 'inexistente']) {
         assert.equal(findClass(id), null);
         assert.deepEqual(unlockedBenefits(id, 20), []);
+    }
+});
+
+test('creation exception: only Companheiro de Oni and Usuário de Duas Respirações may be taken at level 1', () => {
+    assert.deepEqual(
+        [...EARLY_CREATION_CLASS_IDS].sort(),
+        [CLASS_IDS.companheiroOni, CLASS_IDS.duasRespiracoes].sort()
+    );
+    for (const id of [CLASS_IDS.mestreBatalha, CLASS_IDS.veneno, CLASS_IDS.kakushi]) {
+        assert.equal(EARLY_CREATION_CLASS_IDS.includes(id), false);
     }
 });

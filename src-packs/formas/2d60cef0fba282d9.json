@@ -1,0 +1,96 @@
+{
+  "_id": "2d60cef0fba282d9",
+  "_key": "!items!2d60cef0fba282d9",
+  "name": "2ª Forma - Inabalável",
+  "type": "form",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "breathing": "metal",
+    "catalogId": "metal_02",
+    "order": 2,
+    "name": "Inabalável",
+    "nameJp": "",
+    "sheet": "Respiração do Metal.md:97",
+    "maneuver": {
+      "label": "Especial",
+      "mode": "one",
+      "keys": [
+        "especial"
+      ]
+    },
+    "requiredBreathingLevel": 1,
+    "levelsShared": false,
+    "note": "Ni no Kata: Yuruginai Tipo de Manobra: Especial Uma aura de metal encobre o usuário, concedendo Resistência a dano Cortante e Perfurante durante 2 turnos. Essa Resistência reduz à metade o dano final recebido dessas fontes. Não pode utilizar esta Forma novamente enquanto seu efeito anterior estiver ativo.",
+    "levels": [
+      {
+        "level": 1,
+        "gap": "",
+        "pdr": 2,
+        "mechanic": "texto",
+        "damage": "",
+        "damageTypes": [],
+        "test": "",
+        "apply": "",
+        "buff": "",
+        "resource": "",
+        "limits": "",
+        "note": "Níveis 1 a 4 - Recebe Resistência a dano Cortante e Perfurante durante 2 turnos. Custo Fixo: 2 PDR."
+      },
+      {
+        "level": 2,
+        "gap": "",
+        "pdr": 2,
+        "mechanic": "texto",
+        "damage": "",
+        "damageTypes": [],
+        "test": "",
+        "apply": "",
+        "buff": "",
+        "resource": "",
+        "limits": "",
+        "note": "Níveis 1 a 4 - Recebe Resistência a dano Cortante e Perfurante durante 2 turnos. Custo Fixo: 2 PDR."
+      },
+      {
+        "level": 3,
+        "gap": "",
+        "pdr": 2,
+        "mechanic": "texto",
+        "damage": "",
+        "damageTypes": [],
+        "test": "",
+        "apply": "",
+        "buff": "",
+        "resource": "",
+        "limits": "",
+        "note": "Níveis 1 a 4 - Recebe Resistência a dano Cortante e Perfurante durante 2 turnos. Custo Fixo: 2 PDR."
+      },
+      {
+        "level": 4,
+        "gap": "",
+        "pdr": 2,
+        "mechanic": "texto",
+        "damage": "",
+        "damageTypes": [],
+        "test": "",
+        "apply": "",
+        "buff": "",
+        "resource": "",
+        "limits": "",
+        "note": "Níveis 1 a 4 - Recebe Resistência a dano Cortante e Perfurante durante 2 turnos. Custo Fixo: 2 PDR."
+      }
+    ],
+    "variants": [],
+    "effects": [
+      {
+        "name": "Erro Crítico do Inimigo",
+        "note": "Se um inimigo obtiver um Erro Crítico ao tentar acertar o usuário, além do Ataque de Oportunidade normalmente concedido pelo sistema, esse ataque recebe +1d4 de dano de Concussão para cada Nível de Respiração do usuário, caso seja bem-sucedido. Nível 1 - +1d4 de Concussão. Nível 2 - +2d4 de Concussão. Nível 3 - +3d4 de Concussão. Nível 4 - +4d4 de Concussão. Essa habilidade não concede um Ataque de Oportunidade adicional."
+      }
+    ],
+    "uncertain": []
+  },
+  "folder": "5bb42fa33e8d08a4",
+  "sort": 10,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

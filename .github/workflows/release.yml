@@ -30,6 +30,14 @@ jobs:
       - name: Build macro compendium
         run: npm run build:macro-pack
 
+      - name: Pack livro compendiums
+        run: npm run pack:livros
+      - name: Pack formas compendium
+        run: npm run pack:formas
+
+      - name: Check compiled packs
+        run: npm run check:packs
+
       - name: Validate version
         shell: bash
         run: |
@@ -69,6 +77,14 @@ jobs:
           rm -f dist/system/packs/armas-cacador/{LOCK,LOG,LOG.old}
           cp -R packs/macros-sistema dist/system/packs/
           rm -f dist/system/packs/macros-sistema/{LOCK,LOG,LOG.old}
+          cp -R packs/livro-base dist/system/packs/
+          rm -f dist/system/packs/livro-base/{LOCK,LOG,LOG.old}
+          cp -R packs/livro-respiracoes dist/system/packs/
+          rm -f dist/system/packs/livro-respiracoes/{LOCK,LOG,LOG.old}
+          cp -R packs/livro-mestre dist/system/packs/
+          rm -f dist/system/packs/livro-mestre/{LOCK,LOG,LOG.old}
+          cp -R packs/formas dist/system/packs/
+          rm -f dist/system/packs/formas/{LOCK,LOG,LOG.old}
 
           # mockups de design: fora do pacote Foundry
           rm -rf dist/system/assets/references

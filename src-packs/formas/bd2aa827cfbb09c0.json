@@ -1,0 +1,108 @@
+{
+  "_id": "bd2aa827cfbb09c0",
+  "_key": "!items!bd2aa827cfbb09c0",
+  "name": "6º Estilo - Névoa da Montanha do Vento Negro",
+  "type": "form",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "breathing": "vento",
+    "catalogId": "vento_07",
+    "order": 6,
+    "name": "Névoa da Montanha do Vento Negro",
+    "nameJp": "",
+    "sheet": "Respiração do Vento.md:376",
+    "maneuver": {
+      "label": "Ataque",
+      "mode": "one",
+      "keys": [
+        "ataque"
+      ]
+    },
+    "requiredBreathingLevel": 2,
+    "levelsShared": false,
+    "note": "Roku no Kata - Kokufū Enran Tipo de Manobra: Ataque O praticante gira violentamente o corpo e executa um corte ascendente, produzindo um tornado que dilacera o inimigo de baixo para cima. Caso o inimigo utilize Bloqueio, sofrerá −2 nessa rolagem de Defesa. A penalidade não afeta a Esquiva.",
+    "levels": [
+      {
+        "level": 1,
+        "gap": "intencional",
+        "pdr": null,
+        "mechanic": null,
+        "damage": "",
+        "damageTypes": [],
+        "test": "",
+        "apply": "",
+        "buff": "",
+        "resource": "",
+        "limits": "",
+        "note": "Nível 1 - Não é possível utilizar esta técnica."
+      },
+      {
+        "level": 2,
+        "gap": "",
+        "pdr": 5,
+        "mechanic": "ataque",
+        "damage": "8d6 de Dano Cortante",
+        "damageTypes": [
+          "Cortante"
+        ],
+        "test": "",
+        "apply": "",
+        "buff": "",
+        "resource": "",
+        "limits": "",
+        "note": "Nível 2 - Executa um ataque que causa 8d6 de Dano Cortante. 5 PDR."
+      },
+      {
+        "level": 3,
+        "gap": "",
+        "pdr": 5,
+        "mechanic": "ataque",
+        "damage": "8d6 de Dano Cortante + 2d6 de Dano Perfurante",
+        "damageTypes": [
+          "Cortante",
+          "Perfurante"
+        ],
+        "test": "",
+        "apply": "",
+        "buff": "",
+        "resource": "",
+        "limits": "",
+        "note": "Nível 3 - O dano aumenta para 8d6 Cortante + 2d6 Perfurante. 5 PDR."
+      },
+      {
+        "level": 4,
+        "gap": "",
+        "pdr": 5,
+        "mechanic": "ataque",
+        "damage": "8d6 de Dano Cortante + 4d6 de Dano Perfurante",
+        "damageTypes": [
+          "Cortante",
+          "Perfurante"
+        ],
+        "test": "",
+        "apply": "",
+        "buff": "",
+        "resource": "",
+        "limits": "",
+        "note": "Nível 4 - O dano aumenta para 8d6 Cortante + 4d6 Perfurante. 5 PDR."
+      }
+    ],
+    "variants": [],
+    "effects": [
+      {
+        "name": "Efeito Especial - Ruptura da Guarda",
+        "note": "A partir do Nível 3, caso o inimigo tente Bloqueio e seja atingido, recebe o status Desequilibrado. O alvo sofre −2 na Defesa contra o próximo ataque recebido, respeitando a duração normal desse status."
+      },
+      {
+        "name": "Efeito Especial - Interrupção de Regeneração",
+        "note": "Caso obtenha um Acerto Crítico, o inimigo ficará impossibilitado de utilizar habilidades ou técnicas de regeneração de PDV durante 1 turno. Esse efeito é mais severo que o status comum Regeneração Suprimida, pois representa a interrupção específica prevista para esta Forma."
+      }
+    ],
+    "uncertain": []
+  },
+  "folder": "ca8acdbe6e9ac05c",
+  "sort": 50,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

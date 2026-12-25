@@ -1,0 +1,91 @@
+{
+  "_id": "cbd087ba95a0f6f3",
+  "_key": "!items!cbd087ba95a0f6f3",
+  "name": "4ª Forma - Duro como Aço",
+  "type": "form",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "breathing": "metal",
+    "catalogId": "metal_04",
+    "order": 4,
+    "name": "Duro como Aço",
+    "nameJp": "",
+    "sheet": "Respiração do Metal.md:157",
+    "maneuver": {
+      "label": "Completa",
+      "mode": "one",
+      "keys": [
+        "completa"
+      ]
+    },
+    "requiredBreathingLevel": 2,
+    "levelsShared": false,
+    "note": "Shi no Kata: Hagane no Yō ni Katai Tipo de Manobra: Completa O espírito de batalha do usuário encontra-se em seu ápice. Ao executar esta Forma, concentra sua força e sua resistência para suportar ou anular completamente o próximo ataque inimigo que o tiver como alvo. A anulação concedida pelos Níveis 3 e 4 não exige rolagem de Bloqueio. O efeito protege contra o próximo ataque recebido, não contra todos os ataques da rodada.",
+    "levels": [
+      {
+        "level": 1,
+        "gap": "intencional",
+        "pdr": null,
+        "mechanic": null,
+        "damage": "",
+        "damageTypes": [],
+        "test": "",
+        "apply": "",
+        "buff": "",
+        "resource": "",
+        "limits": "",
+        "note": "Nível 1 - Não é possível usar!"
+      },
+      {
+        "level": 2,
+        "gap": "",
+        "pdr": 2,
+        "mechanic": "texto",
+        "damage": "",
+        "damageTypes": [],
+        "test": "",
+        "apply": "",
+        "buff": "",
+        "resource": "",
+        "limits": "",
+        "note": "Nível 2 - Ganha Vantagem na rolagem de Defesa, podendo escolher Esquiva ou Bloqueio, contra o próximo ataque inimigo que o tiver como alvo. 2 PDR."
+      },
+      {
+        "level": 3,
+        "gap": "",
+        "pdr": 4,
+        "mechanic": "texto",
+        "damage": "",
+        "damageTypes": [],
+        "test": "",
+        "apply": "",
+        "buff": "",
+        "resource": "",
+        "limits": "",
+        "note": "Nível 3 - Anula completamente o próximo ataque inimigo que o tiver como alvo, independentemente do dano que causaria. 4 PDR."
+      },
+      {
+        "level": 4,
+        "gap": "",
+        "pdr": 5,
+        "mechanic": "texto",
+        "damage": "",
+        "damageTypes": [],
+        "test": "",
+        "apply": "",
+        "buff": "",
+        "resource": "",
+        "limits": "",
+        "note": "Nível 4 - Anula completamente o próximo ataque inimigo que o tiver como alvo e ganha um contra-ataque padrão contra o agressor após a anulação. 5 PDR."
+      }
+    ],
+    "variants": [],
+    "effects": [],
+    "uncertain": []
+  },
+  "folder": "5bb42fa33e8d08a4",
+  "sort": 30,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

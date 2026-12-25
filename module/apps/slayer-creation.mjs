@@ -1,7 +1,8 @@
 /**
  * Level 0 → 1 creation wizard (plans/night-assassins-criacao-atributos-progressao.md §8, Caçador).
  * Steps: attributes (array / 7d4 ×3 / Discord) → Origin (1d12 with 2 chances, or a choice the GM allowed)
- * → Blood Gift (2–3d100 keep highest, or a choice the GM allowed) → Breathing and weapon → summary.
+ * → Blood Gift (2–3d100 keep highest, or a choice the GM allowed) → Breathing → summary.
+ * Weapons are Items added after creation: the wizard no longer asks for a proficient weapon.
  * Procedure ported from the legacy attribute-dialogs.mjs; rules live in module/core. Homebrew catalog only.
  * "2 chances" for the Origin is a table rule stated by the operator.
  */
@@ -28,7 +29,7 @@ import {
 import { giftAttributeBonuses } from '../core/bonuses.mjs';
 import { creationLevelOneTexts } from '../core/origin-texts.mjs';
 import { BREATHINGS } from '../core/breathing.mjs';
-import { CLASS_IDS, findClass } from '../core/classes.mjs';
+import { EARLY_CREATION_CLASS_IDS, findClass } from '../core/classes.mjs';
 import { canChoose, chatNotice, rollToChat } from './rolls.mjs';
 import { guardActions } from './error-log.mjs';
 
@@ -43,9 +44,9 @@ const ATTR_LABELS = {
     int: 'INT',
     sab: 'SAB',
 };
-const STEPS = ['Atributos', 'Origem', 'Habilidade Especial', 'Respiração e arma', 'Resumo'];
+const STEPS = ['Atributos', 'Origem', 'Habilidade Especial', 'Respiração', 'Resumo'];
 const ORIGIN_CHANCES = 2;
-const EARLY_CLASSES = [CLASS_IDS.duasRespiracoes, CLASS_IDS.companheiroOni].map((id) => ({
+const EARLY_CLASSES = EARLY_CREATION_CLASS_IDS.map((id) => ({
     id,
     name: findClass(id).name,
 }));
@@ -83,7 +84,6 @@ export class SlayerCreationApp extends HandlebarsApplicationMixin(ApplicationV2)
             giftAttr: '',
             ancientBlood: false,
             breathing: '',
-            weapon: '',
             earlyClass: '',
             busy: false,
         };
@@ -289,7 +289,7 @@ export class SlayerCreationApp extends HandlebarsApplicationMixin(ApplicationV2)
             this.wiz.giftAttr = ev.target.value;
             this.render();
         });
-        for (const name of ['breathing', 'weapon', 'earlyClass']) {
+        for (const name of ['breathing', 'earlyClass']) {
             el.querySelector(`[name=${name}]`)?.addEventListener('change', (ev) => {
                 this.wiz[name] = ev.target.value;
                 this.render();
@@ -475,7 +475,6 @@ export class SlayerCreationApp extends HandlebarsApplicationMixin(ApplicationV2)
             'system.gift': s.gift,
             'system.giftAttr': s.gift === 'marca_do_destino' ? s.giftAttr : '',
             'system.breathing': s.breathing,
-            'system.proficientWeapon': s.weapon.trim(),
             'system.progression': {
                 gain3: '',
                 gain7: '',
@@ -500,7 +499,12 @@ export class SlayerCreationApp extends HandlebarsApplicationMixin(ApplicationV2)
             'system.resources.pdr.value': max.pdr,
             'system.resources.folego.value': folegoMax(permanent.fdv),
         };
-        if (s.earlyClass && EARLY_CLASSES.some((c) => c.id === s.earlyClass))
+        // Exceção de mesa: só vale com a opção ligada pelo Mestre e só para as duas classes permitidas.
+        if (
+            s.earlyClass &&
+            canChoose('allowEarlyClass') &&
+            EARLY_CREATION_CLASS_IDS.includes(s.earlyClass)
+        )
             update['system.classId'] = s.earlyClass;
         await this.actor.update(update);
         await chatNotice(

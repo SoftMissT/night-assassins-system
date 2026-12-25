@@ -1,0 +1,378 @@
+{
+  "_id": "20458313a8bf7e6c",
+  "_key": "!journal!20458313a8bf7e6c",
+  "name": "Respiração da Tinta",
+  "pages": [
+    {
+      "_id": "ce2a6cfeb4ffc0e0",
+      "_key": "!journal.pages!20458313a8bf7e6c.ce2a6cfeb4ffc0e0",
+      "name": "Respiração da Tinta",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 1
+      },
+      "image": {},
+      "text": {
+        "format": 1,
+        "content": "<p><strong>Sumi no Kokyū 「墨の呼吸」</strong></p>\n<p>A Respiração da Tinta é um estilo especializado em suporte, criação de pinturas espirituais e controle do campo de batalha.</p>\n<p>Criada por Zahara, uma escriba de Tebas, utiliza a arma como pincel para manifestar símbolos, barreiras e criaturas capazes de proteger aliados ou restringir inimigos.</p>\n<p>As técnicas seguem a estrutura:</p>\n<p><strong>[ Nível de Respiração Requerido ] - [ Efeito Aplicado ] - [ Custo de PDR ]</strong></p>\n<hr>"
+      },
+      "video": {
+        "controls": true,
+        "volume": 0.5
+      },
+      "src": null,
+      "system": {},
+      "sort": 100,
+      "flags": {}
+    },
+    {
+      "_id": "2a6152a84507e52f",
+      "_key": "!journal.pages!20458313a8bf7e6c.2a6152a84507e52f",
+      "name": "Passiva Especial - Arte dos Cinco Elementos",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 2
+      },
+      "image": {},
+      "text": {
+        "format": 1,
+        "content": "<p><strong>Gogyō no Geijutsu 「五行の芸術」</strong></p>\n<p><strong>Tipo de Manobra:</strong> Especial</p>\n<p>O praticante desenha Kanjis coloridos que concedem diferentes efeitos a aliados, inimigos e objetos.</p>\n<p><strong>Alcance:</strong> 9m.</p>\n<p><strong>Custo:</strong> 2 PDR por Kanji individual ou 4 PDR para criar uma zona de 3m de raio.</p>\n<h3>Cores dos Kanjis</h3>\n<p><strong>Amarelo - Luz:</strong> O aliado recebe +2 em testes de Percepção visual e +1 em sua primeira Defesa de cada turno. Em objetos, produz iluminação em um raio de 9m.</p>\n<p><strong>Azul - Fluxo:</strong> O aliado recebe +2 no Acerto de seu primeiro ataque de cada turno. Em objetos, reduz seu peso à metade para transporte.</p>\n<p><strong>Branco - Proteção:</strong> Concede Redução de Dano físico igual à FDV do praticante, limitada a 4 pontos. Em objetos, concede +4 de Redução de Dano contra efeitos elementais.</p>\n<p><strong>Roxo - Caos:</strong> Permite ativar a Roleta do Caos uma vez por turno contra um inimigo. Quando aplicado diretamente em um inimigo, exige teste de FDV contra a CD da Tinta.</p>\n<p><strong>Verde - Vida:</strong> O aliado recupera 1d4 + metade da FDV do praticante, arredondada para baixo, no início de seu turno. O Kanji desaparece após três recuperações. Em objetos, repara danos superficiais.</p>\n<p><strong>Vermelho - Força:</strong> O primeiro ataque bem-sucedido do aliado em cada turno recebe dano adicional de Concussão igual à FOR, limitado a +4. Em armas, ignora até 1 ponto de RD física.</p>\n<h3>Manutenção</h3>\n<p>O praticante poderá manter simultaneamente:</p>\n<p><strong>Níveis de Personagem 1–4:</strong> 1 Kanji.</p>\n<p><strong>Níveis 5–9:</strong> 2 Kanjis.</p>\n<p><strong>Níveis 10–14:</strong> 3 Kanjis.</p>\n<p><strong>Níveis 15–19:</strong> 4 Kanjis.</p>\n<p><strong>Nível 20:</strong> 5 Kanjis.</p>\n<p>Kanjis individuais permanecem até o final do combate, serem removidos ou substituídos. Kanjis hostis permanecem até o final do próximo turno do alvo, salvo melhorias.</p>\n<p>Uma zona dura 2 turnos, afeta os aliados presentes nela e ocupa um espaço de manutenção. Apenas uma zona poderá permanecer ativa por vez.</p>\n<p>Efeitos da mesma cor não se acumulam sobre um mesmo alvo.</p>\n<hr>"
+      },
+      "video": {
+        "controls": true,
+        "volume": 0.5
+      },
+      "src": null,
+      "system": {},
+      "sort": 200,
+      "flags": {}
+    },
+    {
+      "_id": "0b0d6a7b0fc9aab5",
+      "_key": "!journal.pages!20458313a8bf7e6c.0b0d6a7b0fc9aab5",
+      "name": "Roleta do Caos",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 2
+      },
+      "image": {},
+      "text": {
+        "format": 1,
+        "content": "<p><strong>Tipo de Efeito:</strong> Controle</p>\n<p>Quando o Kanji Roxo ativar seu efeito, o alvo deverá falhar em um teste de FDV contra a CD da Tinta. Em caso de falha, role 1d6.</p>\n<p><strong>1 - Desequilibrado:</strong> Recebe −2 na próxima Defesa.</p>\n<p><strong>2 - Desorientado:</strong> Recebe −2 no Acerto e perde suas Reações por 1 turno.</p>\n<p><strong>3 - Distraído:</strong> Não poderá utilizar Reações, e os ataques contra ele receberão Vantagem até a condição terminar.</p>\n<p><strong>4 - Restrição de Movimentos:</strong> Não poderá se deslocar nem utilizar Ação de Movimento até o início do próximo turno.</p>\n<p><strong>5 - Sangramento:</strong> Sofre 1d4 de dano no início do próximo turno.</p>\n<p><strong>6 - Vulnerável:</strong> O próximo ataque bem-sucedido contra o alvo causará o dobro do dano. A condição termina após esse ataque ou no início do próximo turno.</p>\n<p>A Roleta poderá ser ativada uma vez por turno por Kanji Roxo. Resultados iguais não acumulam seus efeitos.</p>\n<hr>"
+      },
+      "video": {
+        "controls": true,
+        "volume": 0.5
+      },
+      "src": null,
+      "system": {},
+      "sort": 300,
+      "flags": {}
+    },
+    {
+      "_id": "2cdf87ba307636a8",
+      "_key": "!journal.pages!20458313a8bf7e6c.2cdf87ba307636a8",
+      "name": "Maestrias de Pintura",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 2
+      },
+      "image": {},
+      "text": {
+        "format": 1,
+        "content": "<p><strong>Nível 10 - Tinta Indelével:</strong> Kanjis hostis passam a durar até o final do segundo turno do alvo.</p>\n<p><strong>Nível 15 - Mistura:</strong> Permite combinar duas cores diferentes em um único Kanji, ocupando um espaço de manutenção. <strong>4 PDR.</strong></p>\n<p>Somente um Kanji combinado poderá ser mantido por vez.</p>\n<p><strong>Nível 20 - Pintura Suprema:</strong> O alcance dos Kanjis aumenta para 18m. Inicia cada combate com três Kanjis de cores aleatórias, respeitando o limite de manutenção.</p>\n<hr>"
+      },
+      "video": {
+        "controls": true,
+        "volume": 0.5
+      },
+      "src": null,
+      "system": {},
+      "sort": 400,
+      "flags": {}
+    },
+    {
+      "_id": "70e2cced124c2189",
+      "_key": "!journal.pages!20458313a8bf7e6c.70e2cced124c2189",
+      "name": "1ª Forma - Névoa de Tinta Oculta",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 2
+      },
+      "image": {},
+      "text": {
+        "format": 1,
+        "content": "<p><strong>Ichi no Kata - Sumigakure no Kiri</strong></p>\n<p><strong>Tipo de Manobra:</strong> Especial</p>\n<p>O praticante libera uma névoa de tinta negra que distorce a percepção de profundidade dos inimigos, dificultando os ataques contra seus companheiros.</p>\n<p><strong>Nível 1 -</strong> Cria uma névoa de 4,5m de raio. Inimigos recebem Desvantagem nos ataques contra aliados protegidos. <strong>3 PDR.</strong></p>\n<p><strong>Nível 2 -</strong> A área aumenta para 6m. Ataques à distância também recebem −2 no Acerto. <strong>5 PDR.</strong></p>\n<p><strong>Nível 3 -</strong> Aliados na névoa poderão tentar entrar em Furtividade utilizando uma Ação de Movimento, mesmo sem cobertura física. <strong>7 PDR.</strong></p>\n<p><strong>Nível 4 -</strong> Até três aliados protegidos poderão anular o dano do primeiro ataque físico que os atingir durante a ativação. <strong>11 PDR.</strong></p>\n<p><strong>Duração:</strong> 2 turnos.</p>\n<p>A névoa desaparece se o praticante ficar Inconsciente ou se afastar mais de 1,5m do ponto de criação.</p>\n<p><strong>Sinergia:</strong> Aliados com Kanji Branco recebem +2 de RD física dentro da névoa.</p>\n<hr>"
+      },
+      "video": {
+        "controls": true,
+        "volume": 0.5
+      },
+      "src": null,
+      "system": {},
+      "sort": 500,
+      "flags": {}
+    },
+    {
+      "_id": "7626054c916dc133",
+      "_key": "!journal.pages!20458313a8bf7e6c.7626054c916dc133",
+      "name": "2ª Forma - Cascata Purificadora",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 2
+      },
+      "image": {},
+      "text": {
+        "format": 1,
+        "content": "<p><strong>Ni no Kata - Kiyome no Taki</strong></p>\n<p><strong>Tipo de Manobra:</strong> Especial</p>\n<p><strong>Alcance:</strong> 9m.</p>\n<p>O praticante manifesta uma cascata de tinta branca que remove impurezas, estabiliza ferimentos e restaura a vitalidade de um aliado.</p>\n<p><strong>Nível 1 -</strong> Remove até duas condições entre Sangramento, Envenenamento, Em Chamas, Derrubado, Desequilibrado e Surdez Parcial. <strong>3 PDR.</strong></p>\n<p><strong>Nível 2 -</strong> Também poderá remover Desorientado e Atordoamento. <strong>5 PDR.</strong></p>\n<p><strong>Nível 3 -</strong> Também poderá remover Paralisia. Além disso, recupera 3d8 + FDV de PDV. <strong>8 PDR.</strong></p>\n<p><strong>Nível 4 -</strong> Remove todas as condições elegíveis e recupera 4d8 + FDV de PDV. O aliado fica imune às condições listadas no Nível 1 até o início de seu próximo turno. <strong>12 PDR.</strong></p>\n<p>Não remove Exaustão, Dano de Ferida, Morte ou condições permanentes.</p>\n<p><strong>Sinergia:</strong> Se o aliado possuir Kanji Verde, os dados de cura desta Forma serão maximizados. Uma vez por aliado por combate.</p>\n<hr>"
+      },
+      "video": {
+        "controls": true,
+        "volume": 0.5
+      },
+      "src": null,
+      "system": {},
+      "sort": 600,
+      "flags": {}
+    },
+    {
+      "_id": "9b00ff26a18e24d1",
+      "_key": "!journal.pages!20458313a8bf7e6c.9b00ff26a18e24d1",
+      "name": "3ª Forma - Procissão das Bestas de Tinta",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 2
+      },
+      "image": {},
+      "text": {
+        "format": 1,
+        "content": "<p><strong>San no Kata - Sumi Giga Hyakki Yagyō</strong></p>\n<p><strong>Tipo de Manobra:</strong> Especial</p>\n<p>O praticante desenha criaturas de tinta que ganham movimento e avançam contra os inimigos, distraindo-os ou interceptando ataques.</p>\n<p><strong>Nível 1 -</strong> Cria uma besta que distrai um inimigo a até 9m, concedendo Vantagem ao próximo ataque contra ele. <strong>3 PDR.</strong></p>\n<p><strong>Nível 2 -</strong> O inimigo realiza SAB contra a CD da Tinta. Em caso de falha, recebe Distraído. <strong>5 PDR.</strong></p>\n<p><strong>Nível 3 -</strong> Em caso de falha no teste, recebe Desorientado em vez de Distraído. <strong>8 PDR.</strong></p>\n<p><strong>Nível 4 -</strong> Poderá criar até três bestas defensivas para proteger três aliados a até 9m. Cada besta anula o primeiro ataque físico recebido por seu protegido e desaparece. <strong>12 PDR.</strong></p>\n<p>As bestas defensivas duram até o início do segundo turno do praticante após a ativação ou até interceptarem um ataque.</p>\n<p><strong>Sinergia:</strong> Com Kanji Roxo ativo, a primeira besta a atingir ou ser destruída por um inimigo poderá ativar a Roleta do Caos contra ele.</p>\n<hr>"
+      },
+      "video": {
+        "controls": true,
+        "volume": 0.5
+      },
+      "src": null,
+      "system": {},
+      "sort": 700,
+      "flags": {}
+    },
+    {
+      "_id": "4aa51a45b46181ab",
+      "_key": "!journal.pages!20458313a8bf7e6c.4aa51a45b46181ab",
+      "name": "4ª Forma - Pintura da Fortaleza de Ferro",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 2
+      },
+      "image": {},
+      "text": {
+        "format": 1,
+        "content": "<p><strong>Shi no Kata - Kōtetsu no Yoroi-e</strong></p>\n<p><strong>Tipo de Manobra:</strong> Especial</p>\n<p>O praticante desenha uma armadura de tinta negra ao redor de seus aliados, fortalecendo suas defesas contra impactos e cortes.</p>\n<p><strong>Nível 1 -</strong> Um aliado a até 9m recebe +3 em Esquiva e Bloqueio até o início do próximo turno do praticante. <strong>4 PDR.</strong></p>\n<p><strong>Nível 2 -</strong> Também recebe Resistência contra danos Cortantes, Perfurantes e de Concussão. <strong>6 PDR.</strong></p>\n<p><strong>Nível 3 -</strong> Aplica os benefícios a até três aliados em uma área de 4,5m de raio. <strong>9 PDR.</strong></p>\n<p><strong>Nível 4 -</strong> A armadura manifesta espinhos de tinta. O primeiro inimigo que atingir cada aliado protegido com um ataque corpo a corpo sofre 3d8 de Dano Perfurante. <strong>12 PDR.</strong></p>\n<p>O revide ocorre uma vez por aliado protegido em cada ativação e não exige uma nova rolagem de Acerto.</p>\n<p><strong>Sinergia:</strong> O dano dos espinhos aumenta para 4d8 se o aliado possuir Kanji Vermelho.</p>\n<hr>"
+      },
+      "video": {
+        "controls": true,
+        "volume": 0.5
+      },
+      "src": null,
+      "system": {},
+      "sort": 800,
+      "flags": {}
+    },
+    {
+      "_id": "cfafc5b52ef306c7",
+      "_key": "!journal.pages!20458313a8bf7e6c.cfafc5b52ef306c7",
+      "name": "5ª Forma - Traço Célere: Voo das Andorinhas",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 2
+      },
+      "image": {},
+      "text": {
+        "format": 1,
+        "content": "<p><strong>Go no Kata - Sōhitsu Tsubame Gaeshi</strong></p>\n<p><strong>Tipo de Manobra:</strong> Especial</p>\n<p>O praticante cria trajetórias de tinta que permitem aos aliados deslocarem-se rapidamente pelo campo de batalha.</p>\n<p><strong>Nível 1 -</strong> Um aliado a até 9m realiza imediatamente um deslocamento adicional igual ao seu Deslocamento Padrão. <strong>3 PDR.</strong></p>\n<p><strong>Nível 2 -</strong> O movimento não provoca Ataques de Oportunidade e ignora Terreno Difícil, desde que exista superfície utilizável. <strong>4 PDR.</strong></p>\n<p><strong>Nível 3 -</strong> O aliado também recebe uma Ação de Movimento adicional em seu próximo turno. <strong>7 PDR.</strong></p>\n<p><strong>Nível 4 -</strong> O aliado recebe +2 em Esquiva e Bloqueio, Deslocamento dobrado e uma Ação de Movimento adicional por turno durante 2 turnos. <strong>10 PDR.</strong></p>\n<p>O deslocamento imediato não consome uma ação do aliado.</p>\n<p><strong>Sinergia:</strong> Com Kanji Azul, o aliado recebe Vantagem no primeiro ataque realizado após o deslocamento concedido.</p>\n<hr>"
+      },
+      "video": {
+        "controls": true,
+        "volume": 0.5
+      },
+      "src": null,
+      "system": {},
+      "sort": 900,
+      "flags": {}
+    },
+    {
+      "_id": "bf99010c7fbf52d6",
+      "_key": "!journal.pages!20458313a8bf7e6c.bf99010c7fbf52d6",
+      "name": "6ª Forma - O Vazio da Tela em Branco",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 2
+      },
+      "image": {},
+      "text": {
+        "format": 1,
+        "content": "<p><strong>Roku no Kata - Kūhaku no Kyanbasu</strong></p>\n<p><strong>Tipo de Manobra:</strong> Ataque</p>\n<p><strong>Alcance:</strong> 9m.</p>\n<p>O praticante projeta uma faixa de tinta branca sobre os sentidos do adversário, prejudicando sua visão, audição e controle espiritual.</p>\n<p>O alvo realiza DEX contra a CD da Tinta.</p>\n<p><strong>Nível 1 -</strong> Falha: recebe Cegueira Parcial durante 1 turno. <strong>4 PDR.</strong></p>\n<p><strong>Nível 2 -</strong> Falha: recebe Cegueira Parcial e Surdez Parcial durante 2 turnos. <strong>6 PDR.</strong></p>\n<p><strong>Nível 3 -</strong> Mantém os efeitos anteriores e aplica Silenciado até o início do próximo turno do alvo. <strong>9 PDR.</strong></p>\n<p><strong>Nível 4 -</strong> Afeta todos os inimigos em um cone de 9m, aplicando os efeitos do Nível 3 àqueles que falharem em seus testes. <strong>12 PDR.</strong></p>\n<p>As durações acima são específicas desta técnica e prevalecem sobre as durações habituais das condições aplicadas.</p>\n<p><strong>Sinergia:</strong> Com Kanji Roxo ativo, os inimigos recebem −2 no teste de DEX contra esta Forma.</p>\n<hr>"
+      },
+      "video": {
+        "controls": true,
+        "volume": 0.5
+      },
+      "src": null,
+      "system": {},
+      "sort": 1000,
+      "flags": {}
+    },
+    {
+      "_id": "d2c8be939e55862d",
+      "_key": "!journal.pages!20458313a8bf7e6c.d2c8be939e55862d",
+      "name": "7ª Forma - Quietude do Tinteiro Zen",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 2
+      },
+      "image": {},
+      "text": {
+        "format": 1,
+        "content": "<p><strong>Shichi no Kata - Zen Suzuri no Seijaku</strong></p>\n<p><strong>Tipo de Manobra:</strong> Completa</p>\n<p>O praticante recolhe sua tinta espiritual e reorganiza o fluxo da Respiração, recuperando energia ou fortalecendo seus companheiros.</p>\n<p><strong>Nível 1 -</strong> Recupera 3 PDR. Sem custo adicional além da Ação Completa.</p>\n<p><strong>Nível 2 -</strong> Em vez da recuperação anterior, poderá perder 5 PDV para restaurar 6 PDR de um aliado adjacente.</p>\n<p><strong>Nível 3 -</strong> Cria um círculo de 3m de raio durante 2 turnos. Aliados na área recuperam 1d6 + INT de PDV no início de seus turnos. <strong>7 PDR.</strong></p>\n<p><strong>Nível 4 -</strong> Uma vez por combate, permite que um aliado adjacente recupere uma utilização de uma habilidade de classe limitada a usos por combate. <strong>12 PDR.</strong></p>\n<p>O Nível 4 não recupera Ações Únicas, Ações Épicas nem habilidades limitadas por descanso.</p>\n<p><strong>Sinergia:</strong> Aliados com Kanji Verde recebem +1d6 de cura adicional uma vez durante o Círculo Zen.</p>\n<hr>"
+      },
+      "video": {
+        "controls": true,
+        "volume": 0.5
+      },
+      "src": null,
+      "system": {},
+      "sort": 1100,
+      "flags": {}
+    },
+    {
+      "_id": "7a1b4ed401898407",
+      "_key": "!journal.pages!20458313a8bf7e6c.7a1b4ed401898407",
+      "name": "8ª Forma - Prisão do Pergaminho Selado",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 2
+      },
+      "image": {},
+      "text": {
+        "format": 1,
+        "content": "<p><strong>Hachi no Kata - Fūin no Makimono</strong></p>\n<p><strong>Tipo de Manobra:</strong> Ataque</p>\n<p><strong>Alcance:</strong> 9m.</p>\n<p>O praticante desenha símbolos ao redor do inimigo, materializando correntes e barreiras de tinta para restringir seus movimentos.</p>\n<p>O alvo realiza FOR contra a CD da Tinta.</p>\n<p><strong>Nível 1 -</strong> Falha: recebe Restrição de Movimentos até o início de seu próximo turno. <strong>4 PDR.</strong></p>\n<p><strong>Nível 2 -</strong> Além da Restrição, recebe Desvantagem em ataques à distância enquanto estiver preso. <strong>6 PDR.</strong></p>\n<p><strong>Nível 3 -</strong> Cria uma Gaiola de Tinta com 30 PDV, que impede o inimigo de sair ou atacar criaturas fora dela. Dura até 2 turnos ou até ser destruída. <strong>9 PDR.</strong></p>\n<p><strong>Nível 4 -</strong> Falha: recebe Paralisia até o início de seu próximo turno, respeitando as salvaguardas normais do status. <strong>12 PDR.</strong></p>\n<p>A Gaiola poderá ser atacada normalmente. Quando destruída, aplica Desequilibrado ao inimigo que estava preso.</p>\n<p><strong>Sinergia:</strong> Com Kanji Amarelo ativo, um inimigo preso sofre 2d6 de Dano de Concussão no início de seu turno, uma vez por rodada.</p>\n<hr>"
+      },
+      "video": {
+        "controls": true,
+        "volume": 0.5
+      },
+      "src": null,
+      "system": {},
+      "sort": 1200,
+      "flags": {}
+    },
+    {
+      "_id": "d8bb312d95bc815d",
+      "_key": "!journal.pages!20458313a8bf7e6c.d8bb312d95bc815d",
+      "name": "9ª Forma - Corte de Tinta: O Final da História",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 2
+      },
+      "image": {},
+      "text": {
+        "format": 1,
+        "content": "<p><strong>Ku no Kata - Hitofude Ketsu</strong></p>\n<p><strong>Tipo de Manobra:</strong> Ataque</p>\n<p>O praticante concentra a tinta sobre sua arma, formando uma lâmina negra ampliada que executa um único corte devastador.</p>\n<p><strong>Nível 1 -</strong> Dano da arma + 3d10 Cortante. <strong>6 PDR.</strong></p>\n<p><strong>Nível 2 -</strong> Dano da arma + 4d10 Cortante e +1d10 por condição negativa diferente no alvo, até +3d10. <strong>8 PDR.</strong></p>\n<p><strong>Nível 3 -</strong> Dano da arma + 5d10 Cortante e +1d10 por condição, até +4d10. Ignora 4 pontos de RD física. <strong>10 PDR e 1 Exaustão.</strong></p>\n<p><strong>Nível 4 -</strong> Dano da arma + 6d10 Cortante e +1d10 por condição, até +4d10. Ignora 6 pontos de RD física. Contra inimigos abaixo de 25% do PDV Máximo, recebe +4d10 adicionais. <strong>12 PDR e 1 Exaustão.</strong></p>\n<p>A técnica exige uma única rolagem de Acerto. Condições repetidas contam somente uma vez para o dano adicional.</p>\n<p><strong>Sinergia:</strong> Com Kanji Vermelho, recebe Vantagem no Acerto e acrescenta 2d8 de Concussão. Após o ataque, o praticante sofre 2d6 de Concussão que não pode ser reduzido.</p>\n<hr>"
+      },
+      "video": {
+        "controls": true,
+        "volume": 0.5
+      },
+      "src": null,
+      "system": {},
+      "sort": 1300,
+      "flags": {}
+    },
+    {
+      "_id": "e995b1639c371d0f",
+      "_key": "!journal.pages!20458313a8bf7e6c.e995b1639c371d0f",
+      "name": "10ª Forma - Tsunami da Criação Primordial",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 2
+      },
+      "image": {},
+      "text": {
+        "format": 1,
+        "content": "<p><strong>Jū no Kata - Banbutsu Sōzō no Tsunami</strong></p>\n<p><strong>Tipo de Manobra:</strong> Completa</p>\n<p>O praticante transforma o campo de batalha em uma enorme pintura espiritual, criando um Domínio que fortalece aliados e dificulta a movimentação inimiga.</p>\n<p><strong>Nível 1 -</strong> Cria um Domínio de 9m de raio durante 3 turnos, concedendo os benefícios reduzidos dos Kanjis de suporte. <strong>9 PDR.</strong></p>\n<p><strong>Nível 2 -</strong> Inimigos dentro da área sofrem Terreno Difícil e −2 em testes de resistência contra Formas da Tinta. <strong>11 PDR.</strong></p>\n<p><strong>Nível 3 -</strong> Uma vez por rodada, poderá utilizar sua Reação para reposicionar um aliado voluntário até outro ponto desocupado dentro da área, sem provocar Ataques de Oportunidade. <strong>13 PDR.</strong></p>\n<p><strong>Nível 4 -</strong> A área aumenta para 12m. Cada aliado protegido poderá evitar uma única vez ser reduzido a 0 PDV por um ataque, permanecendo com 1 PDV. <strong>16 PDR e 2 Exaustões.</strong></p>\n<h3>Benefícios do Domínio</h3>\n<p>Enquanto estiverem dentro da área, os aliados recebem:</p>\n<p><strong>Amarelo:</strong> +1 em testes de Percepção visual e na primeira Defesa de cada turno.</p>\n<p><strong>Azul:</strong> +1 no Acerto do primeiro ataque de cada turno.</p>\n<p><strong>Branco:</strong> Redução de Dano físico 2.</p>\n<p><strong>Verde:</strong> Recupera 1d4 de PDV no início de seu turno.</p>\n<p><strong>Vermelho:</strong> +2 de Concussão no primeiro ataque bem-sucedido de cada turno.</p>\n<p>Esses benefícios não ocupam espaços de manutenção e não se acumulam com Kanjis comuns da mesma cor.</p>\n<p>O Domínio termina após 3 turnos ou imediatamente se o praticante ficar Atordoado ou Inconsciente.</p>\n<hr>"
+      },
+      "video": {
+        "controls": true,
+        "volume": 0.5
+      },
+      "src": null,
+      "system": {},
+      "sort": 1400,
+      "flags": {}
+    },
+    {
+      "_id": "37a3d5e59251ed8c",
+      "_key": "!journal.pages!20458313a8bf7e6c.37a3d5e59251ed8c",
+      "name": "Regras Gerais",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 2
+      },
+      "image": {},
+      "text": {
+        "format": 1,
+        "content": "<p><strong>CD da Tinta:</strong> 10 + metade do Nível de Personagem, arredondada para baixo, + INT.</p>\n<p><strong>Dano Cortante:</strong> Utilizado pelos ataques de lâmina, especialmente pela 9ª Forma.</p>\n<p><strong>Dano Perfurante:</strong> Utilizado pelos espinhos da Fortaleza de Ferro.</p>\n<p><strong>Dano de Concussão:</strong> Utilizado pelos efeitos de impacto e pelas sinergias Vermelhas e Amarelas.</p>\n<p><strong>Sangramento:</strong> Causa dano no início do turno do alvo durante a duração estabelecida.</p>\n<p><strong>Desequilibrado:</strong> −2 na próxima Defesa.</p>\n<p><strong>Desorientado:</strong> −2 no Acerto e impossibilidade de utilizar Reações durante sua duração.</p>\n<p><strong>Distraído:</strong> Impede Reações e concede Vantagem aos ataques contra o alvo enquanto estiver ativo.</p>\n<p><strong>Restrição de Movimentos:</strong> Impede deslocamento e Ação de Movimento.</p>\n<p><strong>Silenciado:</strong> Impede o uso de Formas de Respiração e poderes espirituais conforme as regras do status.</p>\n<p><strong>Paralisia:</strong> Aplica as incapacitações e salvaguardas previstas no sistema.</p>\n<p><strong>Vulnerável:</strong> Dobra o dano do próximo ataque bem-sucedido enquanto a condição estiver ativa.</p>\n<p><strong>Resistência:</strong> Reduz à metade o dano final do tipo protegido.</p>\n<p><strong>Redução de Dano:</strong> Subtrai o valor indicado quando o tipo de dano permitir redução.</p>\n<p><strong>Kanjis:</strong> Bônus da mesma cor não se acumulam sobre um mesmo alvo.</p>\n<p><strong>Efeitos de Contato:</strong> Aplicam-se uma vez por ação, salvo descrição expressa em contrário.</p>\n<p><strong>Exaustão:</strong> Segue as regras de níveis de Exaustão do Night Assassin's.</p>\n<hr>"
+      },
+      "video": {
+        "controls": true,
+        "volume": 0.5
+      },
+      "src": null,
+      "system": {},
+      "sort": 1500,
+      "flags": {}
+    },
+    {
+      "_id": "713518e728d79998",
+      "_key": "!journal.pages!20458313a8bf7e6c.713518e728d79998",
+      "name": "Identidade da Respiração",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 2
+      },
+      "image": {},
+      "text": {
+        "format": 1,
+        "content": "<p>A Respiração da Tinta é um estilo baseado na criatividade e no domínio do campo de batalha.</p>\n<p>Seus Kanjis modificam as capacidades dos aliados, enquanto as Formas criam névoas, criaturas, armaduras, prisões e áreas de proteção.</p>\n<p>A Nona Forma representa seu principal ataque direto.</p>\n<p>A Décima Forma representa o ápice de sua capacidade de transformar o ambiente em uma pintura viva.</p>"
+      },
+      "video": {
+        "controls": true,
+        "volume": 0.5
+      },
+      "src": null,
+      "system": {},
+      "sort": 1600,
+      "flags": {}
+    }
+  ],
+  "folder": null,
+  "sort": 1900,
+  "flags": {}
+}

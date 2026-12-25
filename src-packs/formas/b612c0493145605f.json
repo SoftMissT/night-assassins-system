@@ -1,0 +1,230 @@
+{
+  "_id": "b612c0493145605f",
+  "_key": "!items!b612c0493145605f",
+  "name": "8º PACTO O ÚLTIMO SACRIFÍCIO",
+  "type": "form",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "breathing": "sangue",
+    "catalogId": "sangue_09",
+    "order": 8,
+    "name": "PACTO O ÚLTIMO SACRIFÍCIO",
+    "nameJp": "",
+    "sheet": "Respiração do Sangue.md:348",
+    "maneuver": {
+      "label": "Completa",
+      "mode": "one",
+      "keys": [
+        "completa"
+      ]
+    },
+    "requiredBreathingLevel": 2,
+    "levelsShared": false,
+    "note": "Dai Hachi Kyotei Saigo no Gisei Tipo de Manobra: Completa Disponibilidade: nível 2 de Respiração ou superior. Custo: 6 PDR. Frequência: uma vez por combate, independentemente do modo escolhido. O campo de batalha se enche de sangue suspenso. Por um instante, cada gota se torna uma possibilidade: destruir o inimigo ou salvar quem já estava condenado. O praticante decide qual preço está disposto a pagar. Escolha um modo ao declarar o Pacto.",
+    "levels": [
+      {
+        "level": 1,
+        "gap": "intencional",
+        "pdr": null,
+        "mechanic": null,
+        "damage": "",
+        "damageTypes": [],
+        "test": "",
+        "apply": "",
+        "buff": "",
+        "resource": "",
+        "limits": "",
+        "note": "Nível 1 - Não é possível utilizar esta técnica neste nível."
+      },
+      {
+        "level": 2,
+        "gap": "",
+        "pdr": 6,
+        "mechanic": "texto",
+        "damage": "",
+        "damageTypes": [],
+        "test": "",
+        "apply": "",
+        "buff": "",
+        "resource": "",
+        "limits": "",
+        "note": "Nível 2 - Cada alvo recupera 3d8 + VIT de PDV. Custo: 6 PDR"
+      },
+      {
+        "level": 3,
+        "gap": "",
+        "pdr": 6,
+        "mechanic": "texto",
+        "damage": "",
+        "damageTypes": [],
+        "test": "",
+        "apply": "",
+        "buff": "",
+        "resource": "",
+        "limits": "",
+        "note": "Nível 3 - Cada alvo recupera 4d8 + VIT de PDV. Custo: 6 PDR"
+      },
+      {
+        "level": 4,
+        "gap": "",
+        "pdr": 6,
+        "mechanic": "texto",
+        "damage": "",
+        "damageTypes": [],
+        "test": "",
+        "apply": "",
+        "buff": "",
+        "resource": "",
+        "limits": "",
+        "note": "Nível 4 - Cada alvo recupera 5d8 + VIT de PDV. Custo: 6 PDR"
+      }
+    ],
+    "variants": [
+      {
+        "label": "Modo I Última Transfusão",
+        "maneuver": {
+          "label": "Completa",
+          "mode": "one",
+          "keys": [
+            "completa"
+          ]
+        },
+        "levels": [
+          {
+            "level": 1,
+            "gap": "intencional",
+            "pdr": null,
+            "mechanic": null,
+            "damage": "",
+            "damageTypes": [],
+            "test": "",
+            "apply": "",
+            "buff": "",
+            "resource": "",
+            "limits": "",
+            "note": "Nível 1 - Não é possível utilizar esta técnica neste nível."
+          },
+          {
+            "level": 2,
+            "gap": "",
+            "pdr": 6,
+            "mechanic": "texto",
+            "damage": "",
+            "damageTypes": [],
+            "test": "",
+            "apply": "",
+            "buff": "",
+            "resource": "",
+            "limits": "",
+            "note": "Nível 2 - Cada alvo recupera 3d8 + VIT de PDV. Custo: 6 PDR"
+          },
+          {
+            "level": 3,
+            "gap": "",
+            "pdr": 6,
+            "mechanic": "texto",
+            "damage": "",
+            "damageTypes": [],
+            "test": "",
+            "apply": "",
+            "buff": "",
+            "resource": "",
+            "limits": "",
+            "note": "Nível 3 - Cada alvo recupera 4d8 + VIT de PDV. Custo: 6 PDR"
+          },
+          {
+            "level": 4,
+            "gap": "",
+            "pdr": 6,
+            "mechanic": "texto",
+            "damage": "",
+            "damageTypes": [],
+            "test": "",
+            "apply": "",
+            "buff": "",
+            "resource": "",
+            "limits": "",
+            "note": "Nível 4 - Cada alvo recupera 5d8 + VIT de PDV. Custo: 6 PDR"
+          }
+        ],
+        "note": "O sangue suspenso se abre em um círculo ritual de vida. Todos os aliados elegíveis a até 6 m, inclusive o usuário, recebem a cura indicada. Este modo não exige sacrificar PDV. Maré Crescente: como regra especial desta revisão, a Última Transfusão também recebe o bônus de cura da Maré Crescente, sem consumir Gotas, pois canaliza a mesma reserva vital do 5º Pacto. Essa exceção é expressa; não se estende automaticamente a Hemodiálise, Drenagem, Genética Aprimorada ou Banho de Sangue. Amplificação opcional: pague 2 PDV para adicionar +2d8 à cura de um único aliado atingido, sem curar de volta esse custo na mesma ativação. Cura em 0 PDV continua aplicando Exaustão, Desequilibrado e perda de Reação. Não ressuscita mortos nem remove Ferida permanente ou Dano Necrótico em combate."
+      },
+      {
+        "label": "Modo II Sacrifício Escarlate",
+        "maneuver": {
+          "label": "Completa",
+          "mode": "one",
+          "keys": [
+            "completa"
+          ]
+        },
+        "levels": [
+          {
+            "level": 1,
+            "gap": "intencional",
+            "pdr": null,
+            "mechanic": null,
+            "damage": "",
+            "damageTypes": [],
+            "test": "",
+            "apply": "",
+            "buff": "",
+            "resource": "",
+            "limits": "",
+            "note": "Nível 1 - Não é possível utilizar esta técnica neste nível."
+          },
+          {
+            "level": 2,
+            "gap": "",
+            "pdr": 6,
+            "mechanic": "texto",
+            "damage": "",
+            "damageTypes": [],
+            "test": "",
+            "apply": "",
+            "buff": "",
+            "resource": "",
+            "limits": "",
+            "note": "Nível 2 - Causa 10d20 de dano a cada inimigo afetado. Consequência: Cai a 0 PDV, entra À Beira da Morte e realiza o Teste de Morte exigido por este Pacto. Custo: 6 PDR"
+          },
+          {
+            "level": 3,
+            "gap": "",
+            "pdr": 6,
+            "mechanic": "texto",
+            "damage": "",
+            "damageTypes": [],
+            "test": "",
+            "apply": "",
+            "buff": "",
+            "resource": "",
+            "limits": "",
+            "note": "Nível 3 - Causa 12d20 de dano a cada inimigo afetado. Consequência: cai a 0 PDV, entra À Beira da Morte e realiza duas rolagens de Teste de Morte, escolhendo o resultado mais favorável conforme a regra de Vida e Morte. Custo: 6 PDR"
+          },
+          {
+            "level": 4,
+            "gap": "",
+            "pdr": 6,
+            "mechanic": "texto",
+            "damage": "",
+            "damageTypes": [],
+            "test": "",
+            "apply": "",
+            "buff": "",
+            "resource": "",
+            "limits": "",
+            "note": "Nível 4 - Causa 12d20 + (4 × FOR) ou 12d20 + (4 × DEX) de dano a cada inimigo afetado, à escolha do praticante. Consequência: permanece com 1 PDV e fica desmaiado pelo restante do combate. Custo: 6 PDR"
+          }
+        ],
+        "note": "O praticante converte seu próprio sangue em uma explosão ofensiva. É a forma extrema preservada do livro, escolhida voluntariamente por quem aceita suas consequências. Requisitos: possuir pelo menos 5 PDV e VIT 3 ou maior ao ativar. A explosão atinge todos os inimigos na área visível de 6 m ao redor do usuário; obstáculos sólidos bloqueiam o efeito. Correção da vantagem no nível 3: o livro usa a expressão Teste de Morte com vantagem, mas na regra de vida e morte fornecida o 20 natural é mortal e o 1 natural é benéfico. Por isso, neste Pacto, vantagem significa rolar duas vezes e escolher o resultado efetivamente mais favorável, não simplesmente o maior número do dado. Aplica-se ao teste imediato provocado pelo Pacto; testes posteriores seguem a regra normal. Consequências de vida e morte: quando cai a 0 PDV, o usuário segue a trilha de Marcas de Morte, Queda Repetida e Determinação Final conforme a regra do sistema. A recuperação por aliados não apaga automaticamente as consequências de despertar a 0 PDV. No nível 4, ficar com 1 PDV evita a entrada automática em À Beira da Morte, mas o desmaio continua até o fim do combate. Por que sete Gotas não anulam o sacrifício? A versão antiga concedia uma exceção aos 50 pontos de Aura, requisito de outra escala. Sete Gotas são obtidas com frequência muito maior. Para impedir que um ataque de 10d20/12d20 se torne quase gratuito, a exceção de 50 Aura não é convertida automaticamente para sete Gotas nesta edição. Esta é uma alteração de balanceamento deliberada."
+      }
+    ],
+    "effects": [],
+    "uncertain": []
+  },
+  "folder": "cb728f733de015f5",
+  "sort": 70,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

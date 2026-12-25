@@ -1,0 +1,97 @@
+{
+  "_id": "f029d1112a3ae363",
+  "_key": "!items!f029d1112a3ae363",
+  "name": "5º Estilo - Vendaval de Inverno",
+  "type": "form",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "breathing": "vento",
+    "catalogId": "vento_06",
+    "order": 5,
+    "name": "Vendaval de Inverno",
+    "nameJp": "",
+    "sheet": "Respiração do Vento.md:334",
+    "maneuver": {
+      "label": "Única + Ataque",
+      "mode": "and",
+      "keys": [
+        "única",
+        "ataque"
+      ]
+    },
+    "requiredBreathingLevel": 1,
+    "levelsShared": false,
+    "note": "Go no Kata - Kogarashi Oroshi Tipo de Manobra: Única + Ataque Requisito: Estar acima do inimigo. O praticante utiliza a força da queda para executar três cortes arqueados e consecutivos, atingindo o adversário de cima para baixo. Poderá utilizar sua Ação de Movimento para alcançar uma posição elevada quando o ambiente permitir. Os três ataques são resolvidos individualmente. Os ataques desta técnica ignoram as resistências a dano do inimigo, preservando a propriedade original. Cada ataque possui sua própria rolagem de Acerto e poderá causar Acerto Crítico individualmente.",
+    "levels": [
+      {
+        "level": 1,
+        "gap": "",
+        "pdr": 3,
+        "mechanic": "ataque",
+        "damage": "2d4 + FDV de Dano Cortante por ataque (três ataques)",
+        "damageTypes": [],
+        "test": "",
+        "apply": "",
+        "buff": "",
+        "resource": "",
+        "limits": "",
+        "note": "Nível 1 - Executa três ataques, cada um causando 2d4 + FDV de Dano Cortante. 3 PDR."
+      },
+      {
+        "level": 2,
+        "gap": "",
+        "pdr": 3,
+        "mechanic": "ataque",
+        "damage": "2d6 + FDV de Dano Cortante por ataque (três ataques)",
+        "damageTypes": [],
+        "test": "",
+        "apply": "",
+        "buff": "",
+        "resource": "",
+        "limits": "",
+        "note": "Nível 2 - O dano de cada ataque aumenta para 2d6 + FDV Cortante. 3 PDR."
+      },
+      {
+        "level": 3,
+        "gap": "",
+        "pdr": 4,
+        "mechanic": "ataque",
+        "damage": "2d8 + FDV de Dano Cortante por ataque (três ataques), +1 em Acerto",
+        "damageTypes": [],
+        "test": "",
+        "apply": "",
+        "buff": "",
+        "resource": "",
+        "limits": "",
+        "note": "Nível 3 - O dano aumenta para 2d8 + FDV Cortante por ataque, recebendo +1 em Acerto. Após a execução, sofre 1 ponto de Exaustão. 4 PDR."
+      },
+      {
+        "level": 4,
+        "gap": "",
+        "pdr": 4,
+        "mechanic": "ataque",
+        "damage": "2d8 + FDV + DEX de Dano Cortante por ataque (três ataques), +2 em Acerto",
+        "damageTypes": [],
+        "test": "",
+        "apply": "",
+        "buff": "",
+        "resource": "",
+        "limits": "",
+        "note": "Nível 4 - O dano aumenta para 2d8 + FDV + DEX Cortante por ataque, recebendo +2 em Acerto. Após a execução, sofre 1 ponto de Exaustão. 4 PDR."
+      }
+    ],
+    "variants": [],
+    "effects": [
+      {
+        "name": "Efeito Especial - Dilaceração Descendente",
+        "note": "Caso pelo menos dois dos três ataques acertem o mesmo inimigo e causem dano ao PDV, seus cortes provocam Sangramento. Nível 1 - Sangramento de 1d4 por turno, durante 2 turnos. Nível 2 - Sangramento de 1d6 por turno, durante 2 turnos. Nível 3 - Sangramento de 1d8 por turno, durante 2 turnos. Nível 4 - Sangramento de 2d8 por turno, durante 2 turnos. Os três golpes da execução aplicam esse Sangramento uma única vez por alvo."
+      }
+    ],
+    "uncertain": []
+  },
+  "folder": "ca8acdbe6e9ac05c",
+  "sort": 40,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

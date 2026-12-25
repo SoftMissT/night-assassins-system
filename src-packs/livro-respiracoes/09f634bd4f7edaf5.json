@@ -1,0 +1,148 @@
+{
+  "_id": "09f634bd4f7edaf5",
+  "_key": "!journal!09f634bd4f7edaf5",
+  "name": "Respiração dos Insetos",
+  "pages": [
+    {
+      "_id": "3c7afea6b5f91884",
+      "_key": "!journal.pages!09f634bd4f7edaf5.3c7afea6b5f91884",
+      "name": "Respiração dos Insetos",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 1
+      },
+      "image": {},
+      "text": {
+        "format": 1,
+        "content": "<p>As técnicas sempre apresentarão uma estrutura de:</p>\n<p><strong>[ Nível de Respiração Requerido ] - [ Efeito Aplicado ] - [ Custo de PDR ]</strong></p>\n<hr>"
+      },
+      "video": {
+        "controls": true,
+        "volume": 0.5
+      },
+      "src": null,
+      "system": {},
+      "sort": 100,
+      "flags": {}
+    },
+    {
+      "_id": "5db5412e971550d8",
+      "_key": "!journal.pages!09f634bd4f7edaf5.5db5412e971550d8",
+      "name": "Passiva Especial Ferrão Venenoso",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 2
+      },
+      "image": {},
+      "text": {
+        "format": 1,
+        "content": "<p>Sempre que aplicar um dano do tipo <strong>Veneno</strong>, pode gastar <strong>1 PDR</strong> para causar um dos seguintes efeitos:</p>\n<ul>\n<li>O inimigo fica <strong>impossibilitado de regenerar vida</strong> durante o próximo turno dele (proveniente de qualquer habilidade ou técnica).</li>\n<li>O inimigo perde <strong>2 PDR</strong>.</li>\n<li>Concede um <strong>teste de Respiração da Recuperação</strong> a um único aliado à escolha deve ser usado imediatamente caso queira. Se bem-sucedido, cura <strong>metade do resultado normal</strong> (arredonda para cima).</li>\n</ul>\n<blockquote class=\"callout callout-info\">\n<p><strong>Aliado Elegível para a Recuperação</strong></p>\n<p>O aliado deve ser usuário de uma das <strong>Respirações com Sinergia com Insetos</strong>: Respiração das Flores · Respiração da Serpente · Respiração do Veneno · Respiração da Grama</p>\n</blockquote>\n<hr>"
+      },
+      "video": {
+        "controls": true,
+        "volume": 0.5
+      },
+      "src": null,
+      "system": {},
+      "sort": 200,
+      "flags": {}
+    },
+    {
+      "_id": "b50248eeb583f5e5",
+      "_key": "!journal.pages!09f634bd4f7edaf5.b50248eeb583f5e5",
+      "name": "1º Estilo Dança das Borboletas: Gracejar",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 2
+      },
+      "image": {},
+      "text": {
+        "format": 1,
+        "content": "<p><strong>Chō no Mai Tawamure</strong><br>\n<strong>Tipo de Manobra:</strong> Especial</p>\n<table>\n<thead>\n<tr><th>Nível</th><th>Ataques Adicionais</th><th>Penalidade de Dano</th><th>Vantagem</th><th>Efeito Extra</th><th>Custo</th></tr>\n</thead>\n<tbody>\n<tr><td>Nível 1</td><td>+2</td><td>−2 por acerto</td><td>1º ataque</td><td></td><td>2 PDR</td></tr>\n<tr><td>Nível 2</td><td><strong>+3</strong></td><td>−2 por acerto</td><td>1º ataque</td><td></td><td>2 PDR</td></tr>\n<tr><td>Nível 3 (V1)</td><td>+3</td><td>−2 por acerto</td><td>1º ataque</td><td>Se acertar <strong>todos</strong> os ataques: teste de <strong>CAR vs. FDV do inimigo</strong>; sucesso → <strong>Amedrontado</strong> por turnos = CAR</td><td>3 PDR</td></tr>\n<tr><td>Nível 3 (V2) <em>(Usuário de Veneno)</em></td><td>+3</td><td>−2 por acerto</td><td>1º ataque</td><td>Dano de Veneno aumenta em <strong>CAR</strong> durante 2 turnos</td><td>2 PDR</td></tr>\n<tr><td>Nível 4</td><td>+3</td><td><strong>−1 por acerto</strong></td><td>1º ataque</td><td>Efeitos das variações anteriores (se aplicável)</td><td>3 PDR</td></tr>\n</tbody>\n</table>\n<blockquote class=\"callout callout-note\">\n<p><strong>Nível 3 Variações</strong></p>\n<p>O Nível 3 possui duas variações. A <strong>Variação 2</strong> é exclusiva de <strong>Usuários de Veneno</strong>. Podem ser usadas individualmente ou <strong>ambas juntas</strong>, pagando os custos separadamente.</p>\n</blockquote>\n<hr>"
+      },
+      "video": {
+        "controls": true,
+        "volume": 0.5
+      },
+      "src": null,
+      "system": {},
+      "sort": 300,
+      "flags": {}
+    },
+    {
+      "_id": "d8c1a596aa9b9cdf",
+      "_key": "!journal.pages!09f634bd4f7edaf5.d8c1a596aa9b9cdf",
+      "name": "2º Estilo Dança da Ferroada: Mera Vibração",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 2
+      },
+      "image": {},
+      "text": {
+        "format": 1,
+        "content": "<p><strong>Hōga no Mai Manabaki</strong><br>\n<strong>Tipo de Manobra:</strong> Completa</p>\n<p>O usuário dispara contra o alvo com velocidade incrível, desferindo um único impulso fortalecido pelo momento uma picada de abelha. Para atacantes à distância, o zumbido de uma abelha acompanha o projétil em uma aura púrpura.</p>\n<p><strong>Todos os efeitos aplicados duram um número de turnos igual a DEX ou CAR do usuário</strong> (à sua escolha).</p>\n<p>Rolagem de acerto: <strong>padrão + CAR</strong>. Dano se acertar: <strong>2d10 + 2× DEX</strong>.</p>\n<p>O inimigo acertado testa <strong>FDV (C.D. 10 + FDV + CAR do usuário)</strong>. Se falhar, recebe <strong>Tontura</strong> rolagens de acerto com <strong>−2</strong> contra qualquer alvo. Não acumulável com a própria técnica.</p>\n<table>\n<thead>\n<tr><th>Nível</th><th>Efeito Adicional da Tontura / Reação Alérgica</th><th>Custo</th></tr>\n</thead>\n<tbody>\n<tr><td>Nível 1</td><td>Tontura padrão (−2 em acertos)</td><td>3 PDR</td></tr>\n<tr><td>Nível 2</td><td>A reação alérgica dificulta a respiração. Todo turno, o inimigo testa <strong>VIT (C.D. 8 + FDV + CAR)</strong>; falha: <strong>perde o turno completamente</strong></td><td>5 PDR</td></tr>\n<tr><td>Nível 3</td><td>Dano do ataque passa a ser <strong>3d10 + 2× DEX</strong></td><td>5 PDR</td></tr>\n<tr><td>Nível 4</td><td>A reação alérgica causa náuseas o atingido recebe <strong>1 ponto de Exaustão por turno</strong>, máximo de <strong>3</strong> por esta técnica (pode ser cancelado passando no teste de VIT)</td><td>6 PDR</td></tr>\n</tbody>\n</table>\n<hr>"
+      },
+      "video": {
+        "controls": true,
+        "volume": 0.5
+      },
+      "src": null,
+      "system": {},
+      "sort": 400,
+      "flags": {}
+    },
+    {
+      "_id": "b860defd391d8f44",
+      "_key": "!journal.pages!09f634bd4f7edaf5.b860defd391d8f44",
+      "name": "3º Estilo Dança da Libélula: Olho Hexagonal",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 2
+      },
+      "image": {},
+      "text": {
+        "format": 1,
+        "content": "<p><strong>Seirei no Mai Fukugan Rokkaku</strong><br>\n<strong>Tipo de Manobra:</strong> Ataque</p>\n<p>O usuário desfere <strong>6 ataques rápidos</strong>.</p>\n<p><strong>Versão Padrão:</strong></p>\n<table>\n<thead>\n<tr><th>Nível</th><th>Efeito</th><th>Custo</th></tr>\n</thead>\n<tbody>\n<tr><td>Nível 1</td><td>Não é possível usar!</td><td></td></tr>\n<tr><td>Nível 2</td><td>6 ataques padrão</td><td>7 PDR</td></tr>\n<tr><td>Nível 3</td><td>Igual ao anterior + <strong>+2 nas rolagens de acerto</strong></td><td>7 PDR</td></tr>\n<tr><td>Nível 4</td><td>Igual ao anterior + <strong>+1 de dano extra por acerto</strong></td><td>7 PDR</td></tr>\n</tbody>\n</table>\n<p><strong>Variação Usuários de Veneno</strong> <em>(a cada ataque bem-sucedido, aplica 1 acúmulo de veneno):</em></p>\n<table>\n<thead>\n<tr><th>Nível</th><th>Efeito</th><th>Custo</th></tr>\n</thead>\n<tbody>\n<tr><td>Nível 1</td><td>Não é possível usar!</td><td></td></tr>\n<tr><td>Nível 2</td><td>Efeitos do veneno têm <strong>dano dobrado</strong> e duram <strong>+1 turno adicional</strong></td><td>6 PDR</td></tr>\n<tr><td>Nível 3</td><td>Igual ao anterior + a C.D. para resistir ou escapar de qualquer técnica aumenta em <strong>+2</strong> enquanto o inimigo estiver sob efeito do veneno desta técnica</td><td>7 PDR</td></tr>\n<tr><td>Nível 4</td><td>Igual ao anterior + se acertar <strong>ao menos 3 dos 6 ataques</strong>, o inimigo recebe <strong>Tontura</strong> (−2 em acertos contra qualquer alvo) por turnos = CAR ou DEX à sua escolha. Não acumulável com a própria técnica</td><td>7 PDR</td></tr>\n</tbody>\n</table>\n<hr>"
+      },
+      "video": {
+        "controls": true,
+        "volume": 0.5
+      },
+      "src": null,
+      "system": {},
+      "sort": 500,
+      "flags": {}
+    },
+    {
+      "_id": "5e146e2400f73336",
+      "_key": "!journal.pages!09f634bd4f7edaf5.5e146e2400f73336",
+      "name": "4º Estilo Dança da Centopeia: Zigue-Zague de Cem Pernas",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 2
+      },
+      "image": {},
+      "text": {
+        "format": 1,
+        "content": "<p><strong>Gokō no Mai Hyakusoku Jabara</strong><br>\n<strong>Tipo de Manobra:</strong> Única + Movimento</p>\n<blockquote class=\"callout callout-warning\">\n<p><strong>Requisito</strong></p>\n<p><strong>DEX 4 ou mais</strong></p>\n</blockquote>\n<p>O espadachim corre em velocidade máxima em um padrão de zigue-zague, desferindo um único impulso poderoso na vítima desprotegida. A velocidade ofuscante e o padrão irregular confundem o oponente e criam uma abertura. Para atacantes à distância, o padrão hexagonal ofusca os olhos do inimigo que tenta acompanhar o movimento.</p>\n<table>\n<thead>\n<tr><th>Nível</th><th>Efeito</th><th>Custo</th></tr>\n</thead>\n<tbody>\n<tr><td>Nível 1</td><td>Não é possível usar!</td><td></td></tr>\n<tr><td>Nível 2</td><td>Não é possível usar!</td><td></td></tr>\n<tr><td>Nível 3</td><td>Durante <strong>3 turnos</strong> ao redor do alvo: <strong>+3 de Esquiva</strong> + <strong>vantagem em todos os ataques</strong>. No último turno, o ataque final é <strong>automaticamente crítico</strong> + <strong>4d10 de dano adicional</strong></td><td>6 PDR</td></tr>\n<tr><td>Nível 4</td><td>Igual ao anterior + dano adicional do ataque final passa a <strong>6d10</strong></td><td>6 PDR</td></tr>\n</tbody>\n</table>\n<blockquote class=\"callout callout-warning\">\n<p><strong>Penalidade Pós-Uso</strong></p>\n<p>Após a execução completa, o usuário recebe automaticamente <strong>2 pontos de Exaustão</strong>.</p>\n</blockquote>\n<blockquote class=\"callout callout-success\">\n<p><strong>Passiva Dano de Veneno / Ferida por Ataque Padrão</strong></p>\n<p>Apesar de só poder ser usada a partir do Nível 3, esta passiva está ativa <strong>desde o Nível 1</strong>:</p>\n<ul>\n<li><strong>Níveis 1–2:</strong> ataques padrão (não fortalecidos por técnicas) causam <strong>+1 de Dano de Veneno</strong> por acerto bem-sucedido mesmo sem a especialização de Usuário de Veneno.</li>\n<li><strong>Nível 3 em diante:</strong> esse bônus passa a ser <strong>Dano de Ferida</strong> (aplicado diretamente nos PDV Máximos do inimigo) ao invés de Veneno.</li>\n</ul>\n<p><strong>Não é efeito de contato</strong> aplicável mais de uma vez por ação.</p>\n</blockquote>"
+      },
+      "video": {
+        "controls": true,
+        "volume": 0.5
+      },
+      "src": null,
+      "system": {},
+      "sort": 600,
+      "flags": {}
+    }
+  ],
+  "folder": null,
+  "sort": 4300,
+  "flags": {}
+}

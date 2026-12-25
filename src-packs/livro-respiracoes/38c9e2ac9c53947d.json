@@ -1,0 +1,217 @@
+{
+  "_id": "38c9e2ac9c53947d",
+  "_key": "!journal!38c9e2ac9c53947d",
+  "name": "Respiração da Pedra",
+  "pages": [
+    {
+      "_id": "3bfb5b5359cf7ec8",
+      "_key": "!journal.pages!38c9e2ac9c53947d.3bfb5b5359cf7ec8",
+      "name": "Respiração da Pedra",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 1
+      },
+      "image": {},
+      "text": {
+        "format": 1,
+        "content": "<p><strong>Iwa no Kokyū</strong></p>\n<p>A Respiração da Pedra utiliza força esmagadora, estabilidade corporal e percepção sísmica para dominar o combate. Suas técnicas combinam golpes de Concussão, defesas circulares e vibrações capazes de desestabilizar inimigos.</p>\n<p>O praticante pode utilizar diferentes armas, adaptando os movimentos de acordo com seu equipamento.</p>\n<p>As técnicas seguem a estrutura:</p>\n<p><strong>[ Nível de Respiração Requerido ] - [ Efeito Aplicado ] - [ Custo de PDR ]</strong></p>\n<hr>"
+      },
+      "video": {
+        "controls": true,
+        "volume": 0.5
+      },
+      "src": null,
+      "system": {},
+      "sort": 100,
+      "flags": {}
+    },
+    {
+      "_id": "3d85454d770fd507",
+      "_key": "!journal.pages!38c9e2ac9c53947d.3d85454d770fd507",
+      "name": "Passiva Especial - Status de Quebra",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 2
+      },
+      "image": {},
+      "text": {
+        "format": 1,
+        "content": "<p><strong>Tipo de Manobra:</strong> Passiva</p>\n<p>Sempre que uma ação do praticante causar efetivamente Dano de Concussão, recebe <strong>1 acúmulo de Quebra</strong>. Cada acúmulo reduz em 1 o resultado natural necessário para conseguir um Acerto Crítico. O limite de acúmulos é igual à <strong>FOR do praticante</strong>.</p>\n<p><strong>Exemplo:</strong> Um personagem com FOR 5 poderá acumular até 5 pontos de Quebra, reduzindo o resultado natural necessário para um crítico de 20 para 15.</p>\n<p><strong>Regras de Acúmulo:</strong></p>\n<ul>\n<li>Cada ação poderá gerar somente 1 Quebra, independentemente da quantidade de golpes ou alvos atingidos.</li>\n<li>Efeitos sísmicos e danos automáticos de Concussão também poderão gerar Quebra.</li>\n<li>O efeito deverá causar dano efetivo. Danos completamente evitados ou reduzidos a zero não geram acúmulos.</li>\n<li>Os acúmulos permanecem até o final do combate, quando são reiniciados.</li>\n<li>O benefício acompanha o praticante, mesmo que ele troque de arma.<br>\nO novo acúmulo começa a beneficiar os ataques seguintes, sem alterar retroativamente o golpe que o gerou.</li>\n</ul>\n<hr>"
+      },
+      "video": {
+        "controls": true,
+        "volume": 0.5
+      },
+      "src": null,
+      "system": {},
+      "sort": 200,
+      "flags": {}
+    },
+    {
+      "_id": "a6ec9265c60433da",
+      "_key": "!journal.pages!38c9e2ac9c53947d.a6ec9265c60433da",
+      "name": "1º Estilo - Serpentino Duplo",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 2
+      },
+      "image": {},
+      "text": {
+        "format": 1,
+        "content": "<p><strong>Ichi no Kata - Jamongan Sōkyoku</strong></p>\n<p><strong>Tipo de Manobra:</strong> Única</p>\n<p>Após acertar um ataque, o praticante transmite um segundo impacto devastador ao inimigo, esmagando seu corpo com a força do golpe anterior. O inimigo deverá realizar um teste de VIT contra:</p>\n<p><strong>CD = 10 + FOR + 1 para cada 10 pontos de dano efetivo causado pelo ataque inicial.</strong></p>\n<p><strong>Falha -</strong> Recebe o dano adicional indicado.<br>\n<strong>Sucesso -</strong> Evita completamente o segundo impacto.</p>\n<p><strong>Nível 1 -</strong> Acrescenta 1d4 de Dano de Ferida + 1d6 de Concussão. <strong>1 PDR.</strong><br>\n<strong>Nível 2 -</strong> O dano adicional aumenta para 1d6 de Ferida + 2d6 de Concussão. <strong>2 PDR.</strong><br>\n<strong>Nível 3 -</strong> O dano adicional aumenta para 2d4 de Ferida + 3d6 de Concussão. <strong>2 PDR.</strong><br>\n<strong>Nível 4 -</strong> O dano adicional aumenta para 2d4 de Ferida + 4d6 + FOR de Concussão. <strong>3 PDR.</strong></p>\n<p><strong>Segundo Impacto:</strong> Não exige nova rolagem de Acerto e não constitui outro Ataque Padrão.</p>\n<p>O Dano de Ferida reduz o PDV Máximo do inimigo e se aplica somente ao dano adicional da técnica.</p>\n<p>A Concussão causada pela Ação Única poderá gerar 1 acúmulo de Quebra, respeitando seu limite por ação.</p>\n<hr>"
+      },
+      "video": {
+        "controls": true,
+        "volume": 0.5
+      },
+      "src": null,
+      "system": {},
+      "sort": 300,
+      "flags": {}
+    },
+    {
+      "_id": "2aefbeca06b21eb4",
+      "_key": "!journal.pages!38c9e2ac9c53947d.2aefbeca06b21eb4",
+      "name": "2º Estilo - Quebra Superior / Esmagamento da Superfície / Pedregulho Gigante",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 2
+      },
+      "image": {},
+      "text": {
+        "format": 1,
+        "content": "<p><strong>Ni no Kata - Tenmen Kudaki / Hyōmen Kurasshu / Kyoseki</strong></p>\n<p><strong>Tipo de Manobra:</strong> Ataque</p>\n<p>O praticante concentra sua força em um golpe esmagador, transmitindo uma poderosa vibração ao corpo do inimigo e provocando ferimentos internos.</p>\n<p>A execução varia conforme a arma utilizada:</p>\n<p><strong>Quebra Superior -</strong> Um golpe horizontal que atinge o centro de equilíbrio do adversário.</p>\n<p><strong>Esmagamento da Superfície -</strong> Um golpe descendente que concentra todo o peso da arma sobre o alvo.</p>\n<p><strong>Pedregulho Gigante -</strong> Um disparo ou arremesso envolvido por energia sísmica, produzindo o impacto de uma grande rocha.</p>\n<p>As variações possuem os mesmos efeitos e podem ser adaptadas visualmente à arma do praticante.</p>\n<ul>\n<li><strong>Nível 1 -</strong> Causa 3d10 de Concussão e aplica Sangramento de 4 pontos durante 2 turnos. <strong>3 PDR.</strong></li>\n<li><strong>Nível 2 -</strong> Mantém 3d10 de Concussão e aumenta o Sangramento para 5 pontos durante 2 turnos. <strong>3 PDR.</strong></li>\n<li><strong>Nível 3 -</strong> O dano aumenta para 4d10 de Concussão e o Sangramento para 6 pontos durante 2 turnos. <strong>4 PDR.</strong></li>\n<li><strong>Nível 4 -</strong> O dano aumenta para 5d10 de Concussão e o Sangramento para 7 pontos durante 2 turnos. <strong>4 PDR.</strong></li>\n</ul>\n<p><strong>Sangramento:</strong> O inimigo atingido sofre o dano indicado no início de cada um de seus próximos dois turnos.</p>\n<p>A técnica exige uma rolagem de Acerto e poderá gerar 1 Quebra caso cause Dano de Concussão efetivo.</p>\n<hr>"
+      },
+      "video": {
+        "controls": true,
+        "volume": 0.5
+      },
+      "src": null,
+      "system": {},
+      "sort": 400,
+      "flags": {}
+    },
+    {
+      "_id": "d3c622bfc9ba004b",
+      "_key": "!journal.pages!38c9e2ac9c53947d.d3c622bfc9ba004b",
+      "name": "3º Estilo - Pele de Pedra / Flechas de Pedra",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 2
+      },
+      "image": {},
+      "text": {
+        "format": 1,
+        "content": "<p><strong>San no Kata - Ganku no Hadae / Sutōn'arō</strong></p>\n<p><strong>Tipo de Manobra:</strong> Reação</p>\n<p>O praticante utiliza movimentos circulares ou vibrações sísmicas para interceptar ataques dirigidos contra si ou contra um aliado a até 3m.</p>\n<p>Ao ativar a técnica, deverá escolher uma das duas modalidades abaixo.</p>\n<h3>Modalidade 1 - Defesa Circular</h3>\n<p>O praticante movimenta sua arma continuamente, desviando os ataques de uma mesma sequência ofensiva.</p>\n<p>A penalidade é aplicada às rolagens de Acerto inimigas, antes da resolução das Defesas.</p>\n<ul>\n<li><strong>Nível 1 -</strong> Reduz o Acerto de um ataque inimigo em 1 + FOR ou DEX. <strong>3 PDR.</strong></li>\n</ul>\n<ul>\n<li><strong>Nível 2 -</strong> A redução aumenta para 2 + FOR ou DEX e poderá afetar até 2 ataques da mesma sequência. <strong>3 PDR.</strong></li>\n</ul>\n<ul>\n<li><strong>Nível 3 -</strong> Igual ao nível anterior, afetando até 3 ataques. Também recebe +1 em Bloqueio contra o agressor durante 2 turnos. <strong>3 PDR.</strong></li>\n</ul>\n<ul>\n<li><strong>Nível 4 -</strong> Igual ao nível anterior, afetando até 4 ataques. Caso o agressor erre um ataque afetado, poderá realizar imediatamente um Ataque Padrão contra ele. <strong>4 PDR.</strong></li>\n</ul>\n<p><strong>Execução:</strong> O praticante escolhe FOR para interceptações firmes ou DEX para desvios precisos.</p>\n<p>A técnica protege contra uma única ação ofensiva inimiga, mesmo que ela possua vários golpes. Cada ataque continua sendo resolvido individualmente.</p>\n<p>O contra-ataque do Nível 4 somente poderá ocorrer uma vez por ativação e exige que o agressor esteja ao alcance da arma.</p>\n<h3>Modalidade 2 - Barreira Sísmica</h3>\n<p>O praticante concentra energia no solo, erguendo uma breve barreira ou produzindo uma onda contrária para amortecer um ataque físico.</p>\n<ul>\n<li><strong>Nível 1 -</strong> Reduz o dano recebido em 1d6 + FOR. <strong>3 PDR.</strong></li>\n</ul>\n<ul>\n<li><strong>Nível 2 -</strong> A redução aumenta para 2d6 + FOR. <strong>3 PDR.</strong></li>\n</ul>\n<ul>\n<li><strong>Nível 3 -</strong> A redução aumenta para 3d6 + FOR. <strong>3 PDR.</strong></li>\n</ul>\n<ul>\n<li><strong>Nível 4 -</strong> A redução aumenta para 4d6 + FOR. <strong>4 PDR.</strong></li>\n</ul>\n<p><strong>Proteção:</strong> A redução se aplica a um único ataque ou efeito que cause Dano Cortante, Perfurante ou de Concussão.</p>\n<p>Poderá proteger o próprio praticante ou um aliado a até 3m, incluindo contra efeitos físicos em área que não exijam rolagem de Acerto.</p>\n<p><strong>Limitação:</strong> Não reduz Dano Trovejante nem Dano de Impacto que ignore reduções provenientes de barreiras.</p>\n<h3>Regras de Proteção</h3>\n<p>As duas modalidades são alternativas. Uma única ativação não poderá executar ambas.</p>\n<p>Defesa Circular não concede Reações adicionais. Barreira Sísmica não anula automaticamente o ataque ou suas condições negativas.</p>\n<p>Caso a 5ª Forma esteja ativa, a redução da Barreira Sísmica será aplicada antes da Resistência de Coração da Montanha.</p>\n<h3>Sinergia - Recuperação de PDR</h3>\n<p>Quando a técnica proteger um aliado de uma Respiração compatível, ele poderá realizar um teste de FDV contra <strong>CD 16 − CAR do praticante da Pedra</strong>.</p>\n<p>Em caso de sucesso, recupera PDR igual à metade da CAR do praticante, arredondada para cima.</p>\n<p><strong>Respirações de Sinergia:</strong> Metal, Cristal e Madeira.</p>\n<hr>"
+      },
+      "video": {
+        "controls": true,
+        "volume": 0.5
+      },
+      "src": null,
+      "system": {},
+      "sort": 500,
+      "flags": {}
+    },
+    {
+      "_id": "24fb5238866b74ef",
+      "_key": "!journal.pages!38c9e2ac9c53947d.24fb5238866b74ef",
+      "name": "4º Estilo - Riólito, Subjugação Rápida / Ravina",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 2
+      },
+      "image": {},
+      "text": {
+        "format": 1,
+        "content": "<p><strong>Shi no Kata - Ryūmongan, Sokusei / Keikoku</strong></p>\n<p><strong>Tipo de Manobra:</strong> Ataque + Especial</p>\n<p>O praticante desfere dois golpes esmagadores em rápida sucessão, atacando o inimigo por diferentes ângulos.</p>\n<p>Cada golpe exige uma rolagem de Acerto independente contra Esquiva ou Bloqueio.</p>\n<ul>\n<li><strong>Nível 1 -</strong> Não é possível utilizar esta técnica.</li>\n</ul>\n<ul>\n<li><strong>Nível 2 -</strong> Não é possível utilizar esta técnica.</li>\n</ul>\n<ul>\n<li><strong>Nível 3 -</strong> Realiza 2 ataques, causando 6d6 de Dano de Concussão por acerto. <strong>6 PDR.</strong></li>\n</ul>\n<ul>\n<li><strong>Nível 4 -</strong> O dano aumenta para 8d6 de Concussão por acerto. <strong>6 PDR.</strong></li>\n</ul>\n<p><strong>Recuperação por Crítico:</strong> Caso obtenha pelo menos um Acerto Crítico durante a execução, recupera 2 PDR.</p>\n<p>A recuperação somente poderá ocorrer uma vez por utilização, mesmo que ambos os ataques sejam críticos.</p>\n<p><strong>Status de Quebra:</strong> Como a técnica utiliza uma Ação de Ataque e uma Ação Especial, poderá gerar até 2 acúmulos de Quebra, desde que ambos os golpes causem Concussão efetiva.</p>\n<hr>"
+      },
+      "video": {
+        "controls": true,
+        "volume": 0.5
+      },
+      "src": null,
+      "system": {},
+      "sort": 600,
+      "flags": {}
+    },
+    {
+      "_id": "6b6dbcceba413612",
+      "_key": "!journal.pages!38c9e2ac9c53947d.6b6dbcceba413612",
+      "name": "5º Estilo - Coração da Montanha",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 2
+      },
+      "image": {},
+      "text": {
+        "format": 1,
+        "content": "<p><strong>Go no Kata - Kaifuku-ryoku</strong></p>\n<p><strong>Tipo de Manobra:</strong> Especial</p>\n<p><strong>Custo Fixo:</strong> 5 PDR.</p>\n<p><strong>Duração:</strong> 3 turnos, contando o turno da ativação.</p>\n<p><strong>Limite:</strong> Uma utilização por combate.</p>\n<p>O praticante estabiliza sua respiração e firma o corpo no terreno, transformando sua postura em uma fortaleza. As vibrações do solo ampliam sua percepção, enquanto sua força permite absorver e devolver impactos.</p>\n<p>Os benefícios são cumulativos conforme o Nível de Respiração.</p>\n<p><strong>Nível 1 - Corpo de Pedra</strong></p>\n<p>Recebe Resistência a Dano Cortante, Perfurante e de Concussão, sofrendo metade do dano dessas fontes.</p>\n<p>Enquanto estiver apoiado no solo, também recebe Vantagem nos testes para resistir a Derrubado e Empurrado. <strong>5 PDR.</strong></p>\n<p><strong>Nível 2 - Sentido Sísmico</strong></p>\n<p>Mantém os benefícios anteriores e percebe a posição aproximada de criaturas em movimento, num raio de 6m, desde que estejam em contato com o mesmo terreno.</p>\n<p>A percepção não funciona contra criaturas voadoras ou sem contato adequado com o solo. <strong>5 PDR.</strong></p>\n<p><strong>Nível 3 - Contra-Impacto Sísmico</strong></p>\n<p>Mantém os benefícios anteriores.</p>\n<p>Uma vez por rodada, após um Bloqueio bem-sucedido, poderá gastar 1 PDR para transmitir uma onda de Concussão contra o agressor, desde que ele esteja a até 3m e em contato com o solo.</p>\n<p>O inimigo realiza FOR contra <strong>CD 10 + FOR do praticante</strong>.</p>\n<p><strong>Falha -</strong> Recebe 1d6 de Concussão e é empurrado 1,5m.</p>\n<p><strong>Sucesso -</strong> Evita o dano e o empurrão.</p>\n<p>O Contra-Impacto não exige uma nova Reação. <strong>5 PDR na ativação + 1 PDR por Contra-Impacto.</strong></p>\n<p><strong>Nível 4 - Terremoto de Retaliação</strong></p>\n<p>Mantém os benefícios anteriores.</p>\n<p>O Contra-Impacto passa a causar 2d6 de Concussão.</p>\n<p>Caso o inimigo falhe no teste de FOR, o praticante poderá escolher entre:</p>\n<p><strong>Empurrar -</strong> Desloca o inimigo até 3m.</p>\n<p><strong>Derrubar -</strong> Aplica Derrubado ao inimigo.</p>\n<p>O impacto também poderá tornar o solo em um raio de 1,5m ao redor do alvo um Terreno Difícil até o início do próximo turno do praticante.</p>\n<p><strong>5 PDR na ativação + 1 PDR por Contra-Impacto.</strong></p>\n<h3>Regras do Coração da Montanha</h3>\n<p><strong>Resistência:</strong> O dano físico comum é reduzido à metade após as reduções numéricas aplicáveis, arredondando o resultado final para baixo.</p>\n<p><strong>Sentido Sísmico:</strong> Revela posições aproximadas e movimentações, mas não identifica automaticamente características, habilidades ou intenções dos inimigos.</p>\n<p><strong>Contra-Impacto:</strong> Pode gerar 1 acúmulo de Quebra quando causar Concussão efetiva, respeitando o limite de um acúmulo por ação ou evento defensivo que o originou.</p>\n<p><strong>Retaliações:</strong> Um mesmo Bloqueio não poderá gerar simultaneamente o Contra-Impacto desta Forma e o contra-ataque da 3ª Forma. O praticante deverá escolher um deles.</p>\n<p><strong>Contato com o Solo:</strong> A perda de contato com o terreno suspende apenas os benefícios que dependem dele. A Resistência física continua funcionando.</p>\n<h3>Sinergia - Marca do Exterminador</h3>\n<p>Caso o praticante ative a Marca do Exterminador durante um combate em que já tenha utilizado Coração da Montanha, poderá reativar esta técnica automaticamente.</p>\n<p>Essa reativação não exige uma nova ação nem custo adicional de ativação.</p>\n<p>Os benefícios permanecerão ativos até o final do combate, encerrando-se antecipadamente caso uma regra específica da Marca ou do personagem determine o contrário.</p>\n<p>O custo de 1 PDR por Contra-Impacto continua sendo aplicado normalmente.</p>\n<hr>"
+      },
+      "video": {
+        "controls": true,
+        "volume": 0.5
+      },
+      "src": null,
+      "system": {},
+      "sort": 700,
+      "flags": {}
+    },
+    {
+      "_id": "b0df34c071d9ca00",
+      "_key": "!journal.pages!38c9e2ac9c53947d.b0df34c071d9ca00",
+      "name": "Regras Gerais da Respiração da Pedra",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 2
+      },
+      "image": {},
+      "text": {
+        "format": 1,
+        "content": "<p><strong>Dano de Concussão:</strong> Representa esmagamento, vibração e impacto físico direto. Pode gerar Status de Quebra.</p>\n<p><strong>Dano de Ferida:</strong> Reduz permanentemente o PDV Máximo do alvo. Não é recuperado por regeneração comum.</p>\n<p><strong>Sangramento:</strong> Causa o dano indicado no início do turno do alvo durante sua duração.</p>\n<p><strong>Derrubado:</strong> Aplica as penalidades normais do status. Levantar-se custa metade da Ação de Movimento.</p>\n<p><strong>Resistência:</strong> Reduz à metade o dano do tipo especificado, após as reduções numéricas aplicáveis.</p>\n<p><strong>Barreira Sísmica:</strong> Não reduz tipos de dano que expressamente ignoram barreiras ou proíbem redução.</p>\n<p><strong>Acertos Críticos:</strong> O Status de Quebra altera somente o resultado natural necessário para obter um crítico. Não concede acertos automáticos adicionais nem ataques extras.</p>\n<hr>"
+      },
+      "video": {
+        "controls": true,
+        "volume": 0.5
+      },
+      "src": null,
+      "system": {},
+      "sort": 800,
+      "flags": {}
+    },
+    {
+      "_id": "d8827184cf1bde94",
+      "_key": "!journal.pages!38c9e2ac9c53947d.d8827184cf1bde94",
+      "name": "Identidade da Respiração",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 2
+      },
+      "image": {},
+      "text": {
+        "format": 1,
+        "content": "<p>A Respiração da Pedra representa o domínio da força, da resistência e da estabilidade.</p>\n<p>Seu praticante utiliza impactos para acumular Quebra, defende-se contra ataques sucessivos e transforma a própria posição em uma vantagem estratégica.</p>\n<p>Suas técnicas não exigem o machado e o mangual utilizados por Gyomei, podendo ser adaptadas às armas do personagem.</p>\n<p>O controle sísmico permanece limitado à percepção de vibrações, à defesa física e a alterações breves no terreno.</p>"
+      },
+      "video": {
+        "controls": true,
+        "volume": 0.5
+      },
+      "src": null,
+      "system": {},
+      "sort": 900,
+      "flags": {}
+    }
+  ],
+  "folder": null,
+  "sort": 1500,
+  "flags": {}
+}

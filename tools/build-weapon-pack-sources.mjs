@@ -1,24 +1,41 @@
 import { createHash } from 'node:crypto';
 import { mkdirSync, readdirSync, unlinkSync, writeFileSync } from 'node:fs';
+import { pathToFileURL } from 'node:url';
 import { WEAPONS, weaponItemData } from '../module/core/weapons.mjs';
 
-const output = new URL('../build/compendium/armas-cacador/', import.meta.url);
-mkdirSync(output, { recursive: true });
+const OUTPUT = new URL('../build/compendium/armas-cacador/', import.meta.url);
 
-const documents = new Map();
-for (const weapon of WEAPONS) {
-    const id = createHash('sha256').update(`night-assassins:weapon:${weapon.id}`).digest('hex').slice(0, 16);
-    if (documents.has(id)) throw new Error(`ID duplicado no compêndio de armas: ${weapon.id}`);
-    documents.set(id, { _id: id, _key: `!items!${id}`, ...weaponItemData(weapon), effects: [] });
-}
+/** ID estável do documento de arma: o mesmo catálogo gera sempre o mesmo ID. */
+export const weaponDocumentId = (weaponId) =>
+    createHash('sha256').update(`night-assassins:weapon:${weaponId}`).digest('hex').slice(0, 16);
 
-for (const [id, item] of documents) {
-    writeFileSync(new URL(`${id}.json`, output), JSON.stringify(item, null, 2) + '\n');
-}
-for (const entry of readdirSync(output, { withFileTypes: true })) {
-    if (!entry.isFile() || !/^[a-f0-9]{16}\.json$/.test(entry.name)) {
-        throw new Error(`Arquivo inesperado na saída gerada do compêndio: ${entry.name}`);
+/** Documentos do compêndio de armas, um por arma do catálogo. Não escreve nada. */
+export function buildWeaponDocuments(weapons = WEAPONS) {
+    const documents = new Map();
+    for (const weapon of weapons) {
+        const id = weaponDocumentId(weapon.id);
+        if (documents.has(id)) throw new Error(`ID duplicado no compêndio de armas: ${weapon.id}`);
+        documents.set(id, { _id: id, _key: `!items!${id}`, ...weaponItemData(weapon), effects: [] });
     }
-    if (!documents.has(entry.name.slice(0, -5))) unlinkSync(new URL(entry.name, output));
+    return documents;
 }
-console.log(`${documents.size} armas nativas prontas para compilar.`);
+
+/** Escreve um JSON por arma e remove arquivos de builds anteriores que não pertencem ao catálogo. */
+export function writeWeaponSources(documents, output = OUTPUT) {
+    mkdirSync(output, { recursive: true });
+    for (const [id, item] of documents) {
+        writeFileSync(new URL(`${id}.json`, output), JSON.stringify(item, null, 2) + '\n');
+    }
+    for (const entry of readdirSync(output, { withFileTypes: true })) {
+        if (!entry.isFile() || !/^[a-f0-9]{16}\.json$/.test(entry.name)) {
+            throw new Error(`Arquivo inesperado na saída gerada do compêndio: ${entry.name}`);
+        }
+        if (!documents.has(entry.name.slice(0, -5))) unlinkSync(new URL(entry.name, output));
+    }
+    return documents.size;
+}
+
+if (import.meta.url === pathToFileURL(process.argv[1]).href) {
+    const count = writeWeaponSources(buildWeaponDocuments());
+    console.log(`${count} armas nativas prontas para compilar.`);
+}

@@ -1,0 +1,100 @@
+{
+  "_id": "bbc5c9c2fac8ee4e",
+  "_key": "!items!bbc5c9c2fac8ee4e",
+  "name": "8ª Forma - A Forja que Criou a Si Mesma",
+  "type": "form",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "breathing": "metal",
+    "catalogId": "metal_09",
+    "order": 8,
+    "name": "A Forja que Criou a Si Mesma",
+    "nameJp": "",
+    "sheet": "Respiração do Metal.md:301",
+    "maneuver": {
+      "label": "Completa",
+      "mode": "one",
+      "keys": [
+        "completa"
+      ]
+    },
+    "requiredBreathingLevel": 3,
+    "levelsShared": false,
+    "note": "Hachi no Kata: Mizukara o Tsukutta Tatara Tipo de Manobra: Completa Requisito: Nível 3 de Respiração e pelo menos 2 acertos acumulados através da Quinta Forma. O usuário concentra toda a força acumulada durante a batalha, reunindo em um único ataque a resistência, a pressão e o poder obtidos através da própria forja corporal. Seu corpo assume a função de uma fornalha, enquanto a Nichirin recebe toda a energia produzida pelos golpes anteriores. Ao executar a técnica, libera essa força em um impacto devastador.",
+    "levels": [
+      {
+        "level": 1,
+        "gap": "intencional",
+        "pdr": null,
+        "mechanic": null,
+        "damage": "",
+        "damageTypes": [],
+        "test": "",
+        "apply": "",
+        "buff": "",
+        "resource": "",
+        "limits": "",
+        "note": "Nível 1 - Não é possível usar!"
+      },
+      {
+        "level": 2,
+        "gap": "intencional",
+        "pdr": null,
+        "mechanic": null,
+        "damage": "",
+        "damageTypes": [],
+        "test": "",
+        "apply": "",
+        "buff": "",
+        "resource": "",
+        "limits": "",
+        "note": "Nível 2 - Não é possível usar!"
+      },
+      {
+        "level": 3,
+        "gap": "",
+        "pdr": 8,
+        "mechanic": "texto",
+        "damage": "",
+        "damageTypes": [],
+        "test": "",
+        "apply": "",
+        "buff": "",
+        "resource": "",
+        "limits": "",
+        "note": "Nível 3 - Causa 6d10 + FOR de dano de Concussão, acrescentando +1d8 para cada acerto acumulado através da Quinta Forma, até o máximo de quatro acertos. O golpe ignora Resistência a dano de Concussão do alvo. 8 PDR."
+      },
+      {
+        "level": 4,
+        "gap": "",
+        "pdr": 10,
+        "mechanic": "texto",
+        "damage": "",
+        "damageTypes": [],
+        "test": "",
+        "apply": "",
+        "buff": "",
+        "resource": "",
+        "limits": "",
+        "note": "Nível 4 - Causa 8d10 + FOR de dano de Concussão, acrescentando +1d10 para cada acerto acumulado através da Quinta Forma, até o máximo de quatro acertos. O golpe ignora Resistências físicas aplicáveis contra seu dano. Se acertar, o alvo realiza um teste de VIT com CD igual a 10 + FOR do usuário. Caso falhe, recebe Derrubado. 10 PDR."
+      }
+    ],
+    "variants": [],
+    "effects": [
+      {
+        "name": "Metal Branco: Golpe de Forja",
+        "note": "Se Metal Branco estiver ativo durante a execução da Oitava Forma, o ataque recebe +2d10 de Concussão. Após a resolução do golpe, Metal Branco é encerrado imediatamente, aplicando apenas o nível de Exaustão previsto para o fim desse estado."
+      },
+      {
+        "name": "Consumo dos Acúmulos",
+        "note": "A Oitava Forma utiliza uma única rolagem de Acerto. Após sua execução, todos os acertos acumulados pela Quinta Forma são consumidos, encerrando os bônus de características concedidos por ela, independentemente de o ataque acertar ou errar. Limite: Uma utilização por combate."
+      }
+    ],
+    "uncertain": []
+  },
+  "folder": "5bb42fa33e8d08a4",
+  "sort": 70,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

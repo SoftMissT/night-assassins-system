@@ -7,7 +7,14 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 
-import { fireHook, log, makeActor, reset } from './helpers/foundry-stubs.mjs';
+import {
+    clickCard,
+    fireHook,
+    lastChatButtonDataset,
+    log,
+    makeActor,
+    reset,
+} from './helpers/foundry-stubs.mjs';
 
 const actions = await import('../module/apps/combat-actions.mjs');
 const { FORMS } = await import('../module/core/breathing.mjs');
@@ -206,6 +213,8 @@ test('Abaixo de Zero N4: a explosão de 6d4 não leva o FDV da própria Forma', 
     reset();
     const actor = userOf();
     await actions.useForm(actor, formOf('neve_06'), 4);
+    // Abaixo de Zero rola o acerto primeiro: a explosão sai pelo botão "Dano da Forma", depois do acerto.
+    await clickCard('[data-nas-form-damage]', lastChatButtonDataset('data-nas-form-damage'));
     // Controle: o lembrete de dano existe no ator; quem o tira da explosão é a própria Forma.
     assert.ok(reminderOf(actor, 'forma:neve_06').some((r) => r.scope === 'dano' && r.bonus === '+6'));
     assert.ok(lastFormula().includes('6d4'), `rolagem da explosão: ${lastFormula()}`);

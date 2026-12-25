@@ -1,0 +1,91 @@
+{
+  "_id": "747219fe0b0d0599",
+  "_key": "!items!747219fe0b0d0599",
+  "name": "8º Estilo - Ignição",
+  "type": "form",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "breathing": "chamas",
+    "catalogId": "chamas_08",
+    "order": 8,
+    "name": "Ignição",
+    "nameJp": "",
+    "sheet": "Respiração da Chamas.md:254",
+    "maneuver": {
+      "label": "Especial",
+      "mode": "one",
+      "keys": [
+        "especial"
+      ]
+    },
+    "requiredBreathingLevel": 3,
+    "levelsShared": false,
+    "note": "Hachi no Kata - Tenka Tipo de Manobra: Especial O praticante envolve o próprio corpo em chamas intensas, sacrificando parte de sua vitalidade para aumentar violentamente o poder de seus golpes. Ao ativar a técnica, recebe 5 Pontos de Fogo Fátuo na arma. O dano sofrido pelo praticante não é reduzido pelo bônus ofensivo da técnica. Os bônus de Ignição podem ser utilizados junto dos benefícios de Fogo Fátuo.",
+    "levels": [
+      {
+        "level": 1,
+        "gap": "intencional",
+        "pdr": null,
+        "mechanic": null,
+        "damage": "",
+        "damageTypes": [],
+        "test": "",
+        "apply": "",
+        "buff": "",
+        "resource": "",
+        "limits": "",
+        "note": "Nível 1 - Não é possível utilizar esta técnica."
+      },
+      {
+        "level": 2,
+        "gap": "intencional",
+        "pdr": null,
+        "mechanic": null,
+        "damage": "",
+        "damageTypes": [],
+        "test": "",
+        "apply": "",
+        "buff": "",
+        "resource": "",
+        "limits": "",
+        "note": "Nível 2 - Não é possível utilizar esta técnica."
+      },
+      {
+        "level": 3,
+        "gap": "",
+        "pdr": 5,
+        "mechanic": "dano-extra-próximo-ataque",
+        "damage": "+2d8 de dano concussivo nos Ataques Padrão e técnicas ofensivas, enquanto a técnica estiver ativa",
+        "damageTypes": [],
+        "test": "",
+        "apply": "",
+        "buff": "",
+        "resource": "",
+        "limits": "",
+        "note": "Nível 3 - Sofre 5 pontos de dano por turno durante 3 turnos. Enquanto a técnica estiver ativa, seus Ataques Padrão e técnicas ofensivas recebem +2d8 de dano concussivo. 5 PDR."
+      },
+      {
+        "level": 4,
+        "gap": "",
+        "pdr": 5,
+        "mechanic": "dano-extra-próximo-ataque",
+        "damage": "+4d8 de dano concussivo nos Ataques Padrão e técnicas ofensivas, enquanto a técnica estiver ativa",
+        "damageTypes": [],
+        "test": "",
+        "apply": "",
+        "buff": "",
+        "resource": "",
+        "limits": "",
+        "note": "Nível 4 - Igual ao nível anterior, porém o dano adicional aumenta para +4d8 de dano concussivo. 5 PDR."
+      }
+    ],
+    "variants": [],
+    "effects": [],
+    "uncertain": []
+  },
+  "folder": "26ff01884e6dc8c3",
+  "sort": 60,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

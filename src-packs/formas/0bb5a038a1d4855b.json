@@ -1,0 +1,163 @@
+{
+  "_id": "0bb5a038a1d4855b",
+  "_key": "!items!0bb5a038a1d4855b",
+  "name": "7º PACTO SUPRESSÃO",
+  "type": "form",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "breathing": "sangue",
+    "catalogId": "sangue_08",
+    "order": 7,
+    "name": "PACTO SUPRESSÃO",
+    "nameJp": "",
+    "sheet": "Respiração do Sangue.md:315",
+    "maneuver": {
+      "label": "Ataque",
+      "mode": "one",
+      "keys": [
+        "ataque"
+      ]
+    },
+    "requiredBreathingLevel": 2,
+    "levelsShared": false,
+    "note": "Dai Shichi Kyotei Yokusei Tipo de Manobra: Ataque Requisito: ter acertado um ataque padrão ou uma técnica ofensiva contra o mesmo alvo no turno anterior. Alcance: alcance normal da arma ou do ataque usado nesta técnica. O praticante prende a circulação de um alvo previamente ferido. Fios de sangue se estendem de suas feridas, alterando a tensão dos membros e forçando o coração a trabalhar contra a própria resistência. O resultado é uma manifestação visível de controle hemocinético, inspirada na Dobra de Sangue, sem controle mental absoluto. Faça a rolagem de acerto normalmente, com bônus igual à FDV do praticante, como na técnica original. Se acertar, causa o dano correspondente ao nível de Respiração. Depois, o alvo realiza um teste de VIT contra CD 12 + CAR para resistir ao controle.",
+    "levels": [
+      {
+        "level": 1,
+        "gap": "intencional",
+        "pdr": null,
+        "mechanic": null,
+        "damage": "",
+        "damageTypes": [],
+        "test": "",
+        "apply": "",
+        "buff": "",
+        "resource": "",
+        "limits": "",
+        "note": "Nível 1 - Não é possível utilizar esta técnica neste nível."
+      },
+      {
+        "level": 2,
+        "gap": "",
+        "pdr": 4,
+        "mechanic": "texto",
+        "damage": "",
+        "damageTypes": [],
+        "test": "",
+        "apply": "",
+        "buff": "",
+        "resource": "",
+        "limits": "",
+        "note": "Nível 2 - O ataque causa 4d12 de dano. Se o alvo falhar no teste de VIT, fica Amedrontado por 3 turnos. Custo: 4 PDR"
+      },
+      {
+        "level": 3,
+        "gap": "",
+        "pdr": 4,
+        "mechanic": "texto",
+        "damage": "",
+        "damageTypes": [],
+        "test": "",
+        "apply": "",
+        "buff": "",
+        "resource": "",
+        "limits": "",
+        "note": "Nível 3 - O ataque causa 6d12 de dano. Se o alvo falhar no teste de VIT, fica Amedrontado por 3 turnos. Custo: 4 PDR"
+      },
+      {
+        "level": 4,
+        "gap": "",
+        "pdr": 5,
+        "mechanic": "texto",
+        "damage": "",
+        "damageTypes": [],
+        "test": "",
+        "apply": "",
+        "buff": "",
+        "resource": "",
+        "limits": "",
+        "note": "Nível 4 - O ataque causa 6d12 de dano. Se o alvo falhar no teste de VIT, fica Amedrontado por 3 turnos e recebe 1 nível de Exaustão. Custo: 5 PDR"
+      }
+    ],
+    "variants": [
+      {
+        "label": "Variação: Colapso Circulatório",
+        "maneuver": {
+          "label": "Ataque",
+          "mode": "one",
+          "keys": [
+            "ataque"
+          ]
+        },
+        "levels": [
+          {
+            "level": 1,
+            "gap": "",
+            "pdr": null,
+            "mechanic": "texto",
+            "damage": "",
+            "damageTypes": [],
+            "test": "",
+            "apply": "",
+            "buff": "",
+            "resource": "",
+            "limits": "",
+            "note": ""
+          },
+          {
+            "level": 2,
+            "gap": "",
+            "pdr": null,
+            "mechanic": "texto",
+            "damage": "",
+            "damageTypes": [],
+            "test": "",
+            "apply": "",
+            "buff": "",
+            "resource": "",
+            "limits": "",
+            "note": "Níveis 2 e 3: em falha de VIT, substitui Amedrontado por 1 nível de Exaustão. Cada alvo só pode receber esta Exaustão alternativa uma vez por combate."
+          },
+          {
+            "level": 3,
+            "gap": "",
+            "pdr": null,
+            "mechanic": "texto",
+            "damage": "",
+            "damageTypes": [],
+            "test": "",
+            "apply": "",
+            "buff": "",
+            "resource": "",
+            "limits": "",
+            "note": "Níveis 2 e 3: em falha de VIT, substitui Amedrontado por 1 nível de Exaustão. Cada alvo só pode receber esta Exaustão alternativa uma vez por combate."
+          },
+          {
+            "level": 4,
+            "gap": "",
+            "pdr": null,
+            "mechanic": "texto",
+            "damage": "",
+            "damageTypes": [],
+            "test": "",
+            "apply": "",
+            "buff": "",
+            "resource": "",
+            "limits": "",
+            "note": "Nível 4: em falha de VIT, conserva 1 nível de Exaustão previsto no Pacto e pode substituir Amedrontado por Restrição de Movimentos até o fim do próximo turno do alvo. Não adiciona uma segunda Exaustão."
+          }
+        ],
+        "note": "Se o alvo estiver sofrendo Sangramento provocado pelo usuário e o praticante possuir pelo menos 6 Gotas de Vida, pode declarar Colapso Circulatório antes da resistência: Um alvo sem circulação sanguínea manipulável não sofre os efeitos de Colapso Circulatório. O dano do ataque segue sua resolução normal. Amplificação opcional: pague 2 PDV ao ativar para também aplicar Regeneração Suprimida até o fim do próximo turno do alvo, caso o alvo falhe no teste de VIT. O efeito não se repete ou acumula por múltiplas aplicações simultâneas. Limite de Exaustão: a Exaustão aplicada pela Supressão segue a trilha oficial, com todos os riscos de progressão. Uma mesma conjuração jamais aplica dois níveis pela combinação de seus modos. Não gera Gotas automaticamente: a passiva é alimentada por dano recebido e por dano contínuo de Sangramento efetivamente causado."
+      }
+    ],
+    "effects": [],
+    "uncertain": [
+      "Variação Colapso Circulatório: sem PDR próprio (herda o custo do Pacto); PDR nulo de propósito nos níveis da variação."
+    ]
+  },
+  "folder": "cb728f733de015f5",
+  "sort": 60,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

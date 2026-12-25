@@ -1,0 +1,309 @@
+{
+  "_id": "abcdee911d84432c",
+  "_key": "!items!abcdee911d84432c",
+  "name": "3º Estilo - Árvore da Tempestade Serena",
+  "type": "form",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "breathing": "vento",
+    "catalogId": "vento_04",
+    "order": 3,
+    "name": "Árvore da Tempestade Serena",
+    "nameJp": "",
+    "sheet": "Respiração do Vento.md:206",
+    "maneuver": {
+      "label": "Ataque ou Reação",
+      "mode": "or",
+      "keys": [
+        "ataque",
+        "reação"
+      ]
+    },
+    "requiredBreathingLevel": 1,
+    "levelsShared": false,
+    "note": "San no Kata - Seiran Fūju Tipo de Manobra: Ataque ou Reação O praticante gira sua arma ao redor do corpo, formando um redemoinho de cortes que pode atingir o inimigo diretamente, responder a ataques ou interceptá-los antes de contra-atacar. Esta técnica possui três utilizações.",
+    "levels": [
+      {
+        "level": 1,
+        "gap": "",
+        "pdr": 3,
+        "mechanic": "ataque",
+        "damage": "3d10 de Dano Cortante",
+        "damageTypes": [],
+        "test": "",
+        "apply": "",
+        "buff": "",
+        "resource": "",
+        "limits": "",
+        "note": "Níveis 1 a 4 - Causa 3d10 de Dano Cortante. 3 PDR."
+      },
+      {
+        "level": 2,
+        "gap": "",
+        "pdr": 3,
+        "mechanic": "ataque",
+        "damage": "3d10 de Dano Cortante",
+        "damageTypes": [],
+        "test": "",
+        "apply": "",
+        "buff": "",
+        "resource": "",
+        "limits": "",
+        "note": "Níveis 1 a 4 - Causa 3d10 de Dano Cortante. 3 PDR."
+      },
+      {
+        "level": 3,
+        "gap": "",
+        "pdr": 3,
+        "mechanic": "ataque",
+        "damage": "3d10 de Dano Cortante",
+        "damageTypes": [],
+        "test": "",
+        "apply": "",
+        "buff": "",
+        "resource": "",
+        "limits": "",
+        "note": "Níveis 1 a 4 - Causa 3d10 de Dano Cortante. 3 PDR."
+      },
+      {
+        "level": 4,
+        "gap": "",
+        "pdr": 3,
+        "mechanic": "ataque",
+        "damage": "3d10 de Dano Cortante",
+        "damageTypes": [],
+        "test": "",
+        "apply": "",
+        "buff": "",
+        "resource": "",
+        "limits": "",
+        "note": "Níveis 1 a 4 - Causa 3d10 de Dano Cortante. 3 PDR."
+      }
+    ],
+    "variants": [
+      {
+        "label": "1º Uso - Ataque Circular",
+        "maneuver": {
+          "label": "Ataque",
+          "mode": "one",
+          "keys": [
+            "ataque"
+          ]
+        },
+        "levels": [
+          {
+            "level": 1,
+            "gap": "",
+            "pdr": 3,
+            "mechanic": "ataque",
+            "damage": "3d10 de Dano Cortante",
+            "damageTypes": [],
+            "test": "",
+            "apply": "",
+            "buff": "",
+            "resource": "",
+            "limits": "",
+            "note": "Níveis 1 a 4 - Causa 3d10 de Dano Cortante. 3 PDR."
+          },
+          {
+            "level": 2,
+            "gap": "",
+            "pdr": 3,
+            "mechanic": "ataque",
+            "damage": "3d10 de Dano Cortante",
+            "damageTypes": [],
+            "test": "",
+            "apply": "",
+            "buff": "",
+            "resource": "",
+            "limits": "",
+            "note": "Níveis 1 a 4 - Causa 3d10 de Dano Cortante. 3 PDR."
+          },
+          {
+            "level": 3,
+            "gap": "",
+            "pdr": 3,
+            "mechanic": "ataque",
+            "damage": "3d10 de Dano Cortante",
+            "damageTypes": [],
+            "test": "",
+            "apply": "",
+            "buff": "",
+            "resource": "",
+            "limits": "",
+            "note": "Níveis 1 a 4 - Causa 3d10 de Dano Cortante. 3 PDR."
+          },
+          {
+            "level": 4,
+            "gap": "",
+            "pdr": 3,
+            "mechanic": "ataque",
+            "damage": "3d10 de Dano Cortante",
+            "damageTypes": [],
+            "test": "",
+            "apply": "",
+            "buff": "",
+            "resource": "",
+            "limits": "",
+            "note": "Níveis 1 a 4 - Causa 3d10 de Dano Cortante. 3 PDR."
+          }
+        ],
+        "note": "Tipo de Manobra: Ataque Realiza um ataque circular contra um inimigo ao alcance de sua arma."
+      },
+      {
+        "label": "2º Uso - Contra-ataque Selvagem",
+        "maneuver": {
+          "label": "Reação",
+          "mode": "one",
+          "keys": [
+            "reação"
+          ]
+        },
+        "levels": [
+          {
+            "level": 1,
+            "gap": "",
+            "pdr": 2,
+            "mechanic": "reação-defensiva",
+            "damage": "2d8 de Dano Cortante (contra-ataque)",
+            "damageTypes": [],
+            "test": "",
+            "apply": "",
+            "buff": "",
+            "resource": "",
+            "limits": "",
+            "note": "Níveis 1 e 2 - Causa 2d8 de Dano Cortante. 2 PDR."
+          },
+          {
+            "level": 2,
+            "gap": "",
+            "pdr": 2,
+            "mechanic": "reação-defensiva",
+            "damage": "2d8 de Dano Cortante (contra-ataque)",
+            "damageTypes": [],
+            "test": "",
+            "apply": "",
+            "buff": "",
+            "resource": "",
+            "limits": "",
+            "note": "Níveis 1 e 2 - Causa 2d8 de Dano Cortante. 2 PDR."
+          },
+          {
+            "level": 3,
+            "gap": "",
+            "pdr": 2,
+            "mechanic": "reação-defensiva",
+            "damage": "2d12 de Dano Cortante (contra-ataque)",
+            "damageTypes": [],
+            "test": "",
+            "apply": "",
+            "buff": "",
+            "resource": "",
+            "limits": "",
+            "note": "Níveis 3 e 4 - Causa 2d12 de Dano Cortante. 2 PDR."
+          },
+          {
+            "level": 4,
+            "gap": "",
+            "pdr": 2,
+            "mechanic": "reação-defensiva",
+            "damage": "2d12 de Dano Cortante (contra-ataque)",
+            "damageTypes": [],
+            "test": "",
+            "apply": "",
+            "buff": "",
+            "resource": "",
+            "limits": "",
+            "note": "Níveis 3 e 4 - Causa 2d12 de Dano Cortante. 2 PDR."
+          }
+        ],
+        "note": "Tipo de Manobra: Reação Quando um inimigo declara um ataque contra o praticante, este poderá realizar um contra-ataque simultâneo. O contra-ataque não exige Bloqueio prévio e não anula o ataque recebido. O praticante realiza uma rolagem de Acerto própria contra o agressor. O contra-ataque é resolvido mesmo que o praticante não consiga impedir o ataque inimigo, desde que permaneça capaz de executá-lo."
+      },
+      {
+        "label": "3º Uso - Contra-ataque Controlado",
+        "maneuver": {
+          "label": "Reação",
+          "mode": "one",
+          "keys": [
+            "reação"
+          ]
+        },
+        "levels": [
+          {
+            "level": 1,
+            "gap": "",
+            "pdr": 2,
+            "mechanic": "reação-defensiva",
+            "damage": "2d8 de Dano Cortante (contra-ataque, em caso de sucesso)",
+            "damageTypes": [],
+            "test": "",
+            "apply": "",
+            "buff": "+1 Bloqueio",
+            "resource": "",
+            "limits": "",
+            "note": "Nível 1 - Recebe +1 em Bloqueio. Em caso de sucesso, contra-ataca causando 2d8 Cortante. 2 PDR."
+          },
+          {
+            "level": 2,
+            "gap": "",
+            "pdr": 2,
+            "mechanic": "reação-defensiva",
+            "damage": "2d8 de Dano Cortante (contra-ataque, em caso de sucesso)",
+            "damageTypes": [],
+            "test": "",
+            "apply": "",
+            "buff": "+2 Bloqueio",
+            "resource": "",
+            "limits": "",
+            "note": "Nível 2 - Recebe +2 em Bloqueio. Em caso de sucesso, contra-ataca causando 2d8 Cortante. 2 PDR."
+          },
+          {
+            "level": 3,
+            "gap": "",
+            "pdr": 2,
+            "mechanic": "reação-defensiva",
+            "damage": "2d12 de Dano Cortante (contra-ataque, em caso de sucesso)",
+            "damageTypes": [],
+            "test": "",
+            "apply": "",
+            "buff": "+3 Bloqueio",
+            "resource": "",
+            "limits": "",
+            "note": "Nível 3 - Recebe +3 em Bloqueio. Em caso de sucesso, contra-ataca causando 2d12 Cortante. 2 PDR."
+          },
+          {
+            "level": 4,
+            "gap": "",
+            "pdr": 2,
+            "mechanic": "reação-defensiva",
+            "damage": "2d12 de Dano Cortante (contra-ataque, em caso de sucesso)",
+            "damageTypes": [],
+            "test": "",
+            "apply": "",
+            "buff": "+4 Bloqueio",
+            "resource": "",
+            "limits": "",
+            "note": "Nível 4 - Recebe +4 em Bloqueio. Em caso de sucesso, contra-ataca causando 2d12 Cortante. 2 PDR."
+          }
+        ],
+        "note": "Tipo de Manobra: Reação O praticante tenta bloquear o ataque recebido e utiliza a força da colisão para responder imediatamente. Caso o Bloqueio seja bem-sucedido, realiza um contra-ataque contra o agressor, exigindo uma rolagem de Acerto própria. O contra-ataque pertence à mesma Reação e não exige uma segunda Reação. Se o Bloqueio falhar, o praticante recebe o ataque normalmente e não executa o contra-ataque desta variação."
+      }
+    ],
+    "effects": [
+      {
+        "name": "Efeito Especial - Cortes de Resposta",
+        "note": "Um contra-ataque bem-sucedido deste Estilo poderá aplicar Sangramento. Nível 1 - Sangramento de 1d4 por turno durante 2 turnos. Nível 2 - Sangramento de 1d6 por turno durante 2 turnos. Nível 3 - Sangramento de 2d6 por turno durante 2 turnos. Nível 4 - Sangramento de 3d6 por turno durante 2 turnos. Se o inimigo já estiver sofrendo Sangramento causado por uma Forma diferente do Vento, o novo efeito poderá intensificar a condição conforme as regras de Sangramento ao final desta Respiração."
+      },
+      {
+        "name": "Sinergia - Recuperação por Crítico",
+        "note": "Caso obtenha um Acerto Crítico utilizando uma das variações de contra-ataque, o praticante recupera 1 PDV adicional para cada aliado presente no campo que utilize uma das Respirações de sinergia. Respirações compatíveis: Insetos, Névoa, Grama e Areia. Essa recuperação não consome Dano Suportado."
+      }
+    ],
+    "uncertain": []
+  },
+  "folder": "ca8acdbe6e9ac05c",
+  "sort": 20,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

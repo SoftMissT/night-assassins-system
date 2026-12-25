@@ -136,3 +136,36 @@ export function isProficient(proficientText, weaponName) {
     const w = normName(weaponName);
     return names.some((n) => n === w || w.startsWith(n) || n.startsWith(w));
 }
+/** Names the legacy sheet text (`proficientWeapon`) records. Blank or separators only = none. */
+const recordedNames = (proficientText) =>
+    String(proficientText ?? '')
+        .split(/[,;\n]/)
+        .map(normName)
+        .filter(Boolean);
+/** Legacy rule only: the actor's sheet text names this weapon. Blank text names nothing. */
+export function proficientByLegacyName(actorSystem, item) {
+    const text = actorSystem?.proficientWeapon;
+    return recordedNames(text).length > 0 && isProficient(text, item?.name);
+}
+/**
+ * Proficiency of one weapon item for an actor: the single rule for rolls and for the sheet.
+ * - The actor's legacy text names weapons: the name rule OR the item flag on.
+ * - Empty text: the item flag decides. `null`/absent (weapons from before the flag) stays proficient, as before;
+ *   `false` is not proficient; `true` is proficient.
+ */
+export function weaponProficient(actorSystem, item) {
+    const flag = item?.system?.proficient;
+    if (recordedNames(actorSystem?.proficientWeapon).length > 0)
+        return flag === true || proficientByLegacyName(actorSystem, item);
+    return flag !== false;
+}
+/**
+ * Source change for a weapon created on a Slayer with no explicit proficiency (catalog add, compendium drop):
+ * it starts not proficient, so new characters do not count every weapon as proficient. Other items: null.
+ */
+export function weaponCreateSource(itemType, parentType, system) {
+    const newSlayerWeapon = itemType === 'weapon' && parentType === 'slayer';
+    return newSlayerWeapon && (system?.proficient ?? null) === null
+        ? { 'system.proficient': false }
+        : null;
+}
