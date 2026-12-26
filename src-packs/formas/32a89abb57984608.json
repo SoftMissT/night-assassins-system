@@ -1,0 +1,754 @@
+{
+  "_id": "32a89abb57984608",
+  "_key": "!items!32a89abb57984608",
+  "name": "Passiva Especial - Esquentar",
+  "type": "breathing-passive",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "breathing": "chamas",
+    "order": 1,
+    "name": "Passiva Especial - Esquentar",
+    "nameJp": "San no Kata - Hīto Appu",
+    "sheet": "Respiração da Chamas.md:L80-L154;L336-L358",
+    "kind": "passiva",
+    "note": "",
+    "effects": [],
+    "uncertain": [
+      "L134 x L140 x L368: +100% de dano final no patamar 60 de Fogo Fátuo. L134 e L140 dizem que dobra (L140 registra decisão do operador); L368 diz que o multiplicador foi removido e trocado por +3d10. Tipado conforme L140, incerto."
+    ],
+    "unresolved": [
+      "L100: \"Queimando\" não existe em statuses.mjs; o recorrente vale como dano por turno, sem status próprio.",
+      "L101 e L103: \"intensificação do dano\" não tem valor na ficha; nenhum dado extra é inventado.",
+      "L152: curas que não sejam da Respiração da Recuperação não reduzem o Fogo Fátuo; sem campo de origem da cura."
+    ],
+    "source": "Respiração da Chamas.md:L80-L154",
+    "resources": [
+      {
+        "name": "Brasas Ardentes",
+        "unit": "brasa",
+        "cap": null,
+        "gains": [
+          {
+            "when": "acerto",
+            "amount": 1,
+            "faixa": null,
+            "per": null,
+            "damageTypes": [],
+            "condition": "por inimigo atingido por Ataque Padrão ou técnica ofensiva; técnica com uma rolagem conta uma vez (L90-L94)",
+            "bonusIfSwitch": 0
+          }
+        ],
+        "losses": [
+          {
+            "when": "combate",
+            "amount": null,
+            "condition": "não são apagadas por ação comum; zeradas ao fim do combate (L116, L154)"
+          }
+        ],
+        "spends": [],
+        "tiers": [
+          {
+            "at": 5,
+            "buff": [],
+            "damage": [
+              {
+                "dice": "1d8",
+                "flat": 0,
+                "attrs": [],
+                "weapon": null,
+                "perUnit": null,
+                "flatPerUnit": 0,
+                "type": "Fogo",
+                "scope": "alvo",
+                "when": "inicio-do-turno",
+                "perTarget": false,
+                "ignoresResistance": false,
+                "afterMultiplier": false,
+                "trigger": null,
+                "breathingLevel": null,
+                "maxOnCrit": false
+              }
+            ],
+            "apply": [],
+            "note": "Patamar de 5: 1d8 de Fogo por turno; o inimigo começa a Queimar (L100)."
+          },
+          {
+            "at": 10,
+            "buff": [],
+            "damage": [
+              {
+                "dice": "2d8",
+                "flat": 0,
+                "attrs": [],
+                "weapon": null,
+                "perUnit": null,
+                "flatPerUnit": 0,
+                "type": "Fogo",
+                "scope": "alvo",
+                "when": "inicio-do-turno",
+                "perTarget": false,
+                "ignoresResistance": false,
+                "afterMultiplier": false,
+                "trigger": null,
+                "breathingLevel": null,
+                "maxOnCrit": false
+              }
+            ],
+            "apply": [],
+            "note": "Patamar de 10: 2d8 de Fogo por turno; intensificação do dano (L101)."
+          },
+          {
+            "at": 20,
+            "buff": [],
+            "damage": [
+              {
+                "dice": "3d8",
+                "flat": 0,
+                "attrs": [],
+                "weapon": null,
+                "perUnit": null,
+                "flatPerUnit": 0,
+                "type": "Fogo",
+                "scope": "alvo",
+                "when": "inicio-do-turno",
+                "perTarget": false,
+                "ignoresResistance": false,
+                "afterMultiplier": false,
+                "trigger": null,
+                "breathingLevel": null,
+                "maxOnCrit": false
+              }
+            ],
+            "apply": [
+              {
+                "status": "exaustao",
+                "dice": "",
+                "flat": 0,
+                "amountAttrs": [],
+                "perTurn": false,
+                "duration": {
+                  "turns": null,
+                  "until": ""
+                },
+                "stacking": "nenhum",
+                "condition": "ao-atingir-patamar",
+                "once": true,
+                "test": null,
+                "recover": ""
+              }
+            ],
+            "note": "Patamar de 20: 3d8 de Fogo por turno; +1 Ponto de Exaustão, uma única vez (L102, L112)."
+          },
+          {
+            "at": 30,
+            "buff": [],
+            "damage": [
+              {
+                "dice": "4d8",
+                "flat": 0,
+                "attrs": [],
+                "weapon": null,
+                "perUnit": null,
+                "flatPerUnit": 0,
+                "type": "Fogo",
+                "scope": "alvo",
+                "when": "inicio-do-turno",
+                "perTarget": false,
+                "ignoresResistance": false,
+                "afterMultiplier": false,
+                "trigger": null,
+                "breathingLevel": null,
+                "maxOnCrit": false
+              }
+            ],
+            "apply": [],
+            "note": "Patamar de 30: 4d8 de Fogo por turno; intensificação do dano (L103)."
+          },
+          {
+            "at": 40,
+            "buff": [],
+            "damage": [
+              {
+                "dice": "5d8",
+                "flat": 0,
+                "attrs": [],
+                "weapon": null,
+                "perUnit": null,
+                "flatPerUnit": 0,
+                "type": "Fogo",
+                "scope": "alvo",
+                "when": "inicio-do-turno",
+                "perTarget": false,
+                "ignoresResistance": false,
+                "afterMultiplier": false,
+                "trigger": null,
+                "breathingLevel": null,
+                "maxOnCrit": false
+              }
+            ],
+            "apply": [
+              {
+                "status": "exaustao",
+                "dice": "",
+                "flat": 0,
+                "amountAttrs": [],
+                "perTurn": false,
+                "duration": {
+                  "turns": null,
+                  "until": ""
+                },
+                "stacking": "nenhum",
+                "condition": "ao-atingir-patamar",
+                "once": true,
+                "test": null,
+                "recover": ""
+              }
+            ],
+            "note": "Patamar de 40: 5d8 de Fogo por turno; +1 Ponto de Exaustão, uma única vez (L104, L112)."
+          },
+          {
+            "at": 50,
+            "buff": [],
+            "damage": [
+              {
+                "dice": "6d8",
+                "flat": 0,
+                "attrs": [],
+                "weapon": null,
+                "perUnit": null,
+                "flatPerUnit": 0,
+                "type": "Fogo",
+                "scope": "alvo",
+                "when": "inicio-do-turno",
+                "perTarget": false,
+                "ignoresResistance": false,
+                "afterMultiplier": false,
+                "trigger": null,
+                "breathingLevel": null,
+                "maxOnCrit": false
+              }
+            ],
+            "apply": [
+              {
+                "status": "atordoado",
+                "dice": "",
+                "flat": 0,
+                "amountAttrs": [],
+                "perTurn": false,
+                "duration": {
+                  "turns": 1,
+                  "until": ""
+                },
+                "stacking": "nenhum",
+                "condition": "ao-atingir-patamar",
+                "once": true,
+                "test": {
+                  "attr": "VIT",
+                  "cd": {
+                    "base": 8,
+                    "attrs": [
+                      "FOR"
+                    ],
+                    "levelHalf": true,
+                    "fromRoll": "",
+                    "perDamage": null
+                  },
+                  "onSuccess": "nada",
+                  "onFail": "status",
+                  "once": "nenhum",
+                  "who": "alvo"
+                },
+                "recover": ""
+              }
+            ],
+            "note": "Patamar de 50: 6d8 de Fogo por turno; VIT contra CD 8 + FOR + metade do Nível, uma vez; falha = Atordoado 1 turno (L105, L110)."
+          },
+          {
+            "at": 60,
+            "buff": [],
+            "damage": [
+              {
+                "dice": "8d8",
+                "flat": 0,
+                "attrs": [],
+                "weapon": null,
+                "perUnit": null,
+                "flatPerUnit": 0,
+                "type": "Fogo",
+                "scope": "alvo",
+                "when": "inicio-do-turno",
+                "perTarget": false,
+                "ignoresResistance": false,
+                "afterMultiplier": false,
+                "trigger": null,
+                "breathingLevel": null,
+                "maxOnCrit": false
+              }
+            ],
+            "apply": [],
+            "note": "Patamar de 60: 8d8 de Fogo por turno; Rengoku atingido causa FDV × FOR a mais (L106)."
+          }
+        ],
+        "recover": null,
+        "clearsAt": "combate"
+      },
+      {
+        "name": "Fogo Fátuo",
+        "unit": "fogo-fatuo",
+        "cap": null,
+        "gains": [
+          {
+            "when": "uso",
+            "amount": 0,
+            "faixa": null,
+            "per": null,
+            "damageTypes": [],
+            "condition": "quantidade indicada em cada Forma; independe de acertar (L120)",
+            "bonusIfSwitch": 0
+          }
+        ],
+        "losses": [
+          {
+            "when": "forma-recuperacao-sucesso",
+            "amount": null,
+            "condition": "com 60 ou mais: reduz para 30, depois da Forma (L148-L150); não desfaz o dano"
+          }
+        ],
+        "spends": [],
+        "tiers": [
+          {
+            "at": 5,
+            "buff": [
+              {
+                "target": "self",
+                "stat": "acerto",
+                "value": 1,
+                "dice": "",
+                "attr": "",
+                "attrNeg": false,
+                "attrOpt": [],
+                "attrHalf": false,
+                "duration": "combate",
+                "turns": null,
+                "turnsAttr": "",
+                "stacking": "substitui",
+                "condition": "patamar de Fogo Fátuo",
+                "minBreathingLevel": null,
+                "when": ""
+              },
+              {
+                "target": "self",
+                "stat": "dano-arma",
+                "value": 1,
+                "dice": "",
+                "attr": "",
+                "attrNeg": false,
+                "attrOpt": [],
+                "attrHalf": false,
+                "duration": "combate",
+                "turns": null,
+                "turnsAttr": "",
+                "stacking": "substitui",
+                "condition": "patamar de Fogo Fátuo",
+                "minBreathingLevel": null,
+                "when": ""
+              }
+            ],
+            "damage": [],
+            "apply": [],
+            "note": ""
+          },
+          {
+            "at": 10,
+            "buff": [
+              {
+                "target": "self",
+                "stat": "acerto",
+                "value": 1,
+                "dice": "",
+                "attr": "",
+                "attrNeg": false,
+                "attrOpt": [],
+                "attrHalf": false,
+                "duration": "combate",
+                "turns": null,
+                "turnsAttr": "",
+                "stacking": "substitui",
+                "condition": "patamar de Fogo Fátuo",
+                "minBreathingLevel": null,
+                "when": ""
+              },
+              {
+                "target": "self",
+                "stat": "dano-arma",
+                "value": 2,
+                "dice": "",
+                "attr": "",
+                "attrNeg": false,
+                "attrOpt": [],
+                "attrHalf": false,
+                "duration": "combate",
+                "turns": null,
+                "turnsAttr": "",
+                "stacking": "substitui",
+                "condition": "patamar de Fogo Fátuo",
+                "minBreathingLevel": null,
+                "when": ""
+              }
+            ],
+            "damage": [],
+            "apply": [],
+            "note": ""
+          },
+          {
+            "at": 20,
+            "buff": [
+              {
+                "target": "self",
+                "stat": "acerto",
+                "value": 2,
+                "dice": "",
+                "attr": "",
+                "attrNeg": false,
+                "attrOpt": [],
+                "attrHalf": false,
+                "duration": "combate",
+                "turns": null,
+                "turnsAttr": "",
+                "stacking": "substitui",
+                "condition": "patamar de Fogo Fátuo",
+                "minBreathingLevel": null,
+                "when": ""
+              },
+              {
+                "target": "self",
+                "stat": "dano-arma",
+                "value": 3,
+                "dice": "",
+                "attr": "",
+                "attrNeg": false,
+                "attrOpt": [],
+                "attrHalf": false,
+                "duration": "combate",
+                "turns": null,
+                "turnsAttr": "",
+                "stacking": "substitui",
+                "condition": "patamar de Fogo Fátuo",
+                "minBreathingLevel": null,
+                "when": ""
+              }
+            ],
+            "damage": [],
+            "apply": [],
+            "note": ""
+          },
+          {
+            "at": 30,
+            "buff": [
+              {
+                "target": "self",
+                "stat": "acerto",
+                "value": 2,
+                "dice": "",
+                "attr": "",
+                "attrNeg": false,
+                "attrOpt": [],
+                "attrHalf": false,
+                "duration": "combate",
+                "turns": null,
+                "turnsAttr": "",
+                "stacking": "substitui",
+                "condition": "patamar de Fogo Fátuo",
+                "minBreathingLevel": null,
+                "when": ""
+              },
+              {
+                "target": "self",
+                "stat": "dano-arma",
+                "value": 4,
+                "dice": "",
+                "attr": "",
+                "attrNeg": false,
+                "attrOpt": [],
+                "attrHalf": false,
+                "duration": "combate",
+                "turns": null,
+                "turnsAttr": "",
+                "stacking": "substitui",
+                "condition": "patamar de Fogo Fátuo",
+                "minBreathingLevel": null,
+                "when": ""
+              }
+            ],
+            "damage": [
+              {
+                "dice": "1d6",
+                "flat": 0,
+                "attrs": [],
+                "weapon": null,
+                "perUnit": null,
+                "flatPerUnit": 0,
+                "type": "indefinido",
+                "scope": "alvo",
+                "when": "acerto",
+                "perTarget": false,
+                "ignoresResistance": false,
+                "afterMultiplier": false,
+                "trigger": null,
+                "breathingLevel": null,
+                "maxOnCrit": false
+              }
+            ],
+            "apply": [],
+            "note": "+1d6 nas técnicas ofensivas (L131); o dado extra segue o maior patamar e não substitui o dano próprio (L142)."
+          },
+          {
+            "at": 40,
+            "buff": [
+              {
+                "target": "self",
+                "stat": "acerto",
+                "value": 3,
+                "dice": "",
+                "attr": "",
+                "attrNeg": false,
+                "attrOpt": [],
+                "attrHalf": false,
+                "duration": "combate",
+                "turns": null,
+                "turnsAttr": "",
+                "stacking": "substitui",
+                "condition": "patamar de Fogo Fátuo",
+                "minBreathingLevel": null,
+                "when": ""
+              },
+              {
+                "target": "self",
+                "stat": "dano-arma",
+                "value": 4,
+                "dice": "",
+                "attr": "",
+                "attrNeg": false,
+                "attrOpt": [],
+                "attrHalf": false,
+                "duration": "combate",
+                "turns": null,
+                "turnsAttr": "",
+                "stacking": "substitui",
+                "condition": "patamar de Fogo Fátuo",
+                "minBreathingLevel": null,
+                "when": ""
+              }
+            ],
+            "damage": [
+              {
+                "dice": "1d8",
+                "flat": 0,
+                "attrs": [],
+                "weapon": null,
+                "perUnit": null,
+                "flatPerUnit": 0,
+                "type": "indefinido",
+                "scope": "alvo",
+                "when": "acerto",
+                "perTarget": false,
+                "ignoresResistance": false,
+                "afterMultiplier": false,
+                "trigger": null,
+                "breathingLevel": null,
+                "maxOnCrit": false
+              }
+            ],
+            "apply": [],
+            "note": "+1d8 nas técnicas ofensivas (L132)."
+          },
+          {
+            "at": 50,
+            "buff": [
+              {
+                "target": "self",
+                "stat": "acerto",
+                "value": 3,
+                "dice": "",
+                "attr": "",
+                "attrNeg": false,
+                "attrOpt": [],
+                "attrHalf": false,
+                "duration": "combate",
+                "turns": null,
+                "turnsAttr": "",
+                "stacking": "substitui",
+                "condition": "patamar de Fogo Fátuo",
+                "minBreathingLevel": null,
+                "when": ""
+              },
+              {
+                "target": "self",
+                "stat": "dano-arma",
+                "value": 5,
+                "dice": "",
+                "attr": "",
+                "attrNeg": false,
+                "attrOpt": [],
+                "attrHalf": false,
+                "duration": "combate",
+                "turns": null,
+                "turnsAttr": "",
+                "stacking": "substitui",
+                "condition": "patamar de Fogo Fátuo",
+                "minBreathingLevel": null,
+                "when": ""
+              }
+            ],
+            "damage": [
+              {
+                "dice": "2d8",
+                "flat": 0,
+                "attrs": [],
+                "weapon": null,
+                "perUnit": null,
+                "flatPerUnit": 0,
+                "type": "indefinido",
+                "scope": "alvo",
+                "when": "acerto",
+                "perTarget": false,
+                "ignoresResistance": false,
+                "afterMultiplier": false,
+                "trigger": null,
+                "breathingLevel": null,
+                "maxOnCrit": false
+              }
+            ],
+            "apply": [],
+            "note": "+2d8 nas técnicas ofensivas (L133)."
+          },
+          {
+            "at": 60,
+            "buff": [
+              {
+                "target": "self",
+                "stat": "acerto",
+                "value": 4,
+                "dice": "",
+                "attr": "",
+                "attrNeg": false,
+                "attrOpt": [],
+                "attrHalf": false,
+                "duration": "combate",
+                "turns": null,
+                "turnsAttr": "",
+                "stacking": "substitui",
+                "condition": "patamar de Fogo Fátuo",
+                "minBreathingLevel": null,
+                "when": ""
+              },
+              {
+                "target": "self",
+                "stat": "dano-arma",
+                "value": 6,
+                "dice": "",
+                "attr": "",
+                "attrNeg": false,
+                "attrOpt": [],
+                "attrHalf": false,
+                "duration": "combate",
+                "turns": null,
+                "turnsAttr": "",
+                "stacking": "substitui",
+                "condition": "patamar de Fogo Fátuo",
+                "minBreathingLevel": null,
+                "when": ""
+              },
+              {
+                "target": "self",
+                "stat": "dano-final",
+                "value": 100,
+                "dice": "",
+                "attr": "",
+                "attrNeg": false,
+                "attrOpt": [],
+                "attrHalf": false,
+                "duration": "combate",
+                "turns": null,
+                "turnsAttr": "",
+                "stacking": "substitui",
+                "condition": "dobra o dano final: decisão do operador (L140); conflita com L134 e L368",
+                "minBreathingLevel": null,
+                "when": ""
+              }
+            ],
+            "damage": [
+              {
+                "dice": "3d10",
+                "flat": 0,
+                "attrs": [],
+                "weapon": null,
+                "perUnit": null,
+                "flatPerUnit": 0,
+                "type": "indefinido",
+                "scope": "alvo",
+                "when": "acerto",
+                "perTarget": false,
+                "ignoresResistance": false,
+                "afterMultiplier": false,
+                "trigger": null,
+                "breathingLevel": null,
+                "maxOnCrit": false
+              },
+              {
+                "dice": "",
+                "flat": 12,
+                "attrs": [],
+                "weapon": null,
+                "perUnit": null,
+                "flatPerUnit": 0,
+                "type": "Concussão",
+                "scope": "self",
+                "when": "entrada-no-patamar",
+                "perTarget": false,
+                "ignoresResistance": false,
+                "afterMultiplier": false,
+                "trigger": null,
+                "breathingLevel": null,
+                "maxOnCrit": false
+              },
+              {
+                "dice": "",
+                "flat": 12,
+                "attrs": [],
+                "weapon": null,
+                "perUnit": null,
+                "flatPerUnit": 0,
+                "type": "Concussão",
+                "scope": "self",
+                "when": "inicio-do-turno",
+                "perTarget": false,
+                "ignoresResistance": false,
+                "afterMultiplier": false,
+                "trigger": null,
+                "breathingLevel": null,
+                "maxOnCrit": false
+              }
+            ],
+            "apply": [],
+            "note": "Patamar de 60: +4 Acerto, +6 na arma, +3d10 nas ofensivas, dano final dobrado (L140); 12 de Concussão ao entrar e no início de cada turno seguinte enquanto houver 60 ou mais (L136-L138)."
+          }
+        ],
+        "recover": null,
+        "clearsAt": "combate"
+      }
+    ],
+    "states": [],
+    "limits": {
+      "perTurn": null,
+      "perCombat": null,
+      "perRound": null,
+      "cooldown": null
+    }
+  },
+  "folder": "26ff01884e6dc8c3",
+  "sort": 90,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

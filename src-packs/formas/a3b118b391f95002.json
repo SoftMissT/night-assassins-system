@@ -1,0 +1,236 @@
+{
+  "_id": "a3b118b391f95002",
+  "_key": "!items!a3b118b391f95002",
+  "name": "10ª Forma - Cortes de Perfuração, Lua Através das Folhas de Bambu",
+  "type": "form",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "breathing": "lua",
+    "catalogId": "lua_10",
+    "itemKey": "lua.10",
+    "groupKey": "",
+    "variantLabel": "",
+    "order": 10,
+    "name": "Cortes de Perfuração, Lua Através das Folhas de Bambu",
+    "nameJp": "",
+    "sheet": "Respiração da Lua.md:326",
+    "maneuver": {
+      "label": "Completa",
+      "mode": "one",
+      "keys": [
+        "completa"
+      ]
+    },
+    "requiredBreathingLevel": 3,
+    "levelsShared": false,
+    "note": "Jū no Kata - Senmenzan, Ragetsu Tipo de Manobra: Completa O praticante executa três cortes rotativos de longo alcance, formando serras lunares que ampliam temporariamente o poder do Domínio da Lua Minguante. Requisito: O Domínio da 9ª Forma deverá estar em seu quinto ou sexto turno de duração. Escolha um inimigo presente no Domínio e realize uma rolagem de Acerto contra sua Esquiva ou Bloqueio. O Acerto Crítico concedido ao Domínio aumenta somente o dano da próxima aplicação bem-sucedida, não multiplicando Exaustão. A extensão não permite ultrapassar 9 turnos de duração total.",
+    "levels": [
+      {
+        "level": 1,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "intencional",
+        "mechanic": null,
+        "cost": {
+          "pdr": null,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [],
+        "source": "Respiração da Lua.md",
+        "note": "Nível 1 - Não é possível utilizar esta técnica."
+      },
+      {
+        "level": 2,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "intencional",
+        "mechanic": null,
+        "cost": {
+          "pdr": null,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [],
+        "source": "Respiração da Lua.md",
+        "note": "Nível 2 - Não é possível utilizar esta técnica."
+      },
+      {
+        "level": 3,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração da Lua.md",
+        "cost": {
+          "pdr": 5,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 3 - Causa 4d10 de Dano Cortante. Além disso, estende a duração do Domínio em 3 turnos, e a próxima aplicação bem-sucedida de Dano de Ferida do Domínio será considerada um Acerto Crítico. 5 PDR."
+        ],
+        "note": "Nível 3 - Causa 4d10 de Dano Cortante. Além disso, estende a duração do Domínio em 3 turnos, e a próxima aplicação bem-sucedida de Dano de Ferida do Domínio será considerada um Acerto Crítico. 5 PDR."
+      },
+      {
+        "level": 4,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração da Lua.md",
+        "cost": {
+          "pdr": 6,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 4 - O dano aumenta para 6d10 Cortante. Mantém os benefícios anteriores e aumenta a CD do Domínio para 12 + FDV durante sua duração restante. 6 PDR."
+        ],
+        "note": "Nível 4 - O dano aumenta para 6d10 Cortante. Mantém os benefícios anteriores e aumenta a CD do Domínio para 12 + FDV durante sua duração restante. 6 PDR."
+      }
+    ],
+    "variants": [],
+    "effects": [],
+    "uncertain": [],
+    "unresolved": [],
+    "source": "Respiração da Lua.md"
+  },
+  "folder": "48fba345606960c8",
+  "sort": 90,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

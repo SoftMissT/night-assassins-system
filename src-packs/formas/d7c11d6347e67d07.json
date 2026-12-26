@@ -1,0 +1,240 @@
+{
+  "_id": "d7c11d6347e67d07",
+  "_key": "!items!d7c11d6347e67d07",
+  "name": "7ª Hora - Atrasado",
+  "type": "form",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "breathing": "tempo",
+    "catalogId": "tempo_07",
+    "itemKey": "tempo.7",
+    "groupKey": "",
+    "variantLabel": "",
+    "order": 7,
+    "name": "Atrasado",
+    "nameJp": "",
+    "sheet": "Respiração do Tempo.md:167",
+    "maneuver": {
+      "label": "Especial",
+      "mode": "one",
+      "keys": [
+        "especial"
+      ]
+    },
+    "requiredBreathingLevel": 1,
+    "levelsShared": false,
+    "note": "Shichi no Jikan - Osoi Tipo de Manobra: Especial Custo: 3 PDR. O praticante acelera um ataque, sacrificando sua capacidade de defesa imediata. O bônus é determinado pelo relógio real. Recebe o valor obtido no próximo Acerto realizado neste turno, mas sofre uma penalidade equivalente em sua próxima Esquiva ou Bloqueio até o final do turno seguinte. O horário é registrado na ativação. Mudanças posteriores do relógio não alteram o bônus. Não pode acumular duas ativações da técnica.",
+    "levels": [
+      {
+        "level": 1,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração do Tempo.md",
+        "cost": {
+          "pdr": 3,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 1: Último dígito dos minutos, máximo +2."
+        ],
+        "note": "Nível 1: Último dígito dos minutos, máximo +2."
+      },
+      {
+        "level": 2,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração do Tempo.md",
+        "cost": {
+          "pdr": 3,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 2: Último dígito dos minutos ou primeiro dígito da hora, máximo +3."
+        ],
+        "note": "Nível 2: Último dígito dos minutos ou primeiro dígito da hora, máximo +3."
+      },
+      {
+        "level": 3,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração do Tempo.md",
+        "cost": {
+          "pdr": 3,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 3: Mesma escolha, máximo +4."
+        ],
+        "note": "Nível 3: Mesma escolha, máximo +4."
+      },
+      {
+        "level": 4,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração do Tempo.md",
+        "cost": {
+          "pdr": 3,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 4: Mesma escolha, máximo +5."
+        ],
+        "note": "Nível 4: Mesma escolha, máximo +5."
+      }
+    ],
+    "variants": [],
+    "effects": [],
+    "uncertain": [],
+    "unresolved": [],
+    "source": "Respiração do Tempo.md"
+  },
+  "folder": "6af11245b33e6ef3",
+  "sort": 50,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

@@ -1,0 +1,46 @@
+{
+  "_id": "7c414f7e27047000",
+  "_key": "!items!7c414f7e27047000",
+  "name": "Passiva Especial - Kasugai de Batalha",
+  "type": "breathing-passive",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "breathing": "corvo",
+    "order": 1,
+    "name": "Passiva Especial - Kasugai de Batalha",
+    "nameJp": "",
+    "sheet": "Respiração do Corvo.md:28",
+    "kind": "passiva",
+    "note": "Diferentemente dos corvos mensageiros comuns, o Kasugai deste praticante participa ativamente dos combates. Ao final de cada turno do usuário, o corvo poderá realizar uma das seguintes ações:",
+    "effects": [
+      {
+        "name": "Chamar Atenção",
+        "note": "O corvo realiza movimentos bruscos e emite chamados para distrair um inimigo a até 9m. Realize um teste de 1d20 + SAB do praticante contra CD 10 + SAB do inimigo. Se obtiver sucesso, o inimigo recebe −1 na próxima rolagem de Acerto contra o praticante ou um aliado escolhido a até 9m. O efeito termina após essa rolagem ou no final do próximo turno do inimigo."
+      },
+      {
+        "name": "Vigília",
+        "note": "O corvo observa o campo de batalha e alerta sobre ameaças escondidas. Escolha o praticante ou um aliado a até 9m. O personagem recebe +1 em sua primeira Defesa contra um ataque realizado por um inimigo Furtivo, até o início do próximo turno do praticante. Vigília não remove automaticamente a Furtividade do inimigo."
+      },
+      {
+        "name": "Levar Mensagem",
+        "note": "O corvo poderá entregar uma mensagem de uma única frase a uma equipe, Exterminador, Kakushi ou integrante conhecido do Esquadrão a até 10 km. O tempo necessário depende da distância e das condições do percurso. Enquanto estiver ausente, o corvo não poderá participar do combate. Regras da Passiva: O Kasugai realiza apenas uma dessas ações por turno. Essas ações não concedem ataques ou turnos adicionais ao praticante. O corvo precisa estar presente e em condições de agir. Efeitos repetidos de Chamar Atenção ou Vigília não se acumulam. O Kasugai não possui Ataque Padrão próprio por meio desta passiva."
+      }
+    ],
+    "uncertain": [],
+    "resources": [],
+    "states": [],
+    "limits": {
+      "perTurn": null,
+      "perCombat": null,
+      "perRound": null,
+      "cooldown": null
+    },
+    "unresolved": [],
+    "source": "Respiração do Corvo.md"
+  },
+  "folder": "1608c7ad3238366b",
+  "sort": 60,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

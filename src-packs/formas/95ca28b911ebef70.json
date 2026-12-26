@@ -1,0 +1,240 @@
+{
+  "_id": "95ca28b911ebef70",
+  "_key": "!items!95ca28b911ebef70",
+  "name": "6º Estilo - Barreira da Tormenta",
+  "type": "form",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "breathing": "tormenta",
+    "catalogId": "",
+    "itemKey": "tormenta.6",
+    "groupKey": "",
+    "variantLabel": "",
+    "order": 6,
+    "name": "Barreira da Tormenta",
+    "nameJp": "",
+    "sheet": "Respiração da Tormenta.md:208",
+    "maneuver": {
+      "label": "Reação",
+      "mode": "one",
+      "keys": [
+        "reação"
+      ]
+    },
+    "requiredBreathingLevel": 1,
+    "levelsShared": false,
+    "note": "Roku no Kata - Arashi no Kekkai Tipo de Manobra: Reação O praticante comprime o ar ao redor do corpo, formando uma barreira que dissipa parte da força de um ataque recebido. A redução funciona contra danos Cortantes, Perfurantes, de Concussão e de Impacto. Não reduz Dano Trovejante nem outros tipos incompatíveis. O atacante realiza FOR contra a CD da Tormenta para resistir ao Empurrão. Se a Forma impedir pelo menos 8 pontos de dano de um ataque, o praticante recebe 1 Pétala, respeitando o limite da passiva.",
+    "levels": [
+      {
+        "level": 1,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração da Tormenta.md",
+        "cost": {
+          "pdr": 2,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 1 - Reduz o dano em 4 + FOR. Se anular todo o dano compatível, poderá Empurrar o atacante 1,5m. 2 PDR."
+        ],
+        "note": "Nível 1 - Reduz o dano em 4 + FOR. Se anular todo o dano compatível, poderá Empurrar o atacante 1,5m. 2 PDR."
+      },
+      {
+        "level": 2,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração da Tormenta.md",
+        "cost": {
+          "pdr": 3,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 2 - A redução aumenta para 6 + FOR. Poderá Empurrar o atacante 1,5m sempre que absorver dano. 3 PDR."
+        ],
+        "note": "Nível 2 - A redução aumenta para 6 + FOR. Poderá Empurrar o atacante 1,5m sempre que absorver dano. 3 PDR."
+      },
+      {
+        "level": 3,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração da Tormenta.md",
+        "cost": {
+          "pdr": 4,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 3 - A redução aumenta para 8 + FOR. O Empurrão aumenta para 3m. 4 PDR."
+        ],
+        "note": "Nível 3 - A redução aumenta para 8 + FOR. O Empurrão aumenta para 3m. 4 PDR."
+      },
+      {
+        "level": 4,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração da Tormenta.md",
+        "cost": {
+          "pdr": 5,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 4 - A redução aumenta para 10 + FOR, mantendo o Empurrão de 3m. 5 PDR."
+        ],
+        "note": "Nível 4 - A redução aumenta para 10 + FOR, mantendo o Empurrão de 3m. 5 PDR."
+      }
+    ],
+    "variants": [],
+    "effects": [],
+    "uncertain": [],
+    "unresolved": [],
+    "source": "Respiração da Tormenta.md"
+  },
+  "folder": "5124018bf4f94378",
+  "sort": 50,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

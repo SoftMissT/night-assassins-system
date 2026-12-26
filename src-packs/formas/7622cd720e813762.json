@@ -1,0 +1,247 @@
+{
+  "_id": "7622cd720e813762",
+  "_key": "!items!7622cd720e813762",
+  "name": "12ª Hora - Sentença de Cronos",
+  "type": "form",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "breathing": "tempo",
+    "catalogId": "tempo_12",
+    "itemKey": "tempo.12",
+    "groupKey": "",
+    "variantLabel": "",
+    "order": 12,
+    "name": "Sentença de Cronos",
+    "nameJp": "",
+    "sheet": "Respiração do Tempo.md:290",
+    "maneuver": {
+      "label": "Completa",
+      "mode": "one",
+      "keys": [
+        "completa"
+      ]
+    },
+    "requiredBreathingLevel": 2,
+    "levelsShared": false,
+    "note": "Jū Ni no Jikan - Kuronosu no Senkoku Tipo de Manobra: Completa Requisito: Nível 2 de Respiração. Após percorrer todas as Horas, o praticante alcança uma percepção extraordinária do ritmo da batalha, antecipando movimentos e protegendo seus companheiros. Para ativá-la, precisa ter utilizado as outras 11 Horas ao menos uma vez durante o mesmo combate.",
+    "levels": [
+      {
+        "level": 1,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "intencional",
+        "mechanic": null,
+        "cost": {
+          "pdr": null,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [],
+        "source": "Respiração do Tempo.md",
+        "note": "Nível 1: Indisponível."
+      },
+      {
+        "level": 2,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração do Tempo.md",
+        "cost": {
+          "pdr": 10,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 2: +2 em Esquiva e Bloqueio por 3 turnos. 10 PDR."
+        ],
+        "note": "Nível 2: +2 em Esquiva e Bloqueio por 3 turnos. 10 PDR."
+      },
+      {
+        "level": 3,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração do Tempo.md",
+        "cost": {
+          "pdr": 12,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 3: +2 em Esquiva, Bloqueio e Acerto por 3 turnos. 12 PDR."
+        ],
+        "note": "Nível 3: +2 em Esquiva, Bloqueio e Acerto por 3 turnos. 12 PDR."
+      },
+      {
+        "level": 4,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração do Tempo.md",
+        "cost": {
+          "pdr": 16,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 4: +3 em Esquiva, Bloqueio e Acerto por 3 turnos; Vantagem em uma rolagem de Acerto ou Defesa durante a duração. 16 PDR."
+        ],
+        "note": "Nível 4: +3 em Esquiva, Bloqueio e Acerto por 3 turnos; Vantagem em uma rolagem de Acerto ou Defesa durante a duração. 16 PDR."
+      }
+    ],
+    "variants": [],
+    "effects": [
+      {
+        "name": "Projeção do Tempo",
+        "note": "Enquanto Sentença de Cronos estiver ativa, o praticante poderá gastar sua Ação Especial e 2 PDR para compartilhar seus bônus defensivos com um aliado a até 9m. Realiza FDV contra CD 12. Em caso de sucesso, o aliado recebe o bônus de Esquiva e Bloqueio até o final do próximo turno dele. Limite: Duas projeções por ativação de Sentença de Cronos."
+      },
+      {
+        "name": "Sinergia: Respiração da Luz",
+        "note": "Durante a ativação de Sentença de Cronos, um aliado que utilize a Respiração da Luz poderá gastar 5 PDR para receber +1 em Esquiva e Acerto durante 3 turnos. Limite: Um aliado por ativação. Sentença de Cronos não pode ser utilizada novamente antes de um Descanso Longo."
+      }
+    ],
+    "uncertain": [],
+    "unresolved": [],
+    "source": "Respiração do Tempo.md"
+  },
+  "folder": "6af11245b33e6ef3",
+  "sort": 90,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

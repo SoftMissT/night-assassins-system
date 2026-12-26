@@ -1,0 +1,240 @@
+{
+  "_id": "b53e1d6faf191cf6",
+  "_key": "!items!b53e1d6faf191cf6",
+  "name": "3º Estilo - Pular e Matar",
+  "type": "form",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "breathing": "aranha",
+    "catalogId": "aranha_03",
+    "itemKey": "aranha.3",
+    "groupKey": "",
+    "variantLabel": "",
+    "order": 3,
+    "name": "Pular e Matar",
+    "nameJp": "",
+    "sheet": "Respiração da Aranha.md:100",
+    "maneuver": {
+      "label": "Ataque",
+      "mode": "one",
+      "keys": [
+        "ataque"
+      ]
+    },
+    "requiredBreathingLevel": 1,
+    "levelsShared": false,
+    "note": "San no Kata - Janpu Shite Korosu Tipo de Manobra: Ataque O praticante abandona temporariamente sua postura defensiva e realiza uma ofensiva feroz, utilizando seus movimentos disponíveis para desferir o maior número possível de ataques. Ao executar a técnica, realiza um Ataque Padrão e poderá converter sua Ação de Movimento e sua Ação Especial ainda disponíveis em um Ataque Padrão adicional cada. Ações Únicas e Reações não poderão ser convertidas. Guarda Exposta: Após utilizar esta técnica, recebe -2 nas rolagens de Esquiva e Bloqueio até o início de seu próximo turno. Combinação com o 2º Estilo: Caso utilize Pular e Matar após Disparada, o limiar necessário para obter um Acerto Crítico será reduzido em 1 para cada Nível de Respiração. Por exemplo, no Nível 3, o limiar crítico da arma será reduzido em 3 pontos. O benefício não concede ataques adicionais além daqueles permitidos pelas ações convertidas.",
+    "levels": [
+      {
+        "level": 1,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração da Aranha.md",
+        "cost": {
+          "pdr": 2,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 1 - Poderá converter as ações indicadas em ataques adicionais. 2 PDR."
+        ],
+        "note": "Nível 1 - Poderá converter as ações indicadas em ataques adicionais. 2 PDR."
+      },
+      {
+        "level": 2,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração da Aranha.md",
+        "cost": {
+          "pdr": 2,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 2 - Igual ao nível anterior, recebendo +1 nas rolagens de Acerto até o final do turno. 2 PDR."
+        ],
+        "note": "Nível 2 - Igual ao nível anterior, recebendo +1 nas rolagens de Acerto até o final do turno. 2 PDR."
+      },
+      {
+        "level": 3,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração da Aranha.md",
+        "cost": {
+          "pdr": 3,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 3 - O bônus de Acerto aumenta para +2. 3 PDR."
+        ],
+        "note": "Nível 3 - O bônus de Acerto aumenta para +2. 3 PDR."
+      },
+      {
+        "level": 4,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração da Aranha.md",
+        "cost": {
+          "pdr": 3,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 4 - Igual ao nível anterior, acrescentando +2 de dano por ataque bem-sucedido até o final do turno. 3 PDR."
+        ],
+        "note": "Nível 4 - Igual ao nível anterior, acrescentando +2 de dano por ataque bem-sucedido até o final do turno. 3 PDR."
+      }
+    ],
+    "variants": [],
+    "effects": [],
+    "uncertain": [],
+    "unresolved": [],
+    "source": "Respiração da Aranha.md"
+  },
+  "folder": "ac0d25f3cf9e59c9",
+  "sort": 20,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

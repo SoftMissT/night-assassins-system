@@ -1,0 +1,243 @@
+{
+  "_id": "cfad81a59c48b31f",
+  "_key": "!items!cfad81a59c48b31f",
+  "name": "7ª Forma - Quietude do Tinteiro Zen",
+  "type": "form",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "breathing": "tinta",
+    "catalogId": "",
+    "itemKey": "tinta.7",
+    "groupKey": "",
+    "variantLabel": "",
+    "order": 7,
+    "name": "Quietude do Tinteiro Zen",
+    "nameJp": "",
+    "sheet": "Respiração da Tinta.md:237",
+    "maneuver": {
+      "label": "Completa",
+      "mode": "one",
+      "keys": [
+        "completa"
+      ]
+    },
+    "requiredBreathingLevel": 1,
+    "levelsShared": false,
+    "note": "Shichi no Kata - Zen Suzuri no Seijaku Tipo de Manobra: Completa O praticante recolhe sua tinta espiritual e reorganiza o fluxo da Respiração, recuperando energia ou fortalecendo seus companheiros. O Nível 4 não recupera Ações Únicas, Ações Épicas nem habilidades limitadas por descanso. Sinergia: Aliados com Kanji Verde recebem +1d6 de cura adicional uma vez durante o Círculo Zen.",
+    "levels": [
+      {
+        "level": 1,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração da Tinta.md",
+        "cost": {
+          "pdr": 0,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 1 - Recupera 3 PDR. Sem custo adicional além da Ação Completa."
+        ],
+        "note": "Nível 1 - Recupera 3 PDR. Sem custo adicional além da Ação Completa."
+      },
+      {
+        "level": 2,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração da Tinta.md",
+        "cost": {
+          "pdr": 0,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 2 - Em vez da recuperação anterior, poderá perder 5 PDV para restaurar 6 PDR de um aliado adjacente."
+        ],
+        "note": "Nível 2 - Em vez da recuperação anterior, poderá perder 5 PDV para restaurar 6 PDR de um aliado adjacente."
+      },
+      {
+        "level": 3,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração da Tinta.md",
+        "cost": {
+          "pdr": 7,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 3 - Cria um círculo de 3m de raio durante 2 turnos. Aliados na área recuperam 1d6 + INT de PDV no início de seus turnos. 7 PDR."
+        ],
+        "note": "Nível 3 - Cria um círculo de 3m de raio durante 2 turnos. Aliados na área recuperam 1d6 + INT de PDV no início de seus turnos. 7 PDR."
+      },
+      {
+        "level": 4,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração da Tinta.md",
+        "cost": {
+          "pdr": 12,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 4 - Uma vez por combate, permite que um aliado adjacente recupere uma utilização de uma habilidade de classe limitada a usos por combate. 12 PDR."
+        ],
+        "note": "Nível 4 - Uma vez por combate, permite que um aliado adjacente recupere uma utilização de uma habilidade de classe limitada a usos por combate. 12 PDR."
+      }
+    ],
+    "variants": [],
+    "effects": [],
+    "uncertain": [
+      "N1: \"Sem custo adicional além da Ação Completa\" (L9): lido como 0 PDR.",
+      "N2: custo em PDV (\"perder 5 PDV\", L11), sem custo em PDR: lido como 0 PDR."
+    ],
+    "unresolved": [],
+    "source": "Respiração da Tinta.md"
+  },
+  "folder": "849df7619d38ed0e",
+  "sort": 60,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

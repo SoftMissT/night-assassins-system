@@ -1,0 +1,240 @@
+{
+  "_id": "5455249b6a62f786",
+  "_key": "!items!5455249b6a62f786",
+  "name": "4ª Forma - Pintura da Fortaleza de Ferro",
+  "type": "form",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "breathing": "tinta",
+    "catalogId": "",
+    "itemKey": "tinta.4",
+    "groupKey": "",
+    "variantLabel": "",
+    "order": 4,
+    "name": "Pintura da Fortaleza de Ferro",
+    "nameJp": "",
+    "sheet": "Respiração da Tinta.md:167",
+    "maneuver": {
+      "label": "Especial",
+      "mode": "one",
+      "keys": [
+        "especial"
+      ]
+    },
+    "requiredBreathingLevel": 1,
+    "levelsShared": false,
+    "note": "Shi no Kata - Kōtetsu no Yoroi-e Tipo de Manobra: Especial O praticante desenha uma armadura de tinta negra ao redor de seus aliados, fortalecendo suas defesas contra impactos e cortes. O revide ocorre uma vez por aliado protegido em cada ativação e não exige uma nova rolagem de Acerto. Sinergia: O dano dos espinhos aumenta para 4d8 se o aliado possuir Kanji Vermelho.",
+    "levels": [
+      {
+        "level": 1,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração da Tinta.md",
+        "cost": {
+          "pdr": 4,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 1 - Um aliado a até 9m recebe +3 em Esquiva e Bloqueio até o início do próximo turno do praticante. 4 PDR."
+        ],
+        "note": "Nível 1 - Um aliado a até 9m recebe +3 em Esquiva e Bloqueio até o início do próximo turno do praticante. 4 PDR."
+      },
+      {
+        "level": 2,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração da Tinta.md",
+        "cost": {
+          "pdr": 6,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 2 - Também recebe Resistência contra danos Cortantes, Perfurantes e de Concussão. 6 PDR."
+        ],
+        "note": "Nível 2 - Também recebe Resistência contra danos Cortantes, Perfurantes e de Concussão. 6 PDR."
+      },
+      {
+        "level": 3,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração da Tinta.md",
+        "cost": {
+          "pdr": 9,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 3 - Aplica os benefícios a até três aliados em uma área de 4,5m de raio. 9 PDR."
+        ],
+        "note": "Nível 3 - Aplica os benefícios a até três aliados em uma área de 4,5m de raio. 9 PDR."
+      },
+      {
+        "level": 4,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração da Tinta.md",
+        "cost": {
+          "pdr": 12,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 4 - A armadura manifesta espinhos de tinta. O primeiro inimigo que atingir cada aliado protegido com um ataque corpo a corpo sofre 3d8 de Dano Perfurante. 12 PDR."
+        ],
+        "note": "Nível 4 - A armadura manifesta espinhos de tinta. O primeiro inimigo que atingir cada aliado protegido com um ataque corpo a corpo sofre 3d8 de Dano Perfurante. 12 PDR."
+      }
+    ],
+    "variants": [],
+    "effects": [],
+    "uncertain": [],
+    "unresolved": [],
+    "source": "Respiração da Tinta.md"
+  },
+  "folder": "849df7619d38ed0e",
+  "sort": 30,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

@@ -1,0 +1,240 @@
+{
+  "_id": "1e13e64b742e8237",
+  "_key": "!items!1e13e64b742e8237",
+  "name": "6º Estilo - Torção de Hidromassagem",
+  "type": "form",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "breathing": "agua",
+    "catalogId": "agua_06",
+    "itemKey": "agua.6",
+    "groupKey": "",
+    "variantLabel": "",
+    "order": 6,
+    "name": "Torção de Hidromassagem",
+    "nameJp": "",
+    "sheet": "Respiração da Água.md:130",
+    "maneuver": {
+      "label": "Ataque",
+      "mode": "one",
+      "keys": [
+        "ataque"
+      ]
+    },
+    "requiredBreathingLevel": 1,
+    "levelsShared": false,
+    "note": "Roku no Kata - Nejire Uzu Tipo de Manobra: Ataque O praticante gira violentamente o corpo, criando um redemoinho cortante que atinge todos ao seu redor. A técnica utiliza uma única rolagem de Acerto, independentemente da quantidade de alvos. Caso esteja submerso em água, recebe +3 na rolagem de Acerto. Atenção aos Aliados: Aliados próximos também poderão ser atingidos pelo redemoinho. Eles deverão realizar Esquiva ou Bloqueio normalmente, recebendo um bônus defensivo igual à DEX do praticante.",
+    "levels": [
+      {
+        "level": 1,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração da Água.md",
+        "cost": {
+          "pdr": 4,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 1 - Causa 8d6 + DEX de dano. 4 PDR."
+        ],
+        "note": "Nível 1 - Causa 8d6 + DEX de dano. 4 PDR."
+      },
+      {
+        "level": 2,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração da Água.md",
+        "cost": {
+          "pdr": 4,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 2 - O dano aumenta para 10d6 + DEX. 4 PDR."
+        ],
+        "note": "Nível 2 - O dano aumenta para 10d6 + DEX. 4 PDR."
+      },
+      {
+        "level": 3,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração da Água.md",
+        "cost": {
+          "pdr": 5,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 3 - O dano aumenta para 12d6 + DEX. 5 PDR."
+        ],
+        "note": "Nível 3 - O dano aumenta para 12d6 + DEX. 5 PDR."
+      },
+      {
+        "level": 4,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração da Água.md",
+        "cost": {
+          "pdr": 6,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 4 - O dano aumenta para 14d6 + DEX. 6 PDR."
+        ],
+        "note": "Nível 4 - O dano aumenta para 14d6 + DEX. 6 PDR."
+      }
+    ],
+    "variants": [],
+    "effects": [],
+    "uncertain": [],
+    "unresolved": [],
+    "source": "Respiração da Água.md"
+  },
+  "folder": "5f7e27fff93f7237",
+  "sort": 50,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

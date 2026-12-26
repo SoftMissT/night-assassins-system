@@ -7,10 +7,13 @@
   "system": {
     "breathing": "neve",
     "catalogId": "neve_07",
+    "itemKey": "neve.7",
+    "groupKey": "",
+    "variantLabel": "",
     "order": 7,
-    "name": "A Canção de um Dia Frio",
-    "nameJp": "",
-    "sheet": "Respiração da Neve.md:236",
+    "name": "7ª Forma - A Canção de um Dia Frio",
+    "nameJp": "Shichi no Kata - Samui Hi no Uta",
+    "sheet": "Respiração da Neve.md:L236-L256",
     "maneuver": {
       "label": "Reação",
       "mode": "one",
@@ -18,73 +21,389 @@
         "reação"
       ]
     },
-    "requiredBreathingLevel": 3,
+    "requiredBreathingLevel": 1,
     "levelsShared": false,
-    "note": "Shichi no Kata - Samui Hi no Uta Tipo de Manobra: Reação No momento em que um inimigo declara um Kekkijutsu contra o usuário, ele pode executar um movimento circular com sua Nichirin, criando um pequeno redemoinho protetor de gelo e neve. Essa técnica deve ser declarada antes da resolução dos efeitos do Kekkijutsu. Sinergia: A partir do Nível 3 de Respiração, caso o aliado protegido utilize a Respiração da Água, Vento ou Cristal, ele poderá realizar imediatamente um Ataque Padrão contra o responsável pelo Kekkijutsu, considerado um Ataque de Oportunidade, desde que esteja em alcance válido. Frio Extremo: Ao proteger um aliado, a Ressonância Glacial pode conceder a Proteção Térmica. Nesse caso, a RD adicional é aplicada ao dano restante após a redução percentual concedida por esta Forma.",
+    "note": "",
     "levels": [
       {
         "level": 1,
+        "remove": [],
+        "immunity": [],
+        "push": null,
         "gap": "",
-        "pdr": 3,
-        "mechanic": "texto",
-        "damage": "",
-        "damageTypes": [],
-        "test": "",
-        "apply": "",
-        "buff": "",
-        "resource": "",
-        "limits": "",
+        "mechanic": "utilidade",
+        "cost": {
+          "pdr": 3,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [
+          {
+            "target": "self",
+            "stat": "anulacao",
+            "value": 1,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "reacao",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "efeitos negativos do Kekkijutsu contra o usuário, exceto os de dano (L246)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [
+          {
+            "kind": "ataque-recebido",
+            "value": "Kekkijutsu declarado pelo inimigo, antes da resolução dos efeitos (L242-L244)"
+          }
+        ],
+        "choice": [],
+        "unresolved": [],
+        "source": "Respiração da Neve.md:L246; Respiração da Neve.md:L242; Respiração da Neve.md:L244",
         "note": "Nível 1 - Anula os efeitos negativos do Kekkijutsu contra o usuário, exceto os efeitos de dano. 3 PDR."
       },
       {
         "level": 2,
+        "remove": [],
+        "immunity": [],
+        "push": null,
         "gap": "",
-        "pdr": 5,
-        "mechanic": "texto",
-        "damage": "",
-        "damageTypes": [],
-        "test": "",
-        "apply": "",
-        "buff": "",
-        "resource": "",
-        "limits": "",
+        "mechanic": "utilidade",
+        "cost": {
+          "pdr": 5,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [
+          {
+            "target": "self",
+            "stat": "anulacao",
+            "value": 1,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "reacao",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "efeitos negativos do Kekkijutsu contra o usuário, exceto os de dano (L246)",
+            "minBreathingLevel": null,
+            "when": ""
+          },
+          {
+            "target": "self",
+            "stat": "reducao-pct",
+            "value": 50,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "reacao",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "dano que o Kekkijutsu causaria ao usuário (L248)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [
+          {
+            "kind": "ataque-recebido",
+            "value": "Kekkijutsu declarado pelo inimigo, antes da resolução dos efeitos (L242-L244)"
+          }
+        ],
+        "choice": [],
+        "unresolved": [],
+        "source": "Respiração da Neve.md:L248; Respiração da Neve.md:L242; Respiração da Neve.md:L244",
         "note": "Nível 2 - Efeitos anteriores + Reduz em 50% o dano que o Kekkijutsu causaria ao usuário. 5 PDR."
       },
       {
         "level": 3,
+        "remove": [],
+        "immunity": [],
+        "push": null,
         "gap": "",
-        "pdr": 5,
-        "mechanic": "texto",
-        "damage": "",
-        "damageTypes": [],
-        "test": "",
-        "apply": "",
-        "buff": "",
-        "resource": "",
-        "limits": "",
+        "mechanic": "utilidade",
+        "cost": {
+          "pdr": 5,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [
+          {
+            "target": "aliado",
+            "stat": "anulacao",
+            "value": 1,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "reacao",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "efeitos negativos do Kekkijutsu contra o aliado protegido, exceto os de dano (L246)",
+            "minBreathingLevel": null,
+            "when": ""
+          },
+          {
+            "target": "aliado",
+            "stat": "reducao-pct",
+            "value": 50,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "reacao",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "dano que o Kekkijutsu causaria ao aliado protegido (L248)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": {
+          "m": 5,
+          "target": "aliado"
+        },
+        "requires": [
+          {
+            "kind": "ataque-recebido",
+            "value": "Kekkijutsu declarado pelo inimigo, antes da resolução dos efeitos (L242-L244)"
+          }
+        ],
+        "choice": [
+          "si mesmo",
+          "aliado"
+        ],
+        "unresolved": [
+          "L254: Sinergia com Água, Vento ou Cristal: Ataque Padrão de oportunidade no responsável pelo Kekkijutsu; não tipada."
+        ],
+        "source": "Respiração da Neve.md:L250; Respiração da Neve.md:L242; Respiração da Neve.md:L244",
         "note": "Nível 3 - Efeitos anteriores + Pode escolher proteger um aliado a até 5 metros em vez de proteger a si mesmo, inclusive contra um Kekkijutsu em área. 5 PDR."
       },
       {
         "level": 4,
+        "remove": [],
+        "immunity": [],
+        "push": null,
         "gap": "",
-        "pdr": 6,
-        "mechanic": "texto",
-        "damage": "",
-        "damageTypes": [],
-        "test": "",
-        "apply": "",
-        "buff": "",
-        "resource": "",
-        "limits": "",
+        "mechanic": "utilidade",
+        "cost": {
+          "pdr": 6,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [
+          {
+            "target": "aliado",
+            "stat": "anulacao",
+            "value": 1,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "reacao",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "efeitos negativos do Kekkijutsu contra o aliado protegido, exceto os de dano (L246)",
+            "minBreathingLevel": null,
+            "when": ""
+          },
+          {
+            "target": "aliado",
+            "stat": "reducao-pct",
+            "value": 50,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "reacao",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "dano que o Kekkijutsu causaria ao aliado protegido (L248)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
+        "resource": [
+          {
+            "name": "Congelar",
+            "target": "inimigo",
+            "gain": 1,
+            "spend": 0,
+            "cap": null,
+            "when": "uso",
+            "per": null,
+            "condition": "inimigo que usou o Kekkijutsu, a até 5 m do usuário (L252)",
+            "mode": "",
+            "dice": "",
+            "attrs": [],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": {
+          "m": 5,
+          "target": "aliado"
+        },
+        "requires": [
+          {
+            "kind": "ataque-recebido",
+            "value": "Kekkijutsu declarado pelo inimigo, antes da resolução dos efeitos (L242-L244)"
+          }
+        ],
+        "choice": [
+          "si mesmo",
+          "aliado"
+        ],
+        "unresolved": [
+          "L254: Sinergia com Água, Vento ou Cristal: Ataque Padrão de oportunidade no responsável pelo Kekkijutsu; não tipada."
+        ],
+        "source": "Respiração da Neve.md:L252; Respiração da Neve.md:L242; Respiração da Neve.md:L244",
         "note": "Nível 4 - Efeitos anteriores + Após resolver a proteção, aplica 1 Congelar ao inimigo que utilizou o Kekkijutsu, desde que esteja a até 5 metros do usuário. 6 PDR."
       }
     ],
     "variants": [],
     "effects": [],
-    "uncertain": []
+    "uncertain": [],
+    "unresolved": [
+      "L256: com Frio Extremo, a RD da Proteção Térmica é aplicada ao dano restante após a redução de 50%: a ordem entre as duas reduções não é tipada."
+    ],
+    "source": "Respiração da Neve.md"
   },
   "folder": "d51ddbce958499b7",
-  "sort": 60,
+  "sort": 80,
   "flags": {},
   "effects": [],
   "_stats": {}

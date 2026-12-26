@@ -1,27 +1,174 @@
 {
   "_id": "3457bbca721c800a",
   "_key": "!items!3457bbca721c800a",
-  "name": "Sistema de Cristais de Gelo",
+  "name": "Passiva Especial - Sistema de Cristais de Gelo",
   "type": "breathing-passive",
   "img": "icons/svg/book.svg",
   "system": {
     "breathing": "nevasca",
     "order": 2,
-    "name": "Sistema de Cristais de Gelo",
+    "name": "Passiva Especial - Sistema de Cristais de Gelo",
     "nameJp": "",
-    "sheet": "Respiração da Nevasca.md:67",
-    "kind": "regra",
-    "note": "Limite Máximo: 5 Cristais. O praticante recebe 1 Cristal sempre que cumprir uma das seguintes condições: Acertar um inimigo que já possuía Hipotermia. Realizar uma Esquiva ou Bloqueio bem-sucedido. Percorrer pelo menos 4,5m durante seu turno e terminar o movimento fora do alcance corpo a corpo de todos os inimigos. Cada ocorrência válida concede 1 Cristal, respeitando o limite máximo. Perda de Cristais: Receber Dano de Fogo: perde 2 Cristais. Ser Agarrado: perde 3 Cristais. Receber Atordoamento ou ficar Inconsciente: perde todos os Cristais.",
-    "effects": [
+    "sheet": "Respiração da Nevasca.md:Respiração da Nevasca.md:L67-L105",
+    "kind": "recurso",
+    "note": "",
+    "effects": [],
+    "uncertain": [],
+    "unresolved": [
+      "L71: limite de 5 Cristais de Gelo; geração e perda ficam no recurso; os benefícios dos Estados continuam enquanto os requisitos forem atendidos (L105)."
+    ],
+    "source": "Respiração da Nevasca.md:L71;L73;L74;L75;L79;L81;L82;L83;L89;L91;L95;L97;L101;L103;L105",
+    "resources": [
       {
-        "name": "Estados da Geada",
-        "note": "Os benefícios abaixo permanecem ativos enquanto o praticante possuir a quantidade necessária de Cristais. 2 Cristais - Passo Gélido Recebe +1,5m de Deslocamento. Inimigos sob Hipotermia não poderão realizar Ataques de Oportunidade contra sua movimentação. 4 Cristais - Valsa Cortante Uma vez por turno, ao atravessar o espaço de um inimigo durante um movimento permitido, causa automaticamente 1d6 de Dano Congelante. Esse dano não ativa Hipotermia, Cristalizar ou geração de Cristais. 5 Cristais - Olho da Tempestade O dano de Cristalizar aumenta para +2d6 + FDV de Dano Congelante, substituindo o valor anterior. Também permite ativar a Rajada da Nevasca. Os benefícios dos estados anteriores continuam ativos enquanto seus requisitos forem atendidos."
+        "name": "Cristais",
+        "unit": "cristal",
+        "cap": 5,
+        "gains": [
+          {
+            "when": "acerto",
+            "amount": 1,
+            "faixa": null,
+            "per": null,
+            "damageTypes": [],
+            "condition": "acerto em inimigo que já possuía Hipotermia (L73)",
+            "bonusIfSwitch": 0
+          },
+          {
+            "when": "esquiva",
+            "amount": 1,
+            "faixa": null,
+            "per": null,
+            "damageTypes": [],
+            "condition": "Esquiva ou Bloqueio bem-sucedido (L74)",
+            "bonusIfSwitch": 0
+          },
+          {
+            "when": "movimento",
+            "amount": 1,
+            "faixa": null,
+            "per": null,
+            "damageTypes": [],
+            "condition": "percorrer pelo menos 4,5 m no turno e terminar fora do alcance corpo a corpo de todos os inimigos (L75)",
+            "bonusIfSwitch": 0
+          }
+        ],
+        "losses": [
+          {
+            "when": "dano-fogo",
+            "amount": 2,
+            "condition": "Receber Dano de Fogo: perde 2 Cristais (L81)"
+          },
+          {
+            "when": "agarrado",
+            "amount": 3,
+            "condition": "Ser agarrado: perde 3 Cristais (L82)"
+          },
+          {
+            "when": "atordoamento-inconsciencia",
+            "amount": null,
+            "condition": "Receber Atordoamento ou ficar Inconsciente: perde todos os Cristais (L83)"
+          }
+        ],
+        "spends": [],
+        "tiers": [
+          {
+            "at": 2,
+            "buff": [
+              {
+                "target": "self",
+                "stat": "deslocamento",
+                "value": 1.5,
+                "dice": "",
+                "attr": "",
+                "attrNeg": false,
+                "attrOpt": [],
+                "attrHalf": false,
+                "duration": "enquanto-acumulo",
+                "turns": null,
+                "turnsAttr": "",
+                "stacking": "soma",
+                "condition": "Passo Gélido (L91): +1,5 m; inimigos com Hipotermia não fazem Ataques de Oportunidade contra o movimento",
+                "minBreathingLevel": null,
+                "when": ""
+              }
+            ],
+            "damage": [],
+            "apply": [],
+            "note": ""
+          },
+          {
+            "at": 4,
+            "buff": [],
+            "damage": [
+              {
+                "dice": "1d6",
+                "flat": 0,
+                "attrs": [],
+                "weapon": null,
+                "perUnit": null,
+                "flatPerUnit": 0,
+                "type": "Congelante",
+                "scope": "alvo",
+                "when": "movimento",
+                "perTarget": false,
+                "ignoresResistance": false,
+                "afterMultiplier": false,
+                "trigger": null,
+                "breathingLevel": null,
+                "maxOnCrit": false
+              }
+            ],
+            "apply": [],
+            "note": "Valsa Cortante (L95-L97): uma vez por turno, ao atravessar o espaço de um inimigo; não ativa Hipotermia, Cristalizar nem geração de Cristais."
+          },
+          {
+            "at": 5,
+            "buff": [],
+            "damage": [
+              {
+                "dice": "2d6",
+                "flat": 0,
+                "attrs": [
+                  "FDV"
+                ],
+                "weapon": null,
+                "perUnit": null,
+                "flatPerUnit": 0,
+                "type": "Congelante",
+                "scope": "alvo",
+                "when": "acerto",
+                "perTarget": false,
+                "ignoresResistance": false,
+                "afterMultiplier": false,
+                "trigger": {
+                  "quem": "alvo",
+                  "resource": "",
+                  "status": "hipotermia",
+                  "min": null,
+                  "max": null
+                },
+                "breathingLevel": null,
+                "maxOnCrit": false
+              }
+            ],
+            "apply": [],
+            "note": "Olho da Tempestade (L101): Cristalizar passa a +2d6 + FDV, substituindo o valor anterior (+1d6 + FDV). Permite a Rajada (L103)."
+          }
+        ],
+        "recover": null,
+        "clearsAt": ""
       }
     ],
-    "uncertain": []
+    "states": [],
+    "limits": {
+      "perTurn": null,
+      "perCombat": null,
+      "perRound": null,
+      "cooldown": null
+    }
   },
   "folder": "9f299ee1578d89dc",
-  "sort": 160,
+  "sort": 170,
   "flags": {},
   "effects": [],
   "_stats": {}

@@ -4,7 +4,7 @@ import { computeReward } from '../core/mission-rewards.mjs';
 import {
     SEM_FACCAO, TABS, addActorToFaction, breakdownHtml, buildContext, buildPayout, clampPan, closingCardHtml,
     closingFormHtml, closingPlan, deleteFactionPlan, escapeHtml, formHtml, formRecord, isSafeUrl, moveFaction,
-    newRecord, normalizeList, removeFromFaction, removeRecord, seedFactions, sortFactions, upsertRecord,
+    newRecord, normalizeList, normalizeNefilim, removeFromFaction, removeRecord, seedFactions, sortFactions, upsertRecord,
     withNoteDraft, zoomView
 } from '../core/journal-data.mjs';
 import { guard, guardActions, reportError } from './error-log.mjs';
@@ -18,6 +18,26 @@ const NOTES_FLAG = 'journalNotes';
 const RECORD_KINDS = ['missions', 'chronicle', 'lore', 'bestiary'];
 const SETTINGS = { missions: Array, pins: Array, chronicle: Array, lore: Array, bestiary: Array, factions: Array, mapImage: String };
 const FACTION_COLOR = '#d9a25a';
+/** Trava da Ascensão Nefilim: configuração de mundo, só o Mestre muda. */
+const NEFILIM_KEY = 'nefilim.released';
+const NEFILIM_PATH = `systems/${SYSTEM_ID}/module/catalogs/ascensao-nefilim.json`;
+
+/** Catálogo da Ascensão Nefilim, lido uma vez. Arquivo ausente ou inválido: null (a entrada não aparece). */
+let nefilimCatalog;
+async function loadNefilim() {
+    if (nefilimCatalog !== undefined) return nefilimCatalog;
+    try {
+        const response = await fetch(foundry.utils.getRoute?.(NEFILIM_PATH) ?? NEFILIM_PATH);
+        const raw = response.ok ? await response.json() : null;
+        const data = normalizeNefilim(raw);
+        // Defesa extra: o html já vem limpo do gerador, mas passa pelo filtro do core antes de ir ao template.
+        nefilimCatalog = data ? { ...data, html: foundry.utils.cleanHTML?.(data.html) ?? data.html } : null;
+    } catch (error) {
+        reportError(error, { app: 'JournalHud', action: 'loadNefilim' });
+        nefilimCatalog = null;
+    }
+    return nefilimCatalog;
+}
 const NEW_FACTION = '__new__';
 
 let hud = null;
@@ -578,6 +598,11 @@ const ACTIONS = {
         const { id } = targetOf(this, target, 'bestiary');
         await patchById('bestiary', id, () => ({ actorUuid: '' }));
     },
+    /** Liberar ou trancar a Ascensão Nefilim para os jogadores. Avisa os clientes pelo journal-refresh. */
+    async nefilimToggle() {
+        if (!game.user.isGM) return;
+        await write(NEFILIM_KEY, read(NEFILIM_KEY) !== true);
+    },
     async factionCreate() {
         if (game.user.isGM) await createFaction(this);
     },
@@ -892,11 +917,13 @@ export class JournalHud extends HandlebarsApplicationMixin(ApplicationV2) {
             isGM: game.user.isGM,
             userName: game.user.name,
             honor: honorOf(),
-            version: game.system?.version ?? ''
+            version: game.system?.version ?? '',
+            nefilim: { catalog: nefilimCatalog ?? null, released: read(NEFILIM_KEY) === true }
         });
     }
 
     async _prepareContext() {
+        await loadNefilim();
         return this.contextFor();
     }
 
@@ -943,6 +970,12 @@ export function registerJournalHud() {
             default: type === String ? '' : []
         });
     }
+    game.settings.register(SYSTEM_ID, `journal.${NEFILIM_KEY}`, {
+        scope: 'world',
+        config: false,
+        type: Boolean,
+        default: false
+    });
     game.keybindings.register(SYSTEM_ID, 'openJournal', {
         name: 'Abrir diário',
         editable: [{ key: 'KeyJ' }],

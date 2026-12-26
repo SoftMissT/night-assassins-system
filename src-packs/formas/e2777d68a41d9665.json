@@ -1,0 +1,240 @@
+{
+  "_id": "e2777d68a41d9665",
+  "_key": "!items!e2777d68a41d9665",
+  "name": "3º Estilo - Parede de Proteção",
+  "type": "form",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "breathing": "grama",
+    "catalogId": "grama_03",
+    "itemKey": "grama.3",
+    "groupKey": "",
+    "variantLabel": "",
+    "order": 3,
+    "name": "Parede de Proteção",
+    "nameJp": "",
+    "sheet": "Respiração da Grama.md:78",
+    "maneuver": {
+      "label": "Reação",
+      "mode": "one",
+      "keys": [
+        "reação"
+      ]
+    },
+    "requiredBreathingLevel": 1,
+    "levelsShared": false,
+    "note": "San no Kata - Bōgo Kabe Tipo de Manobra: Reação Ao receber um ataque, o praticante realiza um movimento defensivo rápido, erguendo uma barreira de folhas e energia natural para reduzir ou anular o impacto. Esta técnica não poderá ser utilizada contra Kekkijutsus. A proteção se aplica ao ataque que provocou a Reação, não permanecendo ativa contra ataques posteriores.",
+    "levels": [
+      {
+        "level": 1,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração da Grama.md",
+        "cost": {
+          "pdr": 1,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 1 - Recebe +1 em Esquiva ou Bloqueio contra o ataque anunciado. 1 PDR."
+        ],
+        "note": "Nível 1 - Recebe +1 em Esquiva ou Bloqueio contra o ataque anunciado. 1 PDR."
+      },
+      {
+        "level": 2,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração da Grama.md",
+        "cost": {
+          "pdr": 3,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 2 - Igual ao nível anterior. Caso falhe na Defesa, recebe apenas metade do dano. 3 PDR."
+        ],
+        "note": "Nível 2 - Igual ao nível anterior. Caso falhe na Defesa, recebe apenas metade do dano. 3 PDR."
+      },
+      {
+        "level": 3,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração da Grama.md",
+        "cost": {
+          "pdr": 3,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 3 - O bônus defensivo aumenta para +2, mantendo a redução de dano em caso de falha. 3 PDR."
+        ],
+        "note": "Nível 3 - O bônus defensivo aumenta para +2, mantendo a redução de dano em caso de falha. 3 PDR."
+      },
+      {
+        "level": 4,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração da Grama.md",
+        "cost": {
+          "pdr": 4,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 4 - Bloqueia automaticamente o ataque anunciado, sem necessidade de rolagem de Esquiva, Bloqueio ou teste de CD. 4 PDR."
+        ],
+        "note": "Nível 4 - Bloqueia automaticamente o ataque anunciado, sem necessidade de rolagem de Esquiva, Bloqueio ou teste de CD. 4 PDR."
+      }
+    ],
+    "variants": [],
+    "effects": [],
+    "uncertain": [],
+    "unresolved": [],
+    "source": "Respiração da Grama.md"
+  },
+  "folder": "b8f22d415cdbe802",
+  "sort": 20,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

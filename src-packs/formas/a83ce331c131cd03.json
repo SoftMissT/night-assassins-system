@@ -1,0 +1,249 @@
+{
+  "_id": "a83ce331c131cd03",
+  "_key": "!items!a83ce331c131cd03",
+  "name": "4ª Forma - Rubi da Princesa",
+  "type": "form",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "breathing": "cristal",
+    "catalogId": "cristal_04",
+    "itemKey": "cristal.4",
+    "groupKey": "",
+    "variantLabel": "",
+    "order": 4,
+    "name": "Rubi da Princesa",
+    "nameJp": "",
+    "sheet": "Respiração do Cristal.md:185",
+    "maneuver": {
+      "label": "Especial",
+      "mode": "one",
+      "keys": [
+        "especial"
+      ]
+    },
+    "requiredBreathingLevel": 1,
+    "levelsShared": false,
+    "note": "Shi no Kata - Purinsesu Rubi Tipo de Manobra: Especial O praticante envolve sua Nichirin em cristais vermelho-rubi que reforçam sua guarda e produzem cortes profundos. Ao bloquear golpes, pequenas lascas se desprendem da arma e podem atingir o adversário. Duração: 2 turnos, incluindo o da ativação.",
+    "levels": [
+      {
+        "level": 1,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração do Cristal.md",
+        "cost": {
+          "pdr": 3,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 1 - Recebe +1 em Bloqueio enquanto a Forma estiver ativa. 3 PDR."
+        ],
+        "note": "Nível 1 - Recebe +1 em Bloqueio enquanto a Forma estiver ativa. 3 PDR."
+      },
+      {
+        "level": 2,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração do Cristal.md",
+        "cost": {
+          "pdr": 3,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 2 - Mantém o benefício anterior. O primeiro ataque bem-sucedido durante a ativação aplica Sangramento de 1d4 por 2 turnos. 3 PDR."
+        ],
+        "note": "Nível 2 - Mantém o benefício anterior. O primeiro ataque bem-sucedido durante a ativação aplica Sangramento de 1d4 por 2 turnos. 3 PDR."
+      },
+      {
+        "level": 3,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração do Cristal.md",
+        "cost": {
+          "pdr": 4,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 3 - O bônus de Bloqueio aumenta para +2. Se realizar um Bloqueio bem-sucedido com margem de 3 ou mais, poderá utilizar sua Reação para causar 1d4 de Dano Perfurante ao atacante. 4 PDR."
+        ],
+        "note": "Nível 3 - O bônus de Bloqueio aumenta para +2. Se realizar um Bloqueio bem-sucedido com margem de 3 ou mais, poderá utilizar sua Reação para causar 1d4 de Dano Perfurante ao atacante. 4 PDR."
+      },
+      {
+        "level": 4,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração do Cristal.md",
+        "cost": {
+          "pdr": 5,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 4 - Mantém os benefícios anteriores. O Sangramento aumenta para 1d6 por 2 turnos e a retaliação aumenta para 1d6 de Dano Perfurante. 5 PDR."
+        ],
+        "note": "Nível 4 - Mantém os benefícios anteriores. O Sangramento aumenta para 1d6 por 2 turnos e a retaliação aumenta para 1d6 de Dano Perfurante. 5 PDR."
+      }
+    ],
+    "variants": [],
+    "effects": [
+      {
+        "name": "Afinidade com Montanhas",
+        "note": "Em terrenos predominantemente montanhosos ou vulcânicos, os fragmentos de retaliação poderão alcançar um atacante a até 3m, em vez de apenas um inimigo adjacente."
+      },
+      {
+        "name": "Restrições",
+        "note": "O Sangramento poderá ser aplicado apenas uma vez por ativação. Sangramentos provocados pela própria Respiração do Cristal não acumulam dados entre si; aplica-se o maior efeito e sua duração correspondente. A retaliação exige uma Reação disponível e poderá ocorrer apenas uma vez por ativação. A retaliação não realiza um novo Ataque Padrão nem recebe bônus de dano da arma. O dano da técnica não é considerado Dano de Ferida. Ativar outra gema encerra imediatamente esta Forma."
+      }
+    ],
+    "uncertain": [],
+    "unresolved": [],
+    "source": "Respiração do Cristal.md"
+  },
+  "folder": "1a24346554931729",
+  "sort": 30,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

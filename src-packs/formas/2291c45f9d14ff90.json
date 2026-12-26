@@ -1,0 +1,240 @@
+{
+  "_id": "2291c45f9d14ff90",
+  "_key": "!items!2291c45f9d14ff90",
+  "name": "3º Estilo - Braço que Sustenta o Céu",
+  "type": "form",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "breathing": "tartaruga",
+    "catalogId": "",
+    "itemKey": "tartaruga.3",
+    "groupKey": "",
+    "variantLabel": "",
+    "order": 3,
+    "name": "Braço que Sustenta o Céu",
+    "nameJp": "",
+    "sheet": "Respiração da Tartaruga.md:106",
+    "maneuver": {
+      "label": "Reação",
+      "mode": "one",
+      "keys": [
+        "reação"
+      ]
+    },
+    "requiredBreathingLevel": 1,
+    "levelsShared": false,
+    "note": "San no Kata - Ochiru Sora o Sasaeru Ude Tipo de Manobra: Reação O praticante assume um ataque direcionado a um aliado adjacente, concentrando sua proteção no braço utilizado para interceptar o impacto. O aliado não sofre o ataque. O praticante recebe o dano restante após a redução. A RD desta Forma não se acumula com a RD dos Anéis ou de Genbu. Aplica-se o maior valor. A interposição concede 1 Anel. Limitação: Não reduz danos que ignorem Redução de Dano, como o Trovejante.",
+    "levels": [
+      {
+        "level": 1,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração da Tartaruga.md",
+        "cost": {
+          "pdr": 2,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 1 - Assume o ataque e recebe Redução de Dano igual a VIT + FDV. 2 PDR."
+        ],
+        "note": "Nível 1 - Assume o ataque e recebe Redução de Dano igual a VIT + FDV. 2 PDR."
+      },
+      {
+        "level": 2,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração da Tartaruga.md",
+        "cost": {
+          "pdr": 3,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 2 - A redução aumenta para VIT + FDV + 3. 3 PDR."
+        ],
+        "note": "Nível 2 - A redução aumenta para VIT + FDV + 3. 3 PDR."
+      },
+      {
+        "level": 3,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração da Tartaruga.md",
+        "cost": {
+          "pdr": 4,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 3 - A redução aumenta para 2 × (VIT + FDV). 4 PDR."
+        ],
+        "note": "Nível 3 - A redução aumenta para 2 × (VIT + FDV). 4 PDR."
+      },
+      {
+        "level": 4,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração da Tartaruga.md",
+        "cost": {
+          "pdr": 5,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 4 - A redução aumenta para 2 × (VIT + FDV) + 4. O aliado também recebe +2 em Defesa até o final da rodada. 5 PDR."
+        ],
+        "note": "Nível 4 - A redução aumenta para 2 × (VIT + FDV) + 4. O aliado também recebe +2 em Defesa até o final da rodada. 5 PDR."
+      }
+    ],
+    "variants": [],
+    "effects": [],
+    "uncertain": [],
+    "unresolved": [],
+    "source": "Respiração da Tartaruga.md"
+  },
+  "folder": "6accd8354b9d2da1",
+  "sort": 20,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

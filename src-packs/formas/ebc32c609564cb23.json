@@ -1,0 +1,80 @@
+{
+  "_id": "ebc32c609564cb23",
+  "_key": "!items!ebc32c609564cb23",
+  "name": "Passiva Especial - Ressonância Glacial",
+  "type": "breathing-passive",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "breathing": "neve",
+    "order": 3,
+    "name": "Passiva Especial - Ressonância Glacial",
+    "nameJp": "",
+    "sheet": "Respiração da Neve.md:Respiração da Neve.md:L164-L172",
+    "kind": "passiva",
+    "note": "",
+    "effects": [],
+    "uncertain": [],
+    "unresolved": [
+      "L166: a Ressonância usa uma vez por intervalo entre o início do turno e o início do próximo; o limite fica em perTurn 1, sem distinguir a Reação."
+    ],
+    "source": "Respiração da Neve.md:L166;L168;L170;L172",
+    "resources": [
+      {
+        "name": "Congelar",
+        "unit": "acúmulo",
+        "cap": null,
+        "gains": [
+          {
+            "when": "acerto",
+            "amount": 1,
+            "faixa": null,
+            "per": null,
+            "damageTypes": [],
+            "condition": "Congelamento Direcionado (L168): ao afetar um inimigo com sucesso com outra Forma, durante o Estado de Frio Extremo",
+            "bonusIfSwitch": 0
+          }
+        ],
+        "losses": [],
+        "spends": [],
+        "tiers": [],
+        "recover": null,
+        "clearsAt": ""
+      }
+    ],
+    "states": [
+      {
+        "name": "Proteção Térmica",
+        "effects": [
+          {
+            "target": "aliado",
+            "stat": "rd",
+            "value": 3,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "proximo-ataque",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "ao proteger ou ocultar aliado com outra Forma, durante o Estado (L170); até o início do próximo turno do usuário",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ]
+      }
+    ],
+    "limits": {
+      "perTurn": 1,
+      "perCombat": null,
+      "perRound": null,
+      "cooldown": null
+    }
+  },
+  "folder": "d51ddbce958499b7",
+  "sort": 110,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

@@ -27,27 +27,102 @@ export const BATCH_ONE = Object.freeze([
     { key: 'nevoa', file: 'Respiração da Névoa.md', name: 'Névoa' },
 ]);
 
+/**
+ * Segundo lote: as 35 Respirações restantes, na ordem de completude da auditoria (seção 6 de
+ * docs/superpowers/specs/2026-12-25-formas-fase0-auditoria.md, posições 9 a 43). Chave = chave do catálogo.
+ */
+export const BATCH_TWO = Object.freeze([
+    { key: 'agua', file: 'Respiração da Água.md', name: 'Água' },
+    { key: 'aranha', file: 'Respiração da Aranha.md', name: 'Aranha' },
+    { key: 'corvo', file: 'Respiração do Corvo.md', name: 'Corvo' },
+    { key: 'eclipse', file: 'Respiração do Eclipse.md', name: 'Eclipse' },
+    { key: 'grama', file: 'Respiração da Grama.md', name: 'Grama' },
+    { key: 'insetos', file: 'Respiração dos Insetos.md', name: 'Insetos' },
+    { key: 'luz', file: 'Respiração da Luz.md', name: 'Luz' },
+    { key: 'magma', file: 'Respiração do Magma.md', name: 'Magma' },
+    { key: 'raposa', file: 'Respiração da Raposa.md', name: 'Raposa' },
+    { key: 'sonhos', file: 'Respiração do Sonhos.md', name: 'Sonhos' },
+    { key: 'tempo', file: 'Respiração do Tempo.md', name: 'Tempo' },
+    { key: 'vagalume', file: 'Respiração do Vagalume.md', name: 'Vagalume' },
+    { key: 'dragao', file: 'Respiração do Dragão.md', name: 'Dragão' },
+    { key: 'cristal', file: 'Respiração do Cristal.md', name: 'Cristal' },
+    { key: 'lua', file: 'Respiração da Lua.md', name: 'Lua' },
+    { key: 'serpente', file: 'Respiração da Serpente.md', name: 'Serpente' },
+    { key: 'veneno', file: 'Respiração do Veneno.md', name: 'Veneno' },
+    { key: 'tormenta', file: 'Respiração da Tormenta.md', name: 'Tormenta' },
+    { key: 'macaco', file: 'Respiração do Macaco.md', name: 'Macaco' },
+    { key: 'tartaruga', file: 'Respiração da Tartaruga.md', name: 'Tartaruga' },
+    { key: 'estrelas', file: 'Respiração das Estrelas.md', name: 'Estrelas' },
+    { key: 'tinta', file: 'Respiração da Tinta.md', name: 'Tinta' },
+    { key: 'ameixeira', file: 'Respiração da Ameixeira.md', name: 'Ameixeira' },
+    { key: 'amor', file: 'Respiração do Amor.md', name: 'Amor' },
+    { key: 'tigre', file: 'Respiração do Tigre.md', name: 'Tigre' },
+    { key: 'sol', file: 'Respiração do Sol.md', name: 'Sol' },
+    { key: 'som', file: 'Respiração do Som.md', name: 'Som' },
+    { key: 'cerejeira', file: 'Respiração da Cerejeira.md', name: 'Cerejeira' },
+    { key: 'sombras', file: 'Respiração das Sombras.md', name: 'Sombras' },
+    { key: 'trovao', file: 'Respiração do Trovão.md', name: 'Trovão' },
+    { key: 'besta', file: 'Respiração da Besta.md', name: 'Besta' },
+    { key: 'madeira', file: 'Respiração da Madeira.md', name: 'Madeira' },
+    { key: 'flores', file: 'Respiração das Flores.md', name: 'Flores' },
+    { key: 'areia', file: 'Respiração da Areia.md', name: 'Areia' },
+    { key: 'lobo', file: 'Respiração do Lobo.md', name: 'Lobo' },
+]);
+
+/** As 43 Respirações, primeiro o lote um (ordem da fase 1), depois o lote dois. */
+export const BATCH_ALL = Object.freeze([...BATCH_ONE, ...BATCH_TWO]);
+
 // "Nível 1 -", "Nível 1–3", "Níveis 1 a 4". Hífen depois do número não vira faixa ("Nível 1 - 2d6").
 const LEVEL_RE = /^n[ií]ve(?:l|is)\s+(\d)\s*[º°ª]?(?:\s*(?:a|e|–)\s*(\d)(?!\d|d))?(?=\s|[.:,;]|$|-)/i;
-const UNAVAILABLE = /n.o é poss.vel (?:utilizar|usar)/i;
+// "Não é possível utilizar" (Vento, Chamas...) e "Indisponível" (Macaco, Eclipse...): as duas redações da ficha.
+const UNAVAILABLE = /n.o é poss.vel (?:utilizar|usar)|indispon[ií]vel/i;
 const UNLOCK_RE = /n[ií]vel\s+(\d)\s+de\s+respira/i;
 const VARIANT_RE = /^(?:\d+\s*[º°ª]?\s*)?(?:uso|varia[cç].o|modo|modalidade)\b/i;
-const NUMBERED_RE = /^(\d+)\s*[º°ª]\s*(?:(?:estilo|forma)\s*[-–—:]\s*)?(.+)$/i;
-const MANEUVER_RE = /tipo de manobra/i;
+// "3º Estilo - X", "2º PACTO X", "9. 4ª Forma - O Canto dos Lobos" (prefixo "N." da seção da ficha).
+const NUMBERED_RE = /^(?:\d+\.\s*)?(\d+)\s*[º°ª]\s*(?:(?:estilo|forma|presa|hora)\s*[-–—:]\s*)?(.+)$/i;
+// Só o rótulo "**Tipo de Manobra:**" no início da linha. Prosa com a frase (Grama, Sonhos) não conta.
+const MANEUVER_RE = /^\W*tipo de manobra\b/i;
 // Custo: negrito com PDR ("**4 PDR.**") ou rótulo "**Custo ...:** N PDR" (Sangue, Pedra). Fecha o nível.
 const COST_RE = /\*\*[^*]*?\bPDR\b[^*]*?\*\*|\*\*Custo[^*\n]*\*\*[^\n]*?\d+\s*PDR\b/i;
 const TITLE_ONLY_RE = /^\s*(?:[-•]\s+)?\*\*[^*]+\*\*\s*$/;
 // Seções que não viram Item: lore, exemplos, índices e histórico. Ficam listadas em `skipped`.
 const SKIP_KINDS = new Set(['introducao', 'notas', 'exemplo', 'indice', 'resumo', 'referencia']);
 
-/** Texto da ficha em uma linha: sem markdown, sem marcador de lista. */
-export const plainLine = (raw) =>
+// Linha de tabela markdown ("| Nível 1 | 2 | 3 PDR |"). Células vazias são puladas no texto.
+const TABLE_ROW_RE = /^\s*\|/;
+const SEPARATOR_ROW_RE = /^\s*\|[\s:|-]+\|?\s*$/;
+const tableCells = (raw) =>
     String(raw)
+        .trim()
+        .replace(/^\|/, '')
+        .replace(/\|\s*$/, '')
+        .split('|')
+        .map((c) => c.trim());
+const cleanCell = (s) =>
+    String(s)
         .replace(/\*+/g, '')
         .replace(/`|<br\s*\/?>/g, ' ')
         .replace(/^\s*(?:#+\s*|>\s*|[-•]\s+)/, '')
         .replace(/\s+/g, ' ')
         .trim();
+
+/** Texto da ficha em uma linha: sem markdown, sem marcador de lista. Tabela vira células separadas por " · ". */
+export const plainLine = (raw) =>
+    TABLE_ROW_RE.test(String(raw))
+        ? tableCells(raw).map(cleanCell).filter(Boolean).join(' · ')
+        : cleanCell(raw);
+
+/** Custo da linha de tabela em negrito (a última célula com "N PDR"), para `costOf` achar o PDR. */
+function boldTableCost(raw) {
+    const parts = String(raw).split('|');
+    let at = -1;
+    parts.forEach((p, i) => {
+        if (i > 0 && /\d+\s*PDR\b/.test(p) && !p.includes('**')) at = i;
+    });
+    if (at < 0) return raw;
+    parts[at] = parts[at].replace(/^(\s*)(.*?)(\s*)$/, (_, a, b, c) => `${a}**${b}**${c}`);
+    return parts.join('|');
+}
 
 export const slugOf = (text) =>
     text
@@ -62,7 +137,8 @@ const headingDepth = (raw) => {
     const m = /^(#{1,3})\s/.exec(raw);
     return m ? m[1].length : 0;
 };
-const isContent = (row) => row.raw.trim() !== '' && !headingDepth(row.raw) && row.raw.trim() !== '---';
+const isContent = (row) =>
+    row.raw.trim() !== '' && !headingDepth(row.raw) && row.raw.trim() !== '---' && !SEPARATOR_ROW_RE.test(row.raw);
 
 /**
  * Corta a ficha em frontmatter (fora do texto), intro, seções (H1/H2) e subseções (H3).
@@ -134,7 +210,16 @@ export function splitLevels(rows) {
     let open = [];
     for (const row of rows) {
         if (!isContent(row)) continue;
-        const text = plainLine(row.raw);
+        // Tabela: linha cuja primeira célula é "Nível N" vira nível (custo da última célula com PDR).
+        // Outra linha de tabela (cabeçalho, dados) é texto da Forma e fecha o nível aberto.
+        const table = TABLE_ROW_RE.test(row.raw);
+        const levelTable = table && LEVEL_RE.test(cleanCell(tableCells(row.raw)[0] ?? ''));
+        if (table && !levelTable) {
+            open = [];
+            continue;
+        }
+        const raw = levelTable ? boldTableCost(row.raw) : row.raw;
+        const text = plainLine(raw);
         if (MANEUVER_RE.test(row.raw)) {
             maneuverRow = row;
             open = [];
@@ -153,12 +238,12 @@ export function splitLevels(rows) {
         }
         const gap = Boolean(m) && UNAVAILABLE.test(text);
         if (gap) targets.forEach((l) => gaps.add(l));
-        const cost = costOf(row.raw);
-        const cut = cost ? cost.index + cost.text.length : row.raw.length;
-        const head = row.raw.slice(0, cut);
+        const cost = costOf(raw);
+        const cut = cost ? cost.index + cost.text.length : raw.length;
+        const head = raw.slice(0, cut);
         for (const l of targets) levelRows.set(l, [...(levelRows.get(l) ?? []), { head: plainLine(head), raw: head }]);
         consumed.add(row);
-        const tail = plainLine(row.raw.slice(cut)).replace(/^[.;,\s]+$/, '');
+        const tail = plainLine(raw.slice(cut)).replace(/^[.;,\s]+$/, '');
         if (tail) tailOf.set(row, tail);
         // Título sozinho em negrito abre o nível até o custo; linha inline ou lacuna fecha na própria linha.
         if (m) open = TITLE_ONLY_RE.test(row.raw) && !cost && !gap ? targets : [];
@@ -245,13 +330,18 @@ const emptyLevel = (level, extra = {}) => ({
 });
 
 /** Quatro níveis a partir de um trecho. Curadoria por nível entra por cima e é conferida contra o custo escrito. */
+const SEM_LINHA = 'Sem linha na ficha para este nível.';
+
 function buildLevels(split, cur, where, sharedPdr, pdrMissing) {
     return LEVEL_NUMBERS.map((level) => {
         const entries = split.levelRows.get(level) ?? [];
         const text = entries.map((e) => e.head).join(' ');
-        if (split.gaps.has(level)) {
+        // Nível que a ficha não traz (ex.: Tempo 7, com níveis 1 a 3): lacuna intencional. Só vale quando a
+        // seção tem pelo menos dois níveis, para uma subseção de fase ou variação com um nível solto não virar lacuna.
+        const missing = !entries.length && split.levelRows.size >= 2;
+        if (split.gaps.has(level) || missing) {
             if (cur[level]?.mechanic) throw new Error(`${where} nível ${level} é lacuna e tem mecânica curada`);
-            return emptyLevel(level, { gap: 'intencional', mechanic: null, note: text });
+            return emptyLevel(level, { gap: 'intencional', mechanic: null, note: split.gaps.has(level) ? text : SEM_LINHA });
         }
         const written = entries.length ? pdrFromBold(entries.map((e) => e.raw)) : null;
         const spec = cur[level] ?? {};
@@ -436,7 +526,8 @@ export function buildBreathing({ key, name, file, source, curation = {}, catalog
                 limit: c.limit ?? '',
                 requires: c.requires ?? '',
                 finisher: c.finisher ?? '',
-                note: c.note ?? textOf(rows),
+                // Subtítulos H3 do combo (ex.: "Conclusão", "Restrições") entram antes do texto, para a cobertura.
+                note: c.note ?? [...(sec ? sec.subs.map((s) => s.title) : []), textOf(rows)].filter(Boolean).join(' · '),
                 uncertain: c.uncertain ?? [],
             },
         });
@@ -450,8 +541,20 @@ export function buildBreathing({ key, name, file, source, curation = {}, catalog
 
         // Níveis: do primeiro trecho da Forma que os tem (corpo, depois variantes, depois efeitos).
         const scopes = [body, ...variantSubs.map((v) => ownedBy(v.rows)), ...effectSubs.map((e) => ownedBy(e.rows))];
-        const holderRows = scopes.find((rows) => splitLevels(rows).hasLevels) ?? null;
+        // `levelsFrom` (curadoria): subseção que traz a progressão, quando a ficha põe os níveis numa H3 (Eclipse 5).
+        const fromSub = cur.levelsFrom ? sec.subs.find((s) => s.title === cur.levelsFrom) : null;
+        if (cur.levelsFrom && !fromSub) throw new Error(`${key} ${ordinal}ª: subseção de níveis não encontrada: "${cur.levelsFrom}"`);
+        const holderRows = fromSub ? ownedBy(fromSub.rows) : (scopes.find((rows) => splitLevels(rows).hasLevels) ?? null);
         const split = splitLevels(holderRows ?? body);
+        // Com `levelsFrom`, as lacunas escritas no corpo ("Não é possível utilizar", L36–38) continuam lacunas, com o texto da ficha.
+        if (fromSub) {
+            const bodySplit = splitLevels(body);
+            for (const l of bodySplit.gaps) {
+                if (split.levelRows.has(l)) continue;
+                split.levelRows.set(l, bodySplit.levelRows.get(l));
+                split.gaps.add(l);
+            }
+        }
         const maneuverRow = splitLevels(body).maneuverRow ?? variantSubs.map((v) => splitLevels(ownedBy(v.rows)).maneuverRow).find(Boolean) ?? null;
         let maneuver;
         if (cur.maneuver) {
@@ -465,6 +568,12 @@ export function buildBreathing({ key, name, file, source, curation = {}, catalog
         const levelCur = cur.shared ? Object.fromEntries(LEVEL_NUMBERS.map((l) => [l, cur.shared])) : (cur.levels ?? {});
         const where = `${key} ${ordinal}ª`;
         const levels = buildLevels(split, levelCur, where, sharedPdr, pdrMissing);
+        // `gapLevels` (curadoria): níveis que a ficha não oferece por requisito (ex.: Som 8, "Requisito: Nível 4").
+        for (const l of cur.gapLevels ?? []) {
+            if (levels[l - 1].gap === '' && levels[l - 1].note === '' && !split.levelRows.has(l))
+                levels[l - 1] = emptyLevel(l, { gap: 'intencional', mechanic: null, note: SEM_LINHA });
+            else throw new Error(`${where} nível ${l} marcado como lacuna por curadoria, mas a ficha traz linha para ele`);
+        }
         const levelsShared = !holderRows;
         // Dois blocos de níveis com o mesmo número na mesma Forma (ex.: dois modos): texto junto, PDR do 1º.
         const derivedUncertain = [...split.starts.values()].some((n) => n > 1)
@@ -485,9 +594,9 @@ export function buildBreathing({ key, name, file, source, curation = {}, catalog
         });
 
         // Desbloqueio dito na ficha ("Nível N de Respiração"). Divergência do primeiro nível disponível é listada.
-        // Só corpo e variantes: "Nível 3 de Respiração" dentro de um efeito fala do efeito, não da Forma.
-        const stated = [body, ...variantSubs.map((v) => v.rows)]
-            .flat()
+        // Só o corpo: requisito dentro de uma variante (ex.: Raposa 7 e 8, Modalidade 2) fala da variante, que já traz as
+        // próprias lacunas; aplicá-lo à Forma bloqueava a Modalidade 1.
+        const stated = body
             .filter(isContent)
             .map((r) => UNLOCK_RE.exec(plainLine(r.raw)))
             .find(Boolean);

@@ -1,0 +1,480 @@
+{
+  "_id": "f980309508244458",
+  "_key": "!items!f980309508244458",
+  "name": "2ª Forma - Esfera de Raios",
+  "type": "form",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "breathing": "trovao",
+    "catalogId": "trovao_02",
+    "itemKey": "trovao.2",
+    "groupKey": "",
+    "variantLabel": "",
+    "order": 2,
+    "name": "2ª Forma - Esfera de Raios",
+    "nameJp": "Ni no Kata - Inadama",
+    "sheet": "Respiração do Trovão.md:L124-L152",
+    "maneuver": {
+      "label": "Ataque",
+      "mode": "one",
+      "keys": [
+        "ataque"
+      ]
+    },
+    "requiredBreathingLevel": 1,
+    "levelsShared": false,
+    "note": "",
+    "levels": [
+      {
+        "level": 1,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "ataque-multiplo",
+        "cost": {
+          "pdr": 5,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "acerto",
+          "bonus": 2,
+          "advantage": false,
+          "count": 5,
+          "perAttackRoll": true,
+          "vs": "defesa",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [
+          {
+            "dice": "1d4",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Cortante",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [
+          {
+            "name": "Energia",
+            "target": "self",
+            "gain": 1,
+            "spend": 0,
+            "cap": 4,
+            "when": "acerto",
+            "per": null,
+            "condition": "até 4 pontos por execução (L140; L148)",
+            "mode": "",
+            "dice": "",
+            "attrs": [],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [
+          {
+            "kind": "dex-minima",
+            "value": "3 (L132)"
+          }
+        ],
+        "choice": [],
+        "unresolved": [],
+        "source": "Respiração do Trovão.md:L132; Respiração do Trovão.md:L134; Respiração do Trovão.md:L136; Respiração do Trovão.md:L140; Respiração do Trovão.md:L148; Respiração do Trovão.md:L150; Respiração do Trovão.md:L152",
+        "note": "Requisito: DEX 3 ou superior."
+      },
+      {
+        "level": 2,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "ataque-multiplo",
+        "cost": {
+          "pdr": 5,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "acerto",
+          "bonus": 2,
+          "advantage": false,
+          "count": 5,
+          "perAttackRoll": true,
+          "vs": "defesa",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [
+          {
+            "dice": "1d6",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Cortante",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": null,
+        "apply": [],
+        "buff": [
+          {
+            "target": "self",
+            "stat": "vantagem-acerto",
+            "value": 1,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "ataque",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "nos dois primeiros golpes (L138; L142)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
+        "resource": [
+          {
+            "name": "Energia",
+            "target": "self",
+            "gain": 1,
+            "spend": 0,
+            "cap": 4,
+            "when": "acerto",
+            "per": null,
+            "condition": "até 4 pontos por execução (L142; L148)",
+            "mode": "",
+            "dice": "",
+            "attrs": [],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [
+          {
+            "kind": "dex-minima",
+            "value": "3 (L132)"
+          }
+        ],
+        "choice": [],
+        "unresolved": [],
+        "source": "Respiração do Trovão.md:L132; Respiração do Trovão.md:L134; Respiração do Trovão.md:L136; Respiração do Trovão.md:L138; Respiração do Trovão.md:L142; Respiração do Trovão.md:L148; Respiração do Trovão.md:L150; Respiração do Trovão.md:L152",
+        "note": "Requisito: DEX 3 ou superior."
+      },
+      {
+        "level": 3,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "ataque-multiplo",
+        "cost": {
+          "pdr": 5,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "acerto",
+          "bonus": 2,
+          "advantage": false,
+          "count": 5,
+          "perAttackRoll": true,
+          "vs": "defesa",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [
+          {
+            "dice": "1d6",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Cortante",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          },
+          {
+            "dice": "",
+            "flat": 1,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Trovejante",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": null,
+        "apply": [],
+        "buff": [
+          {
+            "target": "self",
+            "stat": "vantagem-acerto",
+            "value": 1,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "ataque",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "nos dois primeiros golpes (L138; L144)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
+        "resource": [
+          {
+            "name": "Energia",
+            "target": "self",
+            "gain": 1,
+            "spend": 0,
+            "cap": 4,
+            "when": "acerto",
+            "per": null,
+            "condition": "até 4 pontos por execução (L144; L148)",
+            "mode": "",
+            "dice": "",
+            "attrs": [],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [
+          {
+            "kind": "dex-minima",
+            "value": "3 (L132)"
+          }
+        ],
+        "choice": [],
+        "unresolved": [],
+        "source": "Respiração do Trovão.md:L132; Respiração do Trovão.md:L134; Respiração do Trovão.md:L136; Respiração do Trovão.md:L138; Respiração do Trovão.md:L144; Respiração do Trovão.md:L148; Respiração do Trovão.md:L150; Respiração do Trovão.md:L152",
+        "note": "Requisito: DEX 3 ou superior."
+      },
+      {
+        "level": 4,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "ataque-multiplo",
+        "cost": {
+          "pdr": 5,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "acerto",
+          "bonus": 2,
+          "advantage": false,
+          "count": 5,
+          "perAttackRoll": true,
+          "vs": "defesa",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [
+          {
+            "dice": "1d8",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Cortante",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          },
+          {
+            "dice": "",
+            "flat": 2,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Trovejante",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": null,
+        "apply": [],
+        "buff": [
+          {
+            "target": "self",
+            "stat": "vantagem-acerto",
+            "value": 1,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "ataque",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "nos dois primeiros golpes (L138; L146)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
+        "resource": [
+          {
+            "name": "Energia",
+            "target": "self",
+            "gain": 1,
+            "spend": 0,
+            "cap": 4,
+            "when": "acerto",
+            "per": null,
+            "condition": "até 4 pontos por execução (L146; L148)",
+            "mode": "",
+            "dice": "",
+            "attrs": [],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [
+          {
+            "kind": "dex-minima",
+            "value": "3 (L132)"
+          }
+        ],
+        "choice": [],
+        "unresolved": [],
+        "source": "Respiração do Trovão.md:L132; Respiração do Trovão.md:L134; Respiração do Trovão.md:L136; Respiração do Trovão.md:L138; Respiração do Trovão.md:L146; Respiração do Trovão.md:L148; Respiração do Trovão.md:L150; Respiração do Trovão.md:L152",
+        "note": "Requisito: DEX 3 ou superior."
+      }
+    ],
+    "variants": [],
+    "effects": [],
+    "uncertain": [],
+    "unresolved": [],
+    "source": "Respiração do Trovão.md"
+  },
+  "folder": "88938084b7027587",
+  "sort": 30,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

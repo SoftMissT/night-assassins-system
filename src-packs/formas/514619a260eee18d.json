@@ -1,0 +1,240 @@
+{
+  "_id": "514619a260eee18d",
+  "_key": "!items!514619a260eee18d",
+  "name": "1º Estilo - Pressão de Entrada",
+  "type": "form",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "breathing": "tormenta",
+    "catalogId": "",
+    "itemKey": "tormenta.1",
+    "groupKey": "",
+    "variantLabel": "",
+    "order": 1,
+    "name": "Pressão de Entrada",
+    "nameJp": "",
+    "sheet": "Respiração da Tormenta.md:80",
+    "maneuver": {
+      "label": "Única",
+      "mode": "one",
+      "keys": [
+        "única"
+      ]
+    },
+    "requiredBreathingLevel": 1,
+    "levelsShared": false,
+    "note": "Ichi no Kata - Totsunyū no Atsuryoku Tipo de Manobra: Única O praticante avança rapidamente, comprimindo o ar à frente da lâmina e liberando uma onda de pressão contra o inimigo. Tipo de Dano: Impacto. O praticante realiza uma rolagem de Acerto normalmente. O alvo testa FOR contra a CD da Tormenta para evitar o Empurrão. Se o ataque errar, não causa dano, mas a pressão residual ainda permite tentar o Empurrão mediante o teste de FOR.",
+    "levels": [
+      {
+        "level": 1,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração da Tormenta.md",
+        "cost": {
+          "pdr": 2,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 1 - Causa 1d6 + FOR de Impacto e tenta Empurrar o alvo 1,5m. 2 PDR."
+        ],
+        "note": "Nível 1 - Causa 1d6 + FOR de Impacto e tenta Empurrar o alvo 1,5m. 2 PDR."
+      },
+      {
+        "level": 2,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração da Tormenta.md",
+        "cost": {
+          "pdr": 3,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 2 - O dano aumenta para 1d8 + FOR. Se o alvo for Empurrado, também recebe Desequilibrado. 3 PDR."
+        ],
+        "note": "Nível 2 - O dano aumenta para 1d8 + FOR. Se o alvo for Empurrado, também recebe Desequilibrado. 3 PDR."
+      },
+      {
+        "level": 3,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração da Tormenta.md",
+        "cost": {
+          "pdr": 3,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 3 - O dano aumenta para 1d10 + FOR e o Empurrão para 3m. 3 PDR."
+        ],
+        "note": "Nível 3 - O dano aumenta para 1d10 + FOR e o Empurrão para 3m. 3 PDR."
+      },
+      {
+        "level": 4,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração da Tormenta.md",
+        "cost": {
+          "pdr": 4,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 4 - O dano aumenta para 1d12 + FOR, mantendo os efeitos anteriores. 4 PDR."
+        ],
+        "note": "Nível 4 - O dano aumenta para 1d12 + FOR, mantendo os efeitos anteriores. 4 PDR."
+      }
+    ],
+    "variants": [],
+    "effects": [],
+    "uncertain": [],
+    "unresolved": [],
+    "source": "Respiração da Tormenta.md"
+  },
+  "folder": "5124018bf4f94378",
+  "sort": 0,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

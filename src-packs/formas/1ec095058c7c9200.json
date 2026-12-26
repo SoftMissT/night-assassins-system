@@ -1,0 +1,236 @@
+{
+  "_id": "1ec095058c7c9200",
+  "_key": "!items!1ec095058c7c9200",
+  "name": "11ª Forma - Dança Solar da Auréola do Dragão",
+  "type": "form",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "breathing": "sol",
+    "catalogId": "sol_11",
+    "itemKey": "sol.11",
+    "groupKey": "",
+    "variantLabel": "",
+    "order": 11,
+    "name": "Dança Solar da Auréola do Dragão",
+    "nameJp": "",
+    "sheet": "Respiração do Sol.md:293",
+    "maneuver": {
+      "label": "Completa",
+      "mode": "one",
+      "keys": [
+        "completa"
+      ]
+    },
+    "requiredBreathingLevel": 3,
+    "levelsShared": false,
+    "note": "Hinokami Kagura - Nichiun no Ryū Kaburimai Tipo de Manobra: Completa O praticante se desloca em zigue-zague, executando seis cortes consecutivos que formam a trajetória de um dragão solar. Cada golpe possui sua própria rolagem de Acerto. Um mesmo alvo pode receber até 3 golpes. O praticante pode percorrer até 6m durante a execução, distribuindo seus ataques entre inimigos alcançáveis. Cada acerto consecutivo concede +1 em Acerto ao próximo golpe da sequência, até o máximo de +2. Um erro reinicia o bônus.",
+    "levels": [
+      {
+        "level": 1,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "intencional",
+        "mechanic": null,
+        "cost": {
+          "pdr": null,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [],
+        "source": "Respiração do Sol.md",
+        "note": "Níveis 1 e 2: Indisponível."
+      },
+      {
+        "level": 2,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "intencional",
+        "mechanic": null,
+        "cost": {
+          "pdr": null,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [],
+        "source": "Respiração do Sol.md",
+        "note": "Níveis 1 e 2: Indisponível."
+      },
+      {
+        "level": 3,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração do Sol.md",
+        "cost": {
+          "pdr": 8,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 3: 6 golpes de 1d6 Cortante cada. 8 PDR."
+        ],
+        "note": "Nível 3: 6 golpes de 1d6 Cortante cada. 8 PDR."
+      },
+      {
+        "level": 4,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração do Sol.md",
+        "cost": {
+          "pdr": 9,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 4: 6 golpes de 1d8 Cortante cada. 9 PDR."
+        ],
+        "note": "Nível 4: 6 golpes de 1d8 Cortante cada. 9 PDR."
+      }
+    ],
+    "variants": [],
+    "effects": [],
+    "uncertain": [],
+    "unresolved": [],
+    "source": "Respiração do Sol.md"
+  },
+  "folder": "5d1bd541662c52de",
+  "sort": 100,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

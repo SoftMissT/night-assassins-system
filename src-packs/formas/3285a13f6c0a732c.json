@@ -1,0 +1,249 @@
+{
+  "_id": "3285a13f6c0a732c",
+  "_key": "!items!3285a13f6c0a732c",
+  "name": "8ª Forma - O Brilho do Último Dia",
+  "type": "form",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "breathing": "dragao",
+    "catalogId": "dragao_08",
+    "itemKey": "dragao.8",
+    "groupKey": "",
+    "variantLabel": "",
+    "order": 8,
+    "name": "O Brilho do Último Dia",
+    "nameJp": "",
+    "sheet": "Respiração do Dragão.md:321",
+    "maneuver": {
+      "label": "Completa",
+      "mode": "one",
+      "keys": [
+        "completa"
+      ]
+    },
+    "requiredBreathingLevel": 3,
+    "levelsShared": false,
+    "note": "Hachi no Kata - Saigo no Hi no Kagayaki Tipo de Manobra: Completa Requisito: Nível 3 de Respiração e Ilusão de Voo ativa. O praticante utiliza a altura de seu salto para executar um ataque descendente de enorme intensidade. A manifestação de um dragão acompanha seu movimento, envolvendo a Nichirin em um rastro de calor. O ataque ocorre em dois momentos, cada um exigindo sua própria rolagem de Acerto. Nível 1 - Não é possível utilizar. Nível 2 - Não é possível utilizar.",
+    "levels": [
+      {
+        "level": 1,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "intencional",
+        "mechanic": null,
+        "cost": {
+          "pdr": null,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [],
+        "source": "Respiração do Dragão.md",
+        "note": "Nível 1 - Não é possível utilizar."
+      },
+      {
+        "level": 2,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "intencional",
+        "mechanic": null,
+        "cost": {
+          "pdr": null,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [],
+        "source": "Respiração do Dragão.md",
+        "note": "Nível 2 - Não é possível utilizar."
+      },
+      {
+        "level": 3,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração do Dragão.md",
+        "cost": {
+          "pdr": 8,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 3 - Causa 5d8 de Dano Cortante ou Perfurante, à escolha do praticante. Custo total da Forma: 8 PDR."
+        ],
+        "note": "Nível 3 - Causa 5d8 de Dano Cortante ou Perfurante, à escolha do praticante. Custo total da Forma: 8 PDR."
+      },
+      {
+        "level": 4,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração do Dragão.md",
+        "cost": {
+          "pdr": 10,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 4 - O dano aumenta para 7d8. Custo total da Forma: 10 PDR."
+        ],
+        "note": "Nível 4 - O dano aumenta para 7d8. Custo total da Forma: 10 PDR."
+      }
+    ],
+    "variants": [],
+    "effects": [
+      {
+        "name": "Primeiro Momento - Queda do Dragão",
+        "note": "O praticante desce sobre o adversário com um golpe de grande impacto. Realize uma rolagem normal de Acerto contra a Defesa do inimigo."
+      },
+      {
+        "name": "Segundo Momento - Presas do Último Dia",
+        "note": "Imediatamente após o primeiro golpe, o praticante executa outro corte, buscando provocar um ferimento profundo. Esse segundo momento ocorre independentemente de o primeiro ter acertado. Nível 3 - Causa 2d6 de Dano Perfurante. Se acertar, o alvo realiza VIT contra CD 10 + FDV. Falha: Sangramento de 1d4 durante 2 turnos. Nível 4 - O dano aumenta para 3d6 de Dano Perfurante. Falha no teste de VIT: Sangramento de 1d6 durante 2 turnos."
+      },
+      {
+        "name": "Regras da Forma",
+        "note": "Cada momento possui sua própria rolagem de Acerto e Defesa. O custo de PDR indicado é pago uma única vez pela execução completa. O dano de cada momento é calculado separadamente. A técnica consome o estado Ilusão de Voo após sua execução. Não concede novos turnos ou ações. Sangramentos da própria Respiração do Dragão não acumulam seus dados. O alvo não recebe Exaustão automaticamente. Limite: Uma utilização por combate."
+      }
+    ],
+    "uncertain": [],
+    "unresolved": [],
+    "source": "Respiração do Dragão.md"
+  },
+  "folder": "307e5b08c0c09fbe",
+  "sort": 60,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

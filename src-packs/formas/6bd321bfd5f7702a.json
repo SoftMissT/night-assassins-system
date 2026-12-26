@@ -1,0 +1,242 @@
+{
+  "_id": "6bd321bfd5f7702a",
+  "_key": "!items!6bd321bfd5f7702a",
+  "name": "4º Estilo - Corrente da Pedra que Ancora",
+  "type": "form",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "breathing": "tartaruga",
+    "catalogId": "",
+    "itemKey": "tartaruga.4",
+    "groupKey": "",
+    "variantLabel": "",
+    "order": 4,
+    "name": "Corrente da Pedra que Ancora",
+    "nameJp": "",
+    "sheet": "Respiração da Tartaruga.md:132",
+    "maneuver": {
+      "label": "Ataque",
+      "mode": "one",
+      "keys": [
+        "ataque"
+      ]
+    },
+    "requiredBreathingLevel": 1,
+    "levelsShared": false,
+    "note": "Shi no Kata - Kakeru Ishi no Nagare Tipo de Manobra: Ataque O praticante golpeia o chão, liberando uma onda circular de Concussão que desestabiliza inimigos e firma a posição dos aliados. Limite do Dano Adicional: Até 3 Anéis são considerados para calcular o dano, sem consumi-los. O praticante realiza uma rolagem de Acerto contra cada inimigo na área. Os atingidos realizam FOR contra CD 10 + FDV do praticante. Aliados na área ficam protegidos contra Derrubado e Empurrado até o início do próximo turno do praticante. Se pelo menos dois inimigos forem atingidos e falharem no teste, o praticante recebe 1 Anel. Tipo de Dano: Concussão.",
+    "levels": [
+      {
+        "level": 1,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração da Tartaruga.md",
+        "cost": {
+          "pdr": 3,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 1 - Causa 2d6 + 1d6 por Anel acumulado, em um raio de 3m. 3 PDR. Níveis 1 e 2 - Falha: Deslocamento reduzido em 3m e Desequilibrado até o início do próximo turno do praticante."
+        ],
+        "note": "Nível 1 - Causa 2d6 + 1d6 por Anel acumulado, em um raio de 3m. 3 PDR. Níveis 1 e 2 - Falha: Deslocamento reduzido em 3m e Desequilibrado até o início do próximo turno do praticante."
+      },
+      {
+        "level": 2,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração da Tartaruga.md",
+        "cost": {
+          "pdr": 4,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 2 - O dano aumenta para 2d8 + 1d8 por Anel, em um raio de 3m. 4 PDR. Níveis 1 e 2 - Falha: Deslocamento reduzido em 3m e Desequilibrado até o início do próximo turno do praticante."
+        ],
+        "note": "Nível 2 - O dano aumenta para 2d8 + 1d8 por Anel, em um raio de 3m. 4 PDR. Níveis 1 e 2 - Falha: Deslocamento reduzido em 3m e Desequilibrado até o início do próximo turno do praticante."
+      },
+      {
+        "level": 3,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração da Tartaruga.md",
+        "cost": {
+          "pdr": 5,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 3 - O dano aumenta para 3d8 + 1d8 por Anel, em um raio de 4,5m. 5 PDR. Níveis 3 e 4 - Falha: Restrição de Movimentos até o início do próximo turno do alvo."
+        ],
+        "note": "Nível 3 - O dano aumenta para 3d8 + 1d8 por Anel, em um raio de 4,5m. 5 PDR. Níveis 3 e 4 - Falha: Restrição de Movimentos até o início do próximo turno do alvo."
+      },
+      {
+        "level": 4,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração da Tartaruga.md",
+        "cost": {
+          "pdr": 7,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 4 - O dano aumenta para 3d10 + 1d10 por Anel, em um raio de 4,5m. 7 PDR. Níveis 3 e 4 - Falha: Restrição de Movimentos até o início do próximo turno do alvo."
+        ],
+        "note": "Nível 4 - O dano aumenta para 3d10 + 1d10 por Anel, em um raio de 4,5m. 7 PDR. Níveis 3 e 4 - Falha: Restrição de Movimentos até o início do próximo turno do alvo."
+      }
+    ],
+    "variants": [],
+    "effects": [],
+    "uncertain": [
+      "dois conjuntos de níveis na mesma Forma (modos): textos juntos em cada nível; PDR do primeiro conjunto"
+    ],
+    "unresolved": [],
+    "source": "Respiração da Tartaruga.md"
+  },
+  "folder": "6accd8354b9d2da1",
+  "sort": 30,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

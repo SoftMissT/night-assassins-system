@@ -1,0 +1,880 @@
+{
+  "_id": "7fc341ede8ed733f",
+  "_key": "!items!7fc341ede8ed733f",
+  "name": "1º Estilo - Corrente de Teias Traçantes",
+  "type": "form",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "breathing": "aranha",
+    "catalogId": "aranha_01",
+    "itemKey": "aranha.1",
+    "groupKey": "",
+    "variantLabel": "",
+    "order": 1,
+    "name": "Corrente de Teias Traçantes",
+    "nameJp": "",
+    "sheet": "Respiração da Aranha.md:24",
+    "maneuver": {
+      "label": "Especial",
+      "mode": "one",
+      "keys": [
+        "especial"
+      ]
+    },
+    "requiredBreathingLevel": 1,
+    "levelsShared": false,
+    "note": "Ichi no Kata - Uebu Chēn no Torēsu Tipo de Manobra: Especial O praticante envolve sua arma ou projétil em teias espirituais, acrescentando um efeito ao ataque realizado. Antes da rolagem de Acerto, deverá escolher uma das três variações abaixo. O efeito somente será aplicado caso o ataque atinja o inimigo.",
+    "levels": [
+      {
+        "level": 1,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração da Aranha.md",
+        "cost": {
+          "pdr": 1,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 1 - Reduz o Deslocamento do inimigo à metade por 2 turnos. 1 PDR."
+        ],
+        "note": "Nível 1 - Reduz o Deslocamento do inimigo à metade por 2 turnos. 1 PDR."
+      },
+      {
+        "level": 2,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração da Aranha.md",
+        "cost": {
+          "pdr": 1,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 2 - Igual ao nível anterior, porém aplica -2 nas rolagens de Esquiva. 1 PDR."
+        ],
+        "note": "Nível 2 - Igual ao nível anterior, porém aplica -2 nas rolagens de Esquiva. 1 PDR."
+      },
+      {
+        "level": 3,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração da Aranha.md",
+        "cost": {
+          "pdr": 2,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 3 - A penalidade de Esquiva aumenta para -3. 2 PDR."
+        ],
+        "note": "Nível 3 - A penalidade de Esquiva aumenta para -3. 2 PDR."
+      },
+      {
+        "level": 4,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração da Aranha.md",
+        "cost": {
+          "pdr": 3,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 4 - O inimigo mantém o Deslocamento reduzido à metade, mas não poderá utilizar Esquiva durante o efeito. 3 PDR."
+        ],
+        "note": "Nível 4 - O inimigo mantém o Deslocamento reduzido à metade, mas não poderá utilizar Esquiva durante o efeito. 3 PDR."
+      }
+    ],
+    "variants": [
+      {
+        "label": "Variação 1 - Enredar Presa",
+        "maneuver": {
+          "label": "Especial",
+          "mode": "one",
+          "keys": [
+            "especial"
+          ]
+        },
+        "levels": [
+          {
+            "level": 1,
+            "remove": [],
+            "immunity": [],
+            "push": null,
+            "gap": "",
+            "mechanic": "texto",
+            "source": "Respiração da Aranha.md",
+            "cost": {
+              "pdr": 1,
+              "pdrVariable": null,
+              "pdrCondition": "sempre",
+              "extras": [],
+              "upkeep": null,
+              "pdv": null
+            },
+            "attack": {
+              "attrs": [],
+              "critMin": null,
+              "roll": "nenhum",
+              "bonus": 0,
+              "advantage": false,
+              "count": 1,
+              "perAttackRoll": false,
+              "vs": "nenhum",
+              "critical": "nenhum",
+              "extraAttacks": 0,
+              "conditionalBonus": []
+            },
+            "damage": [],
+            "test": null,
+            "apply": [],
+            "buff": [],
+            "resource": [],
+            "limits": {
+              "perTurn": null,
+              "perCombat": null,
+              "perRound": null,
+              "cooldown": null
+            },
+            "area": null,
+            "move": null,
+            "range": null,
+            "requires": [],
+            "choice": [],
+            "unresolved": [
+              "texto da fase 2, ainda não tipado: Nível 1 - Reduz o Deslocamento do inimigo à metade por 2 turnos. 1 PDR."
+            ],
+            "note": "Nível 1 - Reduz o Deslocamento do inimigo à metade por 2 turnos. 1 PDR."
+          },
+          {
+            "level": 2,
+            "remove": [],
+            "immunity": [],
+            "push": null,
+            "gap": "",
+            "mechanic": "texto",
+            "source": "Respiração da Aranha.md",
+            "cost": {
+              "pdr": 1,
+              "pdrVariable": null,
+              "pdrCondition": "sempre",
+              "extras": [],
+              "upkeep": null,
+              "pdv": null
+            },
+            "attack": {
+              "attrs": [],
+              "critMin": null,
+              "roll": "nenhum",
+              "bonus": 0,
+              "advantage": false,
+              "count": 1,
+              "perAttackRoll": false,
+              "vs": "nenhum",
+              "critical": "nenhum",
+              "extraAttacks": 0,
+              "conditionalBonus": []
+            },
+            "damage": [],
+            "test": null,
+            "apply": [],
+            "buff": [],
+            "resource": [],
+            "limits": {
+              "perTurn": null,
+              "perCombat": null,
+              "perRound": null,
+              "cooldown": null
+            },
+            "area": null,
+            "move": null,
+            "range": null,
+            "requires": [],
+            "choice": [],
+            "unresolved": [
+              "texto da fase 2, ainda não tipado: Nível 2 - Igual ao nível anterior, porém aplica -2 nas rolagens de Esquiva. 1 PDR."
+            ],
+            "note": "Nível 2 - Igual ao nível anterior, porém aplica -2 nas rolagens de Esquiva. 1 PDR."
+          },
+          {
+            "level": 3,
+            "remove": [],
+            "immunity": [],
+            "push": null,
+            "gap": "",
+            "mechanic": "texto",
+            "source": "Respiração da Aranha.md",
+            "cost": {
+              "pdr": 2,
+              "pdrVariable": null,
+              "pdrCondition": "sempre",
+              "extras": [],
+              "upkeep": null,
+              "pdv": null
+            },
+            "attack": {
+              "attrs": [],
+              "critMin": null,
+              "roll": "nenhum",
+              "bonus": 0,
+              "advantage": false,
+              "count": 1,
+              "perAttackRoll": false,
+              "vs": "nenhum",
+              "critical": "nenhum",
+              "extraAttacks": 0,
+              "conditionalBonus": []
+            },
+            "damage": [],
+            "test": null,
+            "apply": [],
+            "buff": [],
+            "resource": [],
+            "limits": {
+              "perTurn": null,
+              "perCombat": null,
+              "perRound": null,
+              "cooldown": null
+            },
+            "area": null,
+            "move": null,
+            "range": null,
+            "requires": [],
+            "choice": [],
+            "unresolved": [
+              "texto da fase 2, ainda não tipado: Nível 3 - A penalidade de Esquiva aumenta para -3. 2 PDR."
+            ],
+            "note": "Nível 3 - A penalidade de Esquiva aumenta para -3. 2 PDR."
+          },
+          {
+            "level": 4,
+            "remove": [],
+            "immunity": [],
+            "push": null,
+            "gap": "",
+            "mechanic": "texto",
+            "source": "Respiração da Aranha.md",
+            "cost": {
+              "pdr": 3,
+              "pdrVariable": null,
+              "pdrCondition": "sempre",
+              "extras": [],
+              "upkeep": null,
+              "pdv": null
+            },
+            "attack": {
+              "attrs": [],
+              "critMin": null,
+              "roll": "nenhum",
+              "bonus": 0,
+              "advantage": false,
+              "count": 1,
+              "perAttackRoll": false,
+              "vs": "nenhum",
+              "critical": "nenhum",
+              "extraAttacks": 0,
+              "conditionalBonus": []
+            },
+            "damage": [],
+            "test": null,
+            "apply": [],
+            "buff": [],
+            "resource": [],
+            "limits": {
+              "perTurn": null,
+              "perCombat": null,
+              "perRound": null,
+              "cooldown": null
+            },
+            "area": null,
+            "move": null,
+            "range": null,
+            "requires": [],
+            "choice": [],
+            "unresolved": [
+              "texto da fase 2, ainda não tipado: Nível 4 - O inimigo mantém o Deslocamento reduzido à metade, mas não poderá utilizar Esquiva durante o efeito. 3 PDR."
+            ],
+            "note": "Nível 4 - O inimigo mantém o Deslocamento reduzido à metade, mas não poderá utilizar Esquiva durante o efeito. 3 PDR."
+          }
+        ],
+        "note": "O efeito não se acumula com outras aplicações desta mesma variação. O inimigo ainda poderá realizar ações que não dependam de seu deslocamento."
+      },
+      {
+        "label": "Variação 2 - Perfuração",
+        "maneuver": {
+          "label": "Especial",
+          "mode": "one",
+          "keys": [
+            "especial"
+          ]
+        },
+        "levels": [
+          {
+            "level": 1,
+            "remove": [],
+            "immunity": [],
+            "push": null,
+            "gap": "",
+            "mechanic": "texto",
+            "source": "Respiração da Aranha.md",
+            "cost": {
+              "pdr": 1,
+              "pdrVariable": null,
+              "pdrCondition": "sempre",
+              "extras": [],
+              "upkeep": null,
+              "pdv": null
+            },
+            "attack": {
+              "attrs": [],
+              "critMin": null,
+              "roll": "nenhum",
+              "bonus": 0,
+              "advantage": false,
+              "count": 1,
+              "perAttackRoll": false,
+              "vs": "nenhum",
+              "critical": "nenhum",
+              "extraAttacks": 0,
+              "conditionalBonus": []
+            },
+            "damage": [],
+            "test": null,
+            "apply": [],
+            "buff": [],
+            "resource": [],
+            "limits": {
+              "perTurn": null,
+              "perCombat": null,
+              "perRound": null,
+              "cooldown": null
+            },
+            "area": null,
+            "move": null,
+            "range": null,
+            "requires": [],
+            "choice": [],
+            "unresolved": [
+              "texto da fase 2, ainda não tipado: Nível 1 - Acrescenta DEX de Dano Perfurante ao ataque. 1 PDR."
+            ],
+            "note": "Nível 1 - Acrescenta DEX de Dano Perfurante ao ataque. 1 PDR."
+          },
+          {
+            "level": 2,
+            "remove": [],
+            "immunity": [],
+            "push": null,
+            "gap": "",
+            "mechanic": "texto",
+            "source": "Respiração da Aranha.md",
+            "cost": {
+              "pdr": 1,
+              "pdrVariable": null,
+              "pdrCondition": "sempre",
+              "extras": [],
+              "upkeep": null,
+              "pdv": null
+            },
+            "attack": {
+              "attrs": [],
+              "critMin": null,
+              "roll": "nenhum",
+              "bonus": 0,
+              "advantage": false,
+              "count": 1,
+              "perAttackRoll": false,
+              "vs": "nenhum",
+              "critical": "nenhum",
+              "extraAttacks": 0,
+              "conditionalBonus": []
+            },
+            "damage": [],
+            "test": null,
+            "apply": [],
+            "buff": [],
+            "resource": [],
+            "limits": {
+              "perTurn": null,
+              "perCombat": null,
+              "perRound": null,
+              "cooldown": null
+            },
+            "area": null,
+            "move": null,
+            "range": null,
+            "requires": [],
+            "choice": [],
+            "unresolved": [
+              "texto da fase 2, ainda não tipado: Nível 2 - O dano adicional aumenta para DEX + 2. 1 PDR."
+            ],
+            "note": "Nível 2 - O dano adicional aumenta para DEX + 2. 1 PDR."
+          },
+          {
+            "level": 3,
+            "remove": [],
+            "immunity": [],
+            "push": null,
+            "gap": "",
+            "mechanic": "texto",
+            "source": "Respiração da Aranha.md",
+            "cost": {
+              "pdr": 2,
+              "pdrVariable": null,
+              "pdrCondition": "sempre",
+              "extras": [],
+              "upkeep": null,
+              "pdv": null
+            },
+            "attack": {
+              "attrs": [],
+              "critMin": null,
+              "roll": "nenhum",
+              "bonus": 0,
+              "advantage": false,
+              "count": 1,
+              "perAttackRoll": false,
+              "vs": "nenhum",
+              "critical": "nenhum",
+              "extraAttacks": 0,
+              "conditionalBonus": []
+            },
+            "damage": [],
+            "test": null,
+            "apply": [],
+            "buff": [],
+            "resource": [],
+            "limits": {
+              "perTurn": null,
+              "perCombat": null,
+              "perRound": null,
+              "cooldown": null
+            },
+            "area": null,
+            "move": null,
+            "range": null,
+            "requires": [],
+            "choice": [],
+            "unresolved": [
+              "texto da fase 2, ainda não tipado: Nível 3 - Igual ao nível anterior, porém aplica Sangramento igual à FDV do praticante durante 2 turnos. 2 PDR."
+            ],
+            "note": "Nível 3 - Igual ao nível anterior, porém aplica Sangramento igual à FDV do praticante durante 2 turnos. 2 PDR."
+          },
+          {
+            "level": 4,
+            "remove": [],
+            "immunity": [],
+            "push": null,
+            "gap": "",
+            "mechanic": "texto",
+            "source": "Respiração da Aranha.md",
+            "cost": {
+              "pdr": 3,
+              "pdrVariable": null,
+              "pdrCondition": "sempre",
+              "extras": [],
+              "upkeep": null,
+              "pdv": null
+            },
+            "attack": {
+              "attrs": [],
+              "critMin": null,
+              "roll": "nenhum",
+              "bonus": 0,
+              "advantage": false,
+              "count": 1,
+              "perAttackRoll": false,
+              "vs": "nenhum",
+              "critical": "nenhum",
+              "extraAttacks": 0,
+              "conditionalBonus": []
+            },
+            "damage": [],
+            "test": null,
+            "apply": [],
+            "buff": [],
+            "resource": [],
+            "limits": {
+              "perTurn": null,
+              "perCombat": null,
+              "perRound": null,
+              "cooldown": null
+            },
+            "area": null,
+            "move": null,
+            "range": null,
+            "requires": [],
+            "choice": [],
+            "unresolved": [
+              "texto da fase 2, ainda não tipado: Nível 4 - O dano adicional aumenta para DEX + 4, e o Sangramento passa a causar FDV + 2 durante 2 turnos. 3 PDR."
+            ],
+            "note": "Nível 4 - O dano adicional aumenta para DEX + 4, e o Sangramento passa a causar FDV + 2 durante 2 turnos. 3 PDR."
+          }
+        ],
+        "note": "O Sangramento causa dano no início do turno do inimigo e não se acumula com novas aplicações desta variação."
+      },
+      {
+        "label": "Variação 3 - Terror",
+        "maneuver": {
+          "label": "Especial",
+          "mode": "one",
+          "keys": [
+            "especial"
+          ]
+        },
+        "levels": [
+          {
+            "level": 1,
+            "remove": [],
+            "immunity": [],
+            "push": null,
+            "gap": "",
+            "mechanic": "texto",
+            "source": "Respiração da Aranha.md",
+            "cost": {
+              "pdr": 1,
+              "pdrVariable": null,
+              "pdrCondition": "sempre",
+              "extras": [],
+              "upkeep": null,
+              "pdv": null
+            },
+            "attack": {
+              "attrs": [],
+              "critMin": null,
+              "roll": "nenhum",
+              "bonus": 0,
+              "advantage": false,
+              "count": 1,
+              "perAttackRoll": false,
+              "vs": "nenhum",
+              "critical": "nenhum",
+              "extraAttacks": 0,
+              "conditionalBonus": []
+            },
+            "damage": [],
+            "test": null,
+            "apply": [],
+            "buff": [],
+            "resource": [],
+            "limits": {
+              "perTurn": null,
+              "perCombat": null,
+              "perRound": null,
+              "cooldown": null
+            },
+            "area": null,
+            "move": null,
+            "range": null,
+            "requires": [],
+            "choice": [],
+            "unresolved": [
+              "texto da fase 2, ainda não tipado: Nível 1 - CD 8 + CAR. O inimigo perde sua Ação Especial. 1 PDR."
+            ],
+            "note": "Nível 1 - CD 8 + CAR. O inimigo perde sua Ação Especial. 1 PDR."
+          },
+          {
+            "level": 2,
+            "remove": [],
+            "immunity": [],
+            "push": null,
+            "gap": "",
+            "mechanic": "texto",
+            "source": "Respiração da Aranha.md",
+            "cost": {
+              "pdr": 1,
+              "pdrVariable": null,
+              "pdrCondition": "sempre",
+              "extras": [],
+              "upkeep": null,
+              "pdv": null
+            },
+            "attack": {
+              "attrs": [],
+              "critMin": null,
+              "roll": "nenhum",
+              "bonus": 0,
+              "advantage": false,
+              "count": 1,
+              "perAttackRoll": false,
+              "vs": "nenhum",
+              "critical": "nenhum",
+              "extraAttacks": 0,
+              "conditionalBonus": []
+            },
+            "damage": [],
+            "test": null,
+            "apply": [],
+            "buff": [],
+            "resource": [],
+            "limits": {
+              "perTurn": null,
+              "perCombat": null,
+              "perRound": null,
+              "cooldown": null
+            },
+            "area": null,
+            "move": null,
+            "range": null,
+            "requires": [],
+            "choice": [],
+            "unresolved": [
+              "texto da fase 2, ainda não tipado: Nível 2 - A CD aumenta para 10 + CAR. 1 PDR."
+            ],
+            "note": "Nível 2 - A CD aumenta para 10 + CAR. 1 PDR."
+          },
+          {
+            "level": 3,
+            "remove": [],
+            "immunity": [],
+            "push": null,
+            "gap": "",
+            "mechanic": "texto",
+            "source": "Respiração da Aranha.md",
+            "cost": {
+              "pdr": 2,
+              "pdrVariable": null,
+              "pdrCondition": "sempre",
+              "extras": [],
+              "upkeep": null,
+              "pdv": null
+            },
+            "attack": {
+              "attrs": [],
+              "critMin": null,
+              "roll": "nenhum",
+              "bonus": 0,
+              "advantage": false,
+              "count": 1,
+              "perAttackRoll": false,
+              "vs": "nenhum",
+              "critical": "nenhum",
+              "extraAttacks": 0,
+              "conditionalBonus": []
+            },
+            "damage": [],
+            "test": null,
+            "apply": [],
+            "buff": [],
+            "resource": [],
+            "limits": {
+              "perTurn": null,
+              "perCombat": null,
+              "perRound": null,
+              "cooldown": null
+            },
+            "area": null,
+            "move": null,
+            "range": null,
+            "requires": [],
+            "choice": [],
+            "unresolved": [
+              "texto da fase 2, ainda não tipado: Nível 3 - CD 10 + CAR. O inimigo perde sua Ação Especial e sua Ação Única. 2 PDR."
+            ],
+            "note": "Nível 3 - CD 10 + CAR. O inimigo perde sua Ação Especial e sua Ação Única. 2 PDR."
+          },
+          {
+            "level": 4,
+            "remove": [],
+            "immunity": [],
+            "push": null,
+            "gap": "",
+            "mechanic": "texto",
+            "source": "Respiração da Aranha.md",
+            "cost": {
+              "pdr": 3,
+              "pdrVariable": null,
+              "pdrCondition": "sempre",
+              "extras": [],
+              "upkeep": null,
+              "pdv": null
+            },
+            "attack": {
+              "attrs": [],
+              "critMin": null,
+              "roll": "nenhum",
+              "bonus": 0,
+              "advantage": false,
+              "count": 1,
+              "perAttackRoll": false,
+              "vs": "nenhum",
+              "critical": "nenhum",
+              "extraAttacks": 0,
+              "conditionalBonus": []
+            },
+            "damage": [],
+            "test": null,
+            "apply": [],
+            "buff": [],
+            "resource": [],
+            "limits": {
+              "perTurn": null,
+              "perCombat": null,
+              "perRound": null,
+              "cooldown": null
+            },
+            "area": null,
+            "move": null,
+            "range": null,
+            "requires": [],
+            "choice": [],
+            "unresolved": [
+              "texto da fase 2, ainda não tipado: Nível 4 - A CD aumenta para 12 + CAR, mantendo as penalidades anteriores. 3 PDR."
+            ],
+            "note": "Nível 4 - A CD aumenta para 12 + CAR, mantendo as penalidades anteriores. 3 PDR."
+          }
+        ],
+        "note": "O inimigo atingido deverá realizar um teste de FDV contra a CD indicada. Caso falhe, sofrerá os efeitos correspondentes no próximo turno."
+      }
+    ],
+    "effects": [],
+    "uncertain": [],
+    "unresolved": [],
+    "source": "Respiração da Aranha.md"
+  },
+  "folder": "ac0d25f3cf9e59c9",
+  "sort": 0,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

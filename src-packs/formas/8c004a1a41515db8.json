@@ -1,0 +1,240 @@
+{
+  "_id": "8c004a1a41515db8",
+  "_key": "!items!8c004a1a41515db8",
+  "name": "5ª Presa - Executor Maluco",
+  "type": "form",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "breathing": "besta",
+    "catalogId": "besta_05",
+    "itemKey": "besta.5",
+    "groupKey": "",
+    "variantLabel": "",
+    "order": 5,
+    "name": "Executor Maluco",
+    "nameJp": "",
+    "sheet": "Respiração da Besta.md:108",
+    "maneuver": {
+      "label": "Ataque",
+      "mode": "one",
+      "keys": [
+        "ataque"
+      ]
+    },
+    "requiredBreathingLevel": 1,
+    "levelsShared": false,
+    "note": "Go no Kiba - Kuruizaki Tipo de Manobra: Ataque O praticante executa uma sequência de cortes horizontais descontrolados, formando um ciclone de lâminas que atinge inimigos e aliados. A técnica alcança até 3m para cada lado e 5m à frente do praticante. Todos os personagens na área deverão realizar um teste de Esquiva contra a CD indicada. O praticante escolhe entre DEX e FOR para determinar a CD. A escolha vale para todos os alvos daquela execução. Combinação com a 4ª Presa: Os ataques adicionais de Triture em Pedaços poderão ser executados como novos ciclones, reproduzindo o dano e a área de Executor Maluco. Cada ciclone deverá ser resolvido separadamente, incluindo os testes de Esquiva dos aliados presentes na área.",
+    "levels": [
+      {
+        "level": 1,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração da Besta.md",
+        "cost": {
+          "pdr": 2,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 1 - CD 10 + DEX ou FOR do praticante. Alvos que falharem recebem 2d10 de Dano Cortante. 2 PDR."
+        ],
+        "note": "Nível 1 - CD 10 + DEX ou FOR do praticante. Alvos que falharem recebem 2d10 de Dano Cortante. 2 PDR."
+      },
+      {
+        "level": 2,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração da Besta.md",
+        "cost": {
+          "pdr": 3,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 2 - O dano aumenta para 3d10 + FOR. 3 PDR."
+        ],
+        "note": "Nível 2 - O dano aumenta para 3d10 + FOR. 3 PDR."
+      },
+      {
+        "level": 3,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração da Besta.md",
+        "cost": {
+          "pdr": 4,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 3 - O dano aumenta para 5d10 + FOR + DEX, e a CD passa a ser 12 + DEX ou FOR. 4 PDR."
+        ],
+        "note": "Nível 3 - O dano aumenta para 5d10 + FOR + DEX, e a CD passa a ser 12 + DEX ou FOR. 4 PDR."
+      },
+      {
+        "level": 4,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração da Besta.md",
+        "cost": {
+          "pdr": 4,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 4 - O dano aumenta para 6d10 + FOR + DEX, e a CD passa a ser 14 + DEX ou FOR. 4 PDR."
+        ],
+        "note": "Nível 4 - O dano aumenta para 6d10 + FOR + DEX, e a CD passa a ser 14 + DEX ou FOR. 4 PDR."
+      }
+    ],
+    "variants": [],
+    "effects": [],
+    "uncertain": [],
+    "unresolved": [],
+    "source": "Respiração da Besta.md"
+  },
+  "folder": "0eb9f7f8748557ff",
+  "sort": 40,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

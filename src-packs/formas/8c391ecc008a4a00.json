@@ -1,16 +1,19 @@
 {
   "_id": "8c391ecc008a4a00",
   "_key": "!items!8c391ecc008a4a00",
-  "name": "1º Estilo - Serpentino Duplo",
+  "name": "1ª Forma - Serpentino Duplo",
   "type": "form",
   "img": "icons/svg/item-bag.svg",
   "system": {
     "breathing": "pedra",
     "catalogId": "pedra_01",
+    "itemKey": "pedra.1",
+    "groupKey": "",
+    "variantLabel": "",
     "order": 1,
-    "name": "Serpentino Duplo",
-    "nameJp": "",
-    "sheet": "Respiração da Pedra.md:45",
+    "name": "1ª Forma - Serpentino Duplo",
+    "nameJp": "Ichi no Kata - Jamongan Sōkyoku",
+    "sheet": "Respiração da Pedra.md:L45-L67",
     "maneuver": {
       "label": "Única",
       "mode": "one",
@@ -20,68 +23,416 @@
     },
     "requiredBreathingLevel": 1,
     "levelsShared": false,
-    "note": "Ichi no Kata - Jamongan Sōkyoku Tipo de Manobra: Única Após acertar um ataque, o praticante transmite um segundo impacto devastador ao inimigo, esmagando seu corpo com a força do golpe anterior. O inimigo deverá realizar um teste de VIT contra: CD = 10 + FOR + 1 para cada 10 pontos de dano efetivo causado pelo ataque inicial. Falha - Recebe o dano adicional indicado. Sucesso - Evita completamente o segundo impacto. Segundo Impacto: Não exige nova rolagem de Acerto e não constitui outro Ataque Padrão. O Dano de Ferida reduz o PDV Máximo do inimigo e se aplica somente ao dano adicional da técnica. A Concussão causada pela Ação Única poderá gerar 1 acúmulo de Quebra, respeitando seu limite por ação.",
+    "note": "",
     "levels": [
       {
         "level": 1,
+        "remove": [],
+        "immunity": [],
+        "push": null,
         "gap": "",
-        "pdr": 1,
-        "mechanic": "texto",
-        "damage": "",
-        "damageTypes": [],
-        "test": "",
-        "apply": "",
-        "buff": "",
-        "resource": "",
-        "limits": "",
+        "mechanic": "ataque-teste-alvo",
+        "cost": {
+          "pdr": 1,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [
+          {
+            "dice": "1d4",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Ferida",
+            "scope": "alvo",
+            "when": "falha-no-teste",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          },
+          {
+            "dice": "1d6",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Concussão",
+            "scope": "alvo",
+            "when": "falha-no-teste",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": {
+          "attr": "VIT",
+          "cd": {
+            "base": 10,
+            "attrs": [
+              "FOR"
+            ],
+            "levelHalf": false,
+            "fromRoll": "",
+            "perDamage": 10
+          },
+          "onSuccess": "evita",
+          "onFail": "dano",
+          "once": "nenhum",
+          "who": "alvo"
+        },
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "L65: o Dano de Ferida reduz o PDV Máximo do inimigo e só vale para o dano adicional: efeito de Ferida sem campo."
+        ],
+        "source": "Respiração da Pedra.md:L58; Respiração da Pedra.md:L51; Respiração da Pedra.md:L53; Respiração da Pedra.md:L55; Respiração da Pedra.md:L56; Respiração da Pedra.md:L63; Respiração da Pedra.md:L65; Respiração da Pedra.md:L67",
         "note": "Nível 1 - Acrescenta 1d4 de Dano de Ferida + 1d6 de Concussão. 1 PDR."
       },
       {
         "level": 2,
+        "remove": [],
+        "immunity": [],
+        "push": null,
         "gap": "",
-        "pdr": 2,
-        "mechanic": "texto",
-        "damage": "",
-        "damageTypes": [],
-        "test": "",
-        "apply": "",
-        "buff": "",
-        "resource": "",
-        "limits": "",
+        "mechanic": "ataque-teste-alvo",
+        "cost": {
+          "pdr": 2,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [
+          {
+            "dice": "1d6",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Ferida",
+            "scope": "alvo",
+            "when": "falha-no-teste",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          },
+          {
+            "dice": "2d6",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Concussão",
+            "scope": "alvo",
+            "when": "falha-no-teste",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": {
+          "attr": "VIT",
+          "cd": {
+            "base": 10,
+            "attrs": [
+              "FOR"
+            ],
+            "levelHalf": false,
+            "fromRoll": "",
+            "perDamage": 10
+          },
+          "onSuccess": "evita",
+          "onFail": "dano",
+          "once": "nenhum",
+          "who": "alvo"
+        },
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "L65: o Dano de Ferida reduz o PDV Máximo do inimigo e só vale para o dano adicional: efeito de Ferida sem campo."
+        ],
+        "source": "Respiração da Pedra.md:L59; Respiração da Pedra.md:L51; Respiração da Pedra.md:L53; Respiração da Pedra.md:L55; Respiração da Pedra.md:L56; Respiração da Pedra.md:L63; Respiração da Pedra.md:L65; Respiração da Pedra.md:L67",
         "note": "Nível 2 - O dano adicional aumenta para 1d6 de Ferida + 2d6 de Concussão. 2 PDR."
       },
       {
         "level": 3,
+        "remove": [],
+        "immunity": [],
+        "push": null,
         "gap": "",
-        "pdr": 2,
-        "mechanic": "texto",
-        "damage": "",
-        "damageTypes": [],
-        "test": "",
-        "apply": "",
-        "buff": "",
-        "resource": "",
-        "limits": "",
+        "mechanic": "ataque-teste-alvo",
+        "cost": {
+          "pdr": 2,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [
+          {
+            "dice": "2d4",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Ferida",
+            "scope": "alvo",
+            "when": "falha-no-teste",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          },
+          {
+            "dice": "3d6",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Concussão",
+            "scope": "alvo",
+            "when": "falha-no-teste",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": {
+          "attr": "VIT",
+          "cd": {
+            "base": 10,
+            "attrs": [
+              "FOR"
+            ],
+            "levelHalf": false,
+            "fromRoll": "",
+            "perDamage": 10
+          },
+          "onSuccess": "evita",
+          "onFail": "dano",
+          "once": "nenhum",
+          "who": "alvo"
+        },
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "L65: o Dano de Ferida reduz o PDV Máximo do inimigo e só vale para o dano adicional: efeito de Ferida sem campo."
+        ],
+        "source": "Respiração da Pedra.md:L60; Respiração da Pedra.md:L51; Respiração da Pedra.md:L53; Respiração da Pedra.md:L55; Respiração da Pedra.md:L56; Respiração da Pedra.md:L63; Respiração da Pedra.md:L65; Respiração da Pedra.md:L67",
         "note": "Nível 3 - O dano adicional aumenta para 2d4 de Ferida + 3d6 de Concussão. 2 PDR."
       },
       {
         "level": 4,
+        "remove": [],
+        "immunity": [],
+        "push": null,
         "gap": "",
-        "pdr": 3,
-        "mechanic": "texto",
-        "damage": "",
-        "damageTypes": [],
-        "test": "",
-        "apply": "",
-        "buff": "",
-        "resource": "",
-        "limits": "",
+        "mechanic": "ataque-teste-alvo",
+        "cost": {
+          "pdr": 3,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [
+          {
+            "dice": "2d4",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Ferida",
+            "scope": "alvo",
+            "when": "falha-no-teste",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          },
+          {
+            "dice": "4d6",
+            "flat": 0,
+            "attrs": [
+              "FOR"
+            ],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Concussão",
+            "scope": "alvo",
+            "when": "falha-no-teste",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": {
+          "attr": "VIT",
+          "cd": {
+            "base": 10,
+            "attrs": [
+              "FOR"
+            ],
+            "levelHalf": false,
+            "fromRoll": "",
+            "perDamage": 10
+          },
+          "onSuccess": "evita",
+          "onFail": "dano",
+          "once": "nenhum",
+          "who": "alvo"
+        },
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "L65: o Dano de Ferida reduz o PDV Máximo do inimigo e só vale para o dano adicional: efeito de Ferida sem campo."
+        ],
+        "source": "Respiração da Pedra.md:L61; Respiração da Pedra.md:L51; Respiração da Pedra.md:L53; Respiração da Pedra.md:L55; Respiração da Pedra.md:L56; Respiração da Pedra.md:L63; Respiração da Pedra.md:L65; Respiração da Pedra.md:L67",
         "note": "Nível 4 - O dano adicional aumenta para 2d4 de Ferida + 4d6 + FOR de Concussão. 3 PDR."
       }
     ],
     "variants": [],
     "effects": [],
-    "uncertain": []
+    "uncertain": [],
+    "unresolved": [],
+    "source": "Respiração da Pedra.md"
   },
   "folder": "3f88f30b98888555",
   "sort": 0,

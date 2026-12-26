@@ -1,0 +1,390 @@
+{
+  "_id": "0aeee67596747250",
+  "_key": "!items!0aeee67596747250",
+  "name": "3ª Forma - Pele de Pedra / Flechas de Pedra - Modalidade 1 - Defesa Circular",
+  "type": "form",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "breathing": "pedra",
+    "catalogId": "pedra_03",
+    "itemKey": "pedra.3.1",
+    "groupKey": "pedra.3",
+    "variantLabel": "Modalidade 1 - Defesa Circular",
+    "order": 3,
+    "name": "3ª Forma - Pele de Pedra / Flechas de Pedra - Modalidade 1 - Defesa Circular",
+    "nameJp": "San no Kata - Ganku no Hadae / Sutōn'arō",
+    "sheet": "Respiração da Pedra.md:L100-L128",
+    "maneuver": {
+      "label": "Reação",
+      "mode": "one",
+      "keys": [
+        "reação"
+      ]
+    },
+    "requiredBreathingLevel": 1,
+    "levelsShared": false,
+    "note": "",
+    "levels": [
+      {
+        "level": 1,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "utilidade",
+        "cost": {
+          "pdr": 3,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [
+          {
+            "target": "alvo",
+            "stat": "acerto",
+            "value": -1,
+            "dice": "",
+            "attr": "",
+            "attrNeg": true,
+            "attrOpt": [
+              "FOR",
+              "DEX"
+            ],
+            "attrHalf": false,
+            "duration": "reacao",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "Acerto inimigo antes das Defesas; afeta um ataque da sequência (L116)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [
+          "FOR",
+          "DEX"
+        ],
+        "unresolved": [],
+        "source": "Respiração da Pedra.md:L116; Respiração da Pedra.md:L110; Respiração da Pedra.md:L112; Respiração da Pedra.md:L114; Respiração da Pedra.md:L124; Respiração da Pedra.md:L126",
+        "note": "Nível 1 - Reduz o Acerto de um ataque inimigo em 1 + FOR ou DEX. 3 PDR."
+      },
+      {
+        "level": 2,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "utilidade",
+        "cost": {
+          "pdr": 3,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [
+          {
+            "target": "alvo",
+            "stat": "acerto",
+            "value": -2,
+            "dice": "",
+            "attr": "",
+            "attrNeg": true,
+            "attrOpt": [
+              "FOR",
+              "DEX"
+            ],
+            "attrHalf": false,
+            "duration": "reacao",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "Acerto inimigo antes das Defesas; afeta até 2 ataques da mesma sequência (L118)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [
+          "FOR",
+          "DEX"
+        ],
+        "unresolved": [],
+        "source": "Respiração da Pedra.md:L118; Respiração da Pedra.md:L110; Respiração da Pedra.md:L112; Respiração da Pedra.md:L114; Respiração da Pedra.md:L124; Respiração da Pedra.md:L126",
+        "note": "Nível 2 - A redução aumenta para 2 + FOR ou DEX e poderá afetar até 2 ataques da mesma sequência. 3 PDR."
+      },
+      {
+        "level": 3,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "utilidade",
+        "cost": {
+          "pdr": 3,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [
+          {
+            "target": "alvo",
+            "stat": "acerto",
+            "value": -2,
+            "dice": "",
+            "attr": "",
+            "attrNeg": true,
+            "attrOpt": [
+              "FOR",
+              "DEX"
+            ],
+            "attrHalf": false,
+            "duration": "reacao",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "Acerto inimigo antes das Defesas; afeta até 3 ataques; +1 em Bloqueio contra o agressor por 2 turnos (L120)",
+            "minBreathingLevel": null,
+            "when": ""
+          },
+          {
+            "target": "self",
+            "stat": "bloqueio",
+            "value": 1,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": 2,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "Bloqueio contra o agressor, por 2 turnos (L120)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [
+          "FOR",
+          "DEX"
+        ],
+        "unresolved": [],
+        "source": "Respiração da Pedra.md:L120; Respiração da Pedra.md:L110; Respiração da Pedra.md:L112; Respiração da Pedra.md:L114; Respiração da Pedra.md:L124; Respiração da Pedra.md:L126",
+        "note": "Nível 3 - Igual ao nível anterior, afetando até 3 ataques. Também recebe +1 em Bloqueio contra o agressor durante 2 turnos. 3 PDR."
+      },
+      {
+        "level": 4,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "reacao-contra-ataque",
+        "cost": {
+          "pdr": 4,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [
+          {
+            "dice": "",
+            "flat": 0,
+            "attrs": [],
+            "weapon": {
+              "mode": "soma",
+              "multiplier": 1,
+              "attrsBefore": []
+            },
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "da-arma",
+            "scope": "contra-ataque",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": null,
+        "apply": [],
+        "buff": [
+          {
+            "target": "alvo",
+            "stat": "acerto",
+            "value": -2,
+            "dice": "",
+            "attr": "",
+            "attrNeg": true,
+            "attrOpt": [
+              "FOR",
+              "DEX"
+            ],
+            "attrHalf": false,
+            "duration": "reacao",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "Acerto inimigo antes das Defesas; afeta até 4 ataques; contra-ataque se o agressor errar um afetado (L122)",
+            "minBreathingLevel": null,
+            "when": ""
+          },
+          {
+            "target": "self",
+            "stat": "bloqueio",
+            "value": 1,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": 2,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "Bloqueio contra o agressor, por 2 turnos (L120)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [
+          "FOR",
+          "DEX"
+        ],
+        "unresolved": [
+          "L128: o contra-ataque do Nível 4 ocorre uma vez por ativação e exige o agressor ao alcance da arma: sem limite por ativação no contrato."
+        ],
+        "source": "Respiração da Pedra.md:L122; Respiração da Pedra.md:L110; Respiração da Pedra.md:L112; Respiração da Pedra.md:L114; Respiração da Pedra.md:L124; Respiração da Pedra.md:L126",
+        "note": "Nível 4 - Igual ao nível anterior, afetando até 4 ataques. Caso o agressor erre um ataque afetado, poderá realizar imediatamente um Ataque Padrão contra ele. 4 PDR."
+      }
+    ],
+    "variants": [],
+    "effects": [],
+    "uncertain": [
+      "L124: escolha FOR (firme) ou DEX (desvio): o atributo do efeito é o escolhido ao ativar; o contrato guarda as duas opções em choice."
+    ],
+    "unresolved": [
+      "L150-L154: Defesa Circular não concede Reações adicionais; a Barreira Sísmica não anula o ataque; a 5ª Forma aplica a Barreira antes da Resistência de Coração da Montanha."
+    ],
+    "source": "Respiração da Pedra.md"
+  },
+  "folder": "3f88f30b98888555",
+  "sort": 20,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

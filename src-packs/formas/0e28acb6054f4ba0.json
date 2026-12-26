@@ -1,0 +1,249 @@
+{
+  "_id": "0e28acb6054f4ba0",
+  "_key": "!items!0e28acb6054f4ba0",
+  "name": "3ª Forma - Topázio das Profundezas",
+  "type": "form",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "breathing": "cristal",
+    "catalogId": "cristal_03",
+    "itemKey": "cristal.3",
+    "groupKey": "",
+    "variantLabel": "",
+    "order": 3,
+    "name": "Topázio das Profundezas",
+    "nameJp": "",
+    "sheet": "Respiração do Cristal.md:150",
+    "maneuver": {
+      "label": "Especial",
+      "mode": "one",
+      "keys": [
+        "especial"
+      ]
+    },
+    "requiredBreathingLevel": 1,
+    "levelsShared": false,
+    "note": "San no Kata - Fukai Tokoro Kara no Topazu Tipo de Manobra: Especial O praticante reveste sua arma de um brilho azul-topázio, utilizando a refração da luz para corrigir a trajetória de seus golpes e identificar pequenas aberturas nas defesas inimigas. Duração: 2 turnos, incluindo o da ativação.",
+    "levels": [
+      {
+        "level": 1,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração do Cristal.md",
+        "cost": {
+          "pdr": 2,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 1 - Recebe +1 em Acerto no primeiro ataque realizado em cada turno. 2 PDR."
+        ],
+        "note": "Nível 1 - Recebe +1 em Acerto no primeiro ataque realizado em cada turno. 2 PDR."
+      },
+      {
+        "level": 2,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração do Cristal.md",
+        "cost": {
+          "pdr": 3,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 2 - Mantém o bônus anterior e recebe +1 nos testes de Respiração da Recuperação enquanto a Forma estiver ativa. 3 PDR."
+        ],
+        "note": "Nível 2 - Mantém o bônus anterior e recebe +1 nos testes de Respiração da Recuperação enquanto a Forma estiver ativa. 3 PDR."
+      },
+      {
+        "level": 3,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração do Cristal.md",
+        "cost": {
+          "pdr": 3,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 3 - O bônus de Acerto aumenta para +2 no primeiro ataque de cada turno. Mantém o benefício de Recuperação. 3 PDR."
+        ],
+        "note": "Nível 3 - O bônus de Acerto aumenta para +2 no primeiro ataque de cada turno. Mantém o benefício de Recuperação. 3 PDR."
+      },
+      {
+        "level": 4,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração do Cristal.md",
+        "cost": {
+          "pdr": 4,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 4 - Mantém os bônus anteriores. Uma vez por ativação, o primeiro ataque realizado durante a Forma poderá considerar um resultado natural de 19 ou 20 como Acerto Crítico. 4 PDR."
+        ],
+        "note": "Nível 4 - Mantém os bônus anteriores. Uma vez por ativação, o primeiro ataque realizado durante a Forma poderá considerar um resultado natural de 19 ou 20 como Acerto Crítico. 4 PDR."
+      }
+    ],
+    "variants": [],
+    "effects": [
+      {
+        "name": "Afinidade com Águas Profundas",
+        "note": "Quando estiver combatendo próximo a um rio, lago ou mar que faça parte relevante do terreno, recebe +1 na primeira Esquiva realizada em cada turno enquanto a técnica estiver ativa."
+      },
+      {
+        "name": "Restrições",
+        "note": "A ampliação da margem de Acerto Crítico vale para apenas um ataque por ativação. O bônus de Recuperação não concede novas utilizações da Respiração da Recuperação. Os bônus de Acerto não se multiplicam pela quantidade de ataques. Ativar outra gema encerra imediatamente esta Forma."
+      }
+    ],
+    "uncertain": [],
+    "unresolved": [],
+    "source": "Respiração do Cristal.md"
+  },
+  "folder": "1a24346554931729",
+  "sort": 20,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

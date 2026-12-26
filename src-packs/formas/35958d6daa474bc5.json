@@ -1,16 +1,19 @@
 {
   "_id": "35958d6daa474bc5",
   "_key": "!items!35958d6daa474bc5",
-  "name": "2º Estilo - Quebra Superior / Esmagamento da Superfície / Pedregulho Gigante",
+  "name": "2ª Forma - Quebra Superior / Esmagamento da Superfície / Pedregulho Gigante",
   "type": "form",
   "img": "icons/svg/item-bag.svg",
   "system": {
     "breathing": "pedra",
     "catalogId": "pedra_02",
+    "itemKey": "pedra.2",
+    "groupKey": "",
+    "variantLabel": "",
     "order": 2,
-    "name": "Quebra Superior / Esmagamento da Superfície / Pedregulho Gigante",
-    "nameJp": "",
-    "sheet": "Respiração da Pedra.md:71",
+    "name": "2ª Forma - Quebra Superior / Esmagamento da Superfície / Pedregulho Gigante",
+    "nameJp": "Ni no Kata - Tenmen Kudaki / Hyōmen Kurasshu / Kyoseki",
+    "sheet": "Respiração da Pedra.md:L71-L96",
     "maneuver": {
       "label": "Ataque",
       "mode": "one",
@@ -20,68 +23,348 @@
     },
     "requiredBreathingLevel": 1,
     "levelsShared": false,
-    "note": "Ni no Kata - Tenmen Kudaki / Hyōmen Kurasshu / Kyoseki Tipo de Manobra: Ataque O praticante concentra sua força em um golpe esmagador, transmitindo uma poderosa vibração ao corpo do inimigo e provocando ferimentos internos. A execução varia conforme a arma utilizada: Quebra Superior - Um golpe horizontal que atinge o centro de equilíbrio do adversário. Esmagamento da Superfície - Um golpe descendente que concentra todo o peso da arma sobre o alvo. Pedregulho Gigante - Um disparo ou arremesso envolvido por energia sísmica, produzindo o impacto de uma grande rocha. As variações possuem os mesmos efeitos e podem ser adaptadas visualmente à arma do praticante. Sangramento: O inimigo atingido sofre o dano indicado no início de cada um de seus próximos dois turnos. A técnica exige uma rolagem de Acerto e poderá gerar 1 Quebra caso cause Dano de Concussão efetivo.",
+    "note": "",
     "levels": [
       {
         "level": 1,
+        "remove": [],
+        "immunity": [],
+        "push": null,
         "gap": "",
-        "pdr": 3,
-        "mechanic": "texto",
-        "damage": "",
-        "damageTypes": [],
-        "test": "",
-        "apply": "",
-        "buff": "",
-        "resource": "",
-        "limits": "",
+        "mechanic": "ataque",
+        "cost": {
+          "pdr": 3,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "acerto",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [
+          {
+            "dice": "3d10",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Concussão",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": null,
+        "apply": [
+          {
+            "status": "sangramento",
+            "dice": "",
+            "flat": 4,
+            "amountAttrs": [],
+            "perTurn": true,
+            "duration": {
+              "turns": 2,
+              "until": ""
+            },
+            "stacking": "renova",
+            "condition": "acerto",
+            "once": false,
+            "test": null,
+            "recover": ""
+          }
+        ],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [],
+        "source": "Respiração da Pedra.md:L89; Respiração da Pedra.md:L87; Respiração da Pedra.md:L94; Respiração da Pedra.md:L96",
         "note": "Nível 1 - Causa 3d10 de Concussão e aplica Sangramento de 4 pontos durante 2 turnos. 3 PDR."
       },
       {
         "level": 2,
+        "remove": [],
+        "immunity": [],
+        "push": null,
         "gap": "",
-        "pdr": 3,
-        "mechanic": "texto",
-        "damage": "",
-        "damageTypes": [],
-        "test": "",
-        "apply": "",
-        "buff": "",
-        "resource": "",
-        "limits": "",
+        "mechanic": "ataque",
+        "cost": {
+          "pdr": 3,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "acerto",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [
+          {
+            "dice": "3d10",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Concussão",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": null,
+        "apply": [
+          {
+            "status": "sangramento",
+            "dice": "",
+            "flat": 5,
+            "amountAttrs": [],
+            "perTurn": true,
+            "duration": {
+              "turns": 2,
+              "until": ""
+            },
+            "stacking": "renova",
+            "condition": "acerto",
+            "once": false,
+            "test": null,
+            "recover": ""
+          }
+        ],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [],
+        "source": "Respiração da Pedra.md:L90; Respiração da Pedra.md:L87; Respiração da Pedra.md:L94; Respiração da Pedra.md:L96",
         "note": "Nível 2 - Mantém 3d10 de Concussão e aumenta o Sangramento para 5 pontos durante 2 turnos. 3 PDR."
       },
       {
         "level": 3,
+        "remove": [],
+        "immunity": [],
+        "push": null,
         "gap": "",
-        "pdr": 4,
-        "mechanic": "texto",
-        "damage": "",
-        "damageTypes": [],
-        "test": "",
-        "apply": "",
-        "buff": "",
-        "resource": "",
-        "limits": "",
+        "mechanic": "ataque",
+        "cost": {
+          "pdr": 4,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "acerto",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [
+          {
+            "dice": "4d10",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Concussão",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": null,
+        "apply": [
+          {
+            "status": "sangramento",
+            "dice": "",
+            "flat": 6,
+            "amountAttrs": [],
+            "perTurn": true,
+            "duration": {
+              "turns": 2,
+              "until": ""
+            },
+            "stacking": "renova",
+            "condition": "acerto",
+            "once": false,
+            "test": null,
+            "recover": ""
+          }
+        ],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [],
+        "source": "Respiração da Pedra.md:L91; Respiração da Pedra.md:L87; Respiração da Pedra.md:L94; Respiração da Pedra.md:L96",
         "note": "Nível 3 - O dano aumenta para 4d10 de Concussão e o Sangramento para 6 pontos durante 2 turnos. 4 PDR."
       },
       {
         "level": 4,
+        "remove": [],
+        "immunity": [],
+        "push": null,
         "gap": "",
-        "pdr": 4,
-        "mechanic": "texto",
-        "damage": "",
-        "damageTypes": [],
-        "test": "",
-        "apply": "",
-        "buff": "",
-        "resource": "",
-        "limits": "",
+        "mechanic": "ataque",
+        "cost": {
+          "pdr": 4,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "acerto",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [
+          {
+            "dice": "5d10",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Concussão",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": null,
+        "apply": [
+          {
+            "status": "sangramento",
+            "dice": "",
+            "flat": 7,
+            "amountAttrs": [],
+            "perTurn": true,
+            "duration": {
+              "turns": 2,
+              "until": ""
+            },
+            "stacking": "renova",
+            "condition": "acerto",
+            "once": false,
+            "test": null,
+            "recover": ""
+          }
+        ],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [],
+        "source": "Respiração da Pedra.md:L92; Respiração da Pedra.md:L87; Respiração da Pedra.md:L94; Respiração da Pedra.md:L96",
         "note": "Nível 4 - O dano aumenta para 5d10 de Concussão e o Sangramento para 7 pontos durante 2 turnos. 4 PDR."
       }
     ],
     "variants": [],
     "effects": [],
-    "uncertain": []
+    "uncertain": [
+      "L87: as três execuções têm os mesmos efeitos e são um só Item; a arma muda só a descrição."
+    ],
+    "unresolved": [],
+    "source": "Respiração da Pedra.md"
   },
   "folder": "3f88f30b98888555",
   "sort": 10,

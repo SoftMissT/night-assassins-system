@@ -1,0 +1,239 @@
+{
+  "_id": "0a8800e5367b4982",
+  "_key": "!items!0a8800e5367b4982",
+  "name": "5ª Forma - Ponto de Vista",
+  "type": "form",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "breathing": "luz",
+    "catalogId": "luz_06",
+    "itemKey": "luz.5",
+    "groupKey": "",
+    "variantLabel": "",
+    "order": 5,
+    "name": "Ponto de Vista",
+    "nameJp": "",
+    "sheet": "Respiração da Luz.md:150",
+    "maneuver": {
+      "label": "Movimento + Única",
+      "mode": "and",
+      "keys": [
+        "movimento",
+        "única"
+      ]
+    },
+    "requiredBreathingLevel": 2,
+    "levelsShared": false,
+    "note": "Go no Kata - Shiten Tipo de Manobra: Movimento + Única O praticante aproxima-se do inimigo e libera um clarão diretamente diante de seus olhos, criando miragens que distorcem sua percepção do espaço. Requisito: Estar em alcance corpo a corpo do alvo. O inimigo deverá realizar um teste de INT contra a CD correspondente ao Nível de Respiração. Em caso de falha, seus testes que normalmente utilizariam 1d20 passam a utilizar o dado reduzido indicado durante 3 turnos. O praticante escolhe entre INT e SAB para determinar a CD. O efeito altera o dado utilizado nas rolagens de Acerto, Defesa e testes de características, mas não modifica dados de dano. Novas aplicações não acumulam reduções de dado.",
+    "levels": [
+      {
+        "level": 1,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "intencional",
+        "mechanic": null,
+        "cost": {
+          "pdr": null,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [],
+        "source": "Respiração da Luz.md",
+        "note": "Nível 1 - Não é possível utilizar esta técnica."
+      },
+      {
+        "level": 2,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração da Luz.md",
+        "cost": {
+          "pdr": 5,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 2 - Teste de INT contra CD 10 + INT ou SAB do praticante. Em caso de falha, o inimigo utiliza 1d12 em vez de 1d20. 5 PDR."
+        ],
+        "note": "Nível 2 - Teste de INT contra CD 10 + INT ou SAB do praticante. Em caso de falha, o inimigo utiliza 1d12 em vez de 1d20. 5 PDR."
+      },
+      {
+        "level": 3,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração da Luz.md",
+        "cost": {
+          "pdr": 5,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 3 - A CD aumenta para 12 + INT ou SAB, e o dado reduzido passa para 1d10. 5 PDR."
+        ],
+        "note": "Nível 3 - A CD aumenta para 12 + INT ou SAB, e o dado reduzido passa para 1d10. 5 PDR."
+      },
+      {
+        "level": 4,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração da Luz.md",
+        "cost": {
+          "pdr": 5,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 4 - A CD aumenta para 14 + INT ou SAB, e o dado reduzido passa para 1d8. 5 PDR."
+        ],
+        "note": "Nível 4 - A CD aumenta para 14 + INT ou SAB, e o dado reduzido passa para 1d8. 5 PDR."
+      }
+    ],
+    "variants": [],
+    "effects": [],
+    "uncertain": [],
+    "unresolved": [],
+    "source": "Respiração da Luz.md"
+  },
+  "folder": "e63abe30e7a7f1c9",
+  "sort": 40,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

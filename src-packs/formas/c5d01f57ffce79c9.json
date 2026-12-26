@@ -1,0 +1,238 @@
+{
+  "_id": "c5d01f57ffce79c9",
+  "_key": "!items!c5d01f57ffce79c9",
+  "name": "11º Estilo - Calmaria",
+  "type": "form",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "breathing": "agua",
+    "catalogId": "agua_11",
+    "itemKey": "agua.11",
+    "groupKey": "",
+    "variantLabel": "",
+    "order": 11,
+    "name": "Calmaria",
+    "nameJp": "",
+    "sheet": "Respiração da Água.md:267",
+    "maneuver": {
+      "label": "Reação",
+      "mode": "one",
+      "keys": [
+        "reação"
+      ]
+    },
+    "requiredBreathingLevel": 2,
+    "levelsShared": false,
+    "note": "Jū Ichi no Kata - Nagi Tipo de Manobra: Reação Criado pelo Hashira da Água, Giyu Tomioka, o praticante interrompe seus movimentos aparentes e alcança um estado de concentração absoluta, utilizando cortes extremamente precisos para anular os ataques que entram em seu alcance. Ao ativar Calmaria, assume uma postura defensiva que permanece ativa até o início de seu próximo turno ou até esgotar sua capacidade de anulação. Anulação Absoluta: Calmaria não exige rolagem de Bloqueio e poderá anular ataques de qualquer tipo, incluindo aqueles que normalmente não permitem Esquiva ou Bloqueio. Cada ataque anulado consome uma unidade de sua capacidade defensiva. Uma técnica com diversos golpes, mas apenas uma rolagem de Acerto, será considerada um único ataque. Técnicas com múltiplas rolagens terão cada ataque contabilizado separadamente. A postura permanece ativa contra diferentes ofensivas e inimigos, até esgotar suas anulações ou atingir o limite de duração. Calmaria Protetora: Para alcançar e proteger um aliado, o praticante deverá realizar um teste de DEX conforme a distância: Até 1,5 metro - CD 10. Acima de 1,5 até 3 metros - CD 12. Acima de 3 até 4,5 metros - CD 14. Em caso de sucesso, alcança o aliado como parte da técnica e poderá protegê-lo juntamente consigo, compartilhando o limite de ataques anulados. Em caso de falha, não conseguirá interceptar o ataque. Se a técnica estiver sendo ativada exclusivamente para essa proteção, a Reação será consumida, mas não haverá gasto de PDR nem de um uso diário. Se Calmaria já estiver ativa, a falha não encerrará a postura. Somente uma tentativa de deslocamento protetor poderá ser realizada por ativação, e apenas um aliado poderá ser escolhido. Caso um mesmo ataque atinja o praticante e o aliado protegido, consumirá uma anulação para cada personagem. Limitações: Calmaria não remove condições negativas previamente aplicadas, não encerra efeitos persistentes do ambiente e não protege personagens fora de seu alcance. Caso sua capacidade seja esgotada, o praticante ainda poderá utilizar Esquiva ou Bloqueio normalmente contra os ataques restantes. Cada ativação consome uma Reação, 4 PDR e um uso diário. As anulações realizadas durante a postura não exigem novas Reações ou gastos adicionais. Calmaria não causa dano nem permite contra-atacar.",
+    "levels": [
+      {
+        "level": 1,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "intencional",
+        "mechanic": null,
+        "cost": {
+          "pdr": null,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [],
+        "source": "Respiração da Água.md",
+        "note": "Nível 1 - Não é possível utilizar esta técnica."
+      },
+      {
+        "level": 2,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração da Água.md",
+        "cost": {
+          "pdr": 4,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 2 - Anula automaticamente até 3 ataques por ativação. Poderá proteger um aliado a até 1,5 metro mediante teste de DEX. Pode ser utilizada uma vez por dia. 4 PDR."
+        ],
+        "note": "Nível 2 - Anula automaticamente até 3 ataques por ativação. Poderá proteger um aliado a até 1,5 metro mediante teste de DEX. Pode ser utilizada uma vez por dia. 4 PDR."
+      },
+      {
+        "level": 3,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração da Água.md",
+        "cost": {
+          "pdr": 4,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 3 - A capacidade aumenta para 5 ataques. Poderá proteger um aliado a até 3 metros mediante teste de DEX. Pode ser utilizada duas vezes por dia. 4 PDR."
+        ],
+        "note": "Nível 3 - A capacidade aumenta para 5 ataques. Poderá proteger um aliado a até 3 metros mediante teste de DEX. Pode ser utilizada duas vezes por dia. 4 PDR."
+      },
+      {
+        "level": 4,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração da Água.md",
+        "cost": {
+          "pdr": 4,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 4 - A capacidade aumenta para 8 ataques. Poderá proteger um aliado a até 4,5 metros mediante teste de DEX. Pode ser utilizada três vezes por dia. 4 PDR."
+        ],
+        "note": "Nível 4 - A capacidade aumenta para 8 ataques. Poderá proteger um aliado a até 4,5 metros mediante teste de DEX. Pode ser utilizada três vezes por dia. 4 PDR."
+      }
+    ],
+    "variants": [],
+    "effects": [],
+    "uncertain": [],
+    "unresolved": [],
+    "source": "Respiração da Água.md"
+  },
+  "folder": "5f7e27fff93f7237",
+  "sort": 100,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

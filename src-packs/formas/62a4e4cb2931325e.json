@@ -1,0 +1,43 @@
+{
+  "_id": "62a4e4cb2931325e",
+  "_key": "!items!62a4e4cb2931325e",
+  "name": "Passiva Especial - Eletrocutado",
+  "type": "breathing-passive",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "breathing": "trovao",
+    "order": 6,
+    "name": "Passiva Especial - Eletrocutado",
+    "nameJp": "",
+    "sheet": "Respiração do Trovão.md:Respiração do Trovão.md:L508-L520",
+    "kind": "estado",
+    "note": "",
+    "effects": [],
+    "uncertain": [],
+    "unresolved": [
+      "L510: teste de VIT no início de cada turno do alvo (CD 12 + CAR): teste de início de turno não tem campo em estado; a aplicação é tipada no apply das Formas que a causam.",
+      "L512 e L516: dano de 5 Trovejante na falha, 7 no Enxame de Relâmpagos (Nível 4): dano fixo tipado no apply das Formas.",
+      "L514: sucesso remove Eletrocutado e dá imunidade a novas aplicações por 3 turnos: imunidade de condição não tipada.",
+      "L518 e L520: até três inícios de turno com dano (tipado como duration.turns no apply); novas aplicações não acumulam o dano contínuo."
+    ],
+    "source": "Respiração do Trovão.md:L510;L512;L514;L516;L518;L520",
+    "resources": [],
+    "states": [
+      {
+        "name": "Eletrocutado",
+        "effects": []
+      }
+    ],
+    "limits": {
+      "perTurn": null,
+      "perCombat": null,
+      "perRound": null,
+      "cooldown": null
+    }
+  },
+  "folder": "88938084b7027587",
+  "sort": 160,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

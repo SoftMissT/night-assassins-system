@@ -1,0 +1,38 @@
+{
+  "_id": "7958771291812b0e",
+  "_key": "!items!7958771291812b0e",
+  "name": "Passiva - Anéis da Carapaça",
+  "type": "breathing-passive",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "breathing": "tartaruga",
+    "order": 1,
+    "name": "Passiva - Anéis da Carapaça",
+    "nameJp": "",
+    "sheet": "Respiração da Tartaruga.md:15",
+    "kind": "passiva",
+    "note": "O praticante acumula Anéis de proteção espiritual ao defender seus companheiros. Máximo: 5 Anéis. Recebe 1 Anel quando impede ou assume um ataque contra um aliado, ou remove uma condição negativa dele com uma Forma. A 1ª, 4ª e 6ª Formas também podem conceder Anéis conforme suas descrições. Limite: 2 Anéis por rodada. Uma mesma ocorrência não concede vários Anéis. Benefícios: Recebe +1 de Redução de Dano físico por Anel acumulado, até +5, contra Cortante, Perfurante e Concussão. 3 Anéis: Aliados em até 3m recebem +1 em Esquiva e Bloqueio. 5 Anéis: Permite ativar o Estado Supremo Genbu. Os Anéis desaparecem ao final do combate ou caso o praticante fique Inconsciente.",
+    "effects": [
+      {
+        "name": "Estado Supremo - Genbu",
+        "note": "Genbu 「玄武」 Tipo de Manobra: Especial Requisito: 5 Anéis. Consome os 5 Anéis para manifestar uma carapaça espiritual que protege o praticante e seus aliados. Durante uma quantidade de turnos igual à FDV, até o máximo de 3, o praticante e os aliados em até 6m recebem Resistência contra danos Cortantes, Perfurantes e de Concussão, reduzindo o dano correspondente à metade. Enquanto estiver ativo, o praticante: Não poderá utilizar Esquiva, mas poderá Bloquear. Recebe Redução de Dano físico igual à FDV. Não poderá ativar outro Genbu. A RD especial de Genbu não se acumula com a RD dos Anéis. Aplica-se o maior valor disponível. Ao término normal, recupera 2d6 de PDR, respeitando seu máximo. Se ficar Inconsciente antes disso, perde a recuperação."
+      }
+    ],
+    "uncertain": [],
+    "resources": [],
+    "states": [],
+    "limits": {
+      "perTurn": null,
+      "perCombat": null,
+      "perRound": null,
+      "cooldown": null
+    },
+    "unresolved": [],
+    "source": "Respiração da Tartaruga.md"
+  },
+  "folder": "6accd8354b9d2da1",
+  "sort": 90,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

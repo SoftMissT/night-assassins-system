@@ -1,0 +1,46 @@
+{
+  "_id": "07f148314a03cfb8",
+  "_key": "!items!07f148314a03cfb8",
+  "name": "Impulso Aéreo",
+  "type": "form-combo",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "breathing": "vento",
+    "order": 1,
+    "name": "Impulso Aéreo",
+    "sheet": "Respiração do Vento.md:L440-L446",
+    "steps": [
+      {
+        "form": "vento.7",
+        "role": "ativar Rajadas Repentinas",
+        "note": ""
+      },
+      {
+        "form": "vento.5",
+        "role": "Vendaval de Inverno no mesmo turno, sem posição elevada",
+        "note": ""
+      }
+    ],
+    "levels": [],
+    "fixedCost": null,
+    "costUnit": "",
+    "limit": "",
+    "limits": {
+      "perTurn": null,
+      "perCombat": null,
+      "perRound": null,
+      "cooldown": null
+    },
+    "requires": "Ações correspondentes às duas técnicas; pagamento normal de PDR de cada Forma; sem ações adicionais (L440-L446)",
+    "finisher": "",
+    "note": "",
+    "uncertain": [],
+    "unresolved": [],
+    "source": "Respiração do Vento.md"
+  },
+  "folder": "ca8acdbe6e9ac05c",
+  "sort": 170,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

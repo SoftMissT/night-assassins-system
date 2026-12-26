@@ -1,0 +1,50 @@
+{
+  "_id": "79c5552548ca8748",
+  "_key": "!items!79c5552548ca8748",
+  "name": "4. Ações do Lobo Cinzento",
+  "type": "breathing-passive",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "breathing": "lobo",
+    "order": 4,
+    "name": "4. Ações do Lobo Cinzento",
+    "nameJp": "",
+    "sheet": "Respiração do Lobo.md:92",
+    "kind": "regra",
+    "note": "O familiar possui sua própria Iniciativa e, durante seu turno, pode utilizar uma Ação de Movimento e escolher uma das ações abaixo.",
+    "effects": [
+      {
+        "name": "Morder",
+        "note": "Tipo: Ataque O lobo realiza um ataque contra um inimigo adjacente. Utiliza sua rolagem normal de Acerto e o dano correspondente ao seu nível. Se acertar, poderá aplicar Marcação da Presa."
+      },
+      {
+        "name": "Cercar",
+        "note": "Tipo: Ataque substituído por manobra O lobo se posiciona adjacente a um inimigo, pressionando seus movimentos e obrigando-o a dividir a atenção entre diferentes membros da matilha. Escolha um aliado que consiga atacar esse inimigo. O próximo ataque desse aliado contra a criatura cercada recebe +1 em Acerto, desde que seja realizado antes do início do próximo turno do familiar. O bônus termina se o lobo se afastar do alvo ou ficar incapacitado. Nível 3: O aliado escolhido poderá ser qualquer membro da matilha a até 9m do inimigo, desde que tenha condições normais de atacá-lo. Nível 4: Se o ataque beneficiado acertar, o alvo também recebe Desequilibrado, uma vez por ativação de Cercar."
+      },
+      {
+        "name": "Vigiar",
+        "note": "Tipo: Ataque substituído por manobra defensiva O lobo permanece ao lado de um companheiro, observando movimentos inimigos e sinalizando ameaças. Escolha o praticante ou um aliado adjacente ao familiar. Níveis 1 e 2: O aliado recebe +1 na próxima Esquiva ou Bloqueio. Níveis 3 e 4: O bônus aumenta para +2. O benefício permanece até o início do próximo turno do familiar ou até a primeira Defesa realizada, o que ocorrer primeiro."
+      },
+      {
+        "name": "Farejar",
+        "note": "Tipo: Ataque substituído por manobra de investigação O lobo procura vestígios de uma criatura específica e realiza um teste de SAB contra a dificuldade estabelecida pelo Mestre. Se obtiver sucesso, poderá identificar uma trilha, uma direção provável ou o odor de uma criatura conhecida. O resultado poderá ser compartilhado com o praticante, ajudando na utilização da 3ª Forma, Faro de Sangue."
+      }
+    ],
+    "uncertain": [],
+    "resources": [],
+    "states": [],
+    "limits": {
+      "perTurn": null,
+      "perCombat": null,
+      "perRound": null,
+      "cooldown": null
+    },
+    "unresolved": [],
+    "source": "Respiração do Lobo.md"
+  },
+  "folder": "9ce96fe9e40ac2c5",
+  "sort": 40,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

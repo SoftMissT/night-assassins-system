@@ -1,0 +1,240 @@
+{
+  "_id": "33af19b91e47889c",
+  "_key": "!items!33af19b91e47889c",
+  "name": "9ª Forma - Ruptura Hemotóxica",
+  "type": "form",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "breathing": "veneno",
+    "catalogId": "",
+    "itemKey": "veneno.9",
+    "groupKey": "",
+    "variantLabel": "",
+    "order": 9,
+    "name": "Ruptura Hemotóxica",
+    "nameJp": "",
+    "sheet": "Respiração do Veneno.md:309",
+    "maneuver": {
+      "label": "Única",
+      "mode": "one",
+      "keys": [
+        "única"
+      ]
+    },
+    "requiredBreathingLevel": 1,
+    "levelsShared": false,
+    "note": "Ku no Kata - Ketsudoku Hairetsu Tipo de Manobra: Única O praticante faz um corte de comando ou dispara um projétil de ativação, provocando a ruptura das Doses de Contaminação já presentes em um inimigo visível a até 12 metros. O efeito ocorre no interior da contaminação existente, não cria novas Doses e consome a quantidade escolhida antes do dano. Só é possível ativar a Forma se o alvo possuir pelo menos 2 Doses. O alvo testa VIT (C.D. 10 + CAR); em sucesso recebe metade do dano, e as Doses escolhidas são consumidas da mesma forma. O efeito de redução de cura não se soma a Corta-Cura, da especialização Usuário de Veneno; aplica-se apenas a maior redução. Doses não consumidas permanecem no alvo e continuam causando o dano periódico normal. Esta Forma não pode ser ativada contra um alvo imune à Toxina da Respiração.",
+    "levels": [
+      {
+        "level": 1,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração do Veneno.md",
+        "cost": {
+          "pdr": 3,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 1 - Consome até 2 Doses. Causa 2d10 + CAR de Dano de Envenenamento + 1d8 por Dose consumida. 3 PDR."
+        ],
+        "note": "Nível 1 - Consome até 2 Doses. Causa 2d10 + CAR de Dano de Envenenamento + 1d8 por Dose consumida. 3 PDR."
+      },
+      {
+        "level": 2,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração do Veneno.md",
+        "cost": {
+          "pdr": 4,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 2 - Consome até 4 Doses. Causa 3d10 + CAR de Dano de Envenenamento + 1d8 por Dose consumida. 4 PDR."
+        ],
+        "note": "Nível 2 - Consome até 4 Doses. Causa 3d10 + CAR de Dano de Envenenamento + 1d8 por Dose consumida. 4 PDR."
+      },
+      {
+        "level": 3,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração do Veneno.md",
+        "cost": {
+          "pdr": 6,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 3 - Consome até 6 Doses. Causa 4d10 + CAR de Dano de Envenenamento + 1d10 por Dose consumida. Em falha no teste de VIT, o alvo também recebe Desorientado por 1 turno. 6 PDR."
+        ],
+        "note": "Nível 3 - Consome até 6 Doses. Causa 4d10 + CAR de Dano de Envenenamento + 1d10 por Dose consumida. Em falha no teste de VIT, o alvo também recebe Desorientado por 1 turno. 6 PDR."
+      },
+      {
+        "level": 4,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração do Veneno.md",
+        "cost": {
+          "pdr": 8,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 4 - Consome até 8 Doses. Causa 4d10 + CAR de Dano de Envenenamento + 2d8 por Dose consumida. Em falha no teste de VIT, aplica Desorientado por 1 turno. Se consumir ao menos 6 Doses, também reduz em 50% a cura e regeneração recebida pelo alvo até o início do próximo turno dele. 8 PDR."
+        ],
+        "note": "Nível 4 - Consome até 8 Doses. Causa 4d10 + CAR de Dano de Envenenamento + 2d8 por Dose consumida. Em falha no teste de VIT, aplica Desorientado por 1 turno. Se consumir ao menos 6 Doses, também reduz em 50% a cura e regeneração recebida pelo alvo até o início do próximo turno dele. 8 PDR."
+      }
+    ],
+    "variants": [],
+    "effects": [],
+    "uncertain": [],
+    "unresolved": [],
+    "source": "Respiração do Veneno.md"
+  },
+  "folder": "cd7175f098105ef6",
+  "sort": 80,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

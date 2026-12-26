@@ -1,0 +1,240 @@
+{
+  "_id": "656b4367476bdbfe",
+  "_key": "!items!656b4367476bdbfe",
+  "name": "2ª Forma - Cascata Purificadora",
+  "type": "form",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "breathing": "tinta",
+    "catalogId": "",
+    "itemKey": "tinta.2",
+    "groupKey": "",
+    "variantLabel": "",
+    "order": 2,
+    "name": "Cascata Purificadora",
+    "nameJp": "",
+    "sheet": "Respiração da Tinta.md:121",
+    "maneuver": {
+      "label": "Especial",
+      "mode": "one",
+      "keys": [
+        "especial"
+      ]
+    },
+    "requiredBreathingLevel": 1,
+    "levelsShared": false,
+    "note": "Ni no Kata - Kiyome no Taki Tipo de Manobra: Especial Alcance: 9m. O praticante manifesta uma cascata de tinta branca que remove impurezas, estabiliza ferimentos e restaura a vitalidade de um aliado. Não remove Exaustão, Dano de Ferida, Morte ou condições permanentes. Sinergia: Se o aliado possuir Kanji Verde, os dados de cura desta Forma serão maximizados. Uma vez por aliado por combate.",
+    "levels": [
+      {
+        "level": 1,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração da Tinta.md",
+        "cost": {
+          "pdr": 3,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 1 - Remove até duas condições entre Sangramento, Envenenamento, Em Chamas, Derrubado, Desequilibrado e Surdez Parcial. 3 PDR."
+        ],
+        "note": "Nível 1 - Remove até duas condições entre Sangramento, Envenenamento, Em Chamas, Derrubado, Desequilibrado e Surdez Parcial. 3 PDR."
+      },
+      {
+        "level": 2,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração da Tinta.md",
+        "cost": {
+          "pdr": 5,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 2 - Também poderá remover Desorientado e Atordoamento. 5 PDR."
+        ],
+        "note": "Nível 2 - Também poderá remover Desorientado e Atordoamento. 5 PDR."
+      },
+      {
+        "level": 3,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração da Tinta.md",
+        "cost": {
+          "pdr": 8,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 3 - Também poderá remover Paralisia. Além disso, recupera 3d8 + FDV de PDV. 8 PDR."
+        ],
+        "note": "Nível 3 - Também poderá remover Paralisia. Além disso, recupera 3d8 + FDV de PDV. 8 PDR."
+      },
+      {
+        "level": 4,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração da Tinta.md",
+        "cost": {
+          "pdr": 12,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 4 - Remove todas as condições elegíveis e recupera 4d8 + FDV de PDV. O aliado fica imune às condições listadas no Nível 1 até o início de seu próximo turno. 12 PDR."
+        ],
+        "note": "Nível 4 - Remove todas as condições elegíveis e recupera 4d8 + FDV de PDV. O aliado fica imune às condições listadas no Nível 1 até o início de seu próximo turno. 12 PDR."
+      }
+    ],
+    "variants": [],
+    "effects": [],
+    "uncertain": [],
+    "unresolved": [],
+    "source": "Respiração da Tinta.md"
+  },
+  "folder": "849df7619d38ed0e",
+  "sort": 10,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

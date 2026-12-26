@@ -1,0 +1,240 @@
+{
+  "_id": "f41ab1df898f41e4",
+  "_key": "!items!f41ab1df898f41e4",
+  "name": "9ª Hora - Ponteiro Quebrado",
+  "type": "form",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "breathing": "tempo",
+    "catalogId": "tempo_09",
+    "itemKey": "tempo.9",
+    "groupKey": "",
+    "variantLabel": "",
+    "order": 9,
+    "name": "Ponteiro Quebrado",
+    "nameJp": "",
+    "sheet": "Respiração do Tempo.md:222",
+    "maneuver": {
+      "label": "Ataque",
+      "mode": "one",
+      "keys": [
+        "ataque"
+      ]
+    },
+    "requiredBreathingLevel": 1,
+    "levelsShared": false,
+    "note": "Ku no Jikan - Kowareta Pointā Tipo de Manobra: Ataque Requisito: Estar corpo a corpo com o inimigo. O praticante inicia uma sequência de golpes consecutivos contra um único alvo. Cada ataque exige uma nova rolagem de Acerto. O primeiro não recebe penalidade, o segundo recebe −1, o terceiro −2, e assim sucessivamente. O primeiro erro encerra imediatamente a técnica. Não há limite fixo de ataques. O Sangramento é aplicado somente pelo primeiro golpe bem-sucedido da sequência. Nos Níveis 3 e 4, o alvo realiza VIT contra CD 10 + DEX ao receber o primeiro acerto. Uma falha aplica 1 nível de Exaustão. A Exaustão e o Sangramento desta técnica não se acumulam por golpes adicionais. O custo é pago uma única vez na ativação.",
+    "levels": [
+      {
+        "level": 1,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração do Tempo.md",
+        "cost": {
+          "pdr": 3,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 1: DEX + CAR por acerto. 3 PDR."
+        ],
+        "note": "Nível 1: DEX + CAR por acerto. 3 PDR."
+      },
+      {
+        "level": 2,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração do Tempo.md",
+        "cost": {
+          "pdr": 4,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 2: DEX + CAR por acerto; Sangramento igual a FOR durante 3 turnos. 4 PDR."
+        ],
+        "note": "Nível 2: DEX + CAR por acerto; Sangramento igual a FOR durante 3 turnos. 4 PDR."
+      },
+      {
+        "level": 3,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração do Tempo.md",
+        "cost": {
+          "pdr": 5,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 3: DEX + CAR por acerto; mesmo Sangramento e possibilidade de aplicar 1 Exaustão. 5 PDR."
+        ],
+        "note": "Nível 3: DEX + CAR por acerto; mesmo Sangramento e possibilidade de aplicar 1 Exaustão. 5 PDR."
+      },
+      {
+        "level": 4,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração do Tempo.md",
+        "cost": {
+          "pdr": 6,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 4: DEX + CAR + FDV por acerto; mesmo Sangramento e possibilidade de aplicar 1 Exaustão. 6 PDR."
+        ],
+        "note": "Nível 4: DEX + CAR + FDV por acerto; mesmo Sangramento e possibilidade de aplicar 1 Exaustão. 6 PDR."
+      }
+    ],
+    "variants": [],
+    "effects": [],
+    "uncertain": [],
+    "unresolved": [],
+    "source": "Respiração do Tempo.md"
+  },
+  "folder": "6af11245b33e6ef3",
+  "sort": 60,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

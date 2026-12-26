@@ -1,0 +1,240 @@
+{
+  "_id": "bb0fbd9c3c112dfc",
+  "_key": "!items!bb0fbd9c3c112dfc",
+  "name": "7º Estilo - Gota de Chuva Penetrante",
+  "type": "form",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "breathing": "agua",
+    "catalogId": "agua_07",
+    "itemKey": "agua.7",
+    "groupKey": "",
+    "variantLabel": "",
+    "order": 7,
+    "name": "Gota de Chuva Penetrante",
+    "nameJp": "",
+    "sheet": "Respiração da Água.md:152",
+    "maneuver": {
+      "label": "Reação",
+      "mode": "one",
+      "keys": [
+        "reação"
+      ]
+    },
+    "requiredBreathingLevel": 1,
+    "levelsShared": false,
+    "note": "Shichi no Kata - Shizuku wa Mondzuki Tipo de Manobra: Reação Ao receber uma ofensiva inimiga, o praticante concentra sua precisão em movimentos defensivos capazes de interceptar golpes sucessivos. A técnica deverá ser declarada antes da rolagem de Acerto do inimigo. Seu bônus defensivo será aplicado a todos os ataques direcionados ao praticante que pertençam à mesma ação inimiga. Combinação com o 6º Estilo: O contra-ataque somente poderá ser realizado caso o praticante ainda possua sua Ação de Ataque disponível.",
+    "levels": [
+      {
+        "level": 1,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração da Água.md",
+        "cost": {
+          "pdr": 2,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 1 - Acrescenta INT às rolagens de Bloqueio contra os ataques da ação inimiga. 2 PDR."
+        ],
+        "note": "Nível 1 - Acrescenta INT às rolagens de Bloqueio contra os ataques da ação inimiga. 2 PDR."
+      },
+      {
+        "level": 2,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração da Água.md",
+        "cost": {
+          "pdr": 2,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 2 - Igual ao nível anterior. 2 PDR."
+        ],
+        "note": "Nível 2 - Igual ao nível anterior. 2 PDR."
+      },
+      {
+        "level": 3,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração da Água.md",
+        "cost": {
+          "pdr": 2,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 3 - Igual ao nível anterior. Após um Bloqueio bem-sucedido, poderá executar imediatamente o 6º Estilo, pagando metade de seu custo normal. 2 PDR, além do custo reduzido do 6º Estilo."
+        ],
+        "note": "Nível 3 - Igual ao nível anterior. Após um Bloqueio bem-sucedido, poderá executar imediatamente o 6º Estilo, pagando metade de seu custo normal. 2 PDR, além do custo reduzido do 6º Estilo."
+      },
+      {
+        "level": 4,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração da Água.md",
+        "cost": {
+          "pdr": 2,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 4 - Igual ao nível anterior, mantendo a possibilidade de utilizar o 6º Estilo por metade de seu custo. 2 PDR, além do custo reduzido do 6º Estilo."
+        ],
+        "note": "Nível 4 - Igual ao nível anterior, mantendo a possibilidade de utilizar o 6º Estilo por metade de seu custo. 2 PDR, além do custo reduzido do 6º Estilo."
+      }
+    ],
+    "variants": [],
+    "effects": [],
+    "uncertain": [],
+    "unresolved": [],
+    "source": "Respiração da Água.md"
+  },
+  "folder": "5f7e27fff93f7237",
+  "sort": 60,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

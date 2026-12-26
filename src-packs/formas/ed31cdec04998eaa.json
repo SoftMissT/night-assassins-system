@@ -1,22 +1,39 @@
 {
   "_id": "ed31cdec04998eaa",
   "_key": "!items!ed31cdec04998eaa",
-  "name": "Passiva Especial: Magnetismo",
+  "name": "Passiva Especial - Passiva Especial: Magnetismo",
   "type": "breathing-passive",
   "img": "icons/svg/book.svg",
   "system": {
     "breathing": "metal",
-    "order": 101,
-    "name": "Passiva Especial: Magnetismo",
+    "order": 5,
+    "name": "Passiva Especial - Passiva Especial: Magnetismo",
     "nameJp": "",
-    "sheet": "Respiração do Metal.md:231-244",
-    "kind": "passiva",
-    "note": "Enquanto possuir VIT ou FOR igual ou superior a 6, o usuário recebe o Status de Magnetismo. Esse Status permite escolher até um inimigo, forçando-o a utilizar sua Ação de Ataque do turno contra o usuário do Metal. Essa ação poderá ser um Ataque Padrão, Técnica de Ataque, Habilidade ou Kekkijutsu ofensivo aplicável. Se o ataque permitir selecionar múltiplos alvos, o usuário do Metal deverá estar entre eles. Os demais alvos continuam à escolha do inimigo. Magnetismo não concede ações adicionais nem ignora os requisitos ou o alcance das técnicas utilizadas pelo alvo.",
+    "sheet": "Respiração do Metal.md:Respiração do Metal.md:L231-L241",
+    "kind": "estado",
+    "note": "",
     "effects": [],
-    "uncertain": []
+    "uncertain": [],
+    "unresolved": [
+      "L233-L241: com VIT ou FOR 6 ou mais, recebe Magnetismo: força um inimigo a usar a Ação de Ataque contra o usuário; regra de alvo e de alcance não tipada."
+    ],
+    "source": "Respiração do Metal.md:L233;L235;L237;L239;L241",
+    "resources": [],
+    "states": [
+      {
+        "name": "Magnetismo",
+        "effects": []
+      }
+    ],
+    "limits": {
+      "perTurn": null,
+      "perCombat": null,
+      "perRound": null,
+      "cooldown": null
+    }
   },
   "folder": "5bb42fa33e8d08a4",
-  "sort": 130,
+  "sort": 120,
   "flags": {},
   "effects": [],
   "_stats": {}

@@ -1,0 +1,38 @@
+{
+  "_id": "37f502b0fc43fdbe",
+  "_key": "!items!37f502b0fc43fdbe",
+  "name": "Passiva Especial - Lucidez Estelar",
+  "type": "breathing-passive",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "breathing": "estrelas",
+    "order": 1,
+    "name": "Passiva Especial - Lucidez Estelar",
+    "nameJp": "",
+    "sheet": "Respiração das Estrelas.md:15",
+    "kind": "passiva",
+    "note": "Seiza 「星座」 O praticante acumula Constelações ao controlar a distância e acertar ataques de posições vantajosas. Máximo: 7 Constelações. Recebe 1 Constelação quando acerta um inimigo a pelo menos 6m, acerta um inimigo que desconhece sua posição ou completa uma rodada inteira fora do alcance corpo a corpo dos adversários. Limite: 2 Constelações por rodada. Um mesmo ataque concede apenas 1 Constelação pelos gatilhos normais. 2 Constelações - Aumenta em 1,5m o alcance de suas Formas. 4 Constelações - O aumento total passa para 3m e desbloqueia Curvatura Estelar. 6 Constelações - O aumento total passa para 4,5m. 7 Constelações - Permite ativar a Supernova. Curvatura Estelar: Com pelo menos 4 Constelações, poderá consumir 1 para ignorar penalidades de cobertura parcial em um ataque da Respiração. O ataque também poderá contornar um obstáculo se existir trajetória desobstruída até o alvo. O alcance adicional não aumenta os raios das áreas de efeito. As Constelações desaparecem ao final do combate ou quando o praticante fica Inconsciente.",
+    "effects": [
+      {
+        "name": "Rastros de Luz",
+        "note": "Uma vez por turno, ao executar uma Forma ofensiva, poderá deixar uma trajetória luminosa de até 1,5m. Inimigos que atravessarem o rastro antes do início do próximo turno do praticante recebem 1d4 de Dano Cortante, uma vez por turno. Criar o rastro diretamente sob um inimigo não causa dano imediato. Os Rastros não geram Constelações."
+      }
+    ],
+    "uncertain": [],
+    "resources": [],
+    "states": [],
+    "limits": {
+      "perTurn": null,
+      "perCombat": null,
+      "perRound": null,
+      "cooldown": null
+    },
+    "unresolved": [],
+    "source": "Respiração das Estrelas.md"
+  },
+  "folder": "ed06aa77dd53468d",
+  "sort": 100,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

@@ -1,0 +1,434 @@
+{
+  "_id": "3df36acd533e254c",
+  "_key": "!items!3df36acd533e254c",
+  "name": "4ª Forma - Coração de Gelo - Intensificação - Onda Térmica",
+  "type": "form",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "breathing": "neve",
+    "catalogId": "",
+    "itemKey": "neve.4.2",
+    "groupKey": "neve.4",
+    "variantLabel": "Intensificação - Onda Térmica",
+    "order": 4,
+    "name": "4ª Forma - Coração de Gelo - Intensificação - Onda Térmica",
+    "nameJp": "Shi no Kata - Aisu Hāto",
+    "sheet": "Respiração da Neve.md:L154-L162",
+    "maneuver": {
+      "label": "Especial",
+      "mode": "one",
+      "keys": [
+        "especial"
+      ]
+    },
+    "requiredBreathingLevel": 3,
+    "levelsShared": false,
+    "note": "",
+    "levels": [
+      {
+        "level": 1,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "intencional",
+        "mechanic": null,
+        "cost": {
+          "pdr": null,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [],
+        "source": "",
+        "note": "Sem linha na ficha para este nível."
+      },
+      {
+        "level": 2,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "intencional",
+        "mechanic": null,
+        "cost": {
+          "pdr": null,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [],
+        "source": "",
+        "note": "Sem linha na ficha para este nível."
+      },
+      {
+        "level": 3,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "ataque-teste-alvo",
+        "cost": {
+          "pdr": null,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [
+            {
+              "kind": "exaustao",
+              "amount": 1,
+              "when": "uso",
+              "resource": "",
+              "all": false,
+              "max": null
+            }
+          ],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [
+          {
+            "dice": "2d8",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "indefinido",
+            "scope": "self",
+            "when": "fim-do-estado",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": 3,
+            "maxOnCrit": false
+          },
+          {
+            "dice": "3d8",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "indefinido",
+            "scope": "self",
+            "when": "fim-do-estado",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": 4,
+            "maxOnCrit": false
+          }
+        ],
+        "test": {
+          "attr": "VIT",
+          "cd": {
+            "base": 8,
+            "attrs": [
+              "CAR"
+            ],
+            "levelHalf": false,
+            "fromRoll": "",
+            "perDamage": null
+          },
+          "onSuccess": "nada",
+          "onFail": "nada",
+          "once": "por-ativacao",
+          "who": "alvo"
+        },
+        "apply": [],
+        "buff": [],
+        "resource": [
+          {
+            "name": "Congelar",
+            "target": "inimigo",
+            "gain": 2,
+            "spend": 0,
+            "cap": null,
+            "when": "falha-no-teste",
+            "per": null,
+            "condition": "falha no teste de VIT",
+            "mode": "",
+            "dice": "",
+            "attrs": [],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          },
+          {
+            "name": "Congelar",
+            "target": "inimigo",
+            "gain": 1,
+            "spend": 0,
+            "cap": null,
+            "when": "sucesso-no-teste",
+            "per": null,
+            "condition": "sucesso no teste de VIT",
+            "mode": "",
+            "dice": "",
+            "attrs": [],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": {
+          "shape": "circulo",
+          "radius": 5,
+          "length": null,
+          "maxTargets": 3,
+          "includesAllies": false,
+          "turns": null
+        },
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [],
+        "source": "Respiração da Neve.md:L158; Respiração da Neve.md:L154; Respiração da Neve.md:L156; Respiração da Neve.md:L162; Respiração da Neve.md:L136; Respiração da Neve.md:L140; Respiração da Neve.md:L146; Respiração da Neve.md:L148",
+        "note": "Nível 3 - Até 3 inimigos a 5 metros devem realizar um teste de VIT contra CD 8 + CAR do usuário. Em caso de falha, recebem 2 Congelar; em caso de sucesso, recebem 1 Congelar."
+      },
+      {
+        "level": 4,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "ataque-teste-alvo",
+        "cost": {
+          "pdr": null,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [
+            {
+              "kind": "exaustao",
+              "amount": 1,
+              "when": "uso",
+              "resource": "",
+              "all": false,
+              "max": null
+            }
+          ],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [
+          {
+            "dice": "2d8",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "indefinido",
+            "scope": "self",
+            "when": "fim-do-estado",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": 3,
+            "maxOnCrit": false
+          },
+          {
+            "dice": "3d8",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "indefinido",
+            "scope": "self",
+            "when": "fim-do-estado",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": 4,
+            "maxOnCrit": false
+          }
+        ],
+        "test": {
+          "attr": "VIT",
+          "cd": {
+            "base": 8,
+            "attrs": [
+              "CAR"
+            ],
+            "levelHalf": false,
+            "fromRoll": "",
+            "perDamage": null
+          },
+          "onSuccess": "nada",
+          "onFail": "nada",
+          "once": "por-ativacao",
+          "who": "alvo"
+        },
+        "apply": [],
+        "buff": [],
+        "resource": [
+          {
+            "name": "Congelar",
+            "target": "inimigo",
+            "gain": 2,
+            "spend": 0,
+            "cap": null,
+            "when": "falha-no-teste",
+            "per": null,
+            "condition": "falha no teste de VIT",
+            "mode": "",
+            "dice": "",
+            "attrs": [],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          },
+          {
+            "name": "Congelar",
+            "target": "inimigo",
+            "gain": 1,
+            "spend": 0,
+            "cap": null,
+            "when": "sucesso-no-teste",
+            "per": null,
+            "condition": "sucesso no teste de VIT",
+            "mode": "",
+            "dice": "",
+            "attrs": [],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": {
+          "shape": "circulo",
+          "radius": 5,
+          "length": null,
+          "maxTargets": 4,
+          "includesAllies": false,
+          "turns": null
+        },
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [],
+        "source": "Respiração da Neve.md:L160; Respiração da Neve.md:L154; Respiração da Neve.md:L156; Respiração da Neve.md:L162; Respiração da Neve.md:L136; Respiração da Neve.md:L140; Respiração da Neve.md:L146; Respiração da Neve.md:L148",
+        "note": "Nível 4 - Efeito anterior, porém a onda térmica pode atingir até 4 inimigos a 5 metros."
+      }
+    ],
+    "variants": [],
+    "effects": [],
+    "uncertain": [
+      "L162: sem PDR próprio na intensificação; o Estado não exige PDR adicional além do custo da Forma (L152)."
+    ],
+    "unresolved": [
+      "L158: a onda térmica acontece somente no momento da ativação; o contrato não tem gatilho de ativação único."
+    ],
+    "source": "Respiração da Neve.md"
+  },
+  "folder": "d51ddbce958499b7",
+  "sort": 40,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

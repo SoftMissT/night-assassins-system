@@ -7,10 +7,13 @@
   "system": {
     "breathing": "nevasca",
     "catalogId": "",
+    "itemKey": "nevasca.1",
+    "groupKey": "",
+    "variantLabel": "",
     "order": 1,
-    "name": "Corte de Vendaval Gelado",
-    "nameJp": "",
-    "sheet": "Respiração da Nevasca.md:135",
+    "name": "1ª Forma - Corte de Vendaval Gelado",
+    "nameJp": "Ichi no Kata - Hyōfu Giri",
+    "sheet": "Respiração da Nevasca.md:L133-L155",
     "maneuver": {
       "label": "Ataque",
       "mode": "one",
@@ -20,68 +23,426 @@
     },
     "requiredBreathingLevel": 1,
     "levelsShared": false,
-    "note": "Ichi no Kata - Hyōfu Giri 「一の型・氷風斬り」 Tipo de Manobra: Ataque O praticante avança rapidamente e executa um corte horizontal, liberando uma cortina de névoa congelante. Patinação Ofensiva: Caso tenha percorrido pelo menos 3m antes do ataque, recebe +2 na rolagem de Acerto. Nevoeiro: Caso acerte, aplica Cegueira Parcial durante 1 turno. O inimigo afetado recebe -2 em Acerto e Defesa, além de Desvantagem nos testes de SAB relacionados à percepção visual.",
+    "note": "",
     "levels": [
       {
         "level": 1,
+        "remove": [],
+        "immunity": [],
+        "push": null,
         "gap": "",
-        "pdr": 2,
-        "mechanic": "texto",
-        "damage": "",
-        "damageTypes": [],
-        "test": "",
-        "apply": "",
-        "buff": "",
-        "resource": "",
-        "limits": "",
+        "mechanic": "ataque",
+        "cost": {
+          "pdr": 2,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "acerto",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [
+          {
+            "dice": "3d6",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Congelante",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": null,
+        "apply": [
+          {
+            "status": "cegueira_parcial",
+            "dice": "",
+            "flat": 0,
+            "amountAttrs": [],
+            "perTurn": false,
+            "duration": {
+              "turns": 1,
+              "until": ""
+            },
+            "stacking": "nenhum",
+            "condition": "acerto",
+            "once": false,
+            "test": null,
+            "recover": ""
+          }
+        ],
+        "buff": [
+          {
+            "target": "self",
+            "stat": "acerto",
+            "value": 2,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "ataque",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "Patinação Ofensiva (L151): se percorreu pelo menos 3 m antes do ataque",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "L155: Cegueira Parcial: -2 em Acerto e Defesa e Desvantagem em SAB visual (efeitos do status; não conferidos aqui)."
+        ],
+        "source": "Respiração da Nevasca.md:L143; Respiração da Nevasca.md:L141; Respiração da Nevasca.md:L151; Respiração da Nevasca.md:L153; Respiração da Nevasca.md:L155",
         "note": "Nível 1 - Causa 3d6 de Dano Congelante. 2 PDR."
       },
       {
         "level": 2,
+        "remove": [],
+        "immunity": [],
+        "push": null,
         "gap": "",
-        "pdr": 3,
-        "mechanic": "texto",
-        "damage": "",
-        "damageTypes": [],
-        "test": "",
-        "apply": "",
-        "buff": "",
-        "resource": "",
-        "limits": "",
+        "mechanic": "ataque",
+        "cost": {
+          "pdr": 3,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "acerto",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [
+          {
+            "dice": "4d6",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Congelante",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": null,
+        "apply": [
+          {
+            "status": "cegueira_parcial",
+            "dice": "",
+            "flat": 0,
+            "amountAttrs": [],
+            "perTurn": false,
+            "duration": {
+              "turns": 1,
+              "until": ""
+            },
+            "stacking": "nenhum",
+            "condition": "acerto",
+            "once": false,
+            "test": null,
+            "recover": ""
+          }
+        ],
+        "buff": [
+          {
+            "target": "self",
+            "stat": "acerto",
+            "value": 2,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "ataque",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "Patinação Ofensiva (L151): se percorreu pelo menos 3 m antes do ataque",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "L155: Cegueira Parcial: -2 em Acerto e Defesa e Desvantagem em SAB visual (efeitos do status; não conferidos aqui)."
+        ],
+        "source": "Respiração da Nevasca.md:L145; Respiração da Nevasca.md:L141; Respiração da Nevasca.md:L151; Respiração da Nevasca.md:L153; Respiração da Nevasca.md:L155",
         "note": "Nível 2 - O dano aumenta para 4d6. 3 PDR."
       },
       {
         "level": 3,
+        "remove": [],
+        "immunity": [],
+        "push": null,
         "gap": "",
-        "pdr": 4,
-        "mechanic": "texto",
-        "damage": "",
-        "damageTypes": [],
-        "test": "",
-        "apply": "",
-        "buff": "",
-        "resource": "",
-        "limits": "",
+        "mechanic": "ataque",
+        "cost": {
+          "pdr": 4,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "acerto",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [
+          {
+            "dice": "5d6",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Congelante",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": null,
+        "apply": [
+          {
+            "status": "cegueira_parcial",
+            "dice": "",
+            "flat": 0,
+            "amountAttrs": [],
+            "perTurn": false,
+            "duration": {
+              "turns": 1,
+              "until": ""
+            },
+            "stacking": "nenhum",
+            "condition": "acerto",
+            "once": false,
+            "test": null,
+            "recover": ""
+          }
+        ],
+        "buff": [
+          {
+            "target": "self",
+            "stat": "acerto",
+            "value": 2,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "ataque",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "Patinação Ofensiva (L151): se percorreu pelo menos 3 m antes do ataque",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "L155: Cegueira Parcial: -2 em Acerto e Defesa e Desvantagem em SAB visual (efeitos do status; não conferidos aqui)."
+        ],
+        "source": "Respiração da Nevasca.md:L147; Respiração da Nevasca.md:L141; Respiração da Nevasca.md:L151; Respiração da Nevasca.md:L153; Respiração da Nevasca.md:L155",
         "note": "Nível 3 - O dano aumenta para 5d6. 4 PDR."
       },
       {
         "level": 4,
+        "remove": [],
+        "immunity": [],
+        "push": null,
         "gap": "",
-        "pdr": 5,
-        "mechanic": "texto",
-        "damage": "",
-        "damageTypes": [],
-        "test": "",
-        "apply": "",
-        "buff": "",
-        "resource": "",
-        "limits": "",
+        "mechanic": "ataque",
+        "cost": {
+          "pdr": 5,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "acerto",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [
+          {
+            "dice": "6d6",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Congelante",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": null,
+        "apply": [
+          {
+            "status": "cegueira_parcial",
+            "dice": "",
+            "flat": 0,
+            "amountAttrs": [],
+            "perTurn": false,
+            "duration": {
+              "turns": 1,
+              "until": ""
+            },
+            "stacking": "nenhum",
+            "condition": "acerto",
+            "once": false,
+            "test": null,
+            "recover": ""
+          }
+        ],
+        "buff": [
+          {
+            "target": "self",
+            "stat": "acerto",
+            "value": 2,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "ataque",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "Patinação Ofensiva (L151): se percorreu pelo menos 3 m antes do ataque",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "L155: Cegueira Parcial: -2 em Acerto e Defesa e Desvantagem em SAB visual (efeitos do status; não conferidos aqui)."
+        ],
+        "source": "Respiração da Nevasca.md:L149; Respiração da Nevasca.md:L141; Respiração da Nevasca.md:L151; Respiração da Nevasca.md:L153; Respiração da Nevasca.md:L155",
         "note": "Nível 4 - O dano aumenta para 6d6. 5 PDR."
       }
     ],
     "variants": [],
     "effects": [],
-    "uncertain": []
+    "uncertain": [],
+    "unresolved": [],
+    "source": "Respiração da Nevasca.md"
   },
   "folder": "9f299ee1578d89dc",
   "sort": 0,

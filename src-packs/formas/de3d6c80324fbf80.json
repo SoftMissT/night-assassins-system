@@ -1,0 +1,245 @@
+{
+  "_id": "de3d6c80324fbf80",
+  "_key": "!items!de3d6c80324fbf80",
+  "name": "3º Estilo - Paralelos e Inevitáveis",
+  "type": "form",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "breathing": "cerejeira",
+    "catalogId": "cerejeira_03",
+    "itemKey": "cerejeira.3",
+    "groupKey": "",
+    "variantLabel": "",
+    "order": 3,
+    "name": "Paralelos e Inevitáveis",
+    "nameJp": "",
+    "sheet": "Respiração da Cerejeira.md:78",
+    "maneuver": {
+      "label": "Única",
+      "mode": "one",
+      "keys": [
+        "única"
+      ]
+    },
+    "requiredBreathingLevel": 1,
+    "levelsShared": false,
+    "note": "San no Kata - Rui-ji ni Tsuzuken-sei Tipo de Manobra: Única O praticante estabelece um vínculo com um aliado a até 5m de distância, conectando seus pulsos por uma linha de espinhos de cerejeira. Inimigos que tocarem ou atravessarem a linha recebem dano automaticamente, sem necessidade de rolagem de Acerto. O vínculo será rompido caso a distância entre os personagens ultrapasse o alcance máximo da técnica.",
+    "levels": [
+      {
+        "level": 1,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração da Cerejeira.md",
+        "cost": {
+          "pdr": 2,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 1 - O fio possui alcance máximo de 5m e causa 1d6 de Dano Perfurante. 2 PDR para ativar + 1 PDR por turno."
+        ],
+        "note": "Nível 1 - O fio possui alcance máximo de 5m e causa 1d6 de Dano Perfurante. 2 PDR para ativar + 1 PDR por turno."
+      },
+      {
+        "level": 2,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração da Cerejeira.md",
+        "cost": {
+          "pdr": 2,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 2 - O alcance aumenta para 6m, causando 1d6 Perfurante + 1d4 Cortante. 2 PDR para ativar + 1 PDR por turno."
+        ],
+        "note": "Nível 2 - O alcance aumenta para 6m, causando 1d6 Perfurante + 1d4 Cortante. 2 PDR para ativar + 1 PDR por turno."
+      },
+      {
+        "level": 3,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração da Cerejeira.md",
+        "cost": {
+          "pdr": 3,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 3 - O alcance aumenta para 8m, causando 2d6 Perfurante + 1d4 Cortante. 3 PDR para ativar + 1 PDR por turno."
+        ],
+        "note": "Nível 3 - O alcance aumenta para 8m, causando 2d6 Perfurante + 1d4 Cortante. 3 PDR para ativar + 1 PDR por turno."
+      },
+      {
+        "level": 4,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração da Cerejeira.md",
+        "cost": {
+          "pdr": 3,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 4 - O alcance aumenta para 10m, causando 2d6 Perfurante + 2d4 Cortante. 3 PDR para ativar + 1 PDR por turno."
+        ],
+        "note": "Nível 4 - O alcance aumenta para 10m, causando 2d6 Perfurante + 2d4 Cortante. 3 PDR para ativar + 1 PDR por turno."
+      }
+    ],
+    "variants": [],
+    "effects": [
+      {
+        "name": "Sinergia com o Aliado Vinculado",
+        "note": "Sempre que o fio atingir um inimigo, o aliado vinculado poderá receber um benefício correspondente à sua Respiração: Água - Reduz em 1 turno a recarga do 8º Estilo, Força da Cascata, caso esteja em recarga. Flores - Poderá fazer eclodir uma semente previamente plantada no inimigo atingido, sem gastar PDR. Insetos - A próxima utilização de Dança da Libélula: Olho Hexagonal recebe +1 no Acerto de cada uma de suas seis rolagens. O bônus aumenta para +2 se o vínculo estiver no Nível 3 ou 4. Madeira - Recupera 1 PDR por inimigo atingido pelo fio. Grama - Recebe +1 na próxima rolagem de Acerto por inimigo atingido pelo fio, acumulando até o Nível de Respiração utilizado pelo praticante da Cerejeira."
+      }
+    ],
+    "uncertain": [],
+    "unresolved": [],
+    "source": "Respiração da Cerejeira.md"
+  },
+  "folder": "b16fd89fdfbfdfe5",
+  "sort": 20,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

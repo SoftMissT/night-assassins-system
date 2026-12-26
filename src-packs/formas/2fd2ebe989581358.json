@@ -1,16 +1,19 @@
 {
   "_id": "2fd2ebe989581358",
   "_key": "!items!2fd2ebe989581358",
-  "name": "4º PACTO DRENAGEM",
+  "name": "4ª Forma - Drenagem",
   "type": "form",
   "img": "icons/svg/item-bag.svg",
   "system": {
     "breathing": "sangue",
     "catalogId": "sangue_04",
+    "itemKey": "sangue.4",
+    "groupKey": "",
+    "variantLabel": "",
     "order": 4,
-    "name": "PACTO DRENAGEM",
-    "nameJp": "",
-    "sheet": "Respiração do Sangue.md:218",
+    "name": "4ª Forma - Drenagem",
+    "nameJp": "Dai Shi Kyotei Haisui",
+    "sheet": "Respiração do Sangue.md:L218-L240",
     "maneuver": {
       "label": "Especial",
       "mode": "one",
@@ -20,71 +23,295 @@
     },
     "requiredBreathingLevel": 1,
     "levelsShared": true,
-    "note": "Dai Shi Kyotei Haisui Tipo de Manobra: Especial Custo fixo de ativação: 3 PDR. O usuário cria um elo vermelho entre sua Nichirin e a ferida de um inimigo. A cada golpe, parte da vitalidade efetivamente drenada fortalece a arma e retorna à circulação do praticante, ou é conduzida a um aliado próximo. Após ativar, o primeiro acerto válido do turno acrescenta um acúmulo, até o máximo de três. O bônus de dano correspondente é aplicado ao mesmo acerto, respeitando uma aplicação por ação. Acertos adicionais na mesma rodada não criam novos acúmulos. Se terminar seu turno sem acertar um ataque válido, perde todos os acúmulos e o efeito se encerra. 1 acúmulo - Bônus de dano por acerto válido: VIT do inimigo. 2 acúmulos - Bônus de dano por acerto válido: VIT do inimigo + 2. 3 acúmulos - Bônus de dano por acerto válido: VIT do inimigo + 4. Drenagem de vida: uma vez por turno, quando esse bônus causar dano efetivo a um inimigo com sangue manipulável, recupere PDV igual à metade do bônus de dano efetivamente causado, arredondada para baixo, até um máximo de VIT do usuário + nível de Respiração por turno. A partir do nível 2, o praticante pode entregar a recuperação a um aliado a até 3 m, em vez de curar a si mesmo. Não divide a mesma recuperação entre vários alvos. Amplificação opcional: pague 2 PDV ao ativar para acrescentar +1d4 à próxima recuperação transferida a um aliado durante essa ativação. O bônus não restaura os PDV sacrificados pelo usuário. Importante: o dano direto de Drenagem não gera Gotas de Vida. Apenas perdas de PDV efetivamente provocadas por Sangramento ou Hemorragia dos Pactos alimentam a Maré Crescente. Não é possível drenar objetos, cadáveres ou seres sem sangue manipulável.",
+    "note": "",
     "levels": [
       {
         "level": 1,
+        "remove": [],
+        "immunity": [],
+        "push": null,
         "gap": "",
-        "pdr": 3,
-        "mechanic": "texto",
-        "damage": "",
-        "damageTypes": [],
-        "test": "",
-        "apply": "",
-        "buff": "",
-        "resource": "",
-        "limits": "",
-        "note": ""
+        "mechanic": "recurso",
+        "cost": {
+          "pdr": 3,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [
+          {
+            "name": "Acúmulos de Drenagem",
+            "target": "self",
+            "gain": 1,
+            "spend": 0,
+            "cap": 3,
+            "when": "acerto",
+            "per": null,
+            "condition": "primeiro acerto válido do turno; máximo 3; uma aplicação por ação (L226)",
+            "mode": "",
+            "dice": "",
+            "attrs": [],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "L228-L232: bônus de dano pelo VIT do inimigo (+0, +2, +4 conforme os acúmulos): o bônus depende de atributo do alvo, não tipado.",
+          "L234: recupera PDV igual à metade do bônus causado, limitado a VIT do usuário + nível de Respiração por turno: recuperação de drenagem não tipada.",
+          "L236-L238: entrega a recuperação a um aliado a até 3 m a partir do nível 2; amplificação com 2 PDV para +1d4 na recuperação transferida: não tipadas."
+        ],
+        "source": "Respiração do Sangue.md:L222; Respiração do Sangue.md:L226; Respiração do Sangue.md:L228; Respiração do Sangue.md:L230; Respiração do Sangue.md:L232; Respiração do Sangue.md:L234; Respiração do Sangue.md:L236; Respiração do Sangue.md:L240",
+        "note": "Custo fixo de ativação: 3 PDR."
       },
       {
         "level": 2,
+        "remove": [],
+        "immunity": [],
+        "push": null,
         "gap": "",
-        "pdr": 3,
-        "mechanic": "texto",
-        "damage": "",
-        "damageTypes": [],
-        "test": "",
-        "apply": "",
-        "buff": "",
-        "resource": "",
-        "limits": "",
-        "note": ""
+        "mechanic": "recurso",
+        "cost": {
+          "pdr": 3,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [
+          {
+            "name": "Acúmulos de Drenagem",
+            "target": "self",
+            "gain": 1,
+            "spend": 0,
+            "cap": 3,
+            "when": "acerto",
+            "per": null,
+            "condition": "primeiro acerto válido do turno; máximo 3; uma aplicação por ação (L226)",
+            "mode": "",
+            "dice": "",
+            "attrs": [],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "L228-L232: bônus de dano pelo VIT do inimigo (+0, +2, +4 conforme os acúmulos): o bônus depende de atributo do alvo, não tipado.",
+          "L234: recupera PDV igual à metade do bônus causado, limitado a VIT do usuário + nível de Respiração por turno: recuperação de drenagem não tipada.",
+          "L236-L238: entrega a recuperação a um aliado a até 3 m a partir do nível 2; amplificação com 2 PDV para +1d4 na recuperação transferida: não tipadas."
+        ],
+        "source": "Respiração do Sangue.md:L222; Respiração do Sangue.md:L226; Respiração do Sangue.md:L228; Respiração do Sangue.md:L230; Respiração do Sangue.md:L232; Respiração do Sangue.md:L234; Respiração do Sangue.md:L236; Respiração do Sangue.md:L240",
+        "note": "Custo fixo de ativação: 3 PDR."
       },
       {
         "level": 3,
+        "remove": [],
+        "immunity": [],
+        "push": null,
         "gap": "",
-        "pdr": 3,
-        "mechanic": "texto",
-        "damage": "",
-        "damageTypes": [],
-        "test": "",
-        "apply": "",
-        "buff": "",
-        "resource": "",
-        "limits": "",
-        "note": ""
+        "mechanic": "recurso",
+        "cost": {
+          "pdr": 3,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [
+          {
+            "name": "Acúmulos de Drenagem",
+            "target": "self",
+            "gain": 1,
+            "spend": 0,
+            "cap": 3,
+            "when": "acerto",
+            "per": null,
+            "condition": "primeiro acerto válido do turno; máximo 3; uma aplicação por ação (L226)",
+            "mode": "",
+            "dice": "",
+            "attrs": [],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "L228-L232: bônus de dano pelo VIT do inimigo (+0, +2, +4 conforme os acúmulos): o bônus depende de atributo do alvo, não tipado.",
+          "L234: recupera PDV igual à metade do bônus causado, limitado a VIT do usuário + nível de Respiração por turno: recuperação de drenagem não tipada.",
+          "L236-L238: entrega a recuperação a um aliado a até 3 m a partir do nível 2; amplificação com 2 PDV para +1d4 na recuperação transferida: não tipadas."
+        ],
+        "source": "Respiração do Sangue.md:L222; Respiração do Sangue.md:L226; Respiração do Sangue.md:L228; Respiração do Sangue.md:L230; Respiração do Sangue.md:L232; Respiração do Sangue.md:L234; Respiração do Sangue.md:L236; Respiração do Sangue.md:L240",
+        "note": "Custo fixo de ativação: 3 PDR."
       },
       {
         "level": 4,
+        "remove": [],
+        "immunity": [],
+        "push": null,
         "gap": "",
-        "pdr": 3,
-        "mechanic": "texto",
-        "damage": "",
-        "damageTypes": [],
-        "test": "",
-        "apply": "",
-        "buff": "",
-        "resource": "",
-        "limits": "",
-        "note": ""
+        "mechanic": "recurso",
+        "cost": {
+          "pdr": 3,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [
+          {
+            "name": "Acúmulos de Drenagem",
+            "target": "self",
+            "gain": 1,
+            "spend": 0,
+            "cap": 3,
+            "when": "acerto",
+            "per": null,
+            "condition": "primeiro acerto válido do turno; máximo 3; uma aplicação por ação (L226)",
+            "mode": "",
+            "dice": "",
+            "attrs": [],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "L228-L232: bônus de dano pelo VIT do inimigo (+0, +2, +4 conforme os acúmulos): o bônus depende de atributo do alvo, não tipado.",
+          "L234: recupera PDV igual à metade do bônus causado, limitado a VIT do usuário + nível de Respiração por turno: recuperação de drenagem não tipada.",
+          "L236-L238: entrega a recuperação a um aliado a até 3 m a partir do nível 2; amplificação com 2 PDV para +1d4 na recuperação transferida: não tipadas."
+        ],
+        "source": "Respiração do Sangue.md:L222; Respiração do Sangue.md:L226; Respiração do Sangue.md:L228; Respiração do Sangue.md:L230; Respiração do Sangue.md:L232; Respiração do Sangue.md:L234; Respiração do Sangue.md:L236; Respiração do Sangue.md:L240",
+        "note": "Custo fixo de ativação: 3 PDR."
       }
     ],
     "variants": [],
     "effects": [],
-    "uncertain": []
+    "uncertain": [
+      "A ficha não escreve níveis para o 4º Pacto: o custo fixo (3 PDR, L222) e o efeito valem para os quatro níveis do contrato; a entrega a aliado começa no nível 2 (L236), não tipada."
+    ],
+    "unresolved": [],
+    "source": "Respiração do Sangue.md"
   },
   "folder": "cb728f733de015f5",
-  "sort": 30,
+  "sort": 40,
   "flags": {},
   "effects": [],
   "_stats": {}

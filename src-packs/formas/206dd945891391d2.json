@@ -1,0 +1,237 @@
+{
+  "_id": "206dd945891391d2",
+  "_key": "!items!206dd945891391d2",
+  "name": "16ª Forma - Arco da Lua, Meia-Lua",
+  "type": "form",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "breathing": "lua",
+    "catalogId": "lua_16",
+    "itemKey": "lua.16",
+    "groupKey": "",
+    "variantLabel": "",
+    "order": 16,
+    "name": "Arco da Lua, Meia-Lua",
+    "nameJp": "",
+    "sheet": "Respiração da Lua.md:512",
+    "maneuver": {
+      "label": "Especial + Ataque",
+      "mode": "and",
+      "keys": [
+        "especial",
+        "ataque"
+      ]
+    },
+    "requiredBreathingLevel": 3,
+    "levelsShared": false,
+    "note": "Jū Roku no Kata - Gekkō, Katawarezuki Tipo de Manobra: Especial + Ataque Requisitos: Nível 3 de Respiração ou superior e mínimo de 5 em FDV. O praticante libera seis ondas de lâminas crescentes que descem violentamente sobre o campo de batalha, atingindo aliados e inimigos presentes na área. A técnica alcança todos os personagens em um raio de 9m. Realize seis rolagens de Acerto, comparando cada uma com a Defesa dos alvos afetados. Limite de Exaustão: Um mesmo alvo poderá receber no máximo 2 Pontos de Exaustão por utilização desta técnica. Quebra de Arma: Caso um inimigo armado tente bloquear as seis ondas e falhe em todos os Bloqueios, sua arma será destruída. Personagens desarmados deverão seguir as restrições normais do sistema para realizar Bloqueios contra ataques armados. Os ataques são resolvidos individualmente. Cada onda poderá acertar um personagem apenas uma vez. A técnica consome uma Ação Especial e uma Ação de Ataque.",
+    "levels": [
+      {
+        "level": 1,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "intencional",
+        "mechanic": null,
+        "cost": {
+          "pdr": null,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [],
+        "source": "Respiração da Lua.md",
+        "note": "Nível 1 - Não é possível utilizar esta técnica."
+      },
+      {
+        "level": 2,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "intencional",
+        "mechanic": null,
+        "cost": {
+          "pdr": null,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [],
+        "source": "Respiração da Lua.md",
+        "note": "Nível 2 - Não é possível utilizar esta técnica."
+      },
+      {
+        "level": 3,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração da Lua.md",
+        "cost": {
+          "pdr": 6,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 3 - Executa seis ondas com +3 no Acerto. Cada Defesa malsucedida por Esquiva resulta em 2d8 de Dano Perfurante. Cada Defesa malsucedida por Bloqueio resulta em 1d6 de Dano Perfurante e 1 Ponto de Exaustão. 6 PDR."
+        ],
+        "note": "Nível 3 - Executa seis ondas com +3 no Acerto. Cada Defesa malsucedida por Esquiva resulta em 2d8 de Dano Perfurante. Cada Defesa malsucedida por Bloqueio resulta em 1d6 de Dano Perfurante e 1 Ponto de Exaustão. 6 PDR."
+      },
+      {
+        "level": 4,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração da Lua.md",
+        "cost": {
+          "pdr": 8,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 4 - Igual ao nível anterior, porém o bônus de Acerto aumenta para +5. 8 PDR."
+        ],
+        "note": "Nível 4 - Igual ao nível anterior, porém o bônus de Acerto aumenta para +5. 8 PDR."
+      }
+    ],
+    "variants": [],
+    "effects": [],
+    "uncertain": [],
+    "unresolved": [],
+    "source": "Respiração da Lua.md"
+  },
+  "folder": "48fba345606960c8",
+  "sort": 150,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

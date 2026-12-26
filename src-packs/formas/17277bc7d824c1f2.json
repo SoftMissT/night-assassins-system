@@ -1,0 +1,245 @@
+{
+  "_id": "17277bc7d824c1f2",
+  "_key": "!items!17277bc7d824c1f2",
+  "name": "3ª Forma - Bomba de Gás",
+  "type": "form",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "breathing": "veneno",
+    "catalogId": "veneno_04",
+    "itemKey": "veneno.3",
+    "groupKey": "",
+    "variantLabel": "",
+    "order": 3,
+    "name": "Bomba de Gás",
+    "nameJp": "",
+    "sheet": "Respiração do Veneno.md:199",
+    "maneuver": {
+      "label": "Ataque",
+      "mode": "one",
+      "keys": [
+        "ataque"
+      ]
+    },
+    "requiredBreathingLevel": 1,
+    "levelsShared": false,
+    "note": "San no Kata - Gasuponpu Tipo de Manobra: Ataque O praticante desfere um golpe que libera uma explosão química ou dispara uma munição que detona em gás venenoso. Pode ser executada do solo. Faz uma rolagem normal de Acerto com +2 de bônus contra um inimigo no alcance da arma. Ao acertar, aplica 2 Doses no total e cria uma nuvem tóxica com 1,5m de raio no ponto atingido. A nuvem dura até o início do próximo turno do praticante, obscurece a visão através de sua área e causa 1d6 de Envenenamento, ou 2d6 no Nível 4, quando uma criatura entra ou inicia seu turno nela, no máximo uma vez por rodada. Não aplica Doses por esse dano. Inimigos e aliados podem sofrer o efeito; o praticante é protegido pela Imunidade Alta.",
+    "levels": [
+      {
+        "level": 1,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração do Veneno.md",
+        "cost": {
+          "pdr": 2,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 1 - Causa 4d8 + DEX de Dano de Concussão. 2 PDR."
+        ],
+        "note": "Nível 1 - Causa 4d8 + DEX de Dano de Concussão. 2 PDR."
+      },
+      {
+        "level": 2,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração do Veneno.md",
+        "cost": {
+          "pdr": 3,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 2 - Causa 5d8 + DEX de Dano de Concussão. 3 PDR."
+        ],
+        "note": "Nível 2 - Causa 5d8 + DEX de Dano de Concussão. 3 PDR."
+      },
+      {
+        "level": 3,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração do Veneno.md",
+        "cost": {
+          "pdr": 4,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 3 - Causa 6d10 + DEX de Dano de Concussão. 4 PDR."
+        ],
+        "note": "Nível 3 - Causa 6d10 + DEX de Dano de Concussão. 4 PDR."
+      },
+      {
+        "level": 4,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração do Veneno.md",
+        "cost": {
+          "pdr": 5,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 4 - Causa 8d10 + DEX de Dano de Concussão. 5 PDR."
+        ],
+        "note": "Nível 4 - Causa 8d10 + DEX de Dano de Concussão. 5 PDR."
+      }
+    ],
+    "variants": [],
+    "effects": [
+      {
+        "name": "Crítico Especial",
+        "note": "Ao obter 18, 19 ou 20 natural, desde que acerte, o dano do golpe é dobrado normalmente e role 1d4: 1 - O alvo perde metade do deslocamento em seu próximo turno. 2 - O alvo recebe Cegueira Parcial até o fim do próximo turno. 3 - O alvo não pode recuperar PDV até o início do próximo turno. 4 - O alvo testa VIT (C.D. 10 + CAR do usuário). Se falhar, fica Paralisado até o início do próximo turno. Um aliado das Respirações [[Respiração das Flores]], [[Respiração dos Insetos]] ou [[Respiração da Serpente]] pode realizar um teste de Furtividade com Vantagem contra um alvo acertado pela Forma."
+      }
+    ],
+    "uncertain": [],
+    "unresolved": [],
+    "source": "Respiração do Veneno.md"
+  },
+  "folder": "cd7175f098105ef6",
+  "sort": 20,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

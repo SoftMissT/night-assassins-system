@@ -1,0 +1,240 @@
+{
+  "_id": "0d76381d36d7f9a9",
+  "_key": "!items!0d76381d36d7f9a9",
+  "name": "1ª Forma - Névoa de Tinta Oculta",
+  "type": "form",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "breathing": "tinta",
+    "catalogId": "",
+    "itemKey": "tinta.1",
+    "groupKey": "",
+    "variantLabel": "",
+    "order": 1,
+    "name": "Névoa de Tinta Oculta",
+    "nameJp": "",
+    "sheet": "Respiração da Tinta.md:97",
+    "maneuver": {
+      "label": "Especial",
+      "mode": "one",
+      "keys": [
+        "especial"
+      ]
+    },
+    "requiredBreathingLevel": 1,
+    "levelsShared": false,
+    "note": "Ichi no Kata - Sumigakure no Kiri Tipo de Manobra: Especial O praticante libera uma névoa de tinta negra que distorce a percepção de profundidade dos inimigos, dificultando os ataques contra seus companheiros. Duração: 2 turnos. A névoa desaparece se o praticante ficar Inconsciente ou se afastar mais de 1,5m do ponto de criação. Sinergia: Aliados com Kanji Branco recebem +2 de RD física dentro da névoa.",
+    "levels": [
+      {
+        "level": 1,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração da Tinta.md",
+        "cost": {
+          "pdr": 3,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 1 - Cria uma névoa de 4,5m de raio. Inimigos recebem Desvantagem nos ataques contra aliados protegidos. 3 PDR."
+        ],
+        "note": "Nível 1 - Cria uma névoa de 4,5m de raio. Inimigos recebem Desvantagem nos ataques contra aliados protegidos. 3 PDR."
+      },
+      {
+        "level": 2,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração da Tinta.md",
+        "cost": {
+          "pdr": 5,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 2 - A área aumenta para 6m. Ataques à distância também recebem −2 no Acerto. 5 PDR."
+        ],
+        "note": "Nível 2 - A área aumenta para 6m. Ataques à distância também recebem −2 no Acerto. 5 PDR."
+      },
+      {
+        "level": 3,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração da Tinta.md",
+        "cost": {
+          "pdr": 7,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 3 - Aliados na névoa poderão tentar entrar em Furtividade utilizando uma Ação de Movimento, mesmo sem cobertura física. 7 PDR."
+        ],
+        "note": "Nível 3 - Aliados na névoa poderão tentar entrar em Furtividade utilizando uma Ação de Movimento, mesmo sem cobertura física. 7 PDR."
+      },
+      {
+        "level": 4,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração da Tinta.md",
+        "cost": {
+          "pdr": 11,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 4 - Até três aliados protegidos poderão anular o dano do primeiro ataque físico que os atingir durante a ativação. 11 PDR."
+        ],
+        "note": "Nível 4 - Até três aliados protegidos poderão anular o dano do primeiro ataque físico que os atingir durante a ativação. 11 PDR."
+      }
+    ],
+    "variants": [],
+    "effects": [],
+    "uncertain": [],
+    "unresolved": [],
+    "source": "Respiração da Tinta.md"
+  },
+  "folder": "849df7619d38ed0e",
+  "sort": 0,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

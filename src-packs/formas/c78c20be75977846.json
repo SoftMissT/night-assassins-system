@@ -1,0 +1,313 @@
+{
+  "_id": "c78c20be75977846",
+  "_key": "!items!c78c20be75977846",
+  "name": "Passiva Especial - Acúmulo de Energia",
+  "type": "breathing-passive",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "breathing": "trovao",
+    "order": 2,
+    "name": "Passiva Especial - Acúmulo de Energia",
+    "nameJp": "Enerugī no Chikuseki",
+    "sheet": "Respiração do Trovão.md:Respiração do Trovão.md:L154-L197;L524-L546",
+    "kind": "recurso",
+    "note": "",
+    "effects": [],
+    "uncertain": [],
+    "unresolved": [],
+    "source": "Respiração do Trovão.md:L156;L158;L160;L166;L168;L170;L172;L174;L176;L179;L183;L185;L187;L189;L191;L193;L195;L197;L526",
+    "resources": [
+      {
+        "name": "Energia",
+        "unit": "ponto-energia",
+        "cap": 50,
+        "gains": [
+          {
+            "when": "acerto",
+            "amount": 1,
+            "faixa": null,
+            "per": null,
+            "damageTypes": [],
+            "condition": "Ataque Padrão bem-sucedido; não gera Energia duas vezes por passivas genéricas (L166; L179). As demais fontes estão em cada Forma (L170-L176).",
+            "bonusIfSwitch": 0
+          }
+        ],
+        "losses": [
+          {
+            "when": "combate",
+            "amount": null,
+            "condition": "zera ao término do combate (L162; L526)"
+          },
+          {
+            "when": "turno",
+            "amount": null,
+            "condition": "Overpower: ao final do turno, Energia volta a 5 (L222)"
+          }
+        ],
+        "spends": [],
+        "tiers": [
+          {
+            "at": 5,
+            "buff": [
+              {
+                "target": "self",
+                "stat": "acerto",
+                "value": 1,
+                "dice": "",
+                "attr": "",
+                "attrNeg": false,
+                "attrOpt": [],
+                "attrHalf": false,
+                "duration": "enquanto-acumulo",
+                "turns": null,
+                "turnsAttr": "",
+                "stacking": "substitui",
+                "condition": "Power Source (L187)",
+                "minBreathingLevel": null,
+                "when": ""
+              },
+              {
+                "target": "self",
+                "stat": "esquiva",
+                "value": 1,
+                "dice": "",
+                "attr": "",
+                "attrNeg": false,
+                "attrOpt": [],
+                "attrHalf": false,
+                "duration": "enquanto-acumulo",
+                "turns": null,
+                "turnsAttr": "",
+                "stacking": "substitui",
+                "condition": "Power Source (L187)",
+                "minBreathingLevel": null,
+                "when": ""
+              }
+            ],
+            "damage": [],
+            "apply": [],
+            "note": ""
+          },
+          {
+            "at": 15,
+            "buff": [
+              {
+                "target": "self",
+                "stat": "acerto",
+                "value": 1,
+                "dice": "",
+                "attr": "",
+                "attrNeg": false,
+                "attrOpt": [],
+                "attrHalf": false,
+                "duration": "enquanto-acumulo",
+                "turns": null,
+                "turnsAttr": "",
+                "stacking": "substitui",
+                "condition": "Storm Terror (L189)",
+                "minBreathingLevel": null,
+                "when": ""
+              },
+              {
+                "target": "self",
+                "stat": "esquiva",
+                "value": 2,
+                "dice": "",
+                "attr": "",
+                "attrNeg": false,
+                "attrOpt": [],
+                "attrHalf": false,
+                "duration": "enquanto-acumulo",
+                "turns": null,
+                "turnsAttr": "",
+                "stacking": "substitui",
+                "condition": "Storm Terror (L189)",
+                "minBreathingLevel": null,
+                "when": ""
+              }
+            ],
+            "damage": [],
+            "apply": [],
+            "note": ""
+          },
+          {
+            "at": 25,
+            "buff": [
+              {
+                "target": "self",
+                "stat": "acerto",
+                "value": 2,
+                "dice": "",
+                "attr": "",
+                "attrNeg": false,
+                "attrOpt": [],
+                "attrHalf": false,
+                "duration": "enquanto-acumulo",
+                "turns": null,
+                "turnsAttr": "",
+                "stacking": "substitui",
+                "condition": "Thunder Burst (L191)",
+                "minBreathingLevel": null,
+                "when": ""
+              },
+              {
+                "target": "self",
+                "stat": "esquiva",
+                "value": 2,
+                "dice": "",
+                "attr": "",
+                "attrNeg": false,
+                "attrOpt": [],
+                "attrHalf": false,
+                "duration": "enquanto-acumulo",
+                "turns": null,
+                "turnsAttr": "",
+                "stacking": "substitui",
+                "condition": "Thunder Burst (L191)",
+                "minBreathingLevel": null,
+                "when": ""
+              }
+            ],
+            "damage": [],
+            "apply": [],
+            "note": ""
+          },
+          {
+            "at": 35,
+            "buff": [
+              {
+                "target": "self",
+                "stat": "acerto",
+                "value": 2,
+                "dice": "",
+                "attr": "",
+                "attrNeg": false,
+                "attrOpt": [],
+                "attrHalf": false,
+                "duration": "enquanto-acumulo",
+                "turns": null,
+                "turnsAttr": "",
+                "stacking": "substitui",
+                "condition": "Shock Slayer (L193)",
+                "minBreathingLevel": null,
+                "when": ""
+              },
+              {
+                "target": "self",
+                "stat": "esquiva",
+                "value": 2,
+                "dice": "",
+                "attr": "",
+                "attrNeg": false,
+                "attrOpt": [],
+                "attrHalf": false,
+                "duration": "enquanto-acumulo",
+                "turns": null,
+                "turnsAttr": "",
+                "stacking": "substitui",
+                "condition": "Shock Slayer (L193)",
+                "minBreathingLevel": null,
+                "when": ""
+              }
+            ],
+            "damage": [
+              {
+                "dice": "",
+                "flat": 1,
+                "attrs": [],
+                "weapon": null,
+                "perUnit": null,
+                "flatPerUnit": 0,
+                "type": "Trovejante",
+                "scope": "alvo",
+                "when": "acerto",
+                "perTarget": false,
+                "ignoresResistance": false,
+                "afterMultiplier": false,
+                "trigger": null,
+                "breathingLevel": null,
+                "maxOnCrit": false
+              }
+            ],
+            "apply": [],
+            "note": "Shock Slayer: +1 de Dano Trovejante por golpe acertado, inclusive em técnicas com vários golpes (L197)."
+          },
+          {
+            "at": 45,
+            "buff": [
+              {
+                "target": "self",
+                "stat": "acerto",
+                "value": 2,
+                "dice": "",
+                "attr": "",
+                "attrNeg": false,
+                "attrOpt": [],
+                "attrHalf": false,
+                "duration": "enquanto-acumulo",
+                "turns": null,
+                "turnsAttr": "",
+                "stacking": "substitui",
+                "condition": "Full Power (L195)",
+                "minBreathingLevel": null,
+                "when": ""
+              },
+              {
+                "target": "self",
+                "stat": "esquiva",
+                "value": 3,
+                "dice": "",
+                "attr": "",
+                "attrNeg": false,
+                "attrOpt": [],
+                "attrHalf": false,
+                "duration": "enquanto-acumulo",
+                "turns": null,
+                "turnsAttr": "",
+                "stacking": "substitui",
+                "condition": "Full Power (L195)",
+                "minBreathingLevel": null,
+                "when": ""
+              }
+            ],
+            "damage": [
+              {
+                "dice": "",
+                "flat": 1,
+                "attrs": [],
+                "weapon": null,
+                "perUnit": null,
+                "flatPerUnit": 0,
+                "type": "Trovejante",
+                "scope": "alvo",
+                "when": "acerto",
+                "perTarget": false,
+                "ignoresResistance": false,
+                "afterMultiplier": false,
+                "trigger": null,
+                "breathingLevel": null,
+                "maxOnCrit": false
+              }
+            ],
+            "apply": [],
+            "note": "Full Power: +1 de Dano Trovejante por golpe acertado, inclusive em técnicas com vários golpes (L197)."
+          }
+        ],
+        "recover": null,
+        "clearsAt": "combate"
+      }
+    ],
+    "states": [],
+    "limits": {
+      "perTurn": null,
+      "perCombat": null,
+      "perRound": null,
+      "cooldown": null
+    }
+  },
+  "folder": "88938084b7027587",
+  "sort": 120,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

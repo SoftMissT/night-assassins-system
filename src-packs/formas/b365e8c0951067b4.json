@@ -1,0 +1,238 @@
+{
+  "_id": "b365e8c0951067b4",
+  "_key": "!items!b365e8c0951067b4",
+  "name": "6ª Forma - Demônio Interior",
+  "type": "form",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "breathing": "sombras",
+    "catalogId": "sombras_06",
+    "itemKey": "sombras.6",
+    "groupKey": "",
+    "variantLabel": "",
+    "order": 6,
+    "name": "Demônio Interior",
+    "nameJp": "",
+    "sheet": "Respiração das Sombras.md:158",
+    "maneuver": {
+      "label": "Especial",
+      "mode": "one",
+      "keys": [
+        "especial"
+      ]
+    },
+    "requiredBreathingLevel": 2,
+    "levelsShared": false,
+    "note": "Roku no Kata - Uchinaru Akuma Tipo de Manobra: Especial O praticante assume uma postura extremamente agressiva, permitindo que sua sombra amplifique seus golpes enquanto sacrifica parte de sua defesa. Duração: 2 turnos, incluindo o da ativação. A penalidade defensiva permanece durante toda a duração da técnica. O bônus de dano é aplicado apenas uma vez por turno e não se multiplica pela quantidade de ataques realizados. Limite: Uma ativação por combate. Não acumula seus benefícios com a 3ª ou a 5ª Forma.",
+    "levels": [
+      {
+        "level": 1,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "intencional",
+        "mechanic": null,
+        "cost": {
+          "pdr": null,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [],
+        "source": "Respiração das Sombras.md",
+        "note": "Nível 1 - Não é possível utilizar."
+      },
+      {
+        "level": 2,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração das Sombras.md",
+        "cost": {
+          "pdr": 4,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 2 - Acrescenta CAR ao dano do primeiro ataque bem-sucedido de cada turno, até o máximo de +3. Sofre −2 em Esquiva e Bloqueio. 4 PDR."
+        ],
+        "note": "Nível 2 - Acrescenta CAR ao dano do primeiro ataque bem-sucedido de cada turno, até o máximo de +3. Sofre −2 em Esquiva e Bloqueio. 4 PDR."
+      },
+      {
+        "level": 3,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração das Sombras.md",
+        "cost": {
+          "pdr": 5,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 3 - O bônus de dano aumenta até o máximo de +4 e recebe +1 em Acerto. Mantém a penalidade defensiva. 5 PDR."
+        ],
+        "note": "Nível 3 - O bônus de dano aumenta até o máximo de +4 e recebe +1 em Acerto. Mantém a penalidade defensiva. 5 PDR."
+      },
+      {
+        "level": 4,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração das Sombras.md",
+        "cost": {
+          "pdr": 5,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 4 - O bônus de dano aumenta até o máximo de +5 e recebe +2 em Acerto. Mantém a penalidade defensiva. 5 PDR."
+        ],
+        "note": "Nível 4 - O bônus de dano aumenta até o máximo de +5 e recebe +2 em Acerto. Mantém a penalidade defensiva. 5 PDR."
+      }
+    ],
+    "variants": [],
+    "effects": [],
+    "uncertain": [],
+    "unresolved": [],
+    "source": "Respiração das Sombras.md"
+  },
+  "folder": "ef3ea93fa6890ce6",
+  "sort": 50,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

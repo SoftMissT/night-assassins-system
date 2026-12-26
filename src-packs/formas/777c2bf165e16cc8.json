@@ -1,0 +1,240 @@
+{
+  "_id": "777c2bf165e16cc8",
+  "_key": "!items!777c2bf165e16cc8",
+  "name": "4º Estilo - A Maldição do Jardim",
+  "type": "form",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "breathing": "cerejeira",
+    "catalogId": "cerejeira_04",
+    "itemKey": "cerejeira.4",
+    "groupKey": "",
+    "variantLabel": "",
+    "order": 4,
+    "name": "A Maldição do Jardim",
+    "nameJp": "",
+    "sheet": "Respiração da Cerejeira.md:114",
+    "maneuver": {
+      "label": "Ataque",
+      "mode": "one",
+      "keys": [
+        "ataque"
+      ]
+    },
+    "requiredBreathingLevel": 1,
+    "levelsShared": false,
+    "note": "Shi no Kata - Teien no Noroi Tipo de Manobra: Ataque O praticante espalha flores explosivas de cerejeira pelo terreno, transformando a movimentação inimiga em um risco constante. Sempre que um inimigo utilizar sua Ação de Movimento na área afetada, deverá realizar uma rolagem de 1d20, sem modificadores, contra a CD da técnica. Caso não alcance a CD, será atingido por uma explosão. Aliados: Também poderão ser atingidos pelas explosões. Caso falhem no teste para evitá-las, recebem apenas 1d6 de Concussão por explosão. Supressão: O inimigo afetado não poderá utilizar Kekkijutsus até o final do turno em que recebeu o efeito. A aplicação de Supressão depende exclusivamente da comparação entre os atributos indicados, sem exigir uma rolagem adicional.",
+    "levels": [
+      {
+        "level": 1,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração da Cerejeira.md",
+        "cost": {
+          "pdr": 2,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 1 - CD 12. A explosão causa 2d6 de Dano de Concussão. 2 PDR."
+        ],
+        "note": "Nível 1 - CD 12. A explosão causa 2d6 de Dano de Concussão. 2 PDR."
+      },
+      {
+        "level": 2,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração da Cerejeira.md",
+        "cost": {
+          "pdr": 4,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 2 - A CD aumenta para 14, e o dano para 4d6. 4 PDR."
+        ],
+        "note": "Nível 2 - A CD aumenta para 14, e o dano para 4d6. 4 PDR."
+      },
+      {
+        "level": 3,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração da Cerejeira.md",
+        "cost": {
+          "pdr": 6,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 3 - CD 15 e 4d6 de Concussão. Caso a FDV do praticante seja superior à VIT do inimigo, a explosão também aplica Supressão. 6 PDR."
+        ],
+        "note": "Nível 3 - CD 15 e 4d6 de Concussão. Caso a FDV do praticante seja superior à VIT do inimigo, a explosão também aplica Supressão. 6 PDR."
+      },
+      {
+        "level": 4,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração da Cerejeira.md",
+        "cost": {
+          "pdr": 8,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 4 - CD 15 e 6d6 de Concussão. A Supressão será aplicada caso FDV + 2 do praticante seja superior à VIT do inimigo. 8 PDR."
+        ],
+        "note": "Nível 4 - CD 15 e 6d6 de Concussão. A Supressão será aplicada caso FDV + 2 do praticante seja superior à VIT do inimigo. 8 PDR."
+      }
+    ],
+    "variants": [],
+    "effects": [],
+    "uncertain": [],
+    "unresolved": [],
+    "source": "Respiração da Cerejeira.md"
+  },
+  "folder": "b16fd89fdfbfdfe5",
+  "sort": 30,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

@@ -1,0 +1,46 @@
+{
+  "_id": "60979b733a47d341",
+  "_key": "!items!60979b733a47d341",
+  "name": "Sistema Especial - Pergaminhos da Lua",
+  "type": "breathing-passive",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "breathing": "lua",
+    "order": 1,
+    "name": "Sistema Especial - Pergaminhos da Lua",
+    "nameJp": "",
+    "sheet": "Respiração da Lua.md:26",
+    "kind": "regra",
+    "note": "A Respiração da Lua não pode ser aprendida por treinamento convencional. Suas técnicas estão registradas em pergaminhos, manuscritos e Fragmentos de Conhecimento espalhados pelo mundo. Cada Forma exige 3 Fragmentos de Conhecimento para ser aprendida.",
+    "effects": [
+      {
+        "name": "Fragmentos de Conhecimento",
+        "note": "Os Fragmentos poderão ser encontrados em pergaminhos antigos, ruínas, registros de exterminadores e conhecimentos preservados por Onis. Sua obtenção depende de missões, investigações ou acontecimentos determinados pelo Mestre."
+      },
+      {
+        "name": "Estudar e Decifrar",
+        "note": "Cada Fragmento encontrado deverá ser estudado durante um interlúdio. O praticante realiza um teste de INT ou SAB contra uma CD determinada pelo Mestre. Sucesso - Compreende o Fragmento. Falha - Não consegue decifrá-lo completamente e deverá continuar seus estudos."
+      },
+      {
+        "name": "Dominar a Forma",
+        "note": "Após compreender os três Fragmentos, o praticante deverá dedicar outro interlúdio ao treinamento físico da técnica. Realiza um teste de FOR, DEX ou VIT, conforme a natureza da Forma, contra uma CD determinada pelo Mestre. Sucesso - Aprende a Forma e poderá utilizá-la, respeitando os requisitos de Nível de Respiração. Falha - Não consegue dominá-la e deverá continuar treinando. Limitação: Aprender uma Forma não concede acesso automático às demais. As dezesseis Formas exigem um total de 48 Fragmentos de Conhecimento."
+      }
+    ],
+    "uncertain": [],
+    "resources": [],
+    "states": [],
+    "limits": {
+      "perTurn": null,
+      "perCombat": null,
+      "perRound": null,
+      "cooldown": null
+    },
+    "unresolved": [],
+    "source": "Respiração da Lua.md"
+  },
+  "folder": "48fba345606960c8",
+  "sort": 160,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

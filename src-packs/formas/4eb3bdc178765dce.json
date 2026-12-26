@@ -1,0 +1,50 @@
+{
+  "_id": "4eb3bdc178765dce",
+  "_key": "!items!4eb3bdc178765dce",
+  "name": "Passiva Especial - Véus da Raposa",
+  "type": "breathing-passive",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "breathing": "raposa",
+    "order": 2,
+    "name": "Passiva Especial - Véus da Raposa",
+    "nameJp": "",
+    "sheet": "Respiração da Raposa.md:49",
+    "kind": "passiva",
+    "note": "Kitsune no Maku O praticante manifesta caudas espirituais conforme protege aliados, percebe aberturas e manipula os sentidos adversários. Essas manifestações são representadas por Véus, um recurso exclusivo da Respiração da Raposa. Máximo: 9 Véus. Início do Combate: 0 Véus.",
+    "effects": [
+      {
+        "name": "Acúmulo de Véus",
+        "note": "O praticante recebe: 2 Véus ao realizar uma Esquiva perfeita, evitando completamente um ataque. 1 Véu ao aplicar Distraído ou Desorientado a um inimigo. 1 Véu ao utilizar uma Reação defensiva com sucesso. 1 Véu ao impedir efetivamente que um aliado receba dano. 1 Véu ao recuperar PDV de um aliado por meio de uma Forma. O praticante poderá receber até 2 Véus por rodada. Uma mesma ocorrência não concede Véus por vários requisitos simultaneamente. A Esquiva perfeita é a única ocorrência que concede 2 Véus. Os Véus permanecem durante o combate e desaparecem quando ele termina."
+      },
+      {
+        "name": "Limiares das Caudas",
+        "note": "Os benefícios dependem da quantidade atual de Véus. 1 a 3 Véus - Caudas Despertas Recebe +1 em Esquiva por Véu acumulado, até o máximo de +3. 4 a 6 Véus - Caudas Enganadoras Mantém +3 em Esquiva e recebe +1 em Acerto por Véu acima de 3, até o máximo de +3. Uma vez por rodada, quando um inimigo errar um ataque contra o praticante, ele poderá ficar Distraído até o início de seu próximo turno. 7 a 8 Véus - Caudas Ilusórias Mantém os benefícios anteriores. O primeiro Ataque Padrão ou Técnica de Ataque realizado em cada turno recebe Vantagem. Os efeitos de Desorientado aplicados pelo praticante passam a durar 2 turnos, salvo quando a técnica determinar uma duração menor ou encerrar o efeito antecipadamente. 9 Véus - Nona Cauda No Nível 4 de Respiração, o praticante poderá consumir os 9 Véus para ativar o Estado Supremo Nona Cauda."
+      },
+      {
+        "name": "Estado Supremo - Nona Cauda",
+        "note": "Kyūbi Tipo de Manobra: Passiva Especial Requisito: Nível 4 de Respiração e 9 Véus acumulados. O praticante manifesta nove caudas espirituais, confundindo a percepção dos inimigos e tornando seus movimentos extremamente difíceis de acompanhar. Duração: FDV turnos, até o máximo de 3 turnos. Enquanto estiver ativo: Ataques realizados contra o praticante recebem Desvantagem. Seus Ataques Padrão e Técnicas de Ataque recebem Vantagem. O praticante poderá executar a finalização especial A Última Mentira é a Verdade. O Estado Supremo poderá ser ativado uma vez por combate, consumindo todos os Véus acumulados. Durante sua duração, o praticante não recebe novos Véus. Se sofrer dano de uma fonte que impeça Esquiva, o Estado Supremo termina imediatamente."
+      },
+      {
+        "name": "Finalização Especial - A Última Mentira é a Verdade",
+        "note": "Saigo no Uso wa Shinjitsu Tipo de Manobra: Ataque Requisito: Estado Supremo Nona Cauda ativo. O praticante executa um golpe aparentemente simples, ocultando sua trajetória entre inúmeras imagens falsas. Quando o inimigo percebe o ataque verdadeiro, já perdeu a oportunidade de reagir. Nível 4 - Realiza um ataque com Vantagem. Caso acerte, causa o valor máximo dos dados de dano normal da arma, acrescentando 6d10 de Dano Cortante e FDV. 6 PDR. Se o alvo estiver Distraído ou Desorientado, não poderá utilizar Reações defensivas contra essa finalização. Suas demais Defesas continuam seguindo as regras normais. Após executar a técnica, o Estado Supremo termina imediatamente e o praticante recebe 1 Ponto de Exaustão. Observação: Esta finalização pertence à passiva Nona Cauda. Não substitui a 9ª Forma oficial."
+      }
+    ],
+    "uncertain": [],
+    "resources": [],
+    "states": [],
+    "limits": {
+      "perTurn": null,
+      "perCombat": null,
+      "perRound": null,
+      "cooldown": null
+    },
+    "unresolved": [],
+    "source": "Respiração da Raposa.md"
+  },
+  "folder": "7821d3e6a2596827",
+  "sort": 90,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

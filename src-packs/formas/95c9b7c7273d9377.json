@@ -1,0 +1,670 @@
+{
+  "_id": "95c9b7c7273d9377",
+  "_key": "!items!95c9b7c7273d9377",
+  "name": "5ª Forma - Proteção de Magma",
+  "type": "form",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "breathing": "magma",
+    "catalogId": "magma_05",
+    "itemKey": "magma.5",
+    "groupKey": "",
+    "variantLabel": "",
+    "order": 5,
+    "name": "Proteção de Magma",
+    "nameJp": "",
+    "sheet": "Respiração do Magma.md:139",
+    "maneuver": {
+      "label": "Reação ou Completa",
+      "mode": "or",
+      "keys": [
+        "reação",
+        "completa"
+      ]
+    },
+    "requiredBreathingLevel": 1,
+    "levelsShared": false,
+    "note": "Go no Kata - Maguma Hogo Tipo de Manobra: Reação ou Completa Solidifica magma em muralhas e escudos de obsidiana para proteger o usuário ou aliados a até 6m. Pode ser utilizada de duas maneiras.",
+    "levels": [
+      {
+        "level": 1,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração do Magma.md",
+        "cost": {
+          "pdr": 2,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 1 - Reduz 1d6 + FDV do dano recebido. 2 PDR."
+        ],
+        "note": "Nível 1 - Reduz 1d6 + FDV do dano recebido. 2 PDR."
+      },
+      {
+        "level": 2,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração do Magma.md",
+        "cost": {
+          "pdr": 3,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 2 - Reduz 1d10 + FDV do dano recebido. 3 PDR."
+        ],
+        "note": "Nível 2 - Reduz 1d10 + FDV do dano recebido. 3 PDR."
+      },
+      {
+        "level": 3,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração do Magma.md",
+        "cost": {
+          "pdr": 4,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 3 - Reduz 2d8 + FDV do dano recebido. 4 PDR."
+        ],
+        "note": "Nível 3 - Reduz 2d8 + FDV do dano recebido. 4 PDR."
+      },
+      {
+        "level": 4,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração do Magma.md",
+        "cost": {
+          "pdr": 5,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 4 - Reduz 2d10 + FDV do dano recebido. 5 PDR."
+        ],
+        "note": "Nível 4 - Reduz 2d10 + FDV do dano recebido. 5 PDR."
+      }
+    ],
+    "variants": [
+      {
+        "label": "Uso como Reação",
+        "maneuver": {
+          "label": "Reação ou Completa",
+          "mode": "or",
+          "keys": [
+            "reação",
+            "completa"
+          ]
+        },
+        "levels": [
+          {
+            "level": 1,
+            "remove": [],
+            "immunity": [],
+            "push": null,
+            "gap": "",
+            "mechanic": "texto",
+            "source": "Respiração do Magma.md",
+            "cost": {
+              "pdr": 2,
+              "pdrVariable": null,
+              "pdrCondition": "sempre",
+              "extras": [],
+              "upkeep": null,
+              "pdv": null
+            },
+            "attack": {
+              "attrs": [],
+              "critMin": null,
+              "roll": "nenhum",
+              "bonus": 0,
+              "advantage": false,
+              "count": 1,
+              "perAttackRoll": false,
+              "vs": "nenhum",
+              "critical": "nenhum",
+              "extraAttacks": 0,
+              "conditionalBonus": []
+            },
+            "damage": [],
+            "test": null,
+            "apply": [],
+            "buff": [],
+            "resource": [],
+            "limits": {
+              "perTurn": null,
+              "perCombat": null,
+              "perRound": null,
+              "cooldown": null
+            },
+            "area": null,
+            "move": null,
+            "range": null,
+            "requires": [],
+            "choice": [],
+            "unresolved": [
+              "texto da fase 2, ainda não tipado: Nível 1 - Reduz 1d6 + FDV do dano recebido. 2 PDR."
+            ],
+            "note": "Nível 1 - Reduz 1d6 + FDV do dano recebido. 2 PDR."
+          },
+          {
+            "level": 2,
+            "remove": [],
+            "immunity": [],
+            "push": null,
+            "gap": "",
+            "mechanic": "texto",
+            "source": "Respiração do Magma.md",
+            "cost": {
+              "pdr": 3,
+              "pdrVariable": null,
+              "pdrCondition": "sempre",
+              "extras": [],
+              "upkeep": null,
+              "pdv": null
+            },
+            "attack": {
+              "attrs": [],
+              "critMin": null,
+              "roll": "nenhum",
+              "bonus": 0,
+              "advantage": false,
+              "count": 1,
+              "perAttackRoll": false,
+              "vs": "nenhum",
+              "critical": "nenhum",
+              "extraAttacks": 0,
+              "conditionalBonus": []
+            },
+            "damage": [],
+            "test": null,
+            "apply": [],
+            "buff": [],
+            "resource": [],
+            "limits": {
+              "perTurn": null,
+              "perCombat": null,
+              "perRound": null,
+              "cooldown": null
+            },
+            "area": null,
+            "move": null,
+            "range": null,
+            "requires": [],
+            "choice": [],
+            "unresolved": [
+              "texto da fase 2, ainda não tipado: Nível 2 - Reduz 1d10 + FDV do dano recebido. 3 PDR."
+            ],
+            "note": "Nível 2 - Reduz 1d10 + FDV do dano recebido. 3 PDR."
+          },
+          {
+            "level": 3,
+            "remove": [],
+            "immunity": [],
+            "push": null,
+            "gap": "",
+            "mechanic": "texto",
+            "source": "Respiração do Magma.md",
+            "cost": {
+              "pdr": 4,
+              "pdrVariable": null,
+              "pdrCondition": "sempre",
+              "extras": [],
+              "upkeep": null,
+              "pdv": null
+            },
+            "attack": {
+              "attrs": [],
+              "critMin": null,
+              "roll": "nenhum",
+              "bonus": 0,
+              "advantage": false,
+              "count": 1,
+              "perAttackRoll": false,
+              "vs": "nenhum",
+              "critical": "nenhum",
+              "extraAttacks": 0,
+              "conditionalBonus": []
+            },
+            "damage": [],
+            "test": null,
+            "apply": [],
+            "buff": [],
+            "resource": [],
+            "limits": {
+              "perTurn": null,
+              "perCombat": null,
+              "perRound": null,
+              "cooldown": null
+            },
+            "area": null,
+            "move": null,
+            "range": null,
+            "requires": [],
+            "choice": [],
+            "unresolved": [
+              "texto da fase 2, ainda não tipado: Nível 3 - Reduz 2d8 + FDV do dano recebido. 4 PDR."
+            ],
+            "note": "Nível 3 - Reduz 2d8 + FDV do dano recebido. 4 PDR."
+          },
+          {
+            "level": 4,
+            "remove": [],
+            "immunity": [],
+            "push": null,
+            "gap": "",
+            "mechanic": "texto",
+            "source": "Respiração do Magma.md",
+            "cost": {
+              "pdr": 5,
+              "pdrVariable": null,
+              "pdrCondition": "sempre",
+              "extras": [],
+              "upkeep": null,
+              "pdv": null
+            },
+            "attack": {
+              "attrs": [],
+              "critMin": null,
+              "roll": "nenhum",
+              "bonus": 0,
+              "advantage": false,
+              "count": 1,
+              "perAttackRoll": false,
+              "vs": "nenhum",
+              "critical": "nenhum",
+              "extraAttacks": 0,
+              "conditionalBonus": []
+            },
+            "damage": [],
+            "test": null,
+            "apply": [],
+            "buff": [],
+            "resource": [],
+            "limits": {
+              "perTurn": null,
+              "perCombat": null,
+              "perRound": null,
+              "cooldown": null
+            },
+            "area": null,
+            "move": null,
+            "range": null,
+            "requires": [],
+            "choice": [],
+            "unresolved": [
+              "texto da fase 2, ainda não tipado: Nível 4 - Reduz 2d10 + FDV do dano recebido. 5 PDR."
+            ],
+            "note": "Nível 4 - Reduz 2d10 + FDV do dano recebido. 5 PDR."
+          }
+        ],
+        "note": "Quando um ataque permitir interposição, ergue uma barreira que reduz uma única ocorrência de dano. Pode consumir uma Zona de Fusão própria a até 6m para acrescentar +1d8 à redução de dano. A Zona consumida desaparece. A partir do Nível 3, se essa barreira reforçada anular completamente um ataque corpo a corpo, o agressor sofre 1d6 de Dano Cortante, no máximo uma vez por rodada, sem receber Camadas."
+      },
+      {
+        "label": "Uso como Ação Completa",
+        "maneuver": {
+          "label": "Reação ou Completa",
+          "mode": "or",
+          "keys": [
+            "reação",
+            "completa"
+          ]
+        },
+        "levels": [
+          {
+            "level": 1,
+            "remove": [],
+            "immunity": [],
+            "push": null,
+            "gap": "",
+            "mechanic": "texto",
+            "source": "Respiração do Magma.md",
+            "cost": {
+              "pdr": 2,
+              "pdrVariable": null,
+              "pdrCondition": "sempre",
+              "extras": [],
+              "upkeep": null,
+              "pdv": null
+            },
+            "attack": {
+              "attrs": [],
+              "critMin": null,
+              "roll": "nenhum",
+              "bonus": 0,
+              "advantage": false,
+              "count": 1,
+              "perAttackRoll": false,
+              "vs": "nenhum",
+              "critical": "nenhum",
+              "extraAttacks": 0,
+              "conditionalBonus": []
+            },
+            "damage": [],
+            "test": null,
+            "apply": [],
+            "buff": [],
+            "resource": [],
+            "limits": {
+              "perTurn": null,
+              "perCombat": null,
+              "perRound": null,
+              "cooldown": null
+            },
+            "area": null,
+            "move": null,
+            "range": null,
+            "requires": [],
+            "choice": [],
+            "unresolved": [
+              "texto da fase 2, ainda não tipado: Nível 1 - Cria 1 muralha com 12 + FDV de PDV. 2 PDR."
+            ],
+            "note": "Nível 1 - Cria 1 muralha com 12 + FDV de PDV. 2 PDR."
+          },
+          {
+            "level": 2,
+            "remove": [],
+            "immunity": [],
+            "push": null,
+            "gap": "",
+            "mechanic": "texto",
+            "source": "Respiração do Magma.md",
+            "cost": {
+              "pdr": 3,
+              "pdrVariable": null,
+              "pdrCondition": "sempre",
+              "extras": [],
+              "upkeep": null,
+              "pdv": null
+            },
+            "attack": {
+              "attrs": [],
+              "critMin": null,
+              "roll": "nenhum",
+              "bonus": 0,
+              "advantage": false,
+              "count": 1,
+              "perAttackRoll": false,
+              "vs": "nenhum",
+              "critical": "nenhum",
+              "extraAttacks": 0,
+              "conditionalBonus": []
+            },
+            "damage": [],
+            "test": null,
+            "apply": [],
+            "buff": [],
+            "resource": [],
+            "limits": {
+              "perTurn": null,
+              "perCombat": null,
+              "perRound": null,
+              "cooldown": null
+            },
+            "area": null,
+            "move": null,
+            "range": null,
+            "requires": [],
+            "choice": [],
+            "unresolved": [
+              "texto da fase 2, ainda não tipado: Nível 2 - Cria 1 muralha com 18 + FDV de PDV. 3 PDR."
+            ],
+            "note": "Nível 2 - Cria 1 muralha com 18 + FDV de PDV. 3 PDR."
+          },
+          {
+            "level": 3,
+            "remove": [],
+            "immunity": [],
+            "push": null,
+            "gap": "",
+            "mechanic": "texto",
+            "source": "Respiração do Magma.md",
+            "cost": {
+              "pdr": 4,
+              "pdrVariable": null,
+              "pdrCondition": "sempre",
+              "extras": [],
+              "upkeep": null,
+              "pdv": null
+            },
+            "attack": {
+              "attrs": [],
+              "critMin": null,
+              "roll": "nenhum",
+              "bonus": 0,
+              "advantage": false,
+              "count": 1,
+              "perAttackRoll": false,
+              "vs": "nenhum",
+              "critical": "nenhum",
+              "extraAttacks": 0,
+              "conditionalBonus": []
+            },
+            "damage": [],
+            "test": null,
+            "apply": [],
+            "buff": [],
+            "resource": [],
+            "limits": {
+              "perTurn": null,
+              "perCombat": null,
+              "perRound": null,
+              "cooldown": null
+            },
+            "area": null,
+            "move": null,
+            "range": null,
+            "requires": [],
+            "choice": [],
+            "unresolved": [
+              "texto da fase 2, ainda não tipado: Nível 3 - Cria 1 muralha com 24 + FDV de PDV. 4 PDR."
+            ],
+            "note": "Nível 3 - Cria 1 muralha com 24 + FDV de PDV. 4 PDR."
+          },
+          {
+            "level": 4,
+            "remove": [],
+            "immunity": [],
+            "push": null,
+            "gap": "",
+            "mechanic": "texto",
+            "source": "Respiração do Magma.md",
+            "cost": {
+              "pdr": 5,
+              "pdrVariable": null,
+              "pdrCondition": "sempre",
+              "extras": [],
+              "upkeep": null,
+              "pdv": null
+            },
+            "attack": {
+              "attrs": [],
+              "critMin": null,
+              "roll": "nenhum",
+              "bonus": 0,
+              "advantage": false,
+              "count": 1,
+              "perAttackRoll": false,
+              "vs": "nenhum",
+              "critical": "nenhum",
+              "extraAttacks": 0,
+              "conditionalBonus": []
+            },
+            "damage": [],
+            "test": null,
+            "apply": [],
+            "buff": [],
+            "resource": [],
+            "limits": {
+              "perTurn": null,
+              "perCombat": null,
+              "perRound": null,
+              "cooldown": null
+            },
+            "area": null,
+            "move": null,
+            "range": null,
+            "requires": [],
+            "choice": [],
+            "unresolved": [
+              "texto da fase 2, ainda não tipado: Nível 4 - Cria 1 muralha com 36 + FDV de PDV. Pode criar uma segunda muralha por +1 PDR. 5 PDR."
+            ],
+            "note": "Nível 4 - Cria 1 muralha com 36 + FDV de PDV. Pode criar uma segunda muralha por +1 PDR. 5 PDR."
+          }
+        ],
+        "note": "Cria uma muralha de obsidiana com até 3m de largura e 2m de altura, a até 6m do usuário. Ela dura até o início do segundo turno seguinte ou até ser destruída e possui RD 0. Consumir uma Zona de Fusão própria acrescenta +8 PDV a uma das muralhas. O usuário pode manter até 2 construtos ativos; os mais antigos desaparecem ao exceder esse limite. Ataques que contornem uma muralha não são bloqueados por ela."
+      }
+    ],
+    "effects": [],
+    "uncertain": [],
+    "unresolved": [],
+    "source": "Respiração do Magma.md"
+  },
+  "folder": "da2f9db6d03c3212",
+  "sort": 40,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

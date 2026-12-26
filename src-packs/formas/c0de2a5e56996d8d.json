@@ -1,0 +1,240 @@
+{
+  "_id": "c0de2a5e56996d8d",
+  "_key": "!items!c0de2a5e56996d8d",
+  "name": "3º Estilo Dança da Libélula: Olho Hexagonal",
+  "type": "form",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "breathing": "insetos",
+    "catalogId": "insetos_04",
+    "itemKey": "insetos.3",
+    "groupKey": "",
+    "variantLabel": "",
+    "order": 3,
+    "name": "Estilo Dança da Libélula: Olho Hexagonal",
+    "nameJp": "",
+    "sheet": "Respiração dos Insetos.md:74",
+    "maneuver": {
+      "label": "Ataque",
+      "mode": "one",
+      "keys": [
+        "ataque"
+      ]
+    },
+    "requiredBreathingLevel": 2,
+    "levelsShared": false,
+    "note": "Seirei no Mai Fukugan Rokkaku Tipo de Manobra: Ataque O usuário desfere 6 ataques rápidos. Versão Padrão: Nível · Efeito · Custo Variação Usuários de Veneno (a cada ataque bem-sucedido, aplica 1 acúmulo de veneno): Nível · Efeito · Custo",
+    "levels": [
+      {
+        "level": 1,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "intencional",
+        "mechanic": null,
+        "cost": {
+          "pdr": null,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [],
+        "source": "Respiração dos Insetos.md",
+        "note": "Nível 1 · Não é possível usar! Nível 1 · Não é possível usar!"
+      },
+      {
+        "level": 2,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração dos Insetos.md",
+        "cost": {
+          "pdr": 7,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 2 · 6 ataques padrão · 7 PDR Nível 2 · Efeitos do veneno têm dano dobrado e duram +1 turno adicional · 6 PDR"
+        ],
+        "note": "Nível 2 · 6 ataques padrão · 7 PDR Nível 2 · Efeitos do veneno têm dano dobrado e duram +1 turno adicional · 6 PDR"
+      },
+      {
+        "level": 3,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração dos Insetos.md",
+        "cost": {
+          "pdr": 7,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 3 · Igual ao anterior + +2 nas rolagens de acerto · 7 PDR Nível 3 · Igual ao anterior + a C.D. para resistir ou escapar de qualquer técnica aumenta em +2 enquanto o inimigo estiver sob efeito do veneno desta técnica · 7 PDR"
+        ],
+        "note": "Nível 3 · Igual ao anterior + +2 nas rolagens de acerto · 7 PDR Nível 3 · Igual ao anterior + a C.D. para resistir ou escapar de qualquer técnica aumenta em +2 enquanto o inimigo estiver sob efeito do veneno desta técnica · 7 PDR"
+      },
+      {
+        "level": 4,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração dos Insetos.md",
+        "cost": {
+          "pdr": 7,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 4 · Igual ao anterior + +1 de dano extra por acerto · 7 PDR Nível 4 · Igual ao anterior + se acertar ao menos 3 dos 6 ataques, o inimigo recebe Tontura (−2 em acertos contra qualquer alvo) por turnos = CAR ou DEX à sua escolha. Não acumulável com a própria técnica · 7 PDR"
+        ],
+        "note": "Nível 4 · Igual ao anterior + +1 de dano extra por acerto · 7 PDR Nível 4 · Igual ao anterior + se acertar ao menos 3 dos 6 ataques, o inimigo recebe Tontura (−2 em acertos contra qualquer alvo) por turnos = CAR ou DEX à sua escolha. Não acumulável com a própria técnica · 7 PDR"
+      }
+    ],
+    "variants": [],
+    "effects": [],
+    "uncertain": [
+      "dois conjuntos de níveis na mesma Forma (modos): textos juntos em cada nível; PDR do primeiro conjunto"
+    ],
+    "unresolved": [],
+    "source": "Respiração dos Insetos.md"
+  },
+  "folder": "b496dc6aa2d8defd",
+  "sort": 20,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

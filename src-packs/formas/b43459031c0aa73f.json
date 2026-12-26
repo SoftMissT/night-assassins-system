@@ -1,0 +1,243 @@
+{
+  "_id": "b43459031c0aa73f",
+  "_key": "!items!b43459031c0aa73f",
+  "name": "7ª Forma - A Vaidade de Drogon",
+  "type": "form",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "breathing": "dragao",
+    "catalogId": "dragao_07",
+    "itemKey": "dragao.7",
+    "groupKey": "",
+    "variantLabel": "",
+    "order": 7,
+    "name": "A Vaidade de Drogon",
+    "nameJp": "",
+    "sheet": "Respiração do Dragão.md:284",
+    "maneuver": {
+      "label": "Única",
+      "mode": "one",
+      "keys": [
+        "única"
+      ]
+    },
+    "requiredBreathingLevel": 2,
+    "levelsShared": false,
+    "note": "Shichi no Kata - Dorogon no Kyoei Kokoro Tipo de Manobra: Única O praticante manifesta escamas dracônicas ao redor do próprio corpo, reforçando sua guarda contra ataques inimigos. Duração: Até o final do próximo turno do praticante.",
+    "levels": [
+      {
+        "level": 1,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "intencional",
+        "mechanic": null,
+        "cost": {
+          "pdr": null,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [],
+        "source": "Respiração do Dragão.md",
+        "note": "Nível 1 - Não é possível utilizar."
+      },
+      {
+        "level": 2,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração do Dragão.md",
+        "cost": {
+          "pdr": 4,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 2 - Recebe +2 em Bloqueio. 4 PDR."
+        ],
+        "note": "Nível 2 - Recebe +2 em Bloqueio. 4 PDR."
+      },
+      {
+        "level": 3,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração do Dragão.md",
+        "cost": {
+          "pdr": 5,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 3 - O bônus de Bloqueio aumenta para +3. 5 PDR."
+        ],
+        "note": "Nível 3 - O bônus de Bloqueio aumenta para +3. 5 PDR."
+      },
+      {
+        "level": 4,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração do Dragão.md",
+        "cost": {
+          "pdr": 6,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 4 - Mantém +3 em Bloqueio. Além disso, reduz em 3 pontos o dano do primeiro ataque físico que o atingir enquanto a técnica estiver ativa. 6 PDR."
+        ],
+        "note": "Nível 4 - Mantém +3 em Bloqueio. Além disso, reduz em 3 pontos o dano do primeiro ataque físico que o atingir enquanto a técnica estiver ativa. 6 PDR."
+      }
+    ],
+    "variants": [],
+    "effects": [
+      {
+        "name": "Escamas Dracônicas",
+        "note": "No Nível 4, a redução de dano ocorre após a resolução do Acerto e da Defesa, sendo aplicada uma única vez por ativação. A redução funciona apenas contra dano físico que permita redução. Limites: O bônus de Bloqueio não se acumula com novas ativações. Os benefícios não permitem Bloquear ataques que normalmente impeçam esse tipo de Defesa. A redução não funciona contra Dano Verdadeiro, Dano de Ferida ou efeitos que ignorem explicitamente Redução de Dano. A técnica não concede imunidade a ataques."
+      }
+    ],
+    "uncertain": [],
+    "unresolved": [],
+    "source": "Respiração do Dragão.md"
+  },
+  "folder": "307e5b08c0c09fbe",
+  "sort": 50,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

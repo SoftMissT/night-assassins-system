@@ -1,0 +1,560 @@
+{
+  "_id": "77ea8766d686f263",
+  "_key": "!items!77ea8766d686f263",
+  "name": "6ª Forma - Impacto Luminoso - 2º Uso - Turbilhão Instantâneo",
+  "type": "form",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "breathing": "trovao",
+    "catalogId": "",
+    "itemKey": "trovao.6.2",
+    "groupKey": "trovao.6",
+    "variantLabel": "2º Uso - Turbilhão Instantâneo",
+    "order": 6,
+    "name": "6ª Forma - Impacto Luminoso - 2º Uso - Turbilhão Instantâneo",
+    "nameJp": "Roku no Kata - Dengou Raigou",
+    "sheet": "Respiração do Trovão.md:L416-L434",
+    "maneuver": {
+      "label": "Ataque",
+      "mode": "one",
+      "keys": [
+        "ataque"
+      ]
+    },
+    "requiredBreathingLevel": 1,
+    "levelsShared": false,
+    "note": "",
+    "levels": [
+      {
+        "level": 1,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "ataque-multiplo",
+        "cost": {
+          "pdr": 5,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [
+            {
+              "kind": "exaustao",
+              "amount": 1,
+              "when": "apos-execucao",
+              "resource": "",
+              "all": false,
+              "max": null
+            }
+          ],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "teste-alvo",
+          "bonus": 0,
+          "advantage": false,
+          "count": 5,
+          "perAttackRoll": true,
+          "vs": "esquiva",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [
+          {
+            "dice": "1d6",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Trovejante",
+            "scope": "alvo",
+            "when": "falha-no-teste",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          },
+          {
+            "dice": "1d6",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Cortante",
+            "scope": "alvo",
+            "when": "falha-no-teste",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": {
+          "attr": "ESQUIVA",
+          "cd": {
+            "base": 14,
+            "attrs": [
+              "DEX"
+            ],
+            "levelHalf": false,
+            "fromRoll": "",
+            "perDamage": null
+          },
+          "onSuccess": "evita",
+          "onFail": "dano",
+          "once": "nenhum",
+          "who": "alvo"
+        },
+        "apply": [],
+        "buff": [],
+        "resource": [
+          {
+            "name": "Energia",
+            "target": "self",
+            "gain": 7,
+            "spend": 0,
+            "cap": null,
+            "when": "uso",
+            "per": null,
+            "condition": "uma vez por execução (L430)",
+            "mode": "",
+            "dice": "",
+            "attrs": [],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [
+          {
+            "kind": "recurso-minimo",
+            "value": "15 pontos de Energia (L420)"
+          }
+        ],
+        "choice": [],
+        "unresolved": [],
+        "source": "Respiração do Trovão.md:L382; Respiração do Trovão.md:L386; Respiração do Trovão.md:L418; Respiração do Trovão.md:L420; Respiração do Trovão.md:L422; Respiração do Trovão.md:L424; Respiração do Trovão.md:L426; Respiração do Trovão.md:L428; Respiração do Trovão.md:L430; Respiração do Trovão.md:L432; Respiração do Trovão.md:L434",
+        "note": "Cada esfera causa 1d6 de Dano Trovejante, acrescentando 1d6 de Dano Cortante por Nível de Respiração."
+      },
+      {
+        "level": 2,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "ataque-multiplo",
+        "cost": {
+          "pdr": 5,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [
+            {
+              "kind": "exaustao",
+              "amount": 1,
+              "when": "apos-execucao",
+              "resource": "",
+              "all": false,
+              "max": null
+            }
+          ],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "teste-alvo",
+          "bonus": 0,
+          "advantage": false,
+          "count": 5,
+          "perAttackRoll": true,
+          "vs": "esquiva",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [
+          {
+            "dice": "1d6",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Trovejante",
+            "scope": "alvo",
+            "when": "falha-no-teste",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          },
+          {
+            "dice": "2d6",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Cortante",
+            "scope": "alvo",
+            "when": "falha-no-teste",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": {
+          "attr": "ESQUIVA",
+          "cd": {
+            "base": 14,
+            "attrs": [
+              "DEX"
+            ],
+            "levelHalf": false,
+            "fromRoll": "",
+            "perDamage": null
+          },
+          "onSuccess": "evita",
+          "onFail": "dano",
+          "once": "nenhum",
+          "who": "alvo"
+        },
+        "apply": [],
+        "buff": [],
+        "resource": [
+          {
+            "name": "Energia",
+            "target": "self",
+            "gain": 7,
+            "spend": 0,
+            "cap": null,
+            "when": "uso",
+            "per": null,
+            "condition": "uma vez por execução (L430)",
+            "mode": "",
+            "dice": "",
+            "attrs": [],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [
+          {
+            "kind": "recurso-minimo",
+            "value": "15 pontos de Energia (L420)"
+          }
+        ],
+        "choice": [],
+        "unresolved": [],
+        "source": "Respiração do Trovão.md:L382; Respiração do Trovão.md:L388; Respiração do Trovão.md:L418; Respiração do Trovão.md:L420; Respiração do Trovão.md:L422; Respiração do Trovão.md:L424; Respiração do Trovão.md:L426; Respiração do Trovão.md:L428; Respiração do Trovão.md:L430; Respiração do Trovão.md:L432; Respiração do Trovão.md:L434",
+        "note": "Cada esfera causa 1d6 de Dano Trovejante, acrescentando 1d6 de Dano Cortante por Nível de Respiração."
+      },
+      {
+        "level": 3,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "ataque-multiplo",
+        "cost": {
+          "pdr": 5,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [
+            {
+              "kind": "exaustao",
+              "amount": 1,
+              "when": "apos-execucao",
+              "resource": "",
+              "all": false,
+              "max": null
+            }
+          ],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "teste-alvo",
+          "bonus": 0,
+          "advantage": false,
+          "count": 5,
+          "perAttackRoll": true,
+          "vs": "esquiva",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [
+          {
+            "dice": "1d6",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Trovejante",
+            "scope": "alvo",
+            "when": "falha-no-teste",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          },
+          {
+            "dice": "3d6",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Cortante",
+            "scope": "alvo",
+            "when": "falha-no-teste",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": {
+          "attr": "ESQUIVA",
+          "cd": {
+            "base": 14,
+            "attrs": [
+              "DEX"
+            ],
+            "levelHalf": false,
+            "fromRoll": "",
+            "perDamage": null
+          },
+          "onSuccess": "evita",
+          "onFail": "dano",
+          "once": "nenhum",
+          "who": "alvo"
+        },
+        "apply": [],
+        "buff": [],
+        "resource": [
+          {
+            "name": "Energia",
+            "target": "self",
+            "gain": 7,
+            "spend": 0,
+            "cap": null,
+            "when": "uso",
+            "per": null,
+            "condition": "uma vez por execução (L430)",
+            "mode": "",
+            "dice": "",
+            "attrs": [],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [
+          {
+            "kind": "recurso-minimo",
+            "value": "15 pontos de Energia (L420)"
+          }
+        ],
+        "choice": [],
+        "unresolved": [],
+        "source": "Respiração do Trovão.md:L382; Respiração do Trovão.md:L390; Respiração do Trovão.md:L418; Respiração do Trovão.md:L420; Respiração do Trovão.md:L422; Respiração do Trovão.md:L424; Respiração do Trovão.md:L426; Respiração do Trovão.md:L428; Respiração do Trovão.md:L430; Respiração do Trovão.md:L432; Respiração do Trovão.md:L434",
+        "note": "Cada esfera causa 1d6 de Dano Trovejante, acrescentando 1d6 de Dano Cortante por Nível de Respiração."
+      },
+      {
+        "level": 4,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "ataque-multiplo",
+        "cost": {
+          "pdr": 5,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [
+            {
+              "kind": "exaustao",
+              "amount": 1,
+              "when": "apos-execucao",
+              "resource": "",
+              "all": false,
+              "max": null
+            }
+          ],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "teste-alvo",
+          "bonus": 0,
+          "advantage": false,
+          "count": 5,
+          "perAttackRoll": true,
+          "vs": "esquiva",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [
+          {
+            "dice": "1d6",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Trovejante",
+            "scope": "alvo",
+            "when": "falha-no-teste",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          },
+          {
+            "dice": "4d6",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Cortante",
+            "scope": "alvo",
+            "when": "falha-no-teste",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": {
+          "attr": "ESQUIVA",
+          "cd": {
+            "base": 14,
+            "attrs": [
+              "DEX"
+            ],
+            "levelHalf": false,
+            "fromRoll": "",
+            "perDamage": null
+          },
+          "onSuccess": "evita",
+          "onFail": "dano",
+          "once": "nenhum",
+          "who": "alvo"
+        },
+        "apply": [],
+        "buff": [],
+        "resource": [
+          {
+            "name": "Energia",
+            "target": "self",
+            "gain": 7,
+            "spend": 0,
+            "cap": null,
+            "when": "uso",
+            "per": null,
+            "condition": "uma vez por execução (L430)",
+            "mode": "",
+            "dice": "",
+            "attrs": [],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [
+          {
+            "kind": "recurso-minimo",
+            "value": "15 pontos de Energia (L420)"
+          }
+        ],
+        "choice": [],
+        "unresolved": [],
+        "source": "Respiração do Trovão.md:L382; Respiração do Trovão.md:L392; Respiração do Trovão.md:L418; Respiração do Trovão.md:L420; Respiração do Trovão.md:L422; Respiração do Trovão.md:L424; Respiração do Trovão.md:L426; Respiração do Trovão.md:L428; Respiração do Trovão.md:L430; Respiração do Trovão.md:L432; Respiração do Trovão.md:L434",
+        "note": "Cada esfera causa 1d6 de Dano Trovejante, acrescentando 1d6 de Dano Cortante por Nível de Respiração."
+      }
+    ],
+    "variants": [],
+    "effects": [],
+    "uncertain": [],
+    "unresolved": [
+      "L424: as esferas podem ser distribuídas entre até dois inimigos: alvos múltiplos por execução não têm campo.",
+      "L420: não ter esferas ativas do 1º Uso: estado de esferas não tipado.",
+      "L426: Esquiva ou Bloqueio contra CD 14 + DEX: o teste tipado é Esquiva; a escolha de Bloqueio não tem campo."
+    ],
+    "source": "Respiração do Trovão.md"
+  },
+  "folder": "88938084b7027587",
+  "sort": 90,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

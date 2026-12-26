@@ -1,0 +1,66 @@
+{
+  "_id": "15d36959ee83e5d8",
+  "_key": "!items!15d36959ee83e5d8",
+  "name": "Passiva Especial - Status de Quebra",
+  "type": "breathing-passive",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "breathing": "pedra",
+    "order": 1,
+    "name": "Passiva Especial - Status de Quebra",
+    "nameJp": "",
+    "sheet": "Respiração da Pedra.md:Respiração da Pedra.md:L26-L41",
+    "kind": "passiva",
+    "note": "",
+    "effects": [],
+    "uncertain": [],
+    "unresolved": [
+      "L30-L32: limite de acúmulos igual à FOR do praticante: a passiva tem cap fixo e não aceita atributo como teto.",
+      "L30: cada acúmulo reduz em 1 o resultado natural para Acerto Crítico: sem campo de limiar de crítico (ATTACK.critical só é nenhum ou automático).",
+      "L38: danos completamente evitados ou reduzidos a zero não geram acúmulo: condição de dano efetivo não tipada.",
+      "L40: o benefício acompanha o praticante ao trocar de arma: sem campo de escopo de equipamento."
+    ],
+    "source": "Respiração da Pedra.md:L30;L32;L36;L37;L38;L39;L40;L41",
+    "resources": [
+      {
+        "name": "Quebra",
+        "unit": "acúmulo",
+        "cap": null,
+        "gains": [
+          {
+            "when": "acerto",
+            "amount": 1,
+            "faixa": null,
+            "per": null,
+            "damageTypes": [],
+            "condition": "ação que causa Dano de Concussão efetivo; 1 por ação, qualquer número de golpes ou alvos (L36); também efeitos sísmicos e danos automáticos (L37)",
+            "bonusIfSwitch": 0
+          }
+        ],
+        "losses": [
+          {
+            "when": "combate",
+            "amount": null,
+            "condition": "acúmulos reiniciam ao fim do combate (L39)"
+          }
+        ],
+        "spends": [],
+        "tiers": [],
+        "recover": null,
+        "clearsAt": ""
+      }
+    ],
+    "states": [],
+    "limits": {
+      "perTurn": null,
+      "perCombat": null,
+      "perRound": null,
+      "cooldown": null
+    }
+  },
+  "folder": "3f88f30b98888555",
+  "sort": 60,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

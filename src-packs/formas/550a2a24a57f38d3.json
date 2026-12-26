@@ -1,0 +1,240 @@
+{
+  "_id": "550a2a24a57f38d3",
+  "_key": "!items!550a2a24a57f38d3",
+  "name": "5º Estilo - Grito da Tormenta",
+  "type": "form",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "breathing": "tormenta",
+    "catalogId": "",
+    "itemKey": "tormenta.5",
+    "groupKey": "",
+    "variantLabel": "",
+    "order": 5,
+    "name": "Grito da Tormenta",
+    "nameJp": "",
+    "sheet": "Respiração da Tormenta.md:180",
+    "maneuver": {
+      "label": "Especial",
+      "mode": "one",
+      "keys": [
+        "especial"
+      ]
+    },
+    "requiredBreathingLevel": 1,
+    "levelsShared": false,
+    "note": "Go no Kata - Arashi no Sakebi Tipo de Manobra: Especial O praticante libera uma explosão de pressão atmosférica, criando uma onda de choque que afasta os inimigos próximos. Área: Raio de 6m. A técnica não exige rolagem de Acerto. Nos Níveis 1 e 2, o inimigo utiliza VIT contra a CD da Tormenta. Sucesso: sofre metade do dano e evita as condições. Nos Níveis 3 e 4, o dano passa a ser inteiramente Sonoro, utilizando VIT contra CD 10 + DEX + FDV. Sucesso: recebe metade do dano e evita as condições. O Dano Sonoro não pode ser Esquivado ou Bloqueado.",
+    "levels": [
+      {
+        "level": 1,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração da Tormenta.md",
+        "cost": {
+          "pdr": 3,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 1 - Causa 1d8 de Impacto. Falha em VIT: Empurrado 3m e Desequilibrado. 3 PDR."
+        ],
+        "note": "Nível 1 - Causa 1d8 de Impacto. Falha em VIT: Empurrado 3m e Desequilibrado. 3 PDR."
+      },
+      {
+        "level": 2,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração da Tormenta.md",
+        "cost": {
+          "pdr": 4,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 2 - O dano aumenta para 1d10 de Impacto, mantendo os efeitos anteriores. 4 PDR."
+        ],
+        "note": "Nível 2 - O dano aumenta para 1d10 de Impacto, mantendo os efeitos anteriores. 4 PDR."
+      },
+      {
+        "level": 3,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração da Tormenta.md",
+        "cost": {
+          "pdr": 5,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 3 - Causa 1d12 + 1d4 de Dano Sonoro. Falha em VIT: Empurrado 4,5m e Desorientado. 5 PDR."
+        ],
+        "note": "Nível 3 - Causa 1d12 + 1d4 de Dano Sonoro. Falha em VIT: Empurrado 4,5m e Desorientado. 5 PDR."
+      },
+      {
+        "level": 4,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração da Tormenta.md",
+        "cost": {
+          "pdr": 6,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 4 - O dano aumenta para 2d6 + 1d4 de Dano Sonoro, mantendo os efeitos anteriores. 6 PDR."
+        ],
+        "note": "Nível 4 - O dano aumenta para 2d6 + 1d4 de Dano Sonoro, mantendo os efeitos anteriores. 6 PDR."
+      }
+    ],
+    "variants": [],
+    "effects": [],
+    "uncertain": [],
+    "unresolved": [],
+    "source": "Respiração da Tormenta.md"
+  },
+  "folder": "5124018bf4f94378",
+  "sort": 40,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

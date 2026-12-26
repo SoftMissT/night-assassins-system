@@ -8,21 +8,303 @@
     "breathing": "nevasca",
     "order": 2,
     "name": "Fluxo - Corrida do Luar",
-    "sheet": "Respiração da Nevasca.md:293",
+    "sheet": "Respiração da Nevasca.md:L293-L318",
     "steps": [
       {
-        "form": "de583ae8621cd7b1",
+        "form": "nevasca.5",
         "role": "executar imediatamente após",
-        "note": ""
+        "note": "Requisito (L297): executar imediatamente após a 5ª Forma"
+      }
+    ],
+    "levels": [
+      {
+        "level": 1,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "ataque",
+        "cost": {
+          "pdr": null,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [
+          {
+            "dice": "2d6",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Congelante",
+            "scope": "alvo",
+            "when": "movimento",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [],
+        "source": "Respiração da Nevasca.md:L307; Respiração da Nevasca.md:L305; Respiração da Nevasca.md:L315; Respiração da Nevasca.md:L317",
+        "note": "Nível 1 - Causa 2d6 de dano."
+      },
+      {
+        "level": 2,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "ataque",
+        "cost": {
+          "pdr": null,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [
+          {
+            "dice": "2d8",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Congelante",
+            "scope": "alvo",
+            "when": "movimento",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [],
+        "source": "Respiração da Nevasca.md:L309; Respiração da Nevasca.md:L305; Respiração da Nevasca.md:L315; Respiração da Nevasca.md:L317",
+        "note": "Nível 2 - O dano aumenta para 2d8."
+      },
+      {
+        "level": 3,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "ataque",
+        "cost": {
+          "pdr": null,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [
+          {
+            "dice": "3d8",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Congelante",
+            "scope": "alvo",
+            "when": "movimento",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [],
+        "source": "Respiração da Nevasca.md:L311; Respiração da Nevasca.md:L305; Respiração da Nevasca.md:L315; Respiração da Nevasca.md:L317",
+        "note": "Nível 3 - O dano aumenta para 3d8."
+      },
+      {
+        "level": 4,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "ataque",
+        "cost": {
+          "pdr": null,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [
+          {
+            "dice": "4d8",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Congelante",
+            "scope": "alvo",
+            "when": "movimento",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [],
+        "source": "Respiração da Nevasca.md:L313; Respiração da Nevasca.md:L305; Respiração da Nevasca.md:L315; Respiração da Nevasca.md:L317",
+        "note": "Nível 4 - O dano aumenta para 4d8."
       }
     ],
     "fixedCost": 2,
     "costUnit": "Cristais",
-    "limit": "",
-    "requires": "Executar imediatamente após a 5ª Forma.",
+    "limit": "uma execução do Fluxo por execução da Forma (L675)",
+    "limits": {
+      "perTurn": null,
+      "perCombat": null,
+      "perRound": null,
+      "cooldown": null
+    },
+    "requires": "Executar imediatamente após a 5ª Forma (L297); não exige que a 5ª tenha acertado (L671)",
     "finisher": "",
-    "note": "Ryūha - Gekkō Hashiri 「流派・月光走り」 Requisito: Executar imediatamente após a 5ª Forma. Custo: 2 Cristais. O praticante aproveita o impulso dos golpes ascendentes para deslizar rapidamente entre os inimigos. Patinação Instantânea: Poderá percorrer imediatamente até 3m sem provocar Ataques de Oportunidade ou consumir sua Ação de Movimento. Corte de Passagem: Cada inimigo cujo espaço for atravessado recebe Dano Congelante automático. Nível 1 - Causa 2d6 de dano. Nível 2 - O dano aumenta para 2d8. Nível 3 - O dano aumenta para 3d8. Nível 4 - O dano aumenta para 4d8. Cada inimigo poderá receber esse dano somente uma vez por execução do Fluxo. O dano automático não ativa Hipotermia, Cristalizar ou geração de Cristais.",
-    "uncertain": []
+    "note": "",
+    "uncertain": [],
+    "unresolved": [
+      "L303: Patinação Instantânea: até 3 m sem Ataques de Oportunidade nem Ação de Movimento: não tipada.",
+      "L305: Corte de Passagem: cada inimigo cujo espaço for atravessado recebe dano Congelante automático: não tipado (combo sem níveis).",
+      "L307: Nível 1 - 2d6 de dano: não tipado (combo sem níveis).",
+      "L309: Nível 2 - 2d8 de dano: não tipado (combo sem níveis).",
+      "L311: Nível 3 - 3d8 de dano: não tipado (combo sem níveis).",
+      "L313: Nível 4 - 4d8 de dano: não tipado (combo sem níveis).",
+      "L315: cada inimigo recebe esse dano uma vez por execução do Fluxo: não tipado."
+    ],
+    "source": "Respiração da Nevasca.md"
   },
   "folder": "9f299ee1578d89dc",
   "sort": 210,

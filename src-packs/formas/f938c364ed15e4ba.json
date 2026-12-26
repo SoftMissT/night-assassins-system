@@ -1,0 +1,249 @@
+{
+  "_id": "f938c364ed15e4ba",
+  "_key": "!items!f938c364ed15e4ba",
+  "name": "4ª Forma - A Ira de Tiamat",
+  "type": "form",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "breathing": "dragao",
+    "catalogId": "dragao_04",
+    "itemKey": "dragao.4",
+    "groupKey": "",
+    "variantLabel": "",
+    "order": 4,
+    "name": "A Ira de Tiamat",
+    "nameJp": "",
+    "sheet": "Respiração do Dragão.md:165",
+    "maneuver": {
+      "label": "Ataque",
+      "mode": "one",
+      "keys": [
+        "ataque"
+      ]
+    },
+    "requiredBreathingLevel": 1,
+    "levelsShared": false,
+    "note": "Shi no Kata - Tiamato no Ikari Tipo de Manobra: Ataque O praticante desfere um golpe envolto por uma manifestação dracônica, estimulando sua resistência e acelerando temporariamente a recuperação de seu corpo. Realize um Ataque Padrão utilizando sua arma. Caso acerte, além do dano normal, ativa o efeito de Regeneração de Tiamat.",
+    "levels": [
+      {
+        "level": 1,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração do Dragão.md",
+        "cost": {
+          "pdr": 4,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 1 - Recupera 1d4 PDV ao final de cada um de seus próximos 2 turnos, incluindo o da ativação. 4 PDR."
+        ],
+        "note": "Nível 1 - Recupera 1d4 PDV ao final de cada um de seus próximos 2 turnos, incluindo o da ativação. 4 PDR."
+      },
+      {
+        "level": 2,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração do Dragão.md",
+        "cost": {
+          "pdr": 4,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 2 - A recuperação aumenta para 1d4 + 1 PDV por turno. 4 PDR."
+        ],
+        "note": "Nível 2 - A recuperação aumenta para 1d4 + 1 PDV por turno. 4 PDR."
+      },
+      {
+        "level": 3,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração do Dragão.md",
+        "cost": {
+          "pdr": 5,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 3 - A recuperação aumenta para 1d6 + 1 PDV por turno. 5 PDR."
+        ],
+        "note": "Nível 3 - A recuperação aumenta para 1d6 + 1 PDV por turno. 5 PDR."
+      },
+      {
+        "level": 4,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração do Dragão.md",
+        "cost": {
+          "pdr": 5,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 4 - A recuperação aumenta para 1d6 + VIT por turno, considerando no máximo +3 de VIT nessa recuperação. 5 PDR."
+        ],
+        "note": "Nível 4 - A recuperação aumenta para 1d6 + VIT por turno, considerando no máximo +3 de VIT nessa recuperação. 5 PDR."
+      }
+    ],
+    "variants": [],
+    "effects": [
+      {
+        "name": "Impulso de Tiamat",
+        "note": "Se o ataque acertar, o praticante poderá realizar um teste de DEX contra CD 12. Em caso de sucesso, recebe Ilusão de Voo até o final de seu próximo turno, mas sem os bônus de Acerto ou Defesa da 2ª Forma. Esse teste não concede deslocamento ou ação adicional."
+      },
+      {
+        "name": "Restrições",
+        "note": "A Regeneração somente é ativada se o ataque acertar. Somente uma ativação de Regeneração de Tiamat poderá ocorrer por combate. A recuperação não ultrapassa o PDV Máximo. O efeito não recupera Dano de Ferida. Novas ativações da técnica não acumulam regenerações."
+      }
+    ],
+    "uncertain": [],
+    "unresolved": [],
+    "source": "Respiração do Dragão.md"
+  },
+  "folder": "307e5b08c0c09fbe",
+  "sort": 20,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

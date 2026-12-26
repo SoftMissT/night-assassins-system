@@ -1,0 +1,245 @@
+{
+  "_id": "cfdb4295206b0950",
+  "_key": "!items!cfdb4295206b0950",
+  "name": "6º Estilo - Rajada de Espinhos",
+  "type": "form",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "breathing": "grama",
+    "catalogId": "grama_06",
+    "itemKey": "grama.6",
+    "groupKey": "",
+    "variantLabel": "",
+    "order": 6,
+    "name": "Rajada de Espinhos",
+    "nameJp": "",
+    "sheet": "Respiração da Grama.md:146",
+    "maneuver": {
+      "label": "Ataque",
+      "mode": "one",
+      "keys": [
+        "ataque"
+      ]
+    },
+    "requiredBreathingLevel": 1,
+    "levelsShared": false,
+    "note": "Roku no Kata - Toge no Bakufū Tipo de Manobra: Ataque O praticante dispara cinco espinhos cortantes de sua Nichirin, lançando-os em trajetórias diferentes contra o mesmo inimigo. Cada espinho exige uma rolagem de Acerto independente. Acertos Críticos: Cada espinho que obtiver um Acerto Crítico causará 150% de seu dano, em vez de 200%, arredondando para cima. Bloqueio: O inimigo recebe -2 nas rolagens de Bloqueio contra os espinhos. Efeitos de Contato: Caso apenas 1 ou 2 espinhos acertem, o efeito de contato será aplicado uma única vez. Caso 3 ou mais acertem, até 3 acertos poderão aplicar o efeito.",
+    "levels": [
+      {
+        "level": 1,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração da Grama.md",
+        "cost": {
+          "pdr": 2,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 1 - Dispara 5 espinhos, causando 1d6 de dano por acerto. 2 PDR."
+        ],
+        "note": "Nível 1 - Dispara 5 espinhos, causando 1d6 de dano por acerto. 2 PDR."
+      },
+      {
+        "level": 2,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração da Grama.md",
+        "cost": {
+          "pdr": 3,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 2 - O dano aumenta para 1d6 + DEX por espinho. 3 PDR."
+        ],
+        "note": "Nível 2 - O dano aumenta para 1d6 + DEX por espinho. 3 PDR."
+      },
+      {
+        "level": 3,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração da Grama.md",
+        "cost": {
+          "pdr": 3,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 3 - O dano aumenta para 2d4 + DEX por espinho. 3 PDR."
+        ],
+        "note": "Nível 3 - O dano aumenta para 2d4 + DEX por espinho. 3 PDR."
+      },
+      {
+        "level": 4,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração da Grama.md",
+        "cost": {
+          "pdr": 4,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 4 - O dano aumenta para 2d6 + DEX por espinho. 4 PDR."
+        ],
+        "note": "Nível 4 - O dano aumenta para 2d6 + DEX por espinho. 4 PDR."
+      }
+    ],
+    "variants": [],
+    "effects": [
+      {
+        "name": "Sinergia com Aliados",
+        "note": "Para cada espinho bem-sucedido, um aliado de Respiração compatível que já tenha utilizado sua Respiração da Recuperação durante o combate poderá recuperar um uso dessa habilidade. Respirações de Sinergia: Flores, Insetos, Madeira e Luz."
+      }
+    ],
+    "uncertain": [],
+    "unresolved": [],
+    "source": "Respiração da Grama.md"
+  },
+  "folder": "b8f22d415cdbe802",
+  "sort": 50,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

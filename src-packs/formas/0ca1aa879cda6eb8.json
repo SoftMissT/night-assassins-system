@@ -1,0 +1,238 @@
+{
+  "_id": "0ca1aa879cda6eb8",
+  "_key": "!items!0ca1aa879cda6eb8",
+  "name": "6ª Forma - Arte Corrosiva",
+  "type": "form",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "breathing": "veneno",
+    "catalogId": "veneno_07",
+    "itemKey": "veneno.6",
+    "groupKey": "",
+    "variantLabel": "",
+    "order": 6,
+    "name": "Arte Corrosiva",
+    "nameJp": "",
+    "sheet": "Respiração do Veneno.md:255",
+    "maneuver": {
+      "label": "Ataque",
+      "mode": "one",
+      "keys": [
+        "ataque"
+      ]
+    },
+    "requiredBreathingLevel": 2,
+    "levelsShared": false,
+    "note": "Roku no Kata - Fushoku-sei Ato Tipo de Manobra: Ataque Libera uma lâmina ou projétil de ácido sobrenatural que perfura defesas orgânicas e materiais. Faz rolagem normal de Acerto contra Esquiva, sem Bloqueio. Se acertar, aplica o estado Corroído e as Doses descritas. Cada acerto de Ácido reduz em 1 uma RD ativa do alvo, conforme Tipos de Dano. O dano extra por venenos é calculado uma vez por uso, sem consumir os venenos nem incluir novas aplicações geradas por este golpe. Não é multiplicado por crítico. Corroído dura dois turnos, e reaplicar a Forma acrescenta +1d6 ao dano recorrente de Corroído, até um máximo de 6d6 por usuário, renovando a duração. O dano periódico de Corroído não gera Doses.",
+    "levels": [
+      {
+        "level": 1,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "intencional",
+        "mechanic": null,
+        "cost": {
+          "pdr": null,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [],
+        "source": "Respiração do Veneno.md",
+        "note": "Nível 1 - Não é possível utilizar esta técnica."
+      },
+      {
+        "level": 2,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração do Veneno.md",
+        "cost": {
+          "pdr": 4,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 2 - Causa 4d10 + CAR de Dano Ácido, aplica Corroído de 1d6 por turno e Cegueira Parcial por 2 turnos. Aplica 2 Doses no total, caso possa envenenar o alvo. 4 PDR."
+        ],
+        "note": "Nível 2 - Causa 4d10 + CAR de Dano Ácido, aplica Corroído de 1d6 por turno e Cegueira Parcial por 2 turnos. Aplica 2 Doses no total, caso possa envenenar o alvo. 4 PDR."
+      },
+      {
+        "level": 3,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração do Veneno.md",
+        "cost": {
+          "pdr": 5,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 3 - Causa 5d10 + CAR de Dano Ácido, aplica Corroído de 2d6 por turno, Cegueira Parcial por 3 turnos e causa dano adicional imediato igual à soma dos valores médios atuais de dano por turno dos venenos ativos sobre o alvo antes do golpe, arredondados para cima. Aplica 2 Doses no total. 5 PDR."
+        ],
+        "note": "Nível 3 - Causa 5d10 + CAR de Dano Ácido, aplica Corroído de 2d6 por turno, Cegueira Parcial por 3 turnos e causa dano adicional imediato igual à soma dos valores médios atuais de dano por turno dos venenos ativos sobre o alvo antes do golpe, arredondados para cima. Aplica 2 Doses no total. 5 PDR."
+      },
+      {
+        "level": 4,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração do Veneno.md",
+        "cost": {
+          "pdr": 6,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 4 - Causa 7d10 + CAR de Dano Ácido, aplica Corroído de 3d6 por turno, Cegueira Parcial por 4 turnos e o mesmo dano adicional por venenos ativos. Aplica 3 Doses no total. Após o golpe, pode ficar Furtivo se a nuvem criada interromper a linha de visão do alvo. 6 PDR."
+        ],
+        "note": "Nível 4 - Causa 7d10 + CAR de Dano Ácido, aplica Corroído de 3d6 por turno, Cegueira Parcial por 4 turnos e o mesmo dano adicional por venenos ativos. Aplica 3 Doses no total. Após o golpe, pode ficar Furtivo se a nuvem criada interromper a linha de visão do alvo. 6 PDR."
+      }
+    ],
+    "variants": [],
+    "effects": [],
+    "uncertain": [],
+    "unresolved": [],
+    "source": "Respiração do Veneno.md"
+  },
+  "folder": "cd7175f098105ef6",
+  "sort": 50,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

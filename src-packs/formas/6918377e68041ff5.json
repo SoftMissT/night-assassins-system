@@ -1,0 +1,245 @@
+{
+  "_id": "6918377e68041ff5",
+  "_key": "!items!6918377e68041ff5",
+  "name": "5ª Forma - A Preguiça de Mushu",
+  "type": "form",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "breathing": "dragao",
+    "catalogId": "dragao_05",
+    "itemKey": "dragao.5",
+    "groupKey": "",
+    "variantLabel": "",
+    "order": 5,
+    "name": "A Preguiça de Mushu",
+    "nameJp": "",
+    "sheet": "Respiração do Dragão.md:208",
+    "maneuver": {
+      "label": "Especial",
+      "mode": "one",
+      "keys": [
+        "especial"
+      ]
+    },
+    "requiredBreathingLevel": 1,
+    "levelsShared": false,
+    "note": "Go no Kata - Mushū no Namakemono Tipo de Manobra: Especial O praticante manifesta uma labareda dracônica que envolve o adversário e interfere em sua concentração, dificultando seus movimentos e a execução de técnicas. Escolha um inimigo a até 9m. O alvo deverá realizar um teste de DEX contra CD 10 + FDV do praticante. Em caso de falha, recebe o efeito correspondente ao nível da técnica. Desequilibrado: O alvo recebe −2 na próxima Defesa. Desorientado: O alvo recebe −2 em Acerto e não poderá utilizar Reações durante 1 turno.",
+    "levels": [
+      {
+        "level": 1,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração do Dragão.md",
+        "cost": {
+          "pdr": 3,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 1 - Aplica Desequilibrado. 3 PDR."
+        ],
+        "note": "Nível 1 - Aplica Desequilibrado. 3 PDR."
+      },
+      {
+        "level": 2,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração do Dragão.md",
+        "cost": {
+          "pdr": 4,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 2 - Aplica Desorientado por 1 turno. 4 PDR."
+        ],
+        "note": "Nível 2 - Aplica Desorientado por 1 turno. 4 PDR."
+      },
+      {
+        "level": 3,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração do Dragão.md",
+        "cost": {
+          "pdr": 5,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 3 - Aplica Desorientado por 1 turno e o alvo perde 1 PDR, caso possua esse recurso. 5 PDR."
+        ],
+        "note": "Nível 3 - Aplica Desorientado por 1 turno e o alvo perde 1 PDR, caso possua esse recurso. 5 PDR."
+      },
+      {
+        "level": 4,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração do Dragão.md",
+        "cost": {
+          "pdr": 6,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 4 - Aplica Desorientado por 1 turno e o alvo perde até 2 PDR, caso possua esse recurso. 6 PDR."
+        ],
+        "note": "Nível 4 - Aplica Desorientado por 1 turno e o alvo perde até 2 PDR, caso possua esse recurso. 6 PDR."
+      }
+    ],
+    "variants": [],
+    "effects": [
+      {
+        "name": "Restrições",
+        "note": "A técnica não causa dano direto. A perda de PDR não poderá reduzir o recurso abaixo de zero. Não aplica Exaustão automaticamente. Cada inimigo poderá ser afetado com sucesso por esta Forma uma única vez por combate. Ativações repetidas não acumulam penalidades ou perda de PDR."
+      }
+    ],
+    "uncertain": [],
+    "unresolved": [],
+    "source": "Respiração do Dragão.md"
+  },
+  "folder": "307e5b08c0c09fbe",
+  "sort": 30,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

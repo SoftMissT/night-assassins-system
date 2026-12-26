@@ -1,16 +1,19 @@
 {
   "_id": "e3f57b094e29d1fa",
   "_key": "!items!e3f57b094e29d1fa",
-  "name": "5º Estilo - Coração da Montanha",
+  "name": "5ª Forma - Coração da Montanha",
   "type": "form",
   "img": "icons/svg/item-bag.svg",
   "system": {
     "breathing": "pedra",
     "catalogId": "pedra_05",
+    "itemKey": "pedra.5",
+    "groupKey": "",
+    "variantLabel": "",
     "order": 5,
-    "name": "Coração da Montanha",
-    "nameJp": "",
-    "sheet": "Respiração da Pedra.md:192",
+    "name": "5ª Forma - Coração da Montanha",
+    "nameJp": "Go no Kata - Kaifuku-ryoku",
+    "sheet": "Respiração da Pedra.md:L192-L270",
     "maneuver": {
       "label": "Especial",
       "mode": "one",
@@ -20,80 +23,404 @@
     },
     "requiredBreathingLevel": 1,
     "levelsShared": false,
-    "note": "Go no Kata - Kaifuku-ryoku Tipo de Manobra: Especial Custo Fixo: 5 PDR. Duração: 3 turnos, contando o turno da ativação. Limite: Uma utilização por combate. O praticante estabiliza sua respiração e firma o corpo no terreno, transformando sua postura em uma fortaleza. As vibrações do solo ampliam sua percepção, enquanto sua força permite absorver e devolver impactos. Os benefícios são cumulativos conforme o Nível de Respiração.",
+    "note": "",
     "levels": [
       {
         "level": 1,
+        "remove": [],
+        "immunity": [],
+        "push": null,
         "gap": "",
-        "pdr": 5,
-        "mechanic": "texto",
-        "damage": "",
-        "damageTypes": [],
-        "test": "",
-        "apply": "",
-        "buff": "",
-        "resource": "",
-        "limits": "",
-        "note": "Nível 1 - Corpo de Pedra Recebe Resistência a Dano Cortante, Perfurante e de Concussão, sofrendo metade do dano dessas fontes. Enquanto estiver apoiado no solo, também recebe Vantagem nos testes para resistir a Derrubado e Empurrado. 5 PDR."
+        "mechanic": "utilidade",
+        "cost": {
+          "pdr": 5,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [
+          {
+            "target": "self",
+            "stat": "reducao-pct",
+            "value": 50,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": 3,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "Resistência a Cortante, Perfurante e Concussão: metade do dano físico comum, após reduções numéricas (L210)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": 1,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "L212: Vantagem em testes para resistir a Derrubado e Empurrado, apoiado no solo: sem campo de vantagem em resistência."
+        ],
+        "source": "Respiração da Pedra.md:L212; Respiração da Pedra.md:L198; Respiração da Pedra.md:L200; Respiração da Pedra.md:L202; Respiração da Pedra.md:L208; Respiração da Pedra.md:L210",
+        "note": "Enquanto estiver apoiado no solo, também recebe Vantagem nos testes para resistir a Derrubado e Empurrado. 5 PDR."
       },
       {
         "level": 2,
+        "remove": [],
+        "immunity": [],
+        "push": null,
         "gap": "",
-        "pdr": 5,
-        "mechanic": "texto",
-        "damage": "",
-        "damageTypes": [],
-        "test": "",
-        "apply": "",
-        "buff": "",
-        "resource": "",
-        "limits": "",
-        "note": "Nível 2 - Sentido Sísmico Mantém os benefícios anteriores e percebe a posição aproximada de criaturas em movimento, num raio de 6m, desde que estejam em contato com o mesmo terreno. A percepção não funciona contra criaturas voadoras ou sem contato adequado com o solo. 5 PDR."
+        "mechanic": "utilidade",
+        "cost": {
+          "pdr": 5,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [
+          {
+            "target": "self",
+            "stat": "reducao-pct",
+            "value": 50,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": 3,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "Resistência a Cortante, Perfurante e Concussão: metade do dano físico comum (L210)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": 1,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "L216: Sentido Sísmico: percebe a posição aproximada de criaturas em movimento a 6 m, em contato com o solo; sem sentido sísmico no contrato.",
+          "L218: a percepção não funciona contra voadores nem sem contato com o solo: condição não tipada.",
+          "L212: Vantagem em testes para resistir a Derrubado e Empurrado, apoiado no solo (benefício do N1, mantido): sem campo de vantagem em resistência."
+        ],
+        "source": "Respiração da Pedra.md:L218; Respiração da Pedra.md:L198; Respiração da Pedra.md:L200; Respiração da Pedra.md:L202; Respiração da Pedra.md:L214; Respiração da Pedra.md:L216",
+        "note": "A percepção não funciona contra criaturas voadoras ou sem contato adequado com o solo. 5 PDR."
       },
       {
         "level": 3,
+        "remove": [],
+        "immunity": [],
+        "push": null,
         "gap": "",
-        "pdr": 5,
-        "mechanic": "texto",
-        "damage": "",
-        "damageTypes": [],
-        "test": "",
-        "apply": "",
-        "buff": "",
-        "resource": "",
-        "limits": "",
-        "note": "Nível 3 - Contra-Impacto Sísmico Mantém os benefícios anteriores. Uma vez por rodada, após um Bloqueio bem-sucedido, poderá gastar 1 PDR para transmitir uma onda de Concussão contra o agressor, desde que ele esteja a até 3m e em contato com o solo. O inimigo realiza FOR contra CD 10 + FOR do praticante. Falha - Recebe 1d6 de Concussão e é empurrado 1,5m. Sucesso - Evita o dano e o empurrão. O Contra-Impacto não exige uma nova Reação. 5 PDR na ativação + 1 PDR por Contra-Impacto."
+        "mechanic": "reacao-contra-ataque",
+        "cost": {
+          "pdr": 5,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [
+          {
+            "dice": "1d6",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Concussão",
+            "scope": "alvo",
+            "when": "falha-no-teste",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": {
+          "attr": "FOR",
+          "cd": {
+            "base": 10,
+            "attrs": [
+              "FOR"
+            ],
+            "levelHalf": false,
+            "fromRoll": "",
+            "perDamage": null
+          },
+          "onSuccess": "evita",
+          "onFail": "dano",
+          "once": "por-ativacao",
+          "who": "alvo"
+        },
+        "apply": [],
+        "buff": [
+          {
+            "target": "self",
+            "stat": "reducao-pct",
+            "value": 50,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": 3,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "Resistência a Cortante, Perfurante e Concussão (L210)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
+        "resource": [
+          {
+            "name": "PDR",
+            "target": "self",
+            "gain": 0,
+            "spend": 1,
+            "cap": null,
+            "when": "contra-ataque",
+            "per": null,
+            "condition": "por Contra-Impacto: 1 PDR por uso, além dos 5 da ativação (L232)",
+            "mode": "",
+            "dice": "",
+            "attrs": [],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
+        "limits": {
+          "perTurn": null,
+          "perCombat": 1,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "L212: Vantagem em testes para resistir a Derrubado e Empurrado (benefício do N1, mantido): sem campo de vantagem em resistência.",
+          "L216: Sentido Sísmico (benefício do N2, mantido): percepção aproximada de criaturas a 6 m; sem sentido sísmico no contrato.",
+          "L218: a percepção não funciona contra voadores nem sem contato com o solo: condição não tipada.",
+          "L228: falha no Contra-Impacto também empurra o inimigo 1,5 m: deslocamento forçado não tem campo no contrato."
+        ],
+        "source": "Respiração da Pedra.md:L232; Respiração da Pedra.md:L220; Respiração da Pedra.md:L222; Respiração da Pedra.md:L224; Respiração da Pedra.md:L226; Respiração da Pedra.md:L228; Respiração da Pedra.md:L230",
+        "note": "O Contra-Impacto não exige uma nova Reação. 5 PDR na ativação + 1 PDR por Contra-Impacto."
       },
       {
         "level": 4,
+        "remove": [],
+        "immunity": [],
+        "push": null,
         "gap": "",
-        "pdr": 5,
-        "mechanic": "texto",
-        "damage": "",
-        "damageTypes": [],
-        "test": "",
-        "apply": "",
-        "buff": "",
-        "resource": "",
-        "limits": "",
-        "note": "Nível 4 - Terremoto de Retaliação Mantém os benefícios anteriores. O Contra-Impacto passa a causar 2d6 de Concussão. Caso o inimigo falhe no teste de FOR, o praticante poderá escolher entre: Empurrar - Desloca o inimigo até 3m. Derrubar - Aplica Derrubado ao inimigo. O impacto também poderá tornar o solo em um raio de 1,5m ao redor do alvo um Terreno Difícil até o início do próximo turno do praticante. 5 PDR na ativação + 1 PDR por Contra-Impacto."
+        "mechanic": "reacao-contra-ataque",
+        "cost": {
+          "pdr": 5,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [
+          {
+            "dice": "2d6",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Concussão",
+            "scope": "alvo",
+            "when": "falha-no-teste",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": {
+          "attr": "FOR",
+          "cd": {
+            "base": 10,
+            "attrs": [
+              "FOR"
+            ],
+            "levelHalf": false,
+            "fromRoll": "",
+            "perDamage": null
+          },
+          "onSuccess": "evita",
+          "onFail": "dano",
+          "once": "por-ativacao",
+          "who": "alvo"
+        },
+        "apply": [],
+        "buff": [
+          {
+            "target": "self",
+            "stat": "reducao-pct",
+            "value": 50,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": 3,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "Resistência a Cortante, Perfurante e Concussão (L210)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
+        "resource": [
+          {
+            "name": "PDR",
+            "target": "self",
+            "gain": 0,
+            "spend": 1,
+            "cap": null,
+            "when": "contra-ataque",
+            "per": null,
+            "condition": "por Contra-Impacto: 1 PDR por uso, além dos 5 da ativação (L248)",
+            "mode": "",
+            "dice": "",
+            "attrs": [],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
+        "limits": {
+          "perTurn": null,
+          "perCombat": 1,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [
+          "Empurrar até 3 m",
+          "Derrubar"
+        ],
+        "unresolved": [
+          "L212: Vantagem em testes para resistir a Derrubado e Empurrado (benefício do N1, mantido): sem campo de vantagem em resistência.",
+          "L216: Sentido Sísmico (benefício do N2, mantido): percepção aproximada de criaturas a 6 m; sem sentido sísmico no contrato.",
+          "L218: a percepção não funciona contra voadores nem sem contato com o solo: condição não tipada.",
+          "L228: falha no Contra-Impacto também empurra o inimigo 1,5 m (benefício do N3, mantido): deslocamento forçado não tem campo no contrato.",
+          "L246: o impacto torna em Terreno Difícil o solo em 1,5 m ao redor do alvo até o início do próximo turno do praticante: sem campo de terreno."
+        ],
+        "source": "Respiração da Pedra.md:L248; Respiração da Pedra.md:L236; Respiração da Pedra.md:L238; Respiração da Pedra.md:L240; Respiração da Pedra.md:L242; Respiração da Pedra.md:L244; Respiração da Pedra.md:L246",
+        "note": "5 PDR na ativação + 1 PDR por Contra-Impacto."
       }
     ],
     "variants": [],
-    "effects": [
-      {
-        "name": "Regras do Coração da Montanha",
-        "note": "Resistência: O dano físico comum é reduzido à metade após as reduções numéricas aplicáveis, arredondando o resultado final para baixo. Sentido Sísmico: Revela posições aproximadas e movimentações, mas não identifica automaticamente características, habilidades ou intenções dos inimigos. Contra-Impacto: Pode gerar 1 acúmulo de Quebra quando causar Concussão efetiva, respeitando o limite de um acúmulo por ação ou evento defensivo que o originou. Retaliações: Um mesmo Bloqueio não poderá gerar simultaneamente o Contra-Impacto desta Forma e o contra-ataque da 3ª Forma. O praticante deverá escolher um deles. Contato com o Solo: A perda de contato com o terreno suspende apenas os benefícios que dependem dele. A Resistência física continua funcionando."
-      },
-      {
-        "name": "Sinergia - Marca do Exterminador",
-        "note": "Caso o praticante ative a Marca do Exterminador durante um combate em que já tenha utilizado Coração da Montanha, poderá reativar esta técnica automaticamente. Essa reativação não exige uma nova ação nem custo adicional de ativação. Os benefícios permanecerão ativos até o final do combate, encerrando-se antecipadamente caso uma regra específica da Marca ou do personagem determine o contrário. O custo de 1 PDR por Contra-Impacto continua sendo aplicado normalmente."
-      }
+    "effects": [],
+    "uncertain": [],
+    "unresolved": [
+      "L250-L260: Regras do Coração: a Resistência só vale com a regra de metade; Sentido Sísmico não identifica características; Retaliação: um Bloqueio não gera Contra-Impacto e contra-ataque da 3ª ao mesmo tempo; sem campos de escolha nem de exclusão.",
+      "L262-L270: Sinergia Marca do Exterminador: reativa sem custo de ativação; o custo de 1 PDR por Contra-Impacto continua valendo: reativação não tipada."
     ],
-    "uncertain": []
+    "source": "Respiração da Pedra.md"
   },
   "folder": "3f88f30b98888555",
-  "sort": 40,
+  "sort": 50,
   "flags": {},
   "effects": [],
   "_stats": {}

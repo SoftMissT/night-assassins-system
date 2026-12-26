@@ -1,0 +1,48 @@
+{
+  "_id": "c28d14f598304e74",
+  "_key": "!items!c28d14f598304e74",
+  "name": "Combinação 1ª + 9ª",
+  "type": "form-combo",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "breathing": "chamas",
+    "order": 1,
+    "name": "Combinação 1ª + 9ª",
+    "sheet": "Respiração da Chamas.md:L45-L47;L324-L332",
+    "steps": [
+      {
+        "form": "chamas.1",
+        "role": "no mesmo turno de Rengoku (1ª Forma e Ataque Padrão extra)",
+        "note": ""
+      },
+      {
+        "form": "chamas.9",
+        "role": "Rengoku; mesmo com Ação Completa",
+        "note": ""
+      }
+    ],
+    "levels": [],
+    "fixedCost": null,
+    "costUnit": "",
+    "limit": "Rengoku: uma vez por combate.",
+    "limits": {
+      "perTurn": null,
+      "perCombat": 1,
+      "perRound": null,
+      "cooldown": null
+    },
+    "requires": "Fogo Fátuo das duas técnicas é somado antes do dano; Rengoku recebe os dados adicionais do 1º Estilo (L326-L328).",
+    "finisher": "",
+    "note": "",
+    "uncertain": [],
+    "unresolved": [
+      "L330: exceção específica às regras de ação (uso no mesmo turno de Rengoku com Ação Completa)."
+    ],
+    "source": "Respiração da Chamas.md"
+  },
+  "folder": "26ff01884e6dc8c3",
+  "sort": 100,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

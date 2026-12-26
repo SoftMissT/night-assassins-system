@@ -1,0 +1,456 @@
+{
+  "_id": "ae5eb67a7be8fec6",
+  "_key": "!items!ae5eb67a7be8fec6",
+  "name": "4ª Forma - Raio Distante - 2º Uso - Quatro Raios",
+  "type": "form",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "breathing": "trovao",
+    "catalogId": "",
+    "itemKey": "trovao.4.2",
+    "groupKey": "trovao.4",
+    "variantLabel": "2º Uso - Quatro Raios",
+    "order": 4,
+    "name": "4ª Forma - Raio Distante - 2º Uso - Quatro Raios",
+    "nameJp": "Shi no Kata - Enrai",
+    "sheet": "Respiração do Trovão.md:L284-L326",
+    "maneuver": {
+      "label": "Ataque",
+      "mode": "one",
+      "keys": [
+        "ataque"
+      ]
+    },
+    "requiredBreathingLevel": 1,
+    "levelsShared": true,
+    "note": "",
+    "levels": [
+      {
+        "level": 1,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "ataque-multiplo",
+        "cost": {
+          "pdr": 4,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "teste-alvo",
+          "bonus": 0,
+          "advantage": false,
+          "count": 4,
+          "perAttackRoll": true,
+          "vs": "esquiva",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [
+          {
+            "dice": "2d6",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Trovejante",
+            "scope": "alvo",
+            "when": "falha-no-teste",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": {
+          "attr": "ESQUIVA",
+          "cd": {
+            "base": 12,
+            "attrs": [
+              "DEX"
+            ],
+            "levelHalf": false,
+            "fromRoll": "",
+            "perDamage": null
+          },
+          "onSuccess": "evita",
+          "onFail": "dano",
+          "once": "nenhum",
+          "who": "alvo"
+        },
+        "apply": [],
+        "buff": [],
+        "resource": [
+          {
+            "name": "Energia",
+            "target": "self",
+            "gain": 1,
+            "spend": 0,
+            "cap": 4,
+            "when": "acerto",
+            "per": null,
+            "condition": "+1 para cada raio que atingir, máximo de 4 por execução (L320)",
+            "mode": "",
+            "dice": "",
+            "attrs": [],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": {
+          "m": 10,
+          "target": "inimigo"
+        },
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "L314: quatro raios distribuídos entre até dois inimigos: alvos múltiplos por Forma não têm campo.",
+          "L322: Eletrocutado atingido por pelo menos dois raios perde a resistência a Dano Cortante das técnicas do praticante por 2 turnos: resistência não tipada; não remove imunidades (L324)."
+        ],
+        "source": "Respiração do Trovão.md:L310; Respiração do Trovão.md:L312; Respiração do Trovão.md:L314; Respiração do Trovão.md:L316; Respiração do Trovão.md:L318; Respiração do Trovão.md:L320; Respiração do Trovão.md:L322; Respiração do Trovão.md:L324; Respiração do Trovão.md:L326",
+        "note": "2º Uso - Quatro Raios"
+      },
+      {
+        "level": 2,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "ataque-multiplo",
+        "cost": {
+          "pdr": 4,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "teste-alvo",
+          "bonus": 0,
+          "advantage": false,
+          "count": 4,
+          "perAttackRoll": true,
+          "vs": "esquiva",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [
+          {
+            "dice": "2d6",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Trovejante",
+            "scope": "alvo",
+            "when": "falha-no-teste",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": {
+          "attr": "ESQUIVA",
+          "cd": {
+            "base": 12,
+            "attrs": [
+              "DEX"
+            ],
+            "levelHalf": false,
+            "fromRoll": "",
+            "perDamage": null
+          },
+          "onSuccess": "evita",
+          "onFail": "dano",
+          "once": "nenhum",
+          "who": "alvo"
+        },
+        "apply": [],
+        "buff": [],
+        "resource": [
+          {
+            "name": "Energia",
+            "target": "self",
+            "gain": 1,
+            "spend": 0,
+            "cap": 4,
+            "when": "acerto",
+            "per": null,
+            "condition": "+1 para cada raio que atingir, máximo de 4 por execução (L320)",
+            "mode": "",
+            "dice": "",
+            "attrs": [],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": {
+          "m": 10,
+          "target": "inimigo"
+        },
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "L314: quatro raios distribuídos entre até dois inimigos: alvos múltiplos por Forma não têm campo.",
+          "L322: Eletrocutado atingido por pelo menos dois raios perde a resistência a Dano Cortante das técnicas do praticante por 2 turnos: resistência não tipada; não remove imunidades (L324)."
+        ],
+        "source": "Respiração do Trovão.md:L310; Respiração do Trovão.md:L312; Respiração do Trovão.md:L314; Respiração do Trovão.md:L316; Respiração do Trovão.md:L318; Respiração do Trovão.md:L320; Respiração do Trovão.md:L322; Respiração do Trovão.md:L324; Respiração do Trovão.md:L326",
+        "note": "2º Uso - Quatro Raios"
+      },
+      {
+        "level": 3,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "ataque-multiplo",
+        "cost": {
+          "pdr": 4,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "teste-alvo",
+          "bonus": 0,
+          "advantage": false,
+          "count": 4,
+          "perAttackRoll": true,
+          "vs": "esquiva",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [
+          {
+            "dice": "2d6",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Trovejante",
+            "scope": "alvo",
+            "when": "falha-no-teste",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": {
+          "attr": "ESQUIVA",
+          "cd": {
+            "base": 12,
+            "attrs": [
+              "DEX"
+            ],
+            "levelHalf": false,
+            "fromRoll": "",
+            "perDamage": null
+          },
+          "onSuccess": "evita",
+          "onFail": "dano",
+          "once": "nenhum",
+          "who": "alvo"
+        },
+        "apply": [],
+        "buff": [],
+        "resource": [
+          {
+            "name": "Energia",
+            "target": "self",
+            "gain": 1,
+            "spend": 0,
+            "cap": 4,
+            "when": "acerto",
+            "per": null,
+            "condition": "+1 para cada raio que atingir, máximo de 4 por execução (L320)",
+            "mode": "",
+            "dice": "",
+            "attrs": [],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": {
+          "m": 10,
+          "target": "inimigo"
+        },
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "L314: quatro raios distribuídos entre até dois inimigos: alvos múltiplos por Forma não têm campo.",
+          "L322: Eletrocutado atingido por pelo menos dois raios perde a resistência a Dano Cortante das técnicas do praticante por 2 turnos: resistência não tipada; não remove imunidades (L324)."
+        ],
+        "source": "Respiração do Trovão.md:L310; Respiração do Trovão.md:L312; Respiração do Trovão.md:L314; Respiração do Trovão.md:L316; Respiração do Trovão.md:L318; Respiração do Trovão.md:L320; Respiração do Trovão.md:L322; Respiração do Trovão.md:L324; Respiração do Trovão.md:L326",
+        "note": "2º Uso - Quatro Raios"
+      },
+      {
+        "level": 4,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "ataque-multiplo",
+        "cost": {
+          "pdr": 4,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "teste-alvo",
+          "bonus": 0,
+          "advantage": false,
+          "count": 4,
+          "perAttackRoll": true,
+          "vs": "esquiva",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [
+          {
+            "dice": "2d6",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Trovejante",
+            "scope": "alvo",
+            "when": "falha-no-teste",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": {
+          "attr": "ESQUIVA",
+          "cd": {
+            "base": 12,
+            "attrs": [
+              "DEX"
+            ],
+            "levelHalf": false,
+            "fromRoll": "",
+            "perDamage": null
+          },
+          "onSuccess": "evita",
+          "onFail": "dano",
+          "once": "nenhum",
+          "who": "alvo"
+        },
+        "apply": [],
+        "buff": [],
+        "resource": [
+          {
+            "name": "Energia",
+            "target": "self",
+            "gain": 1,
+            "spend": 0,
+            "cap": 4,
+            "when": "acerto",
+            "per": null,
+            "condition": "+1 para cada raio que atingir, máximo de 4 por execução (L320)",
+            "mode": "",
+            "dice": "",
+            "attrs": [],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": {
+          "m": 10,
+          "target": "inimigo"
+        },
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "L314: quatro raios distribuídos entre até dois inimigos: alvos múltiplos por Forma não têm campo.",
+          "L322: Eletrocutado atingido por pelo menos dois raios perde a resistência a Dano Cortante das técnicas do praticante por 2 turnos: resistência não tipada; não remove imunidades (L324)."
+        ],
+        "source": "Respiração do Trovão.md:L310; Respiração do Trovão.md:L312; Respiração do Trovão.md:L314; Respiração do Trovão.md:L316; Respiração do Trovão.md:L318; Respiração do Trovão.md:L320; Respiração do Trovão.md:L322; Respiração do Trovão.md:L324; Respiração do Trovão.md:L326",
+        "note": "2º Uso - Quatro Raios"
+      }
+    ],
+    "variants": [],
+    "effects": [],
+    "uncertain": [],
+    "unresolved": [],
+    "source": "Respiração do Trovão.md"
+  },
+  "folder": "88938084b7027587",
+  "sort": 60,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

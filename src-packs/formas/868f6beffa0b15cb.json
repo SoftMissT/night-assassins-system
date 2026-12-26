@@ -7,10 +7,13 @@
   "system": {
     "breathing": "nevasca",
     "catalogId": "",
+    "itemKey": "nevasca.12",
+    "groupKey": "",
+    "variantLabel": "",
     "order": 12,
-    "name": "Dente do Dragão",
-    "nameJp": "",
-    "sheet": "Respiração da Nevasca.md:491",
+    "name": "12ª Forma - Dente do Dragão",
+    "nameJp": "Jū Ni no Kata - Ryūtō",
+    "sheet": "Respiração da Nevasca.md:L491-L517",
     "maneuver": {
       "label": "Ataque",
       "mode": "one",
@@ -20,68 +23,370 @@
     },
     "requiredBreathingLevel": 1,
     "levelsShared": false,
-    "note": "Jū Ni no Kata - Ryūtō 「十二の型・龍刀」 Tipo de Manobra: Ataque O praticante desfere uma estocada extremamente precisa, liberando uma trajetória perfurante que ultrapassa o alcance físico da arma. Alcance: 6m. Quebra-Guarda: Recebe Vantagem no Acerto quando o inimigo utilizar Bloqueio. Ponto Vital: Resultados naturais de 18, 19 ou 20 serão considerados Acertos Críticos. Esses críticos utilizam Crítico Congelante, substituindo a duplicação normal de dano. Silenciamento: Caso acerte, o inimigo recebe Silenciado durante 1 turno. A remoção antecipada de Silenciado segue as regras normais do status, quando aplicáveis.",
+    "note": "",
     "levels": [
       {
         "level": 1,
+        "remove": [],
+        "immunity": [],
+        "push": null,
         "gap": "",
-        "pdr": 2,
-        "mechanic": "texto",
-        "damage": "",
-        "damageTypes": [],
-        "test": "",
-        "apply": "",
-        "buff": "",
-        "resource": "",
-        "limits": "",
+        "mechanic": "ataque",
+        "cost": {
+          "pdr": 2,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": 18,
+          "roll": "acerto",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [
+          {
+            "dice": "3d8",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Perfurante",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": null,
+        "apply": [
+          {
+            "status": "silenciado",
+            "dice": "",
+            "flat": 0,
+            "amountAttrs": [],
+            "perTurn": false,
+            "duration": {
+              "turns": 1,
+              "until": ""
+            },
+            "stacking": "nenhum",
+            "condition": "acerto",
+            "once": false,
+            "test": null,
+            "recover": ""
+          }
+        ],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": {
+          "m": 6,
+          "target": "inimigo"
+        },
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "L509: Quebra-Guarda: Vantagem no Acerto quando o inimigo usa Bloqueio: vantagem condicional não tipada.",
+          "L513: os Acertos Críticos usam Crítico Congelante, que substitui a duplicação do dano: sem campo de crítico substituto."
+        ],
+        "source": "Respiração da Nevasca.md:L501; Respiração da Nevasca.md:L499; Respiração da Nevasca.md:L509; Respiração da Nevasca.md:L511; Respiração da Nevasca.md:L513; Respiração da Nevasca.md:L515; Respiração da Nevasca.md:L517",
         "note": "Nível 1 - Causa 3d8 de Dano Perfurante. 2 PDR."
       },
       {
         "level": 2,
+        "remove": [],
+        "immunity": [],
+        "push": null,
         "gap": "",
-        "pdr": 4,
-        "mechanic": "texto",
-        "damage": "",
-        "damageTypes": [],
-        "test": "",
-        "apply": "",
-        "buff": "",
-        "resource": "",
-        "limits": "",
+        "mechanic": "ataque",
+        "cost": {
+          "pdr": 4,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": 18,
+          "roll": "acerto",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [
+          {
+            "dice": "4d8",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Perfurante",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": null,
+        "apply": [
+          {
+            "status": "silenciado",
+            "dice": "",
+            "flat": 0,
+            "amountAttrs": [],
+            "perTurn": false,
+            "duration": {
+              "turns": 1,
+              "until": ""
+            },
+            "stacking": "nenhum",
+            "condition": "acerto",
+            "once": false,
+            "test": null,
+            "recover": ""
+          }
+        ],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": {
+          "m": 6,
+          "target": "inimigo"
+        },
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "L509: Quebra-Guarda: Vantagem no Acerto quando o inimigo usa Bloqueio: vantagem condicional não tipada.",
+          "L513: os Acertos Críticos usam Crítico Congelante, que substitui a duplicação do dano: sem campo de crítico substituto."
+        ],
+        "source": "Respiração da Nevasca.md:L503; Respiração da Nevasca.md:L499; Respiração da Nevasca.md:L509; Respiração da Nevasca.md:L511; Respiração da Nevasca.md:L513; Respiração da Nevasca.md:L515; Respiração da Nevasca.md:L517",
         "note": "Nível 2 - O dano aumenta para 4d8. 4 PDR."
       },
       {
         "level": 3,
+        "remove": [],
+        "immunity": [],
+        "push": null,
         "gap": "",
-        "pdr": 5,
-        "mechanic": "texto",
-        "damage": "",
-        "damageTypes": [],
-        "test": "",
-        "apply": "",
-        "buff": "",
-        "resource": "",
-        "limits": "",
+        "mechanic": "ataque",
+        "cost": {
+          "pdr": 5,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": 18,
+          "roll": "acerto",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [
+          {
+            "dice": "5d10",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Perfurante",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": null,
+        "apply": [
+          {
+            "status": "silenciado",
+            "dice": "",
+            "flat": 0,
+            "amountAttrs": [],
+            "perTurn": false,
+            "duration": {
+              "turns": 1,
+              "until": ""
+            },
+            "stacking": "nenhum",
+            "condition": "acerto",
+            "once": false,
+            "test": null,
+            "recover": ""
+          }
+        ],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": {
+          "m": 6,
+          "target": "inimigo"
+        },
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "L509: Quebra-Guarda: Vantagem no Acerto quando o inimigo usa Bloqueio: vantagem condicional não tipada.",
+          "L513: os Acertos Críticos usam Crítico Congelante, que substitui a duplicação do dano: sem campo de crítico substituto."
+        ],
+        "source": "Respiração da Nevasca.md:L505; Respiração da Nevasca.md:L499; Respiração da Nevasca.md:L509; Respiração da Nevasca.md:L511; Respiração da Nevasca.md:L513; Respiração da Nevasca.md:L515; Respiração da Nevasca.md:L517",
         "note": "Nível 3 - O dano aumenta para 5d10. 5 PDR."
       },
       {
         "level": 4,
+        "remove": [],
+        "immunity": [],
+        "push": null,
         "gap": "",
-        "pdr": 6,
-        "mechanic": "texto",
-        "damage": "",
-        "damageTypes": [],
-        "test": "",
-        "apply": "",
-        "buff": "",
-        "resource": "",
-        "limits": "",
+        "mechanic": "ataque",
+        "cost": {
+          "pdr": 6,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": 18,
+          "roll": "acerto",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [
+          {
+            "dice": "6d10",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Perfurante",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": null,
+        "apply": [
+          {
+            "status": "silenciado",
+            "dice": "",
+            "flat": 0,
+            "amountAttrs": [],
+            "perTurn": false,
+            "duration": {
+              "turns": 1,
+              "until": ""
+            },
+            "stacking": "nenhum",
+            "condition": "acerto",
+            "once": false,
+            "test": null,
+            "recover": ""
+          }
+        ],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": {
+          "m": 6,
+          "target": "inimigo"
+        },
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "L509: Quebra-Guarda: Vantagem no Acerto quando o inimigo usa Bloqueio: vantagem condicional não tipada.",
+          "L513: os Acertos Críticos usam Crítico Congelante, que substitui a duplicação do dano: sem campo de crítico substituto."
+        ],
+        "source": "Respiração da Nevasca.md:L507; Respiração da Nevasca.md:L499; Respiração da Nevasca.md:L509; Respiração da Nevasca.md:L511; Respiração da Nevasca.md:L513; Respiração da Nevasca.md:L515; Respiração da Nevasca.md:L517",
         "note": "Nível 4 - O dano aumenta para 6d10. 6 PDR."
       }
     ],
     "variants": [],
     "effects": [],
-    "uncertain": []
+    "uncertain": [],
+    "unresolved": [],
+    "source": "Respiração da Nevasca.md"
   },
   "folder": "9f299ee1578d89dc",
   "sort": 110,

@@ -7,10 +7,13 @@
   "system": {
     "breathing": "nevasca",
     "catalogId": "",
+    "itemKey": "nevasca.13",
+    "groupKey": "",
+    "variantLabel": "",
     "order": 13,
-    "name": "Névoa Espectral",
-    "nameJp": "",
-    "sheet": "Respiração da Nevasca.md:521",
+    "name": "13ª Forma - Névoa Espectral",
+    "nameJp": "Jū San no Kata - Tsuiseki",
+    "sheet": "Respiração da Nevasca.md:L521-L547",
     "maneuver": {
       "label": "Especial",
       "mode": "one",
@@ -20,70 +23,394 @@
     },
     "requiredBreathingLevel": 1,
     "levelsShared": false,
-    "note": "Jū San no Kata - Tsuiseki 「十三の型・追跡」 Tipo de Manobra: Especial Custo de Manutenção: 2 PDR por turno. O praticante utiliza movimentos contínuos e imprevisíveis, dificultando ataques durante seus deslocamentos e fortalecendo golpes realizados após uma aproximação. Evasiva: Recebe +4 em Esquiva ou Bloqueio contra Ataques de Oportunidade. Carga Cinética: Ao terminar um deslocamento adjacente a um inimigo e atacá-lo imediatamente, o primeiro ataque bem-sucedido recebe Dano de Concussão adicional. O dano adicional poderá ser aplicado uma vez por turno. Para manter a Forma ativa, deverá utilizar sua Ação Especial e pagar 2 PDR a cada turno. A técnica termina quando o praticante deixar de cumprir sua manutenção.",
+    "note": "",
     "levels": [
       {
         "level": 1,
+        "remove": [],
+        "immunity": [],
+        "push": null,
         "gap": "",
-        "pdr": null,
-        "mechanic": "texto",
-        "damage": "",
-        "damageTypes": [],
-        "test": "",
-        "apply": "",
-        "buff": "",
-        "resource": "",
-        "limits": "",
+        "mechanic": "dano-proximo-ataque",
+        "cost": {
+          "pdr": null,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": {
+            "amount": 2,
+            "resource": "PDR",
+            "per": "turno"
+          },
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [
+          {
+            "dice": "1d6",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Concussão",
+            "scope": "proximo-ataque",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": null,
+        "apply": [],
+        "buff": [
+          {
+            "target": "self",
+            "stat": "defesa",
+            "value": 4,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "ataque",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "Evasiva (L531): +4 em Esquiva ou Bloqueio contra Ataques de Oportunidade",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
+        "resource": [],
+        "limits": {
+          "perTurn": 1,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [
+          {
+            "kind": "forma-anterior",
+            "value": "deslocamento adjacente a inimigo e ataque imediato (L533)"
+          }
+        ],
+        "choice": [],
+        "unresolved": [
+          "L545: para manter ativa, usa a Ação Especial a cada turno além dos 2 PDR de manutenção: ação de manutenção não tipada."
+        ],
+        "source": "Respiração da Nevasca.md:L535; Respiração da Nevasca.md:L527; Respiração da Nevasca.md:L531; Respiração da Nevasca.md:L533; Respiração da Nevasca.md:L543; Respiração da Nevasca.md:L547",
         "note": "Nível 1 - Acrescenta 1d6 de dano."
       },
       {
         "level": 2,
+        "remove": [],
+        "immunity": [],
+        "push": null,
         "gap": "",
-        "pdr": null,
-        "mechanic": "texto",
-        "damage": "",
-        "damageTypes": [],
-        "test": "",
-        "apply": "",
-        "buff": "",
-        "resource": "",
-        "limits": "",
+        "mechanic": "dano-proximo-ataque",
+        "cost": {
+          "pdr": null,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": {
+            "amount": 2,
+            "resource": "PDR",
+            "per": "turno"
+          },
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [
+          {
+            "dice": "2d6",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Concussão",
+            "scope": "proximo-ataque",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": null,
+        "apply": [],
+        "buff": [
+          {
+            "target": "self",
+            "stat": "defesa",
+            "value": 4,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "ataque",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "Evasiva (L531): +4 em Esquiva ou Bloqueio contra Ataques de Oportunidade",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
+        "resource": [],
+        "limits": {
+          "perTurn": 1,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [
+          {
+            "kind": "forma-anterior",
+            "value": "deslocamento adjacente a inimigo e ataque imediato (L533)"
+          }
+        ],
+        "choice": [],
+        "unresolved": [
+          "L545: para manter ativa, usa a Ação Especial a cada turno além dos 2 PDR de manutenção: ação de manutenção não tipada."
+        ],
+        "source": "Respiração da Nevasca.md:L537; Respiração da Nevasca.md:L527; Respiração da Nevasca.md:L531; Respiração da Nevasca.md:L533; Respiração da Nevasca.md:L543; Respiração da Nevasca.md:L547",
         "note": "Nível 2 - O bônus aumenta para 2d6."
       },
       {
         "level": 3,
+        "remove": [],
+        "immunity": [],
+        "push": null,
         "gap": "",
-        "pdr": null,
-        "mechanic": "texto",
-        "damage": "",
-        "damageTypes": [],
-        "test": "",
-        "apply": "",
-        "buff": "",
-        "resource": "",
-        "limits": "",
+        "mechanic": "dano-proximo-ataque",
+        "cost": {
+          "pdr": null,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": {
+            "amount": 2,
+            "resource": "PDR",
+            "per": "turno"
+          },
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [
+          {
+            "dice": "3d6",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Concussão",
+            "scope": "proximo-ataque",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": null,
+        "apply": [],
+        "buff": [
+          {
+            "target": "self",
+            "stat": "defesa",
+            "value": 4,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "ataque",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "Evasiva (L531): +4 em Esquiva ou Bloqueio contra Ataques de Oportunidade",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
+        "resource": [],
+        "limits": {
+          "perTurn": 1,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [
+          {
+            "kind": "forma-anterior",
+            "value": "deslocamento adjacente a inimigo e ataque imediato (L533)"
+          }
+        ],
+        "choice": [],
+        "unresolved": [
+          "L545: para manter ativa, usa a Ação Especial a cada turno além dos 2 PDR de manutenção: ação de manutenção não tipada."
+        ],
+        "source": "Respiração da Nevasca.md:L539; Respiração da Nevasca.md:L527; Respiração da Nevasca.md:L531; Respiração da Nevasca.md:L533; Respiração da Nevasca.md:L543; Respiração da Nevasca.md:L547",
         "note": "Nível 3 - O bônus aumenta para 3d6."
       },
       {
         "level": 4,
+        "remove": [],
+        "immunity": [],
+        "push": null,
         "gap": "",
-        "pdr": null,
-        "mechanic": "texto",
-        "damage": "",
-        "damageTypes": [],
-        "test": "",
-        "apply": "",
-        "buff": "",
-        "resource": "",
-        "limits": "",
+        "mechanic": "dano-proximo-ataque",
+        "cost": {
+          "pdr": null,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": {
+            "amount": 2,
+            "resource": "PDR",
+            "per": "turno"
+          },
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [
+          {
+            "dice": "4d6",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Concussão",
+            "scope": "proximo-ataque",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": null,
+        "apply": [],
+        "buff": [
+          {
+            "target": "self",
+            "stat": "defesa",
+            "value": 4,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "ataque",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "Evasiva (L531): +4 em Esquiva ou Bloqueio contra Ataques de Oportunidade",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
+        "resource": [],
+        "limits": {
+          "perTurn": 1,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [
+          {
+            "kind": "forma-anterior",
+            "value": "deslocamento adjacente a inimigo e ataque imediato (L533)"
+          }
+        ],
+        "choice": [],
+        "unresolved": [
+          "L545: para manter ativa, usa a Ação Especial a cada turno além dos 2 PDR de manutenção: ação de manutenção não tipada."
+        ],
+        "source": "Respiração da Nevasca.md:L541; Respiração da Nevasca.md:L527; Respiração da Nevasca.md:L531; Respiração da Nevasca.md:L533; Respiração da Nevasca.md:L543; Respiração da Nevasca.md:L547",
         "note": "Nível 4 - O bônus aumenta para 4d6."
       }
     ],
     "variants": [],
     "effects": [],
-    "uncertain": [
-      "sem PDR por nível: a ficha dá \"Custo de Manutenção: 2 PDR por turno\", no texto da Forma."
-    ]
+    "uncertain": [],
+    "unresolved": [],
+    "source": "Respiração da Nevasca.md"
   },
   "folder": "9f299ee1578d89dc",
   "sort": 120,

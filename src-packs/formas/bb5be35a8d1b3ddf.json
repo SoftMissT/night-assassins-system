@@ -7,10 +7,13 @@
   "system": {
     "breathing": "neve",
     "catalogId": "neve_03",
+    "itemKey": "neve.3",
+    "groupKey": "",
+    "variantLabel": "",
     "order": 3,
-    "name": "Nevasca",
-    "nameJp": "",
-    "sheet": "Respiração da Neve.md:90",
+    "name": "3ª Forma - Nevasca",
+    "nameJp": "San no Kata - Burizado",
+    "sheet": "Respiração da Neve.md:L92-L112",
     "maneuver": {
       "label": "Única",
       "mode": "one",
@@ -20,68 +23,377 @@
     },
     "requiredBreathingLevel": 1,
     "levelsShared": false,
-    "note": "San no Kata - Burizado Tipo de Manobra: Única O usuário desencadeia uma intensa nevasca que encobre o campo de batalha, dificultando a percepção dos inimigos e permitindo que seus companheiros se movimentem discretamente sob a cobertura da neve. A nevasca permanece ativa durante um número de turnos igual ao CAR do usuário, com duração proposta entre 2 e 4 turnos. Durante esse período, uma vez por rodada, o usuário pode conceder Furtividade a um aliado presente na área da nevasca, não podendo escolher a si mesmo. O benefício deve ser concedido durante seu próprio turno. Sinergia: Quando a Furtividade dessa técnica for concedida a um aliado usuário da Respiração da Água, Vento ou Cristal, esse aliado também recupera 2 PDR. Cada aliado pode receber essa recuperação apenas uma vez durante a mesma ativação. A Furtividade concedida pela Nevasca não é considerada Invisibilidade.",
+    "note": "",
     "levels": [
       {
         "level": 1,
+        "remove": [],
+        "immunity": [],
+        "push": null,
         "gap": "",
-        "pdr": 3,
-        "mechanic": "texto",
-        "damage": "",
-        "damageTypes": [],
-        "test": "",
-        "apply": "",
-        "buff": "",
-        "resource": "",
-        "limits": "",
+        "mechanic": "utilidade",
+        "cost": {
+          "pdr": 3,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [
+          {
+            "target": "aliado",
+            "stat": "furtividade",
+            "value": 0,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "enquanto-area",
+            "turns": null,
+            "turnsAttr": "CAR",
+            "stacking": "soma",
+            "condition": "concede Furtividade a um aliado por rodada",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
+        "resource": [
+          {
+            "name": "PDR",
+            "target": "aliado",
+            "gain": 2,
+            "spend": 0,
+            "cap": null,
+            "when": "uso",
+            "per": 1,
+            "condition": "Sinergia (L110): aliado usuário de Água, Vento ou Cristal, uma vez por ativação",
+            "mode": "",
+            "dice": "",
+            "attrs": [],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": 1,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [
+          {
+            "kind": "aliado-proximo",
+            "value": "aliado na área da nevasca; nunca o próprio usuário (L100)"
+          }
+        ],
+        "choice": [],
+        "unresolved": [],
+        "source": "Respiração da Neve.md:L102; Respiração da Neve.md:L100; Respiração da Neve.md:L110; Respiração da Neve.md:L112",
         "note": "Nível 1 - Permite conceder Furtividade a um aliado por rodada. 3 PDR."
       },
       {
         "level": 2,
+        "remove": [],
+        "immunity": [],
+        "push": null,
         "gap": "",
-        "pdr": 3,
-        "mechanic": "texto",
-        "damage": "",
-        "damageTypes": [],
-        "test": "",
-        "apply": "",
-        "buff": "",
-        "resource": "",
-        "limits": "",
+        "mechanic": "utilidade",
+        "cost": {
+          "pdr": 3,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [
+          {
+            "target": "aliado",
+            "stat": "furtividade",
+            "value": 0,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "enquanto-area",
+            "turns": null,
+            "turnsAttr": "CAR",
+            "stacking": "soma",
+            "condition": "efeito anterior; o aliado pode usar movimentação normal enquanto a cobertura o mantiver oculto (não tipado)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
+        "resource": [
+          {
+            "name": "PDR",
+            "target": "aliado",
+            "gain": 2,
+            "spend": 0,
+            "cap": null,
+            "when": "uso",
+            "per": 1,
+            "condition": "Sinergia (L110): aliado usuário de Água, Vento ou Cristal, uma vez por ativação",
+            "mode": "",
+            "dice": "",
+            "attrs": [],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": 1,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [
+          {
+            "kind": "aliado-proximo",
+            "value": "aliado na área da nevasca; nunca o próprio usuário (L100)"
+          }
+        ],
+        "choice": [],
+        "unresolved": [
+          "L104: movimentação normal enquanto oculto: o contrato não tem movimento condicionado à cobertura."
+        ],
+        "source": "Respiração da Neve.md:L104; Respiração da Neve.md:L100; Respiração da Neve.md:L110; Respiração da Neve.md:L112",
         "note": "Nível 2 - Efeito anterior. O aliado beneficiado pode utilizar sua movimentação normal enquanto a cobertura permitir que permaneça oculto. 3 PDR."
       },
       {
         "level": 3,
+        "remove": [],
+        "immunity": [],
+        "push": null,
         "gap": "",
-        "pdr": 3,
-        "mechanic": "texto",
-        "damage": "",
-        "damageTypes": [],
-        "test": "",
-        "apply": "",
-        "buff": "",
-        "resource": "",
-        "limits": "",
+        "mechanic": "utilidade",
+        "cost": {
+          "pdr": 3,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [
+          {
+            "target": "aliado",
+            "stat": "furtividade",
+            "value": 1,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "enquanto-area",
+            "turns": null,
+            "turnsAttr": "CAR",
+            "stacking": "soma",
+            "condition": "efeito anterior; +1 em testes de Furtividade realizados na nevasca",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
+        "resource": [
+          {
+            "name": "PDR",
+            "target": "aliado",
+            "gain": 2,
+            "spend": 0,
+            "cap": null,
+            "when": "uso",
+            "per": 1,
+            "condition": "Sinergia (L110): aliado usuário de Água, Vento ou Cristal, uma vez por ativação",
+            "mode": "",
+            "dice": "",
+            "attrs": [],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": 1,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [
+          {
+            "kind": "aliado-proximo",
+            "value": "aliado na área da nevasca; nunca o próprio usuário (L100)"
+          }
+        ],
+        "choice": [],
+        "unresolved": [
+          "L104: movimentação normal enquanto oculto: o contrato não tem movimento condicionado à cobertura."
+        ],
+        "source": "Respiração da Neve.md:L106; Respiração da Neve.md:L100; Respiração da Neve.md:L110; Respiração da Neve.md:L112",
         "note": "Nível 3 - Efeitos anteriores. O aliado beneficiado recebe +1 em testes de Furtividade realizados na nevasca. 3 PDR."
       },
       {
         "level": 4,
+        "remove": [],
+        "immunity": [],
+        "push": null,
         "gap": "",
-        "pdr": 3,
-        "mechanic": "texto",
-        "damage": "",
-        "damageTypes": [],
-        "test": "",
-        "apply": "",
-        "buff": "",
-        "resource": "",
-        "limits": "",
+        "mechanic": "utilidade",
+        "cost": {
+          "pdr": 3,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [
+          {
+            "target": "aliado",
+            "stat": "furtividade",
+            "value": 2,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "enquanto-area",
+            "turns": null,
+            "turnsAttr": "CAR",
+            "stacking": "soma",
+            "condition": "efeitos anteriores; +2 em testes de Furtividade realizados na nevasca",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
+        "resource": [
+          {
+            "name": "PDR",
+            "target": "aliado",
+            "gain": 2,
+            "spend": 0,
+            "cap": null,
+            "when": "uso",
+            "per": 1,
+            "condition": "Sinergia (L110): aliado usuário de Água, Vento ou Cristal, uma vez por ativação",
+            "mode": "",
+            "dice": "",
+            "attrs": [],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": 1,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [
+          {
+            "kind": "aliado-proximo",
+            "value": "aliado na área da nevasca; nunca o próprio usuário (L100)"
+          }
+        ],
+        "choice": [],
+        "unresolved": [
+          "L104: movimentação normal enquanto oculto: o contrato não tem movimento condicionado à cobertura."
+        ],
+        "source": "Respiração da Neve.md:L108; Respiração da Neve.md:L100; Respiração da Neve.md:L110; Respiração da Neve.md:L112",
         "note": "Nível 4 - Efeitos anteriores, porém o bônus em testes de Furtividade aumenta para +2. 3 PDR."
       }
     ],
     "variants": [],
     "effects": [],
-    "uncertain": []
+    "uncertain": [
+      "L98: a nevasca dura um número de turnos igual ao CAR; a duração proposta de 2 a 4 turnos não é regra fixa (tipada como CAR)."
+    ],
+    "unresolved": [
+      "L96: o raio da nevasca não é dito; a área não é tipada.",
+      "L112: Furtividade concedida não é Invisibilidade; o contrato não tem status de Furtividade."
+    ],
+    "source": "Respiração da Neve.md"
   },
   "folder": "d51ddbce958499b7",
   "sort": 20,

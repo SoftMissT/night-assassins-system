@@ -1,0 +1,313 @@
+{
+  "_id": "730f9f2618c6b574",
+  "_key": "!items!730f9f2618c6b574",
+  "name": "8ª Forma - O Último Sacrifício - Modo I Última Transfusão",
+  "type": "form",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "breathing": "sangue",
+    "catalogId": "sangue_09",
+    "itemKey": "sangue.8.1",
+    "groupKey": "sangue.8",
+    "variantLabel": "Modo I Última Transfusão",
+    "order": 8,
+    "name": "8ª Forma - O Último Sacrifício - Modo I Última Transfusão",
+    "nameJp": "Dai Hachi Kyotei Saigo no Gisei",
+    "sheet": "Respiração do Sangue.md:L348-L376",
+    "maneuver": {
+      "label": "Completa",
+      "mode": "one",
+      "keys": [
+        "completa"
+      ]
+    },
+    "requiredBreathingLevel": 2,
+    "levelsShared": false,
+    "note": "",
+    "levels": [
+      {
+        "level": 1,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "intencional",
+        "mechanic": null,
+        "cost": {
+          "pdr": null,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [],
+        "source": "Respiração do Sangue.md:L364",
+        "note": "Nível 1 - Não é possível utilizar esta técnica neste nível."
+      },
+      {
+        "level": 2,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "recurso",
+        "cost": {
+          "pdr": 6,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [
+          {
+            "name": "PDV",
+            "target": "aliado",
+            "gain": 0,
+            "spend": 0,
+            "cap": null,
+            "when": "uso",
+            "per": null,
+            "condition": "cada aliado elegível a até 6 m, inclusive o usuário; sem sacrifício de PDV (L362)",
+            "mode": "",
+            "dice": "3d8",
+            "attrs": [
+              "VIT"
+            ],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
+        "limits": {
+          "perTurn": null,
+          "perCombat": 1,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": {
+          "shape": "circulo",
+          "radius": 6,
+          "length": null,
+          "maxTargets": null,
+          "includesAllies": true,
+          "turns": null
+        },
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [],
+        "source": "Respiração do Sangue.md:L366; Respiração do Sangue.md:L353; Respiração do Sangue.md:L362; Respiração do Sangue.md:L372; Respiração do Sangue.md:L376",
+        "note": "Nível 2 - Cada alvo recupera 3d8 + VIT de PDV. Custo: 6 PDR."
+      },
+      {
+        "level": 3,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "recurso",
+        "cost": {
+          "pdr": 6,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [
+          {
+            "name": "PDV",
+            "target": "aliado",
+            "gain": 0,
+            "spend": 0,
+            "cap": null,
+            "when": "uso",
+            "per": null,
+            "condition": "cada aliado elegível a até 6 m, inclusive o usuário; sem sacrifício de PDV (L362)",
+            "mode": "",
+            "dice": "4d8",
+            "attrs": [
+              "VIT"
+            ],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
+        "limits": {
+          "perTurn": null,
+          "perCombat": 1,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": {
+          "shape": "circulo",
+          "radius": 6,
+          "length": null,
+          "maxTargets": null,
+          "includesAllies": true,
+          "turns": null
+        },
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [],
+        "source": "Respiração do Sangue.md:L368; Respiração do Sangue.md:L353; Respiração do Sangue.md:L362; Respiração do Sangue.md:L372; Respiração do Sangue.md:L376",
+        "note": "Nível 3 - Cada alvo recupera 4d8 + VIT de PDV. Custo: 6 PDR."
+      },
+      {
+        "level": 4,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "recurso",
+        "cost": {
+          "pdr": 6,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [
+          {
+            "name": "PDV",
+            "target": "aliado",
+            "gain": 0,
+            "spend": 0,
+            "cap": null,
+            "when": "uso",
+            "per": null,
+            "condition": "cada aliado elegível a até 6 m, inclusive o usuário; sem sacrifício de PDV (L362)",
+            "mode": "",
+            "dice": "5d8",
+            "attrs": [
+              "VIT"
+            ],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
+        "limits": {
+          "perTurn": null,
+          "perCombat": 1,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": {
+          "shape": "circulo",
+          "radius": 6,
+          "length": null,
+          "maxTargets": null,
+          "includesAllies": true,
+          "turns": null
+        },
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [],
+        "source": "Respiração do Sangue.md:L370; Respiração do Sangue.md:L353; Respiração do Sangue.md:L362; Respiração do Sangue.md:L372; Respiração do Sangue.md:L376",
+        "note": "Nível 4 - Cada alvo recupera 5d8 + VIT de PDV. Custo: 6 PDR."
+      }
+    ],
+    "variants": [],
+    "effects": [],
+    "uncertain": [],
+    "unresolved": [
+      "L372: Maré Crescente se aplica expressamente à Última Transfusão, sem consumir Gotas: bônus de cura por faixa não tem campo.",
+      "L374: amplificação com 2 PDV para +2d8 à cura de um aliado: dado de amplificação não tipado."
+    ],
+    "source": "Respiração do Sangue.md"
+  },
+  "folder": "cb728f733de015f5",
+  "sort": 100,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

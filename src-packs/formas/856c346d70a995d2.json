@@ -1,19 +1,35 @@
 {
   "_id": "856c346d70a995d2",
   "_key": "!items!856c346d70a995d2",
-  "name": "Regras Gerais dos Fluxos",
+  "name": "Passiva Especial - Regras Gerais dos Fluxos",
   "type": "breathing-passive",
   "img": "icons/svg/book.svg",
   "system": {
     "breathing": "nevasca",
     "order": 4,
-    "name": "Regras Gerais dos Fluxos",
+    "name": "Passiva Especial - Regras Gerais dos Fluxos",
     "nameJp": "",
-    "sheet": "Respiração da Nevasca.md:663",
+    "sheet": "Respiração da Nevasca.md:Respiração da Nevasca.md:L663-L679",
     "kind": "regra",
-    "note": "Os Fluxos são movimentos complementares que continuam imediatamente a execução de uma Forma. Não são considerados Formas independentes. Ativação: Devem ser declarados imediatamente após a Forma correspondente, durante o mesmo turno. Acerto: Não exigem que a Forma anterior tenha acertado algum inimigo. Ações: Não consomem uma nova Ação de Ataque, Especial ou Movimento, salvo indicação específica. Limite: Cada execução de uma Forma permite ativar seu Fluxo uma única vez. Custo: Cada Fluxo consome os Cristais indicados em sua descrição.",
+    "note": "",
     "effects": [],
-    "uncertain": []
+    "uncertain": [],
+    "unresolved": [
+      "L665-L667: Fluxos são movimentos complementares, não Formas independentes: aplicados como combos (passo para a Forma, requisito e custo em Cristais).",
+      "L669: ativação imediatamente após a Forma correspondente, no mesmo turno: campo de ativação não existe em combo.",
+      "L671: não exigem que a Forma anterior tenha acertado (campo do combo: requires).",
+      "L673: não consomem nova Ação de Ataque, Especial ou Movimento, salvo indicação: sem campo de ação no combo.",
+      "L675: uma ativação do Fluxo por execução da Forma (campo limit do combo)."
+    ],
+    "source": "Respiração da Nevasca.md:L665;L667;L669;L671;L673;L675;L677",
+    "resources": [],
+    "states": [],
+    "limits": {
+      "perTurn": null,
+      "perCombat": null,
+      "perRound": null,
+      "cooldown": null
+    }
   },
   "folder": "9f299ee1578d89dc",
   "sort": 180,

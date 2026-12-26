@@ -1,0 +1,240 @@
+{
+  "_id": "6bfe85e35e1feea0",
+  "_key": "!items!6bfe85e35e1feea0",
+  "name": "8ª Forma - Prisão do Pergaminho Selado",
+  "type": "form",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "breathing": "tinta",
+    "catalogId": "",
+    "itemKey": "tinta.8",
+    "groupKey": "",
+    "variantLabel": "",
+    "order": 8,
+    "name": "Prisão do Pergaminho Selado",
+    "nameJp": "",
+    "sheet": "Respiração da Tinta.md:259",
+    "maneuver": {
+      "label": "Ataque",
+      "mode": "one",
+      "keys": [
+        "ataque"
+      ]
+    },
+    "requiredBreathingLevel": 1,
+    "levelsShared": false,
+    "note": "Hachi no Kata - Fūin no Makimono Tipo de Manobra: Ataque Alcance: 9m. O praticante desenha símbolos ao redor do inimigo, materializando correntes e barreiras de tinta para restringir seus movimentos. O alvo realiza FOR contra a CD da Tinta. A Gaiola poderá ser atacada normalmente. Quando destruída, aplica Desequilibrado ao inimigo que estava preso. Sinergia: Com Kanji Amarelo ativo, um inimigo preso sofre 2d6 de Dano de Concussão no início de seu turno, uma vez por rodada.",
+    "levels": [
+      {
+        "level": 1,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração da Tinta.md",
+        "cost": {
+          "pdr": 4,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 1 - Falha: recebe Restrição de Movimentos até o início de seu próximo turno. 4 PDR."
+        ],
+        "note": "Nível 1 - Falha: recebe Restrição de Movimentos até o início de seu próximo turno. 4 PDR."
+      },
+      {
+        "level": 2,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração da Tinta.md",
+        "cost": {
+          "pdr": 6,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 2 - Além da Restrição, recebe Desvantagem em ataques à distância enquanto estiver preso. 6 PDR."
+        ],
+        "note": "Nível 2 - Além da Restrição, recebe Desvantagem em ataques à distância enquanto estiver preso. 6 PDR."
+      },
+      {
+        "level": 3,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração da Tinta.md",
+        "cost": {
+          "pdr": 9,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 3 - Cria uma Gaiola de Tinta com 30 PDV, que impede o inimigo de sair ou atacar criaturas fora dela. Dura até 2 turnos ou até ser destruída. 9 PDR."
+        ],
+        "note": "Nível 3 - Cria uma Gaiola de Tinta com 30 PDV, que impede o inimigo de sair ou atacar criaturas fora dela. Dura até 2 turnos ou até ser destruída. 9 PDR."
+      },
+      {
+        "level": 4,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração da Tinta.md",
+        "cost": {
+          "pdr": 12,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 4 - Falha: recebe Paralisia até o início de seu próximo turno, respeitando as salvaguardas normais do status. 12 PDR."
+        ],
+        "note": "Nível 4 - Falha: recebe Paralisia até o início de seu próximo turno, respeitando as salvaguardas normais do status. 12 PDR."
+      }
+    ],
+    "variants": [],
+    "effects": [],
+    "uncertain": [],
+    "unresolved": [],
+    "source": "Respiração da Tinta.md"
+  },
+  "folder": "849df7619d38ed0e",
+  "sort": 70,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

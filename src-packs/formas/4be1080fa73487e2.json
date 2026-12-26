@@ -1,0 +1,238 @@
+{
+  "_id": "4be1080fa73487e2",
+  "_key": "!items!4be1080fa73487e2",
+  "name": "9ª Forma - Lua Minguante",
+  "type": "form",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "breathing": "lua",
+    "catalogId": "lua_09",
+    "itemKey": "lua.9",
+    "groupKey": "",
+    "variantLabel": "",
+    "order": 9,
+    "name": "Lua Minguante",
+    "nameJp": "",
+    "sheet": "Respiração da Lua.md:300",
+    "maneuver": {
+      "label": "Única",
+      "mode": "one",
+      "keys": [
+        "única"
+      ]
+    },
+    "requiredBreathingLevel": 2,
+    "levelsShared": false,
+    "note": "Ku no Kata - Kudarizuki, Renmen Tipo de Manobra: Única O praticante cria o Domínio da Lua Minguante, uma área preenchida por lâminas crescentes que se movimentam de maneira irregular e atacam os inimigos continuamente. O Domínio ocupa um raio de 6m, centrado em um ponto escolhido a até 6m do praticante. A área permanece fixa durante sua duração. Limite de Exaustão: Cada inimigo poderá receber no máximo 2 Pontos de Exaustão provenientes da mesma ativação do Domínio. Após atingir esse limite, continuará sofrendo o Dano de Ferida caso falhe nos testes, mas não receberá Exaustão adicional dessa ativação. Sair da área evita novos testes enquanto o inimigo permanecer fora dela.",
+    "levels": [
+      {
+        "level": 1,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "intencional",
+        "mechanic": null,
+        "cost": {
+          "pdr": null,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [],
+        "source": "Respiração da Lua.md",
+        "note": "Nível 1 - Não é possível utilizar esta técnica."
+      },
+      {
+        "level": 2,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração da Lua.md",
+        "cost": {
+          "pdr": 6,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 2 - Cria o Domínio durante 6 turnos. No início de cada turno, inimigos dentro da área realizam DEX ou INT contra CD 12. Em caso de falha, recebem 1d6 de Dano de Ferida e 1 Ponto de Exaustão na primeira falha sofrida durante esta ativação. 6 PDR."
+        ],
+        "note": "Nível 2 - Cria o Domínio durante 6 turnos. No início de cada turno, inimigos dentro da área realizam DEX ou INT contra CD 12. Em caso de falha, recebem 1d6 de Dano de Ferida e 1 Ponto de Exaustão na primeira falha sofrida durante esta ativação. 6 PDR."
+      },
+      {
+        "level": 3,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração da Lua.md",
+        "cost": {
+          "pdr": 7,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 3 - Igual ao nível anterior, porém a primeira falha aplica 2 Pontos de Exaustão. 7 PDR."
+        ],
+        "note": "Nível 3 - Igual ao nível anterior, porém a primeira falha aplica 2 Pontos de Exaustão. 7 PDR."
+      },
+      {
+        "level": 4,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração da Lua.md",
+        "cost": {
+          "pdr": 7,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 4 - Igual ao nível anterior, porém o Dano de Ferida aumenta para 2d4. 7 PDR."
+        ],
+        "note": "Nível 4 - Igual ao nível anterior, porém o Dano de Ferida aumenta para 2d4. 7 PDR."
+      }
+    ],
+    "variants": [],
+    "effects": [],
+    "uncertain": [],
+    "unresolved": [],
+    "source": "Respiração da Lua.md"
+  },
+  "folder": "48fba345606960c8",
+  "sort": 80,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

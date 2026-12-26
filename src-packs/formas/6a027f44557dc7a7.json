@@ -1,0 +1,240 @@
+{
+  "_id": "6a027f44557dc7a7",
+  "_key": "!items!6a027f44557dc7a7",
+  "name": "1º Estilo - O Som das Folhas Secas",
+  "type": "form",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "breathing": "grama",
+    "catalogId": "grama_01",
+    "itemKey": "grama.1",
+    "groupKey": "",
+    "variantLabel": "",
+    "order": 1,
+    "name": "O Som das Folhas Secas",
+    "nameJp": "",
+    "sheet": "Respiração da Grama.md:26",
+    "maneuver": {
+      "label": "Única",
+      "mode": "one",
+      "keys": [
+        "única"
+      ]
+    },
+    "requiredBreathingLevel": 1,
+    "levelsShared": false,
+    "note": "Ichi no Kata - Kansōshita Ha no Oto Tipo de Manobra: Única O praticante concentra sua respiração para fortalecer outra técnica, acrescentando efeitos conforme o tipo de manobra utilizada. A técnica poderá potencializar uma manobra de Ataque, Reação ou Especial, mas não outra Ação Única. Condições: Os efeitos somente serão aplicados caso o ataque acerte, a Reação seja bem-sucedida ou a Ação Especial produza seu efeito. O Envenenamento é considerado Efeito de Contato e causa seu dano no início dos turnos do inimigo. A Vantagem não é acumulativa e se aplica a uma única rolagem de Acerto. Potencialização de Reação: Somente poderá ser utilizada se o praticante não tiver gasto sua Ação Única no turno anterior e ainda puder utilizar uma Ação Única na rodada atual.",
+    "levels": [
+      {
+        "level": 1,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração da Grama.md",
+        "cost": {
+          "pdr": 1,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 1 - Ataque: aplica 1d4 de Envenenamento durante 1 turno. Reação: concede Vantagem no próximo ataque contra o agressor. Especial: recupera 1 PDV. 1 PDR."
+        ],
+        "note": "Nível 1 - Ataque: aplica 1d4 de Envenenamento durante 1 turno. Reação: concede Vantagem no próximo ataque contra o agressor. Especial: recupera 1 PDV. 1 PDR."
+      },
+      {
+        "level": 2,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração da Grama.md",
+        "cost": {
+          "pdr": 2,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 2 - Envenenamento durante 2 turnos. Reação: Vantagem e +1 no Acerto. Especial: recupera 2 PDV. 2 PDR."
+        ],
+        "note": "Nível 2 - Envenenamento durante 2 turnos. Reação: Vantagem e +1 no Acerto. Especial: recupera 2 PDV. 2 PDR."
+      },
+      {
+        "level": 3,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração da Grama.md",
+        "cost": {
+          "pdr": 3,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 3 - Envenenamento durante 3 turnos. Reação: Vantagem e +2 no Acerto. Especial: recupera 3 PDV. 3 PDR."
+        ],
+        "note": "Nível 3 - Envenenamento durante 3 turnos. Reação: Vantagem e +2 no Acerto. Especial: recupera 3 PDV. 3 PDR."
+      },
+      {
+        "level": 4,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração da Grama.md",
+        "cost": {
+          "pdr": 4,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 4 - Envenenamento durante 4 turnos. Reação: Vantagem e +3 no Acerto. Especial: recupera 4 PDV. 4 PDR."
+        ],
+        "note": "Nível 4 - Envenenamento durante 4 turnos. Reação: Vantagem e +3 no Acerto. Especial: recupera 4 PDV. 4 PDR."
+      }
+    ],
+    "variants": [],
+    "effects": [],
+    "uncertain": [],
+    "unresolved": [],
+    "source": "Respiração da Grama.md"
+  },
+  "folder": "b8f22d415cdbe802",
+  "sort": 0,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

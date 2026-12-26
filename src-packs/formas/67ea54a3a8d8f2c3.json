@@ -1,16 +1,19 @@
 {
   "_id": "67ea54a3a8d8f2c3",
   "_key": "!items!67ea54a3a8d8f2c3",
-  "name": "3º PACTO DOSE DE HEMORRAGIA",
+  "name": "3ª Forma - Dose de Hemorragia",
   "type": "form",
   "img": "icons/svg/item-bag.svg",
   "system": {
     "breathing": "sangue",
     "catalogId": "sangue_03",
+    "itemKey": "sangue.3",
+    "groupKey": "",
+    "variantLabel": "",
     "order": 3,
-    "name": "PACTO DOSE DE HEMORRAGIA",
-    "nameJp": "",
-    "sheet": "Respiração do Sangue.md:193",
+    "name": "3ª Forma - Dose de Hemorragia",
+    "nameJp": "Dai San Kyotei Shukketsu-ryō",
+    "sheet": "Respiração do Sangue.md:L193-L214",
     "maneuver": {
       "label": "Única",
       "mode": "one",
@@ -20,71 +23,365 @@
     },
     "requiredBreathingLevel": 1,
     "levelsShared": false,
-    "note": "Dai San Kyotei Shukketsu-ryō Tipo de Manobra: Única Requisito: ter acertado um ataque padrão ou técnica ofensiva válida no alvo neste turno. Alcance: o mesmo alvo do ataque bem-sucedido. O sangue aderido à arma penetra na abertura produzida pelo golpe. Um fio carmesim marca o ritmo do coração do inimigo e dificulta a coagulação. A técnica transforma um acerto preciso em Sangramento contínuo. Após resolver o ataque bem-sucedido, gaste sua Ação Única e o PDR desta técnica. O alvo faz um teste de VIT contra CD 12 + CAR. Em falha, sofre o Sangramento abaixo. Em sucesso, evita o Sangramento, mas não anula o ataque já acertado. Não cumulativo consigo mesmo: outro uso bem-sucedido desse Pacto renova a duração, sem duplicar seus dados. O Sangramento causado alimenta a Aura de Sangue quando efetivamente causar perda de PDV, conforme os limiares de Gotas de Vida definidos na passiva. Amplificação opcional: pague 2 PDV na ativação. Se o alvo falhar na resistência, além do Sangramento recebe Regeneração Suprimida até o fim do próximo turno dele. Não aumenta o dano do Sangramento.",
+    "note": "",
     "levels": [
       {
         "level": 1,
+        "remove": [],
+        "immunity": [],
+        "push": null,
         "gap": "",
-        "pdr": 2,
-        "mechanic": "texto",
-        "damage": "",
-        "damageTypes": [],
-        "test": "",
-        "apply": "",
-        "buff": "",
-        "resource": "",
-        "limits": "",
-        "note": "Nível 1 - Causa 1d6 de Sangramento no início de cada turno do alvo durante 2 turnos. Custo: 2 PDR"
+        "mechanic": "status-no-alvo",
+        "cost": {
+          "pdr": 2,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": {
+          "attr": "VIT",
+          "cd": {
+            "base": 12,
+            "attrs": [
+              "CAR"
+            ],
+            "levelHalf": false,
+            "fromRoll": "",
+            "perDamage": null
+          },
+          "onSuccess": "evita",
+          "onFail": "status",
+          "once": "nenhum",
+          "who": "alvo"
+        },
+        "apply": [
+          {
+            "status": "sangramento",
+            "dice": "1d6",
+            "flat": 0,
+            "amountAttrs": [],
+            "perTurn": true,
+            "duration": {
+              "turns": 2,
+              "until": ""
+            },
+            "stacking": "renova",
+            "condition": "falha-no-teste",
+            "once": false,
+            "test": null,
+            "recover": ""
+          }
+        ],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [
+          {
+            "kind": "forma-anterior",
+            "value": "ter acertado um ataque padrão ou técnica ofensiva no alvo neste turno (L197)"
+          }
+        ],
+        "choice": [],
+        "unresolved": [
+          "L214: amplificação com 2 PDV: Regeneração Suprimida até o fim do próximo turno do alvo: efeito voluntário não tipado."
+        ],
+        "source": "Respiração do Sangue.md:L204; Respiração do Sangue.md:L197; Respiração do Sangue.md:L199; Respiração do Sangue.md:L202; Respiração do Sangue.md:L212; Respiração do Sangue.md:L214",
+        "note": "Nível 1 - Causa 1d6 de Sangramento no início de cada turno do alvo durante 2 turnos. Custo: 2 PDR."
       },
       {
         "level": 2,
+        "remove": [],
+        "immunity": [],
+        "push": null,
         "gap": "",
-        "pdr": 2,
-        "mechanic": "texto",
-        "damage": "",
-        "damageTypes": [],
-        "test": "",
-        "apply": "",
-        "buff": "",
-        "resource": "",
-        "limits": "",
-        "note": "Nível 2 - Causa 2d6 de Sangramento no início de cada turno do alvo durante 2 turnos. Custo: 2 PDR"
+        "mechanic": "status-no-alvo",
+        "cost": {
+          "pdr": 2,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": {
+          "attr": "VIT",
+          "cd": {
+            "base": 12,
+            "attrs": [
+              "CAR"
+            ],
+            "levelHalf": false,
+            "fromRoll": "",
+            "perDamage": null
+          },
+          "onSuccess": "evita",
+          "onFail": "status",
+          "once": "nenhum",
+          "who": "alvo"
+        },
+        "apply": [
+          {
+            "status": "sangramento",
+            "dice": "2d6",
+            "flat": 0,
+            "amountAttrs": [],
+            "perTurn": true,
+            "duration": {
+              "turns": 2,
+              "until": ""
+            },
+            "stacking": "renova",
+            "condition": "falha-no-teste",
+            "once": false,
+            "test": null,
+            "recover": ""
+          }
+        ],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [
+          {
+            "kind": "forma-anterior",
+            "value": "ter acertado um ataque padrão ou técnica ofensiva no alvo neste turno (L197)"
+          }
+        ],
+        "choice": [],
+        "unresolved": [
+          "L214: amplificação com 2 PDV: Regeneração Suprimida até o fim do próximo turno do alvo: efeito voluntário não tipado."
+        ],
+        "source": "Respiração do Sangue.md:L206; Respiração do Sangue.md:L197; Respiração do Sangue.md:L199; Respiração do Sangue.md:L202; Respiração do Sangue.md:L212; Respiração do Sangue.md:L214",
+        "note": "Nível 2 - Causa 2d6 de Sangramento no início de cada turno do alvo durante 2 turnos. Custo: 2 PDR."
       },
       {
         "level": 3,
+        "remove": [],
+        "immunity": [],
+        "push": null,
         "gap": "",
-        "pdr": 3,
-        "mechanic": "texto",
-        "damage": "",
-        "damageTypes": [],
-        "test": "",
-        "apply": "",
-        "buff": "",
-        "resource": "",
-        "limits": "",
-        "note": "Nível 3 - Causa 3d6 de Sangramento no início de cada turno do alvo durante 2 turnos. Custo: 3 PDR"
+        "mechanic": "status-no-alvo",
+        "cost": {
+          "pdr": 3,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": {
+          "attr": "VIT",
+          "cd": {
+            "base": 12,
+            "attrs": [
+              "CAR"
+            ],
+            "levelHalf": false,
+            "fromRoll": "",
+            "perDamage": null
+          },
+          "onSuccess": "evita",
+          "onFail": "status",
+          "once": "nenhum",
+          "who": "alvo"
+        },
+        "apply": [
+          {
+            "status": "sangramento",
+            "dice": "3d6",
+            "flat": 0,
+            "amountAttrs": [],
+            "perTurn": true,
+            "duration": {
+              "turns": 2,
+              "until": ""
+            },
+            "stacking": "renova",
+            "condition": "falha-no-teste",
+            "once": false,
+            "test": null,
+            "recover": ""
+          }
+        ],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [
+          {
+            "kind": "forma-anterior",
+            "value": "ter acertado um ataque padrão ou técnica ofensiva no alvo neste turno (L197)"
+          }
+        ],
+        "choice": [],
+        "unresolved": [
+          "L214: amplificação com 2 PDV: Regeneração Suprimida até o fim do próximo turno do alvo: efeito voluntário não tipado."
+        ],
+        "source": "Respiração do Sangue.md:L208; Respiração do Sangue.md:L197; Respiração do Sangue.md:L199; Respiração do Sangue.md:L202; Respiração do Sangue.md:L212; Respiração do Sangue.md:L214",
+        "note": "Nível 3 - Causa 3d6 de Sangramento no início de cada turno do alvo durante 2 turnos. Custo: 3 PDR."
       },
       {
         "level": 4,
+        "remove": [],
+        "immunity": [],
+        "push": null,
         "gap": "",
-        "pdr": 3,
-        "mechanic": "texto",
-        "damage": "",
-        "damageTypes": [],
-        "test": "",
-        "apply": "",
-        "buff": "",
-        "resource": "",
-        "limits": "",
-        "note": "Nível 4 - Causa 3d6 de Sangramento no início de cada turno do alvo durante 3 turnos. Custo: 3 PDR"
+        "mechanic": "status-no-alvo",
+        "cost": {
+          "pdr": 3,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": {
+          "attr": "VIT",
+          "cd": {
+            "base": 12,
+            "attrs": [
+              "CAR"
+            ],
+            "levelHalf": false,
+            "fromRoll": "",
+            "perDamage": null
+          },
+          "onSuccess": "evita",
+          "onFail": "status",
+          "once": "nenhum",
+          "who": "alvo"
+        },
+        "apply": [
+          {
+            "status": "sangramento",
+            "dice": "3d6",
+            "flat": 0,
+            "amountAttrs": [],
+            "perTurn": true,
+            "duration": {
+              "turns": 3,
+              "until": ""
+            },
+            "stacking": "renova",
+            "condition": "falha-no-teste",
+            "once": false,
+            "test": null,
+            "recover": ""
+          }
+        ],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [
+          {
+            "kind": "forma-anterior",
+            "value": "ter acertado um ataque padrão ou técnica ofensiva no alvo neste turno (L197)"
+          }
+        ],
+        "choice": [],
+        "unresolved": [
+          "L214: amplificação com 2 PDV: Regeneração Suprimida até o fim do próximo turno do alvo: efeito voluntário não tipado."
+        ],
+        "source": "Respiração do Sangue.md:L210; Respiração do Sangue.md:L197; Respiração do Sangue.md:L199; Respiração do Sangue.md:L202; Respiração do Sangue.md:L212; Respiração do Sangue.md:L214",
+        "note": "Nível 4 - Causa 3d6 de Sangramento no início de cada turno do alvo durante 3 turnos. Custo: 3 PDR."
       }
     ],
     "variants": [],
     "effects": [],
-    "uncertain": []
+    "uncertain": [],
+    "unresolved": [],
+    "source": "Respiração do Sangue.md"
   },
   "folder": "cb728f733de015f5",
-  "sort": 20,
+  "sort": 30,
   "flags": {},
   "effects": [],
   "_stats": {}

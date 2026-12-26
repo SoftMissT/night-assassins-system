@@ -7,10 +7,13 @@
   "system": {
     "breathing": "nevasca",
     "catalogId": "",
+    "itemKey": "nevasca.11",
+    "groupKey": "",
+    "variantLabel": "",
     "order": 11,
-    "name": "Coração de Gelo",
-    "nameJp": "",
-    "sheet": "Respiração da Nevasca.md:463",
+    "name": "11ª Forma - Coração de Gelo",
+    "nameJp": "Jū Ichi no Kata - Hyōnagi",
+    "sheet": "Respiração da Nevasca.md:L463-L487",
     "maneuver": {
       "label": "Especial",
       "mode": "one",
@@ -20,68 +23,354 @@
     },
     "requiredBreathingLevel": 1,
     "levelsShared": false,
-    "note": "Jū Ichi no Kata - Hyōnagi 「十一の型・氷凪」 Tipo de Manobra: Especial Requisito: Possuir pelo menos 3 Cristais. O praticante estabiliza a própria respiração, utilizando a energia congelante para recuperar vitalidade e eliminar condições prejudiciais. Imunidade Biológica: Remove Sangramento, Hemorragia, Envenenamento e Em Chamas. Clareza Invernal: Remove Confuso e Amedrontado. A remoção acontece imediatamente após pagar os custos, sem teste adicional. A técnica não remove Exaustão, Dano de Ferida ou consequências permanentes.",
+    "note": "",
     "levels": [
       {
         "level": 1,
+        "remove": [],
+        "immunity": [],
+        "push": null,
         "gap": "",
-        "pdr": 5,
-        "mechanic": "texto",
-        "damage": "",
-        "damageTypes": [],
-        "test": "",
-        "apply": "",
-        "buff": "",
-        "resource": "",
-        "limits": "",
+        "mechanic": "recurso",
+        "cost": {
+          "pdr": 5,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [
+            {
+              "kind": "recurso",
+              "amount": 3,
+              "when": "uso",
+              "resource": "Cristais",
+              "all": false,
+              "max": null
+            }
+          ],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [
+          {
+            "name": "PDV",
+            "target": "self",
+            "gain": 0,
+            "spend": 0,
+            "cap": null,
+            "when": "uso",
+            "per": null,
+            "condition": "recuperação de PDV: dado + FDV",
+            "mode": "",
+            "dice": "1d6",
+            "attrs": [
+              "FDV"
+            ],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [
+          {
+            "kind": "recurso-minimo",
+            "value": "3 Cristais de Gelo (L469)"
+          }
+        ],
+        "choice": [],
+        "unresolved": [
+          "L481: Imunidade Biológica: remove Sangramento, Hemorragia, Envenenamento e Em Chamas: remoção de status não tipada.",
+          "L483: Clareza Invernal: remove Confuso e Amedrontado: remoção de status não tipada.",
+          "L487: não remove Exaustão, Dano de Ferida ou consequências permanentes."
+        ],
+        "source": "Respiração da Nevasca.md:L473; Respiração da Nevasca.md:L471; Respiração da Nevasca.md:L481; Respiração da Nevasca.md:L483; Respiração da Nevasca.md:L485; Respiração da Nevasca.md:L487",
         "note": "Nível 1 - Recupera 1d6 + FDV de PDV. 5 PDR + 3 Cristais."
       },
       {
         "level": 2,
+        "remove": [],
+        "immunity": [],
+        "push": null,
         "gap": "",
-        "pdr": 6,
-        "mechanic": "texto",
-        "damage": "",
-        "damageTypes": [],
-        "test": "",
-        "apply": "",
-        "buff": "",
-        "resource": "",
-        "limits": "",
+        "mechanic": "recurso",
+        "cost": {
+          "pdr": 6,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [
+            {
+              "kind": "recurso",
+              "amount": 3,
+              "when": "uso",
+              "resource": "Cristais",
+              "all": false,
+              "max": null
+            }
+          ],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [
+          {
+            "name": "PDV",
+            "target": "self",
+            "gain": 0,
+            "spend": 0,
+            "cap": null,
+            "when": "uso",
+            "per": null,
+            "condition": "recuperação de PDV: dado + FDV",
+            "mode": "",
+            "dice": "2d6",
+            "attrs": [
+              "FDV"
+            ],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [
+          {
+            "kind": "recurso-minimo",
+            "value": "3 Cristais de Gelo (L469)"
+          }
+        ],
+        "choice": [],
+        "unresolved": [
+          "L481: Imunidade Biológica: remove Sangramento, Hemorragia, Envenenamento e Em Chamas: remoção de status não tipada.",
+          "L483: Clareza Invernal: remove Confuso e Amedrontado: remoção de status não tipada.",
+          "L487: não remove Exaustão, Dano de Ferida ou consequências permanentes."
+        ],
+        "source": "Respiração da Nevasca.md:L475; Respiração da Nevasca.md:L471; Respiração da Nevasca.md:L481; Respiração da Nevasca.md:L483; Respiração da Nevasca.md:L485; Respiração da Nevasca.md:L487",
         "note": "Nível 2 - A recuperação aumenta para 2d6 + FDV. 6 PDR + 3 Cristais."
       },
       {
         "level": 3,
+        "remove": [],
+        "immunity": [],
+        "push": null,
         "gap": "",
-        "pdr": 7,
-        "mechanic": "texto",
-        "damage": "",
-        "damageTypes": [],
-        "test": "",
-        "apply": "",
-        "buff": "",
-        "resource": "",
-        "limits": "",
+        "mechanic": "recurso",
+        "cost": {
+          "pdr": 7,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [
+            {
+              "kind": "recurso",
+              "amount": 3,
+              "when": "uso",
+              "resource": "Cristais",
+              "all": false,
+              "max": null
+            }
+          ],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [
+          {
+            "name": "PDV",
+            "target": "self",
+            "gain": 0,
+            "spend": 0,
+            "cap": null,
+            "when": "uso",
+            "per": null,
+            "condition": "recuperação de PDV: dado + FDV",
+            "mode": "",
+            "dice": "3d6",
+            "attrs": [
+              "FDV"
+            ],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [
+          {
+            "kind": "recurso-minimo",
+            "value": "3 Cristais de Gelo (L469)"
+          }
+        ],
+        "choice": [],
+        "unresolved": [
+          "L481: Imunidade Biológica: remove Sangramento, Hemorragia, Envenenamento e Em Chamas: remoção de status não tipada.",
+          "L483: Clareza Invernal: remove Confuso e Amedrontado: remoção de status não tipada.",
+          "L487: não remove Exaustão, Dano de Ferida ou consequências permanentes."
+        ],
+        "source": "Respiração da Nevasca.md:L477; Respiração da Nevasca.md:L471; Respiração da Nevasca.md:L481; Respiração da Nevasca.md:L483; Respiração da Nevasca.md:L485; Respiração da Nevasca.md:L487",
         "note": "Nível 3 - A recuperação aumenta para 3d6 + FDV. 7 PDR + 3 Cristais."
       },
       {
         "level": 4,
+        "remove": [],
+        "immunity": [],
+        "push": null,
         "gap": "",
-        "pdr": 8,
-        "mechanic": "texto",
-        "damage": "",
-        "damageTypes": [],
-        "test": "",
-        "apply": "",
-        "buff": "",
-        "resource": "",
-        "limits": "",
+        "mechanic": "recurso",
+        "cost": {
+          "pdr": 8,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [
+            {
+              "kind": "recurso",
+              "amount": 3,
+              "when": "uso",
+              "resource": "Cristais",
+              "all": false,
+              "max": null
+            }
+          ],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [
+          {
+            "name": "PDV",
+            "target": "self",
+            "gain": 0,
+            "spend": 0,
+            "cap": null,
+            "when": "uso",
+            "per": null,
+            "condition": "recuperação de PDV: dado + FDV",
+            "mode": "",
+            "dice": "4d6",
+            "attrs": [
+              "FDV"
+            ],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [
+          {
+            "kind": "recurso-minimo",
+            "value": "3 Cristais de Gelo (L469)"
+          }
+        ],
+        "choice": [],
+        "unresolved": [
+          "L481: Imunidade Biológica: remove Sangramento, Hemorragia, Envenenamento e Em Chamas: remoção de status não tipada.",
+          "L483: Clareza Invernal: remove Confuso e Amedrontado: remoção de status não tipada.",
+          "L487: não remove Exaustão, Dano de Ferida ou consequências permanentes."
+        ],
+        "source": "Respiração da Nevasca.md:L479; Respiração da Nevasca.md:L471; Respiração da Nevasca.md:L481; Respiração da Nevasca.md:L483; Respiração da Nevasca.md:L485; Respiração da Nevasca.md:L487",
         "note": "Nível 4 - A recuperação aumenta para 4d6 + FDV. 8 PDR + 3 Cristais."
       }
     ],
     "variants": [],
     "effects": [],
-    "uncertain": []
+    "uncertain": [],
+    "unresolved": [],
+    "source": "Respiração da Nevasca.md"
   },
   "folder": "9f299ee1578d89dc",
   "sort": 100,

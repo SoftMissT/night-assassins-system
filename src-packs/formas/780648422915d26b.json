@@ -1,0 +1,157 @@
+{
+  "_id": "780648422915d26b",
+  "_key": "!items!780648422915d26b",
+  "name": "Passiva Especial - Forja Viva",
+  "type": "breathing-passive",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "breathing": "metal",
+    "order": 1,
+    "name": "Passiva Especial - Forja Viva",
+    "nameJp": "",
+    "sheet": "Respiração do Metal.md:Respiração do Metal.md:L24-L48",
+    "kind": "recurso",
+    "note": "",
+    "effects": [],
+    "uncertain": [],
+    "unresolved": [
+      "L46: os bônus de Bloqueio da Temperatura somam-se aos das Formas; a regra de substituição vale só entre patamares da própria Forja (L46)."
+    ],
+    "source": "Respiração do Metal.md:L28;L34;L35;L36;L38;L42;L43;L44;L46;L48",
+    "resources": [
+      {
+        "name": "Temperatura",
+        "unit": "ponto",
+        "cap": 6,
+        "gains": [
+          {
+            "when": "bloqueio",
+            "amount": 1,
+            "faixa": null,
+            "per": null,
+            "damageTypes": [],
+            "condition": "Bloqueio bem-sucedido (L34); uma vez por rodada por gatilho",
+            "bonusIfSwitch": 0
+          },
+          {
+            "when": "condicao-resistida",
+            "amount": 1,
+            "faixa": null,
+            "per": null,
+            "damageTypes": [],
+            "condition": "resistir com sucesso a uma condição física (L35); uma vez por rodada",
+            "bonusIfSwitch": 0
+          },
+          {
+            "when": "dano-sofrido",
+            "amount": 1,
+            "faixa": null,
+            "per": null,
+            "damageTypes": [],
+            "condition": "receber dano e permanecer consciente (L36); uma vez por rodada",
+            "bonusIfSwitch": 0
+          }
+        ],
+        "losses": [
+          {
+            "when": "combate",
+            "amount": null,
+            "condition": "zerada ao fim do combate ou se o praticante ficar Inconsciente (L48)"
+          }
+        ],
+        "spends": [],
+        "tiers": [
+          {
+            "at": 2,
+            "buff": [
+              {
+                "target": "self",
+                "stat": "bloqueio",
+                "value": 1,
+                "dice": "",
+                "attr": "",
+                "attrNeg": false,
+                "attrOpt": [],
+                "attrHalf": false,
+                "duration": "combate",
+                "turns": null,
+                "turnsAttr": "",
+                "stacking": "substitui",
+                "condition": "2 a 3 Pontos de Temperatura (L42)",
+                "minBreathingLevel": null,
+                "when": ""
+              }
+            ],
+            "damage": [],
+            "apply": [],
+            "note": ""
+          },
+          {
+            "at": 4,
+            "buff": [
+              {
+                "target": "self",
+                "stat": "bloqueio",
+                "value": 2,
+                "dice": "",
+                "attr": "",
+                "attrNeg": false,
+                "attrOpt": [],
+                "attrHalf": false,
+                "duration": "combate",
+                "turns": null,
+                "turnsAttr": "",
+                "stacking": "substitui",
+                "condition": "4 a 5 Pontos (L43)",
+                "minBreathingLevel": null,
+                "when": ""
+              }
+            ],
+            "damage": [],
+            "apply": [],
+            "note": ""
+          },
+          {
+            "at": 6,
+            "buff": [
+              {
+                "target": "self",
+                "stat": "bloqueio",
+                "value": 3,
+                "dice": "",
+                "attr": "",
+                "attrNeg": false,
+                "attrOpt": [],
+                "attrHalf": false,
+                "duration": "combate",
+                "turns": null,
+                "turnsAttr": "",
+                "stacking": "substitui",
+                "condition": "6 Pontos (L44)",
+                "minBreathingLevel": null,
+                "when": ""
+              }
+            ],
+            "damage": [],
+            "apply": [],
+            "note": "6 Pontos também permitem ativar Metal Branco (L44); Temperatura não aumenta durante o estado (L345)."
+          }
+        ],
+        "recover": null,
+        "clearsAt": "combate"
+      }
+    ],
+    "states": [],
+    "limits": {
+      "perTurn": null,
+      "perCombat": null,
+      "perRound": 3,
+      "cooldown": null
+    }
+  },
+  "folder": "5bb42fa33e8d08a4",
+  "sort": 80,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

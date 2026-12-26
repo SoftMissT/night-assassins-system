@@ -1,0 +1,240 @@
+{
+  "_id": "87b7a09fd2096593",
+  "_key": "!items!87b7a09fd2096593",
+  "name": "6º Estilo - Corrente Ancestral da Carapaça",
+  "type": "form",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "breathing": "tartaruga",
+    "catalogId": "",
+    "itemKey": "tartaruga.6",
+    "groupKey": "",
+    "variantLabel": "",
+    "order": 6,
+    "name": "Corrente Ancestral da Carapaça",
+    "nameJp": "",
+    "sheet": "Respiração da Tartaruga.md:192",
+    "maneuver": {
+      "label": "Especial",
+      "mode": "one",
+      "keys": [
+        "especial"
+      ]
+    },
+    "requiredBreathingLevel": 1,
+    "levelsShared": false,
+    "note": "Roku no Kata - Kōra no Sosen no Nagare Tipo de Manobra: Especial O praticante transfere para sua carapaça espiritual as condições negativas de um aliado, suportando seus efeitos até conseguir dissipá-los. Condições Elegíveis: Sangramento, Hemorragia, Envenenamento, Em Chamas, Derrubado, Desequilibrado, Desorientado e Atordoamento. A partir do Nível 3, também poderá remover Fadiga Corporal, Mental e Espiritual. Não remove Exaustão, Dano de Ferida, Morte ou condições permanentes. Quando uma utilização remover pelo menos uma condição, concede 2 Anéis, respeitando o limite de ganho por rodada.",
+    "levels": [
+      {
+        "level": 1,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração da Tartaruga.md",
+        "cost": {
+          "pdr": 3,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 1 - Remove 1 condição negativa de um aliado adjacente, recebendo-a até o final do próximo turno. 3 PDR."
+        ],
+        "note": "Nível 1 - Remove 1 condição negativa de um aliado adjacente, recebendo-a até o final do próximo turno. 3 PDR."
+      },
+      {
+        "level": 2,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração da Tartaruga.md",
+        "cost": {
+          "pdr": 4,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 2 - Remove até 2 condições negativas de um aliado adjacente, recebendo-as pelo mesmo período. 4 PDR."
+        ],
+        "note": "Nível 2 - Remove até 2 condições negativas de um aliado adjacente, recebendo-as pelo mesmo período. 4 PDR."
+      },
+      {
+        "level": 3,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração da Tartaruga.md",
+        "cost": {
+          "pdr": 5,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 3 - Remove todas as condições elegíveis de um aliado a até 3m, recebendo-as até o final do próximo turno. 5 PDR."
+        ],
+        "note": "Nível 3 - Remove todas as condições elegíveis de um aliado a até 3m, recebendo-as até o final do próximo turno. 5 PDR."
+      },
+      {
+        "level": 4,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração da Tartaruga.md",
+        "cost": {
+          "pdr": 7,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 4 - Remove todas as condições elegíveis de um aliado a até 3m, sem sofrer seus efeitos. 7 PDR."
+        ],
+        "note": "Nível 4 - Remove todas as condições elegíveis de um aliado a até 3m, sem sofrer seus efeitos. 7 PDR."
+      }
+    ],
+    "variants": [],
+    "effects": [],
+    "uncertain": [],
+    "unresolved": [],
+    "source": "Respiração da Tartaruga.md"
+  },
+  "folder": "6accd8354b9d2da1",
+  "sort": 50,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

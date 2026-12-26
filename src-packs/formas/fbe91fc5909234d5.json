@@ -1,16 +1,19 @@
 {
   "_id": "fbe91fc5909234d5",
   "_key": "!items!fbe91fc5909234d5",
-  "name": "2º Estilo - Garras do Vento Puro",
+  "name": "2ª Forma - Garras do Vento Puro",
   "type": "form",
   "img": "icons/svg/item-bag.svg",
   "system": {
     "breathing": "vento",
     "catalogId": "vento_03",
+    "itemKey": "vento.2",
+    "groupKey": "",
+    "variantLabel": "",
     "order": 2,
-    "name": "Garras do Vento Puro",
-    "nameJp": "",
-    "sheet": "Respiração do Vento.md:176",
+    "name": "2ª Forma - Garras do Vento Puro",
+    "nameJp": "Ni no Kata - Sōsō Shinato Kaze",
+    "sheet": "Respiração do Vento.md:L176-L202",
     "maneuver": {
       "label": "Única",
       "mode": "one",
@@ -20,76 +23,333 @@
     },
     "requiredBreathingLevel": 2,
     "levelsShared": false,
-    "note": "Ni no Kata - Sōsō Shinato Kaze Tipo de Manobra: Única O praticante ergue a arma acima da cabeça e realiza um movimento vertical violento, criando quatro lâminas de vento que atingem o inimigo como as garras de uma fera. A técnica fortalece o primeiro Ataque Padrão realizado após sua ativação. As quatro lâminas representam um único ataque, exigindo apenas uma rolagem de Acerto. O multiplicador incide sobre o dano normal da arma, incluindo DEX no Nível 4. Dados extras de Corrente e outros efeitos independentes são acrescentados após a multiplicação.",
+    "note": "",
     "levels": [
       {
         "level": 1,
+        "remove": [],
+        "immunity": [],
+        "push": null,
         "gap": "intencional",
-        "pdr": null,
         "mechanic": null,
-        "damage": "",
-        "damageTypes": [],
-        "test": "",
-        "apply": "",
-        "buff": "",
-        "resource": "",
-        "limits": "",
+        "cost": {
+          "pdr": null,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [],
+        "source": "Respiração do Vento.md:L188",
         "note": "Nível 1 - Não é possível utilizar esta técnica."
       },
       {
         "level": 2,
+        "remove": [],
+        "immunity": [],
+        "push": null,
         "gap": "",
-        "pdr": 4,
-        "mechanic": "dano-extra-próximo-ataque",
-        "damage": "dano da arma × 3",
-        "damageTypes": [],
-        "test": "",
-        "apply": "",
-        "buff": "",
-        "resource": "",
-        "limits": "",
-        "note": "Nível 2 - O dano da arma no ataque fortalecido é triplicado. 4 PDR."
+        "mechanic": "ataque-multiplicador",
+        "cost": {
+          "pdr": 4,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "acerto",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [
+          {
+            "dice": "",
+            "flat": 0,
+            "attrs": [],
+            "weapon": {
+              "mode": "multiplica",
+              "multiplier": 3,
+              "attrsBefore": []
+            },
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "da-arma",
+            "scope": "alvo",
+            "when": "sempre",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": null,
+        "apply": [],
+        "buff": [
+          {
+            "target": "self",
+            "stat": "vantagem-acerto",
+            "value": 1,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "nao-acumula",
+            "condition": "Ataque Padrão ou ataque fortalecido; não elimina a rolagem de Acerto",
+            "minBreathingLevel": 3,
+            "when": ""
+          }
+        ],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [],
+        "source": "Respiração do Vento.md:L184; Respiração do Vento.md:L186; Respiração do Vento.md:L190; Respiração do Vento.md:L196",
+        "note": "A técnica fortalece o primeiro Ataque Padrão realizado após sua ativação."
       },
       {
         "level": 3,
+        "remove": [],
+        "immunity": [],
+        "push": null,
         "gap": "",
-        "pdr": 4,
-        "mechanic": "dano-extra-próximo-ataque",
-        "damage": "dano da arma × 4",
-        "damageTypes": [],
-        "test": "",
-        "apply": "",
-        "buff": "",
-        "resource": "",
-        "limits": "",
-        "note": "Nível 3 - O dano da arma no ataque fortalecido é quadruplicado. 4 PDR."
+        "mechanic": "ataque-multiplicador",
+        "cost": {
+          "pdr": 4,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "acerto",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [
+          {
+            "dice": "",
+            "flat": 0,
+            "attrs": [],
+            "weapon": {
+              "mode": "multiplica",
+              "multiplier": 4,
+              "attrsBefore": []
+            },
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "da-arma",
+            "scope": "alvo",
+            "when": "sempre",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": null,
+        "apply": [],
+        "buff": [
+          {
+            "target": "self",
+            "stat": "vantagem-acerto",
+            "value": 1,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "nao-acumula",
+            "condition": "Ataque Padrão ou ataque fortalecido; não elimina a rolagem de Acerto (L198-L202)",
+            "minBreathingLevel": 3,
+            "when": ""
+          }
+        ],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [],
+        "source": "Respiração do Vento.md:L184; Respiração do Vento.md:L186; Respiração do Vento.md:L192; Respiração do Vento.md:L196",
+        "note": "A técnica fortalece o primeiro Ataque Padrão realizado após sua ativação."
       },
       {
         "level": 4,
+        "remove": [],
+        "immunity": [],
+        "push": null,
         "gap": "",
-        "pdr": 5,
-        "mechanic": "dano-extra-próximo-ataque",
-        "damage": "(dano da arma + DEX) × 4",
-        "damageTypes": [],
-        "test": "",
-        "apply": "",
-        "buff": "",
-        "resource": "",
-        "limits": "",
-        "note": "Nível 4 - Acrescenta DEX ao dano da arma antes de multiplicar o resultado por quatro. 5 PDR."
+        "mechanic": "ataque-multiplicador",
+        "cost": {
+          "pdr": 5,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "acerto",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [
+          {
+            "dice": "",
+            "flat": 0,
+            "attrs": [],
+            "weapon": {
+              "mode": "multiplica",
+              "multiplier": 4,
+              "attrsBefore": [
+                "DEX"
+              ]
+            },
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "da-arma",
+            "scope": "alvo",
+            "when": "sempre",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": null,
+        "apply": [],
+        "buff": [
+          {
+            "target": "self",
+            "stat": "vantagem-acerto",
+            "value": 1,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "nao-acumula",
+            "condition": "Ataque Padrão ou ataque fortalecido; não elimina a rolagem de Acerto (L198-L202)",
+            "minBreathingLevel": 3,
+            "when": ""
+          }
+        ],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "L196: \"Dados extras de Corrente e outros efeitos independentes\" são somados após a multiplicação; ficam no passivo Corrente do Vendaval, não neste Item."
+        ],
+        "source": "Respiração do Vento.md:L184; Respiração do Vento.md:L186; Respiração do Vento.md:L194; Respiração do Vento.md:L196",
+        "note": "A técnica fortalece o primeiro Ataque Padrão realizado após sua ativação."
       }
     ],
     "variants": [],
-    "effects": [
-      {
-        "name": "Efeito Especial - Movimento sem Atrito",
-        "note": "A partir do Nível 3 de Respiração, o praticante poderá receber Vantagem em uma rolagem de Acerto por turno, desde que esteja realizando um Ataque Padrão ou o ataque fortalecido por Garras do Vento Puro. A Vantagem não elimina a necessidade de realizar a rolagem de Acerto."
-      }
-    ],
-    "uncertain": []
+    "effects": [],
+    "uncertain": [],
+    "unresolved": [],
+    "source": "Respiração do Vento.md"
   },
   "folder": "ca8acdbe6e9ac05c",
-  "sort": 10,
+  "sort": 20,
   "flags": {},
   "effects": [],
   "_stats": {}

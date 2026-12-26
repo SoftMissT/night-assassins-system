@@ -13,8 +13,10 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { compendioId } from './lib/compendio.mjs';
-import { BATCH_ONE, buildBreathing } from './lib/formas.mjs';
+import { BATCH_ALL, buildBreathing } from './lib/formas.mjs';
 import { CURATION } from './lib/formas-curation.mjs';
+import { TYPED } from './lib/tipadas/index.mjs';
+import { buildTyped, legacyItems } from './lib/tipadas/build.mjs';
 import { checkComboSteps, validateSystem } from '../module/core/forms-item.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -28,7 +30,23 @@ export const sheetsAvailable = () => existsSync(SHEETS_DIR);
  * Monta todos os documentos do pack. Não grava nada: devolve folders, items e o relatório.
  * Lança erro se algum Item não passa no schema ou se um combo aponta para Forma inexistente.
  */
-export function buildAll({ sheetsDir = SHEETS_DIR, catalogPath = CATALOG, batch = BATCH_ONE, curation = CURATION } = {}) {
+/**
+ * Liga cada Forma tipada ao ID do catálogo que a fase 2 casou pela ficha (mesma Forma, mesma ordem). Só o primeiro
+ * Item de um grupo recebe o ID: o catálogo tem um custo por nível, então a comparação fica com a variação de referência.
+ */
+function withCatalogIds(built, legacy) {
+    const ids = new Map(legacy.items.filter((i) => i.type === 'form' && i.system.catalogId).map((i) => [i.system.order, i.system.catalogId]));
+    const claimed = new Set();
+    for (const it of built.items.filter((i) => i.type === 'form')) {
+        const order = it.system.order;
+        if (!ids.has(order) || claimed.has(order)) continue;
+        it.system.catalogId = ids.get(order);
+        claimed.add(order);
+    }
+    return built;
+}
+
+export function buildAll({ sheetsDir = SHEETS_DIR, catalogPath = CATALOG, batch = BATCH_ALL, curation = CURATION } = {}) {
     const catalog = JSON.parse(readFileSync(catalogPath, 'utf8'));
     const folders = [];
     const items = [];
@@ -36,7 +54,9 @@ export function buildAll({ sheetsDir = SHEETS_DIR, catalogPath = CATALOG, batch 
     for (const b of batch) {
         const source = readFileSync(join(sheetsDir, b.file), 'utf8');
         const cur = curation[b.key] ?? {};
-        const built = buildBreathing({
+        // Respiração com transcrição tipada (fase 3) sai do spec; as demais seguem a fase 2 convertida ao contrato.
+        // A leitura da fase 2 sempre roda: divergências com o catálogo valem para toda Respiração.
+        const legacy = buildBreathing({
             key: b.key,
             name: b.name,
             file: b.file,
@@ -44,6 +64,14 @@ export function buildAll({ sheetsDir = SHEETS_DIR, catalogPath = CATALOG, batch 
             curation: cur,
             catalogForms: catalog.forms?.[b.key] ?? [],
         });
+        const built = TYPED[b.key]
+            ? {
+                  ...withCatalogIds(buildTyped(TYPED[b.key], source), legacy),
+                  divergences: legacy.divergences,
+                  unlockDiffers: legacy.unlockDiffers,
+                  pdrMissing: legacy.pdrMissing,
+              }
+            : { ...legacy, items: legacyItems(legacy.items, { key: b.key, file: b.file }) };
         const folderId = compendioId('formas.folder', b.key);
         folders.push({
             _id: folderId,
@@ -93,9 +121,10 @@ export function buildAll({ sheetsDir = SHEETS_DIR, catalogPath = CATALOG, batch 
         report.divergences.push(...built.divergences);
         report.skipped.push(...built.skipped.map((s) => ({ key: b.key, ...s })));
     }
-    const ids = new Set(items.map((i) => i._id));
+    // Passos de combo apontam para a chave estável do Item (system.itemKey), não para o _id.
+    const keys = new Set(items.filter((i) => i.type === 'form').map((i) => i.system.itemKey));
     for (const it of items.filter((i) => i.type === 'form-combo')) {
-        const bad = checkComboSteps(it.system, ids);
+        const bad = checkComboSteps(it.system, keys);
         if (bad.length) throw new Error(bad.join('; '));
     }
     return { folders, items, report };

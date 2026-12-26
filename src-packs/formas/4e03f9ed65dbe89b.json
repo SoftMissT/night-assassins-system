@@ -1,0 +1,240 @@
+{
+  "_id": "4e03f9ed65dbe89b",
+  "_key": "!items!4e03f9ed65dbe89b",
+  "name": "8ª Forma - Olho do Céu",
+  "type": "form",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "breathing": "estrelas",
+    "catalogId": "",
+    "itemKey": "estrelas.8",
+    "groupKey": "",
+    "variantLabel": "",
+    "order": 8,
+    "name": "Olho do Céu",
+    "nameJp": "",
+    "sheet": "Respiração das Estrelas.md:285",
+    "maneuver": {
+      "label": "Especial",
+      "mode": "one",
+      "keys": [
+        "especial"
+      ]
+    },
+    "requiredBreathingLevel": 1,
+    "levelsShared": false,
+    "note": "Hachi no Kata - Tenkū no Me Tipo de Manobra: Especial Requisito: Pelo menos 5 Constelações. Área: Raio de 18m. O praticante conecta seus pontos luminosos, criando um mapa celestial que acompanha a movimentação dos inimigos e identifica posições ocultas. Duração: 1 + FDV turnos, até o máximo de 5 turnos. Ao revelar inimigos efetivamente ocultos, recebe 1 Constelação por inimigo, até o máximo de 2 por ativação. A Forma revela posições, mas não remove automaticamente condições sobrenaturais de Inalvejável nem permite atacar através de barreiras fechadas.",
+    "levels": [
+      {
+        "level": 1,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração das Estrelas.md",
+        "cost": {
+          "pdr": 5,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 1 - Revela a posição de inimigos ocultos por Furtividade comum dentro da área. 5 PDR."
+        ],
+        "note": "Nível 1 - Revela a posição de inimigos ocultos por Furtividade comum dentro da área. 5 PDR."
+      },
+      {
+        "level": 2,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração das Estrelas.md",
+        "cost": {
+          "pdr": 6,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 2 - Impede que inimigos revelados recebam benefícios de Furtividade contra o praticante enquanto permanecerem identificados. 6 PDR."
+        ],
+        "note": "Nível 2 - Impede que inimigos revelados recebam benefícios de Furtividade contra o praticante enquanto permanecerem identificados. 6 PDR."
+      },
+      {
+        "level": 3,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração das Estrelas.md",
+        "cost": {
+          "pdr": 7,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 3 - Os inimigos revelados recebem Desvantagem no primeiro ataque contra o praticante durante a próxima rodada. 7 PDR."
+        ],
+        "note": "Nível 3 - Os inimigos revelados recebem Desvantagem no primeiro ataque contra o praticante durante a próxima rodada. 7 PDR."
+      },
+      {
+        "level": 4,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração das Estrelas.md",
+        "cost": {
+          "pdr": 8,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 4 - Permite compartilhar com aliados a localização dos inimigos identificados. 8 PDR."
+        ],
+        "note": "Nível 4 - Permite compartilhar com aliados a localização dos inimigos identificados. 8 PDR."
+      }
+    ],
+    "variants": [],
+    "effects": [],
+    "uncertain": [],
+    "unresolved": [],
+    "source": "Respiração das Estrelas.md"
+  },
+  "folder": "ed06aa77dd53468d",
+  "sort": 70,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

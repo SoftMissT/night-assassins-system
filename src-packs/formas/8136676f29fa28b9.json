@@ -1,0 +1,460 @@
+{
+  "_id": "8136676f29fa28b9",
+  "_key": "!items!8136676f29fa28b9",
+  "name": "1ª Forma - Redemoinho de Poeira - 2ª Variação - Ciclone Penetrante",
+  "type": "form",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "breathing": "vento",
+    "catalogId": "",
+    "itemKey": "vento.1.2",
+    "groupKey": "vento.1",
+    "variantLabel": "2ª Variação - Ciclone Penetrante",
+    "order": 1,
+    "name": "1ª Forma - Redemoinho de Poeira - 2ª Variação - Ciclone Penetrante",
+    "nameJp": "Jin Senpū Sogi",
+    "sheet": "Respiração do Vento.md:L151-L172",
+    "maneuver": {
+      "label": "Ataque",
+      "mode": "one",
+      "keys": [
+        "ataque"
+      ]
+    },
+    "requiredBreathingLevel": 1,
+    "levelsShared": false,
+    "note": "",
+    "levels": [
+      {
+        "level": 1,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "ataque-area",
+        "cost": {
+          "pdr": 3,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "acerto",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "esquiva",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [
+          {
+            "dice": "5d6",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Cortante",
+            "scope": "area",
+            "when": "falha-no-teste",
+            "perTarget": true,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": {
+          "attr": "ESQUIVA",
+          "cd": {
+            "base": null,
+            "attrs": [],
+            "levelHalf": false,
+            "fromRoll": "acerto",
+            "perDamage": null
+          },
+          "onSuccess": "metade",
+          "onFail": "dano",
+          "once": "por-execucao",
+          "who": "alvo"
+        },
+        "apply": [
+          {
+            "status": "sangramento",
+            "dice": "1d4",
+            "flat": 0,
+            "amountAttrs": [],
+            "perTurn": true,
+            "duration": {
+              "turns": 2,
+              "until": ""
+            },
+            "stacking": "renova",
+            "condition": "dano-ao-pdv",
+            "once": false,
+            "test": null,
+            "recover": ""
+          }
+        ],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": {
+          "shape": "circulo",
+          "radius": 1,
+          "length": null,
+          "maxTargets": 3,
+          "includesAllies": false,
+          "turns": null
+        },
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "L153: a área de 2 m de diâmetro percorre a trajetória do ciclone; tipado como círculo de raio 1 m (incerto)."
+        ],
+        "source": "Respiração do Vento.md:L151; Respiração do Vento.md:L153; Respiração do Vento.md:L155; Respiração do Vento.md:L158; Respiração do Vento.md:L159; Respiração do Vento.md:L165",
+        "note": "2ª Variação - Ciclone Penetrante"
+      },
+      {
+        "level": 2,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "ataque-area",
+        "cost": {
+          "pdr": 3,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "acerto",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "esquiva",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [
+          {
+            "dice": "5d6",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Cortante",
+            "scope": "area",
+            "when": "falha-no-teste",
+            "perTarget": true,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": {
+          "attr": "ESQUIVA",
+          "cd": {
+            "base": null,
+            "attrs": [],
+            "levelHalf": false,
+            "fromRoll": "acerto",
+            "perDamage": null
+          },
+          "onSuccess": "metade",
+          "onFail": "dano",
+          "once": "por-execucao",
+          "who": "alvo"
+        },
+        "apply": [
+          {
+            "status": "sangramento",
+            "dice": "1d6",
+            "flat": 0,
+            "amountAttrs": [],
+            "perTurn": true,
+            "duration": {
+              "turns": 2,
+              "until": ""
+            },
+            "stacking": "renova",
+            "condition": "dano-ao-pdv",
+            "once": false,
+            "test": null,
+            "recover": ""
+          }
+        ],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": {
+          "shape": "circulo",
+          "radius": 1,
+          "length": null,
+          "maxTargets": 3,
+          "includesAllies": false,
+          "turns": null
+        },
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "L153: a área de 2 m de diâmetro percorre a trajetória do ciclone; tipado como círculo de raio 1 m (incerto)."
+        ],
+        "source": "Respiração do Vento.md:L151; Respiração do Vento.md:L153; Respiração do Vento.md:L155; Respiração do Vento.md:L158; Respiração do Vento.md:L159; Respiração do Vento.md:L166",
+        "note": "2ª Variação - Ciclone Penetrante"
+      },
+      {
+        "level": 3,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "ataque-area",
+        "cost": {
+          "pdr": 3,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "acerto",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "esquiva",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [
+          {
+            "dice": "5d6",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Cortante",
+            "scope": "area",
+            "when": "falha-no-teste",
+            "perTarget": true,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": {
+          "attr": "ESQUIVA",
+          "cd": {
+            "base": null,
+            "attrs": [],
+            "levelHalf": false,
+            "fromRoll": "acerto",
+            "perDamage": null
+          },
+          "onSuccess": "metade",
+          "onFail": "dano",
+          "once": "por-execucao",
+          "who": "alvo"
+        },
+        "apply": [
+          {
+            "status": "sangramento",
+            "dice": "2d6",
+            "flat": 0,
+            "amountAttrs": [],
+            "perTurn": true,
+            "duration": {
+              "turns": 2,
+              "until": ""
+            },
+            "stacking": "renova",
+            "condition": "dano-ao-pdv",
+            "once": false,
+            "test": null,
+            "recover": ""
+          }
+        ],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": {
+          "shape": "circulo",
+          "radius": 1,
+          "length": null,
+          "maxTargets": 3,
+          "includesAllies": false,
+          "turns": null
+        },
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "L153: a área de 2 m de diâmetro percorre a trajetória do ciclone; tipado como círculo de raio 1 m (incerto)."
+        ],
+        "source": "Respiração do Vento.md:L151; Respiração do Vento.md:L153; Respiração do Vento.md:L155; Respiração do Vento.md:L158; Respiração do Vento.md:L159; Respiração do Vento.md:L167",
+        "note": "2ª Variação - Ciclone Penetrante"
+      },
+      {
+        "level": 4,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "ataque-area",
+        "cost": {
+          "pdr": 3,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "acerto",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "esquiva",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [
+          {
+            "dice": "5d6",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Cortante",
+            "scope": "area",
+            "when": "falha-no-teste",
+            "perTarget": true,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": {
+          "attr": "ESQUIVA",
+          "cd": {
+            "base": null,
+            "attrs": [],
+            "levelHalf": false,
+            "fromRoll": "acerto",
+            "perDamage": null
+          },
+          "onSuccess": "metade",
+          "onFail": "dano",
+          "once": "por-execucao",
+          "who": "alvo"
+        },
+        "apply": [
+          {
+            "status": "sangramento",
+            "dice": "3d6",
+            "flat": 0,
+            "amountAttrs": [],
+            "perTurn": true,
+            "duration": {
+              "turns": 2,
+              "until": ""
+            },
+            "stacking": "renova",
+            "condition": "dano-ao-pdv",
+            "once": false,
+            "test": null,
+            "recover": ""
+          }
+        ],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": {
+          "shape": "circulo",
+          "radius": 1,
+          "length": null,
+          "maxTargets": 3,
+          "includesAllies": false,
+          "turns": null
+        },
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "L153: a área de 2 m de diâmetro percorre a trajetória do ciclone; tipado como círculo de raio 1 m (incerto)."
+        ],
+        "source": "Respiração do Vento.md:L151; Respiração do Vento.md:L153; Respiração do Vento.md:L155; Respiração do Vento.md:L158; Respiração do Vento.md:L159; Respiração do Vento.md:L168",
+        "note": "2ª Variação - Ciclone Penetrante"
+      }
+    ],
+    "variants": [],
+    "effects": [],
+    "uncertain": [],
+    "unresolved": [],
+    "source": "Respiração do Vento.md"
+  },
+  "folder": "ca8acdbe6e9ac05c",
+  "sort": 10,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

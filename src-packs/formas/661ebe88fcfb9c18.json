@@ -1,0 +1,248 @@
+{
+  "_id": "661ebe88fcfb9c18",
+  "_key": "!items!661ebe88fcfb9c18",
+  "name": "5º Estilo - Centro das Atenções",
+  "type": "form",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "breathing": "corvo",
+    "catalogId": "corvo_08",
+    "itemKey": "corvo.5",
+    "groupKey": "",
+    "variantLabel": "",
+    "order": 5,
+    "name": "Centro das Atenções",
+    "nameJp": "",
+    "sheet": "Respiração do Corvo.md:240",
+    "maneuver": {
+      "label": "Única + Reação",
+      "mode": "and",
+      "keys": [
+        "única",
+        "reação"
+      ]
+    },
+    "requiredBreathingLevel": 2,
+    "levelsShared": false,
+    "note": "Go no Kata - Chūmoku no Mato Tipo de Manobra: Única + Reação O praticante adota uma postura chamativa e utiliza os movimentos do Kasugai para desviar a atenção dos adversários, preparando-se para proteger seus companheiros.",
+    "levels": [
+      {
+        "level": 1,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "intencional",
+        "mechanic": null,
+        "cost": {
+          "pdr": null,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [],
+        "source": "Respiração do Corvo.md",
+        "note": "Nível 1 - Não é possível utilizar."
+      },
+      {
+        "level": 2,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração do Corvo.md",
+        "cost": {
+          "pdr": 3,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 2 - Escolha até 2 aliados a até 6m. Eles recebem +1 na primeira Esquiva ou Bloqueio realizada enquanto a postura estiver ativa. 3 PDR."
+        ],
+        "note": "Nível 2 - Escolha até 2 aliados a até 6m. Eles recebem +1 na primeira Esquiva ou Bloqueio realizada enquanto a postura estiver ativa. 3 PDR."
+      },
+      {
+        "level": 3,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração do Corvo.md",
+        "cost": {
+          "pdr": 4,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 3 - Poderá escolher até 3 aliados, aumentando o bônus para +2. 4 PDR."
+        ],
+        "note": "Nível 3 - Poderá escolher até 3 aliados, aumentando o bônus para +2. 4 PDR."
+      },
+      {
+        "level": 4,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração do Corvo.md",
+        "cost": {
+          "pdr": 5,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 4 - Mantém os efeitos anteriores. Os aliados também recebem +1 em seu próximo teste de FDV enquanto a postura estiver ativa. 5 PDR."
+        ],
+        "note": "Nível 4 - Mantém os efeitos anteriores. Os aliados também recebem +1 em seu próximo teste de FDV enquanto a postura estiver ativa. 5 PDR."
+      }
+    ],
+    "variants": [],
+    "effects": [
+      {
+        "name": "Postura Defensiva",
+        "note": "Duração: Até o início do próximo turno do praticante."
+      },
+      {
+        "name": "Interceptação",
+        "note": "Enquanto a postura estiver ativa, caso um aliado a até 3m seja alvo de um ataque contra um único personagem, o praticante poderá utilizar sua Reação para se colocar no lugar dele. O praticante passa a ser o alvo do ataque e realiza sua Defesa normalmente. Nível 2 - Poderá redirecionar o ataque para si. Nível 3 - Além do redirecionamento, o aliado protegido poderá utilizar sua própria Reação para realizar um Ataque Padrão contra o agressor, caso esteja ao seu alcance. Nível 4 - Mantém os efeitos anteriores. O ataque realizado pelo aliado recebe +1 em Acerto. O ataque inimigo redirecionado é resolvido antes do contra-ataque do aliado. A utilização da Interceptação encerra imediatamente a Postura Defensiva. Limites: O praticante precisa possuir uma Reação disponível. O aliado também precisa possuir sua Reação caso deseje contra-atacar. Não funciona contra ataques em área ou efeitos que impossibilitem o redirecionamento de alvo. Não concede imunidade a Acertos Críticos ou Exaustão. Não gera Ações Únicas ou Ataques adicionais gratuitos."
+      }
+    ],
+    "uncertain": [],
+    "unresolved": [],
+    "source": "Respiração do Corvo.md"
+  },
+  "folder": "1608c7ad3238366b",
+  "sort": 40,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

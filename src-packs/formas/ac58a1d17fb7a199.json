@@ -1,0 +1,267 @@
+{
+  "_id": "ac58a1d17fb7a199",
+  "_key": "!items!ac58a1d17fb7a199",
+  "name": "Passiva Especial - Corrente do Vendaval",
+  "type": "breathing-passive",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "breathing": "vento",
+    "order": 2,
+    "name": "Passiva Especial - Corrente do Vendaval",
+    "nameJp": "Kaze no Rensa",
+    "sheet": "Respiração do Vento.md:L48-L94;L556-L570",
+    "kind": "passiva",
+    "note": "",
+    "effects": [],
+    "uncertain": [
+      "L92 vs L570: alternar de estado (Furacão) é \"exige uma ação especial\" em L92 e \"sem custo de ação ou PDR\" em L570. Fonte em conflito; custo da alternância não tipado. L92 também termina cortado (frase incompleta)."
+    ],
+    "unresolved": [],
+    "source": "Respiração do Vento.md:L48;L58;L66;L68;L76;L78;L82;L86;L88;L94",
+    "resources": [
+      {
+        "name": "Pontos de Corrente",
+        "unit": "ponto-corrente",
+        "cap": null,
+        "gains": [
+          {
+            "when": "acerto",
+            "amount": 1,
+            "per": null,
+            "damageTypes": [],
+            "condition": "acerta pelo menos um inimigo com Forma ofensiva; bônus de troca de Forma +1 se a nova execução também for bem-sucedida",
+            "bonusIfSwitch": 1,
+            "faixa": null
+          },
+          {
+            "when": "bloqueio",
+            "amount": 1,
+            "per": null,
+            "damageTypes": [],
+            "condition": "Bloqueio bem-sucedido com Forma defensiva",
+            "bonusIfSwitch": 1,
+            "faixa": null
+          },
+          {
+            "when": "contra-ataque",
+            "amount": 1,
+            "per": null,
+            "damageTypes": [],
+            "condition": "acerta um contra-ataque de uma Forma",
+            "bonusIfSwitch": 1,
+            "faixa": null
+          }
+        ],
+        "losses": [
+          {
+            "when": "rodada",
+            "amount": null,
+            "condition": "rodada inteira sem acertar, bloquear ou contra-atacar com Forma do Vento; some ao fim do combate"
+          }
+        ],
+        "spends": [
+          {
+            "stat": "acerto",
+            "value": 2,
+            "dice": "",
+            "rate": 1,
+            "condition": "Furacão Controlado: por Ponto consumido, declarado antes da rolagem"
+          },
+          {
+            "stat": "bloqueio",
+            "value": 2,
+            "dice": "",
+            "rate": 1,
+            "condition": "Furacão Controlado: por Ponto consumido, declarado antes da rolagem"
+          },
+          {
+            "stat": "esquiva",
+            "value": 2,
+            "dice": "",
+            "rate": 1,
+            "condition": "Furacão Controlado: por Ponto consumido, declarado antes da rolagem"
+          },
+          {
+            "stat": "dano-arma",
+            "value": 0,
+            "dice": "2d6",
+            "rate": 1,
+            "condition": "Furacão Descontrolado: por Ponto consumido, dano Cortante na execução ofensiva"
+          }
+        ],
+        "tiers": [
+          {
+            "at": 0,
+            "buff": [],
+            "damage": [
+              {
+                "dice": "1d6",
+                "flat": 0,
+                "attrs": [],
+                "weapon": null,
+                "perUnit": {
+                  "unit": "ponto-corrente",
+                  "attr": "",
+                  "min": 0,
+                  "max": null
+                },
+                "flatPerUnit": 0,
+                "type": "Cortante",
+                "scope": "contra-ataque",
+                "when": "bloqueio-sucesso",
+                "perTarget": false,
+                "ignoresResistance": false,
+                "afterMultiplier": false,
+                "trigger": null,
+                "breathingLevel": null,
+                "maxOnCrit": false
+              }
+            ],
+            "apply": [],
+            "note": "Furacão Controlado: +1d6 Cortante por Ponto consumido no Bloqueio da 3ª Forma, se o Bloqueio for bem-sucedido."
+          },
+          {
+            "at": 0,
+            "buff": [],
+            "damage": [
+              {
+                "dice": "2d6",
+                "flat": 0,
+                "attrs": [],
+                "weapon": null,
+                "perUnit": {
+                  "unit": "ponto-corrente",
+                  "attr": "",
+                  "min": 0,
+                  "max": null
+                },
+                "flatPerUnit": 0,
+                "type": "Cortante",
+                "scope": "alvo",
+                "when": "sempre",
+                "perTarget": false,
+                "ignoresResistance": false,
+                "afterMultiplier": false,
+                "trigger": null,
+                "breathingLevel": null,
+                "maxOnCrit": false
+              }
+            ],
+            "apply": [],
+            "note": "Furacão Descontrolado: +2d6 Cortante por Ponto consumido na execução ofensiva; distribuído entre golpes bem-sucedidos."
+          }
+        ],
+        "recover": null,
+        "clearsAt": "combate"
+      }
+    ],
+    "states": [
+      {
+        "name": "Furacão Controlado",
+        "effects": [
+          {
+            "target": "self",
+            "stat": "acerto",
+            "value": 2,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "execucao",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "por Ponto consumido (declarado antes da rolagem)",
+            "minBreathingLevel": null,
+            "when": ""
+          },
+          {
+            "target": "self",
+            "stat": "bloqueio",
+            "value": 2,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "execucao",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "por Ponto consumido (declarado antes da rolagem)",
+            "minBreathingLevel": null,
+            "when": ""
+          },
+          {
+            "target": "self",
+            "stat": "esquiva",
+            "value": 2,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "execucao",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "por Ponto consumido (declarado antes da rolagem)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ]
+      },
+      {
+        "name": "Furacão Descontrolado",
+        "effects": [
+          {
+            "target": "self",
+            "stat": "bloqueio",
+            "value": -2,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "enquanto estiver no estado",
+            "minBreathingLevel": null,
+            "when": ""
+          },
+          {
+            "target": "self",
+            "stat": "esquiva",
+            "value": -2,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "enquanto estiver no estado",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ]
+      }
+    ],
+    "limits": {
+      "perTurn": null,
+      "perCombat": null,
+      "perRound": null,
+      "cooldown": null
+    }
+  },
+  "folder": "ca8acdbe6e9ac05c",
+  "sort": 150,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

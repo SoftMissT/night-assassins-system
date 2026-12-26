@@ -1,0 +1,379 @@
+{
+  "_id": "b6b441abaeca0188",
+  "_key": "!items!b6b441abaeca0188",
+  "name": "7ª Forma - Supressão - Colapso Circulatório",
+  "type": "form",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "breathing": "sangue",
+    "catalogId": "",
+    "itemKey": "sangue.7.2",
+    "groupKey": "sangue.7",
+    "variantLabel": "Colapso Circulatório",
+    "order": 7,
+    "name": "7ª Forma - Supressão - Colapso Circulatório",
+    "nameJp": "Dai Shichi Kyotei Yokusei",
+    "sheet": "Respiração do Sangue.md:L334-L344",
+    "maneuver": {
+      "label": "Ataque",
+      "mode": "one",
+      "keys": [
+        "ataque"
+      ]
+    },
+    "requiredBreathingLevel": 2,
+    "levelsShared": false,
+    "note": "",
+    "levels": [
+      {
+        "level": 1,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "intencional",
+        "mechanic": null,
+        "cost": {
+          "pdr": null,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [],
+        "source": "",
+        "note": "Sem linha na ficha para este nível."
+      },
+      {
+        "level": 2,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "status-no-alvo",
+        "cost": {
+          "pdr": null,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": {
+          "attr": "VIT",
+          "cd": {
+            "base": 12,
+            "attrs": [
+              "CAR"
+            ],
+            "levelHalf": false,
+            "fromRoll": "",
+            "perDamage": null
+          },
+          "onSuccess": "evita",
+          "onFail": "status",
+          "once": "nenhum",
+          "who": "alvo"
+        },
+        "apply": [
+          {
+            "status": "exaustao",
+            "dice": "",
+            "flat": 0,
+            "amountAttrs": [],
+            "perTurn": false,
+            "duration": {
+              "turns": null,
+              "until": ""
+            },
+            "stacking": "nenhum",
+            "condition": "falha-no-teste",
+            "once": false,
+            "test": null,
+            "recover": ""
+          }
+        ],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [
+          {
+            "kind": "recurso-minimo",
+            "value": "6 Gotas de Vida (L336)"
+          },
+          {
+            "kind": "estado-ativo",
+            "value": "Sangramento provocado pelo usuário no alvo (L336)"
+          }
+        ],
+        "choice": [],
+        "unresolved": [
+          "L338: a Exaustão alternativa só pode ser aplicada uma vez por alvo no combate: limite por alvo não tipado."
+        ],
+        "source": "Respiração do Sangue.md:L338; Respiração do Sangue.md:L336; Respiração do Sangue.md:L340; Respiração do Sangue.md:L342; Respiração do Sangue.md:L344",
+        "note": "Níveis 2 e 3: em falha de VIT, substitui Amedrontado por 1 nível de Exaustão. Cada alvo só pode receber esta Exaustão alternativa uma vez por combate."
+      },
+      {
+        "level": 3,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "status-no-alvo",
+        "cost": {
+          "pdr": null,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": {
+          "attr": "VIT",
+          "cd": {
+            "base": 12,
+            "attrs": [
+              "CAR"
+            ],
+            "levelHalf": false,
+            "fromRoll": "",
+            "perDamage": null
+          },
+          "onSuccess": "evita",
+          "onFail": "status",
+          "once": "nenhum",
+          "who": "alvo"
+        },
+        "apply": [
+          {
+            "status": "exaustao",
+            "dice": "",
+            "flat": 0,
+            "amountAttrs": [],
+            "perTurn": false,
+            "duration": {
+              "turns": null,
+              "until": ""
+            },
+            "stacking": "nenhum",
+            "condition": "falha-no-teste",
+            "once": false,
+            "test": null,
+            "recover": ""
+          }
+        ],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [
+          {
+            "kind": "recurso-minimo",
+            "value": "6 Gotas de Vida (L336)"
+          },
+          {
+            "kind": "estado-ativo",
+            "value": "Sangramento provocado pelo usuário no alvo (L336)"
+          }
+        ],
+        "choice": [],
+        "unresolved": [
+          "L338: a Exaustão alternativa só pode ser aplicada uma vez por alvo no combate: limite por alvo não tipado."
+        ],
+        "source": "Respiração do Sangue.md:L338; Respiração do Sangue.md:L336; Respiração do Sangue.md:L340; Respiração do Sangue.md:L342; Respiração do Sangue.md:L344",
+        "note": "Níveis 2 e 3: em falha de VIT, substitui Amedrontado por 1 nível de Exaustão. Cada alvo só pode receber esta Exaustão alternativa uma vez por combate."
+      },
+      {
+        "level": 4,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "status-no-alvo",
+        "cost": {
+          "pdr": null,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": {
+          "attr": "VIT",
+          "cd": {
+            "base": 12,
+            "attrs": [
+              "CAR"
+            ],
+            "levelHalf": false,
+            "fromRoll": "",
+            "perDamage": null
+          },
+          "onSuccess": "evita",
+          "onFail": "status",
+          "once": "nenhum",
+          "who": "alvo"
+        },
+        "apply": [
+          {
+            "status": "exaustao",
+            "dice": "",
+            "flat": 0,
+            "amountAttrs": [],
+            "perTurn": false,
+            "duration": {
+              "turns": null,
+              "until": ""
+            },
+            "stacking": "nenhum",
+            "condition": "falha-no-teste",
+            "once": false,
+            "test": null,
+            "recover": ""
+          },
+          {
+            "status": "restricao",
+            "dice": "",
+            "flat": 0,
+            "amountAttrs": [],
+            "perTurn": false,
+            "duration": {
+              "turns": null,
+              "until": "proximo-turno"
+            },
+            "stacking": "nenhum",
+            "condition": "falha-no-teste",
+            "once": false,
+            "test": null,
+            "recover": ""
+          }
+        ],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [
+          {
+            "kind": "recurso-minimo",
+            "value": "6 Gotas de Vida (L336)"
+          },
+          {
+            "kind": "estado-ativo",
+            "value": "Sangramento provocado pelo usuário no alvo (L336)"
+          }
+        ],
+        "choice": [],
+        "unresolved": [
+          "L339: no Nível 4, a Restrição de Movimentos pode substituir o Amedrontado; a Exaustão do Pacto é conservada: escolha entre status não tipada."
+        ],
+        "source": "Respiração do Sangue.md:L339; Respiração do Sangue.md:L336; Respiração do Sangue.md:L340; Respiração do Sangue.md:L342; Respiração do Sangue.md:L344",
+        "note": "Nível 4: em falha de VIT, conserva 1 nível de Exaustão previsto no Pacto e pode substituir Amedrontado por Restrição de Movimentos até o fim do próximo turno do alvo. Não adiciona uma segunda Exaustão."
+      }
+    ],
+    "variants": [],
+    "effects": [],
+    "uncertain": [
+      "Colapso Circulatório: sem PDR próprio (herda o custo da Supressão); PDR nulo de propósito nos níveis da variação (L338-L339)."
+    ],
+    "unresolved": [],
+    "source": "Respiração do Sangue.md"
+  },
+  "folder": "cb728f733de015f5",
+  "sort": 90,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

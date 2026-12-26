@@ -1,0 +1,240 @@
+{
+  "_id": "f894b57f1fddc2cb",
+  "_key": "!items!f894b57f1fddc2cb",
+  "name": "4º Estilo - Vingança",
+  "type": "form",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "breathing": "aranha",
+    "catalogId": "aranha_04",
+    "itemKey": "aranha.4",
+    "groupKey": "",
+    "variantLabel": "",
+    "order": 4,
+    "name": "Vingança",
+    "nameJp": "",
+    "sheet": "Respiração da Aranha.md:130",
+    "maneuver": {
+      "label": "Ataque",
+      "mode": "one",
+      "keys": [
+        "ataque"
+      ]
+    },
+    "requiredBreathingLevel": 1,
+    "levelsShared": false,
+    "note": "Shi no Kata - Fukushū Tipo de Manobra: Ataque Após sofrer um golpe, o praticante identifica uma abertura no agressor e responde com um ataque venenoso direcionado a seus pontos vulneráveis. Requisito: Ter sido atingido por um ataque não defendido durante o último turno do inimigo. A técnica deverá ser direcionada ao mesmo adversário. O ataque recebe +1 no Acerto em todos os níveis. Caso atinja o alvo, aplica Veneno como efeito de contato, causando o dano indicado no início do próximo turno do inimigo. O dano do Veneno é aplicado uma única vez no início do próximo turno do inimigo. O efeito de Amedrontamento é resolvido após o acerto.",
+    "levels": [
+      {
+        "level": 1,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração da Aranha.md",
+        "cost": {
+          "pdr": 2,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 1 - Causa 1d4 + FDV de Dano Venenoso. 2 PDR."
+        ],
+        "note": "Nível 1 - Causa 1d4 + FDV de Dano Venenoso. 2 PDR."
+      },
+      {
+        "level": 2,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração da Aranha.md",
+        "cost": {
+          "pdr": 3,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 2 - O dano aumenta para 2d6 + FDV. 3 PDR."
+        ],
+        "note": "Nível 2 - O dano aumenta para 2d6 + FDV. 3 PDR."
+      },
+      {
+        "level": 3,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração da Aranha.md",
+        "cost": {
+          "pdr": 3,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 3 - Igual ao nível anterior. O inimigo deverá realizar um teste de FDV ou SAB, à sua escolha, contra CD 10 + CAR. Em caso de falha, ficará Amedrontado até o início de seu próximo turno. 3 PDR."
+        ],
+        "note": "Nível 3 - Igual ao nível anterior. O inimigo deverá realizar um teste de FDV ou SAB, à sua escolha, contra CD 10 + CAR. Em caso de falha, ficará Amedrontado até o início de seu próximo turno. 3 PDR."
+      },
+      {
+        "level": 4,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração da Aranha.md",
+        "cost": {
+          "pdr": 4,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 4 - O dano aumenta para 2d8 + FDV, e a CD do teste para resistir ao Amedrontamento passa a ser 12 + CAR. 4 PDR."
+        ],
+        "note": "Nível 4 - O dano aumenta para 2d8 + FDV, e a CD do teste para resistir ao Amedrontamento passa a ser 12 + CAR. 4 PDR."
+      }
+    ],
+    "variants": [],
+    "effects": [],
+    "uncertain": [],
+    "unresolved": [],
+    "source": "Respiração da Aranha.md"
+  },
+  "folder": "ac0d25f3cf9e59c9",
+  "sort": 30,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

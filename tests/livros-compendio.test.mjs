@@ -17,6 +17,7 @@ import {
     splitSections,
 } from '../tools/lib/livros.mjs';
 import { normalizeMarkdown } from '../tools/lib/markdown-html.mjs';
+import { NEFILIM_ID, NEFILIM_SOURCE, buildAscensaoNefilim } from '../tools/build-ascensao-nefilim.mjs';
 
 const at = (rel) => fileURLToPath(new URL(rel, import.meta.url));
 const DOCS = at('../plans/docs-sistema/');
@@ -112,10 +113,17 @@ test('chaves de pack: entrada !journal!<id> e página !journal.pages!<entry>.<pa
     assert.deepEqual(sorts, [...sorts].sort((x, y) => x - y), 'ordem crescente de sort');
 });
 
-test('exclusões do Livro Base são só as duas pastas de HUB, com motivo', () => {
+test('exclusões do Livro Base: HUB de status, Marca v6, PESQUISA e Nefilim, cada um com motivo', () => {
     assert.deepEqual(
         LIVRO_BASE_EXCLUDED.map((e) => e.path),
-        ['10 - Sistema Player/Sistema Player - HUB.md', '10 - Sistema Player/Sistema Player - HUB (1).md']
+        [
+            '10 - Sistema Player/Sistema Player - HUB.md',
+            '10 - Sistema Player/Sistema Player - HUB (1).md',
+            '04 - Marca do Caçador/Marca do Caçador.md',
+            '10 - Sistema Player/00 - PESQUISA - ORV Star Stream.md',
+            '10 - Sistema Player/01 - PESQUISA - Solo Leveling System.md',
+            '05 - Armas e Pactos/Ascensão Nefilim As Sete Runas Primordiais.md',
+        ]
     );
     assert.ok(LIVRO_BASE_EXCLUDED.every((e) => e.reason.length > 0));
     assert.equal(LIVRO_BASE_CHAPTERS.length, 9);
@@ -330,4 +338,47 @@ test('src-packs livro-mestre: uma entrada "Guias do Mestre" com as quatro págin
     assert.equal(entry.pages.length, LIVRO_MESTRE_FILES.length);
     assertUnique([entry]);
     for (const page of entry.pages) assert.doesNotMatch(page.text.content, /\[\[/, page.name);
+});
+
+test('Marca do Caçador: uma página só, com o título limpo (a v6 está excluída, não há repetição)', { skip: !HAS_DOCS && 'plans/docs-sistema ausente (fonte local)' }, () => {
+    const chapter = buildLivroBase({ root: DOCS }).find((e) => e.name === '04 - Marca do Caçador');
+    assert.equal(chapter.pages.length, 1);
+    assert.equal(chapter.pages[0].name, 'Marca do Caçador');
+});
+
+// --- Ascensão Nefilim (catálogo do Diário J, fora dos livros) -------------------------------
+
+const NEFILIM_JSON = at('../module/catalogs/ascensao-nefilim.json');
+
+test('catálogo da Nefilim: contrato { id, title, html }, nessa ordem, id fixo', () => {
+    const catalog = JSON.parse(readFileSync(NEFILIM_JSON, 'utf8'));
+    assert.deepEqual(Object.keys(catalog), ['id', 'title', 'html']);
+    assert.equal(catalog.id, NEFILIM_ID);
+    assert.equal(catalog.title, 'Ascensão Nefilim As Sete Runas Primordiais');
+    assert.equal(typeof catalog.html, 'string');
+    assert.doesNotMatch(catalog.html, /\[\[/);
+});
+
+test('catálogo da Nefilim é o que o gerador produz (sem deriva, quando plans/ existe)', { skip: !HAS_DOCS && 'plans/docs-sistema ausente (fonte local)' }, () => {
+    assert.deepEqual(JSON.parse(readFileSync(NEFILIM_JSON, 'utf8')), buildAscensaoNefilim({ docs: DOCS }));
+});
+
+test('nenhuma palavra da Ascensão Nefilim se perde no catálogo (contra o arquivo-fonte)', { skip: !HAS_DOCS && 'plans/docs-sistema ausente (fonte local)' }, () => {
+    const catalog = JSON.parse(readFileSync(NEFILIM_JSON, 'utf8'));
+    const source = readFileSync(join(DOCS, NEFILIM_SOURCE), 'utf8');
+    assert.deepEqual(lostWords([source], `${catalog.title} ${catalog.html}`), []);
+});
+
+test('o corpo da Nefilim não aparece em nenhum livro (ela vai para o Diário J)', { skip: !HAS_DOCS && 'plans/docs-sistema ausente (fonte local)' }, () => {
+    // Menções por nome em outros arquivos de regra são outra coisa; o que não pode vazar é o texto da própria ficha.
+    const catalog = JSON.parse(readFileSync(NEFILIM_JSON, 'utf8'));
+    const opening = htmlToText(/<p>([\s\S]*?)<\/p>/.exec(catalog.html)[1]).replace(/\s+/g, ' ').trim().slice(0, 60);
+    const books = [
+        ...buildLivroBase({ root: DOCS }),
+        buildLivroMestre({ root: DOCS }),
+        ...buildLivroRespiracoes({ root: DOCS, catalog: CATALOG }),
+    ];
+    const text = htmlToText(books.flatMap((e) => e.pages.map((p) => p.text.content)).join('\n')).replace(/\s+/g, ' ');
+    assert.ok(opening.length >= 40, 'trecho de abertura com tamanho suficiente');
+    assert.equal(text.includes(opening), false, `abertura da Nefilim nos livros: "${opening}"`);
 });

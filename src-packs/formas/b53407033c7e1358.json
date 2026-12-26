@@ -1,16 +1,19 @@
 {
   "_id": "b53407033c7e1358",
   "_key": "!items!b53407033c7e1358",
-  "name": "7º Estilo - Universo Flamejante",
+  "name": "7ª Forma - Universo Flamejante",
   "type": "form",
   "img": "icons/svg/item-bag.svg",
   "system": {
     "breathing": "chamas",
     "catalogId": "chamas_07",
+    "itemKey": "chamas.7",
+    "groupKey": "",
+    "variantLabel": "",
     "order": 7,
-    "name": "Universo Flamejante",
-    "nameJp": "",
-    "sheet": "Respiração da Chamas.md:229",
+    "name": "7ª Forma - Universo Flamejante",
+    "nameJp": "Shichi no Kata - Kien Banshō",
+    "sheet": "Respiração da Chamas.md:L229-L252",
     "maneuver": {
       "label": "Única",
       "mode": "one",
@@ -20,76 +23,555 @@
     },
     "requiredBreathingLevel": 1,
     "levelsShared": false,
-    "note": "Shichi no Kata - Kien Banshō 「七ノ型・気炎万象」 Tipo de Manobra: Única O praticante ergue sua arma acima da cabeça, concentrando as chamas em um único ponto. Em seguida, avança contra o inimigo e desfere um poderoso corte vertical descendente, capaz de romper sua postura e lançá-lo ao chão. Ao ativar a técnica, recebe 5 Pontos de Fogo Fátuo na arma. Caso acerte, o inimigo recebe 7 Pontos de Brasas Ardentes, incluindo o ponto normal da passiva Esquentar. A técnica fortalece o próximo Ataque Padrão realizado neste turno, acrescentando o dano indicado e permitindo avançar até a distância correspondente ao Nível de Respiração.",
+    "note": "",
     "levels": [
       {
         "level": 1,
+        "remove": [],
+        "immunity": [],
+        "push": null,
         "gap": "",
-        "pdr": 3,
-        "mechanic": "ataque",
-        "damage": "2d10 de Dano Cortante adicional ao ataque",
-        "damageTypes": [],
-        "test": "VIT para evitar Derrubado (ao acertar)",
-        "apply": "",
-        "buff": "",
-        "resource": "",
-        "limits": "",
-        "note": "Nível 1 - Avança até 3 metros e acrescenta 2d10 de Dano Cortante ao ataque. Caso acerte, o inimigo deverá realizar um teste de VIT para evitar Derrubado. 3 PDR."
+        "mechanic": "dano-proximo-ataque",
+        "cost": {
+          "pdr": 3,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "acerto",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [
+          {
+            "dice": "2d10",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Cortante",
+            "scope": "proximo-ataque",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": {
+          "attr": "VIT",
+          "cd": {
+            "base": 8,
+            "attrs": [
+              "FOR"
+            ],
+            "levelHalf": true,
+            "fromRoll": "",
+            "perDamage": null
+          },
+          "onSuccess": "nada",
+          "onFail": "status",
+          "once": "por-execucao",
+          "who": "alvo"
+        },
+        "apply": [
+          {
+            "status": "derrubado",
+            "dice": "",
+            "flat": 0,
+            "amountAttrs": [],
+            "perTurn": false,
+            "duration": {
+              "turns": null,
+              "until": ""
+            },
+            "stacking": "nenhum",
+            "condition": "falha-no-teste",
+            "once": true,
+            "test": null,
+            "recover": ""
+          }
+        ],
+        "buff": [],
+        "resource": [
+          {
+            "name": "fogo-fatuo",
+            "target": "self",
+            "gain": 5,
+            "spend": 0,
+            "cap": null,
+            "when": "uso",
+            "per": null,
+            "condition": "na arma; independe de acertar",
+            "mode": "",
+            "dice": "",
+            "attrs": [],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          },
+          {
+            "name": "brasas",
+            "target": "inimigo",
+            "gain": 7,
+            "spend": 0,
+            "cap": null,
+            "when": "acerto",
+            "per": null,
+            "condition": "ataque que acerta; incluindo o ponto normal da passiva Esquentar",
+            "mode": "",
+            "dice": "",
+            "attrs": [],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": {
+          "distance": 3,
+          "noOA": false
+        },
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "L239: a linha não traz a CD do teste para evitar Derrubado; usada a CD do Impacto Descendente (L248). Incerto."
+        ],
+        "source": "Respiração da Chamas.md:L235; Respiração da Chamas.md:L237; Respiração da Chamas.md:L239; Respiração da Chamas.md:L244; Respiração da Chamas.md:L246; Respiração da Chamas.md:L248",
+        "note": "O praticante ergue sua arma acima da cabeça, concentrando as chamas em um único ponto. Em seguida, avança contra o inimigo e desfere um poderoso corte vertical descendente, capaz de romper sua postura e lançá-lo ao chão. Ao ativar a técnica, recebe 5 Pontos de Fogo Fátuo na arma. Caso acerte, o inimigo recebe 7 Pontos de Brasas Ardentes, incluindo o ponto normal da passiva Esquentar."
       },
       {
         "level": 2,
+        "remove": [],
+        "immunity": [],
+        "push": null,
         "gap": "",
-        "pdr": 4,
-        "mechanic": "ataque",
-        "damage": "3d10 de Dano Cortante adicional ao ataque",
-        "damageTypes": [],
-        "test": "",
-        "apply": "",
-        "buff": "",
-        "resource": "",
-        "limits": "",
-        "note": "Nível 2 - O dano adicional aumenta para 3d10, e o avanço máximo passa para 4,5 metros. 4 PDR."
+        "mechanic": "dano-proximo-ataque",
+        "cost": {
+          "pdr": 4,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "acerto",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [
+          {
+            "dice": "3d10",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Cortante",
+            "scope": "proximo-ataque",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": {
+          "attr": "VIT",
+          "cd": {
+            "base": 8,
+            "attrs": [
+              "FOR"
+            ],
+            "levelHalf": true,
+            "fromRoll": "",
+            "perDamage": null
+          },
+          "onSuccess": "nada",
+          "onFail": "status",
+          "once": "por-execucao",
+          "who": "alvo"
+        },
+        "apply": [
+          {
+            "status": "derrubado",
+            "dice": "",
+            "flat": 0,
+            "amountAttrs": [],
+            "perTurn": false,
+            "duration": {
+              "turns": null,
+              "until": ""
+            },
+            "stacking": "nenhum",
+            "condition": "falha-no-teste",
+            "once": true,
+            "test": null,
+            "recover": ""
+          }
+        ],
+        "buff": [],
+        "resource": [
+          {
+            "name": "fogo-fatuo",
+            "target": "self",
+            "gain": 5,
+            "spend": 0,
+            "cap": null,
+            "when": "uso",
+            "per": null,
+            "condition": "na arma; independe de acertar",
+            "mode": "",
+            "dice": "",
+            "attrs": [],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          },
+          {
+            "name": "brasas",
+            "target": "inimigo",
+            "gain": 7,
+            "spend": 0,
+            "cap": null,
+            "when": "acerto",
+            "per": null,
+            "condition": "ataque que acerta; incluindo o ponto normal da passiva Esquentar",
+            "mode": "",
+            "dice": "",
+            "attrs": [],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": {
+          "distance": 4.5,
+          "noOA": false
+        },
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [],
+        "source": "Respiração da Chamas.md:L235; Respiração da Chamas.md:L237; Respiração da Chamas.md:L240; Respiração da Chamas.md:L244; Respiração da Chamas.md:L246; Respiração da Chamas.md:L248",
+        "note": "O praticante ergue sua arma acima da cabeça, concentrando as chamas em um único ponto. Em seguida, avança contra o inimigo e desfere um poderoso corte vertical descendente, capaz de romper sua postura e lançá-lo ao chão. Ao ativar a técnica, recebe 5 Pontos de Fogo Fátuo na arma. Caso acerte, o inimigo recebe 7 Pontos de Brasas Ardentes, incluindo o ponto normal da passiva Esquentar."
       },
       {
         "level": 3,
+        "remove": [],
+        "immunity": [],
+        "push": null,
         "gap": "",
-        "pdr": 6,
-        "mechanic": "ataque",
-        "damage": "4d10 de Dano Cortante adicional ao ataque",
-        "damageTypes": [],
-        "test": "",
-        "apply": "",
-        "buff": "",
-        "resource": "",
-        "limits": "",
-        "note": "Nível 3 - O dano adicional aumenta para 4d10, e o avanço máximo passa para 6 metros. 6 PDR."
+        "mechanic": "dano-proximo-ataque",
+        "cost": {
+          "pdr": 6,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "acerto",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [
+          {
+            "dice": "4d10",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Cortante",
+            "scope": "proximo-ataque",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": {
+          "attr": "VIT",
+          "cd": {
+            "base": 8,
+            "attrs": [
+              "FOR"
+            ],
+            "levelHalf": true,
+            "fromRoll": "",
+            "perDamage": null
+          },
+          "onSuccess": "nada",
+          "onFail": "status",
+          "once": "por-execucao",
+          "who": "alvo"
+        },
+        "apply": [
+          {
+            "status": "derrubado",
+            "dice": "",
+            "flat": 0,
+            "amountAttrs": [],
+            "perTurn": false,
+            "duration": {
+              "turns": null,
+              "until": ""
+            },
+            "stacking": "nenhum",
+            "condition": "falha-no-teste",
+            "once": true,
+            "test": null,
+            "recover": ""
+          }
+        ],
+        "buff": [],
+        "resource": [
+          {
+            "name": "fogo-fatuo",
+            "target": "self",
+            "gain": 5,
+            "spend": 0,
+            "cap": null,
+            "when": "uso",
+            "per": null,
+            "condition": "na arma; independe de acertar",
+            "mode": "",
+            "dice": "",
+            "attrs": [],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          },
+          {
+            "name": "brasas",
+            "target": "inimigo",
+            "gain": 7,
+            "spend": 0,
+            "cap": null,
+            "when": "acerto",
+            "per": null,
+            "condition": "ataque que acerta; incluindo o ponto normal da passiva Esquentar",
+            "mode": "",
+            "dice": "",
+            "attrs": [],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": {
+          "distance": 6,
+          "noOA": false
+        },
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [],
+        "source": "Respiração da Chamas.md:L235; Respiração da Chamas.md:L237; Respiração da Chamas.md:L241; Respiração da Chamas.md:L244; Respiração da Chamas.md:L246; Respiração da Chamas.md:L248",
+        "note": "O praticante ergue sua arma acima da cabeça, concentrando as chamas em um único ponto. Em seguida, avança contra o inimigo e desfere um poderoso corte vertical descendente, capaz de romper sua postura e lançá-lo ao chão. Ao ativar a técnica, recebe 5 Pontos de Fogo Fátuo na arma. Caso acerte, o inimigo recebe 7 Pontos de Brasas Ardentes, incluindo o ponto normal da passiva Esquentar."
       },
       {
         "level": 4,
+        "remove": [],
+        "immunity": [],
+        "push": null,
         "gap": "",
-        "pdr": 7,
-        "mechanic": "ataque",
-        "damage": "5d10 de Dano Cortante adicional ao ataque",
-        "damageTypes": [],
-        "test": "",
-        "apply": "",
-        "buff": "",
-        "resource": "",
-        "limits": "",
-        "note": "Nível 4 - O dano adicional aumenta para 5d10, e o avanço máximo passa para 7,5 metros. 7 PDR."
+        "mechanic": "dano-proximo-ataque",
+        "cost": {
+          "pdr": 7,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "acerto",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [
+          {
+            "dice": "5d10",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Cortante",
+            "scope": "proximo-ataque",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": {
+          "attr": "VIT",
+          "cd": {
+            "base": 8,
+            "attrs": [
+              "FOR"
+            ],
+            "levelHalf": true,
+            "fromRoll": "",
+            "perDamage": null
+          },
+          "onSuccess": "nada",
+          "onFail": "status",
+          "once": "por-execucao",
+          "who": "alvo"
+        },
+        "apply": [
+          {
+            "status": "derrubado",
+            "dice": "",
+            "flat": 0,
+            "amountAttrs": [],
+            "perTurn": false,
+            "duration": {
+              "turns": null,
+              "until": ""
+            },
+            "stacking": "nenhum",
+            "condition": "falha-no-teste",
+            "once": true,
+            "test": null,
+            "recover": ""
+          }
+        ],
+        "buff": [],
+        "resource": [
+          {
+            "name": "fogo-fatuo",
+            "target": "self",
+            "gain": 5,
+            "spend": 0,
+            "cap": null,
+            "when": "uso",
+            "per": null,
+            "condition": "na arma; independe de acertar",
+            "mode": "",
+            "dice": "",
+            "attrs": [],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          },
+          {
+            "name": "brasas",
+            "target": "inimigo",
+            "gain": 7,
+            "spend": 0,
+            "cap": null,
+            "when": "acerto",
+            "per": null,
+            "condition": "ataque que acerta; incluindo o ponto normal da passiva Esquentar",
+            "mode": "",
+            "dice": "",
+            "attrs": [],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": {
+          "distance": 7.5,
+          "noOA": false
+        },
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [],
+        "source": "Respiração da Chamas.md:L235; Respiração da Chamas.md:L237; Respiração da Chamas.md:L242; Respiração da Chamas.md:L244; Respiração da Chamas.md:L246; Respiração da Chamas.md:L248",
+        "note": "O praticante ergue sua arma acima da cabeça, concentrando as chamas em um único ponto. Em seguida, avança contra o inimigo e desfere um poderoso corte vertical descendente, capaz de romper sua postura e lançá-lo ao chão. Ao ativar a técnica, recebe 5 Pontos de Fogo Fátuo na arma. Caso acerte, o inimigo recebe 7 Pontos de Brasas Ardentes, incluindo o ponto normal da passiva Esquentar."
       }
     ],
     "variants": [],
-    "effects": [
-      {
-        "name": "Impacto Descendente",
-        "note": "Caso o ataque acerte, o inimigo deverá realizar um teste de VIT contra a seguinte dificuldade: CD = 8 + FOR + metade do Nível de Personagem do praticante, arredondada para baixo. Sucesso - O inimigo recebe o dano normalmente, mas permanece de pé. Falha - O inimigo recebe o dano e fica Derrubado."
-      }
-    ],
-    "uncertain": []
+    "effects": [],
+    "uncertain": [],
+    "unresolved": [],
+    "source": "Respiração da Chamas.md"
   },
   "folder": "26ff01884e6dc8c3",
-  "sort": 50,
+  "sort": 60,
   "flags": {},
   "effects": [],
   "_stats": {}

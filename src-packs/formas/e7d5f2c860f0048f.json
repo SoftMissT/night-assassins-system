@@ -1,0 +1,46 @@
+{
+  "_id": "e7d5f2c860f0048f",
+  "_key": "!items!e7d5f2c860f0048f",
+  "name": "5. Técnica Combinada - Presas Giratórias",
+  "type": "breathing-passive",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "breathing": "lobo",
+    "order": 5,
+    "name": "5. Técnica Combinada - Presas Giratórias",
+    "nameJp": "",
+    "sheet": "Respiração do Lobo.md:143",
+    "kind": "tecnica",
+    "note": "Inspiração: Ataques conjuntos de Kiba e Akamaru. Disponível: Nível 3 de Respiração ou superior. Tipo de Manobra: Ataque do familiar. Custo: 2 PDR do praticante. Limite: Uma utilização por combate. O praticante e o Lobo Cinzento sincronizam seus movimentos. Enquanto o primeiro abre espaço com a Nichirin, o familiar avança em uma trajetória giratória, atacando o mesmo adversário.",
+    "effects": [
+      {
+        "name": "Requisitos",
+        "note": "O praticante e o Lobo Cinzento devem estar a até 3m um do outro. O alvo precisa ter sido atingido pelo praticante na rodada atual ou anterior. O familiar deve estar em seu próprio turno e possuir sua Ação de Ataque disponível."
+      },
+      {
+        "name": "Progressão",
+        "note": "Nível 3 - O familiar executa sua Mordida com +1 em Acerto e acrescenta +1d6 de Dano Perfurante se acertar. Nível 4 - Mantém +1 em Acerto e aumenta o dano adicional para +1d8 Perfurante. Se o ataque acertar, o alvo realiza VIT contra CD 10 + FOR do familiar. Em caso de falha, recebe Desequilibrado."
+      },
+      {
+        "name": "Restrições",
+        "note": "A técnica substitui o ataque normal do familiar. Não concede um ataque adicional ao praticante. Não pode ser repetida no mesmo combate. O praticante paga o PDR, mas não precisa gastar outra ação. O familiar deve alcançar normalmente seu alvo. O ataque não ignora Redução de Dano ou Resistências."
+      }
+    ],
+    "uncertain": [],
+    "resources": [],
+    "states": [],
+    "limits": {
+      "perTurn": null,
+      "perCombat": null,
+      "perRound": null,
+      "cooldown": null
+    },
+    "unresolved": [],
+    "source": "Respiração do Lobo.md"
+  },
+  "folder": "9ce96fe9e40ac2c5",
+  "sort": 50,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

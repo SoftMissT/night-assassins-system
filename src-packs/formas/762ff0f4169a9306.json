@@ -1,0 +1,307 @@
+{
+  "_id": "762ff0f4169a9306",
+  "_key": "!items!762ff0f4169a9306",
+  "name": "3ª Forma - Pele de Pedra / Flechas de Pedra - Modalidade 2 - Barreira Sísmica",
+  "type": "form",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "breathing": "pedra",
+    "catalogId": "",
+    "itemKey": "pedra.3.2",
+    "groupKey": "pedra.3",
+    "variantLabel": "Modalidade 2 - Barreira Sísmica",
+    "order": 3,
+    "name": "3ª Forma - Pele de Pedra / Flechas de Pedra - Modalidade 2 - Barreira Sísmica",
+    "nameJp": "San no Kata - Ganku no Hadae / Sutōn'arō",
+    "sheet": "Respiração da Pedra.md:L130-L162",
+    "maneuver": {
+      "label": "Reação",
+      "mode": "one",
+      "keys": [
+        "reação"
+      ]
+    },
+    "requiredBreathingLevel": 1,
+    "levelsShared": false,
+    "note": "",
+    "levels": [
+      {
+        "level": 1,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "utilidade",
+        "cost": {
+          "pdr": 3,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [
+          {
+            "target": "self",
+            "stat": "rd",
+            "value": 0,
+            "dice": "1d6",
+            "attr": "FOR",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "reacao",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "reduz o dano de um ataque ou efeito Cortante, Perfurante ou Concussão, próprio ou de aliado a até 3 m (L144); não reduz Trovejante nem Impacto (L146)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [],
+        "source": "Respiração da Pedra.md:L134; Respiração da Pedra.md:L132; Respiração da Pedra.md:L142; Respiração da Pedra.md:L144; Respiração da Pedra.md:L146",
+        "note": "Nível 1 - Reduz o dano recebido em 1d6 + FOR. 3 PDR."
+      },
+      {
+        "level": 2,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "utilidade",
+        "cost": {
+          "pdr": 3,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [
+          {
+            "target": "self",
+            "stat": "rd",
+            "value": 0,
+            "dice": "2d6",
+            "attr": "FOR",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "reacao",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "reduz o dano de um ataque ou efeito Cortante, Perfurante ou Concussão, próprio ou de aliado a até 3 m (L144); não reduz Trovejante nem Impacto (L146)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [],
+        "source": "Respiração da Pedra.md:L136; Respiração da Pedra.md:L132; Respiração da Pedra.md:L142; Respiração da Pedra.md:L144; Respiração da Pedra.md:L146",
+        "note": "Nível 2 - A redução aumenta para 2d6 + FOR. 3 PDR."
+      },
+      {
+        "level": 3,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "utilidade",
+        "cost": {
+          "pdr": 3,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [
+          {
+            "target": "self",
+            "stat": "rd",
+            "value": 0,
+            "dice": "3d6",
+            "attr": "FOR",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "reacao",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "reduz o dano de um ataque ou efeito Cortante, Perfurante ou Concussão, próprio ou de aliado a até 3 m (L144); não reduz Trovejante nem Impacto (L146)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [],
+        "source": "Respiração da Pedra.md:L138; Respiração da Pedra.md:L132; Respiração da Pedra.md:L142; Respiração da Pedra.md:L144; Respiração da Pedra.md:L146",
+        "note": "Nível 3 - A redução aumenta para 3d6 + FOR. 3 PDR."
+      },
+      {
+        "level": 4,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "utilidade",
+        "cost": {
+          "pdr": 4,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [
+          {
+            "target": "self",
+            "stat": "rd",
+            "value": 0,
+            "dice": "4d6",
+            "attr": "FOR",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "reacao",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "reduz o dano de um ataque ou efeito Cortante, Perfurante ou Concussão, próprio ou de aliado a até 3 m (L144); não reduz Trovejante nem Impacto (L146)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [],
+        "source": "Respiração da Pedra.md:L140; Respiração da Pedra.md:L132; Respiração da Pedra.md:L142; Respiração da Pedra.md:L144; Respiração da Pedra.md:L146",
+        "note": "Nível 4 - A redução aumenta para 4d6 + FOR. 4 PDR."
+      }
+    ],
+    "variants": [],
+    "effects": [],
+    "uncertain": [],
+    "unresolved": [
+      "L158-L162: Sinergia: aliado de Metal, Cristal ou Madeira faz teste de FDV contra CD 16 - CAR e recupera PDR igual à metade da CAR, arredondada para cima: recuperação de PDR com teste do aliado não tipada.",
+      "L154: com a 5ª Forma ativa, a redução é aplicada antes da Resistência de Coração da Montanha: ordem de reduções não tipada."
+    ],
+    "source": "Respiração da Pedra.md"
+  },
+  "folder": "3f88f30b98888555",
+  "sort": 30,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

@@ -1,0 +1,240 @@
+{
+  "_id": "48a2df90ab6d2b8f",
+  "_key": "!items!48a2df90ab6d2b8f",
+  "name": "4ª Forma - Infecção",
+  "type": "form",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "breathing": "veneno",
+    "catalogId": "veneno_05",
+    "itemKey": "veneno.4",
+    "groupKey": "",
+    "variantLabel": "",
+    "order": 4,
+    "name": "Infecção",
+    "nameJp": "",
+    "sheet": "Respiração do Veneno.md:225",
+    "maneuver": {
+      "label": "Especial",
+      "mode": "one",
+      "keys": [
+        "especial"
+      ]
+    },
+    "requiredBreathingLevel": 1,
+    "levelsShared": false,
+    "note": "Shi no Kata - Densen Tipo de Manobra: Especial A próxima arma, estocada ou munição é impregnada com uma infecção tóxica que se manifesta no próximo ataque direto bem-sucedido até o fim do turno seguinte. A Infecção causa Dano de Envenenamento por 4 turnos do alvo, sem nova ação ou gasto de PDR. Uma nova aplicação renova o efeito, mas não cria uma segunda Infecção da 4ª Forma. Onis podem tentar encerrar a Infecção com VIT (C.D. 12 + CAR) ao fim de cada turno, depois de sofrer seu dano. A Infecção pode coexistir com a Toxina da Respiração e com o Veneno do Usuário, respeitando cada limite.",
+    "levels": [
+      {
+        "level": 1,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração do Veneno.md",
+        "cost": {
+          "pdr": 4,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 1 - Primeiro turno: 4 + CAR. Segundo: 6 + CAR. Terceiro: 8 + CAR. Quarto: 10 + CAR. 4 PDR."
+        ],
+        "note": "Nível 1 - Primeiro turno: 4 + CAR. Segundo: 6 + CAR. Terceiro: 8 + CAR. Quarto: 10 + CAR. 4 PDR."
+      },
+      {
+        "level": 2,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração do Veneno.md",
+        "cost": {
+          "pdr": 4,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 2 - Mantém o dano do Nível 1 e acrescenta +2d6 a cada turno. 4 PDR."
+        ],
+        "note": "Nível 2 - Mantém o dano do Nível 1 e acrescenta +2d6 a cada turno. 4 PDR."
+      },
+      {
+        "level": 3,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração do Veneno.md",
+        "cost": {
+          "pdr": 5,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 3 - Mantém o dano do Nível 1 e acrescenta +3d6 a cada turno. 5 PDR."
+        ],
+        "note": "Nível 3 - Mantém o dano do Nível 1 e acrescenta +3d6 a cada turno. 5 PDR."
+      },
+      {
+        "level": 4,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração do Veneno.md",
+        "cost": {
+          "pdr": 5,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 4 - Mantém o dano do Nível 1 e acrescenta +4d6 a cada turno. 5 PDR."
+        ],
+        "note": "Nível 4 - Mantém o dano do Nível 1 e acrescenta +4d6 a cada turno. 5 PDR."
+      }
+    ],
+    "variants": [],
+    "effects": [],
+    "uncertain": [],
+    "unresolved": [],
+    "source": "Respiração do Veneno.md"
+  },
+  "folder": "cd7175f098105ef6",
+  "sort": 30,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

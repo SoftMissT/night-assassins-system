@@ -1,0 +1,241 @@
+{
+  "_id": "cfd2ea5184f0bdcb",
+  "_key": "!items!cfd2ea5184f0bdcb",
+  "name": "6ª Forma - Estrela Cadente",
+  "type": "form",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "breathing": "estrelas",
+    "catalogId": "",
+    "itemKey": "estrelas.6",
+    "groupKey": "",
+    "variantLabel": "",
+    "order": 6,
+    "name": "Estrela Cadente",
+    "nameJp": "",
+    "sheet": "Respiração das Estrelas.md:225",
+    "maneuver": {
+      "label": "Completa e Ataque no turno seguinte",
+      "mode": "and",
+      "keys": [
+        "completa",
+        "ataque"
+      ]
+    },
+    "requiredBreathingLevel": 1,
+    "levelsShared": false,
+    "note": "Roku no Kata - Nagareboshi Tipo de Manobra: Completa e Ataque no turno seguinte Requisito: Pelo menos 3 Constelações. Alcance: 30m. O praticante marca um inimigo com uma trajetória luminosa, concentrando sua energia para executar um disparo de precisão no próximo turno. No primeiro turno, utiliza sua Ação Completa para carregar a técnica. No segundo, utiliza sua Ação de Ataque para disparar com Vantagem. O alvo ainda poderá utilizar suas Defesas normalmente. O carregamento termina caso o praticante fique Atordoado ou Inconsciente antes do disparo.",
+    "levels": [
+      {
+        "level": 1,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração das Estrelas.md",
+        "cost": {
+          "pdr": 5,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 1 - Durante a carga, recebe RD igual à FDV. O disparo causa dano máximo dos dados da arma + 2d8 Perfurante + FDV. 5 PDR."
+        ],
+        "note": "Nível 1 - Durante a carga, recebe RD igual à FDV. O disparo causa dano máximo dos dados da arma + 2d8 Perfurante + FDV. 5 PDR."
+      },
+      {
+        "level": 2,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração das Estrelas.md",
+        "cost": {
+          "pdr": 6,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 2 - A RD aumenta para FDV + 2. O dano adicional aumenta para 3d8. 6 PDR."
+        ],
+        "note": "Nível 2 - A RD aumenta para FDV + 2. O dano adicional aumenta para 3d8. 6 PDR."
+      },
+      {
+        "level": 3,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração das Estrelas.md",
+        "cost": {
+          "pdr": 7,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 3 - A RD aumenta para FDV + 4. O dano adicional aumenta para 4d8. 7 PDR."
+        ],
+        "note": "Nível 3 - A RD aumenta para FDV + 4. O dano adicional aumenta para 4d8. 7 PDR."
+      },
+      {
+        "level": 4,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração das Estrelas.md",
+        "cost": {
+          "pdr": 8,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 4 - A RD aumenta para FDV + 6. O dano adicional aumenta para 6d8. 8 PDR."
+        ],
+        "note": "Nível 4 - A RD aumenta para FDV + 6. O dano adicional aumenta para 6d8. 8 PDR."
+      }
+    ],
+    "variants": [],
+    "effects": [],
+    "uncertain": [],
+    "unresolved": [],
+    "source": "Respiração das Estrelas.md"
+  },
+  "folder": "ed06aa77dd53468d",
+  "sort": 50,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

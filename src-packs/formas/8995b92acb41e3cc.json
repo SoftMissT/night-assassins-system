@@ -1,0 +1,257 @@
+{
+  "_id": "8995b92acb41e3cc",
+  "_key": "!items!8995b92acb41e3cc",
+  "name": "3ª Forma - Pseudo-Anoitecer",
+  "type": "form",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "breathing": "eclipse",
+    "catalogId": "eclipse_03",
+    "itemKey": "eclipse.3",
+    "groupKey": "",
+    "variantLabel": "",
+    "order": 3,
+    "name": "Pseudo-Anoitecer",
+    "nameJp": "",
+    "sheet": "Respiração do Eclipse.md:180",
+    "maneuver": {
+      "label": "Reação",
+      "mode": "one",
+      "keys": [
+        "reação"
+      ]
+    },
+    "requiredBreathingLevel": 1,
+    "levelsShared": false,
+    "note": "San no Kata - Nisegure Tipo de Manobra: Reação O praticante combina a agressividade de um corte solar com a movimentação defensiva da Lua, criando uma abertura para interceptar ou evitar ataques inimigos. Ao ativar a técnica, escolha uma das duas variações.",
+    "levels": [
+      {
+        "level": 1,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração do Eclipse.md",
+        "cost": {
+          "pdr": 3,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 1 - Poderá realizar o Contracorte contra um ataque direcionado a si mesmo ou receber +2 em Esquiva contra esse ataque. 3 PDR."
+        ],
+        "note": "Nível 1 - Poderá realizar o Contracorte contra um ataque direcionado a si mesmo ou receber +2 em Esquiva contra esse ataque. 3 PDR."
+      },
+      {
+        "level": 2,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração do Eclipse.md",
+        "cost": {
+          "pdr": 4,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 2 - Poderá utilizar a técnica para proteger um aliado a até 2m. A Esquiva continua recebendo +2. Caso o Contracorte seja bem-sucedido contra um inimigo adjacente, causa 1d4 de Dano Cortante ao atacante. 4 PDR."
+        ],
+        "note": "Nível 2 - Poderá utilizar a técnica para proteger um aliado a até 2m. A Esquiva continua recebendo +2. Caso o Contracorte seja bem-sucedido contra um inimigo adjacente, causa 1d4 de Dano Cortante ao atacante. 4 PDR."
+      },
+      {
+        "level": 3,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração do Eclipse.md",
+        "cost": {
+          "pdr": 5,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 3 - O bônus de Esquiva aumenta para +3. Contra um ataque em área que permita Esquiva, poderá conceder +2 em Esquiva a um segundo aliado a até 2m, desde que também esteja na área. 5 PDR."
+        ],
+        "note": "Nível 3 - O bônus de Esquiva aumenta para +3. Contra um ataque em área que permita Esquiva, poderá conceder +2 em Esquiva a um segundo aliado a até 2m, desde que também esteja na área. 5 PDR."
+      },
+      {
+        "level": 4,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração do Eclipse.md",
+        "cost": {
+          "pdr": 6,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 4 - O bônus de Esquiva aumenta para +4 e o alcance de proteção de aliados aumenta para 3m. O dano do Contracorte bem-sucedido aumenta para 1d6 Cortante. 6 PDR."
+        ],
+        "note": "Nível 4 - O bônus de Esquiva aumenta para +4 e o alcance de proteção de aliados aumenta para 3m. O dano do Contracorte bem-sucedido aumenta para 1d6 Cortante. 6 PDR."
+      }
+    ],
+    "variants": [],
+    "effects": [
+      {
+        "name": "Contracorte Penumbral",
+        "note": "O praticante utiliza sua arma para interceptar um ataque físico. Realize uma rolagem normal de Acerto contra a rolagem de Acerto do inimigo. Se seu resultado for superior, o ataque é interceptado e não causa dano ao alvo protegido. A interceptação somente funciona contra ataques que possam ser fisicamente bloqueados por sua arma."
+      },
+      {
+        "name": "Esquiva do Anoitecer",
+        "note": "O praticante executa um movimento evasivo e recebe um bônus de Esquiva contra o ataque que provocou a Reação. Poderá utilizar essa variação para proteger a si mesmo ou um aliado, conforme seu Nível de Respiração permitir."
+      },
+      {
+        "name": "Progressão",
+        "note": ""
+      },
+      {
+        "name": "Restrições",
+        "note": "A técnica exige uma Reação disponível. Somente um ataque poderá ser interceptado por Contracorte. O Contracorte não funciona contra ataques em área, Kekkijutsus sem trajetória física ou ataques que não permitam Bloqueio. A Esquiva não funciona contra ataques que expressem impossibilidade de Esquiva. O segundo aliado protegido no Nível 3 recebe apenas o bônus indicado, não uma anulação automática do ataque. O dano do Contracorte não utiliza os dados da arma inimiga e não é duplicado automaticamente. Limite de uma utilização por rodada."
+      }
+    ],
+    "uncertain": [],
+    "unresolved": [],
+    "source": "Respiração do Eclipse.md"
+  },
+  "folder": "86afac68038de8eb",
+  "sort": 20,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

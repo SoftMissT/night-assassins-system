@@ -1,0 +1,240 @@
+{
+  "_id": "b1f1bd21ba4862cb",
+  "_key": "!items!b1f1bd21ba4862cb",
+  "name": "5ª Forma - Ocultação na Grama Alta: Espreita",
+  "type": "form",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "breathing": "tigre",
+    "catalogId": "",
+    "itemKey": "tigre.5",
+    "groupKey": "",
+    "variantLabel": "",
+    "order": 5,
+    "name": "Ocultação na Grama Alta: Espreita",
+    "nameJp": "",
+    "sheet": "Respiração do Tigre.md:182",
+    "maneuver": {
+      "label": "Especial",
+      "mode": "one",
+      "keys": [
+        "especial"
+      ]
+    },
+    "requiredBreathingLevel": 1,
+    "levelsShared": false,
+    "note": "Go no Kata - Yabu no Onmitsu Tipo de Manobra: Especial O praticante reduz sua presença, ajusta a postura e utiliza o terreno para se aproximar sem revelar o momento do ataque. Escolha uma modalidade disponível em seu Nível. A Forma não concede invisibilidade, teletransporte ou Ações de Ataque adicionais.",
+    "levels": [
+      {
+        "level": 1,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração do Tigre.md",
+        "cost": {
+          "pdr": 2,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 1 - Desengajar Silencioso: Move até 3m sem provocar Ataques de Oportunidade e recebe +2 em Furtividade durante esse movimento. 2 PDR."
+        ],
+        "note": "Nível 1 - Desengajar Silencioso: Move até 3m sem provocar Ataques de Oportunidade e recebe +2 em Furtividade durante esse movimento. 2 PDR."
+      },
+      {
+        "level": 2,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração do Tigre.md",
+        "cost": {
+          "pdr": 3,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 2 - Ponto Cego: Move até 4,5m e recebe +1 no próximo Acerto contra um inimigo que tenha conseguido flanquear. 3 PDR."
+        ],
+        "note": "Nível 2 - Ponto Cego: Move até 4,5m e recebe +1 no próximo Acerto contra um inimigo que tenha conseguido flanquear. 3 PDR."
+      },
+      {
+        "level": 3,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração do Tigre.md",
+        "cost": {
+          "pdr": 4,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 3 - Supressão da Guarda: Após um ataque bem-sucedido realizado neste turno, o alvo testa VIT contra CD 10 + DEX. Uma falha aplica Desequilibrado. 4 PDR."
+        ],
+        "note": "Nível 3 - Supressão da Guarda: Após um ataque bem-sucedido realizado neste turno, o alvo testa VIT contra CD 10 + DEX. Uma falha aplica Desequilibrado. 4 PDR."
+      },
+      {
+        "level": 4,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração do Tigre.md",
+        "cost": {
+          "pdr": 5,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 4 - Passo Relâmpago: Move até 9m sem provocar Ataques de Oportunidade do alvo escolhido. Se atacar esse alvo no mesmo turno, recebe +2d6 Cortante no primeiro acerto. 5 PDR."
+        ],
+        "note": "Nível 4 - Passo Relâmpago: Move até 9m sem provocar Ataques de Oportunidade do alvo escolhido. Se atacar esse alvo no mesmo turno, recebe +2d6 Cortante no primeiro acerto. 5 PDR."
+      }
+    ],
+    "variants": [],
+    "effects": [],
+    "uncertain": [],
+    "unresolved": [],
+    "source": "Respiração do Tigre.md"
+  },
+  "folder": "e9c8155b1cd75688",
+  "sort": 40,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

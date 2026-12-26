@@ -865,3 +865,11 @@
     outline-offset: 1px;
     border-color: var(--naj-line-strong);
 }
+
+/* ---------- Ascensão Nefilim (referência com trava do Mestre) ---------- */
+.naj-reference-body :is(h1, h2, h3, h4) { margin: 1.1em 0 0.4em; font-family: var(--naj-display); color: var(--naj-gold-soft); }
+.naj-reference-body :is(p, ul, ol, table) { margin: 0 0 0.8em; }
+.naj-reference-body :is(ul, ol) { padding-left: 1.4em; list-style: revert; }
+.naj-reference-body table { width: 100%; border-collapse: collapse; }
+.naj-reference-body :is(th, td) { padding: 4px 8px; border: 1px solid var(--naj-line); text-align: left; }
+.naj-lock-tag { color: var(--naj-amber); }

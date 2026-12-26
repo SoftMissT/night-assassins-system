@@ -1,0 +1,240 @@
+{
+  "_id": "1f854c424d241612",
+  "_key": "!items!1f854c424d241612",
+  "name": "7ª Forma - Buraco Negro",
+  "type": "form",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "breathing": "sombras",
+    "catalogId": "sombras_07",
+    "itemKey": "sombras.7",
+    "groupKey": "",
+    "variantLabel": "",
+    "order": 7,
+    "name": "Buraco Negro",
+    "nameJp": "",
+    "sheet": "Respiração das Sombras.md:186",
+    "maneuver": {
+      "label": "Completa",
+      "mode": "one",
+      "keys": [
+        "completa"
+      ]
+    },
+    "requiredBreathingLevel": 2,
+    "levelsShared": false,
+    "note": "Shichi no Kata - Burakku Hōru Tipo de Manobra: Completa O praticante movimenta-se rapidamente ao redor de um ponto, criando um vórtice de sombras que comprime os inimigos em seu interior. Alcance: 9m. Área: Raio de 3m. Escolha até três inimigos dentro da área. Uma única rolagem de Acerto é comparada às Defesas individuais. Alvo Principal - Recebe o dano integral da técnica. Alvos Secundários - Recebem metade do dano principal, arredondado para baixo, caso sejam atingidos. Os inimigos atingidos realizam FOR contra CD 10 + FDV do praticante. Limite: Uma utilização por combate. O Buraco Negro não recebe os bônus de fortalecimento da 3ª, 5ª ou 6ª Forma. O dano adicional da passiva Ceifador das Trevas é aplicado exclusivamente ao alvo principal.",
+    "levels": [
+      {
+        "level": 1,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "intencional",
+        "mechanic": null,
+        "cost": {
+          "pdr": null,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [],
+        "source": "Respiração das Sombras.md",
+        "note": "Nível 1 - Não é possível utilizar."
+      },
+      {
+        "level": 2,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração das Sombras.md",
+        "cost": {
+          "pdr": 7,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 2 - Causa 2d8 + CAR de Dano de Concussão. 7 PDR. Nível 2 - Falha: Desequilibrado."
+        ],
+        "note": "Nível 2 - Causa 2d8 + CAR de Dano de Concussão. 7 PDR. Nível 2 - Falha: Desequilibrado."
+      },
+      {
+        "level": 3,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração das Sombras.md",
+        "cost": {
+          "pdr": 8,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 3 - O dano aumenta para 3d8 + CAR. 8 PDR. Nível 3 - Falha: Derrubado."
+        ],
+        "note": "Nível 3 - O dano aumenta para 3d8 + CAR. 8 PDR. Nível 3 - Falha: Derrubado."
+      },
+      {
+        "level": 4,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração das Sombras.md",
+        "cost": {
+          "pdr": 9,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 4 - O dano aumenta para 4d8 + CAR. 9 PDR. Nível 4 - Falha: Restrição de Movimentos até o início do próximo turno do alvo."
+        ],
+        "note": "Nível 4 - O dano aumenta para 4d8 + CAR. 9 PDR. Nível 4 - Falha: Restrição de Movimentos até o início do próximo turno do alvo."
+      }
+    ],
+    "variants": [],
+    "effects": [],
+    "uncertain": [
+      "dois conjuntos de níveis na mesma Forma (modos): textos juntos em cada nível; PDR do primeiro conjunto"
+    ],
+    "unresolved": [],
+    "source": "Respiração das Sombras.md"
+  },
+  "folder": "ef3ea93fa6890ce6",
+  "sort": 60,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

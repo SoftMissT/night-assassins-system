@@ -718,14 +718,14 @@
 
 /* ---------- Criador de Kekkijutsu ---------- */
 .nas-kekkijutsu-creator {
-    --kek-ink: #070405;
-    --kek-panel: #120c0d;
-    --kek-bone: #e8ddc9;
-    --kek-dim: #b9aa93;
-    --kek-gold: #c9a86a;
-    --kek-blood: #f03a46;
-    --kek-line: rgba(201, 168, 106, 0.26);
-    --kek-display: 'Cinzel', Georgia, serif;
+    --kek-ink: var(--ne-bg);
+    --kek-panel: var(--ne-panel);
+    --kek-bone: var(--ne-text);
+    --kek-dim: var(--ne-muted);
+    --kek-gold: var(--ne-text);
+    --kek-blood: var(--ne-red);
+    --kek-line: var(--ne-line);
+    --kek-display: var(--ne-font);
     --kek-body: 'Signika', 'Trebuchet MS', system-ui, sans-serif;
 }
 .nas-kekkijutsu-creator .window-content {
@@ -734,10 +734,7 @@
     container-type: inline-size;
     color: var(--kek-bone);
     font-family: var(--kek-body);
-    background:
-        radial-gradient(70% 55% at 18% 0%, rgba(180, 13, 25, 0.18), transparent 65%),
-        repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.012) 0 1px, transparent 1px 7px),
-        var(--kek-ink);
+    background: var(--ne-bg);
 }
 .nas-kekkijutsu-creator .kek-form {
     display: flex;
@@ -751,16 +748,17 @@
     width: 8px;
 }
 .nas-kekkijutsu-creator .kek-form::-webkit-scrollbar-thumb {
-    border-radius: 8px;
-    background: rgba(201, 168, 106, 0.32);
+    border-radius: 0;
+    background: var(--ne-line);
 }
 .nas-kekkijutsu-creator label {
     display: grid;
     gap: 4px;
-    font-size: 10px;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
+    font-size: 12px;
+    letter-spacing: normal;
+    text-transform: none;
     color: var(--kek-dim);
+    font-weight: 600;
 }
 .nas-kekkijutsu-creator input,
 .nas-kekkijutsu-creator select,
@@ -768,13 +766,14 @@
     width: 100%;
     padding: 5px 7px;
     border: 1px solid var(--kek-line);
-    border-radius: 4px;
+    border-radius: 2px;
     color: var(--kek-bone);
-    background: rgba(0, 0, 0, 0.34);
+    background: var(--ne-field);
     font: inherit;
-    font-size: 12px;
+    font-size: 13px;
     letter-spacing: normal;
     text-transform: none;
+    font-weight: 400;
 }
 .nas-kekkijutsu-creator input:focus-visible,
 .nas-kekkijutsu-creator select:focus-visible,
@@ -803,18 +802,19 @@
     place-items: center;
     height: 64px;
     border: 1px solid var(--kek-line);
-    border-radius: 6px;
-    background: linear-gradient(180deg, #1d1112, #0a0606);
+    border-radius: 2px;
+    background: var(--kek-panel);
     font-family: var(--kek-display);
-    font-size: 9px;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
+    font-size: 12px;
+    letter-spacing: normal;
+    text-transform: none;
     color: var(--kek-dim);
+    font-weight: 600;
 }
 .nas-kekkijutsu-creator .kek-rank strong {
-    font-size: 22px;
+    font-size: 28px;
     line-height: 1;
-    color: var(--kek-blood);
+    color: var(--kek-bone);
 }
 .nas-kekkijutsu-creator .kek-grid {
     display: grid;
@@ -825,17 +825,17 @@
     margin: 0;
     padding: 10px 12px 12px;
     border: 1px solid var(--kek-line);
-    border-radius: 6px;
-    background:
-        linear-gradient(180deg, rgba(255, 255, 255, 0.018), transparent 40%), var(--kek-panel);
+    border-radius: 2px;
+    background: var(--kek-panel);
 }
 .nas-kekkijutsu-creator legend {
     padding: 0 6px;
     font-family: var(--kek-display);
-    font-size: 11px;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
+    font-size: 14px;
+    letter-spacing: normal;
+    text-transform: none;
     color: var(--kek-gold);
+    font-weight: 600;
 }
 .nas-kekkijutsu-creator .kek-limits {
     display: grid;
@@ -848,7 +848,7 @@
     align-items: center;
     gap: 7px;
     padding: 3px 0;
-    font-size: 11px;
+    font-size: 13px;
     letter-spacing: normal;
     text-transform: none;
     color: var(--kek-bone);
@@ -859,7 +859,7 @@
 .nas-kekkijutsu-creator .kek-limit em {
     margin-left: auto;
     font-style: normal;
-    color: var(--kek-blood);
+    color: var(--kek-dim);
 }
 .nas-kekkijutsu-creator .kek-preview {
     display: flex;
@@ -867,15 +867,16 @@
     gap: 8px 18px;
     margin-top: 10px;
     padding: 8px 10px;
-    border-left: 2px solid var(--kek-blood);
-    background: rgba(180, 13, 25, 0.09);
+    background: var(--ne-field);
     font-size: 12px;
     color: var(--kek-dim);
+    border: 1px solid var(--kek-line);
 }
 .nas-kekkijutsu-creator .kek-preview output {
     color: var(--kek-bone);
     font-family: var(--kek-display);
-    font-size: 14px;
+    font-size: 16px;
+    font-weight: 600;
 }
 .nas-kekkijutsu-creator .kek-text {
     display: grid;
@@ -892,28 +893,28 @@
     padding-top: 4px;
 }
 .nas-kekkijutsu-creator .kek-footer button {
-    height: 34px;
+    height: 36px;
     padding: 0 14px;
     border: 1px solid var(--kek-line);
-    border-radius: 5px;
+    border-radius: 2px;
     font-family: var(--kek-display);
-    font-size: 11px;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    font-size: 13px;
+    letter-spacing: normal;
+    text-transform: none;
     cursor: pointer;
+    font-weight: 600;
 }
 .nas-kekkijutsu-creator .kek-cancel {
     background: transparent;
     color: var(--kek-dim);
 }
 .nas-kekkijutsu-creator .kek-create {
-    border-color: rgba(240, 58, 70, 0.55);
-    background: linear-gradient(180deg, #4a0b11, #24070a);
-    color: var(--kek-bone);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    border-color: var(--ne-line-strong);
+    background: var(--ne-action);
+    color: #fff;
 }
 .nas-kekkijutsu-creator .kek-create:hover {
-    background: linear-gradient(180deg, #641018, #2c080c);
+    background: var(--ne-action-hover);
 }
 @container (max-width: 760px) {
     .nas-kekkijutsu-creator .kek-grid {

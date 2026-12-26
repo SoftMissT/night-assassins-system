@@ -1,0 +1,46 @@
+{
+  "_id": "639ba6e8bf6ce6fe",
+  "_key": "!items!639ba6e8bf6ce6fe",
+  "name": "Estilo Final - Olhos de Lírios Escarlates Equinociais",
+  "type": "breathing-passive",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "breathing": "flores",
+    "order": 2,
+    "name": "Estilo Final - Olhos de Lírios Escarlates Equinociais",
+    "nameJp": "",
+    "sheet": "Respiração das Flores.md:276",
+    "kind": "regra",
+    "note": "Tsui no Kata - Higan Shugan Tipo de Manobra: Única O praticante acelera sua percepção cinética, tornando os movimentos inimigos aparentemente mais lentos. O esforço extremo provoca o rompimento de pequenos vasos sanguíneos dos olhos, podendo causar perda parcial ou total da visão. Custo de Ativação: 4 PDR. Duração Máxima: 3 turnos.",
+    "effects": [
+      {
+        "name": "Benefícios",
+        "note": "Enquanto a técnica estiver ativa: Recebe +3 em Esquiva. Recebe +2 em Acerto. Aumenta seu Deslocamento em 3m. Recebe Vantagem nos dois primeiros ataques realizados após a ativação. Recebe Vantagem em testes de DEX que não sejam rolagens de Acerto ou Defesa. A técnica não concede Ações Únicas ou Reações adicionais."
+      },
+      {
+        "name": "Consequência - Sobrecarga Ocular",
+        "note": "Ao final de cada turno em que mantiver a técnica ativa, realiza um teste de VIT. 1º Turno - CD 13. 2º Turno - CD 16. 3º Turno - CD 19. Sucesso - Mantém a visão e poderá sustentar a técnica até o limite de duração. Falha - Recebe Cegueira Parcial e a técnica termina imediatamente. Falha por 5 ou mais - Recebe Cegueira Total e a técnica termina imediatamente. Se sustentar a técnica por dois turnos ou mais, recebe 1 Ponto de Exaustão ao encerrá-la. Se completar os três turnos, recebe 2 Pontos de Exaustão no total."
+      },
+      {
+        "name": "Efeitos da Cegueira",
+        "note": "Cegueira Parcial: Aplica −2 em Acerto e Defesa, além de Desvantagem em testes de Percepção visual. A recuperação segue as regras do status. Cegueira Total: Aplica −5 em Acerto, Percepção e testes de DEX que dependam da visão. É uma condição grave e personalizada, exigindo tratamento adequado conforme o Mestre. Limite: Uma ativação por combate."
+      }
+    ],
+    "uncertain": [],
+    "resources": [],
+    "states": [],
+    "limits": {
+      "perTurn": null,
+      "perCombat": null,
+      "perRound": null,
+      "cooldown": null
+    },
+    "unresolved": [],
+    "source": "Respiração das Flores.md"
+  },
+  "folder": "ebf54b14668a0ee0",
+  "sort": 80,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

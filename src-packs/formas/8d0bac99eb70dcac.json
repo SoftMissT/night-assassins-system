@@ -1,0 +1,42 @@
+{
+  "_id": "8d0bac99eb70dcac",
+  "_key": "!items!8d0bac99eb70dcac",
+  "name": "Passiva Especial - Rugido da Fera",
+  "type": "breathing-passive",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "breathing": "tigre",
+    "order": 2,
+    "name": "Passiva Especial - Rugido da Fera",
+    "nameJp": "",
+    "sheet": "Respiração do Tigre.md:51",
+    "kind": "passiva",
+    "note": "O praticante acumula Ferocidade durante o combate.",
+    "effects": [
+      {
+        "name": "Obtenção",
+        "note": "Primeiro ataque bem-sucedido de cada turno: +1 Ferocidade. Primeiro ataque bem-sucedido contra um inimigo com Sangramento em cada turno: +1 Ferocidade adicional. Eliminar um inimigo: +2 Ferocidade. Sofrer um Acerto Crítico: +1 Ferocidade. Conseguir uma aproximação furtiva bem-sucedida pela primeira vez no combate: +1 Ferocidade. Máximo: 22 pontos."
+      },
+      {
+        "name": "Estágios de Ferocidade",
+        "note": "Os benefícios de estágios anteriores permanecem ativos enquanto a Ferocidade atual for suficiente. 4 Pontos - Sede de Sangue: Uma vez por rodada, ao acertar um inimigo sob Sangramento, recupera 1d4 PDV. 8 Pontos - Caçada: Recebe +2m de Deslocamento quando se aproxima de um inimigo. 12 Pontos - Fatalidade: Se um aliado realizar um teste de morte ou utilizar uma habilidade para evitá-lo, recebe +2 em Acerto e dano durante 2 turnos. Esse benefício pode ser ativado uma vez por combate. 16 Pontos - Desnecessário?!: Seus ataques ignoram até 2 pontos de Redução de Dano, mas você sofre −1 em Esquiva e Bloqueio. 18 Pontos - Gatos Sempre Caem de Pé!: Recebe +2 em testes para resistir a Derrubado, Empurrado e Atordoamento. 22 Pontos - Selvageria: Ao realizar um Acerto Crítico, poderá obrigar o inimigo a testar FDV contra CD 10 + FOR. Uma falha aplica Amedrontado por 1 turno. Limite de uma aplicação por alvo em cada combate. Consumo: Gastar Ferocidade reduz imediatamente os estágios disponíveis. Fim do combate: Toda Ferocidade restante desaparece."
+      }
+    ],
+    "uncertain": [],
+    "resources": [],
+    "states": [],
+    "limits": {
+      "perTurn": null,
+      "perCombat": null,
+      "perRound": null,
+      "cooldown": null
+    },
+    "unresolved": [],
+    "source": "Respiração do Tigre.md"
+  },
+  "folder": "e9c8155b1cd75688",
+  "sort": 110,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

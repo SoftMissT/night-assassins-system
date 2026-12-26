@@ -1,0 +1,126 @@
+{
+  "_id": "52d5361a6028b9d2",
+  "_key": "!items!52d5361a6028b9d2",
+  "name": "Passiva Especial - Reação em Cadeia",
+  "type": "breathing-passive",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "breathing": "trovao",
+    "order": 3,
+    "name": "Passiva Especial - Reação em Cadeia",
+    "nameJp": "Rensa Han'nō",
+    "sheet": "Respiração do Trovão.md:Respiração do Trovão.md:L228-L250",
+    "kind": "passiva",
+    "note": "",
+    "effects": [],
+    "uncertain": [],
+    "unresolved": [
+      "L246: Full Power (45 Energia) aplica Eletrocutado no acerto do Ataque Padrão adicional: o patamar não tem gatilho por Energia para aplicação de status.",
+      "L248 e L250: o Ataque Padrão adicional não é Ação de Ataque completa, não acumula com outras recompensas e não substitui técnica nem inicia outra Reação em Cadeia: regra de limite sem campo."
+    ],
+    "source": "Respiração do Trovão.md:L230;L232;L234;L236;L238;L240;L242;L244;L246;L248;L250",
+    "resources": [
+      {
+        "name": "Técnicas de Avanço consecutivas",
+        "unit": "sequencia",
+        "cap": null,
+        "gains": [
+          {
+            "when": "acerto",
+            "amount": 1,
+            "faixa": null,
+            "per": null,
+            "damageTypes": [],
+            "condition": "Técnica de Avanço com ao menos um acerto, na sequência de turnos seguidos (L234; L236)",
+            "bonusIfSwitch": 0
+          }
+        ],
+        "losses": [
+          {
+            "when": "falha",
+            "amount": null,
+            "condition": "falha completa de uma técnica ou interrupção reinicia a contagem (L238)"
+          }
+        ],
+        "spends": [],
+        "tiers": [
+          {
+            "at": 2,
+            "buff": [],
+            "damage": [],
+            "apply": [],
+            "note": "Estágio 15 de Energia: após duas Técnicas de Avanço consecutivas, um Ataque Padrão adicional no próximo turno (L240). Concessão de ação não tem campo."
+          },
+          {
+            "at": 3,
+            "buff": [],
+            "damage": [
+              {
+                "dice": "3d6",
+                "flat": 0,
+                "attrs": [],
+                "weapon": null,
+                "perUnit": null,
+                "flatPerUnit": 0,
+                "type": "Trovejante",
+                "scope": "alvo",
+                "when": "acerto",
+                "perTarget": false,
+                "ignoresResistance": false,
+                "afterMultiplier": false,
+                "trigger": {
+                  "quem": "self",
+                  "resource": "energia",
+                  "status": "",
+                  "min": 25,
+                  "max": 34
+                },
+                "breathingLevel": null,
+                "maxOnCrit": false
+              },
+              {
+                "dice": "4d6",
+                "flat": 0,
+                "attrs": [],
+                "weapon": null,
+                "perUnit": null,
+                "flatPerUnit": 0,
+                "type": "Trovejante",
+                "scope": "alvo",
+                "when": "acerto",
+                "perTarget": false,
+                "ignoresResistance": false,
+                "afterMultiplier": false,
+                "trigger": {
+                  "quem": "self",
+                  "resource": "energia",
+                  "status": "",
+                  "min": 35,
+                  "max": null
+                },
+                "breathingLevel": null,
+                "maxOnCrit": false
+              }
+            ],
+            "apply": [],
+            "note": "Após três Técnicas de Avanço consecutivas, um Ataque Padrão adicional no próximo turno. Estágio 25: +3d6 Trovejante se acertar (L242); 35 e 45: +4d6 (L244; L246). Eletrocutado só no Full Power (45, L246), fora do gatilho de dano."
+          }
+        ],
+        "recover": null,
+        "clearsAt": "combate"
+      }
+    ],
+    "states": [],
+    "limits": {
+      "perTurn": null,
+      "perCombat": null,
+      "perRound": null,
+      "cooldown": null
+    }
+  },
+  "folder": "88938084b7027587",
+  "sort": 130,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

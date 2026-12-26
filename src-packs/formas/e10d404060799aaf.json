@@ -7,10 +7,13 @@
   "system": {
     "breathing": "nevasca",
     "catalogId": "",
+    "itemKey": "nevasca.8",
+    "groupKey": "",
+    "variantLabel": "",
     "order": 8,
-    "name": "Ceifador da Geada",
-    "nameJp": "",
-    "sheet": "Respiração da Nevasca.md:381",
+    "name": "8ª Forma - Ceifador da Geada",
+    "nameJp": "Hachi no Kata - Shimo no Karite",
+    "sheet": "Respiração da Nevasca.md:L381-L405",
     "maneuver": {
       "label": "Completa",
       "mode": "one",
@@ -20,68 +23,438 @@
     },
     "requiredBreathingLevel": 1,
     "levelsShared": false,
-    "note": "Hachi no Kata - Shimo no Karite 「八の型・霜の刈り手」 Tipo de Manobra: Completa Requisito: O inimigo deverá possuir Hipotermia ou estar sob Congelamento. O praticante concentra toda a energia congelante de sua arma em um golpe vertical devastador. Consumo de Cristais: Ao declarar a técnica, consome todos os Cristais disponíveis. Cada Cristal acrescenta +1d8 de Dano Congelante, até o máximo de +5d8. Os Cristais são consumidos mesmo que o ataque falhe. Estilhaçar: Caso o golpe reduza o inimigo a 0 PDV, todos os outros inimigos a até 1,5m do alvo recebem 3d6 de Dano Congelante. A explosão não gera Cristais.",
+    "note": "",
     "levels": [
       {
         "level": 1,
+        "remove": [],
+        "immunity": [],
+        "push": null,
         "gap": "",
-        "pdr": 5,
-        "mechanic": "texto",
-        "damage": "",
-        "damageTypes": [],
-        "test": "",
-        "apply": "",
-        "buff": "",
-        "resource": "",
-        "limits": "",
+        "mechanic": "ataque",
+        "cost": {
+          "pdr": 5,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [
+            {
+              "kind": "recurso",
+              "amount": 0,
+              "when": "uso",
+              "resource": "Cristais",
+              "all": true,
+              "max": 5
+            }
+          ],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "acerto",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [
+          {
+            "dice": "4d8",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Congelante",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          },
+          {
+            "dice": "1d8",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": {
+              "unit": "cristal",
+              "attr": "",
+              "min": 0,
+              "max": null
+            },
+            "flatPerUnit": 0,
+            "type": "Congelante",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [
+          {
+            "kind": "estado-ativo",
+            "value": "alvo com Hipotermia ou Congelamento (L387)"
+          }
+        ],
+        "choice": [],
+        "unresolved": [
+          "L399: +1d8 por Cristal consumido, até +5d8: o teto de unidades do dano não tem campo; o dado por Cristal está tipado sem teto.",
+          "L401: os Cristais são consumidos mesmo que o ataque falhe, e a técnica consome todos os disponíveis (até 5): o custo é o máximo.",
+          "L403: Estilhaçar: se o golpe reduzir o alvo a 0 PDV, os outros inimigos a 1,5 m recebem 3d6 de Dano Congelante: dano condicional não tipado."
+        ],
+        "source": "Respiração da Nevasca.md:L391; Respiração da Nevasca.md:L387; Respiração da Nevasca.md:L389; Respiração da Nevasca.md:L401; Respiração da Nevasca.md:L405",
         "note": "Nível 1 - Causa 4d8 de Dano Congelante. 5 PDR."
       },
       {
         "level": 2,
+        "remove": [],
+        "immunity": [],
+        "push": null,
         "gap": "",
-        "pdr": 7,
-        "mechanic": "texto",
-        "damage": "",
-        "damageTypes": [],
-        "test": "",
-        "apply": "",
-        "buff": "",
-        "resource": "",
-        "limits": "",
+        "mechanic": "ataque",
+        "cost": {
+          "pdr": 7,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [
+            {
+              "kind": "recurso",
+              "amount": 0,
+              "when": "uso",
+              "resource": "Cristais",
+              "all": true,
+              "max": 5
+            }
+          ],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "acerto",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [
+          {
+            "dice": "5d10",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Congelante",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          },
+          {
+            "dice": "1d8",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": {
+              "unit": "cristal",
+              "attr": "",
+              "min": 0,
+              "max": null
+            },
+            "flatPerUnit": 0,
+            "type": "Congelante",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [
+          {
+            "kind": "estado-ativo",
+            "value": "alvo com Hipotermia ou Congelamento (L387)"
+          }
+        ],
+        "choice": [],
+        "unresolved": [
+          "L399: +1d8 por Cristal consumido, até +5d8: o teto de unidades do dano não tem campo; o dado por Cristal está tipado sem teto.",
+          "L401: os Cristais são consumidos mesmo que o ataque falhe, e a técnica consome todos os disponíveis (até 5): o custo é o máximo.",
+          "L403: Estilhaçar: se o golpe reduzir o alvo a 0 PDV, os outros inimigos a 1,5 m recebem 3d6 de Dano Congelante: dano condicional não tipado."
+        ],
+        "source": "Respiração da Nevasca.md:L393; Respiração da Nevasca.md:L387; Respiração da Nevasca.md:L389; Respiração da Nevasca.md:L401; Respiração da Nevasca.md:L405",
         "note": "Nível 2 - O dano aumenta para 5d10. 7 PDR."
       },
       {
         "level": 3,
+        "remove": [],
+        "immunity": [],
+        "push": null,
         "gap": "",
-        "pdr": 9,
-        "mechanic": "texto",
-        "damage": "",
-        "damageTypes": [],
-        "test": "",
-        "apply": "",
-        "buff": "",
-        "resource": "",
-        "limits": "",
+        "mechanic": "ataque",
+        "cost": {
+          "pdr": 9,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [
+            {
+              "kind": "recurso",
+              "amount": 0,
+              "when": "uso",
+              "resource": "Cristais",
+              "all": true,
+              "max": 5
+            }
+          ],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "acerto",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [
+          {
+            "dice": "7d10",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Congelante",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          },
+          {
+            "dice": "1d8",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": {
+              "unit": "cristal",
+              "attr": "",
+              "min": 0,
+              "max": null
+            },
+            "flatPerUnit": 0,
+            "type": "Congelante",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [
+          {
+            "kind": "estado-ativo",
+            "value": "alvo com Hipotermia ou Congelamento (L387)"
+          }
+        ],
+        "choice": [],
+        "unresolved": [
+          "L399: +1d8 por Cristal consumido, até +5d8: o teto de unidades do dano não tem campo; o dado por Cristal está tipado sem teto.",
+          "L401: os Cristais são consumidos mesmo que o ataque falhe, e a técnica consome todos os disponíveis (até 5): o custo é o máximo.",
+          "L403: Estilhaçar: se o golpe reduzir o alvo a 0 PDV, os outros inimigos a 1,5 m recebem 3d6 de Dano Congelante: dano condicional não tipado."
+        ],
+        "source": "Respiração da Nevasca.md:L395; Respiração da Nevasca.md:L387; Respiração da Nevasca.md:L389; Respiração da Nevasca.md:L401; Respiração da Nevasca.md:L405",
         "note": "Nível 3 - O dano aumenta para 7d10. 9 PDR."
       },
       {
         "level": 4,
+        "remove": [],
+        "immunity": [],
+        "push": null,
         "gap": "",
-        "pdr": 12,
-        "mechanic": "texto",
-        "damage": "",
-        "damageTypes": [],
-        "test": "",
-        "apply": "",
-        "buff": "",
-        "resource": "",
-        "limits": "",
+        "mechanic": "ataque",
+        "cost": {
+          "pdr": 12,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [
+            {
+              "kind": "recurso",
+              "amount": 0,
+              "when": "uso",
+              "resource": "Cristais",
+              "all": true,
+              "max": 5
+            }
+          ],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "acerto",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [
+          {
+            "dice": "9d10",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Congelante",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          },
+          {
+            "dice": "1d8",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": {
+              "unit": "cristal",
+              "attr": "",
+              "min": 0,
+              "max": null
+            },
+            "flatPerUnit": 0,
+            "type": "Congelante",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [
+          {
+            "kind": "estado-ativo",
+            "value": "alvo com Hipotermia ou Congelamento (L387)"
+          }
+        ],
+        "choice": [],
+        "unresolved": [
+          "L399: +1d8 por Cristal consumido, até +5d8: o teto de unidades do dano não tem campo; o dado por Cristal está tipado sem teto.",
+          "L401: os Cristais são consumidos mesmo que o ataque falhe, e a técnica consome todos os disponíveis (até 5): o custo é o máximo.",
+          "L403: Estilhaçar: se o golpe reduzir o alvo a 0 PDV, os outros inimigos a 1,5 m recebem 3d6 de Dano Congelante: dano condicional não tipado."
+        ],
+        "source": "Respiração da Nevasca.md:L397; Respiração da Nevasca.md:L387; Respiração da Nevasca.md:L389; Respiração da Nevasca.md:L401; Respiração da Nevasca.md:L405",
         "note": "Nível 4 - O dano aumenta para 9d10. 12 PDR."
       }
     ],
     "variants": [],
     "effects": [],
-    "uncertain": []
+    "uncertain": [],
+    "unresolved": [],
+    "source": "Respiração da Nevasca.md"
   },
   "folder": "9f299ee1578d89dc",
   "sort": 70,

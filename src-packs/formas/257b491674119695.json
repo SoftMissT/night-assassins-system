@@ -1,0 +1,240 @@
+{
+  "_id": "257b491674119695",
+  "_key": "!items!257b491674119695",
+  "name": "5º Estilo - Escudo que Devolve a Tempestade",
+  "type": "form",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "breathing": "tartaruga",
+    "catalogId": "",
+    "itemKey": "tartaruga.5",
+    "groupKey": "",
+    "variantLabel": "",
+    "order": 5,
+    "name": "Escudo que Devolve a Tempestade",
+    "nameJp": "",
+    "sheet": "Respiração da Tartaruga.md:166",
+    "maneuver": {
+      "label": "Reação",
+      "mode": "one",
+      "keys": [
+        "reação"
+      ]
+    },
+    "requiredBreathingLevel": 1,
+    "levelsShared": false,
+    "note": "Go no Kata - Arashi o Kaeshita Tate Tipo de Manobra: Reação Utilizando movimentos circulares, o praticante absorve parte da força de um ataque físico e devolve o impacto ao agressor. A Reação deve ser declarada após o Acerto inimigo, mas antes da aplicação do dano. A reflexão causa Dano de Concussão igual à metade do dano efetivamente impedido por esta Forma, arredondada para baixo. Funciona contra ataques físicos de agressores a até 3m. A RD da Forma não se acumula com a RD dos Anéis ou de Genbu. A reflexão não gera outra reflexão.",
+    "levels": [
+      {
+        "level": 1,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração da Tartaruga.md",
+        "cost": {
+          "pdr": 3,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 1 - Requer 1 Anel. Reduz o dano em VIT + FDV e reflete metade do dano impedido. 3 PDR."
+        ],
+        "note": "Nível 1 - Requer 1 Anel. Reduz o dano em VIT + FDV e reflete metade do dano impedido. 3 PDR."
+      },
+      {
+        "level": 2,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração da Tartaruga.md",
+        "cost": {
+          "pdr": 4,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 2 - Requer 2 Anéis. A redução aumenta para VIT + (FDV × 2). 4 PDR."
+        ],
+        "note": "Nível 2 - Requer 2 Anéis. A redução aumenta para VIT + (FDV × 2). 4 PDR."
+      },
+      {
+        "level": 3,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração da Tartaruga.md",
+        "cost": {
+          "pdr": 5,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 3 - Requer 3 Anéis. A redução aumenta para 2 × (VIT + FDV). 5 PDR."
+        ],
+        "note": "Nível 3 - Requer 3 Anéis. A redução aumenta para 2 × (VIT + FDV). 5 PDR."
+      },
+      {
+        "level": 4,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração da Tartaruga.md",
+        "cost": {
+          "pdr": 6,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 4 - Requer 3 Anéis. A redução aumenta para 2 × (VIT + FDV) + 4. Se causar dano refletido, aplica Desequilibrado ao agressor. 6 PDR."
+        ],
+        "note": "Nível 4 - Requer 3 Anéis. A redução aumenta para 2 × (VIT + FDV) + 4. Se causar dano refletido, aplica Desequilibrado ao agressor. 6 PDR."
+      }
+    ],
+    "variants": [],
+    "effects": [],
+    "uncertain": [],
+    "unresolved": [],
+    "source": "Respiração da Tartaruga.md"
+  },
+  "folder": "6accd8354b9d2da1",
+  "sort": 40,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

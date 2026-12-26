@@ -7,10 +7,13 @@
   "system": {
     "breathing": "nevasca",
     "catalogId": "",
+    "itemKey": "nevasca.14",
+    "groupKey": "",
+    "variantLabel": "",
     "order": 14,
-    "name": "Domínio do Zero Absoluto",
-    "nameJp": "",
-    "sheet": "Respiração da Nevasca.md:551",
+    "name": "14ª Forma - Domínio do Zero Absoluto",
+    "nameJp": "Jū Shi no Kata - Zettai Reikaku",
+    "sheet": "Respiração da Nevasca.md:L551-L588",
     "maneuver": {
       "label": "Completa",
       "mode": "one",
@@ -20,68 +23,554 @@
     },
     "requiredBreathingLevel": 1,
     "levelsShared": false,
-    "note": "Jū Shi no Kata - Zettai Reikaku 「十四の型・絶対零覚」 Tipo de Manobra: Completa Requisito: Possuir 5 Cristais. Duração: 3 turnos. Área: Raio de 9m. O praticante transforma o campo de batalha em um território congelado, fortalecendo suas próprias defesas e enfraquecendo os inimigos. Os 5 Cristais são necessários para ativar a técnica, mas não são consumidos. Frio do Domínio: Inimigos dentro da área recebem o dano indicado no início de seus turnos. Frio Penetrante: Todos os inimigos que iniciarem seus turnos dentro do Domínio recebem Hipotermia automaticamente. Orbes Infinitos: O praticante recebe 1 Cristal no início de cada turno enquanto o Domínio estiver ativo, respeitando o máximo de cinco. Armadura de Gelo: Recebe Redução de Dano igual à sua FDV enquanto o Domínio permanecer ativo. Permanência: O Domínio continua funcionando mesmo que o praticante consuma seus Cristais depois da ativação. Caso fique Inconsciente, o Domínio termina imediatamente. O dano contínuo da área não ativa Cristalizar nem gera Cristais.",
+    "note": "",
     "levels": [
       {
         "level": 1,
+        "remove": [],
+        "immunity": [],
+        "push": null,
         "gap": "",
-        "pdr": 9,
-        "mechanic": "texto",
-        "damage": "",
-        "damageTypes": [],
-        "test": "",
-        "apply": "",
-        "buff": "",
-        "resource": "",
-        "limits": "",
+        "mechanic": "ataque-area",
+        "cost": {
+          "pdr": 9,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [
+          {
+            "dice": "1d6",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Congelante",
+            "scope": "area",
+            "when": "inicio-do-turno",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": null,
+        "apply": [
+          {
+            "status": "hipotermia",
+            "dice": "",
+            "flat": 0,
+            "amountAttrs": [],
+            "perTurn": false,
+            "duration": {
+              "turns": null,
+              "until": ""
+            },
+            "stacking": "nenhum",
+            "condition": "sempre",
+            "once": false,
+            "test": null,
+            "recover": ""
+          }
+        ],
+        "buff": [
+          {
+            "target": "self",
+            "stat": "rd",
+            "value": 0,
+            "dice": "",
+            "attr": "FDV",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": 3,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "Armadura de Gelo (L581): RD igual à FDV enquanto o Domínio durar (3 turnos, L559)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
+        "resource": [
+          {
+            "name": "Cristais",
+            "target": "self",
+            "gain": 1,
+            "spend": 0,
+            "cap": 5,
+            "when": "turno",
+            "per": null,
+            "condition": "Orbes Infinitos (L579): 1 no início de cada turno enquanto ativo",
+            "mode": "",
+            "dice": "",
+            "attrs": [],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": {
+          "shape": "circulo",
+          "radius": 9,
+          "length": null,
+          "maxTargets": null,
+          "includesAllies": false,
+          "turns": 3
+        },
+        "move": null,
+        "range": null,
+        "requires": [
+          {
+            "kind": "recurso-minimo",
+            "value": "5 Cristais para ativar; não são consumidos (L557, L565)"
+          }
+        ],
+        "choice": [],
+        "unresolved": [
+          "L575: Frio do Domínio: o dano vale para inimigos dentro da área no início de seus turnos (3 turnos, L559).",
+          "L583: o Domínio continua mesmo se os Cristais forem consumidos depois da ativação: sem regra de manutenção.",
+          "L585: se ficar Inconsciente, o Domínio termina imediatamente: gatilho de término não tipado.",
+          "L587: o dano contínuo não ativa Cristalizar nem gera Cristais."
+        ],
+        "source": "Respiração da Nevasca.md:L567; Respiração da Nevasca.md:L557; Respiração da Nevasca.md:L559; Respiração da Nevasca.md:L565; Respiração da Nevasca.md:L575; Respiração da Nevasca.md:L577; Respiração da Nevasca.md:L579; Respiração da Nevasca.md:L581; Respiração da Nevasca.md:L583; Respiração da Nevasca.md:L585; Respiração da Nevasca.md:L587",
         "note": "Nível 1 - Inimigos na área recebem 1d6 de Dano Congelante por turno. 9 PDR."
       },
       {
         "level": 2,
+        "remove": [],
+        "immunity": [],
+        "push": null,
         "gap": "",
-        "pdr": 10,
-        "mechanic": "texto",
-        "damage": "",
-        "damageTypes": [],
-        "test": "",
-        "apply": "",
-        "buff": "",
-        "resource": "",
-        "limits": "",
+        "mechanic": "ataque-area",
+        "cost": {
+          "pdr": 10,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [
+          {
+            "dice": "2d6",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Congelante",
+            "scope": "area",
+            "when": "inicio-do-turno",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": null,
+        "apply": [
+          {
+            "status": "hipotermia",
+            "dice": "",
+            "flat": 0,
+            "amountAttrs": [],
+            "perTurn": false,
+            "duration": {
+              "turns": null,
+              "until": ""
+            },
+            "stacking": "nenhum",
+            "condition": "sempre",
+            "once": false,
+            "test": null,
+            "recover": ""
+          }
+        ],
+        "buff": [
+          {
+            "target": "self",
+            "stat": "rd",
+            "value": 0,
+            "dice": "",
+            "attr": "FDV",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": 3,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "Armadura de Gelo (L581): RD igual à FDV enquanto o Domínio durar (3 turnos, L559)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
+        "resource": [
+          {
+            "name": "Cristais",
+            "target": "self",
+            "gain": 1,
+            "spend": 0,
+            "cap": 5,
+            "when": "turno",
+            "per": null,
+            "condition": "Orbes Infinitos (L579): 1 no início de cada turno enquanto ativo",
+            "mode": "",
+            "dice": "",
+            "attrs": [],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": {
+          "shape": "circulo",
+          "radius": 9,
+          "length": null,
+          "maxTargets": null,
+          "includesAllies": false,
+          "turns": 3
+        },
+        "move": null,
+        "range": null,
+        "requires": [
+          {
+            "kind": "recurso-minimo",
+            "value": "5 Cristais para ativar; não são consumidos (L557, L565)"
+          }
+        ],
+        "choice": [],
+        "unresolved": [
+          "L575: Frio do Domínio: o dano vale para inimigos dentro da área no início de seus turnos (3 turnos, L559).",
+          "L583: o Domínio continua mesmo se os Cristais forem consumidos depois da ativação: sem regra de manutenção.",
+          "L585: se ficar Inconsciente, o Domínio termina imediatamente: gatilho de término não tipado.",
+          "L587: o dano contínuo não ativa Cristalizar nem gera Cristais."
+        ],
+        "source": "Respiração da Nevasca.md:L569; Respiração da Nevasca.md:L557; Respiração da Nevasca.md:L559; Respiração da Nevasca.md:L565; Respiração da Nevasca.md:L575; Respiração da Nevasca.md:L577; Respiração da Nevasca.md:L579; Respiração da Nevasca.md:L581; Respiração da Nevasca.md:L583; Respiração da Nevasca.md:L585; Respiração da Nevasca.md:L587",
         "note": "Nível 2 - O dano aumenta para 2d6. 10 PDR."
       },
       {
         "level": 3,
+        "remove": [],
+        "immunity": [],
+        "push": null,
         "gap": "",
-        "pdr": 11,
-        "mechanic": "texto",
-        "damage": "",
-        "damageTypes": [],
-        "test": "",
-        "apply": "",
-        "buff": "",
-        "resource": "",
-        "limits": "",
+        "mechanic": "ataque-area",
+        "cost": {
+          "pdr": 11,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [
+          {
+            "dice": "3d6",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Congelante",
+            "scope": "area",
+            "when": "inicio-do-turno",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": null,
+        "apply": [
+          {
+            "status": "hipotermia",
+            "dice": "",
+            "flat": 0,
+            "amountAttrs": [],
+            "perTurn": false,
+            "duration": {
+              "turns": null,
+              "until": ""
+            },
+            "stacking": "nenhum",
+            "condition": "sempre",
+            "once": false,
+            "test": null,
+            "recover": ""
+          }
+        ],
+        "buff": [
+          {
+            "target": "self",
+            "stat": "rd",
+            "value": 0,
+            "dice": "",
+            "attr": "FDV",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": 3,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "Armadura de Gelo (L581): RD igual à FDV enquanto o Domínio durar (3 turnos, L559)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
+        "resource": [
+          {
+            "name": "Cristais",
+            "target": "self",
+            "gain": 1,
+            "spend": 0,
+            "cap": 5,
+            "when": "turno",
+            "per": null,
+            "condition": "Orbes Infinitos (L579): 1 no início de cada turno enquanto ativo",
+            "mode": "",
+            "dice": "",
+            "attrs": [],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": {
+          "shape": "circulo",
+          "radius": 9,
+          "length": null,
+          "maxTargets": null,
+          "includesAllies": false,
+          "turns": 3
+        },
+        "move": null,
+        "range": null,
+        "requires": [
+          {
+            "kind": "recurso-minimo",
+            "value": "5 Cristais para ativar; não são consumidos (L557, L565)"
+          }
+        ],
+        "choice": [],
+        "unresolved": [
+          "L575: Frio do Domínio: o dano vale para inimigos dentro da área no início de seus turnos (3 turnos, L559).",
+          "L583: o Domínio continua mesmo se os Cristais forem consumidos depois da ativação: sem regra de manutenção.",
+          "L585: se ficar Inconsciente, o Domínio termina imediatamente: gatilho de término não tipado.",
+          "L587: o dano contínuo não ativa Cristalizar nem gera Cristais."
+        ],
+        "source": "Respiração da Nevasca.md:L571; Respiração da Nevasca.md:L557; Respiração da Nevasca.md:L559; Respiração da Nevasca.md:L565; Respiração da Nevasca.md:L575; Respiração da Nevasca.md:L577; Respiração da Nevasca.md:L579; Respiração da Nevasca.md:L581; Respiração da Nevasca.md:L583; Respiração da Nevasca.md:L585; Respiração da Nevasca.md:L587",
         "note": "Nível 3 - O dano aumenta para 3d6. 11 PDR."
       },
       {
         "level": 4,
+        "remove": [],
+        "immunity": [],
+        "push": null,
         "gap": "",
-        "pdr": 12,
-        "mechanic": "texto",
-        "damage": "",
-        "damageTypes": [],
-        "test": "",
-        "apply": "",
-        "buff": "",
-        "resource": "",
-        "limits": "",
+        "mechanic": "ataque-area",
+        "cost": {
+          "pdr": 12,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [
+          {
+            "dice": "4d6",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Congelante",
+            "scope": "area",
+            "when": "inicio-do-turno",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": null,
+        "apply": [
+          {
+            "status": "hipotermia",
+            "dice": "",
+            "flat": 0,
+            "amountAttrs": [],
+            "perTurn": false,
+            "duration": {
+              "turns": null,
+              "until": ""
+            },
+            "stacking": "nenhum",
+            "condition": "sempre",
+            "once": false,
+            "test": null,
+            "recover": ""
+          }
+        ],
+        "buff": [
+          {
+            "target": "self",
+            "stat": "rd",
+            "value": 0,
+            "dice": "",
+            "attr": "FDV",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": 3,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "Armadura de Gelo (L581): RD igual à FDV enquanto o Domínio durar (3 turnos, L559)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
+        "resource": [
+          {
+            "name": "Cristais",
+            "target": "self",
+            "gain": 1,
+            "spend": 0,
+            "cap": 5,
+            "when": "turno",
+            "per": null,
+            "condition": "Orbes Infinitos (L579): 1 no início de cada turno enquanto ativo",
+            "mode": "",
+            "dice": "",
+            "attrs": [],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": {
+          "shape": "circulo",
+          "radius": 9,
+          "length": null,
+          "maxTargets": null,
+          "includesAllies": false,
+          "turns": 3
+        },
+        "move": null,
+        "range": null,
+        "requires": [
+          {
+            "kind": "recurso-minimo",
+            "value": "5 Cristais para ativar; não são consumidos (L557, L565)"
+          }
+        ],
+        "choice": [],
+        "unresolved": [
+          "L575: Frio do Domínio: o dano vale para inimigos dentro da área no início de seus turnos (3 turnos, L559).",
+          "L583: o Domínio continua mesmo se os Cristais forem consumidos depois da ativação: sem regra de manutenção.",
+          "L585: se ficar Inconsciente, o Domínio termina imediatamente: gatilho de término não tipado.",
+          "L587: o dano contínuo não ativa Cristalizar nem gera Cristais."
+        ],
+        "source": "Respiração da Nevasca.md:L573; Respiração da Nevasca.md:L557; Respiração da Nevasca.md:L559; Respiração da Nevasca.md:L565; Respiração da Nevasca.md:L575; Respiração da Nevasca.md:L577; Respiração da Nevasca.md:L579; Respiração da Nevasca.md:L581; Respiração da Nevasca.md:L583; Respiração da Nevasca.md:L585; Respiração da Nevasca.md:L587",
         "note": "Nível 4 - O dano aumenta para 4d6. 12 PDR."
       }
     ],
     "variants": [],
     "effects": [],
-    "uncertain": []
+    "uncertain": [],
+    "unresolved": [],
+    "source": "Respiração da Nevasca.md"
   },
   "folder": "9f299ee1578d89dc",
   "sort": 130,

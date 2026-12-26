@@ -1,0 +1,240 @@
+{
+  "_id": "c06a63c8bf52bfe7",
+  "_key": "!items!c06a63c8bf52bfe7",
+  "name": "11º Estilo - Pomar Eterno",
+  "type": "form",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "breathing": "ameixeira",
+    "catalogId": "",
+    "itemKey": "ameixeira.11",
+    "groupKey": "",
+    "variantLabel": "",
+    "order": 11,
+    "name": "Pomar Eterno",
+    "nameJp": "",
+    "sheet": "Respiração da Ameixeira.md:357",
+    "maneuver": {
+      "label": "Completa",
+      "mode": "one",
+      "keys": [
+        "completa"
+      ]
+    },
+    "requiredBreathingLevel": 1,
+    "levelsShared": false,
+    "note": "Jū Ichi no Kata - Eien no Kajuen Tipo de Manobra: Completa O praticante expande suas raízes espirituais pelo campo de batalha, criando uma área defensiva que protege aliados e dificulta a movimentação inimiga. Duração: Até 3 rodadas. Santuário: Aliados dentro do Pomar recebem Redução de Dano 2 contra danos Cortantes, Perfurantes e de Concussão, além de imunidade a Amedrontado. Terreno Hostil: Inimigos dentro da área sofrem Terreno Difícil. A técnica termina antecipadamente se o praticante ficar Inconsciente, deslocar-se voluntariamente mais de 1,5m ou sofrer, em um único golpe, dano superior à metade de seu PDV máximo. O Pomar acompanha a posição do praticante. Seus efeitos de Terreno Difícil não se multiplicam com os do Jardim do Inverno.",
+    "levels": [
+      {
+        "level": 1,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração da Ameixeira.md",
+        "cost": {
+          "pdr": 6,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 1 - Cria um Pomar com raio de 3m. 6 PDR + 1 Raiz."
+        ],
+        "note": "Nível 1 - Cria um Pomar com raio de 3m. 6 PDR + 1 Raiz."
+      },
+      {
+        "level": 2,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração da Ameixeira.md",
+        "cost": {
+          "pdr": 7,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 2 - O raio aumenta para 4,5m. 7 PDR + 1 Raiz."
+        ],
+        "note": "Nível 2 - O raio aumenta para 4,5m. 7 PDR + 1 Raiz."
+      },
+      {
+        "level": 3,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração da Ameixeira.md",
+        "cost": {
+          "pdr": 8,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 3 - O raio aumenta para 6m. 8 PDR + 2 Raízes."
+        ],
+        "note": "Nível 3 - O raio aumenta para 6m. 8 PDR + 2 Raízes."
+      },
+      {
+        "level": 4,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração da Ameixeira.md",
+        "cost": {
+          "pdr": 9,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 4 - O raio aumenta para 9m. 9 PDR + 2 Raízes."
+        ],
+        "note": "Nível 4 - O raio aumenta para 9m. 9 PDR + 2 Raízes."
+      }
+    ],
+    "variants": [],
+    "effects": [],
+    "uncertain": [],
+    "unresolved": [],
+    "source": "Respiração da Ameixeira.md"
+  },
+  "folder": "e514ebf8b3c473b7",
+  "sort": 100,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

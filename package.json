@@ -1,6 +1,6 @@
 {
     "name": "night-assassins-system",
-    "version": "0.2.0",
+    "version": "0.2.5",
     "type": "module",
     "private": true,
     "engines": {
@@ -10,7 +10,7 @@
         "test": "node --test tests/*.test.mjs",
         "build:weapon-pack": "node tools/build-weapon-pack-sources.mjs && npx --yes @foundryvtt/foundryvtt-cli@3.0.4 package pack --type System --id night-assassins --compendiumName armas-cacador --inputDirectory build/compendium/armas-cacador --outputDirectory packs",
         "build:macro-pack": "npx --yes @foundryvtt/foundryvtt-cli@3.0.4 package pack --type System --id night-assassins --compendiumName macros-sistema --inputDirectory src-packs/macros-sistema --outputDirectory packs",
-        "build:livros-src": "node tools/build-livros-sources.mjs",
+        "build:livros-src": "node tools/build-livros-sources.mjs && node tools/build-ascensao-nefilim.mjs",
         "pack:livros": "npx --yes @foundryvtt/foundryvtt-cli@3.0.4 package pack --type System --id night-assassins --compendiumName livro-base --inputDirectory src-packs/livro-base --outputDirectory packs && npx --yes @foundryvtt/foundryvtt-cli@3.0.4 package pack --type System --id night-assassins --compendiumName livro-respiracoes --inputDirectory src-packs/livro-respiracoes --outputDirectory packs && npx --yes @foundryvtt/foundryvtt-cli@3.0.4 package pack --type System --id night-assassins --compendiumName livro-mestre --inputDirectory src-packs/livro-mestre --outputDirectory packs",
         "build:livros": "npm run build:livros-src && npm run pack:livros",
         "build:formas-src": "node tools/build-formas-sources.mjs",

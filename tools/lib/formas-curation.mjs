@@ -35,7 +35,7 @@ const VENTO_MARTELO_CORTES = levels(
     A('6d12 de Dano Cortante por Cicatriz permanente (mínimo 6d12)'),
 );
 
-export const CURATION = {
+const CURATION_LOTE_UM = {
     vento: {
         forms: {
             // 1º Redemoinho de Poeira: custo variável; 1ª Variação tem o dano por PDR investido.
@@ -239,13 +239,6 @@ export const CURATION = {
             },
         ],
     },
-    neve: {
-        forms: {},
-        passives: {},
-        combos: [],
-        // Congelar é passiva própria, mas a ficha a põe dentro da 1ª Forma (H3, linhas 46–63).
-        carve: [{ name: 'Passiva Especial da Neve: Congelar', from: 46, to: 63, kind: 'passiva' }],
-    },
     nevasca: {
         forms: {
             // 13ª: a ficha não dá PDR por nível; o custo é de manutenção, dito no texto.
@@ -254,51 +247,9 @@ export const CURATION = {
                 uncertain: ['sem PDR por nível: a ficha dá "Custo de Manutenção: 2 PDR por turno", no texto da Forma.'],
             },
         },
-        passives: {
-            'Técnica Suprema - Rajada da Nevasca': { kind: 'tecnica' },
-        },
-        // Dança das Lâminas de Geada é H3 dentro de "Regras Especiais" (linha 38 até 66): passiva própria.
-        carve: [{ name: 'Passiva - Dança das Lâminas de Geada', from: 38, to: 66, kind: 'passiva' }],
-        combos: [
-            {
-                name: 'Fluxo - Dezembro',
-                section: 'Fluxo - Dezembro',
-                steps: [{ order: 4, role: 'executar imediatamente após' }],
-                fixedCost: 2,
-                costUnit: 'Cristais',
-                requires: 'Executar imediatamente após a 4ª Forma.',
-            },
-            {
-                name: 'Fluxo - Corrida do Luar',
-                section: 'Fluxo - Corrida do Luar',
-                steps: [{ order: 5, role: 'executar imediatamente após' }],
-                fixedCost: 2,
-                costUnit: 'Cristais',
-                requires: 'Executar imediatamente após a 5ª Forma.',
-            },
-        ],
-    },
-    pedra: {
-        forms: {},
-        passives: {},
-        combos: [],
-    },
-    metal: {
-        forms: {},
-        passives: {},
-        combos: [],
-        // Passivas que a ficha põe como H3 dentro de uma Forma (ver linhas no título).
-        carve: [
-            { name: 'Passiva Especial: O Dobro ou Nada', from: 147, to: 156, kind: 'passiva' },
-            { name: 'Passiva Especial: Magnetismo', from: 231, to: 244, kind: 'passiva' },
-        ],
     },
     sangue: {
         forms: {
-            // 2º PACTO HEMODIÁLISE: a manobra é Ataque ou Única; a regra "a partir do nível 3, Reação" fica no texto.
-            2: {
-                maneuver: { label: 'Ataque ou Única', mode: 'or', keys: ['ataque', 'única'] },
-            },
             // 7º Pacto Supressão: a Variação Colapso Circulatório não tem custo próprio (herda o do Pacto).
             7: {
                 variants: [{ levels: all4({ pdr: null }) }],
@@ -307,22 +258,196 @@ export const CURATION = {
                 ],
             },
         },
-        passives: {},
-        combos: [],
-        // Aura de Sangue está na ficha como H1 (linha 59) seguido da seção "Coração do Campo..." (linha 61–136).
-        carve: [{ name: 'Passiva Especial: Aura de Sangue', from: 59, to: 136, kind: 'passiva' }],
-    },
-    nevoa: {
-        forms: {},
-        passives: {},
-        // Combinações estão na regra geral (linha 257), como referências. Notas vazias para não repetir o texto.
-        combos: [
-            { name: 'Combinação 1ª + 2ª', steps: [{ order: 1 }, { order: 2 }], lines: [257], note: '' },
-            { name: 'Combinação 4ª + 2ª', steps: [{ order: 4 }, { order: 2 }], lines: [257], note: '' },
-            { name: 'Combinação 7ª + 2ª', steps: [{ order: 7 }, { order: 2 }], lines: [257], note: '' },
-            { name: 'Combinação 7ª + 5ª', steps: [{ order: 7 }, { order: 5 }], lines: [257], note: '' },
-        ],
     },
 };
+
+/*
+ * Lote dois (fase 2, 35 Respirações). Mesma regra do lote um: só o que a ficha sustenta, com a linha de
+ * origem. Sem entrada aqui, o nível sai como texto literal. PDR só do custo escrito; PDR nulo só com
+ * `uncertain` citando a linha. Passiva em H3 dentro de Forma numerada vira `carve` (intervalo de linhas).
+ */
+const CURATION_LOTE_DOIS = {
+    aranha: {
+        carve: [{ name: 'Passiva Especial - Sensação de Queda', from: 70, to: 79, kind: 'passiva' }],
+    },
+    agua: {
+        forms: {
+            // 4º Maré Impressionante: "1 PDR" em negrito (L100–102) é o custo da execução extra.
+            4: {
+                shared: { pdr: 1 },
+                uncertain: ['"poderá executar imediatamente um Ataque Padrão... 1 PDR" (L100–102): lido como custo da Forma; a ficha não separa ativação de execução extra.'],
+            },
+        },
+    },
+    eclipse: {
+        forms: {
+            // 5ª Forma: a progressão (Nível 1 a 4, PDR no fim de cada nível) fica na H3 "Progressão" (L306).
+            5: {
+                levelsFrom: 'Progressão',
+                variants: [{ levels: all4({ pdr: null }) }, { levels: all4({ pdr: null }) }],
+                uncertain: ['Variações I e II (L324–420): fases sem custo por nível na ficha; PDR nulo e texto literal.'],
+            },
+        },
+        carve: [{ name: 'Passiva Especial - Conceptáculo Penumbral', from: 133, to: 179, kind: 'passiva' }],
+    },
+    grama: {
+        forms: {
+            // 5º Nostalgia: os "Nível N" são recuperação de PDR (ganho); o custo da Forma está "Não especificado" (L142).
+            5: {
+                shared: { pdr: null },
+                uncertain: ['custo de PDR da Forma "Não especificado no material original" (L142): PDR nulo, sem valor inventado.'],
+            },
+        },
+    },
+    insetos: {
+        forms: {
+            // 1º Dança das Borboletas: a tabela traz duas linhas de Nível 3 (V1 3 PDR; V2 2 PDR, L43–44).
+            1: { uncertain: ['Nível 3 com duas variações e custos próprios (V1: 3 PDR, L43; V2: 2 PDR, L44): o PDR do nível é o da V1; a V2 fica no texto.'] },
+        },
+    },
+    tempo: {
+        forms: {
+            // 4ª Hora: "Custo: 2 PDR" no corpo (L93); os "+N PDR" de cada nível são ganho, não custo.
+            4: { shared: { pdr: 2 } },
+            // 7ª Hora: "Custo: 3 PDR" no corpo (L171); a ficha só traz níveis 1 a 3.
+            7: { shared: { pdr: 3 } },
+        },
+    },
+    vagalume: {
+        forms: {
+            // 3º Brilho da Meia-Noite: a variação "Brilho da Luz do Dia" tem "Custo Fixo: 8 PDR" (L111), sem níveis.
+            3: { variants: [{ levels: all4({ pdr: 8 }) }] },
+            // 7º Cem Vagalumes: "Custo Fixo: 10 PDR" (L5) vale para os níveis 3 e 4, que não trazem custo na tabela.
+            7: { levels: { 3: { pdr: 10 }, 4: { pdr: 10 } } },
+        },
+    },
+    dragao: {
+        forms: {
+            // 8ª Forma: níveis 3 e 4 estão na H3 "Primeiro Momento" (custo total 8 e 10 PDR em negrito); os 1 e 2 são lacunas do corpo.
+            8: { levelsFrom: 'Primeiro Momento - Queda do Dragão' },
+        },
+    },
+    lua: {
+        forms: {
+            // 12ª Íris: "poderá investir até N PDR" é limite do gasto, não custo fixo.
+            12: { levels: all4({ pdr: null }), uncertain: ['custo variável: "poderá investir até N PDR" por nível (L394–400); PDR nulo.'] },
+            // 13ª Colar: "Custo Fixo: 10 PDR" (L9) vale para o nível 4, o único com efeito.
+            13: { levels: levels({}, {}, {}, { pdr: 10 }) },
+            // 15ª Sacrifício: "Custo Fixo: 20 PDR" (L9) vale para o nível 4.
+            15: { levels: levels({}, {}, {}, { pdr: 20 }) },
+        },
+    },
+    veneno: {
+        carve: [{ name: 'Passiva - Ninja Assassino', from: 195, to: 198, kind: 'passiva' }],
+    },
+    tinta: {
+        forms: {
+            // 7ª Forma: N1 "Sem custo adicional além da Ação Completa" e N2 "perder 5 PDV" (L9–11): sem custo em PDR.
+            7: {
+                levels: { 1: { pdr: 0 }, 2: { pdr: 0 } },
+                uncertain: [
+                    'N1: "Sem custo adicional além da Ação Completa" (L9): lido como 0 PDR.',
+                    'N2: custo em PDV ("perder 5 PDV", L11), sem custo em PDR: lido como 0 PDR.',
+                ],
+            },
+        },
+    },
+    areia: {
+        forms: {
+            // "Requisito: Nível 2 de Respiração ou superior" no corpo (L120 e L181): o nível 1 não abre a Forma.
+            5: { gapLevels: [1] },
+            8: { gapLevels: [1] },
+        },
+    },
+    som: {
+        forms: {
+            // 8º Rajada Final: "Requisitos: Nível 4 de Respiração" (L313); só o nível 4 tem linha na ficha.
+            8: { gapLevels: [1, 2, 3] },
+        },
+        carve: [{ name: 'Passiva Especial - O Canto dos Pássaros', from: 272, to: 283, kind: 'passiva' }],
+    },
+    trovao: {
+        forms: {
+            // 4º Raio Distante: o custo está em cada Uso (1º Uso 2 PDR, L306; 2º Uso 4 PDR, L326).
+            4: {
+                shared: { pdr: null },
+                variants: [{ levels: all4({ pdr: 2 }) }, { levels: all4({ pdr: 4 }) }],
+                uncertain: ['custo por Uso: 1º Uso 2 PDR (L306), 2º Uso 4 PDR (L326); o corpo da Forma não traz custo próprio.'],
+            },
+            // 6º Impacto Luminoso: 1º Uso tem custo por nível (4 PDR para ativar); 2º Uso tem "Custo: 5 PDR" fixo.
+            6: {
+                variants: [{}, { levels: all4({ pdr: 5 }) }],
+            },
+        },
+        carve: [
+            { name: 'Passiva - God Speed (Shinsoku)', from: 38, to: 47, kind: 'passiva' },
+            { name: 'Passiva - Acúmulo de Energia', from: 154, to: 227, kind: 'passiva' },
+            { name: 'Passiva - Reação em Cadeia', from: 228, to: 253, kind: 'passiva' },
+            { name: 'Passiva Especial - Cor dos Raios', from: 436, to: 453, kind: 'passiva' },
+        ],
+    },
+    madeira: {
+        forms: {
+            // 4ª Na Mira das Estacas: "1 PDR para cada estaca" (L104); as linhas "N Estacas" são faixas de dano.
+            4: {
+                shared: { pdr: null },
+                uncertain: ['custo por estaca que atinge o inimigo ("1 PDR para cada estaca", L104); as linhas "N Estacas" (L108–112) são faixas de dano, não níveis; PDR nulo.'],
+            },
+        },
+    },
+    flores: {
+        forms: {
+            // 1º Sementes: custo por semente (L66–74), sem custo por nível.
+            1: {
+                shared: { pdr: null },
+                uncertain: ['custo por semente: 1 PDR para plantar e 1 PDR por semente ativada (L66–74); sem custo por nível; PDR nulo.'],
+            },
+            // 4º Manto de Cártamo: custo por variação (Corpo a Corpo e À Distância, L186–204).
+            4: {
+                shared: { pdr: null },
+                uncertain: ['custo por variação: 1 PDR ou 2 PDR (Corpo a Corpo e À Distância, L186–204); sem custo por nível; PDR nulo.'],
+            },
+        },
+    },
+    sol: {
+        // 13ª Forma "A Valsa Completa" é sequência de três turnos: não é uma Forma. Passos = primeira Forma de cada
+        // turno (tabela da ficha, L354–358); custo fixo 12 PDR e limite de uma vez por combate (L340–343).
+        combos: [
+            {
+                name: '13ª Forma - A Valsa Completa',
+                section: '13ª Forma - A Valsa Completa',
+                steps: [
+                    { order: 1, role: '1º turno: 1ª a 4ª Forma, CD 12, 4d8 + FDV Cortante' },
+                    { order: 5, role: '2º turno: 5ª a 8ª Forma, CD 14, 5d8 + FDV Cortante' },
+                    { order: 9, role: '3º turno: 9ª a 12ª Forma, CD 16, 6d8 + FDV Cortante' },
+                ],
+                fixedCost: 12,
+                costUnit: 'PDR',
+                limit: 'Uma utilização por combate.',
+                requires: 'Nível 4 de Respiração, FDV 6 ou superior e 6 Raios de Luz.',
+            },
+        ],
+    },
+    lobo: {
+        forms: {},
+        passives: {
+            // Seção 7 cita as Formas 1 a 8 em negrito, sem nível nem custo: vira texto, e cada uma fica como incerto.
+            '7. Interação com as Formas da Respiração do Lobo': {
+                kind: 'regra',
+                uncertain: [
+                    '1ª Forma - Força da Matilha (L204): citada na seção 7, sem seção própria, nível ou custo na ficha; não virou Item.',
+                    '2ª Forma - Rasgando com os Dentes (L208): citada na seção 7, sem seção própria, nível ou custo; não virou Item.',
+                    '3ª Forma - Faro de Sangue (L212): citada na seção 7, sem seção própria, nível ou custo; não virou Item.',
+                    '5ª Forma - Licantropia (L220): citada na seção 7, sem seção própria, nível ou custo; não virou Item.',
+                    '6ª Forma - Mordida Dupla (L224): citada na seção 7, sem seção própria, nível ou custo; não virou Item.',
+                    '7ª Forma - Três Presas (L228): citada na seção 7, sem seção própria, nível ou custo; não virou Item.',
+                    '8ª Forma - La Bête du Gévaudan (L232): citada na seção 7, sem seção própria, nível ou custo; não virou Item.',
+                ],
+            },
+        },
+    },
+};
+
+export const CURATION = Object.freeze({ ...CURATION_LOTE_UM, ...CURATION_LOTE_DOIS });
 
 export { all4, levels };

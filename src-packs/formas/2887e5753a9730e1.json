@@ -1,0 +1,245 @@
+{
+  "_id": "2887e5753a9730e1",
+  "_key": "!items!2887e5753a9730e1",
+  "name": "1º Estilo - Bater das Asas",
+  "type": "form",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "breathing": "corvo",
+    "catalogId": "corvo_04",
+    "itemKey": "corvo.1",
+    "groupKey": "",
+    "variantLabel": "",
+    "order": 1,
+    "name": "Bater das Asas",
+    "nameJp": "",
+    "sheet": "Respiração do Corvo.md:103",
+    "maneuver": {
+      "label": "Especial",
+      "mode": "one",
+      "keys": [
+        "especial"
+      ]
+    },
+    "requiredBreathingLevel": 1,
+    "levelsShared": false,
+    "note": "Ichi no Kata - Habataki Tipo de Manobra: Especial O praticante sincroniza sua respiração com o chamado do Kasugai, inspirando seus companheiros e ajudando-os a reagir às habilidades dos Onis. Duração: 2 rodadas, incluindo a da ativação.",
+    "levels": [
+      {
+        "level": 1,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração do Corvo.md",
+        "cost": {
+          "pdr": 2,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 1 - Escolha até 2 aliados em seu campo de visão. Eles recebem Motivado e +1 em testes de Defesa ou Resistência contra Kekkijutsus. 2 PDR."
+        ],
+        "note": "Nível 1 - Escolha até 2 aliados em seu campo de visão. Eles recebem Motivado e +1 em testes de Defesa ou Resistência contra Kekkijutsus. 2 PDR."
+      },
+      {
+        "level": 2,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração do Corvo.md",
+        "cost": {
+          "pdr": 3,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 2 - O bônus aumenta para +2, mantendo até 2 aliados. 3 PDR."
+        ],
+        "note": "Nível 2 - O bônus aumenta para +2, mantendo até 2 aliados. 3 PDR."
+      },
+      {
+        "level": 3,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração do Corvo.md",
+        "cost": {
+          "pdr": 3,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 3 - O efeito poderá beneficiar até 3 aliados, mantendo o bônus de +2. 3 PDR."
+        ],
+        "note": "Nível 3 - O efeito poderá beneficiar até 3 aliados, mantendo o bônus de +2. 3 PDR."
+      },
+      {
+        "level": 4,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração do Corvo.md",
+        "cost": {
+          "pdr": 4,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 4 - Mantém os efeitos anteriores. Cada aliado beneficiado também recebe +1 na primeira Defesa contra um ataque comum enquanto estiver Motivado. 4 PDR."
+        ],
+        "note": "Nível 4 - Mantém os efeitos anteriores. Cada aliado beneficiado também recebe +1 na primeira Defesa contra um ataque comum enquanto estiver Motivado. 4 PDR."
+      }
+    ],
+    "variants": [],
+    "effects": [
+      {
+        "name": "Status Especial - Motivado",
+        "note": "O personagem Motivado ignora as penalidades de deslocamento causadas por terreno difícil durante a duração da técnica. Também poderá considerar uma Respiração adicional da mesma linhagem da sua Respiração Original para satisfazer um requisito de Sinergia. Esse benefício de Sinergia poderá ser utilizado apenas uma vez por personagem durante a duração de Motivado. Motivado não concede técnicas, níveis de Respiração ou ações adicionais. Limite: Os bônus de Defesa e Resistência desta Forma não se acumulam com novas ativações."
+      }
+    ],
+    "uncertain": [],
+    "unresolved": [],
+    "source": "Respiração do Corvo.md"
+  },
+  "folder": "1608c7ad3238366b",
+  "sort": 0,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

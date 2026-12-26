@@ -1,0 +1,42 @@
+{
+  "_id": "58aecf04c96d916f",
+  "_key": "!items!58aecf04c96d916f",
+  "name": "Passiva Especial - Ceifador das Trevas",
+  "type": "breathing-passive",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "breathing": "sombras",
+    "order": 1,
+    "name": "Passiva Especial - Ceifador das Trevas",
+    "nameJp": "",
+    "sheet": "Respiração das Sombras.md:228",
+    "kind": "passiva",
+    "note": "Dāku Rīpā Requisito: Nível 3 de Personagem. Sempre que finalizar um inimigo utilizando a 7ª Forma, Buraco Negro, o praticante absorve parte de sua essência, fortalecendo permanentemente seu vínculo com as sombras. Limite Máximo de Almas Ceifadas = CAR atual + Nível de Respiração atual.",
+    "effects": [
+      {
+        "name": "Benefícios Permanentes",
+        "note": "1 Inimigo - Recebe +1 em Acerto com ataques e técnicas da Respiração das Sombras. 2 Inimigos - Recebe +1 de CAR permanentemente, respeitando o limite de características do personagem. 3 Inimigos - Recebe +2 de dano no primeiro ataque bem-sucedido de cada turno. 4 Inimigos - A 5ª Forma, Troca Mortal, passa a acrescentar CAR ao seu dano adicional, limitado a +2. Esse bônus substitui o benefício de dano da terceira recompensa quando utilizado. 5 Inimigos ou mais - O Buraco Negro recebe +1d4 de Dano de Concussão para cada Alma Ceifada acumulada, incluindo as quatro primeiras."
+      },
+      {
+        "name": "Limite de Acúmulo",
+        "note": "O número máximo de Almas Ceifadas e de dados adicionais concedidos ao Buraco Negro equivale à soma de CAR atual + Nível de Respiração atual. Esses dados são aplicados apenas ao alvo principal do Buraco Negro, sem aumentar o dano dos alvos secundários. Regras: Os benefícios são permanentes e cumulativos, exceto quando houver substituição expressa. Apenas uma eliminação por combate poderá conceder uma nova Alma Ceifada. Somente adversários relevantes, efetivamente enfrentados, poderão conceder almas. Criaturas invocadas exclusivamente para gerar benefícios não são consideradas. O bônus de dano das almas não ultrapassa o limite estabelecido pela soma de CAR e Nível de Respiração. Se CAR ou o Nível de Respiração aumentar, o limite também aumentará, permitindo acumular novas almas. Almas já acumuladas não são perdidas ao final do combate."
+      }
+    ],
+    "uncertain": [],
+    "resources": [],
+    "states": [],
+    "limits": {
+      "perTurn": null,
+      "perCombat": null,
+      "perRound": null,
+      "cooldown": null
+    },
+    "unresolved": [],
+    "source": "Respiração das Sombras.md"
+  },
+  "folder": "ef3ea93fa6890ce6",
+  "sort": 70,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

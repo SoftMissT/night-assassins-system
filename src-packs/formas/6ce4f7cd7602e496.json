@@ -1,0 +1,238 @@
+{
+  "_id": "6ce4f7cd7602e496",
+  "_key": "!items!6ce4f7cd7602e496",
+  "name": "5ª Forma - Estocada Venenosa",
+  "type": "form",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "breathing": "veneno",
+    "catalogId": "veneno_06",
+    "itemKey": "veneno.5",
+    "groupKey": "",
+    "variantLabel": "",
+    "order": 5,
+    "name": "Estocada Venenosa",
+    "nameJp": "",
+    "sheet": "Respiração do Veneno.md:240",
+    "maneuver": {
+      "label": "Completa",
+      "mode": "one",
+      "keys": [
+        "completa"
+      ]
+    },
+    "requiredBreathingLevel": 2,
+    "levelsShared": false,
+    "note": "Go no Kata - Poizunsurasuto Tipo de Manobra: Completa Desfere cinco estocadas, cada uma com rolagem normal de Acerto contra a Defesa. À distância, um único projétil físico se divide em cinco agulhas, com cinco rolagens de Acerto e consumo de uma munição. A divisão não permite alcance maior que o da arma nem ignora Cobertura Total. Cada acerto que causar dano aplica 1 Dose, até cinco por execução, sem duplicar as doses do mesmo golpe. Os dados substituem o dano normal da arma; não são acrescentados novamente a cada golpe. As regras de Efeito de Contato da especialização Usuário de Veneno permanecem válidas, inclusive o máximo de três instâncias no Rank S. O bônus de Presas Oportunistas só pode ocorrer uma vez durante a Forma.",
+    "levels": [
+      {
+        "level": 1,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "intencional",
+        "mechanic": null,
+        "cost": {
+          "pdr": null,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [],
+        "source": "Respiração do Veneno.md",
+        "note": "Nível 1 - Não é possível utilizar esta técnica."
+      },
+      {
+        "level": 2,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração do Veneno.md",
+        "cost": {
+          "pdr": 4,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 2 - Cada acerto causa 1d8 + DEX de Dano Perfurante. 4 PDR."
+        ],
+        "note": "Nível 2 - Cada acerto causa 1d8 + DEX de Dano Perfurante. 4 PDR."
+      },
+      {
+        "level": 3,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração do Veneno.md",
+        "cost": {
+          "pdr": 5,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 3 - Cada acerto causa 1d10 + DEX de Dano Perfurante. 5 PDR."
+        ],
+        "note": "Nível 3 - Cada acerto causa 1d10 + DEX de Dano Perfurante. 5 PDR."
+      },
+      {
+        "level": 4,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração do Veneno.md",
+        "cost": {
+          "pdr": 6,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 4 - Cada acerto causa 1d12 + DEX de Dano Perfurante. Caso pelo menos três golpes causem dano, o alvo testa VIT (C.D. 10 + CAR) ou fica Desorientado por 1 turno. 6 PDR."
+        ],
+        "note": "Nível 4 - Cada acerto causa 1d12 + DEX de Dano Perfurante. Caso pelo menos três golpes causem dano, o alvo testa VIT (C.D. 10 + CAR) ou fica Desorientado por 1 turno. 6 PDR."
+      }
+    ],
+    "variants": [],
+    "effects": [],
+    "uncertain": [],
+    "unresolved": [],
+    "source": "Respiração do Veneno.md"
+  },
+  "folder": "cd7175f098105ef6",
+  "sort": 40,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

@@ -1,0 +1,468 @@
+{
+  "_id": "b4b598421ccc5069",
+  "_key": "!items!b4b598421ccc5069",
+  "name": "6ª Forma - Abaixo de Zero",
+  "type": "form",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "breathing": "neve",
+    "catalogId": "neve_06",
+    "itemKey": "neve.6.1",
+    "groupKey": "neve.6",
+    "variantLabel": "",
+    "order": 6,
+    "name": "6ª Forma - Abaixo de Zero",
+    "nameJp": "Roku no Kata - Zero Ika",
+    "sheet": "Respiração da Neve.md:L206-L224",
+    "maneuver": {
+      "label": "Especial",
+      "mode": "one",
+      "keys": [
+        "especial"
+      ]
+    },
+    "requiredBreathingLevel": 1,
+    "levelsShared": false,
+    "note": "",
+    "levels": [
+      {
+        "level": 1,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "utilidade",
+        "cost": {
+          "pdr": 2,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [
+          {
+            "target": "self",
+            "stat": "acerto",
+            "value": 0,
+            "dice": "",
+            "attr": "FDV",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": 3,
+            "turnsAttr": "",
+            "stacking": "nao-acumula",
+            "condition": "rolagens de Acerto com a arma revestida (L210)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
+        "resource": [
+          {
+            "name": "Congelar",
+            "target": "inimigo",
+            "gain": 1,
+            "spend": 0,
+            "cap": null,
+            "when": "acerto",
+            "per": null,
+            "condition": "primeiro ataque bem-sucedido com a arma revestida em cada turno (L214)",
+            "mode": "",
+            "dice": "",
+            "attrs": [],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
+        "limits": {
+          "perTurn": 1,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [],
+        "source": "Respiração da Neve.md:L218; Respiração da Neve.md:L210; Respiração da Neve.md:L212; Respiração da Neve.md:L214; Respiração da Neve.md:L216",
+        "note": "Nível 1 - Adiciona FDV como bônus nas rolagens de Acerto realizadas com a arma revestida. 2 PDR."
+      },
+      {
+        "level": 2,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "utilidade",
+        "cost": {
+          "pdr": 3,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [
+          {
+            "dice": "",
+            "flat": 0,
+            "attrs": [
+              "FDV"
+            ],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "da-arma",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": null,
+        "apply": [],
+        "buff": [
+          {
+            "target": "self",
+            "stat": "acerto",
+            "value": 0,
+            "dice": "",
+            "attr": "FDV",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": 3,
+            "turnsAttr": "",
+            "stacking": "nao-acumula",
+            "condition": "rolagens de Acerto com a arma revestida (L210)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
+        "resource": [
+          {
+            "name": "Congelar",
+            "target": "inimigo",
+            "gain": 1,
+            "spend": 0,
+            "cap": null,
+            "when": "acerto",
+            "per": null,
+            "condition": "primeiro ataque bem-sucedido com a arma revestida em cada turno (L214)",
+            "mode": "",
+            "dice": "",
+            "attrs": [],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
+        "limits": {
+          "perTurn": 1,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [],
+        "source": "Respiração da Neve.md:L220; Respiração da Neve.md:L210; Respiração da Neve.md:L212; Respiração da Neve.md:L214; Respiração da Neve.md:L216",
+        "note": "Nível 2 - Efeitos anteriores + Adiciona FDV ao dano causado por cada ataque com a arma revestida. 3 PDR."
+      },
+      {
+        "level": 3,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "utilidade",
+        "cost": {
+          "pdr": 3,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [
+          {
+            "dice": "",
+            "flat": 0,
+            "attrs": [
+              "FDV"
+            ],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "da-arma",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": null,
+        "apply": [],
+        "buff": [
+          {
+            "target": "self",
+            "stat": "acerto",
+            "value": 0,
+            "dice": "",
+            "attr": "FDV",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": 3,
+            "turnsAttr": "",
+            "stacking": "nao-acumula",
+            "condition": "rolagens de Acerto com a arma revestida (L210)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
+        "resource": [
+          {
+            "name": "Congelar",
+            "target": "inimigo",
+            "gain": 1,
+            "spend": 0,
+            "cap": null,
+            "when": "acerto",
+            "per": null,
+            "condition": "primeiro ataque bem-sucedido com a arma revestida em cada turno (L214)",
+            "mode": "",
+            "dice": "",
+            "attrs": [],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
+        "limits": {
+          "perTurn": 1,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [
+          "2 PDV",
+          "1 PDR"
+        ],
+        "unresolved": [
+          "L222: recupera 2 PDV ou 1 PDR à escolha, uma vez por turno e até duas vezes na ativação: sem campo de escolha nem de limite por ativação; não tipado como recurso."
+        ],
+        "source": "Respiração da Neve.md:L222; Respiração da Neve.md:L210; Respiração da Neve.md:L212; Respiração da Neve.md:L214; Respiração da Neve.md:L216",
+        "note": "Nível 3 - Efeitos anteriores + Ao aplicar Congelar com sucesso, o usuário pode recuperar 2 PDV ou 1 PDR, à sua escolha. Essa recuperação pode acontecer uma vez por turno, até duas vezes durante a mesma ativação. Desbloqueia a intensificação extrema. 3 PDR."
+      },
+      {
+        "level": 4,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "utilidade",
+        "cost": {
+          "pdr": 4,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [
+          {
+            "dice": "",
+            "flat": 0,
+            "attrs": [
+              "FDV"
+            ],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "da-arma",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          },
+          {
+            "dice": "6d4",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Concussão",
+            "scope": "alvo",
+            "when": "entrada-no-patamar",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": {
+              "quem": "alvo",
+              "resource": "congelar",
+              "status": "",
+              "min": 5,
+              "max": null
+            },
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": null,
+        "apply": [],
+        "buff": [
+          {
+            "target": "self",
+            "stat": "acerto",
+            "value": 0,
+            "dice": "",
+            "attr": "FDV",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": 3,
+            "turnsAttr": "",
+            "stacking": "nao-acumula",
+            "condition": "rolagens de Acerto com a arma revestida (L210)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
+        "resource": [
+          {
+            "name": "Congelar",
+            "target": "inimigo",
+            "gain": 1,
+            "spend": 0,
+            "cap": null,
+            "when": "acerto",
+            "per": null,
+            "condition": "primeiro ataque bem-sucedido com a arma revestida em cada turno (L214)",
+            "mode": "",
+            "dice": "",
+            "attrs": [],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
+        "limits": {
+          "perTurn": 1,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [
+          "2 PDV",
+          "1 PDR"
+        ],
+        "unresolved": [
+          "L222: recupera 2 PDV ou 1 PDR à escolha, uma vez por turno e até duas vezes na ativação: sem campo de escolha nem de limite por ativação; não tipado como recurso.",
+          "L224: a explosão de gelo acontece no momento em que o inimigo chega a 5 Congelar, uma vez por ativação e não desfaz a Prisão Glacial: o contrato não tem limite de dano por ativação."
+        ],
+        "source": "Respiração da Neve.md:L224; Respiração da Neve.md:L210; Respiração da Neve.md:L212; Respiração da Neve.md:L214; Respiração da Neve.md:L216",
+        "note": "Nível 4 - Efeitos anteriores + Quando um inimigo alcançar 5 Congelar enquanto essa Forma estiver ativa, uma explosão de gelo causa automaticamente 6d4 de dano de Concussão. A explosão pode acontecer uma vez por ativação e não desfaz a Prisão Glacial. 4 PDR."
+      }
+    ],
+    "variants": [],
+    "effects": [],
+    "uncertain": [
+      "L216: bônus de mesma origem não são cumulativos consigo mesmos; tipado como não acumula no próprio buff."
+    ],
+    "unresolved": [],
+    "source": "Respiração da Neve.md"
+  },
+  "folder": "d51ddbce958499b7",
+  "sort": 60,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

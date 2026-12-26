@@ -1,0 +1,245 @@
+{
+  "_id": "5456d68fd61676bf",
+  "_key": "!items!5456d68fd61676bf",
+  "name": "8ª Forma - Cristalização Absoluta",
+  "type": "form",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "breathing": "cristal",
+    "catalogId": "",
+    "itemKey": "cristal.8",
+    "groupKey": "",
+    "variantLabel": "",
+    "order": 8,
+    "name": "Cristalização Absoluta",
+    "nameJp": "",
+    "sheet": "Respiração do Cristal.md:357",
+    "maneuver": {
+      "label": "Completa",
+      "mode": "one",
+      "keys": [
+        "completa"
+      ]
+    },
+    "requiredBreathingLevel": 3,
+    "levelsShared": false,
+    "note": "Hachi no Kata - Zettai Kesshō Tipo de Manobra: Completa O praticante concentra toda a pressão e a velocidade de sua respiração em um único instante. Uma estrutura cristalina translúcida envolve seu corpo e sua Nichirin antes de se fragmentar em direção ao adversário, produzindo um golpe de grande poder destrutivo. O ataque é realizado contra um único inimigo, exigindo uma rolagem normal de Acerto contra sua Defesa.",
+    "levels": [
+      {
+        "level": 1,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "intencional",
+        "mechanic": null,
+        "cost": {
+          "pdr": null,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [],
+        "source": "Respiração do Cristal.md",
+        "note": "Nível 1 - Não é possível utilizar."
+      },
+      {
+        "level": 2,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "intencional",
+        "mechanic": null,
+        "cost": {
+          "pdr": null,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [],
+        "source": "Respiração do Cristal.md",
+        "note": "Nível 2 - Não é possível utilizar."
+      },
+      {
+        "level": 3,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração do Cristal.md",
+        "cost": {
+          "pdr": 9,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 3 - Realiza um ataque que causa 4d10 de Dano Cortante + 1d8 de Dano de Fogo + 1d6 de Dano Perfurante. O golpe ignora até 3 pontos de Redução de Dano Física. 9 PDR."
+        ],
+        "note": "Nível 3 - Realiza um ataque que causa 4d10 de Dano Cortante + 1d8 de Dano de Fogo + 1d6 de Dano Perfurante. O golpe ignora até 3 pontos de Redução de Dano Física. 9 PDR."
+      },
+      {
+        "level": 4,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração do Cristal.md",
+        "cost": {
+          "pdr": 10,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 4 - O dano aumenta para 5d10 Cortante + 2d8 de Fogo + 1d8 Perfurante. O golpe ignora até 4 pontos de Redução de Dano Física. 10 PDR."
+        ],
+        "note": "Nível 4 - O dano aumenta para 5d10 Cortante + 2d8 de Fogo + 1d8 Perfurante. O golpe ignora até 4 pontos de Redução de Dano Física. 10 PDR."
+      }
+    ],
+    "variants": [],
+    "effects": [
+      {
+        "name": "Fragmentação Interna",
+        "note": "Se o ataque acertar, o inimigo realiza VIT contra CD 10 + FDV do praticante. Nível 3 - Falha: recebe Sangramento de 1d4 por 1 turno. Nível 4 - Falha: recebe Sangramento de 1d4 por 2 turnos."
+      },
+      {
+        "name": "Restrições",
+        "note": "Somente uma utilização por combate. O ataque não ignora Resistências espirituais ou imunidades. A redução ignorada é aplicada uma única vez ao ataque, não separadamente para cada tipo de dano. O Dano de Fogo continua sujeito às proteções específicas contra esse tipo de dano. O Sangramento não acumula dados com outros Sangramentos da Respiração do Cristal. O praticante não recebe Invisibilidade ou imunidade durante a execução. A técnica não aplica Dano de Ferida. Após a execução, o praticante sofre −1 em Esquiva e Bloqueio até o início de seu próximo turno, devido ao esforço necessário para concentrar e liberar a cristalização."
+      }
+    ],
+    "uncertain": [],
+    "unresolved": [],
+    "source": "Respiração do Cristal.md"
+  },
+  "folder": "1a24346554931729",
+  "sort": 70,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

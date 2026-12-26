@@ -1,0 +1,240 @@
+{
+  "_id": "0ccc9428ad77ecfe",
+  "_key": "!items!0ccc9428ad77ecfe",
+  "name": "10º Estilo - O Dragão da Mudança",
+  "type": "form",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "breathing": "agua",
+    "catalogId": "agua_10",
+    "itemKey": "agua.10",
+    "groupKey": "",
+    "variantLabel": "",
+    "order": 10,
+    "name": "O Dragão da Mudança",
+    "nameJp": "",
+    "sheet": "Respiração da Água.md:222",
+    "maneuver": {
+      "label": "Completa na ativação / Ataque + Movimento na manutenção",
+      "mode": "or",
+      "keys": [
+        "completa",
+        "ataque",
+        "movimento"
+      ]
+    },
+    "requiredBreathingLevel": 2,
+    "levelsShared": false,
+    "note": "Jū no Kata - Seisei Ruten Tipo de Manobra: Completa na ativação / Ataque + Movimento na manutenção O praticante executa cortes circulares contínuos, utilizando o impulso de cada rotação para aumentar a velocidade e a força de seus ataques. Conforme a sequência se intensifica, os movimentos assumem a forma de um dragão de água. A técnica aumenta seu dano até a quinta execução, podendo continuar ativa enquanto o praticante conseguir manter sua concentração. Manutenção: A primeira execução utiliza uma Ação Completa. A partir do segundo turno, o praticante deverá gastar sua Ação de Movimento e realizar um teste de FDV para manter a técnica. A CD começa em 12 no segundo turno e aumenta em +2 a cada turno seguinte: CD 14 no terceiro, CD 16 no quarto, CD 18 no quinto, e assim sucessivamente. Em caso de sucesso, poderá utilizar sua Ação de Ataque e pagar 1 PDR para executar novamente o Dragão. A Ação de Movimento empregada na manutenção permite um reposicionamento de até 1,5 metro. Em caso de falha, o Dragão será encerrado. A Ação de Movimento será consumida, mas a Ação de Ataque permanecerá disponível. Desgaste Progressivo: 1ª Execução - Recebe 1 Ponto de Exaustão, aplicado uma única vez por ativação. 4ª Execução - Recebe Ofegante: -1 no Acerto e nos testes de FDV para manter o Dragão. Desaparece ao final do turno seguinte ao encerramento da técnica. 6ª Execução - Recebe Fadiga Corporal, impedindo Acertos Críticos e manobras que exijam Disparada. 8ª Execução - Recebe Fadiga Espiritual, aumentando em +1 PDR o custo das técnicas de Respiração e aplicando -2 nos testes de FDV As condições são cumulativas. Fadiga Corporal e Fadiga Espiritual seguem as regras normais de recuperação do sistema. Interrupção: O Dragão será encerrado se o praticante falhar na manutenção, deixar de executar a técnica, perder sua Ação de Movimento ou ficar incapacitado. Caso receba dano enquanto o Dragão estiver ativo, deverá realizar um teste adicional de FDV contra CD 12, aumentando a dificuldade em +1 para cada 10 pontos de dano recebidos, até o máximo de CD 18. Esse teste poderá ocorrer apenas uma vez por rodada. Falhar no teste encerra a técnica. Errar um ataque, entretanto, não interrompe automaticamente a sequência. Combinação com o 9º Estilo: Enquanto os efeitos de Respingos de Água estiverem ativos, cada execução do Dragão recebe +1d8 de dano adicional. Essa combinação poderá ser realizada um número de vezes igual ao Nível de Respiração do praticante por combate.",
+    "levels": [
+      {
+        "level": 1,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "intencional",
+        "mechanic": null,
+        "cost": {
+          "pdr": null,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [],
+        "source": "Respiração da Água.md",
+        "note": "Nível 1 - Não é possível utilizar esta técnica."
+      },
+      {
+        "level": 2,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração da Água.md",
+        "cost": {
+          "pdr": 3,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 2 - O primeiro ataque causa 2d8 + INT de dano. Cada execução consecutiva acrescenta +1d8, até o máximo de 6d8 + INT. 3 PDR para ativar."
+        ],
+        "note": "Nível 2 - O primeiro ataque causa 2d8 + INT de dano. Cada execução consecutiva acrescenta +1d8, até o máximo de 6d8 + INT. 3 PDR para ativar."
+      },
+      {
+        "level": 3,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração da Água.md",
+        "cost": {
+          "pdr": 4,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 3 - O primeiro ataque causa 3d8 + INT de dano. Cada execução consecutiva acrescenta +2d8, até o máximo de 11d8 + INT. 4 PDR para ativar."
+        ],
+        "note": "Nível 3 - O primeiro ataque causa 3d8 + INT de dano. Cada execução consecutiva acrescenta +2d8, até o máximo de 11d8 + INT. 4 PDR para ativar."
+      },
+      {
+        "level": 4,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração da Água.md",
+        "cost": {
+          "pdr": 5,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 4 - O primeiro ataque causa 4d8 + INT de dano. Cada execução consecutiva acrescenta +3d8, até o máximo de 16d8 + INT. 5 PDR para ativar."
+        ],
+        "note": "Nível 4 - O primeiro ataque causa 4d8 + INT de dano. Cada execução consecutiva acrescenta +3d8, até o máximo de 16d8 + INT. 5 PDR para ativar."
+      }
+    ],
+    "variants": [],
+    "effects": [],
+    "uncertain": [],
+    "unresolved": [],
+    "source": "Respiração da Água.md"
+  },
+  "folder": "5f7e27fff93f7237",
+  "sort": 90,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

@@ -1,0 +1,242 @@
+{
+  "_id": "837a63bf66d8167a",
+  "_key": "!items!837a63bf66d8167a",
+  "name": "4º Estilo - Cortes Ressonantes Incessantes",
+  "type": "form",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "breathing": "som",
+    "catalogId": "som_04",
+    "itemKey": "som.4",
+    "groupKey": "",
+    "variantLabel": "",
+    "order": 4,
+    "name": "Cortes Ressonantes Incessantes",
+    "nameJp": "",
+    "sheet": "Respiração do Som.md:199",
+    "maneuver": {
+      "label": "Reação",
+      "mode": "one",
+      "keys": [
+        "reação"
+      ]
+    },
+    "requiredBreathingLevel": 1,
+    "levelsShared": false,
+    "note": "Shi no Kata - Kyōzan Muken Tipo de Manobra: Reação O praticante gira suas Nichirin para interceptar um ataque e detonar bombinhas explosivas contra o agressor. Se Bloquear com sucesso, realiza um contra-ataque explosivo contra o agressor a até 3m. A Concussão exige uma rolagem de Acerto. O Dano Sonoro exige resistência de VIT contra CD 10 + DEX + FDV, causando metade em caso de sucesso. Uma execução permite somente uma detonação. Não concede Reações adicionais.",
+    "levels": [
+      {
+        "level": 1,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração do Som.md",
+        "cost": {
+          "pdr": 3,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 1: +2 Bloqueio; 1d4 Concussão + 1d4 Sonoro. 3 PDR."
+        ],
+        "note": "Nível 1: +2 Bloqueio; 1d4 Concussão + 1d4 Sonoro. 3 PDR."
+      },
+      {
+        "level": 2,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração do Som.md",
+        "cost": {
+          "pdr": 4,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 2: +3 Bloqueio; 1d6 Concussão + 1d4 Sonoro. 4 PDR."
+        ],
+        "note": "Nível 2: +3 Bloqueio; 1d6 Concussão + 1d4 Sonoro. 4 PDR."
+      },
+      {
+        "level": 3,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração do Som.md",
+        "cost": {
+          "pdr": 5,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 3: +4 Bloqueio; 1d8 Concussão + 1d6 Sonoro. 5 PDR. Nível 3: Pode utilizar o Bloqueio para proteger um aliado a até 1,5m."
+        ],
+        "note": "Nível 3: +4 Bloqueio; 1d8 Concussão + 1d6 Sonoro. 5 PDR. Nível 3: Pode utilizar o Bloqueio para proteger um aliado a até 1,5m."
+      },
+      {
+        "level": 4,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração do Som.md",
+        "cost": {
+          "pdr": 6,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 4: +5 Bloqueio; 2d6 Concussão + 1d6 Sonoro. 6 PDR. Nível 4: Se o inimigo falhar na resistência sonora, recebe Desorientado por 1 turno."
+        ],
+        "note": "Nível 4: +5 Bloqueio; 2d6 Concussão + 1d6 Sonoro. 6 PDR. Nível 4: Se o inimigo falhar na resistência sonora, recebe Desorientado por 1 turno."
+      }
+    ],
+    "variants": [],
+    "effects": [],
+    "uncertain": [
+      "dois conjuntos de níveis na mesma Forma (modos): textos juntos em cada nível; PDR do primeiro conjunto"
+    ],
+    "unresolved": [],
+    "source": "Respiração do Som.md"
+  },
+  "folder": "30e9357d6e8fa3ab",
+  "sort": 30,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

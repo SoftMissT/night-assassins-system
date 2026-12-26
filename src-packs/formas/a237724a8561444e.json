@@ -1,0 +1,41 @@
+{
+  "_id": "a237724a8561444e",
+  "_key": "!items!a237724a8561444e",
+  "name": "Passiva Especial - God Speed",
+  "type": "breathing-passive",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "breathing": "trovao",
+    "order": 1,
+    "name": "Passiva Especial - God Speed",
+    "nameJp": "Shinsoku",
+    "sheet": "Respiração do Trovão.md:Respiração do Trovão.md:L38-L46",
+    "kind": "passiva",
+    "note": "",
+    "effects": [],
+    "uncertain": [],
+    "unresolved": [
+      "L42: deslocamento de até o dobro do Deslocamento normal em técnica ofensiva contra inimigo que veja ou ouça: o multiplicador não tem campo (buff de Deslocamento exige valor fixo).",
+      "L44 e L46: não concede Ações de Movimento adicionais; o deslocamento distribuído entre golpes não é multiplicado: regra de limite sem campo próprio."
+    ],
+    "source": "Respiração do Trovão.md:L40;L42;L44;L46",
+    "resources": [],
+    "states": [
+      {
+        "name": "God Speed",
+        "effects": []
+      }
+    ],
+    "limits": {
+      "perTurn": null,
+      "perCombat": null,
+      "perRound": null,
+      "cooldown": null
+    }
+  },
+  "folder": "88938084b7027587",
+  "sort": 110,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

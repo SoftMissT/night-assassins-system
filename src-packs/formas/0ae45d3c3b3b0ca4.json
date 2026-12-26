@@ -1,0 +1,468 @@
+{
+  "_id": "0ae45d3c3b3b0ca4",
+  "_key": "!items!0ae45d3c3b3b0ca4",
+  "name": "3ª Forma - Árvore da Tempestade Serena - 2º Uso - Contra-ataque Selvagem",
+  "type": "form",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "breathing": "vento",
+    "catalogId": "",
+    "itemKey": "vento.3.2",
+    "groupKey": "vento.3",
+    "variantLabel": "2º Uso - Contra-ataque Selvagem",
+    "order": 3,
+    "name": "3ª Forma - Árvore da Tempestade Serena - 2º Uso - Contra-ataque Selvagem",
+    "nameJp": "San no Kata - Seiran Fūju",
+    "sheet": "Respiração do Vento.md:L224-L238;L260-L282;L588-L592",
+    "maneuver": {
+      "label": "Reação",
+      "mode": "one",
+      "keys": [
+        "reação"
+      ]
+    },
+    "requiredBreathingLevel": 1,
+    "levelsShared": false,
+    "note": "",
+    "levels": [
+      {
+        "level": 1,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "reacao-contra-ataque",
+        "cost": {
+          "pdr": 2,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "acerto",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [
+          {
+            "dice": "2d8",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Cortante",
+            "scope": "contra-ataque",
+            "when": "sempre",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": null,
+        "apply": [
+          {
+            "status": "sangramento",
+            "dice": "1d4",
+            "flat": 0,
+            "amountAttrs": [],
+            "perTurn": true,
+            "duration": {
+              "turns": 2,
+              "until": ""
+            },
+            "stacking": "soma-por-forma",
+            "condition": "acerto",
+            "once": false,
+            "test": null,
+            "recover": ""
+          }
+        ],
+        "buff": [],
+        "resource": [
+          {
+            "name": "PDV",
+            "target": "aliados-compativeis",
+            "gain": 1,
+            "spend": 0,
+            "cap": null,
+            "when": "acerto-critico",
+            "per": 1,
+            "condition": "por aliado com Respiração compatível (Insetos, Névoa, Grama e Areia); não consome Dano Suportado (L274-L282)",
+            "mode": "",
+            "dice": "",
+            "attrs": [],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [
+          {
+            "kind": "ataque-recebido",
+            "value": "contra-ataque sem Bloqueio prévio; resolvido mesmo sem impedir o ataque"
+          }
+        ],
+        "choice": [],
+        "unresolved": [
+          "L272: Sangramento causado por Forma de outra Respiração pode intensificar a condição; a regra geral de Sangramento não está nesta ficha (L548-L552 cobre só Formas do Vento)."
+        ],
+        "source": "Respiração do Vento.md:L224; Respiração do Vento.md:L230; Respiração do Vento.md:L232; Respiração do Vento.md:L234; Respiração do Vento.md:L264; Respiração do Vento.md:L272; Respiração do Vento.md:L274; Respiração do Vento.md:L276; Respiração do Vento.md:L278",
+        "note": "2º Uso - Contra-ataque Selvagem"
+      },
+      {
+        "level": 2,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "reacao-contra-ataque",
+        "cost": {
+          "pdr": 2,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "acerto",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [
+          {
+            "dice": "2d8",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Cortante",
+            "scope": "contra-ataque",
+            "when": "sempre",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": null,
+        "apply": [
+          {
+            "status": "sangramento",
+            "dice": "1d6",
+            "flat": 0,
+            "amountAttrs": [],
+            "perTurn": true,
+            "duration": {
+              "turns": 2,
+              "until": ""
+            },
+            "stacking": "soma-por-forma",
+            "condition": "acerto",
+            "once": false,
+            "test": null,
+            "recover": ""
+          }
+        ],
+        "buff": [],
+        "resource": [
+          {
+            "name": "PDV",
+            "target": "aliados-compativeis",
+            "gain": 1,
+            "spend": 0,
+            "cap": null,
+            "when": "acerto-critico",
+            "per": 1,
+            "condition": "por aliado com Respiração compatível (Insetos, Névoa, Grama e Areia); não consome Dano Suportado (L274-L282)",
+            "mode": "",
+            "dice": "",
+            "attrs": [],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [
+          {
+            "kind": "ataque-recebido",
+            "value": "contra-ataque sem Bloqueio prévio; resolvido mesmo sem impedir o ataque"
+          }
+        ],
+        "choice": [],
+        "unresolved": [
+          "L272: Sangramento causado por Forma de outra Respiração pode intensificar a condição; a regra geral de Sangramento não está nesta ficha (L548-L552 cobre só Formas do Vento)."
+        ],
+        "source": "Respiração do Vento.md:L224; Respiração do Vento.md:L230; Respiração do Vento.md:L232; Respiração do Vento.md:L234; Respiração do Vento.md:L266; Respiração do Vento.md:L272; Respiração do Vento.md:L274; Respiração do Vento.md:L276; Respiração do Vento.md:L278",
+        "note": "2º Uso - Contra-ataque Selvagem"
+      },
+      {
+        "level": 3,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "reacao-contra-ataque",
+        "cost": {
+          "pdr": 2,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "acerto",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [
+          {
+            "dice": "2d12",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Cortante",
+            "scope": "contra-ataque",
+            "when": "sempre",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": null,
+        "apply": [
+          {
+            "status": "sangramento",
+            "dice": "2d6",
+            "flat": 0,
+            "amountAttrs": [],
+            "perTurn": true,
+            "duration": {
+              "turns": 2,
+              "until": ""
+            },
+            "stacking": "soma-por-forma",
+            "condition": "acerto",
+            "once": false,
+            "test": null,
+            "recover": ""
+          }
+        ],
+        "buff": [],
+        "resource": [
+          {
+            "name": "PDV",
+            "target": "aliados-compativeis",
+            "gain": 1,
+            "spend": 0,
+            "cap": null,
+            "when": "acerto-critico",
+            "per": 1,
+            "condition": "por aliado com Respiração compatível (Insetos, Névoa, Grama e Areia); não consome Dano Suportado (L274-L282)",
+            "mode": "",
+            "dice": "",
+            "attrs": [],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [
+          {
+            "kind": "ataque-recebido",
+            "value": "contra-ataque sem Bloqueio prévio; resolvido mesmo sem impedir o ataque"
+          }
+        ],
+        "choice": [],
+        "unresolved": [
+          "L272: Sangramento causado por Forma de outra Respiração pode intensificar a condição; a regra geral de Sangramento não está nesta ficha (L548-L552 cobre só Formas do Vento)."
+        ],
+        "source": "Respiração do Vento.md:L224; Respiração do Vento.md:L230; Respiração do Vento.md:L232; Respiração do Vento.md:L236; Respiração do Vento.md:L268; Respiração do Vento.md:L272; Respiração do Vento.md:L274; Respiração do Vento.md:L276; Respiração do Vento.md:L278",
+        "note": "2º Uso - Contra-ataque Selvagem"
+      },
+      {
+        "level": 4,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "reacao-contra-ataque",
+        "cost": {
+          "pdr": 2,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "acerto",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [
+          {
+            "dice": "2d12",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Cortante",
+            "scope": "contra-ataque",
+            "when": "sempre",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": null,
+        "apply": [
+          {
+            "status": "sangramento",
+            "dice": "3d6",
+            "flat": 0,
+            "amountAttrs": [],
+            "perTurn": true,
+            "duration": {
+              "turns": 2,
+              "until": ""
+            },
+            "stacking": "soma-por-forma",
+            "condition": "acerto",
+            "once": false,
+            "test": null,
+            "recover": ""
+          }
+        ],
+        "buff": [],
+        "resource": [
+          {
+            "name": "PDV",
+            "target": "aliados-compativeis",
+            "gain": 1,
+            "spend": 0,
+            "cap": null,
+            "when": "acerto-critico",
+            "per": 1,
+            "condition": "por aliado com Respiração compatível (Insetos, Névoa, Grama e Areia); não consome Dano Suportado (L274-L282)",
+            "mode": "",
+            "dice": "",
+            "attrs": [],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [
+          {
+            "kind": "ataque-recebido",
+            "value": "contra-ataque sem Bloqueio prévio; resolvido mesmo sem impedir o ataque"
+          }
+        ],
+        "choice": [],
+        "unresolved": [
+          "L272: Sangramento causado por Forma de outra Respiração pode intensificar a condição; a regra geral de Sangramento não está nesta ficha (L548-L552 cobre só Formas do Vento)."
+        ],
+        "source": "Respiração do Vento.md:L224; Respiração do Vento.md:L230; Respiração do Vento.md:L232; Respiração do Vento.md:L236; Respiração do Vento.md:L270; Respiração do Vento.md:L272; Respiração do Vento.md:L274; Respiração do Vento.md:L276; Respiração do Vento.md:L278",
+        "note": "2º Uso - Contra-ataque Selvagem"
+      }
+    ],
+    "variants": [],
+    "effects": [],
+    "uncertain": [],
+    "unresolved": [],
+    "source": "Respiração do Vento.md"
+  },
+  "folder": "ca8acdbe6e9ac05c",
+  "sort": 40,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

@@ -382,6 +382,34 @@ export function withNoteDraft(notes, draft) {
     return notes.map((note) => (note?.id === draft.id ? { ...note, title: text(draft.title), text: text(draft.text) } : note));
 }
 
+/**
+ * Ascensão Nefilim: texto de referência com trava do Mestre. O catálogo vem de module/catalogs/ascensao-nefilim.json
+ * no formato { id, title, html } (html já renderizado). Aqui só se valida o formato e se decide quem vê.
+ */
+export const NEFILIM_ID = '__nefilim__';
+
+/** Catálogo válido ({ id, title, html } em texto não vazio) ou null. */
+export function normalizeNefilim(raw) {
+    if (!raw || typeof raw !== 'object') return null;
+    const id = clip(raw.id, 120);
+    const title = clip(raw.title, 200);
+    const html = typeof raw.html === 'string' ? raw.html.trim() : '';
+    return id && title && html ? { id, title, html } : null;
+}
+
+/**
+ * Entrada da Ascensão Nefilim na aba Lore. Trancada: o jogador não recebe nada (nem o título); o Mestre recebe
+ * a entrada marcada como trancada. Sem catálogo válido: ninguém recebe.
+ */
+export function nefilimEntry(catalog, released, isGM) {
+    const data = normalizeNefilim(catalog);
+    if (!data || (!isGM && released !== true)) return null;
+    return {
+        id: NEFILIM_ID, title: data.title, subtitle: 'Referência do sistema', html: data.html, text: '', image: '',
+        paragraphs: [], reference: true, locked: released !== true, visible: released === true
+    };
+}
+
 /** Fechamento: formulário e leitura do que foi preenchido. Ids e rótulos são escapados. */
 const FORM_KILLS = Object.keys(KILL_LEVELS);
 const FORM_PENALTIES = Object.keys(PENALTY_LEVELS);
@@ -605,7 +633,7 @@ function missionView(m, isGM) {
  * Template context from raw stored data. Everything selectable comes from the already filtered lists,
  * so a remembered id can never surface a hidden record.
  */
-export function buildContext(data = {}, state = {}, { isGM = false, userName = '', honor = null, version = '' } = {}) {
+export function buildContext(data = {}, state = {}, { isGM = false, userName = '', honor = null, version = '', nefilim = null } = {}) {
     const activeTab = TABS.some((tab) => tab.id === state.tab) ? state.tab : TABS[0].id;
     const selected = state.selected ?? {};
     const all = (kind, field) => withParagraphs(visibleTo(isGM, normalizeList(kind, data[kind])), field);
@@ -645,7 +673,7 @@ export function buildContext(data = {}, state = {}, { isGM = false, userName = '
         },
         map: { image: text(data.mapImage), pins, filter, selectedPin: byId(pins, selected.map) ?? null },
         chronicle: pane(all('chronicle', 'text'), selected.chronicle),
-        lore: pane(all('lore', 'text'), selected.lore),
+        lore: pane([nefilimEntry(nefilim?.catalog, nefilim?.released, isGM), ...all('lore', 'text')].filter(Boolean), selected.lore),
         bestiary: bestiaryPane,
         notes: pane(notes, selected.notes),
         system: {

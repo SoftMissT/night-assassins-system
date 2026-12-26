@@ -1,0 +1,90 @@
+{
+  "_id": "176ebce0407a71ea",
+  "_key": "!items!176ebce0407a71ea",
+  "name": "Passiva Especial - Cor dos Raios",
+  "type": "breathing-passive",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "breathing": "trovao",
+    "order": 4,
+    "name": "Passiva Especial - Cor dos Raios",
+    "nameJp": "",
+    "sheet": "Respiração do Trovão.md:Respiração do Trovão.md:L436-L450",
+    "kind": "passiva",
+    "note": "",
+    "effects": [],
+    "uncertain": [],
+    "unresolved": [
+      "L440-L442: apenas uma cor por praticante, autorizada pelo Mestre: a escolha única não tem campo; os estados listam as quatro opções.",
+      "L448: Vermelho, +1 ponto de Energia no primeiro acerto bem-sucedido: ganho de Energia de estado não tipado.",
+      "L450: Azul, +1 nas CDs de resistência das técnicas do Trovão: não há campo de bônus de CD."
+    ],
+    "source": "Respiração do Trovão.md:L438;L440;L442;L444;L446;L448;L450",
+    "resources": [],
+    "states": [
+      {
+        "name": "Branco e Rosa",
+        "effects": [
+          {
+            "target": "self",
+            "stat": "acerto",
+            "value": 1,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "ataque",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "em ataques e técnicas ofensivas (L444)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ]
+      },
+      {
+        "name": "Dourado e Preto",
+        "effects": [
+          {
+            "target": "self",
+            "stat": "dano-final",
+            "value": 1,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "ataque",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "como efeito de contato (L446)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ]
+      },
+      {
+        "name": "Vermelho",
+        "effects": []
+      },
+      {
+        "name": "Azul",
+        "effects": []
+      }
+    ],
+    "limits": {
+      "perTurn": null,
+      "perCombat": null,
+      "perRound": null,
+      "cooldown": null
+    }
+  },
+  "folder": "88938084b7027587",
+  "sort": 140,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

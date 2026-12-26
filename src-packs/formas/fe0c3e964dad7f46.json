@@ -1,0 +1,243 @@
+{
+  "_id": "fe0c3e964dad7f46",
+  "_key": "!items!fe0c3e964dad7f46",
+  "name": "7ª Forma - Presas do Sofrimento",
+  "type": "form",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "breathing": "veneno",
+    "catalogId": "veneno_08",
+    "itemKey": "veneno.7",
+    "groupKey": "",
+    "variantLabel": "",
+    "order": 7,
+    "name": "Presas do Sofrimento",
+    "nameJp": "",
+    "sheet": "Respiração do Veneno.md:270",
+    "maneuver": {
+      "label": "Completa",
+      "mode": "one",
+      "keys": [
+        "completa"
+      ]
+    },
+    "requiredBreathingLevel": 2,
+    "levelsShared": false,
+    "note": "Shichi no Kata - Kurushimi no Kiba Tipo de Manobra: Completa Requisito: ter acertado um ataque direto ou técnica ofensiva no inimigo no turno anterior. O praticante dispara ou corta com duas presas de veneno concentrado. O alvo realiza Esquiva (C.D. 13 + DEX do usuário). Em falha, recebe dano direto, 3 Doses no total, e Infecção Profunda por três turnos. Em sucesso, evita todos os efeitos da Forma. Se o alvo possuía 6 ou mais Doses antes da execução, recebe +1d10 de Dano Perfurante por cada 2 Doses que possuía, até o máximo de +6d10 no Nível 4. Esses dados são parte do dano direto da Forma, sem consumir as Doses. A Infecção Profunda substitui a Infecção comum da 4ª Forma deste mesmo praticante e não cria uma segunda Infecção. Pode coexistir com a Toxina da Respiração.",
+    "levels": [
+      {
+        "level": 1,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "intencional",
+        "mechanic": null,
+        "cost": {
+          "pdr": null,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [],
+        "source": "Respiração do Veneno.md",
+        "note": "Nível 1 - Não é possível utilizar esta técnica."
+      },
+      {
+        "level": 2,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração do Veneno.md",
+        "cost": {
+          "pdr": 6,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 2 - Causa 6d10 + CAR de Dano Perfurante. A Infecção Profunda causa 3d8 + CAR de Envenenamento por turno. 6 PDR."
+        ],
+        "note": "Nível 2 - Causa 6d10 + CAR de Dano Perfurante. A Infecção Profunda causa 3d8 + CAR de Envenenamento por turno. 6 PDR."
+      },
+      {
+        "level": 3,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração do Veneno.md",
+        "cost": {
+          "pdr": 7,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 3 - Causa 8d10 + CAR de Dano Perfurante. A Infecção Profunda causa 6d6 + CAR de Envenenamento por turno. 7 PDR."
+        ],
+        "note": "Nível 3 - Causa 8d10 + CAR de Dano Perfurante. A Infecção Profunda causa 6d6 + CAR de Envenenamento por turno. 7 PDR."
+      },
+      {
+        "level": 4,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração do Veneno.md",
+        "cost": {
+          "pdr": 8,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 4 - Causa 12d12 + CAR de Dano Perfurante. A Infecção Profunda causa 8d8 + CAR de Envenenamento por turno. 8 PDR."
+        ],
+        "note": "Nível 4 - Causa 12d12 + CAR de Dano Perfurante. A Infecção Profunda causa 8d8 + CAR de Envenenamento por turno. 8 PDR."
+      }
+    ],
+    "variants": [],
+    "effects": [
+      {
+        "name": "Bônus Pós-Uso",
+        "note": "Depois de acertar a Forma, o deslocamento do usuário dobra durante 3 turnos. Durante esse período, uma vez por rodada, poderá gastar Reação e 2 PDR para testar 1d20 + DEX + CAR contra um Kekkijutsu de Ação de Ataque que tenha Acerto e seja direcionado contra ele. Em sucesso, anula o ataque. Não funciona contra Ação Lendária, efeitos sem teste de Acerto ou efeitos que impeçam Reação."
+      }
+    ],
+    "uncertain": [],
+    "unresolved": [],
+    "source": "Respiração do Veneno.md"
+  },
+  "folder": "cd7175f098105ef6",
+  "sort": 60,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

@@ -1,0 +1,237 @@
+{
+  "_id": "edd80a9bc2131611",
+  "_key": "!items!edd80a9bc2131611",
+  "name": "4º Estilo Dança da Centopeia: Zigue-Zague de Cem Pernas",
+  "type": "form",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "breathing": "insetos",
+    "catalogId": "insetos_05",
+    "itemKey": "insetos.4",
+    "groupKey": "",
+    "variantLabel": "",
+    "order": 4,
+    "name": "Estilo Dança da Centopeia: Zigue-Zague de Cem Pernas",
+    "nameJp": "",
+    "sheet": "Respiração dos Insetos.md:101",
+    "maneuver": {
+      "label": "Única + Movimento",
+      "mode": "and",
+      "keys": [
+        "única",
+        "movimento"
+      ]
+    },
+    "requiredBreathingLevel": 3,
+    "levelsShared": false,
+    "note": "Gokō no Mai Hyakusoku Jabara Tipo de Manobra: Única + Movimento [!warning] Requisito DEX 4 ou mais O espadachim corre em velocidade máxima em um padrão de zigue-zague, desferindo um único impulso poderoso na vítima desprotegida. A velocidade ofuscante e o padrão irregular confundem o oponente e criam uma abertura. Para atacantes à distância, o padrão hexagonal ofusca os olhos do inimigo que tenta acompanhar o movimento. Nível · Efeito · Custo [!warning] Penalidade Pós-Uso Após a execução completa, o usuário recebe automaticamente 2 pontos de Exaustão. [!success] Passiva Dano de Veneno / Ferida por Ataque Padrão Apesar de só poder ser usada a partir do Nível 3, esta passiva está ativa desde o Nível 1: - Níveis 1–2: ataques padrão (não fortalecidos por técnicas) causam +1 de Dano de Veneno por acerto bem-sucedido mesmo sem a especialização de Usuário de Veneno. - Nível 3 em diante: esse bônus passa a ser Dano de Ferida (aplicado diretamente nos PDV Máximos do inimigo) ao invés de Veneno. Não é efeito de contato aplicável mais de uma vez por ação.",
+    "levels": [
+      {
+        "level": 1,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "intencional",
+        "mechanic": null,
+        "cost": {
+          "pdr": null,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [],
+        "source": "Respiração dos Insetos.md",
+        "note": "Nível 1 · Não é possível usar!"
+      },
+      {
+        "level": 2,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "intencional",
+        "mechanic": null,
+        "cost": {
+          "pdr": null,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [],
+        "source": "Respiração dos Insetos.md",
+        "note": "Nível 2 · Não é possível usar!"
+      },
+      {
+        "level": 3,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração dos Insetos.md",
+        "cost": {
+          "pdr": 6,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 3 · Durante 3 turnos ao redor do alvo: +3 de Esquiva + vantagem em todos os ataques. No último turno, o ataque final é automaticamente crítico + 4d10 de dano adicional · 6 PDR"
+        ],
+        "note": "Nível 3 · Durante 3 turnos ao redor do alvo: +3 de Esquiva + vantagem em todos os ataques. No último turno, o ataque final é automaticamente crítico + 4d10 de dano adicional · 6 PDR"
+      },
+      {
+        "level": 4,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração dos Insetos.md",
+        "cost": {
+          "pdr": 6,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 4 · Igual ao anterior + dano adicional do ataque final passa a 6d10 · 6 PDR"
+        ],
+        "note": "Nível 4 · Igual ao anterior + dano adicional do ataque final passa a 6d10 · 6 PDR"
+      }
+    ],
+    "variants": [],
+    "effects": [],
+    "uncertain": [],
+    "unresolved": [],
+    "source": "Respiração dos Insetos.md"
+  },
+  "folder": "b496dc6aa2d8defd",
+  "sort": 30,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

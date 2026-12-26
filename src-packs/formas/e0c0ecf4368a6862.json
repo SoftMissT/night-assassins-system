@@ -1,0 +1,61 @@
+{
+  "_id": "e0c0ecf4368a6862",
+  "_key": "!items!e0c0ecf4368a6862",
+  "name": "Passiva Especial - Dança das Lâminas de Geada",
+  "type": "breathing-passive",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "breathing": "nevasca",
+    "order": 1,
+    "name": "Passiva Especial - Dança das Lâminas de Geada",
+    "nameJp": "",
+    "sheet": "Respiração da Nevasca.md:Respiração da Nevasca.md:L38-L63",
+    "kind": "passiva",
+    "note": "",
+    "effects": [],
+    "uncertain": [],
+    "unresolved": [
+      "L48: no fim de cada turno do inimigo, teste de VIT contra a CD da Nevasca remove Hipotermia; calor direto também remove (sem teste tipado de remoção).",
+      "L50: Cristalizar (+1d6 + FDV de Dano Congelante) ao atingir inimigo que já tinha Hipotermia: não tipado aqui; o patamar 5 dos Cristais troca esse valor (ver Sistema de Cristais).",
+      "L52-L56: Crítico Congelante substitui a duplicação do dano; Restrição de Movimentos até o início do próximo turno do alvo; dados de Cristalizar no máximo se já houver Hipotermia: sem campo de crítico substituto.",
+      "L61: Golpes Múltiplos geram Hipotermia e Cristais a cada golpe; a exceção não vale para outros Efeitos de Contato (L59-L63)."
+    ],
+    "source": "Respiração da Nevasca.md:L46;L48;L50;L52;L54;L59;L61;L63",
+    "resources": [],
+    "states": [
+      {
+        "name": "Hipotermia",
+        "effects": [
+          {
+            "target": "alvo",
+            "stat": "deslocamento",
+            "value": -3,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "enquanto-acumulo",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "primeiro acerto: -3 m; cada novo acerto enquanto a condição durar: -1,5 m, até o mínimo de 1,5 m (L46)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ]
+      }
+    ],
+    "limits": {
+      "perTurn": null,
+      "perCombat": null,
+      "perRound": null,
+      "cooldown": null
+    }
+  },
+  "folder": "9f299ee1578d89dc",
+  "sort": 160,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

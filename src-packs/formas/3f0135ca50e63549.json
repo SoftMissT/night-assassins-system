@@ -1,0 +1,62 @@
+{
+  "_id": "3f0135ca50e63549",
+  "_key": "!items!3f0135ca50e63549",
+  "name": "Passiva Especial - Artista do Venefício",
+  "type": "breathing-passive",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "breathing": "veneno",
+    "order": 3,
+    "name": "Passiva Especial - Artista do Venefício",
+    "nameJp": "",
+    "sheet": "Respiração do Veneno.md:109",
+    "kind": "passiva",
+    "note": "Jihibukai Geijutsuka Tipo de Manobra: Passiva",
+    "effects": [
+      {
+        "name": "Manipulação Venefícia",
+        "note": "No início de cada turno, o praticante escolhe uma das três formas de condução do reservatório. A escolha não consome ação ou PDR adicional, mas somente um dos benefícios abaixo pode ser aplicado em cada turno. A manifestação deve ser realizada por meio de sua arma, de um disparo ou de uma nuvem já existente. Inoculação Concentrada: o primeiro ataque direto do turno que causar dano aplica +1 Dose de Contaminação, além das Doses normais da técnica utilizada. Não aumenta o limite máximo por alvo. Arrasto Tóxico: move uma nuvem da 3ª ou 8ª Forma que ainda esteja ativa em até 3 metros, desde que o praticante esteja a até 12 metros dela e consiga orientar sua dispersão com um movimento da arma. Mover a nuvem sobre um inimigo conta como exposição normal, mas nunca permite mais de um dano da mesma área por rodada. Condensação Afiada: o primeiro golpe ou projétil direto bem-sucedido do turno causa +1d8 de Dano Perfurante no Nível 1 ou 2, +2d8 no Nível 3 ou 4. Esse bônus não gera Doses adicionais e não é repetido por acertos múltiplos. Não se pode utilizar Arrasto Tóxico em uma nuvem criada pela 10ª Forma. A manipulação não atravessa paredes ou obstáculos que impeçam a passagem física da substância."
+      },
+      {
+        "name": "Doses de Contaminação",
+        "note": "Cada ataque direto realizado com a arma conectada ao Reservatório Venefício que acertar e causar dano ao alvo, incluindo Ataques Padrão, cortes, estocadas e disparos de uma Forma, aplica 1 Dose de Contaminação. As Formas indicam Doses adicionais quando houver. Cada acerto real é considerado separadamente, mesmo em uma Forma com vários testes de Acerto. Dano automático, dano recorrente, nuvens, terreno e efeitos de área sem acerto direto não aplicam Doses. Nível 1 - Máximo de 6 Doses por inimigo. Nível 2 - Máximo de 8 Doses por inimigo. Nível 3 - Máximo de 10 Doses por inimigo. Nível 4 - Máximo de 12 Doses por inimigo. As Doses acumuladas renovam a duração do veneno para 3 turnos do alvo, contados a partir da aplicação mais recente. Se não receber novas Doses durante esse prazo, o veneno e todas as Doses expiram após o terceiro dano periódico. Não há multiplicação por acertos críticos, salvo benefício expresso de Intuição Maliciosa. Os valores são acompanhados separadamente para cada inimigo."
+      },
+      {
+        "name": "Toxina da Respiração",
+        "note": "Um inimigo com ao menos 1 Dose de Contaminação sofre Dano de Envenenamento no início de cada um de seus turnos. O dano é rolado uma vez e corresponde aos dados abaixo mais 1d4 por Dose ativa: Nível 1 - 1d6 + CAR + 1d4 por Dose. Nível 2 - 2d6 + CAR + 1d4 por Dose. Nível 3 - 2d8 + CAR + 1d4 por Dose. Nível 4 - 2d10 + CAR + 1d4 por Dose. A Toxina é uma única fonte de dano recorrente por praticante em cada alvo, independentemente das Doses. Novos acertos não criam instâncias adicionais da Toxina. Dano de Toxina não pode gerar novas Doses, bônus de dano de contato ou novos efeitos de Envenenamento. Imunidade a Envenenamento impede a Toxina e suas Doses; o dano físico do golpe permanece normalmente. Condensação Afiada, corrosão e outras fontes não venenosas seguem seus tipos de dano próprios."
+      },
+      {
+        "name": "Presas Oportunistas",
+        "note": "Uma vez por turno do praticante, ao acertar um inimigo que já possuía Doses antes desse ataque, acrescenta +1d8 de Dano de Envenenamento para cada 3 Doses que ele possuía no início do ataque, até um máximo de 4d8. O bônus faz parte desse único acerto direto, não cria novas Doses e não se repete por cada golpe de uma mesma Forma. Em um crítico, segue o cálculo de dano da própria rolagem de ataque."
+      },
+      {
+        "name": "Intuição Maliciosa",
+        "note": "Um Acerto Crítico com ataque direto aplica +2 Doses adicionais, além das Doses normais. O alvo também sofre 1d8 + CAR de Dano de Envenenamento imediato, uma vez por ação. Esse dano adicional não é multiplicado novamente pelo próprio crítico e não cria um segundo efeito recorrente. A antiga intoxicação por dois turnos fica substituída pela Toxina da Respiração, evitando dois contadores para a mesma passiva."
+      },
+      {
+        "name": "Imunidade Alta",
+        "note": "Recebe 50% menos Dano de Envenenamento. A partir do Nível 3, a redução aumenta para 75%. O usuário não sofre efeitos das próprias nuvens criadas pelas Formas, mas permanece vulnerável a toxinas de outros tipos, incluindo Ácido e condições que não sejam Envenenamento."
+      },
+      {
+        "name": "Tratamento e interação com Usuário de Veneno",
+        "note": "Antídotos, técnicas de Recuperação ou outros efeitos que explicitamente removam Envenenamento podem encerrar esta Toxina. Um tratamento que permita teste, mas não indique quanto remove, utiliza VIT (C.D. 10 + CAR do usuário); sucesso remove até 4 Doses e falha remove 2, consumindo a ação exigida pelo tratamento. Não existe remoção gratuita por simples Movimento. As Doses de Contaminação não são instâncias do Veneno do Usuário da especialização de Exterminador. O Veneno do Usuário segue a ficha de Classes: até Rank A é Efeito de Contato, no máximo uma aplicação por ação elegível; no Rank S são permitidas até 3 instâncias por alvo; no Rank SS, Corta-Cura reduz a cura e regeneração em 50%. A Toxina da Respiração pode coexistir com essas instâncias, sem duplicar nenhum benefício da especialização. Se uma técnica substituir todo o dano de arma por dano especial que não satisfaça os critérios da especialização, ela não concede Veneno do Usuário automaticamente."
+      }
+    ],
+    "uncertain": [],
+    "resources": [],
+    "states": [],
+    "limits": {
+      "perTurn": null,
+      "perCombat": null,
+      "perRound": null,
+      "cooldown": null
+    },
+    "unresolved": [],
+    "source": "Respiração do Veneno.md"
+  },
+  "folder": "cd7175f098105ef6",
+  "sort": 120,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

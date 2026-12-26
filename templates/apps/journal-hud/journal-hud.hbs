@@ -1,7 +1,8 @@
 {{!--
   Diário J — Night Assassins. Visual: POWER. Contrato: docs/superpowers/specs/2026-12-24-diario-j-contrato.md
   Um único elemento raiz (exigência do HandlebarsApplicationMixin). Parciais inline ({{#*inline}}) para não
-  depender de registro de parciais no código. Nada de triple-stash: todo texto vem escapado.
+  depender de registro de parciais no código. Todo texto vem escapado. Única exceção: o html da Ascensão
+  Nefilim (catálogo já renderizado, ainda filtrado por foundry.utils.cleanHTML no carregamento).
   Helpers usados (já presentes no template anterior): eq, or, ifThen, timeSince.
 --}}
 {{#*inline "najVisibility"}}
@@ -61,7 +62,11 @@
                   <span class="naj-row-title">{{title}}</span>
                   {{#if subtitle}}<span class="naj-row-sub">{{subtitle}}</span>{{/if}}
                 </span>
-                {{> najVisibility}}
+                {{#if reference}}
+                  {{#if locked}}<span class="naj-hidden-tag naj-lock-tag" title="Trancada para jogadores"><i class="fa-solid fa-lock" aria-hidden="true"></i><span class="naj-sr">Trancada para jogadores</span></span>{{/if}}
+                {{else}}
+                  {{> najVisibility}}
+                {{/if}}
               </button>
             </li>
           {{/each}}
@@ -74,6 +79,23 @@
     <article class="naj-reader" aria-live="polite">
       {{#if data.selected}}
         {{#with data.selected}}
+          {{#if reference}}
+          <div class="naj-sheet naj-reference">
+            <header class="naj-sheet-head">
+              <p class="naj-sheet-kicker">{{../label}} · {{subtitle}}</p>
+              <h2 class="naj-sheet-title">{{title}}</h2>
+              {{#if @root.isGM}}{{#if locked}}<p class="naj-sheet-flag"><i class="fa-solid fa-lock" aria-hidden="true"></i> Trancada para jogadores</p>{{/if}}{{/if}}
+            </header>
+            <div class="naj-sheet-body naj-reference-body">{{{html}}}</div>
+          </div>
+          {{#if @root.isGM}}
+            <div class="naj-gm-bar" role="group" aria-label="Trava do Mestre">
+              <button type="button" class="naj-tool" data-action="nefilimToggle" aria-pressed="{{#if locked}}false{{else}}true{{/if}}">
+                {{#if locked}}<i class="fa-solid fa-lock-open" aria-hidden="true"></i> Liberar para os jogadores{{else}}<i class="fa-solid fa-lock" aria-hidden="true"></i> Trancar para os jogadores{{/if}}
+              </button>
+            </div>
+          {{/if}}
+          {{else}}
           <div class="naj-sheet">
             <header class="naj-sheet-head">
               <p class="naj-sheet-kicker">{{../label}}</p>
@@ -85,6 +107,7 @@
             <div class="naj-sheet-body">{{> najParagraphs paragraphs=paragraphs fallback=text}}</div>
           </div>
           {{> najGmBar kind=../kind record=this}}
+          {{/if}}
         {{/with}}
       {{else}}
         {{> najEmpty icon="fa-book-open" title="Nenhum registro aberto" hint="Escolha um na lista para ler aqui."}}

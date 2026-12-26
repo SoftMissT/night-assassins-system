@@ -1,0 +1,245 @@
+{
+  "_id": "5de683f186cf2186",
+  "_key": "!items!5de683f186cf2186",
+  "name": "1ª Forma - Cauda da Primavera",
+  "type": "form",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "breathing": "raposa",
+    "catalogId": "raposa_02",
+    "itemKey": "raposa.1",
+    "groupKey": "",
+    "variantLabel": "",
+    "order": 1,
+    "name": "Cauda da Primavera",
+    "nameJp": "",
+    "sheet": "Respiração da Raposa.md:155",
+    "maneuver": {
+      "label": "Ataque",
+      "mode": "one",
+      "keys": [
+        "ataque"
+      ]
+    },
+    "requiredBreathingLevel": 1,
+    "levelsShared": false,
+    "note": "Ichi no Kata - Tobimushi Tipo de Manobra: Ataque O praticante executa um movimento horizontal, liberando uma onda espiritual em formato de cone. A energia provoca esgotamento nos inimigos e restaura o equilíbrio físico dos aliados atingidos.",
+    "levels": [
+      {
+        "level": 1,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração da Raposa.md",
+        "cost": {
+          "pdr": 1,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 1 - Aplica 1 Ponto de Exaustão em até 2 inimigos durante 3 turnos. 1 PDR."
+        ],
+        "note": "Nível 1 - Aplica 1 Ponto de Exaustão em até 2 inimigos durante 3 turnos. 1 PDR."
+      },
+      {
+        "level": 2,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração da Raposa.md",
+        "cost": {
+          "pdr": 2,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 2 - Igual ao nível anterior. Também remove 1 Ponto de Exaustão dos aliados alcançados. 2 PDR."
+        ],
+        "note": "Nível 2 - Igual ao nível anterior. Também remove 1 Ponto de Exaustão dos aliados alcançados. 2 PDR."
+      },
+      {
+        "level": 3,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração da Raposa.md",
+        "cost": {
+          "pdr": 3,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 3 - Aplica 2 Pontos de Exaustão em até 2 inimigos durante 3 turnos. Remove 1 Ponto de Exaustão dos aliados e encerra seus efeitos de Sangramento e Envenenamento. 3 PDR."
+        ],
+        "note": "Nível 3 - Aplica 2 Pontos de Exaustão em até 2 inimigos durante 3 turnos. Remove 1 Ponto de Exaustão dos aliados e encerra seus efeitos de Sangramento e Envenenamento. 3 PDR."
+      },
+      {
+        "level": 4,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração da Raposa.md",
+        "cost": {
+          "pdr": 4,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 4 - Aplica 2 Pontos de Exaustão em até 3 inimigos durante 3 turnos. Remove 2 Pontos de Exaustão dos aliados e encerra seus efeitos de Sangramento e Envenenamento. 4 PDR."
+        ],
+        "note": "Nível 4 - Aplica 2 Pontos de Exaustão em até 3 inimigos durante 3 turnos. Remove 2 Pontos de Exaustão dos aliados e encerra seus efeitos de Sangramento e Envenenamento. 4 PDR."
+      }
+    ],
+    "variants": [],
+    "effects": [
+      {
+        "name": "Manifestação Gumiho - Rosto de Mil Faces",
+        "note": "Após atingir pelo menos um inimigo com a técnica, o praticante poderá consumir 1 Véu para aplicar Distraído a um dos alvos atingidos. O efeito segue as regras normais do status. Exaustão Temporária: Os Pontos de Exaustão aplicados por esta Forma desaparecem após 3 turnos. Essa duração é uma exceção às regras gerais de Exaustão."
+      }
+    ],
+    "uncertain": [],
+    "unresolved": [],
+    "source": "Respiração da Raposa.md"
+  },
+  "folder": "7821d3e6a2596827",
+  "sort": 0,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

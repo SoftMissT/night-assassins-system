@@ -1,0 +1,446 @@
+{
+  "_id": "71e0994e2ce22ffc",
+  "_key": "!items!71e0994e2ce22ffc",
+  "name": "1ª Forma - Redemoinho de Poeira - 1ª Variação - Redemoinho Escalável",
+  "type": "form",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "breathing": "vento",
+    "catalogId": "vento_02",
+    "itemKey": "vento.1.1",
+    "groupKey": "vento.1",
+    "variantLabel": "1ª Variação - Redemoinho Escalável",
+    "order": 1,
+    "name": "1ª Forma - Redemoinho de Poeira - 1ª Variação - Redemoinho Escalável",
+    "nameJp": "Jin Senpū Sogi",
+    "sheet": "Respiração do Vento.md:L122-L149;L161-L172;L542-L554",
+    "maneuver": {
+      "label": "Ataque",
+      "mode": "one",
+      "keys": [
+        "ataque"
+      ]
+    },
+    "requiredBreathingLevel": 1,
+    "levelsShared": false,
+    "note": "",
+    "levels": [
+      {
+        "level": 1,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "ataque",
+        "cost": {
+          "pdr": null,
+          "pdrVariable": {
+            "min": 1,
+            "maxAttr": "DEX",
+            "maxMult": 2
+          },
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "acerto",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "defesa",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [
+          {
+            "dice": "1d6",
+            "flat": 0,
+            "attrs": [],
+            "weapon": {
+              "mode": "soma",
+              "multiplier": 1,
+              "attrsBefore": []
+            },
+            "perUnit": {
+              "unit": "pdr-investido",
+              "attr": "",
+              "min": 0,
+              "max": null
+            },
+            "flatPerUnit": 0,
+            "type": "Cortante",
+            "scope": "alvo",
+            "when": "sempre",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": null,
+        "apply": [
+          {
+            "status": "sangramento",
+            "dice": "1d4",
+            "flat": 0,
+            "amountAttrs": [],
+            "perTurn": true,
+            "duration": {
+              "turns": 2,
+              "until": ""
+            },
+            "stacking": "renova",
+            "condition": "dano-ao-pdv",
+            "once": false,
+            "test": null,
+            "recover": ""
+          }
+        ],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [
+          {
+            "kind": "distancia-minima",
+            "value": "5 m"
+          }
+        ],
+        "choice": [],
+        "unresolved": [
+          "L147: custo variável (mínimo 1, máximo 2 × DEX): PDR nulo de propósito."
+        ],
+        "source": "Respiração do Vento.md:L142; Respiração do Vento.md:L134; Respiração do Vento.md:L136; Respiração do Vento.md:L140; Respiração do Vento.md:L147; Respiração do Vento.md:L165",
+        "note": "Nível 1 - Realiza um ataque que acrescenta 1d6 de Dano Cortante para cada PDR investido."
+      },
+      {
+        "level": 2,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "ataque",
+        "cost": {
+          "pdr": null,
+          "pdrVariable": {
+            "min": 1,
+            "maxAttr": "DEX",
+            "maxMult": 2
+          },
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "acerto",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "defesa",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [
+          {
+            "dice": "1d6",
+            "flat": 0,
+            "attrs": [],
+            "weapon": {
+              "mode": "soma",
+              "multiplier": 1,
+              "attrsBefore": []
+            },
+            "perUnit": {
+              "unit": "pdr-investido",
+              "attr": "",
+              "min": 0,
+              "max": null
+            },
+            "flatPerUnit": 0,
+            "type": "Cortante",
+            "scope": "alvo",
+            "when": "sempre",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": null,
+        "apply": [
+          {
+            "status": "sangramento",
+            "dice": "1d6",
+            "flat": 0,
+            "amountAttrs": [],
+            "perTurn": true,
+            "duration": {
+              "turns": 2,
+              "until": ""
+            },
+            "stacking": "renova",
+            "condition": "dano-ao-pdv",
+            "once": false,
+            "test": null,
+            "recover": ""
+          }
+        ],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [
+          {
+            "kind": "distancia-minima",
+            "value": "5 m"
+          }
+        ],
+        "choice": [],
+        "unresolved": [],
+        "source": "Respiração do Vento.md:L143; Respiração do Vento.md:L134; Respiração do Vento.md:L136; Respiração do Vento.md:L140; Respiração do Vento.md:L147; Respiração do Vento.md:L166",
+        "note": "Nível 2 - Realiza um ataque que acrescenta 1d6 de Dano Cortante para cada PDR investido."
+      },
+      {
+        "level": 3,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "ataque",
+        "cost": {
+          "pdr": null,
+          "pdrVariable": {
+            "min": 1,
+            "maxAttr": "DEX",
+            "maxMult": 2
+          },
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "acerto",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "defesa",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [
+          {
+            "dice": "1d6",
+            "flat": 0,
+            "attrs": [],
+            "weapon": {
+              "mode": "soma",
+              "multiplier": 1,
+              "attrsBefore": []
+            },
+            "perUnit": {
+              "unit": "pdr-investido",
+              "attr": "",
+              "min": 0,
+              "max": null
+            },
+            "flatPerUnit": 0,
+            "type": "Cortante",
+            "scope": "alvo",
+            "when": "sempre",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": null,
+        "apply": [
+          {
+            "status": "sangramento",
+            "dice": "2d6",
+            "flat": 0,
+            "amountAttrs": [],
+            "perTurn": true,
+            "duration": {
+              "turns": 2,
+              "until": ""
+            },
+            "stacking": "renova",
+            "condition": "dano-ao-pdv",
+            "once": false,
+            "test": null,
+            "recover": ""
+          }
+        ],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [
+          {
+            "kind": "distancia-minima",
+            "value": "5 m"
+          }
+        ],
+        "choice": [],
+        "unresolved": [],
+        "source": "Respiração do Vento.md:L144; Respiração do Vento.md:L134; Respiração do Vento.md:L136; Respiração do Vento.md:L140; Respiração do Vento.md:L147; Respiração do Vento.md:L167",
+        "note": "Nível 3 - Realiza um ataque que acrescenta 1d6 de Dano Cortante para cada PDR investido."
+      },
+      {
+        "level": 4,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "ataque",
+        "cost": {
+          "pdr": null,
+          "pdrVariable": {
+            "min": 1,
+            "maxAttr": "DEX",
+            "maxMult": 2
+          },
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "acerto",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "defesa",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [
+          {
+            "dice": "2d6",
+            "flat": 0,
+            "attrs": [],
+            "weapon": {
+              "mode": "soma",
+              "multiplier": 1,
+              "attrsBefore": []
+            },
+            "perUnit": {
+              "unit": "pdr-investido",
+              "attr": "",
+              "min": 0,
+              "max": null
+            },
+            "flatPerUnit": 0,
+            "type": "Cortante",
+            "scope": "alvo",
+            "when": "sempre",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": null,
+        "apply": [
+          {
+            "status": "sangramento",
+            "dice": "3d6",
+            "flat": 0,
+            "amountAttrs": [],
+            "perTurn": true,
+            "duration": {
+              "turns": 2,
+              "until": ""
+            },
+            "stacking": "renova",
+            "condition": "dano-ao-pdv",
+            "once": false,
+            "test": null,
+            "recover": ""
+          }
+        ],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [
+          {
+            "kind": "distancia-minima",
+            "value": "5 m"
+          }
+        ],
+        "choice": [],
+        "unresolved": [],
+        "source": "Respiração do Vento.md:L145; Respiração do Vento.md:L134; Respiração do Vento.md:L136; Respiração do Vento.md:L140; Respiração do Vento.md:L147; Respiração do Vento.md:L168",
+        "note": "Nível 4 - Realiza um ataque que acrescenta 2d6 de Dano Cortante para cada PDR investido."
+      }
+    ],
+    "variants": [],
+    "effects": [],
+    "uncertain": [],
+    "unresolved": [],
+    "source": "Respiração do Vento.md"
+  },
+  "folder": "ca8acdbe6e9ac05c",
+  "sort": 0,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

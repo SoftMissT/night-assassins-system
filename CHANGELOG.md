@@ -4,6 +4,25 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
 ## [Não publicado]
 
+## [0.2.5] - 2026-12-26
+
+### Adicionado
+
+- **Formas como Itens, mecânica tipada (fase 3):** Vento, Chamas, Neve, Nevasca, Pedra, Metal, Sangue, Névoa e Trovão têm cada nível montado em campos (custo em componentes, tipo de acerto, dano por componente e tipo, teste do alvo com CD, status, bônus, recursos, limites, área e movimento), em vez de texto copiado. Modos e variações são Itens próprios ligados por `groupKey`; passivas e combos (Corrente do Vendaval, Esquentar, Congelar, Cristais, Fluxos da Nevasca, Energia do Trovão etc.) são tipados. Trechos que o texto não permite tipar ficam em `unresolved` com arquivo e linha. Esquema em `module/core/forms-item.mjs`; executor puro em `module/core/forms-exec.mjs`; transcrições em `tools/lib/tipadas/`.
+- **Regra de nível de Respiração nos Itens:** Nível N libera os níveis 1 a N da Forma; "Não é possível utilizar" é nível bloqueado; a Forma abre no primeiro nível com texto (`levelAvailability`). Teste de contrato 4×4 nas 43 Respirações.
+- **Diário J:** trava do Mestre para a Ascensão Nefilim (Lore), fechada por padrão; o jogador não recebe nem o título.
+- **Ferramentas:** sincronização e relatório de PDR entre catálogo e Itens (`tools/sync-catalogo-pdr.mjs`); relatório de diferenças catálogo x Itens.
+
+### Alterado
+
+- **Modais, cartões de chat e boxes da ficha:** visual "Placa esmaltada" só em CSS (fundo chapado, cantos retos, linha de 1px, sem degradê nem listra lateral). Algumas janelas de confirmação ainda usam o tema padrão do Foundry.
+- **Livros:** Marca do Caçador v8.1 como referência (v6 fora); arquivos PESQUISA fora do Livro Base; Minions Onis no Livro do Mestre.
+- **Itens corrigidos:** Raposa 7ª e 8ª e Areia 5ª e 8ª passam a abrir no nível certo.
+
+### Nota
+
+- A ficha ainda lê o catálogo `breathings.json`; o executor e os Itens tipados não estão ligados ao jogo. 34 Respirações seguem em texto. Nada deste lote foi testado no Foundry.
+
 ## [0.2.0] - 2026-12-25
 
 ### Adicionado

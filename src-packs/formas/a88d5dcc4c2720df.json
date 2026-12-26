@@ -1,0 +1,47 @@
+{
+  "_id": "a88d5dcc4c2720df",
+  "_key": "!items!a88d5dcc4c2720df",
+  "name": "Passiva Especial - Estado supremo: Banho de Sangue",
+  "type": "breathing-passive",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "breathing": "sangue",
+    "order": 2,
+    "name": "Passiva Especial - Estado supremo: Banho de Sangue",
+    "nameJp": "",
+    "sheet": "Respiração do Sangue.md:Respiração do Sangue.md:L116-L131",
+    "kind": "estado",
+    "note": "",
+    "effects": [],
+    "uncertain": [],
+    "unresolved": [
+      "L120-L121: requisito de 7 Gotas e 3 PDR disponíveis; ativação por Ação Especial com 3 PDR: custo e requisito de passiva não têm campo.",
+      "L127: Modo Veia Medicina de Guerra: recupera 1d8 + VIT ao escolhido (si ou aliado a 6 m), duas vezes (turno da ativação e o seguinte), sem Gotas: cura de estado não tipada.",
+      "L129: Modo Artéria Pressão Escarlate: +2d6 de dano em Pacto ofensivo e recupera metade do dano adicional efetivo, limitado à VIT: dano e cura de estado não tipados.",
+      "L123 e L131: duração até o fim do próximo turno e sem gastar Gotas: duração de passiva não tipada."
+    ],
+    "source": "Respiração do Sangue.md:L118;L119;L120;L121;L123;L125;L127;L129;L131",
+    "resources": [],
+    "states": [
+      {
+        "name": "Modo Veia Medicina de Guerra",
+        "effects": []
+      },
+      {
+        "name": "Modo Artéria Pressão Escarlate",
+        "effects": []
+      }
+    ],
+    "limits": {
+      "perTurn": null,
+      "perCombat": 1,
+      "perRound": null,
+      "cooldown": null
+    }
+  },
+  "folder": "cb728f733de015f5",
+  "sort": 130,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

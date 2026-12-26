@@ -1,0 +1,240 @@
+{
+  "_id": "d0ee2423a9af21f6",
+  "_key": "!items!d0ee2423a9af21f6",
+  "name": "10ª Forma - Impacto Galáctico",
+  "type": "form",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "breathing": "estrelas",
+    "catalogId": "",
+    "itemKey": "estrelas.10",
+    "groupKey": "",
+    "variantLabel": "",
+    "order": 10,
+    "name": "Impacto Galáctico",
+    "nameJp": "",
+    "sheet": "Respiração das Estrelas.md:345",
+    "maneuver": {
+      "label": "Completa",
+      "mode": "one",
+      "keys": [
+        "completa"
+      ]
+    },
+    "requiredBreathingLevel": 1,
+    "levelsShared": false,
+    "note": "Jū no Kata - Ginga no Shōgeki Tipo de Manobra: Completa Requisito: Pelo menos 5 Constelações. O praticante concentra suas Constelações em um ponto, executa um salto de até 12m e libera uma explosão que se espalha pelo campo de batalha. O deslocamento faz parte da técnica e não provoca Ataques de Oportunidade. Todas as Constelações são consumidas ao declarar a Forma. Uma única rolagem de Acerto é comparada às Defesas dos inimigos na área. Os atingidos realizam FOR contra a CD das Estrelas. Falha - Recebem Derrubado. A partir do Nível 2, falhar por 5 ou mais também aplica Desorientado por 1 turno. No Nível 4, um inimigo que falhar por 5 ou mais poderá receber Atordoamento em vez de Desorientado. Cicatriz Galáctica: No Nível 4, o ponto de impacto permanece instável por 2 turnos, criando uma área de 3m de raio. Inimigos que entrarem nessa área sofrem 2d8 de Concussão, uma vez por turno. Consequência: Após executar a Forma, recebe Cegueira Parcial até o início de seu próximo turno.",
+    "levels": [
+      {
+        "level": 1,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração das Estrelas.md",
+        "cost": {
+          "pdr": 8,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 1 - Causa 1d6 por Constelação consumida + 2d8 de Concussão em um raio de 6m. 8 PDR."
+        ],
+        "note": "Nível 1 - Causa 1d6 por Constelação consumida + 2d8 de Concussão em um raio de 6m. 8 PDR."
+      },
+      {
+        "level": 2,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração das Estrelas.md",
+        "cost": {
+          "pdr": 9,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 2 - O dano aumenta para 1d8 por Constelação + 3d8, mantendo o raio de 6m. 9 PDR."
+        ],
+        "note": "Nível 2 - O dano aumenta para 1d8 por Constelação + 3d8, mantendo o raio de 6m. 9 PDR."
+      },
+      {
+        "level": 3,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração das Estrelas.md",
+        "cost": {
+          "pdr": 10,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 3 - O dano aumenta para 1d8 por Constelação + 4d8, em um raio de 7,5m. 10 PDR."
+        ],
+        "note": "Nível 3 - O dano aumenta para 1d8 por Constelação + 4d8, em um raio de 7,5m. 10 PDR."
+      },
+      {
+        "level": 4,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração das Estrelas.md",
+        "cost": {
+          "pdr": 12,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 4 - O dano aumenta para 1d10 por Constelação + 5d10, em um raio de 9m. 12 PDR."
+        ],
+        "note": "Nível 4 - O dano aumenta para 1d10 por Constelação + 5d10, em um raio de 9m. 12 PDR."
+      }
+    ],
+    "variants": [],
+    "effects": [],
+    "uncertain": [],
+    "unresolved": [],
+    "source": "Respiração das Estrelas.md"
+  },
+  "folder": "ed06aa77dd53468d",
+  "sort": 90,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

@@ -1,0 +1,237 @@
+{
+  "_id": "261a0d541d84d0fd",
+  "_key": "!items!261a0d541d84d0fd",
+  "name": "7º Estilo Cem Vagalumes",
+  "type": "form",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "breathing": "vagalume",
+    "catalogId": "vagalume_08",
+    "itemKey": "vagalume.7",
+    "groupKey": "",
+    "variantLabel": "",
+    "order": 7,
+    "name": "Estilo Cem Vagalumes",
+    "nameJp": "",
+    "sheet": "Respiração do Vagalume.md:182",
+    "maneuver": {
+      "label": "Completa + Única",
+      "mode": "and",
+      "keys": [
+        "completa",
+        "única"
+      ]
+    },
+    "requiredBreathingLevel": 3,
+    "levelsShared": false,
+    "note": "Shichi no Kata Hyakukei Tipo de Manobra: Completa + Única Custo Fixo: 10 PDR [!warning] Requisito Mínimo de 40 Acúmulos de Centelha no alvo. O usuário usa toda a sua velocidade para correr em padrão de zigue-zague, confundindo o oponente e criando uma abertura para enrolar a espada diretamente no pescoço e injetar Centelha. O dano escala com o Momento quanto maior a velocidade e distância percorrida, maior o dano. Execução: deve-se gastar todo o deslocamento em linha reta em direção ao inimigo. Se houver qualquer obstáculo grande o suficiente no caminho, o usuário deve passar em um teste de DEX (C.D. 18). Nível · Dano Base · Efeito Adicional",
+    "levels": [
+      {
+        "level": 1,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "intencional",
+        "mechanic": null,
+        "cost": {
+          "pdr": null,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [],
+        "source": "Respiração do Vagalume.md",
+        "note": "Nível 1 · Não é possível usar!"
+      },
+      {
+        "level": 2,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "intencional",
+        "mechanic": null,
+        "cost": {
+          "pdr": null,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [],
+        "source": "Respiração do Vagalume.md",
+        "note": "Nível 2 · Não é possível usar!"
+      },
+      {
+        "level": 3,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração do Vagalume.md",
+        "cost": {
+          "pdr": 10,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 3 · 10d8 + 1 por Acúmulo de Centelha · Inimigo não pode usar habilidades de cura por turnos = metade do deslocamento percorrido"
+        ],
+        "note": "Nível 3 · 10d8 + 1 por Acúmulo de Centelha · Inimigo não pode usar habilidades de cura por turnos = metade do deslocamento percorrido"
+      },
+      {
+        "level": 4,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração do Vagalume.md",
+        "cost": {
+          "pdr": 10,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 4 · 10d10 + DEX + 1 por Acúmulo de Centelha · Inimigo não pode usar habilidades de cura por turnos = metade do deslocamento percorrido"
+        ],
+        "note": "Nível 4 · 10d10 + DEX + 1 por Acúmulo de Centelha · Inimigo não pode usar habilidades de cura por turnos = metade do deslocamento percorrido"
+      }
+    ],
+    "variants": [],
+    "effects": [],
+    "uncertain": [],
+    "unresolved": [],
+    "source": "Respiração do Vagalume.md"
+  },
+  "folder": "bef6726cec78c634",
+  "sort": 60,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

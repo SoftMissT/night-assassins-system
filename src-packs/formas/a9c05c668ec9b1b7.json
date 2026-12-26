@@ -1,0 +1,238 @@
+{
+  "_id": "a9c05c668ec9b1b7",
+  "_key": "!items!a9c05c668ec9b1b7",
+  "name": "8ª Forma - Núcleo da Perdição",
+  "type": "form",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "breathing": "magma",
+    "catalogId": "magma_08",
+    "itemKey": "magma.8",
+    "groupKey": "",
+    "variantLabel": "",
+    "order": 8,
+    "name": "Núcleo da Perdição",
+    "nameJp": "",
+    "sheet": "Respiração do Magma.md:207",
+    "maneuver": {
+      "label": "Completa",
+      "mode": "one",
+      "keys": [
+        "completa"
+      ]
+    },
+    "requiredBreathingLevel": 2,
+    "levelsShared": false,
+    "note": "Hachi no Kata - Unmei no Kaku Tipo de Manobra: Completa Requisito: estar com metade ou menos do PDV máximo. Pode ser utilizada uma vez por combate. O usuário leva o magma ao limite do próprio corpo, recebendo RD contra danos normalmente redutíveis, ampliando sua faixa de crítico natural com a espada e causando dano adicional no primeiro golpe de espada bem-sucedido de cada turno. A partir do turno seguinte ao da ativação, o usuário perde 2 PDV no início de cada turno próprio, ignorando RD. O dano extra não é duplicado por críticos e não aplica Camadas adicionais. A RD não se acumula com a da 6ª Forma. Ao terminar, recebe 1 nível de Exaustão nos Níveis 2 e 3 ou 2 níveis de Exaustão no Nível 4. Qualquer cura normal encerra a técnica. No Nível 4, uma única vez durante a duração da técnica, um ataque inimigo que reduziria o usuário a 0 PDV pode deixá-lo com 1 PDV. Essa proteção não funciona contra a perda de PDV da própria técnica nem contra condições especiais de morte.",
+    "levels": [
+      {
+        "level": 1,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "intencional",
+        "mechanic": null,
+        "cost": {
+          "pdr": null,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [],
+        "source": "Respiração do Magma.md",
+        "note": "Nível 1 - Não é possível usar!"
+      },
+      {
+        "level": 2,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração do Magma.md",
+        "cost": {
+          "pdr": 8,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 2 - Recebe RD 5, acertos críticos com 19 ou 20 natural e +1d6 de dano no primeiro golpe de espada bem-sucedido por turno. Dura 3 turnos, contando a ativação. 8 PDR."
+        ],
+        "note": "Nível 2 - Recebe RD 5, acertos críticos com 19 ou 20 natural e +1d6 de dano no primeiro golpe de espada bem-sucedido por turno. Dura 3 turnos, contando a ativação. 8 PDR."
+      },
+      {
+        "level": 3,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração do Magma.md",
+        "cost": {
+          "pdr": 9,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 3 - Recebe RD 8, acertos críticos com 19 ou 20 natural e +1d8 de dano no primeiro golpe de espada bem-sucedido por turno. Dura 3 turnos, contando a ativação. 9 PDR."
+        ],
+        "note": "Nível 3 - Recebe RD 8, acertos críticos com 19 ou 20 natural e +1d8 de dano no primeiro golpe de espada bem-sucedido por turno. Dura 3 turnos, contando a ativação. 9 PDR."
+      },
+      {
+        "level": 4,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração do Magma.md",
+        "cost": {
+          "pdr": 10,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 4 - Recebe RD 10, acertos críticos com 18, 19 ou 20 natural e +1d12 de dano no primeiro golpe de espada bem-sucedido por turno. Dura 4 turnos, contando a ativação. 10 PDR."
+        ],
+        "note": "Nível 4 - Recebe RD 10, acertos críticos com 18, 19 ou 20 natural e +1d12 de dano no primeiro golpe de espada bem-sucedido por turno. Dura 4 turnos, contando a ativação. 10 PDR."
+      }
+    ],
+    "variants": [],
+    "effects": [],
+    "uncertain": [],
+    "unresolved": [],
+    "source": "Respiração do Magma.md"
+  },
+  "folder": "da2f9db6d03c3212",
+  "sort": 70,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

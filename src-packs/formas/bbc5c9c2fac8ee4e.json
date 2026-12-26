@@ -7,10 +7,13 @@
   "system": {
     "breathing": "metal",
     "catalogId": "metal_09",
+    "itemKey": "metal.8",
+    "groupKey": "",
+    "variantLabel": "",
     "order": 8,
-    "name": "A Forja que Criou a Si Mesma",
-    "nameJp": "",
-    "sheet": "Respiração do Metal.md:301",
+    "name": "8ª Forma - A Forja que Criou a Si Mesma",
+    "nameJp": "Hachi no Kata - Mizukara o Tsukutta Tatara",
+    "sheet": "Respiração do Metal.md:L301-L335",
     "maneuver": {
       "label": "Completa",
       "mode": "one",
@@ -20,77 +23,416 @@
     },
     "requiredBreathingLevel": 3,
     "levelsShared": false,
-    "note": "Hachi no Kata: Mizukara o Tsukutta Tatara Tipo de Manobra: Completa Requisito: Nível 3 de Respiração e pelo menos 2 acertos acumulados através da Quinta Forma. O usuário concentra toda a força acumulada durante a batalha, reunindo em um único ataque a resistência, a pressão e o poder obtidos através da própria forja corporal. Seu corpo assume a função de uma fornalha, enquanto a Nichirin recebe toda a energia produzida pelos golpes anteriores. Ao executar a técnica, libera essa força em um impacto devastador.",
+    "note": "",
     "levels": [
       {
         "level": 1,
+        "remove": [],
+        "immunity": [],
+        "push": null,
         "gap": "intencional",
-        "pdr": null,
         "mechanic": null,
-        "damage": "",
-        "damageTypes": [],
-        "test": "",
-        "apply": "",
-        "buff": "",
-        "resource": "",
-        "limits": "",
+        "cost": {
+          "pdr": null,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [],
+        "source": "Respiração do Metal.md:L315",
         "note": "Nível 1 - Não é possível usar!"
       },
       {
         "level": 2,
+        "remove": [],
+        "immunity": [],
+        "push": null,
         "gap": "intencional",
-        "pdr": null,
         "mechanic": null,
-        "damage": "",
-        "damageTypes": [],
-        "test": "",
-        "apply": "",
-        "buff": "",
-        "resource": "",
-        "limits": "",
+        "cost": {
+          "pdr": null,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [],
+        "source": "Respiração do Metal.md:L317",
         "note": "Nível 2 - Não é possível usar!"
       },
       {
         "level": 3,
+        "remove": [],
+        "immunity": [],
+        "push": null,
         "gap": "",
-        "pdr": 8,
-        "mechanic": "texto",
-        "damage": "",
-        "damageTypes": [],
-        "test": "",
-        "apply": "",
-        "buff": "",
-        "resource": "",
-        "limits": "",
+        "mechanic": "ataque",
+        "cost": {
+          "pdr": 8,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "acerto",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [
+          {
+            "dice": "6d10",
+            "flat": 0,
+            "attrs": [
+              "FOR"
+            ],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Concussão",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": true,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          },
+          {
+            "dice": "1d8",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": {
+              "unit": "acerto-forjado",
+              "attr": "",
+              "min": 0,
+              "max": null
+            },
+            "flatPerUnit": 0,
+            "type": "Concussão",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          },
+          {
+            "dice": "2d10",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Concussão",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": {
+              "quem": "self",
+              "resource": "",
+              "status": "metal-branco",
+              "min": null,
+              "max": null
+            },
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [
+          {
+            "name": "Acertos Forjados",
+            "target": "self",
+            "gain": 0,
+            "spend": 0,
+            "cap": 4,
+            "when": "uso",
+            "per": null,
+            "condition": "consome todos os acertos acumulados (até 4), mesmo se errar (L333)",
+            "mode": "",
+            "dice": "",
+            "attrs": [],
+            "spendAll": true,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
+        "limits": {
+          "perTurn": null,
+          "perCombat": 1,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [
+          {
+            "kind": "recurso-minimo",
+            "value": "Nível 3 de Respiração e 2 acertos acumulados pela 5ª Forma (L307)"
+          }
+        ],
+        "choice": [],
+        "unresolved": [
+          "L335: Metal Branco termina ao fim do golpe (consumo do estado): efeito de término não tipado no nível."
+        ],
+        "source": "Respiração do Metal.md:L319; Respiração do Metal.md:L325; Respiração do Metal.md:L305; Respiração do Metal.md:L307; Respiração do Metal.md:L309; Respiração do Metal.md:L311; Respiração do Metal.md:L313; Respiração do Metal.md:L323; Respiração do Metal.md:L331; Respiração do Metal.md:L333; Respiração do Metal.md:L335",
         "note": "Nível 3 - Causa 6d10 + FOR de dano de Concussão, acrescentando +1d8 para cada acerto acumulado através da Quinta Forma, até o máximo de quatro acertos. O golpe ignora Resistência a dano de Concussão do alvo. 8 PDR."
       },
       {
         "level": 4,
+        "remove": [],
+        "immunity": [],
+        "push": null,
         "gap": "",
-        "pdr": 10,
-        "mechanic": "texto",
-        "damage": "",
-        "damageTypes": [],
-        "test": "",
-        "apply": "",
-        "buff": "",
-        "resource": "",
-        "limits": "",
+        "mechanic": "ataque-teste-alvo",
+        "cost": {
+          "pdr": 10,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "acerto",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [
+          {
+            "dice": "8d10",
+            "flat": 0,
+            "attrs": [
+              "FOR"
+            ],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Concussão",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": true,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          },
+          {
+            "dice": "1d10",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": {
+              "unit": "acerto-forjado",
+              "attr": "",
+              "min": 0,
+              "max": null
+            },
+            "flatPerUnit": 0,
+            "type": "Concussão",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          },
+          {
+            "dice": "2d10",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Concussão",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": {
+              "quem": "self",
+              "resource": "",
+              "status": "metal-branco",
+              "min": null,
+              "max": null
+            },
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": {
+          "attr": "VIT",
+          "cd": {
+            "base": 10,
+            "attrs": [
+              "FOR"
+            ],
+            "levelHalf": false,
+            "fromRoll": "",
+            "perDamage": null
+          },
+          "onSuccess": "nada",
+          "onFail": "status",
+          "once": "nenhum",
+          "who": "alvo"
+        },
+        "apply": [
+          {
+            "status": "derrubado",
+            "dice": "",
+            "flat": 0,
+            "amountAttrs": [],
+            "perTurn": false,
+            "duration": {
+              "turns": null,
+              "until": ""
+            },
+            "stacking": "nenhum",
+            "condition": "falha-no-teste",
+            "once": false,
+            "test": null,
+            "recover": ""
+          }
+        ],
+        "buff": [],
+        "resource": [
+          {
+            "name": "Acertos Forjados",
+            "target": "self",
+            "gain": 0,
+            "spend": 0,
+            "cap": 4,
+            "when": "uso",
+            "per": null,
+            "condition": "consome todos os acertos acumulados (até 4), mesmo se errar (L333)",
+            "mode": "",
+            "dice": "",
+            "attrs": [],
+            "spendAll": true,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
+        "limits": {
+          "perTurn": null,
+          "perCombat": 1,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [
+          {
+            "kind": "recurso-minimo",
+            "value": "Nível 3 de Respiração e 2 acertos acumulados pela 5ª Forma (L307)"
+          }
+        ],
+        "choice": [],
+        "unresolved": [
+          "L321: ignora Resistências físicas aplicáveis: o contrato tem ignoresResistance só por dano; a referência a todas as Resistências físicas fica no texto."
+        ],
+        "source": "Respiração do Metal.md:L321; Respiração do Metal.md:L325; Respiração do Metal.md:L305; Respiração do Metal.md:L307; Respiração do Metal.md:L309; Respiração do Metal.md:L311; Respiração do Metal.md:L313; Respiração do Metal.md:L323; Respiração do Metal.md:L331; Respiração do Metal.md:L333; Respiração do Metal.md:L335",
         "note": "Nível 4 - Causa 8d10 + FOR de dano de Concussão, acrescentando +1d10 para cada acerto acumulado através da Quinta Forma, até o máximo de quatro acertos. O golpe ignora Resistências físicas aplicáveis contra seu dano. Se acertar, o alvo realiza um teste de VIT com CD igual a 10 + FOR do usuário. Caso falhe, recebe Derrubado. 10 PDR."
       }
     ],
     "variants": [],
-    "effects": [
-      {
-        "name": "Metal Branco: Golpe de Forja",
-        "note": "Se Metal Branco estiver ativo durante a execução da Oitava Forma, o ataque recebe +2d10 de Concussão. Após a resolução do golpe, Metal Branco é encerrado imediatamente, aplicando apenas o nível de Exaustão previsto para o fim desse estado."
-      },
-      {
-        "name": "Consumo dos Acúmulos",
-        "note": "A Oitava Forma utiliza uma única rolagem de Acerto. Após sua execução, todos os acertos acumulados pela Quinta Forma são consumidos, encerrando os bônus de características concedidos por ela, independentemente de o ataque acertar ou errar. Limite: Uma utilização por combate."
-      }
-    ],
-    "uncertain": []
+    "effects": [],
+    "uncertain": [],
+    "unresolved": [],
+    "source": "Respiração do Metal.md"
   },
   "folder": "5bb42fa33e8d08a4",
   "sort": 70,

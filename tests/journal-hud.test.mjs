@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
     TABS, addActorToFaction, buildContext, clampPan, formHtml, zoomView, newRecord, normalizeList, paragraphs,
-    removeFromFaction, removeRecord, upsertRecord, withNoteDraft
+    removeFromFaction, removeRecord, upsertRecord, withNoteDraft, NEFILIM_ID, nefilimEntry, normalizeNefilim
 } from '../module/core/journal-data.mjs';
 
 const mission = (id, extra = {}) => ({ id, title: id, status: 'active', visible: true, ...extra });
@@ -229,7 +229,7 @@ test('glue: settings de mundo, teclas, socket, permissões e releitura após o d
     resetFakes();
     const { module, registered, world, answers } = await glue();
     assert.deepEqual(Object.keys(registered.settings).sort(), ['journal.bestiary', 'journal.chronicle',
-        'journal.factions', 'journal.lore', 'journal.mapImage', 'journal.missions', 'journal.pins']);
+        'journal.factions', 'journal.lore', 'journal.mapImage', 'journal.missions', 'journal.nefilim.released', 'journal.pins']);
     assert.ok(Object.values(registered.settings).every((s) => s.scope === 'world' && s.config === false));
     assert.equal(registered.keys.openJournal.editable[0].key, 'KeyJ');
     assert.equal(registered.keys.closeJournal.uneditable[0].key, 'Escape');
@@ -750,4 +750,65 @@ test('anotação: trocar de anotação grava o rascunho da anterior mesmo sem sa
 test('formulário: o primeiro campo recebe o foco, não o botão Salvar', () => {
     assert.match(formHtml('notes', {}), /^<div class="form-group"><label>Título<\/label><div class="form-fields"><input autofocus type="text" name="title"/);
     assert.equal(formHtml('bestiary', {}).split('autofocus').length - 1, 1);
+});
+
+// Stub no formato do catálogo real (module/catalogs/ascensao-nefilim.json: { id, title, html }).
+const NEFILIM_STUB = { id: 'ascensao-nefilim', title: 'Ascensão Nefilim', html: '<h2>Regra</h2><p>Texto secreto</p>' };
+
+test('Ascensão Nefilim: formato do catálogo e quem vê com a trava fechada ou aberta', () => {
+    assert.deepEqual(normalizeNefilim(NEFILIM_STUB), NEFILIM_STUB);
+    assert.equal(normalizeNefilim({ id: 'x', title: 'y' }), null);
+    assert.equal(normalizeNefilim({ id: 'x', title: '', html: '<p>a</p>' }), null);
+    assert.equal(normalizeNefilim('lixo'), null);
+
+    assert.equal(nefilimEntry(NEFILIM_STUB, false, false), null, 'jogador com trava fechada não recebe nada');
+    assert.equal(nefilimEntry(NEFILIM_STUB, 'true', false), null, 'só true libera');
+    assert.equal(nefilimEntry(null, true, true), null, 'sem catálogo ninguém vê');
+    const gmLocked = nefilimEntry(NEFILIM_STUB, false, true);
+    assert.deepEqual([gmLocked.id, gmLocked.locked, gmLocked.reference], [NEFILIM_ID, true, true]);
+    assert.equal(nefilimEntry(NEFILIM_STUB, true, false).locked, false);
+
+    // contexto: o título nem chega ao jogador; o Mestre vê a entrada no topo do Lore
+    const data = { lore: [{ id: 'l1', title: 'Lenda', visible: true }] };
+    const player = buildContext(data, { tab: 'lore', selected: { lore: NEFILIM_ID } }, { isGM: false, nefilim: { catalog: NEFILIM_STUB, released: false } });
+    assert.ok(!JSON.stringify(player).includes('Ascensão Nefilim'));
+    assert.ok(!JSON.stringify(player).includes('Texto secreto'));
+    assert.equal(player.lore.selected.id, 'l1');
+    const gm = buildContext(data, {}, { isGM: true, nefilim: { catalog: NEFILIM_STUB, released: false } });
+    assert.deepEqual(gm.lore.entries.map((e) => e.id), [NEFILIM_ID, 'l1']);
+    const freed = buildContext(data, { selected: { lore: NEFILIM_ID } }, { isGM: false, nefilim: { catalog: NEFILIM_STUB, released: true } });
+    assert.equal(freed.lore.selected.html, NEFILIM_STUB.html);
+});
+
+test('Ascensão Nefilim: só o Mestre libera ou tranca, e o aviso vai pelo journal-refresh', async () => {
+    resetFakes();
+    const { module, registered, world } = await glue();
+    const realFetch = globalThis.fetch;
+    globalThis.fetch = async () => ({ ok: true, json: async () => NEFILIM_STUB });
+    try {
+        assert.equal(world.get('journal.nefilim.released'), false);
+        const hud = new module.JournalHud();
+        const { actions } = module.JournalHud.DEFAULT_OPTIONS;
+
+        game.user.isGM = false;
+        await actions.nefilimToggle.call(hud, {}, { dataset: {} });
+        assert.equal(world.get('journal.nefilim.released'), false, 'jogador não muda a trava');
+        assert.ok(!(await hud._prepareContext()).lore.entries.some((e) => e.id === NEFILIM_ID));
+
+        game.user.isGM = true;
+        const emitted = registered.emitted.length;
+        await actions.nefilimToggle.call(hud, {}, { dataset: {} });
+        assert.equal(world.get('journal.nefilim.released'), true);
+        assert.deepEqual(registered.emitted.at(-1), ['system.night-assassins', { type: 'journal-refresh' }]);
+        assert.equal(registered.emitted.length, emitted + 1);
+
+        game.user.isGM = false;
+        const freed = await hud._prepareContext();
+        assert.equal(freed.lore.entries[0].title, 'Ascensão Nefilim');
+        game.user.isGM = true;
+        await actions.nefilimToggle.call(hud, {}, { dataset: {} });
+        assert.equal(world.get('journal.nefilim.released'), false);
+    } finally {
+        globalThis.fetch = realFetch;
+    }
 });

@@ -1,16 +1,19 @@
 {
   "_id": "85440343fc0cd4fd",
   "_key": "!items!85440343fc0cd4fd",
-  "name": "7º Estilo - Ventania: Rajadas Repentinas",
+  "name": "7ª Forma - Ventania: Rajadas Repentinas",
   "type": "form",
   "img": "icons/svg/item-bag.svg",
   "system": {
     "breathing": "vento",
     "catalogId": "vento_08",
+    "itemKey": "vento.7",
+    "groupKey": "",
+    "variantLabel": "",
     "order": 7,
-    "name": "Ventania: Rajadas Repentinas",
-    "nameJp": "",
-    "sheet": "Respiração do Vento.md:410",
+    "name": "7ª Forma - Ventania: Rajadas Repentinas",
+    "nameJp": "Shichi no Kata - Keifū Tengu Kaze",
+    "sheet": "Respiração do Vento.md:L410-L446",
     "maneuver": {
       "label": "Especial",
       "mode": "one",
@@ -20,80 +23,409 @@
     },
     "requiredBreathingLevel": 1,
     "levelsShared": false,
-    "note": "Shichi no Kata - Keifū Tengu Kaze Tipo de Manobra: Especial O praticante movimenta sua arma e cria um vendaval que acompanha todos os ataques realizados durante o próprio turno. As rajadas aumentam a força do impacto e podem derrubar os inimigos. Cada inimigo atacado durante o turno deverá realizar um teste de VIT contra a CD correspondente ao Nível de Respiração. Cada alvo realiza esse teste apenas uma vez por ativação, mesmo que receba vários ataques. O dano de Concussão ocorre quando o alvo falha no teste de resistência, além do dano causado pelo ataque original.",
+    "note": "",
     "levels": [
       {
         "level": 1,
+        "remove": [],
+        "immunity": [],
+        "push": null,
         "gap": "",
-        "pdr": 4,
-        "mechanic": "ataque-com-teste-prévio",
-        "damage": "2d6 de Dano de Concussão",
-        "damageTypes": [],
-        "test": "VIT contra CD 9 + DEX (falha: Derrubado)",
-        "apply": "",
-        "buff": "",
-        "resource": "",
-        "limits": "",
-        "note": "Nível 1 - O inimigo testa VIT contra CD 9 + DEX. Em caso de falha, sofre 2d6 de Dano de Concussão e fica Derrubado. 4 PDR."
+        "mechanic": "ataque-teste-alvo",
+        "cost": {
+          "pdr": 4,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [
+          {
+            "dice": "2d6",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Concussão",
+            "scope": "alvo",
+            "when": "falha-no-teste",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": {
+          "attr": "VIT",
+          "cd": {
+            "base": 9,
+            "attrs": [
+              "DEX"
+            ],
+            "levelHalf": false,
+            "fromRoll": "",
+            "perDamage": null
+          },
+          "onSuccess": "nada",
+          "onFail": "dano-e-status",
+          "once": "por-ativacao",
+          "who": "alvo"
+        },
+        "apply": [
+          {
+            "status": "derrubado",
+            "dice": "",
+            "flat": 0,
+            "amountAttrs": [],
+            "perTurn": false,
+            "duration": {
+              "turns": null,
+              "until": ""
+            },
+            "stacking": "nenhum",
+            "condition": "falha-no-teste",
+            "once": true,
+            "test": null,
+            "recover": "acao-especial-proximo-turno"
+          }
+        ],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [],
+        "source": "Respiração do Vento.md:L414; Respiração do Vento.md:L420; Respiração do Vento.md:L422; Respiração do Vento.md:L434; Respiração do Vento.md:L436; Respiração do Vento.md:L438",
+        "note": "Tipo de Manobra: Especial"
       },
       {
         "level": 2,
+        "remove": [],
+        "immunity": [],
+        "push": null,
         "gap": "",
-        "pdr": 4,
-        "mechanic": "ataque-com-teste-prévio",
-        "damage": "2d6 de Dano de Concussão",
-        "damageTypes": [],
-        "test": "VIT contra CD 10 + DEX",
-        "apply": "",
-        "buff": "",
-        "resource": "",
-        "limits": "",
-        "note": "Nível 2 - A CD aumenta para 10 + DEX. Mantém os 2d6 de Concussão. 4 PDR."
+        "mechanic": "ataque-teste-alvo",
+        "cost": {
+          "pdr": 4,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [
+          {
+            "dice": "2d6",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Concussão",
+            "scope": "alvo",
+            "when": "falha-no-teste",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": {
+          "attr": "VIT",
+          "cd": {
+            "base": 10,
+            "attrs": [
+              "DEX"
+            ],
+            "levelHalf": false,
+            "fromRoll": "",
+            "perDamage": null
+          },
+          "onSuccess": "nada",
+          "onFail": "dano-e-status",
+          "once": "por-ativacao",
+          "who": "alvo"
+        },
+        "apply": [
+          {
+            "status": "derrubado",
+            "dice": "",
+            "flat": 0,
+            "amountAttrs": [],
+            "perTurn": false,
+            "duration": {
+              "turns": null,
+              "until": ""
+            },
+            "stacking": "nenhum",
+            "condition": "falha-no-teste",
+            "once": true,
+            "test": null,
+            "recover": "acao-especial-proximo-turno"
+          }
+        ],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [],
+        "source": "Respiração do Vento.md:L414; Respiração do Vento.md:L420; Respiração do Vento.md:L424; Respiração do Vento.md:L434; Respiração do Vento.md:L436; Respiração do Vento.md:L438",
+        "note": "Tipo de Manobra: Especial"
       },
       {
         "level": 3,
+        "remove": [],
+        "immunity": [],
+        "push": null,
         "gap": "",
-        "pdr": 5,
-        "mechanic": "ataque-com-teste-prévio",
-        "damage": "3d6 de Dano de Concussão",
-        "damageTypes": [],
-        "test": "VIT contra CD 10 + DEX",
-        "apply": "",
-        "buff": "",
-        "resource": "",
-        "limits": "",
-        "note": "Nível 3 - O dano aumenta para 3d6 de Concussão, mantendo CD 10 + DEX. 5 PDR."
+        "mechanic": "ataque-teste-alvo",
+        "cost": {
+          "pdr": 5,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [
+          {
+            "dice": "3d6",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Concussão",
+            "scope": "alvo",
+            "when": "falha-no-teste",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": {
+          "attr": "VIT",
+          "cd": {
+            "base": 10,
+            "attrs": [
+              "DEX"
+            ],
+            "levelHalf": false,
+            "fromRoll": "",
+            "perDamage": null
+          },
+          "onSuccess": "nada",
+          "onFail": "dano-e-status",
+          "once": "por-ativacao",
+          "who": "alvo"
+        },
+        "apply": [
+          {
+            "status": "derrubado",
+            "dice": "",
+            "flat": 0,
+            "amountAttrs": [],
+            "perTurn": false,
+            "duration": {
+              "turns": null,
+              "until": ""
+            },
+            "stacking": "nenhum",
+            "condition": "falha-no-teste",
+            "once": true,
+            "test": null,
+            "recover": "acao-especial-proximo-turno"
+          }
+        ],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [],
+        "source": "Respiração do Vento.md:L414; Respiração do Vento.md:L420; Respiração do Vento.md:L426; Respiração do Vento.md:L430; Respiração do Vento.md:L434; Respiração do Vento.md:L436; Respiração do Vento.md:L438",
+        "note": "Tipo de Manobra: Especial"
       },
       {
         "level": 4,
+        "remove": [],
+        "immunity": [],
+        "push": null,
         "gap": "",
-        "pdr": 5,
-        "mechanic": "ataque-com-teste-prévio",
-        "damage": "3d6 de Dano de Concussão",
-        "damageTypes": [],
-        "test": "VIT contra CD 12 + DEX",
-        "apply": "",
-        "buff": "",
-        "resource": "",
-        "limits": "",
-        "note": "Nível 4 - A CD aumenta para 12 + DEX, mantendo os 3d6 de Concussão. 5 PDR."
+        "mechanic": "ataque-teste-alvo",
+        "cost": {
+          "pdr": 5,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [
+          {
+            "dice": "3d6",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Concussão",
+            "scope": "alvo",
+            "when": "falha-no-teste",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": {
+          "attr": "VIT",
+          "cd": {
+            "base": 12,
+            "attrs": [
+              "DEX"
+            ],
+            "levelHalf": false,
+            "fromRoll": "",
+            "perDamage": null
+          },
+          "onSuccess": "nada",
+          "onFail": "dano-e-status",
+          "once": "por-ativacao",
+          "who": "alvo"
+        },
+        "apply": [
+          {
+            "status": "derrubado",
+            "dice": "",
+            "flat": 0,
+            "amountAttrs": [],
+            "perTurn": false,
+            "duration": {
+              "turns": null,
+              "until": ""
+            },
+            "stacking": "nenhum",
+            "condition": "falha-no-teste",
+            "once": true,
+            "test": null,
+            "recover": "acao-especial-proximo-turno"
+          }
+        ],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [],
+        "source": "Respiração do Vento.md:L414; Respiração do Vento.md:L420; Respiração do Vento.md:L428; Respiração do Vento.md:L430; Respiração do Vento.md:L434; Respiração do Vento.md:L436; Respiração do Vento.md:L438",
+        "note": "Tipo de Manobra: Especial"
       }
     ],
     "variants": [],
-    "effects": [
-      {
-        "name": "Efeito Especial - Queda Violenta",
-        "note": "O inimigo que falhar no teste ficará Derrubado. Como efeito específico desta Forma, deverá gastar sua Ação Especial no próximo turno para recuperar a postura e levantar-se. Essa exigência especial substitui, nessa situação, o custo normal de metade da Ação de Movimento utilizado pelo status Derrubado comum."
-      },
-      {
-        "name": "Efeito Especial - Impulso Aéreo",
-        "note": "O praticante poderá utilizar o 5º Estilo, Vendaval de Inverno, no mesmo turno após ativar Rajadas Repentinas, sem precisar obter uma posição elevada através de sua Ação de Movimento. A combinação exige as ações correspondentes às duas técnicas e o pagamento normal de seus custos de PDR. O impulso não concede ações adicionais."
-      }
-    ],
-    "uncertain": []
+    "effects": [],
+    "uncertain": [],
+    "unresolved": [],
+    "source": "Respiração do Vento.md"
   },
   "folder": "ca8acdbe6e9ac05c",
-  "sort": 60,
+  "sort": 100,
   "flags": {},
   "effects": [],
   "_stats": {}

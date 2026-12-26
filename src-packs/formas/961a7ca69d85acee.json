@@ -1,0 +1,157 @@
+{
+  "_id": "961a7ca69d85acee",
+  "_key": "!items!961a7ca69d85acee",
+  "name": "Passiva Especial - Aura de Sangue",
+  "type": "breathing-passive",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "breathing": "sangue",
+    "order": 1,
+    "name": "Passiva Especial - Aura de Sangue",
+    "nameJp": "",
+    "sheet": "Respiração do Sangue.md:Respiração do Sangue.md:L59-L114",
+    "kind": "recurso",
+    "note": "",
+    "effects": [],
+    "uncertain": [
+      "L87: exemplo de geração (3 Gotas no teto da rodada): o limite de 3 por rodada é o limit perRound da passiva."
+    ],
+    "unresolved": [
+      "L89: não geram Gotas autolesão, PDV pago para amplificar Pactos, dano direto de ataques comuns ou da Drenagem: exclusões de geração não têm campo.",
+      "L105: exemplo de cura com 6 Gotas (1d6 + 3 + 3d4): cura de Maré não tem campo no contrato; os patamares dão só a nota.",
+      "L109-L113: manifestação visível; não revela criaturas ocultas nem confere percepção especial."
+    ],
+    "source": "Respiração do Sangue.md:L65;L66;L67;L68;L69;L75;L77;L79;L81;L83;L85;L87;L89;L97;L99;L101;L105;L109;L111;L113",
+    "resources": [
+      {
+        "name": "Gotas de Vida",
+        "unit": "gota",
+        "cap": 7,
+        "gains": [
+          {
+            "when": "dano-sofrido",
+            "amount": 1,
+            "faixa": {
+              "min": 1,
+              "max": 9
+            },
+            "per": null,
+            "damageTypes": [],
+            "condition": "dano hostil efetivo de 1 a 9 PDV, depois de reduções e defesas (L81)",
+            "bonusIfSwitch": 0
+          },
+          {
+            "when": "dano-sofrido",
+            "amount": 2,
+            "faixa": {
+              "min": 10,
+              "max": 19
+            },
+            "per": null,
+            "damageTypes": [],
+            "condition": "dano efetivo de 10 a 19 PDV (L83)",
+            "bonusIfSwitch": 0
+          },
+          {
+            "when": "dano-sofrido",
+            "amount": 3,
+            "faixa": {
+              "min": 20,
+              "max": null
+            },
+            "per": null,
+            "damageTypes": [],
+            "condition": "dano efetivo de 20 PDV ou mais (L85)",
+            "bonusIfSwitch": 0
+          },
+          {
+            "when": "turno",
+            "amount": 1,
+            "faixa": {
+              "min": 1,
+              "max": 9
+            },
+            "per": null,
+            "damageTypes": [],
+            "condition": "Sangramento ou Hemorragia de Pactos que retira 1 a 9 PDV no início do turno do inimigo (L77)",
+            "bonusIfSwitch": 0
+          },
+          {
+            "when": "turno",
+            "amount": 2,
+            "faixa": {
+              "min": 10,
+              "max": 19
+            },
+            "per": null,
+            "damageTypes": [],
+            "condition": "Sangramento ou Hemorragia de Pactos: 10 a 19 PDV (L77, L83)",
+            "bonusIfSwitch": 0
+          },
+          {
+            "when": "turno",
+            "amount": 3,
+            "faixa": {
+              "min": 20,
+              "max": null
+            },
+            "per": null,
+            "damageTypes": [],
+            "condition": "Sangramento ou Hemorragia de Pactos: 20 PDV ou mais (L85)",
+            "bonusIfSwitch": 0
+          }
+        ],
+        "losses": [
+          {
+            "when": "inconsciente-beira-morte",
+            "amount": null,
+            "condition": "reserva zerada ao ficar Inconsciente ou À Beira da Morte (L69)"
+          },
+          {
+            "when": "combate",
+            "amount": null,
+            "condition": "reserva zerada ao fim do combate (L69)"
+          }
+        ],
+        "spends": [],
+        "tiers": [
+          {
+            "at": 2,
+            "buff": [],
+            "damage": [],
+            "apply": [],
+            "note": "Maré Crescente (5º Pacto, L97): +1d4 PDV por alvo elegível, sem consumir Gotas."
+          },
+          {
+            "at": 4,
+            "buff": [],
+            "damage": [],
+            "apply": [],
+            "note": "Maré Crescente (L99): +2d4 PDV por alvo."
+          },
+          {
+            "at": 6,
+            "buff": [],
+            "damage": [],
+            "apply": [],
+            "note": "Maré Crescente (L101): +3d4 PDV por alvo; o Banho de Sangue exige 7 Gotas (L116)."
+          }
+        ],
+        "recover": null,
+        "clearsAt": "combate"
+      }
+    ],
+    "states": [],
+    "limits": {
+      "perTurn": null,
+      "perCombat": null,
+      "perRound": 3,
+      "cooldown": null
+    }
+  },
+  "folder": "cb728f733de015f5",
+  "sort": 120,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

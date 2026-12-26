@@ -1,0 +1,475 @@
+{
+  "_id": "01df1d4966b93ee7",
+  "_key": "!items!01df1d4966b93ee7",
+  "name": "7ª Forma - Deus do Trovão Flamejante",
+  "type": "form",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "breathing": "trovao",
+    "catalogId": "trovao_07",
+    "itemKey": "trovao.7",
+    "groupKey": "",
+    "variantLabel": "",
+    "order": 7,
+    "name": "7ª Forma - Deus do Trovão Flamejante",
+    "nameJp": "Shichi no Kata - Honoikazuchi no Kami",
+    "sheet": "Respiração do Trovão.md:L454-L504",
+    "maneuver": {
+      "label": "Todas as Ações do Turno, exceto Reação",
+      "mode": "or",
+      "keys": [
+        "única",
+        "ataque",
+        "especial",
+        "movimento",
+        "completa"
+      ]
+    },
+    "requiredBreathingLevel": 3,
+    "levelsShared": false,
+    "note": "",
+    "levels": [
+      {
+        "level": 1,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "intencional",
+        "mechanic": null,
+        "cost": {
+          "pdr": null,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [],
+        "source": "Respiração do Trovão.md:L482",
+        "note": "Nível 1 - Não é possível utilizar esta técnica."
+      },
+      {
+        "level": 2,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "intencional",
+        "mechanic": null,
+        "cost": {
+          "pdr": null,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [],
+        "source": "Respiração do Trovão.md:L484",
+        "note": "Nível 2 - Não é possível utilizar esta técnica."
+      },
+      {
+        "level": 3,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "ataque",
+        "cost": {
+          "pdr": 7,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [
+            {
+              "kind": "exaustao",
+              "amount": 1,
+              "when": "apos-execucao",
+              "resource": "",
+              "all": false,
+              "max": null
+            }
+          ],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "acerto",
+          "bonus": 0,
+          "advantage": true,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "defesa",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [
+          {
+            "dice": "",
+            "flat": 0,
+            "attrs": [],
+            "weapon": {
+              "mode": "soma",
+              "multiplier": 1,
+              "attrsBefore": []
+            },
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "da-arma",
+            "scope": "alvo",
+            "when": "primeiro-golpe",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          },
+          {
+            "dice": "3d6",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Cortante",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          },
+          {
+            "dice": "1d6",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": {
+              "unit": "energia-3",
+              "attr": "",
+              "min": 0,
+              "max": 12
+            },
+            "flatPerUnit": 0,
+            "type": "Trovejante",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          },
+          {
+            "dice": "1d6",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "indefinido",
+            "scope": "self",
+            "when": "sempre",
+            "perTarget": false,
+            "ignoresResistance": true,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [
+          {
+            "name": "Energia",
+            "target": "self",
+            "gain": 0,
+            "spend": 0,
+            "cap": null,
+            "when": "uso",
+            "per": null,
+            "condition": "consome toda a Energia declarada antes da execução (L470)",
+            "mode": "",
+            "dice": "",
+            "attrs": [],
+            "spendAll": true,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
+        "limits": {
+          "perTurn": null,
+          "perCombat": 1,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": {
+          "distance": 12,
+          "noOA": true
+        },
+        "range": null,
+        "requires": [
+          {
+            "kind": "nivel-respiracao",
+            "value": "3 (L460)"
+          },
+          {
+            "kind": "recurso-minimo",
+            "value": "15 pontos de Energia (L472)"
+          }
+        ],
+        "choice": [],
+        "unresolved": [
+          "L486: a perda de 1d6 PDV é dano a si mesmo sem tipo; a regra de não reduzir por Resistência a Dano é tipada, o tipo não."
+        ],
+        "source": "Respiração do Trovão.md:L456; Respiração do Trovão.md:L460; Respiração do Trovão.md:L462; Respiração do Trovão.md:L464; Respiração do Trovão.md:L466; Respiração do Trovão.md:L468; Respiração do Trovão.md:L470; Respiração do Trovão.md:L472; Respiração do Trovão.md:L474; Respiração do Trovão.md:L476; Respiração do Trovão.md:L478; Respiração do Trovão.md:L480; Respiração do Trovão.md:L486; Respiração do Trovão.md:L490; Respiração do Trovão.md:L492; Respiração do Trovão.md:L494",
+        "note": "Shichi no Kata - Honoikazuchi no Kami"
+      },
+      {
+        "level": 4,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "ataque",
+        "cost": {
+          "pdr": 7,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [
+            {
+              "kind": "exaustao",
+              "amount": 1,
+              "when": "apos-execucao",
+              "resource": "",
+              "all": false,
+              "max": null
+            }
+          ],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "acerto",
+          "bonus": 0,
+          "advantage": true,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "defesa",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [
+          {
+            "dice": "",
+            "flat": 0,
+            "attrs": [],
+            "weapon": {
+              "mode": "soma",
+              "multiplier": 1,
+              "attrsBefore": []
+            },
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "da-arma",
+            "scope": "alvo",
+            "when": "primeiro-golpe",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          },
+          {
+            "dice": "4d6",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Cortante",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          },
+          {
+            "dice": "1d6",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": {
+              "unit": "energia-3",
+              "attr": "",
+              "min": 0,
+              "max": 16
+            },
+            "flatPerUnit": 0,
+            "type": "Trovejante",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          },
+          {
+            "dice": "1d4",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "indefinido",
+            "scope": "self",
+            "when": "sempre",
+            "perTarget": false,
+            "ignoresResistance": true,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [
+          {
+            "name": "Energia",
+            "target": "self",
+            "gain": 0,
+            "spend": 0,
+            "cap": null,
+            "when": "uso",
+            "per": null,
+            "condition": "consome toda a Energia declarada antes da execução (L470)",
+            "mode": "",
+            "dice": "",
+            "attrs": [],
+            "spendAll": true,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
+        "limits": {
+          "perTurn": null,
+          "perCombat": 1,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": {
+          "distance": 12,
+          "noOA": true
+        },
+        "range": null,
+        "requires": [
+          {
+            "kind": "nivel-respiracao",
+            "value": "4 (L460)"
+          },
+          {
+            "kind": "recurso-minimo",
+            "value": "15 pontos de Energia (L472)"
+          }
+        ],
+        "choice": [],
+        "unresolved": [
+          "L488: a perda de 1d4 PDV é dano a si mesmo sem tipo; a regra de não reduzir por Resistência a Dano é tipada, o tipo não."
+        ],
+        "source": "Respiração do Trovão.md:L456; Respiração do Trovão.md:L460; Respiração do Trovão.md:L462; Respiração do Trovão.md:L464; Respiração do Trovão.md:L466; Respiração do Trovão.md:L468; Respiração do Trovão.md:L470; Respiração do Trovão.md:L472; Respiração do Trovão.md:L474; Respiração do Trovão.md:L476; Respiração do Trovão.md:L478; Respiração do Trovão.md:L480; Respiração do Trovão.md:L488; Respiração do Trovão.md:L490; Respiração do Trovão.md:L492; Respiração do Trovão.md:L494",
+        "note": "Shichi no Kata - Honoikazuchi no Kami"
+      }
+    ],
+    "variants": [],
+    "effects": [],
+    "uncertain": [],
+    "unresolved": [
+      "L496-L502: Interação com Overpower (executar o 7º Estilo durante a Sobrecarga consome a Energia, encerra a Sobrecarga e não soma Exaustão): interação com o estado não tipada.",
+      "L460: o requisito de Nível 3 vale para o 7º Estilo; Mestre de Uma Coisa Só pode aprendê-lo ao Nível 3 (L462): regra de especialização, sem campo."
+    ],
+    "source": "Respiração do Trovão.md"
+  },
+  "folder": "88938084b7027587",
+  "sort": 100,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

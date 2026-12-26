@@ -1,0 +1,243 @@
+{
+  "_id": "8ba743b4871ccc22",
+  "_key": "!items!8ba743b4871ccc22",
+  "name": "5º Estilo - Amor Oscilante, Garras Desordenadas",
+  "type": "form",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "breathing": "amor",
+    "catalogId": "",
+    "itemKey": "amor.5",
+    "groupKey": "",
+    "variantLabel": "",
+    "order": 5,
+    "name": "Amor Oscilante, Garras Desordenadas",
+    "nameJp": "",
+    "sheet": "Respiração do Amor.md:156",
+    "maneuver": {
+      "label": "Especial",
+      "mode": "one",
+      "keys": [
+        "especial"
+      ]
+    },
+    "requiredBreathingLevel": 2,
+    "levelsShared": false,
+    "note": "Go no Kata - Yurameku Renjō Midarezume Tipo de Manobra: Especial O praticante executa uma sequência de movimentos acrobáticos e golpes sinuosos, envolvendo a arma ao redor do adversário para realizar um ataque concentrado. O dano adicional é aplicado uma única vez, mesmo que o ataque realize vários golpes.",
+    "levels": [
+      {
+        "level": 1,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "intencional",
+        "mechanic": null,
+        "cost": {
+          "pdr": null,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [],
+        "source": "Respiração do Amor.md",
+        "note": "Nível 1 - Não é possível utilizar."
+      },
+      {
+        "level": 2,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração do Amor.md",
+        "cost": {
+          "pdr": 4,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 2 - Acrescenta 2d8 de Dano Cortante ao próximo Ataque Padrão realizado neste turno, caso acerte. 4 PDR."
+        ],
+        "note": "Nível 2 - Acrescenta 2d8 de Dano Cortante ao próximo Ataque Padrão realizado neste turno, caso acerte. 4 PDR."
+      },
+      {
+        "level": 3,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração do Amor.md",
+        "cost": {
+          "pdr": 5,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 3 - O dano adicional aumenta para 3d8. 5 PDR."
+        ],
+        "note": "Nível 3 - O dano adicional aumenta para 3d8. 5 PDR."
+      },
+      {
+        "level": 4,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração do Amor.md",
+        "cost": {
+          "pdr": 6,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 4 - O dano adicional aumenta para 4d8 + CAR, limitado a +4 de bônus fixo. 6 PDR."
+        ],
+        "note": "Nível 4 - O dano adicional aumenta para 4d8 + CAR, limitado a +4 de bônus fixo. 6 PDR."
+      }
+    ],
+    "variants": [],
+    "effects": [
+      {
+        "name": "Fonte de Amor Eterno",
+        "note": "Ao acertar o ataque fortalecido por esta técnica, o praticante poderá pagar 2 PDR adicionais e escolher um dos seguintes efeitos: Romeu e Julieta: Sua Fonte de Amor Eterno recebe Vantagem no próximo ataque realizado até o final do próximo turno dela. Akai-Ito: O praticante e sua Fonte de Amor Eterno recuperam 1d4 PDV cada um, respeitando seus limites máximos de vida. Cada efeito poderá ser ativado uma única vez por combate. Uma mesma execução da 5ª Forma não poderá ativar ambos. Akai-Ito não concede técnicas adicionais, Ações Extras ou novas utilizações da Respiração da Recuperação."
+      }
+    ],
+    "uncertain": [],
+    "unresolved": [],
+    "source": "Respiração do Amor.md"
+  },
+  "folder": "eb8834add5ea4769",
+  "sort": 40,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

@@ -7,10 +7,13 @@
   "system": {
     "breathing": "metal",
     "catalogId": "metal_06",
+    "itemKey": "metal.5",
+    "groupKey": "",
+    "variantLabel": "",
     "order": 5,
-    "name": "Forjado na Batalha",
-    "nameJp": "",
-    "sheet": "Respiração do Metal.md:203",
+    "name": "5ª Forma - Forjado na Batalha",
+    "nameJp": "Go no Kata - Tatakai de Kitaerareta",
+    "sheet": "Respiração do Metal.md:L203-L229",
     "maneuver": {
       "label": "Especial",
       "mode": "one",
@@ -20,68 +23,292 @@
     },
     "requiredBreathingLevel": 1,
     "levelsShared": true,
-    "note": "Go no Kata: Tatakai de Kitaerareta Tipo de Manobra: Especial Ao executar esta técnica durante um Ataque Padrão, a Nichirin começa a acumular Status de Metal. Cada golpe bem-sucedido fortalece progressivamente o usuário, concedendo modificadores às suas características. A Forma dura 8 turnos após sua ativação. O bônus de cada estágio substitui o anterior, não sendo cumulativo. 1 Acerto - Duro como Ferro: Ganha +1 de FOR. 2 Acertos - Versátil como Chumbo: Ganha +1 de FOR e +1 de FDV. 3 Acertos - Precioso como Titânio: Ganha +2 de FOR e +1 de FDV. 4 Acertos - Banhado a Ouro: Ganha +2 de FOR e +2 de FDV. Custo Fixo de Ativação: 4 PDR. Os acertos são acumulados durante a duração da técnica, até o máximo de quatro. Acertos adicionais no mesmo turno podem contribuir para a progressão, desde que sejam obtidos por ataques legitimamente disponíveis. Os acertos acumulados também podem ser utilizados pela Oitava Forma.",
+    "note": "",
     "levels": [
       {
         "level": 1,
+        "remove": [],
+        "immunity": [],
+        "push": null,
         "gap": "",
-        "pdr": 4,
-        "mechanic": "texto",
-        "damage": "",
-        "damageTypes": [],
-        "test": "",
-        "apply": "",
-        "buff": "",
-        "resource": "",
-        "limits": "",
-        "note": ""
+        "mechanic": "recurso",
+        "cost": {
+          "pdr": 4,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [
+          {
+            "name": "Acertos Forjados",
+            "target": "self",
+            "gain": 1,
+            "spend": 0,
+            "cap": 4,
+            "when": "acerto",
+            "per": null,
+            "condition": "golpe bem-sucedido acumula a progressão; máximo de quatro (L225)",
+            "mode": "",
+            "dice": "",
+            "attrs": [],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "L215-L221: bônus de FOR e FDV por estágio (1 a 4 acertos), que substituem o anterior: o buff não tem campo de bônus de atributo nem de substituição por estágio.",
+          "L211: a Forma dura 8 turnos após a ativação: duração de recurso de Forma não tipada.",
+          "L229: os acertos acumulados podem ser usados pela 8ª Forma (ver o Item da 8ª)."
+        ],
+        "source": "Respiração do Metal.md:L223; Respiração do Metal.md:L209; Respiração do Metal.md:L211; Respiração do Metal.md:L213; Respiração do Metal.md:L225; Respiração do Metal.md:L227; Respiração do Metal.md:L229",
+        "note": "Custo Fixo de Ativação: 4 PDR."
       },
       {
         "level": 2,
+        "remove": [],
+        "immunity": [],
+        "push": null,
         "gap": "",
-        "pdr": 4,
-        "mechanic": "texto",
-        "damage": "",
-        "damageTypes": [],
-        "test": "",
-        "apply": "",
-        "buff": "",
-        "resource": "",
-        "limits": "",
-        "note": ""
+        "mechanic": "recurso",
+        "cost": {
+          "pdr": 4,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [
+          {
+            "name": "Acertos Forjados",
+            "target": "self",
+            "gain": 1,
+            "spend": 0,
+            "cap": 4,
+            "when": "acerto",
+            "per": null,
+            "condition": "golpe bem-sucedido acumula a progressão; máximo de quatro (L225)",
+            "mode": "",
+            "dice": "",
+            "attrs": [],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "L215-L221: bônus de FOR e FDV por estágio (1 a 4 acertos), que substituem o anterior: o buff não tem campo de bônus de atributo nem de substituição por estágio.",
+          "L211: a Forma dura 8 turnos após a ativação: duração de recurso de Forma não tipada.",
+          "L229: os acertos acumulados podem ser usados pela 8ª Forma (ver o Item da 8ª)."
+        ],
+        "source": "Respiração do Metal.md:L223; Respiração do Metal.md:L209; Respiração do Metal.md:L211; Respiração do Metal.md:L213; Respiração do Metal.md:L225; Respiração do Metal.md:L227; Respiração do Metal.md:L229",
+        "note": "Custo Fixo de Ativação: 4 PDR."
       },
       {
         "level": 3,
+        "remove": [],
+        "immunity": [],
+        "push": null,
         "gap": "",
-        "pdr": 4,
-        "mechanic": "texto",
-        "damage": "",
-        "damageTypes": [],
-        "test": "",
-        "apply": "",
-        "buff": "",
-        "resource": "",
-        "limits": "",
-        "note": ""
+        "mechanic": "recurso",
+        "cost": {
+          "pdr": 4,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [
+          {
+            "name": "Acertos Forjados",
+            "target": "self",
+            "gain": 1,
+            "spend": 0,
+            "cap": 4,
+            "when": "acerto",
+            "per": null,
+            "condition": "golpe bem-sucedido acumula a progressão; máximo de quatro (L225)",
+            "mode": "",
+            "dice": "",
+            "attrs": [],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "L215-L221: bônus de FOR e FDV por estágio (1 a 4 acertos), que substituem o anterior: o buff não tem campo de bônus de atributo nem de substituição por estágio.",
+          "L211: a Forma dura 8 turnos após a ativação: duração de recurso de Forma não tipada.",
+          "L229: os acertos acumulados podem ser usados pela 8ª Forma (ver o Item da 8ª)."
+        ],
+        "source": "Respiração do Metal.md:L223; Respiração do Metal.md:L209; Respiração do Metal.md:L211; Respiração do Metal.md:L213; Respiração do Metal.md:L225; Respiração do Metal.md:L227; Respiração do Metal.md:L229",
+        "note": "Custo Fixo de Ativação: 4 PDR."
       },
       {
         "level": 4,
+        "remove": [],
+        "immunity": [],
+        "push": null,
         "gap": "",
-        "pdr": 4,
-        "mechanic": "texto",
-        "damage": "",
-        "damageTypes": [],
-        "test": "",
-        "apply": "",
-        "buff": "",
-        "resource": "",
-        "limits": "",
-        "note": ""
+        "mechanic": "recurso",
+        "cost": {
+          "pdr": 4,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [
+          {
+            "name": "Acertos Forjados",
+            "target": "self",
+            "gain": 1,
+            "spend": 0,
+            "cap": 4,
+            "when": "acerto",
+            "per": null,
+            "condition": "golpe bem-sucedido acumula a progressão; máximo de quatro (L225)",
+            "mode": "",
+            "dice": "",
+            "attrs": [],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "L215-L221: bônus de FOR e FDV por estágio (1 a 4 acertos), que substituem o anterior: o buff não tem campo de bônus de atributo nem de substituição por estágio.",
+          "L211: a Forma dura 8 turnos após a ativação: duração de recurso de Forma não tipada.",
+          "L229: os acertos acumulados podem ser usados pela 8ª Forma (ver o Item da 8ª)."
+        ],
+        "source": "Respiração do Metal.md:L223; Respiração do Metal.md:L209; Respiração do Metal.md:L211; Respiração do Metal.md:L213; Respiração do Metal.md:L225; Respiração do Metal.md:L227; Respiração do Metal.md:L229",
+        "note": "Custo Fixo de Ativação: 4 PDR."
       }
     ],
     "variants": [],
     "effects": [],
-    "uncertain": []
+    "uncertain": [
+      "A ficha não tem níveis para a 5ª Forma: o custo fixo (4 PDR, L223) vale para os quatro níveis do contrato, com o mesmo efeito."
+    ],
+    "unresolved": [],
+    "source": "Respiração do Metal.md"
   },
   "folder": "5bb42fa33e8d08a4",
   "sort": 40,

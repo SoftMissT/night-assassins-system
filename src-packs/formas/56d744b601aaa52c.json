@@ -1,0 +1,659 @@
+{
+  "_id": "56d744b601aaa52c",
+  "_key": "!items!56d744b601aaa52c",
+  "name": "7ª Forma - Cauda do Profeta",
+  "type": "form",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "breathing": "raposa",
+    "catalogId": "raposa_08",
+    "itemKey": "raposa.7",
+    "groupKey": "",
+    "variantLabel": "",
+    "order": 7,
+    "name": "Cauda do Profeta",
+    "nameJp": "",
+    "sheet": "Respiração da Raposa.md:365",
+    "maneuver": {
+      "label": "Ataque",
+      "mode": "one",
+      "keys": [
+        "ataque"
+      ]
+    },
+    "requiredBreathingLevel": 2,
+    "levelsShared": false,
+    "note": "Shichi no Kata - Yogen-sha no Shippo Tipo de Manobra: Ataque O praticante manifesta sete caudas espirituais que atacam violentamente um inimigo durante três turnos consecutivos. A técnica possui duas modalidades.",
+    "levels": [
+      {
+        "level": 1,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "intencional",
+        "mechanic": null,
+        "cost": {
+          "pdr": null,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [],
+        "source": "Respiração da Raposa.md",
+        "note": "Nível 1 - Não é possível utilizar esta técnica."
+      },
+      {
+        "level": 2,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração da Raposa.md",
+        "cost": {
+          "pdr": 6,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 2 - Causa 6d10 de dano por turno. 6 PDR."
+        ],
+        "note": "Nível 2 - Causa 6d10 de dano por turno. 6 PDR."
+      },
+      {
+        "level": 3,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração da Raposa.md",
+        "cost": {
+          "pdr": 6,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 3 - O dano aumenta para 9d10 por turno. 6 PDR."
+        ],
+        "note": "Nível 3 - O dano aumenta para 9d10 por turno. 6 PDR."
+      },
+      {
+        "level": 4,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração da Raposa.md",
+        "cost": {
+          "pdr": 6,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 4 - O dano aumenta para 12d10 por turno. 6 PDR."
+        ],
+        "note": "Nível 4 - O dano aumenta para 12d10 por turno. 6 PDR."
+      }
+    ],
+    "variants": [
+      {
+        "label": "Modalidade 1 - Fúria das Sete Caudas",
+        "maneuver": {
+          "label": "Ataque",
+          "mode": "one",
+          "keys": [
+            "ataque"
+          ]
+        },
+        "levels": [
+          {
+            "level": 1,
+            "remove": [],
+            "immunity": [],
+            "push": null,
+            "gap": "intencional",
+            "mechanic": null,
+            "cost": {
+              "pdr": null,
+              "pdrVariable": null,
+              "pdrCondition": "sempre",
+              "extras": [],
+              "upkeep": null,
+              "pdv": null
+            },
+            "attack": {
+              "attrs": [],
+              "critMin": null,
+              "roll": "nenhum",
+              "bonus": 0,
+              "advantage": false,
+              "count": 1,
+              "perAttackRoll": false,
+              "vs": "nenhum",
+              "critical": "nenhum",
+              "extraAttacks": 0,
+              "conditionalBonus": []
+            },
+            "damage": [],
+            "test": null,
+            "apply": [],
+            "buff": [],
+            "resource": [],
+            "limits": {
+              "perTurn": null,
+              "perCombat": null,
+              "perRound": null,
+              "cooldown": null
+            },
+            "area": null,
+            "move": null,
+            "range": null,
+            "requires": [],
+            "choice": [],
+            "unresolved": [],
+            "source": "Respiração da Raposa.md",
+            "note": "Nível 1 - Não é possível utilizar esta técnica."
+          },
+          {
+            "level": 2,
+            "remove": [],
+            "immunity": [],
+            "push": null,
+            "gap": "",
+            "mechanic": "texto",
+            "source": "Respiração da Raposa.md",
+            "cost": {
+              "pdr": 6,
+              "pdrVariable": null,
+              "pdrCondition": "sempre",
+              "extras": [],
+              "upkeep": null,
+              "pdv": null
+            },
+            "attack": {
+              "attrs": [],
+              "critMin": null,
+              "roll": "nenhum",
+              "bonus": 0,
+              "advantage": false,
+              "count": 1,
+              "perAttackRoll": false,
+              "vs": "nenhum",
+              "critical": "nenhum",
+              "extraAttacks": 0,
+              "conditionalBonus": []
+            },
+            "damage": [],
+            "test": null,
+            "apply": [],
+            "buff": [],
+            "resource": [],
+            "limits": {
+              "perTurn": null,
+              "perCombat": null,
+              "perRound": null,
+              "cooldown": null
+            },
+            "area": null,
+            "move": null,
+            "range": null,
+            "requires": [],
+            "choice": [],
+            "unresolved": [
+              "texto da fase 2, ainda não tipado: Nível 2 - Causa 6d10 de dano por turno. 6 PDR."
+            ],
+            "note": "Nível 2 - Causa 6d10 de dano por turno. 6 PDR."
+          },
+          {
+            "level": 3,
+            "remove": [],
+            "immunity": [],
+            "push": null,
+            "gap": "",
+            "mechanic": "texto",
+            "source": "Respiração da Raposa.md",
+            "cost": {
+              "pdr": 6,
+              "pdrVariable": null,
+              "pdrCondition": "sempre",
+              "extras": [],
+              "upkeep": null,
+              "pdv": null
+            },
+            "attack": {
+              "attrs": [],
+              "critMin": null,
+              "roll": "nenhum",
+              "bonus": 0,
+              "advantage": false,
+              "count": 1,
+              "perAttackRoll": false,
+              "vs": "nenhum",
+              "critical": "nenhum",
+              "extraAttacks": 0,
+              "conditionalBonus": []
+            },
+            "damage": [],
+            "test": null,
+            "apply": [],
+            "buff": [],
+            "resource": [],
+            "limits": {
+              "perTurn": null,
+              "perCombat": null,
+              "perRound": null,
+              "cooldown": null
+            },
+            "area": null,
+            "move": null,
+            "range": null,
+            "requires": [],
+            "choice": [],
+            "unresolved": [
+              "texto da fase 2, ainda não tipado: Nível 3 - O dano aumenta para 9d10 por turno. 6 PDR."
+            ],
+            "note": "Nível 3 - O dano aumenta para 9d10 por turno. 6 PDR."
+          },
+          {
+            "level": 4,
+            "remove": [],
+            "immunity": [],
+            "push": null,
+            "gap": "",
+            "mechanic": "texto",
+            "source": "Respiração da Raposa.md",
+            "cost": {
+              "pdr": 6,
+              "pdrVariable": null,
+              "pdrCondition": "sempre",
+              "extras": [],
+              "upkeep": null,
+              "pdv": null
+            },
+            "attack": {
+              "attrs": [],
+              "critMin": null,
+              "roll": "nenhum",
+              "bonus": 0,
+              "advantage": false,
+              "count": 1,
+              "perAttackRoll": false,
+              "vs": "nenhum",
+              "critical": "nenhum",
+              "extraAttacks": 0,
+              "conditionalBonus": []
+            },
+            "damage": [],
+            "test": null,
+            "apply": [],
+            "buff": [],
+            "resource": [],
+            "limits": {
+              "perTurn": null,
+              "perCombat": null,
+              "perRound": null,
+              "cooldown": null
+            },
+            "area": null,
+            "move": null,
+            "range": null,
+            "requires": [],
+            "choice": [],
+            "unresolved": [
+              "texto da fase 2, ainda não tipado: Nível 4 - O dano aumenta para 12d10 por turno. 6 PDR."
+            ],
+            "note": "Nível 4 - O dano aumenta para 12d10 por turno. 6 PDR."
+          }
+        ],
+        "note": "O praticante executa uma ofensiva contínua contra um único inimigo. Duração: 3 turnos. A técnica consome a Ação de Ataque do praticante durante cada um desses turnos. Realiza uma rolagem de Acerto por turno, acrescentando FDV ao resultado. Caso o inimigo utilize Bloqueio, o praticante recebe Vantagem na rolagem de Acerto. Cada ataque bem-sucedido aplica Restrição de Movimentos durante 1 turno. Risco aos Aliados: As caudas poderão atingir aliados posicionados corpo a corpo com o alvo. O Mestre resolve esse risco conforme a posição dos combatentes. Controle Espiritual: O praticante poderá consumir 2 Véus na ativação para impedir que as caudas atinjam aliados durante toda a execução. Custo Pós-Uso: Ao encerrar a técnica, recebe 1 Ponto de Exaustão."
+      },
+      {
+        "label": "Modalidade 2 - Raposa de Nove Sombras",
+        "maneuver": {
+          "label": "Completa",
+          "mode": "one",
+          "keys": [
+            "completa"
+          ]
+        },
+        "levels": [
+          {
+            "level": 1,
+            "remove": [],
+            "immunity": [],
+            "push": null,
+            "gap": "intencional",
+            "mechanic": null,
+            "cost": {
+              "pdr": null,
+              "pdrVariable": null,
+              "pdrCondition": "sempre",
+              "extras": [],
+              "upkeep": null,
+              "pdv": null
+            },
+            "attack": {
+              "attrs": [],
+              "critMin": null,
+              "roll": "nenhum",
+              "bonus": 0,
+              "advantage": false,
+              "count": 1,
+              "perAttackRoll": false,
+              "vs": "nenhum",
+              "critical": "nenhum",
+              "extraAttacks": 0,
+              "conditionalBonus": []
+            },
+            "damage": [],
+            "test": null,
+            "apply": [],
+            "buff": [],
+            "resource": [],
+            "limits": {
+              "perTurn": null,
+              "perCombat": null,
+              "perRound": null,
+              "cooldown": null
+            },
+            "area": null,
+            "move": null,
+            "range": null,
+            "requires": [],
+            "choice": [],
+            "unresolved": [],
+            "source": "Respiração da Raposa.md",
+            "note": "Nível 1 - Não é possível utilizar esta modalidade."
+          },
+          {
+            "level": 2,
+            "remove": [],
+            "immunity": [],
+            "push": null,
+            "gap": "intencional",
+            "mechanic": null,
+            "cost": {
+              "pdr": null,
+              "pdrVariable": null,
+              "pdrCondition": "sempre",
+              "extras": [],
+              "upkeep": null,
+              "pdv": null
+            },
+            "attack": {
+              "attrs": [],
+              "critMin": null,
+              "roll": "nenhum",
+              "bonus": 0,
+              "advantage": false,
+              "count": 1,
+              "perAttackRoll": false,
+              "vs": "nenhum",
+              "critical": "nenhum",
+              "extraAttacks": 0,
+              "conditionalBonus": []
+            },
+            "damage": [],
+            "test": null,
+            "apply": [],
+            "buff": [],
+            "resource": [],
+            "limits": {
+              "perTurn": null,
+              "perCombat": null,
+              "perRound": null,
+              "cooldown": null
+            },
+            "area": null,
+            "move": null,
+            "range": null,
+            "requires": [],
+            "choice": [],
+            "unresolved": [],
+            "source": "Respiração da Raposa.md",
+            "note": "Nível 2 - Não é possível utilizar esta modalidade."
+          },
+          {
+            "level": 3,
+            "remove": [],
+            "immunity": [],
+            "push": null,
+            "gap": "",
+            "mechanic": "texto",
+            "source": "Respiração da Raposa.md",
+            "cost": {
+              "pdr": 6,
+              "pdrVariable": null,
+              "pdrCondition": "sempre",
+              "extras": [],
+              "upkeep": null,
+              "pdv": null
+            },
+            "attack": {
+              "attrs": [],
+              "critMin": null,
+              "roll": "nenhum",
+              "bonus": 0,
+              "advantage": false,
+              "count": 1,
+              "perAttackRoll": false,
+              "vs": "nenhum",
+              "critical": "nenhum",
+              "extraAttacks": 0,
+              "conditionalBonus": []
+            },
+            "damage": [],
+            "test": null,
+            "apply": [],
+            "buff": [],
+            "resource": [],
+            "limits": {
+              "perTurn": null,
+              "perCombat": null,
+              "perRound": null,
+              "cooldown": null
+            },
+            "area": null,
+            "move": null,
+            "range": null,
+            "requires": [],
+            "choice": [],
+            "unresolved": [
+              "texto da fase 2, ainda não tipado: Nível 3 - Cria duas imagens durante 2 turnos. 6 PDR."
+            ],
+            "note": "Nível 3 - Cria duas imagens durante 2 turnos. 6 PDR."
+          },
+          {
+            "level": 4,
+            "remove": [],
+            "immunity": [],
+            "push": null,
+            "gap": "",
+            "mechanic": "texto",
+            "source": "Respiração da Raposa.md",
+            "cost": {
+              "pdr": 6,
+              "pdrVariable": null,
+              "pdrCondition": "sempre",
+              "extras": [],
+              "upkeep": null,
+              "pdv": null
+            },
+            "attack": {
+              "attrs": [],
+              "critMin": null,
+              "roll": "nenhum",
+              "bonus": 0,
+              "advantage": false,
+              "count": 1,
+              "perAttackRoll": false,
+              "vs": "nenhum",
+              "critical": "nenhum",
+              "extraAttacks": 0,
+              "conditionalBonus": []
+            },
+            "damage": [],
+            "test": null,
+            "apply": [],
+            "buff": [],
+            "resource": [],
+            "limits": {
+              "perTurn": null,
+              "perCombat": null,
+              "perRound": null,
+              "cooldown": null
+            },
+            "area": null,
+            "move": null,
+            "range": null,
+            "requires": [],
+            "choice": [],
+            "unresolved": [
+              "texto da fase 2, ainda não tipado: Nível 4 - Cria duas imagens durante 3 turnos. 6 PDR."
+            ],
+            "note": "Nível 4 - Cria duas imagens durante 3 turnos. 6 PDR."
+          }
+        ],
+        "note": "Kyūkage no Kitsune Tipo de Manobra: Completa Requisito: Nível 3 de Respiração e pelo menos 6 Véus. Em vez de iniciar a ofensiva das sete caudas, o praticante consome 3 Véus e cria duas imagens ilusórias que reproduzem seus movimentos. As imagens não causam dano, mas confundem a identificação do praticante verdadeiro. Quando um inimigo tentar atacá-lo, deverá realizar um teste de INT contra CD 10 + INT do praticante. Sucesso - Identifica o praticante verdadeiro e resolve o ataque normalmente. Falha - Ataca uma das imagens. O ataque não causa dano ao praticante e a imagem atingida desaparece. Cada inimigo realiza esse teste somente na primeira tentativa de atacar o praticante em seu turno. As imagens restantes desaparecem quando a duração terminar."
+      }
+    ],
+    "effects": [],
+    "uncertain": [],
+    "unresolved": [],
+    "source": "Respiração da Raposa.md"
+  },
+  "folder": "7821d3e6a2596827",
+  "sort": 50,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

@@ -26,6 +26,22 @@ export const LIVRO_BASE_EXCLUDED = Object.freeze([
         path: '10 - Sistema Player/Sistema Player - HUB (1).md',
         reason: 'painel de status (frentes, locks e sequência de trabalho), não é regra',
     },
+    {
+        path: '04 - Marca do Caçador/Marca do Caçador.md',
+        reason: 'versão antiga (v6) da Marca; a referência é a v8.1 (decisão do operador)',
+    },
+    {
+        path: '10 - Sistema Player/00 - PESQUISA - ORV Star Stream.md',
+        reason: 'obra de terceiros, em desenvolvimento (decisão do operador): fica fora do livro-base',
+    },
+    {
+        path: '10 - Sistema Player/01 - PESQUISA - Solo Leveling System.md',
+        reason: 'obra de terceiros, em desenvolvimento (decisão do operador): fica fora do livro-base',
+    },
+    {
+        path: '05 - Armas e Pactos/Ascensão Nefilim As Sete Runas Primordiais.md',
+        reason: 'vai para o Diário J com trava do Mestre (catálogo module/catalogs/ascensao-nefilim.json)',
+    },
 ]);
 
 /**

@@ -1,0 +1,308 @@
+{
+  "_id": "3f8d536cc0d620f2",
+  "_key": "!items!3f8d536cc0d620f2",
+  "name": "1ª Forma - Coagulação Sanguínea - Modo Coagulação Protetora",
+  "type": "form",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "breathing": "sangue",
+    "catalogId": "",
+    "itemKey": "sangue.1.2",
+    "groupKey": "sangue.1",
+    "variantLabel": "Modo Coagulação Protetora",
+    "order": 1,
+    "name": "1ª Forma - Coagulação Sanguínea - Modo Coagulação Protetora",
+    "nameJp": "Saisho no Kyotei Ketsueki Gyōko",
+    "sheet": "Respiração do Sangue.md:L155-L164",
+    "maneuver": {
+      "label": "Especial",
+      "mode": "one",
+      "keys": [
+        "especial"
+      ]
+    },
+    "requiredBreathingLevel": 1,
+    "levelsShared": false,
+    "note": "",
+    "levels": [
+      {
+        "level": 1,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "utilidade",
+        "cost": {
+          "pdr": 1,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [
+          {
+            "target": "aliado",
+            "stat": "rd",
+            "value": 0,
+            "dice": "1d4",
+            "attr": "VIT",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": true,
+            "duration": "turno",
+            "turns": 2,
+            "turnsAttr": "",
+            "stacking": "nao-acumula",
+            "condition": "uma vez por turno, ao sofrer dano direto redutível; não acumula consigo (L162)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [],
+        "source": "Respiração do Sangue.md:L157; Respiração do Sangue.md:L155; Respiração do Sangue.md:L162",
+        "note": "Nível 1 - Reduz 1d4 + metade da VIT do praticante (arredondada para cima). Custo: 1 PDR."
+      },
+      {
+        "level": 2,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "utilidade",
+        "cost": {
+          "pdr": 2,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [
+          {
+            "target": "aliado",
+            "stat": "rd",
+            "value": 0,
+            "dice": "2d4",
+            "attr": "VIT",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": true,
+            "duration": "turno",
+            "turns": 2,
+            "turnsAttr": "",
+            "stacking": "nao-acumula",
+            "condition": "uma vez por turno, ao sofrer dano direto redutível; não acumula consigo (L162)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [],
+        "source": "Respiração do Sangue.md:L158; Respiração do Sangue.md:L155; Respiração do Sangue.md:L162",
+        "note": "Nível 2 - Reduz 2d4 + metade da VIT do praticante (arredondada para cima). Custo: 2 PDR."
+      },
+      {
+        "level": 3,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "utilidade",
+        "cost": {
+          "pdr": 3,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [
+          {
+            "target": "aliado",
+            "stat": "rd",
+            "value": 0,
+            "dice": "3d4",
+            "attr": "VIT",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": true,
+            "duration": "turno",
+            "turns": 2,
+            "turnsAttr": "",
+            "stacking": "nao-acumula",
+            "condition": "uma vez por turno, ao sofrer dano direto redutível; não acumula consigo (L162)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [],
+        "source": "Respiração do Sangue.md:L159; Respiração do Sangue.md:L155; Respiração do Sangue.md:L162",
+        "note": "Nível 3 - Reduz 3d4 + metade da VIT do praticante (arredondada para cima). Custo: 3 PDR."
+      },
+      {
+        "level": 4,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "utilidade",
+        "cost": {
+          "pdr": 4,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [
+          {
+            "target": "aliado",
+            "stat": "rd",
+            "value": 0,
+            "dice": "4d4",
+            "attr": "VIT",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": true,
+            "duration": "turno",
+            "turns": 2,
+            "turnsAttr": "",
+            "stacking": "nao-acumula",
+            "condition": "uma vez por turno, ao sofrer dano direto redutível; não acumula consigo (L162)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [],
+        "source": "Respiração do Sangue.md:L160; Respiração do Sangue.md:L155; Respiração do Sangue.md:L162",
+        "note": "Nível 4 - Reduz 4d4 + metade da VIT do praticante (arredondada para cima). Custo: 4 PDR."
+      }
+    ],
+    "variants": [],
+    "effects": [],
+    "uncertain": [],
+    "unresolved": [
+      "L155-L156: os modos não são acumulativos entre si na mesma ativação: regra de exclusão entre Itens da mesma Forma não tipada.",
+      "L157-L162: Coagulação Protetora: encerra um Sangramento comum no alvo nos níveis 2 a 4 (L155); a redução não excede o dano recebido.",
+      "L164: amplificação com PDV igual ao PDR gasto e Bloqueio igual à VIT: custo voluntário não tipado."
+    ],
+    "source": "Respiração do Sangue.md"
+  },
+  "folder": "cb728f733de015f5",
+  "sort": 10,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

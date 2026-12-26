@@ -1,22 +1,61 @@
 {
   "_id": "d325d8a5eebf706f",
   "_key": "!items!d325d8a5eebf706f",
-  "name": "Técnica Suprema - Rajada da Nevasca",
+  "name": "Passiva Especial - Técnica Suprema - Rajada da Nevasca",
   "type": "breathing-passive",
   "img": "icons/svg/book.svg",
   "system": {
     "breathing": "nevasca",
     "order": 3,
-    "name": "Técnica Suprema - Rajada da Nevasca",
+    "name": "Passiva Especial - Técnica Suprema - Rajada da Nevasca",
     "nameJp": "",
-    "sheet": "Respiração da Nevasca.md:109",
+    "sheet": "Respiração da Nevasca.md:Respiração da Nevasca.md:L109-L131",
     "kind": "tecnica",
-    "note": "Estado: Zero Absoluto Tipo de Manobra: Única Requisito: 5 Cristais de Gelo. Custo: Todos os 5 Cristais. O praticante libera toda a energia congelante acumulada, entrando em um estado de velocidade extrema até o início de seu próximo turno. Barragem Gélida: Sua próxima Ação de Ataque durante esse período realiza 3 Ataques Padrão, cada um com uma rolagem de Acerto independente. Esses golpes substituem os ataques normais daquela Ação de Ataque, não podendo ser combinados com outra Forma para multiplicar ataques. Patinação Sônica: Seu Deslocamento máximo é dobrado. Poderá atravessar espaços ocupados por inimigos sem provocar Ataques de Oportunidade. Exaustão: Recebe imediatamente 1 Ponto de Exaustão. Recuperação: Não poderá gerar Cristais durante seu próximo turno completo, mesmo que cumpra os requisitos normais de geração.",
+    "note": "",
     "effects": [],
-    "uncertain": []
+    "uncertain": [],
+    "unresolved": [
+      "L115: requisito de 5 Cristais de Gelo e manobra Única: passiva não tem campo de requisito nem de manobra.",
+      "L121-L123: Barragem Gélida: a próxima Ação de Ataque vira 3 Ataques Padrão, cada um com Acerto independente, substituindo os normais; não combina com outra Forma.",
+      "L125: Patinação Sônica: Deslocamento máximo dobrado e atravessar inimigos sem Ataques de Oportunidade: sem multiplicador de deslocamento no contrato.",
+      "L127: Exaustão: recebe 1 Ponto de Exaustão ao ativar; passiva não tem custo de Exaustão.",
+      "L129: não gera Cristais durante o próximo turno completo."
+    ],
+    "source": "Respiração da Nevasca.md:L111;L113;L115;L117;L119;L121;L123;L125;L127;L129",
+    "resources": [
+      {
+        "name": "Cristais",
+        "unit": "cristal",
+        "cap": null,
+        "gains": [],
+        "losses": [
+          {
+            "when": "ativacao",
+            "amount": 5,
+            "condition": "Custo: todos os 5 Cristais de Gelo (L117)"
+          }
+        ],
+        "spends": [],
+        "tiers": [],
+        "recover": null,
+        "clearsAt": ""
+      }
+    ],
+    "states": [
+      {
+        "name": "Zero Absoluto",
+        "effects": []
+      }
+    ],
+    "limits": {
+      "perTurn": null,
+      "perCombat": null,
+      "perRound": null,
+      "cooldown": null
+    }
   },
   "folder": "9f299ee1578d89dc",
-  "sort": 170,
+  "sort": 190,
   "flags": {},
   "effects": [],
   "_stats": {}

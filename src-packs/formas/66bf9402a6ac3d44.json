@@ -1,0 +1,352 @@
+{
+  "_id": "66bf9402a6ac3d44",
+  "_key": "!items!66bf9402a6ac3d44",
+  "name": "4ª Forma - Ondulação da Chama Fluorescente - Proteção de Aliados",
+  "type": "form",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "breathing": "chamas",
+    "catalogId": "",
+    "itemKey": "chamas.4.2",
+    "groupKey": "chamas.4",
+    "variantLabel": "Proteção de Aliados",
+    "order": 4,
+    "name": "4ª Forma - Ondulação da Chama Fluorescente - Proteção de Aliados",
+    "nameJp": "Shi no Kata - Sei En no Uneri",
+    "sheet": "Respiração da Chamas.md:L158-L175",
+    "maneuver": {
+      "label": "Reação",
+      "mode": "one",
+      "keys": [
+        "reação"
+      ]
+    },
+    "requiredBreathingLevel": 1,
+    "levelsShared": false,
+    "note": "",
+    "levels": [
+      {
+        "level": 1,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "reacao-protecao",
+        "cost": {
+          "pdr": 1,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [
+          {
+            "target": "self",
+            "stat": "bloqueio",
+            "value": 1,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "reacao",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "bônus do nível usado no teste de Bloqueio do aliado",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": {
+          "m": 3,
+          "target": "aliado"
+        },
+        "requires": [
+          {
+            "kind": "fogo-fatuo-minimo",
+            "value": "30"
+          },
+          {
+            "kind": "aliado-proximo",
+            "value": "aliado a até 3 m; consome a Reação e o PDR da Forma (L175)"
+          }
+        ],
+        "choice": [],
+        "unresolved": [],
+        "source": "Respiração da Chamas.md:L173; Respiração da Chamas.md:L175; Respiração da Chamas.md:L168",
+        "note": "Proteção de Aliados"
+      },
+      {
+        "level": 2,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "reacao-protecao",
+        "cost": {
+          "pdr": 1,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [
+          {
+            "target": "self",
+            "stat": "bloqueio",
+            "value": 2,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "reacao",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "bônus do nível usado no teste de Bloqueio do aliado",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": {
+          "m": 3,
+          "target": "aliado"
+        },
+        "requires": [
+          {
+            "kind": "fogo-fatuo-minimo",
+            "value": "30"
+          },
+          {
+            "kind": "aliado-proximo",
+            "value": "aliado a até 3 m; consome a Reação e o PDR da Forma (L175)"
+          }
+        ],
+        "choice": [],
+        "unresolved": [],
+        "source": "Respiração da Chamas.md:L173; Respiração da Chamas.md:L175; Respiração da Chamas.md:L169",
+        "note": "Proteção de Aliados"
+      },
+      {
+        "level": 3,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "reacao-protecao",
+        "cost": {
+          "pdr": 2,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [
+          {
+            "target": "self",
+            "stat": "bloqueio",
+            "value": 3,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "reacao",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "bônus do nível usado no teste de Bloqueio do aliado",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": {
+          "m": 3,
+          "target": "aliado"
+        },
+        "requires": [
+          {
+            "kind": "fogo-fatuo-minimo",
+            "value": "30"
+          },
+          {
+            "kind": "aliado-proximo",
+            "value": "aliado a até 3 m; consome a Reação e o PDR da Forma (L175)"
+          }
+        ],
+        "choice": [],
+        "unresolved": [],
+        "source": "Respiração da Chamas.md:L173; Respiração da Chamas.md:L175; Respiração da Chamas.md:L170",
+        "note": "Proteção de Aliados"
+      },
+      {
+        "level": 4,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "reacao-protecao",
+        "cost": {
+          "pdr": 3,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [
+          {
+            "target": "self",
+            "stat": "bloqueio",
+            "value": 4,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "reacao",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "bônus do nível usado no teste de Bloqueio do aliado",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": {
+          "m": 3,
+          "target": "aliado"
+        },
+        "requires": [
+          {
+            "kind": "fogo-fatuo-minimo",
+            "value": "30"
+          },
+          {
+            "kind": "aliado-proximo",
+            "value": "aliado a até 3 m; consome a Reação e o PDR da Forma (L175)"
+          }
+        ],
+        "choice": [],
+        "unresolved": [],
+        "source": "Respiração da Chamas.md:L173; Respiração da Chamas.md:L175; Respiração da Chamas.md:L171",
+        "note": "Proteção de Aliados"
+      }
+    ],
+    "variants": [],
+    "effects": [],
+    "uncertain": [],
+    "unresolved": [],
+    "source": "Respiração da Chamas.md"
+  },
+  "folder": "26ff01884e6dc8c3",
+  "sort": 30,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

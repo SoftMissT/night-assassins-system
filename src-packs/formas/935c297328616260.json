@@ -1,0 +1,241 @@
+{
+  "_id": "935c297328616260",
+  "_key": "!items!935c297328616260",
+  "name": "9º Estilo - A Calamidade do Faraó",
+  "type": "form",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "breathing": "areia",
+    "catalogId": "areia_09",
+    "itemKey": "areia.9",
+    "groupKey": "",
+    "variantLabel": "",
+    "order": 9,
+    "name": "A Calamidade do Faraó",
+    "nameJp": "",
+    "sheet": "Respiração da Areia.md:199",
+    "maneuver": {
+      "label": "Especial",
+      "mode": "one",
+      "keys": [
+        "especial"
+      ]
+    },
+    "requiredBreathingLevel": 3,
+    "levelsShared": false,
+    "note": "Ku no Kata - Farao no Sainan Tipo de Manobra: Especial O praticante realiza o Ritual da Calamidade do Faraó, transformando temporariamente seu corpo em uma formação de areia espiritual. Durante 6 turnos, recebe bônus defensivos e passa a aplicar Mumificação aos inimigos atingidos. Entretanto, seu corpo se torna mais vulnerável aos ataques recebidos. O dano adicional recebido pelo praticante é arredondado para cima.",
+    "levels": [
+      {
+        "level": 1,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "intencional",
+        "mechanic": null,
+        "cost": {
+          "pdr": null,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [],
+        "source": "Respiração da Areia.md",
+        "note": "Nível 1 - Não é possível utilizar esta técnica."
+      },
+      {
+        "level": 2,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "intencional",
+        "mechanic": null,
+        "cost": {
+          "pdr": null,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [],
+        "source": "Respiração da Areia.md",
+        "note": "Nível 2 - Não é possível utilizar esta técnica."
+      },
+      {
+        "level": 3,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração da Areia.md",
+        "cost": {
+          "pdr": 6,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 3 - Recebe +2 em Esquiva. Cada ataque bem-sucedido aplica 1 acúmulo de Mumificação. Entretanto, sofre 30% de dano adicional ao ser atingido. 6 PDR."
+        ],
+        "note": "Nível 3 - Recebe +2 em Esquiva. Cada ataque bem-sucedido aplica 1 acúmulo de Mumificação. Entretanto, sofre 30% de dano adicional ao ser atingido. 6 PDR."
+      },
+      {
+        "level": 4,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração da Areia.md",
+        "cost": {
+          "pdr": 6,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 4 - Igual ao nível anterior, porém cada ataque bem-sucedido aplica 2 acúmulos de Mumificação. 6 PDR."
+        ],
+        "note": "Nível 4 - Igual ao nível anterior, porém cada ataque bem-sucedido aplica 2 acúmulos de Mumificação. 6 PDR."
+      }
+    ],
+    "variants": [],
+    "effects": [
+      {
+        "name": "Status - Mumificação",
+        "note": "O inimigo afetado percebe seu corpo sendo progressivamente envolvido por faixas espirituais, sofrendo penalidades conforme acumula Mumificação. 2 Acúmulos - Recebe Restrição de Movimentos e não poderá utilizar Bloqueio. 4 Acúmulos - Recebe 2 Pontos de Exaustão. 6 Acúmulos - Recebe Vulnerável e não poderá realizar Esquiva ou Bloqueio contra o próximo ataque direcionado a ele. Execução Instantânea: Caso um ataque bem-sucedido contra um inimigo com 6 acúmulos de Mumificação cause Dano Necrótico ou ultrapasse VIT × 10 de dano total, o inimigo morrerá imediatamente, sem direito a testes adicionais. Os efeitos de Mumificação são cumulativos conforme os acúmulos alcançados. A aplicação de Exaustão ocorre ao atingir o quarto acúmulo, não sendo reaplicada automaticamente a cada ataque posterior. Os acúmulos de Mumificação são gerados por ataques realizados enquanto a Calamidade do Faraó estiver ativa."
+      }
+    ],
+    "uncertain": [],
+    "unresolved": [],
+    "source": "Respiração da Areia.md"
+  },
+  "folder": "2c285404b10519f9",
+  "sort": 80,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

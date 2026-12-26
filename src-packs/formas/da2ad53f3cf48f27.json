@@ -1,0 +1,60 @@
+{
+  "_id": "da2ad53f3cf48f27",
+  "_key": "!items!da2ad53f3cf48f27",
+  "name": "Passiva Especial - Véu Nebuloso",
+  "type": "breathing-passive",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "breathing": "nevoa",
+    "order": 1,
+    "name": "Passiva Especial - Véu Nebuloso",
+    "nameJp": "",
+    "sheet": "Respiração da Névoa.md:Respiração da Névoa.md:L39-L51",
+    "kind": "passiva",
+    "note": "",
+    "effects": [],
+    "uncertain": [],
+    "unresolved": [
+      "L45: a névoa surge ao ativar a Forma, sem ação, teste ou PDR; raio de 4,5 m centrado na execução e duração até o início do próximo turno: a nuvem não tem campo de área no contrato (pendência).",
+      "L49: a névoa não causa dano, não concede Invisibilidade e não impede ataques; errar não a desfaz: limites não tipados.",
+      "L51: vento, calor e água não anulam a névoa automaticamente: interação ambiental depende da cena."
+    ],
+    "source": "Respiração da Névoa.md:L43;L45;L47;L49;L51",
+    "resources": [],
+    "states": [
+      {
+        "name": "Véu Nebuloso",
+        "effects": [
+          {
+            "target": "alvo",
+            "stat": "acerto",
+            "value": -2,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "enquanto-area",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "nao-acumula",
+            "condition": "atacante ou alvo dentro da névoa, ou a linha de ataque atravessa a nuvem; o praticante não sofre a própria névoa (L47); só a maior penalidade (L49)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ]
+      }
+    ],
+    "limits": {
+      "perTurn": null,
+      "perCombat": null,
+      "perRound": null,
+      "cooldown": null
+    }
+  },
+  "folder": "b5fb94a439d23bbf",
+  "sort": 80,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

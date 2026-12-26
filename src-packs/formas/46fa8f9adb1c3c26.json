@@ -1,0 +1,670 @@
+{
+  "_id": "46fa8f9adb1c3c26",
+  "_key": "!items!46fa8f9adb1c3c26",
+  "name": "6º Estilo - A Imparável Linha do Destino",
+  "type": "form",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "breathing": "aranha",
+    "catalogId": "aranha_06",
+    "itemKey": "aranha.6",
+    "groupKey": "",
+    "variantLabel": "",
+    "order": 6,
+    "name": "A Imparável Linha do Destino",
+    "nameJp": "",
+    "sheet": "Respiração da Aranha.md:176",
+    "maneuver": {
+      "label": "Movimento + Especial ou Reação",
+      "mode": "or",
+      "keys": [
+        "movimento",
+        "especial",
+        "reação"
+      ]
+    },
+    "requiredBreathingLevel": 1,
+    "levelsShared": false,
+    "note": "Roku no Kata - Tomaranai Unmei-sen Tipo de Manobra: Movimento + Especial ou Reação O praticante utiliza fios resistentes de teia espiritual para ferir inimigos à distância ou interceptar ataques recebidos. A técnica possui duas variações.",
+    "levels": [
+      {
+        "level": 1,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração da Aranha.md",
+        "cost": {
+          "pdr": 2,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 1 - Causa 1 de Dano Perfurante por metro de afastamento. 2 PDR."
+        ],
+        "note": "Nível 1 - Causa 1 de Dano Perfurante por metro de afastamento. 2 PDR."
+      },
+      {
+        "level": 2,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração da Aranha.md",
+        "cost": {
+          "pdr": 3,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 2 - O dano aumenta para 2 por metro. 3 PDR."
+        ],
+        "note": "Nível 2 - O dano aumenta para 2 por metro. 3 PDR."
+      },
+      {
+        "level": 3,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração da Aranha.md",
+        "cost": {
+          "pdr": 4,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 3 - Igual ao nível anterior. Enquanto o fio permanecer conectado, o inimigo também sofre 1 de Dano Venenoso no início de seu turno. 4 PDR."
+        ],
+        "note": "Nível 3 - Igual ao nível anterior. Enquanto o fio permanecer conectado, o inimigo também sofre 1 de Dano Venenoso no início de seu turno. 4 PDR."
+      },
+      {
+        "level": 4,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração da Aranha.md",
+        "cost": {
+          "pdr": 5,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 4 - Mantém o Dano Perfurante e aumenta o Veneno para 2 por turno. 5 PDR."
+        ],
+        "note": "Nível 4 - Mantém o Dano Perfurante e aumenta o Veneno para 2 por turno. 5 PDR."
+      }
+    ],
+    "variants": [
+      {
+        "label": "Variação 1 - Fio do Destino",
+        "maneuver": {
+          "label": "Movimento + Especial",
+          "mode": "and",
+          "keys": [
+            "movimento",
+            "especial"
+          ]
+        },
+        "levels": [
+          {
+            "level": 1,
+            "remove": [],
+            "immunity": [],
+            "push": null,
+            "gap": "",
+            "mechanic": "texto",
+            "source": "Respiração da Aranha.md",
+            "cost": {
+              "pdr": 2,
+              "pdrVariable": null,
+              "pdrCondition": "sempre",
+              "extras": [],
+              "upkeep": null,
+              "pdv": null
+            },
+            "attack": {
+              "attrs": [],
+              "critMin": null,
+              "roll": "nenhum",
+              "bonus": 0,
+              "advantage": false,
+              "count": 1,
+              "perAttackRoll": false,
+              "vs": "nenhum",
+              "critical": "nenhum",
+              "extraAttacks": 0,
+              "conditionalBonus": []
+            },
+            "damage": [],
+            "test": null,
+            "apply": [],
+            "buff": [],
+            "resource": [],
+            "limits": {
+              "perTurn": null,
+              "perCombat": null,
+              "perRound": null,
+              "cooldown": null
+            },
+            "area": null,
+            "move": null,
+            "range": null,
+            "requires": [],
+            "choice": [],
+            "unresolved": [
+              "texto da fase 2, ainda não tipado: Nível 1 - Causa 1 de Dano Perfurante por metro de afastamento. 2 PDR."
+            ],
+            "note": "Nível 1 - Causa 1 de Dano Perfurante por metro de afastamento. 2 PDR."
+          },
+          {
+            "level": 2,
+            "remove": [],
+            "immunity": [],
+            "push": null,
+            "gap": "",
+            "mechanic": "texto",
+            "source": "Respiração da Aranha.md",
+            "cost": {
+              "pdr": 3,
+              "pdrVariable": null,
+              "pdrCondition": "sempre",
+              "extras": [],
+              "upkeep": null,
+              "pdv": null
+            },
+            "attack": {
+              "attrs": [],
+              "critMin": null,
+              "roll": "nenhum",
+              "bonus": 0,
+              "advantage": false,
+              "count": 1,
+              "perAttackRoll": false,
+              "vs": "nenhum",
+              "critical": "nenhum",
+              "extraAttacks": 0,
+              "conditionalBonus": []
+            },
+            "damage": [],
+            "test": null,
+            "apply": [],
+            "buff": [],
+            "resource": [],
+            "limits": {
+              "perTurn": null,
+              "perCombat": null,
+              "perRound": null,
+              "cooldown": null
+            },
+            "area": null,
+            "move": null,
+            "range": null,
+            "requires": [],
+            "choice": [],
+            "unresolved": [
+              "texto da fase 2, ainda não tipado: Nível 2 - O dano aumenta para 2 por metro. 3 PDR."
+            ],
+            "note": "Nível 2 - O dano aumenta para 2 por metro. 3 PDR."
+          },
+          {
+            "level": 3,
+            "remove": [],
+            "immunity": [],
+            "push": null,
+            "gap": "",
+            "mechanic": "texto",
+            "source": "Respiração da Aranha.md",
+            "cost": {
+              "pdr": 4,
+              "pdrVariable": null,
+              "pdrCondition": "sempre",
+              "extras": [],
+              "upkeep": null,
+              "pdv": null
+            },
+            "attack": {
+              "attrs": [],
+              "critMin": null,
+              "roll": "nenhum",
+              "bonus": 0,
+              "advantage": false,
+              "count": 1,
+              "perAttackRoll": false,
+              "vs": "nenhum",
+              "critical": "nenhum",
+              "extraAttacks": 0,
+              "conditionalBonus": []
+            },
+            "damage": [],
+            "test": null,
+            "apply": [],
+            "buff": [],
+            "resource": [],
+            "limits": {
+              "perTurn": null,
+              "perCombat": null,
+              "perRound": null,
+              "cooldown": null
+            },
+            "area": null,
+            "move": null,
+            "range": null,
+            "requires": [],
+            "choice": [],
+            "unresolved": [
+              "texto da fase 2, ainda não tipado: Nível 3 - Igual ao nível anterior. Enquanto o fio permanecer conectado, o inimigo também sofre 1 de Dano Venenoso no início de seu turno. 4 PDR."
+            ],
+            "note": "Nível 3 - Igual ao nível anterior. Enquanto o fio permanecer conectado, o inimigo também sofre 1 de Dano Venenoso no início de seu turno. 4 PDR."
+          },
+          {
+            "level": 4,
+            "remove": [],
+            "immunity": [],
+            "push": null,
+            "gap": "",
+            "mechanic": "texto",
+            "source": "Respiração da Aranha.md",
+            "cost": {
+              "pdr": 5,
+              "pdrVariable": null,
+              "pdrCondition": "sempre",
+              "extras": [],
+              "upkeep": null,
+              "pdv": null
+            },
+            "attack": {
+              "attrs": [],
+              "critMin": null,
+              "roll": "nenhum",
+              "bonus": 0,
+              "advantage": false,
+              "count": 1,
+              "perAttackRoll": false,
+              "vs": "nenhum",
+              "critical": "nenhum",
+              "extraAttacks": 0,
+              "conditionalBonus": []
+            },
+            "damage": [],
+            "test": null,
+            "apply": [],
+            "buff": [],
+            "resource": [],
+            "limits": {
+              "perTurn": null,
+              "perCombat": null,
+              "perRound": null,
+              "cooldown": null
+            },
+            "area": null,
+            "move": null,
+            "range": null,
+            "requires": [],
+            "choice": [],
+            "unresolved": [
+              "texto da fase 2, ainda não tipado: Nível 4 - Mantém o Dano Perfurante e aumenta o Veneno para 2 por turno. 5 PDR."
+            ],
+            "note": "Nível 4 - Mantém o Dano Perfurante e aumenta o Veneno para 2 por turno. 5 PDR."
+          }
+        ],
+        "note": "Tipo de Manobra: Movimento + Especial Requisito: Acertar um ataque à distância. Após atingir o inimigo, o praticante prende a ele um fio de teia espiritual. Enquanto o fio permanecer conectado, afastar-se do alvo provoca Dano Perfurante proporcional ao aumento da distância. O dano é automático e não exige novas rolagens de Acerto. O dano por distância considera somente os metros em que o praticante efetivamente aumenta a distância entre si e o inimigo. Movimentos laterais que mantenham a mesma distância não causam dano adicional. O fio será rompido caso o inimigo entre em combate corpo a corpo com o praticante, o usuário o desfaça voluntariamente ou fique Nocauteado ou Atordoado."
+      },
+      {
+        "label": "Variação 2 - Rede Defensiva",
+        "maneuver": {
+          "label": "Reação",
+          "mode": "one",
+          "keys": [
+            "reação"
+          ]
+        },
+        "levels": [
+          {
+            "level": 1,
+            "remove": [],
+            "immunity": [],
+            "push": null,
+            "gap": "",
+            "mechanic": "texto",
+            "source": "Respiração da Aranha.md",
+            "cost": {
+              "pdr": 2,
+              "pdrVariable": null,
+              "pdrCondition": "sempre",
+              "extras": [],
+              "upkeep": null,
+              "pdv": null
+            },
+            "attack": {
+              "attrs": [],
+              "critMin": null,
+              "roll": "nenhum",
+              "bonus": 0,
+              "advantage": false,
+              "count": 1,
+              "perAttackRoll": false,
+              "vs": "nenhum",
+              "critical": "nenhum",
+              "extraAttacks": 0,
+              "conditionalBonus": []
+            },
+            "damage": [],
+            "test": null,
+            "apply": [],
+            "buff": [],
+            "resource": [],
+            "limits": {
+              "perTurn": null,
+              "perCombat": null,
+              "perRound": null,
+              "cooldown": null
+            },
+            "area": null,
+            "move": null,
+            "range": null,
+            "requires": [],
+            "choice": [],
+            "unresolved": [
+              "texto da fase 2, ainda não tipado: Nível 1 - Acrescenta DEX ou FDV, à sua escolha, a uma rolagem de Bloqueio contra o ataque anunciado. 2 PDR."
+            ],
+            "note": "Nível 1 - Acrescenta DEX ou FDV, à sua escolha, a uma rolagem de Bloqueio contra o ataque anunciado. 2 PDR."
+          },
+          {
+            "level": 2,
+            "remove": [],
+            "immunity": [],
+            "push": null,
+            "gap": "",
+            "mechanic": "texto",
+            "source": "Respiração da Aranha.md",
+            "cost": {
+              "pdr": 2,
+              "pdrVariable": null,
+              "pdrCondition": "sempre",
+              "extras": [],
+              "upkeep": null,
+              "pdv": null
+            },
+            "attack": {
+              "attrs": [],
+              "critMin": null,
+              "roll": "nenhum",
+              "bonus": 0,
+              "advantage": false,
+              "count": 1,
+              "perAttackRoll": false,
+              "vs": "nenhum",
+              "critical": "nenhum",
+              "extraAttacks": 0,
+              "conditionalBonus": []
+            },
+            "damage": [],
+            "test": null,
+            "apply": [],
+            "buff": [],
+            "resource": [],
+            "limits": {
+              "perTurn": null,
+              "perCombat": null,
+              "perRound": null,
+              "cooldown": null
+            },
+            "area": null,
+            "move": null,
+            "range": null,
+            "requires": [],
+            "choice": [],
+            "unresolved": [
+              "texto da fase 2, ainda não tipado: Nível 2 - Igual ao nível anterior. 2 PDR."
+            ],
+            "note": "Nível 2 - Igual ao nível anterior. 2 PDR."
+          },
+          {
+            "level": 3,
+            "remove": [],
+            "immunity": [],
+            "push": null,
+            "gap": "",
+            "mechanic": "texto",
+            "source": "Respiração da Aranha.md",
+            "cost": {
+              "pdr": 4,
+              "pdrVariable": null,
+              "pdrCondition": "sempre",
+              "extras": [],
+              "upkeep": null,
+              "pdv": null
+            },
+            "attack": {
+              "attrs": [],
+              "critMin": null,
+              "roll": "nenhum",
+              "bonus": 0,
+              "advantage": false,
+              "count": 1,
+              "perAttackRoll": false,
+              "vs": "nenhum",
+              "critical": "nenhum",
+              "extraAttacks": 0,
+              "conditionalBonus": []
+            },
+            "damage": [],
+            "test": null,
+            "apply": [],
+            "buff": [],
+            "resource": [],
+            "limits": {
+              "perTurn": null,
+              "perCombat": null,
+              "perRound": null,
+              "cooldown": null
+            },
+            "area": null,
+            "move": null,
+            "range": null,
+            "requires": [],
+            "choice": [],
+            "unresolved": [
+              "texto da fase 2, ainda não tipado: Nível 3 - O bônus escolhido será aplicado a todas as rolagens de Bloqueio contra os ataques pertencentes à mesma ação inimiga. 4 PDR."
+            ],
+            "note": "Nível 3 - O bônus escolhido será aplicado a todas as rolagens de Bloqueio contra os ataques pertencentes à mesma ação inimiga. 4 PDR."
+          },
+          {
+            "level": 4,
+            "remove": [],
+            "immunity": [],
+            "push": null,
+            "gap": "",
+            "mechanic": "texto",
+            "source": "Respiração da Aranha.md",
+            "cost": {
+              "pdr": 4,
+              "pdrVariable": null,
+              "pdrCondition": "sempre",
+              "extras": [],
+              "upkeep": null,
+              "pdv": null
+            },
+            "attack": {
+              "attrs": [],
+              "critMin": null,
+              "roll": "nenhum",
+              "bonus": 0,
+              "advantage": false,
+              "count": 1,
+              "perAttackRoll": false,
+              "vs": "nenhum",
+              "critical": "nenhum",
+              "extraAttacks": 0,
+              "conditionalBonus": []
+            },
+            "damage": [],
+            "test": null,
+            "apply": [],
+            "buff": [],
+            "resource": [],
+            "limits": {
+              "perTurn": null,
+              "perCombat": null,
+              "perRound": null,
+              "cooldown": null
+            },
+            "area": null,
+            "move": null,
+            "range": null,
+            "requires": [],
+            "choice": [],
+            "unresolved": [
+              "texto da fase 2, ainda não tipado: Nível 4 - Igual ao nível anterior. 4 PDR."
+            ],
+            "note": "Nível 4 - Igual ao nível anterior. 4 PDR."
+          }
+        ],
+        "note": "Tipo de Manobra: Reação Ao ser alvo de um ataque à distância, o praticante poderá criar uma rede de teias para interceptá-lo, fortalecendo seu Bloqueio. A técnica deverá ser declarada antes da resolução defensiva. O bônus não se estende a novas ações realizadas separadamente pelo inimigo. Cada utilização consome uma Reação."
+      }
+    ],
+    "effects": [],
+    "uncertain": [],
+    "unresolved": [],
+    "source": "Respiração da Aranha.md"
+  },
+  "folder": "ac0d25f3cf9e59c9",
+  "sort": 50,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

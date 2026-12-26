@@ -1,0 +1,42 @@
+{
+  "_id": "b392d1d8d3a6a468",
+  "_key": "!items!b392d1d8d3a6a468",
+  "name": "Passiva Especial - Arte dos Cinco Elementos",
+  "type": "breathing-passive",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "breathing": "tinta",
+    "order": 1,
+    "name": "Passiva Especial - Arte dos Cinco Elementos",
+    "nameJp": "",
+    "sheet": "Respiração da Tinta.md:15",
+    "kind": "passiva",
+    "note": "Gogyō no Geijutsu 「五行の芸術」 Tipo de Manobra: Especial O praticante desenha Kanjis coloridos que concedem diferentes efeitos a aliados, inimigos e objetos. Alcance: 9m. Custo: 2 PDR por Kanji individual ou 4 PDR para criar uma zona de 3m de raio.",
+    "effects": [
+      {
+        "name": "Cores dos Kanjis",
+        "note": "Amarelo - Luz: O aliado recebe +2 em testes de Percepção visual e +1 em sua primeira Defesa de cada turno. Em objetos, produz iluminação em um raio de 9m. Azul - Fluxo: O aliado recebe +2 no Acerto de seu primeiro ataque de cada turno. Em objetos, reduz seu peso à metade para transporte. Branco - Proteção: Concede Redução de Dano físico igual à FDV do praticante, limitada a 4 pontos. Em objetos, concede +4 de Redução de Dano contra efeitos elementais. Roxo - Caos: Permite ativar a Roleta do Caos uma vez por turno contra um inimigo. Quando aplicado diretamente em um inimigo, exige teste de FDV contra a CD da Tinta. Verde - Vida: O aliado recupera 1d4 + metade da FDV do praticante, arredondada para baixo, no início de seu turno. O Kanji desaparece após três recuperações. Em objetos, repara danos superficiais. Vermelho - Força: O primeiro ataque bem-sucedido do aliado em cada turno recebe dano adicional de Concussão igual à FOR, limitado a +4. Em armas, ignora até 1 ponto de RD física."
+      },
+      {
+        "name": "Manutenção",
+        "note": "O praticante poderá manter simultaneamente: Níveis de Personagem 1–4: 1 Kanji. Níveis 5–9: 2 Kanjis. Níveis 10–14: 3 Kanjis. Níveis 15–19: 4 Kanjis. Nível 20: 5 Kanjis. Kanjis individuais permanecem até o final do combate, serem removidos ou substituídos. Kanjis hostis permanecem até o final do próximo turno do alvo, salvo melhorias. Uma zona dura 2 turnos, afeta os aliados presentes nela e ocupa um espaço de manutenção. Apenas uma zona poderá permanecer ativa por vez. Efeitos da mesma cor não se acumulam sobre um mesmo alvo."
+      }
+    ],
+    "uncertain": [],
+    "resources": [],
+    "states": [],
+    "limits": {
+      "perTurn": null,
+      "perCombat": null,
+      "perRound": null,
+      "cooldown": null
+    },
+    "unresolved": [],
+    "source": "Respiração da Tinta.md"
+  },
+  "folder": "849df7619d38ed0e",
+  "sort": 100,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

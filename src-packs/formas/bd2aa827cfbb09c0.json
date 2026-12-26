@@ -1,16 +1,19 @@
 {
   "_id": "bd2aa827cfbb09c0",
   "_key": "!items!bd2aa827cfbb09c0",
-  "name": "6º Estilo - Névoa da Montanha do Vento Negro",
+  "name": "6ª Forma - Névoa da Montanha do Vento Negro",
   "type": "form",
   "img": "icons/svg/item-bag.svg",
   "system": {
     "breathing": "vento",
     "catalogId": "vento_07",
+    "itemKey": "vento.6",
+    "groupKey": "",
+    "variantLabel": "",
     "order": 6,
-    "name": "Névoa da Montanha do Vento Negro",
-    "nameJp": "",
-    "sheet": "Respiração do Vento.md:376",
+    "name": "6ª Forma - Névoa da Montanha do Vento Negro",
+    "nameJp": "Roku no Kata - Kokufū Enran",
+    "sheet": "Respiração do Vento.md:L376-L408",
     "maneuver": {
       "label": "Ataque",
       "mode": "one",
@@ -20,88 +23,427 @@
     },
     "requiredBreathingLevel": 2,
     "levelsShared": false,
-    "note": "Roku no Kata - Kokufū Enran Tipo de Manobra: Ataque O praticante gira violentamente o corpo e executa um corte ascendente, produzindo um tornado que dilacera o inimigo de baixo para cima. Caso o inimigo utilize Bloqueio, sofrerá −2 nessa rolagem de Defesa. A penalidade não afeta a Esquiva.",
+    "note": "",
     "levels": [
       {
         "level": 1,
+        "remove": [],
+        "immunity": [],
+        "push": null,
         "gap": "intencional",
-        "pdr": null,
         "mechanic": null,
-        "damage": "",
-        "damageTypes": [],
-        "test": "",
-        "apply": "",
-        "buff": "",
-        "resource": "",
-        "limits": "",
+        "cost": {
+          "pdr": null,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [],
+        "source": "Respiração do Vento.md:L388",
         "note": "Nível 1 - Não é possível utilizar esta técnica."
       },
       {
         "level": 2,
+        "remove": [],
+        "immunity": [],
+        "push": null,
         "gap": "",
-        "pdr": 5,
         "mechanic": "ataque",
-        "damage": "8d6 de Dano Cortante",
-        "damageTypes": [
-          "Cortante"
+        "cost": {
+          "pdr": 5,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "acerto",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [
+          {
+            "dice": "8d6",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Cortante",
+            "scope": "alvo",
+            "when": "sempre",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
         ],
-        "test": "",
-        "apply": "",
-        "buff": "",
-        "resource": "",
-        "limits": "",
-        "note": "Nível 2 - Executa um ataque que causa 8d6 de Dano Cortante. 5 PDR."
+        "test": null,
+        "apply": [],
+        "buff": [
+          {
+            "target": "alvo",
+            "stat": "bloqueio",
+            "value": -2,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "ataque",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "o alvo usa Bloqueio contra este ataque; não afeta Esquiva",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "L402-L406: Interrupção de Regeneração (1 turno, Acerto Crítico) é mais severa que regeneracao_suprimida e não tem status próprio em statuses.mjs; não tipada."
+        ],
+        "source": "Respiração do Vento.md:L382; Respiração do Vento.md:L384; Respiração do Vento.md:L386; Respiração do Vento.md:L390",
+        "note": "O praticante gira violentamente o corpo e executa um corte ascendente, produzindo um tornado que dilacera o inimigo de baixo para cima."
       },
       {
         "level": 3,
+        "remove": [],
+        "immunity": [],
+        "push": null,
         "gap": "",
-        "pdr": 5,
         "mechanic": "ataque",
-        "damage": "8d6 de Dano Cortante + 2d6 de Dano Perfurante",
-        "damageTypes": [
-          "Cortante",
-          "Perfurante"
+        "cost": {
+          "pdr": 5,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "acerto",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [
+          {
+            "dice": "8d6",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Cortante",
+            "scope": "alvo",
+            "when": "sempre",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          },
+          {
+            "dice": "2d6",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Perfurante",
+            "scope": "alvo",
+            "when": "sempre",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
         ],
-        "test": "",
-        "apply": "",
-        "buff": "",
-        "resource": "",
-        "limits": "",
-        "note": "Nível 3 - O dano aumenta para 8d6 Cortante + 2d6 Perfurante. 5 PDR."
+        "test": null,
+        "apply": [
+          {
+            "status": "desequilibrado",
+            "dice": "",
+            "flat": 0,
+            "amountAttrs": [],
+            "perTurn": false,
+            "duration": {
+              "turns": null,
+              "until": ""
+            },
+            "stacking": "nenhum",
+            "condition": "alvo-bloqueia-e-e-atingido",
+            "once": false,
+            "test": null,
+            "recover": ""
+          }
+        ],
+        "buff": [
+          {
+            "target": "alvo",
+            "stat": "bloqueio",
+            "value": -2,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "ataque",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "o alvo usa Bloqueio contra este ataque; não afeta Esquiva",
+            "minBreathingLevel": null,
+            "when": ""
+          },
+          {
+            "target": "alvo",
+            "stat": "defesa",
+            "value": -2,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "proximo-ataque",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "Ruptura da Guarda: contra o próximo ataque recebido",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "L400: a duração de Desequilibrado é a normal do status (\"respeitando a duração normal desse status\"); não especificada nesta ficha.",
+          "L402-L406: Interrupção de Regeneração (1 turno, Acerto Crítico) é mais severa que regeneracao_suprimida e não tem status próprio em statuses.mjs; não tipada."
+        ],
+        "source": "Respiração do Vento.md:L382; Respiração do Vento.md:L384; Respiração do Vento.md:L386; Respiração do Vento.md:L392; Respiração do Vento.md:L396; Respiração do Vento.md:L398; Respiração do Vento.md:L400",
+        "note": "O praticante gira violentamente o corpo e executa um corte ascendente, produzindo um tornado que dilacera o inimigo de baixo para cima."
       },
       {
         "level": 4,
+        "remove": [],
+        "immunity": [],
+        "push": null,
         "gap": "",
-        "pdr": 5,
         "mechanic": "ataque",
-        "damage": "8d6 de Dano Cortante + 4d6 de Dano Perfurante",
-        "damageTypes": [
-          "Cortante",
-          "Perfurante"
+        "cost": {
+          "pdr": 5,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "acerto",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [
+          {
+            "dice": "8d6",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Cortante",
+            "scope": "alvo",
+            "when": "sempre",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          },
+          {
+            "dice": "4d6",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Perfurante",
+            "scope": "alvo",
+            "when": "sempre",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
         ],
-        "test": "",
-        "apply": "",
-        "buff": "",
-        "resource": "",
-        "limits": "",
-        "note": "Nível 4 - O dano aumenta para 8d6 Cortante + 4d6 Perfurante. 5 PDR."
+        "test": null,
+        "apply": [
+          {
+            "status": "desequilibrado",
+            "dice": "",
+            "flat": 0,
+            "amountAttrs": [],
+            "perTurn": false,
+            "duration": {
+              "turns": null,
+              "until": ""
+            },
+            "stacking": "nenhum",
+            "condition": "alvo-bloqueia-e-e-atingido",
+            "once": false,
+            "test": null,
+            "recover": ""
+          }
+        ],
+        "buff": [
+          {
+            "target": "alvo",
+            "stat": "bloqueio",
+            "value": -2,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "ataque",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "o alvo usa Bloqueio contra este ataque; não afeta Esquiva",
+            "minBreathingLevel": null,
+            "when": ""
+          },
+          {
+            "target": "alvo",
+            "stat": "defesa",
+            "value": -2,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "proximo-ataque",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "Ruptura da Guarda: contra o próximo ataque recebido",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "L400: a duração de Desequilibrado é a normal do status (\"respeitando a duração normal desse status\"); não especificada nesta ficha.",
+          "L402-L406: Interrupção de Regeneração (1 turno, Acerto Crítico) é mais severa que regeneracao_suprimida e não tem status próprio em statuses.mjs; não tipada."
+        ],
+        "source": "Respiração do Vento.md:L382; Respiração do Vento.md:L384; Respiração do Vento.md:L386; Respiração do Vento.md:L394; Respiração do Vento.md:L396; Respiração do Vento.md:L398; Respiração do Vento.md:L400",
+        "note": "O praticante gira violentamente o corpo e executa um corte ascendente, produzindo um tornado que dilacera o inimigo de baixo para cima."
       }
     ],
     "variants": [],
-    "effects": [
-      {
-        "name": "Efeito Especial - Ruptura da Guarda",
-        "note": "A partir do Nível 3, caso o inimigo tente Bloqueio e seja atingido, recebe o status Desequilibrado. O alvo sofre −2 na Defesa contra o próximo ataque recebido, respeitando a duração normal desse status."
-      },
-      {
-        "name": "Efeito Especial - Interrupção de Regeneração",
-        "note": "Caso obtenha um Acerto Crítico, o inimigo ficará impossibilitado de utilizar habilidades ou técnicas de regeneração de PDV durante 1 turno. Esse efeito é mais severo que o status comum Regeneração Suprimida, pois representa a interrupção específica prevista para esta Forma."
-      }
-    ],
-    "uncertain": []
+    "effects": [],
+    "uncertain": [],
+    "unresolved": [],
+    "source": "Respiração do Vento.md"
   },
   "folder": "ca8acdbe6e9ac05c",
-  "sort": 50,
+  "sort": 90,
   "flags": {},
   "effects": [],
   "_stats": {}

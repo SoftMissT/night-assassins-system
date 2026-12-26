@@ -1,0 +1,46 @@
+{
+  "_id": "39b27006223f242a",
+  "_key": "!items!39b27006223f242a",
+  "name": "1ª Forma - A Gula de Falcor",
+  "type": "breathing-passive",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "breathing": "dragao",
+    "order": 1,
+    "name": "1ª Forma - A Gula de Falcor",
+    "nameJp": "",
+    "sheet": "Respiração do Dragão.md:30",
+    "kind": "passiva",
+    "note": "Ichi no Kata - Farukōru no Ōkui Tipo de Manobra: Passiva e Especial O praticante acumula energia dracônica nos inimigos que atinge. Essas marcas representam a pressão deixada pelos golpes e podem ser consumidas para provocar uma explosão concentrada de força.",
+    "effects": [
+      {
+        "name": "Marca do Dragão",
+        "note": "Sempre que acertar um inimigo com um Ataque Padrão ou uma técnica ofensiva da Respiração do Dragão, o praticante aplica 1 Marca do Dragão. Limite: Uma Marca por ação ofensiva, independentemente da quantidade de ataques realizados. O praticante poderá manter até 6 Marcas em um único inimigo. Caso deseje marcar outro alvo, deverá abandonar as Marcas acumuladas anteriormente."
+      },
+      {
+        "name": "Ativação das Marcas",
+        "note": "Utilizando uma Ação Especial, o praticante poderá consumir as Marcas acumuladas no alvo para causar Dano de Concussão. Nível 1 - Consome até 3 Marcas, causando 1d4 de Dano de Concussão por Marca consumida. 2 PDR. Nível 2 - Consome até 4 Marcas, mantendo 1d4 de dano por Marca. 3 PDR. Nível 3 - Consome até 5 Marcas, causando 1d6 de Dano de Concussão por Marca. 4 PDR. Nível 4 - Consome até 6 Marcas, causando 1d6 por Marca. Se consumir pelo menos 4 Marcas, acrescenta FDV ao dano total. 5 PDR. O alvo deverá estar a até 9m e poderá realizar um teste de VIT contra CD 10 + FDV do praticante. Em caso de sucesso, recebe metade do dano, arredondada para baixo. As Marcas consumidas desaparecem, enquanto as restantes permanecem no alvo."
+      },
+      {
+        "name": "Impulso Dracônico",
+        "note": "Ao consumir pelo menos 3 Marcas de uma vez, o praticante recebe +3m de Deslocamento até o final de seu turno. Esse benefício não concede ações adicionais nem permite voar. Regras: As Marcas não causam dano por si mesmas. Não poderão ser transferidas entre inimigos. Desaparecem ao final do combate ou quando o alvo é derrotado. A ativação das Marcas não realiza uma rolagem de Acerto e não poderá causar Acerto Crítico. Novas Marcas poderão ser acumuladas após uma ativação."
+      }
+    ],
+    "uncertain": [],
+    "resources": [],
+    "states": [],
+    "limits": {
+      "perTurn": null,
+      "perCombat": null,
+      "perRound": null,
+      "cooldown": null
+    },
+    "unresolved": [],
+    "source": "Respiração do Dragão.md"
+  },
+  "folder": "307e5b08c0c09fbe",
+  "sort": 80,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

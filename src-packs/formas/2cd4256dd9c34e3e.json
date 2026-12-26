@@ -1,0 +1,38 @@
+{
+  "_id": "2cd4256dd9c34e3e",
+  "_key": "!items!2cd4256dd9c34e3e",
+  "name": "Passiva Especial - Dança das Mil Pétalas",
+  "type": "breathing-passive",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "breathing": "flores",
+    "order": 1,
+    "name": "Passiva Especial - Dança das Mil Pétalas",
+    "nameJp": "",
+    "sheet": "Respiração das Flores.md:26",
+    "kind": "passiva",
+    "note": "Senben no Mai 「千弁の舞」 O praticante acumula Pétalas Rubras ao manter o ritmo de seus ataques e defesas. Máximo: 6 Pétalas. Recebe 1 Pétala ao acertar pelo menos um ataque de uma Forma, defender-se com sucesso utilizando a 2ª ou 6ª Forma ou obter um Acerto Crítico. Limite: 2 Pétalas por rodada. Uma mesma ocorrência não concede mais de uma Pétala. Ao sofrer dano de um ataque inimigo, perde 1 Pétala, no máximo uma vez por rodada. 2 Pétalas - Broto: Recebe +1 em Esquiva. 4 Pétalas - Florescimento: Recebe +1 em Acerto com técnicas da Respiração das Flores. 6 Pétalas - Pleno Florescimento: O primeiro ataque bem-sucedido de cada turno causa +1d6 de Dano Cortante. Os benefícios são cumulativos e dependem da quantidade atual de Pétalas.",
+    "effects": [
+      {
+        "name": "Pétalas Caindo",
+        "note": "Tipo de Manobra: Reação Uma vez por combate, ao receber dano de um inimigo adjacente, poderá consumir 3 Pétalas para realizar um contra-ataque de 2d6 de Dano Cortante. O ataque utiliza uma rolagem de Acerto Padrão contra a Defesa do agressor. Essa Reação não pode ser combinada com o 6º Estilo na mesma ocasião. As Pétalas desaparecem ao final do combate ou quando o praticante fica Inconsciente."
+      }
+    ],
+    "uncertain": [],
+    "resources": [],
+    "states": [],
+    "limits": {
+      "perTurn": null,
+      "perCombat": null,
+      "perRound": null,
+      "cooldown": null
+    },
+    "unresolved": [],
+    "source": "Respiração das Flores.md"
+  },
+  "folder": "ebf54b14668a0ee0",
+  "sort": 70,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

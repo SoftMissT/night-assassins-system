@@ -1,0 +1,42 @@
+{
+  "_id": "01baadc42702b0b1",
+  "_key": "!items!01baadc42702b0b1",
+  "name": "Passiva Especial - Devoção Absoluta",
+  "type": "breathing-passive",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "breathing": "amor",
+    "order": 1,
+    "name": "Passiva Especial - Devoção Absoluta",
+    "nameJp": "",
+    "sheet": "Respiração do Amor.md:26",
+    "kind": "passiva",
+    "note": "Fonte de Amor Eterno Fora de combate, o praticante poderá escolher um aliado como sua Fonte de Amor Eterno. Somente um aliado poderá possuir esse vínculo por vez. Enquanto estiverem juntos, esse aliado recebe +1 em testes sociais de CAR, INT e SAB nos quais a presença do praticante seja relevante.",
+    "effects": [
+      {
+        "name": "Fervor",
+        "note": "O praticante acumula Fervor ao atacar e proteger aqueles com quem possui um vínculo. Máximo: 6 pontos de Fervor. Recebe 1 Fervor ao acertar pelo menos um ataque utilizando uma Forma da Respiração do Amor e 1 Fervor ao proteger sua Fonte de Amor Eterno com sucesso. Limite: 2 pontos de Fervor por rodada, independentemente da quantidade de ataques realizados. 2 Fervor - Dedicação: Recebe +1 em Esquiva. 4 Fervor - Ardor: Também recebe +1 em Acerto com técnicas da Respiração do Amor. 6 Fervor - Devoção Absoluta: Poderá consumir 2 Fervor para acrescentar 1d6 de Dano Cortante a um ataque bem-sucedido da Respiração do Amor, uma vez por rodada. Os benefícios são cumulativos e dependem do Fervor atual. O Fervor desaparece ao final do combate ou quando o praticante fica Inconsciente."
+      },
+      {
+        "name": "Retribuição Apaixonada",
+        "note": "Ao sofrer dano enquanto protege sua Fonte de Amor Eterno, o praticante recebe +1 em Acerto no próximo ataque contra o agressor, até o final de seu próximo turno. Esse benefício não acumula consigo mesmo."
+      }
+    ],
+    "uncertain": [],
+    "resources": [],
+    "states": [],
+    "limits": {
+      "perTurn": null,
+      "perCombat": null,
+      "perRound": null,
+      "cooldown": null
+    },
+    "unresolved": [],
+    "source": "Respiração do Amor.md"
+  },
+  "folder": "eb8834add5ea4769",
+  "sort": 80,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

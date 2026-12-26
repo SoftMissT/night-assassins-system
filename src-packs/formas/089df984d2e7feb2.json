@@ -1,0 +1,42 @@
+{
+  "_id": "089df984d2e7feb2",
+  "_key": "!items!089df984d2e7feb2",
+  "name": "Passiva Especial - Lótus Prismática",
+  "type": "breathing-passive",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "breathing": "cristal",
+    "order": 1,
+    "name": "Passiva Especial - Lótus Prismática",
+    "nameJp": "",
+    "sheet": "Respiração do Cristal.md:28",
+    "kind": "passiva",
+    "note": "O praticante utiliza sua energia respiratória para formar pequenas estruturas cristalinas que fortalecem aliados cuja Respiração possui afinidade com a sua. No início de cada combate, poderá escolher uma quantidade de aliados igual ao seu Nível de Respiração atual. Cada aliado escolhido deverá possuir uma Respiração compatível e receberá um dos seguintes benefícios: Lótus Vital - Recebe +2 de PDV Máximo temporário e 2 PDV temporários. Lótus Espiritual - Recebe +2 de PDR Máximo temporário e 2 PDR temporários.",
+    "effects": [
+      {
+        "name": "Progressão",
+        "note": "Nível 1 - Beneficia até 1 aliado compatível. Nível 2 - Beneficia até 2 aliados compatíveis. Nível 3 - Beneficia até 3 aliados compatíveis. Nível 4 - Beneficia até 4 aliados compatíveis."
+      },
+      {
+        "name": "Regras da Passiva",
+        "note": "Cada aliado poderá receber apenas um benefício da Lótus Prismática por combate. O mesmo personagem não poderá acumular várias Lótus. Os benefícios permanecem até o final do combate. A escolha é realizada somente no início do combate, sem consumir uma ação. Os pontos concedidos não podem ultrapassar os novos limites máximos. Ao final do combate, os limites retornam aos valores normais e quaisquer pontos excedentes desaparecem. Caso o praticante não tenha aliados compatíveis suficientes, os benefícios restantes não poderão ser distribuídos. Respirações Compatíveis: Pedra, Areia e Luz."
+      }
+    ],
+    "uncertain": [],
+    "resources": [],
+    "states": [],
+    "limits": {
+      "perTurn": null,
+      "perCombat": null,
+      "perRound": null,
+      "cooldown": null
+    },
+    "unresolved": [],
+    "source": "Respiração do Cristal.md"
+  },
+  "folder": "1a24346554931729",
+  "sort": 80,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

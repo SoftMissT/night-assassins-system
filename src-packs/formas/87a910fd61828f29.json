@@ -1,0 +1,79 @@
+{
+  "_id": "87a910fd61828f29",
+  "_key": "!items!87a910fd61828f29",
+  "name": "Passiva Especial - Sangue Especial",
+  "type": "breathing-passive",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "breathing": "vento",
+    "order": 1,
+    "name": "Passiva Especial - Sangue Especial",
+    "nameJp": "Tokubetsuna Chi",
+    "sheet": "Respiração do Vento.md:L28-L46;L580-L586",
+    "kind": "passiva",
+    "note": "",
+    "effects": [],
+    "uncertain": [],
+    "unresolved": [],
+    "source": "Respiração do Vento.md:L28;L36;L40",
+    "resources": [
+      {
+        "name": "Cicatriz",
+        "unit": "cicatriz",
+        "cap": null,
+        "gains": [
+          {
+            "when": "descanso-longo",
+            "amount": 1,
+            "per": 30,
+            "damageTypes": [
+              "Cortante",
+              "Perfurante"
+            ],
+            "condition": "a cada 30 de dano Cortante ou Perfurante efetivamente sofrido na última batalha; sem limite",
+            "bonusIfSwitch": 0,
+            "faixa": null
+          }
+        ],
+        "losses": [],
+        "spends": [],
+        "tiers": [],
+        "recover": null,
+        "clearsAt": ""
+      },
+      {
+        "name": "VIT (Resistência Vital)",
+        "unit": "VIT",
+        "cap": 4,
+        "gains": [
+          {
+            "when": "descanso-longo",
+            "amount": 1,
+            "per": 25,
+            "damageTypes": [],
+            "condition": "a cada 25 de dano por Sangramento ou Infecção; bônus em testes de VIT, limite +4; persiste entre combates",
+            "bonusIfSwitch": 0,
+            "faixa": null
+          }
+        ],
+        "losses": [],
+        "spends": [],
+        "tiers": [],
+        "recover": null,
+        "clearsAt": ""
+      }
+    ],
+    "states": [],
+    "limits": {
+      "perTurn": null,
+      "perCombat": null,
+      "perRound": null,
+      "cooldown": null
+    }
+  },
+  "folder": "ca8acdbe6e9ac05c",
+  "sort": 140,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

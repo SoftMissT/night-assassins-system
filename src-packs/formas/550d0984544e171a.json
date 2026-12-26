@@ -1,0 +1,249 @@
+{
+  "_id": "550d0984544e171a",
+  "_key": "!items!550d0984544e171a",
+  "name": "2ª Forma - A Avareza de Smaug",
+  "type": "form",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "breathing": "dragao",
+    "catalogId": "dragao_02",
+    "itemKey": "dragao.2",
+    "groupKey": "",
+    "variantLabel": "",
+    "order": 2,
+    "name": "A Avareza de Smaug",
+    "nameJp": "",
+    "sheet": "Respiração do Dragão.md:85",
+    "maneuver": {
+      "label": "Única",
+      "mode": "one",
+      "keys": [
+        "única"
+      ]
+    },
+    "requiredBreathingLevel": 1,
+    "levelsShared": false,
+    "note": "Ni no Kata - Sumaugu no Yoku Tipo de Manobra: Única O praticante envolve sua Nichirin em uma aura dracônica e executa um salto acrobático, assumindo temporariamente a aparência de um dragão que se eleva para atacar. Ao ativar a técnica, realize um teste de DEX contra CD 12. Em caso de sucesso, recebe o estado especial Ilusão de Voo.",
+    "levels": [
+      {
+        "level": 1,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração do Dragão.md",
+        "cost": {
+          "pdr": 2,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 1 - Durante a Ilusão de Voo, recebe +1 em Acerto. 2 PDR."
+        ],
+        "note": "Nível 1 - Durante a Ilusão de Voo, recebe +1 em Acerto. 2 PDR."
+      },
+      {
+        "level": 2,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração do Dragão.md",
+        "cost": {
+          "pdr": 3,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 2 - Mantém o bônus anterior e recebe +1 em Esquiva durante a Ilusão de Voo. 3 PDR."
+        ],
+        "note": "Nível 2 - Mantém o bônus anterior e recebe +1 em Esquiva durante a Ilusão de Voo. 3 PDR."
+      },
+      {
+        "level": 3,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração do Dragão.md",
+        "cost": {
+          "pdr": 3,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 3 - O bônus de Acerto aumenta para +2, mantendo +1 em Esquiva. 3 PDR."
+        ],
+        "note": "Nível 3 - O bônus de Acerto aumenta para +2, mantendo +1 em Esquiva. 3 PDR."
+      },
+      {
+        "level": 4,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração do Dragão.md",
+        "cost": {
+          "pdr": 4,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 4 - Mantém os bônus anteriores e poderá escolher +1 em Bloqueio no lugar do bônus de Esquiva ao ativar a técnica. 4 PDR."
+        ],
+        "note": "Nível 4 - Mantém os bônus anteriores e poderá escolher +1 em Bloqueio no lugar do bônus de Esquiva ao ativar a técnica. 4 PDR."
+      }
+    ],
+    "variants": [],
+    "effects": [
+      {
+        "name": "Aura de Smaug",
+        "note": "Independentemente do resultado do teste de DEX, a aura permanece ativa até o final do próximo turno do praticante. Enquanto estiver ativa, a primeira rolagem de Acerto de um Ataque Padrão com sua Nichirin poderá considerar 19 ou 20 naturais como Acerto Crítico. Após essa rolagem, o benefício de ampliação da margem de crítico termina."
+      },
+      {
+        "name": "Ilusão de Voo",
+        "note": "O praticante realiza um salto ou movimento aéreo de curta duração, podendo utilizar até 3m de seu Deslocamento disponível nesse movimento. A Ilusão de Voo permanece até o final do próximo turno do praticante, desde que o teste inicial tenha sido bem-sucedido. Regras: Não concede voo verdadeiro ou capacidade de permanecer suspenso no ar. Os bônus de Acerto e Defesa não se acumulam com novas ativações. A ampliação da margem de crítico é limitada a um resultado natural de 19 ou 20. O estado Ilusão de Voo poderá ser utilizado como requisito da 8ª Forma."
+      }
+    ],
+    "uncertain": [],
+    "unresolved": [],
+    "source": "Respiração do Dragão.md"
+  },
+  "folder": "307e5b08c0c09fbe",
+  "sort": 0,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

@@ -1,0 +1,452 @@
+{
+  "_id": "e08b3917854db2ab",
+  "_key": "!items!e08b3917854db2ab",
+  "name": "1ª Forma - Valsa",
+  "type": "form",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "breathing": "sol",
+    "catalogId": "sol_01",
+    "itemKey": "sol.1",
+    "groupKey": "",
+    "variantLabel": "",
+    "order": 1,
+    "name": "Valsa",
+    "nameJp": "",
+    "sheet": "Respiração do Sol.md:47",
+    "maneuver": {
+      "label": "Completa",
+      "mode": "one",
+      "keys": [
+        "completa"
+      ]
+    },
+    "requiredBreathingLevel": 1,
+    "levelsShared": false,
+    "note": "Hinokami Kagura - Enbu Tipo de Manobra: Completa Avança até 6m e desfere um poderoso corte vertical envolto em chamas solares. O praticante realiza FDV contra CD 11 antes do golpe. Em caso de sucesso, recebe +1d6 de dano adicional. Nos Níveis 3 e 4, um resultado natural 19 ou 20 no Acerto também é considerado crítico. Uma falha no teste de FDV não cancela o ataque.",
+    "levels": [
+      {
+        "level": 1,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração do Sol.md",
+        "cost": {
+          "pdr": 3,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 1: 2d8 + FDV Cortante, +1 em Acerto. 3 PDR."
+        ],
+        "note": "Nível 1: 2d8 + FDV Cortante, +1 em Acerto. 3 PDR."
+      },
+      {
+        "level": 2,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração do Sol.md",
+        "cost": {
+          "pdr": 4,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 2: 3d8 + FDV Cortante, +1 em Acerto. 4 PDR."
+        ],
+        "note": "Nível 2: 3d8 + FDV Cortante, +1 em Acerto. 4 PDR."
+      },
+      {
+        "level": 3,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração do Sol.md",
+        "cost": {
+          "pdr": 5,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 3: 4d8 + FDV Cortante, +2 em Acerto. 5 PDR."
+        ],
+        "note": "Nível 3: 4d8 + FDV Cortante, +2 em Acerto. 5 PDR."
+      },
+      {
+        "level": 4,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração do Sol.md",
+        "cost": {
+          "pdr": 6,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 4: 5d8 + FDV Cortante, +2 em Acerto. 6 PDR."
+        ],
+        "note": "Nível 4: 5d8 + FDV Cortante, +2 em Acerto. 6 PDR."
+      }
+    ],
+    "variants": [
+      {
+        "label": "Variação: Valsa Veloz",
+        "maneuver": {
+          "label": "Completa",
+          "mode": "one",
+          "keys": [
+            "completa"
+          ]
+        },
+        "levels": [
+          {
+            "level": 1,
+            "remove": [],
+            "immunity": [],
+            "push": null,
+            "gap": "intencional",
+            "mechanic": null,
+            "cost": {
+              "pdr": null,
+              "pdrVariable": null,
+              "pdrCondition": "sempre",
+              "extras": [],
+              "upkeep": null,
+              "pdv": null
+            },
+            "attack": {
+              "attrs": [],
+              "critMin": null,
+              "roll": "nenhum",
+              "bonus": 0,
+              "advantage": false,
+              "count": 1,
+              "perAttackRoll": false,
+              "vs": "nenhum",
+              "critical": "nenhum",
+              "extraAttacks": 0,
+              "conditionalBonus": []
+            },
+            "damage": [],
+            "test": null,
+            "apply": [],
+            "buff": [],
+            "resource": [],
+            "limits": {
+              "perTurn": null,
+              "perCombat": null,
+              "perRound": null,
+              "cooldown": null
+            },
+            "area": null,
+            "move": null,
+            "range": null,
+            "requires": [],
+            "choice": [],
+            "unresolved": [],
+            "source": "Respiração do Sol.md",
+            "note": "Sem linha na ficha para este nível."
+          },
+          {
+            "level": 2,
+            "remove": [],
+            "immunity": [],
+            "push": null,
+            "gap": "",
+            "mechanic": "texto",
+            "source": "Respiração do Sol.md",
+            "cost": {
+              "pdr": 2,
+              "pdrVariable": null,
+              "pdrCondition": "sempre",
+              "extras": [],
+              "upkeep": null,
+              "pdv": null
+            },
+            "attack": {
+              "attrs": [],
+              "critMin": null,
+              "roll": "nenhum",
+              "bonus": 0,
+              "advantage": false,
+              "count": 1,
+              "perAttackRoll": false,
+              "vs": "nenhum",
+              "critical": "nenhum",
+              "extraAttacks": 0,
+              "conditionalBonus": []
+            },
+            "damage": [],
+            "test": null,
+            "apply": [],
+            "buff": [],
+            "resource": [],
+            "limits": {
+              "perTurn": null,
+              "perCombat": null,
+              "perRound": null,
+              "cooldown": null
+            },
+            "area": null,
+            "move": null,
+            "range": null,
+            "requires": [],
+            "choice": [],
+            "unresolved": [
+              "texto da fase 2, ainda não tipado: Nível 2: +2d6 Cortante. +2 PDR."
+            ],
+            "note": "Nível 2: +2d6 Cortante. +2 PDR."
+          },
+          {
+            "level": 3,
+            "remove": [],
+            "immunity": [],
+            "push": null,
+            "gap": "",
+            "mechanic": "texto",
+            "source": "Respiração do Sol.md",
+            "cost": {
+              "pdr": 2,
+              "pdrVariable": null,
+              "pdrCondition": "sempre",
+              "extras": [],
+              "upkeep": null,
+              "pdv": null
+            },
+            "attack": {
+              "attrs": [],
+              "critMin": null,
+              "roll": "nenhum",
+              "bonus": 0,
+              "advantage": false,
+              "count": 1,
+              "perAttackRoll": false,
+              "vs": "nenhum",
+              "critical": "nenhum",
+              "extraAttacks": 0,
+              "conditionalBonus": []
+            },
+            "damage": [],
+            "test": null,
+            "apply": [],
+            "buff": [],
+            "resource": [],
+            "limits": {
+              "perTurn": null,
+              "perCombat": null,
+              "perRound": null,
+              "cooldown": null
+            },
+            "area": null,
+            "move": null,
+            "range": null,
+            "requires": [],
+            "choice": [],
+            "unresolved": [
+              "texto da fase 2, ainda não tipado: Nível 3: +3d6 Cortante. +2 PDR."
+            ],
+            "note": "Nível 3: +3d6 Cortante. +2 PDR."
+          },
+          {
+            "level": 4,
+            "remove": [],
+            "immunity": [],
+            "push": null,
+            "gap": "",
+            "mechanic": "texto",
+            "source": "Respiração do Sol.md",
+            "cost": {
+              "pdr": 3,
+              "pdrVariable": null,
+              "pdrCondition": "sempre",
+              "extras": [],
+              "upkeep": null,
+              "pdv": null
+            },
+            "attack": {
+              "attrs": [],
+              "critMin": null,
+              "roll": "nenhum",
+              "bonus": 0,
+              "advantage": false,
+              "count": 1,
+              "perAttackRoll": false,
+              "vs": "nenhum",
+              "critical": "nenhum",
+              "extraAttacks": 0,
+              "conditionalBonus": []
+            },
+            "damage": [],
+            "test": null,
+            "apply": [],
+            "buff": [],
+            "resource": [],
+            "limits": {
+              "perTurn": null,
+              "perCombat": null,
+              "perRound": null,
+              "cooldown": null
+            },
+            "area": null,
+            "move": null,
+            "range": null,
+            "requires": [],
+            "choice": [],
+            "unresolved": [
+              "texto da fase 2, ainda não tipado: Nível 4: +4d6 Cortante. +3 PDR."
+            ],
+            "note": "Nível 4: +4d6 Cortante. +3 PDR."
+          }
+        ],
+        "note": "Enbu Issen Requisito: Nível 2 e ter presenciado a Primeira Forma do Trovão. Permite avançar 3m adicionais durante a Valsa, aumentando seu dano. A variação mantém os efeitos da Valsa, mas não concede outro ataque."
+      }
+    ],
+    "effects": [],
+    "uncertain": [],
+    "unresolved": [],
+    "source": "Respiração do Sol.md"
+  },
+  "folder": "5d1bd541662c52de",
+  "sort": 0,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

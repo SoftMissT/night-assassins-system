@@ -1,0 +1,310 @@
+{
+  "_id": "5bb968a2f6009167",
+  "_key": "!items!5bb968a2f6009167",
+  "name": "4ª Forma - Tempestade Crescente de Poeira - 1º Uso - Ofensiva Crescente",
+  "type": "form",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "breathing": "vento",
+    "catalogId": "vento_05",
+    "itemKey": "vento.4.1",
+    "groupKey": "vento.4",
+    "variantLabel": "1º Uso - Ofensiva Crescente",
+    "order": 4,
+    "name": "4ª Forma - Tempestade Crescente de Poeira - 1º Uso - Ofensiva Crescente",
+    "nameJp": "Shi no Kata - Shōjō Sajinran",
+    "sheet": "Respiração do Vento.md:L284-L312",
+    "maneuver": {
+      "label": "Única",
+      "mode": "one",
+      "keys": [
+        "única"
+      ]
+    },
+    "requiredBreathingLevel": 1,
+    "levelsShared": false,
+    "note": "",
+    "levels": [
+      {
+        "level": 1,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "ataque-extra",
+        "cost": {
+          "pdr": 4,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "acerto",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 1,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [
+          {
+            "status": "supressao_cura",
+            "dice": "",
+            "flat": 0,
+            "amountAttrs": [],
+            "perTurn": false,
+            "duration": {
+              "turns": null,
+              "until": "proximo-turno"
+            },
+            "stacking": "nenhum",
+            "condition": "acerto",
+            "once": false,
+            "test": null,
+            "recover": ""
+          }
+        ],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "L300: \"interrupção de cura\" mapeada para supressao_cura (statuses.mjs). Equivalência a confirmar; a restrição só impede ações de recuperação de PDV (L310)."
+        ],
+        "source": "Respiração do Vento.md:L294; Respiração do Vento.md:L296; Respiração do Vento.md:L298; Respiração do Vento.md:L300; Respiração do Vento.md:L302; Respiração do Vento.md:L310; Respiração do Vento.md:L312",
+        "note": "1º Uso - Ofensiva Crescente"
+      },
+      {
+        "level": 2,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "ataque-extra",
+        "cost": {
+          "pdr": 4,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "acerto",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 1,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [
+          {
+            "status": "supressao_cura",
+            "dice": "",
+            "flat": 0,
+            "amountAttrs": [],
+            "perTurn": false,
+            "duration": {
+              "turns": null,
+              "until": "proximo-turno"
+            },
+            "stacking": "nenhum",
+            "condition": "acerto",
+            "once": false,
+            "test": null,
+            "recover": ""
+          }
+        ],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "L300: \"interrupção de cura\" mapeada para supressao_cura (statuses.mjs). Equivalência a confirmar."
+        ],
+        "source": "Respiração do Vento.md:L294; Respiração do Vento.md:L296; Respiração do Vento.md:L298; Respiração do Vento.md:L300; Respiração do Vento.md:L304; Respiração do Vento.md:L310; Respiração do Vento.md:L312",
+        "note": "1º Uso - Ofensiva Crescente"
+      },
+      {
+        "level": 3,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "ataque-extra",
+        "cost": {
+          "pdr": 5,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "acerto",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 1,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [
+          {
+            "status": "supressao_cura",
+            "dice": "",
+            "flat": 0,
+            "amountAttrs": [],
+            "perTurn": false,
+            "duration": {
+              "turns": null,
+              "until": "proximo-turno"
+            },
+            "stacking": "nenhum",
+            "condition": "acerto",
+            "once": false,
+            "test": null,
+            "recover": ""
+          }
+        ],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "L300: \"interrupção de cura\" mapeada para supressao_cura (statuses.mjs). Equivalência a confirmar.",
+          "L306: +2 PDK por Kekkijutsu enquanto a interrupção estiver ativa; o contrato ainda não tem campo de custo de Kekkijutsu."
+        ],
+        "source": "Respiração do Vento.md:L294; Respiração do Vento.md:L296; Respiração do Vento.md:L298; Respiração do Vento.md:L300; Respiração do Vento.md:L306; Respiração do Vento.md:L310; Respiração do Vento.md:L312",
+        "note": "1º Uso - Ofensiva Crescente"
+      },
+      {
+        "level": 4,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "ataque-extra",
+        "cost": {
+          "pdr": 5,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "acerto",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 1,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [
+          {
+            "status": "supressao_cura",
+            "dice": "",
+            "flat": 0,
+            "amountAttrs": [],
+            "perTurn": false,
+            "duration": {
+              "turns": null,
+              "until": "proximo-turno"
+            },
+            "stacking": "nenhum",
+            "condition": "acerto",
+            "once": false,
+            "test": null,
+            "recover": ""
+          }
+        ],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "L300: \"interrupção de cura\" mapeada para supressao_cura (statuses.mjs). Equivalência a confirmar.",
+          "L308: aumento do custo de Kekkijutsus (+2 PDK) mantido; o contrato ainda não tem campo de custo de Kekkijutsu."
+        ],
+        "source": "Respiração do Vento.md:L294; Respiração do Vento.md:L296; Respiração do Vento.md:L298; Respiração do Vento.md:L300; Respiração do Vento.md:L308; Respiração do Vento.md:L310; Respiração do Vento.md:L312",
+        "note": "1º Uso - Ofensiva Crescente"
+      }
+    ],
+    "variants": [],
+    "effects": [],
+    "uncertain": [],
+    "unresolved": [],
+    "source": "Respiração do Vento.md"
+  },
+  "folder": "ca8acdbe6e9ac05c",
+  "sort": 60,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

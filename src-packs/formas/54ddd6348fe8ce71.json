@@ -1,0 +1,62 @@
+{
+  "_id": "54ddd6348fe8ce71",
+  "_key": "!items!54ddd6348fe8ce71",
+  "name": "Passiva Especial - Partitura Musical",
+  "type": "breathing-passive",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "breathing": "som",
+    "order": 1,
+    "name": "Passiva Especial - Partitura Musical",
+    "nameJp": "",
+    "sheet": "Respiração do Som.md:24",
+    "kind": "passiva",
+    "note": "Fumen 「譜面」 Requisito: Possuir a Habilidade Especial Audição Aguçada ou Audição Sobrenatural. A Partitura permite reconhecer padrões de combate e antecipar os movimentos adversários. O praticante acumula BPM, representando sua adaptação ao ritmo da batalha.",
+    "effects": [
+      {
+        "name": "Acúmulo de BPM",
+        "note": "Máximo: 200 BPM. +5 BPM: No início de cada turno. +10 BPM: Ao acertar pelo menos um ataque ou Forma, uma vez por turno. +15 BPM: Ao Esquivar ou Bloquear com sucesso, uma vez por rodada. +20 BPM: Ao utilizar Defesa Sonora: Estrondo com sucesso, substituindo os +15 da defesa comum. +50 BPM: Ao realizar um Acerto Crítico, uma vez por rodada. −15 BPM: Sempre que sofrer dano diretamente no PDV. −30 BPM: Ao errar um ataque, uma vez por turno. Atordoamento ou Inconsciência: BPM zerado. BPM nunca fica negativo, não substitui PDR e não é acumulado por ataques adicionais gerados pela própria Partitura."
+      },
+      {
+        "name": "Estados da Partitura Musical",
+        "note": "Os benefícios são acumulativos: cada estágio mantém os efeitos dos anteriores. BPM · Estado · Benefícios 0–49 · Aquecimento · +1 em Esquiva e Bloqueio. 50–99 · Ritmo Constante · +2 no primeiro Acerto de cada turno; +1d6 Trovejante no primeiro ataque bem-sucedido do turno. 100–149 · Nightcore · +3m de deslocamento; permite um Ataque Padrão adicional na Ação de Ataque, uma vez por turno, com −2 em Acerto e metade do dano. 150–199 · Sinfonia Perfeita · RD 3 contra dano físico; uma vez por rodada, pode anular a Vantagem de um ataque dirigido contra si. 200 · A Partitura · O bônus do primeiro Acerto passa de +2 para +3; desbloqueia Tomorrowland. O ataque adicional de Nightcore não aplica efeitos de contato adicionais nem gera BPM. Não funciona com Ações Completas ou ataques concedidos por Reação. Os benefícios mudam imediatamente quando o BPM aumenta ou diminui."
+      },
+      {
+        "name": "Ouvido Absoluto",
+        "note": "O praticante consegue identificar a direção de movimentos e sons em até 9m, mediante teste de SAB quando necessário. Não detecta automaticamente criaturas perfeitamente silenciosas nem elimina as regras de Furtividade."
+      },
+      {
+        "name": "Antecipação Cinestésica",
+        "note": "Tipo de Manobra: Reação Custo: 2 PDR. Uma vez por rodada, quando for atacado por um inimigo que consegue perceber, poderá realizar SAB contra o Acerto do agressor. Em caso de sucesso, recebe +2 na Defesa contra aquele ataque. Não concede Reação adicional."
+      },
+      {
+        "name": "Defesa Sonora: Estrondo",
+        "note": "Tipo de Manobra: Reação Custo: 15 BPM. Recebe +3 em Esquiva ou Bloqueio contra um ataque. Se a defesa for bem-sucedida, o atacante a até 3m sofre 1d6 de Dano Sonoro, resistível normalmente, e o praticante recupera 20 BPM após resolver o custo e a defesa."
+      },
+      {
+        "name": "Requiem: O Grande Final",
+        "note": "Tipo de Manobra: Especial Custo: 35 BPM. O próximo ataque contra um único alvo, realizado neste turno, considera dois de seus dados de dano como resultados máximos. Não funciona com ataques em área ou Tomorrowland. Bis: Se derrotar o alvo com o ataque, recupera 15 BPM. Limite: Uma utilização por combate."
+      },
+      {
+        "name": "Sinfonia Explosiva",
+        "note": "Tipo de Manobra: Ataque Custo: 40 BPM. Produz uma explosão em cone de 4,5m, causando: 2d8 de Concussão + 2d6 de Dano Sonoro. O componente de Concussão exige Acerto contra a Defesa de cada alvo. O componente Sonoro é resistido por VIT, recebendo metade em caso de sucesso. Cada inimigo que falhar na resistência sonora também recebe Desequilibrado."
+      }
+    ],
+    "uncertain": [],
+    "resources": [],
+    "states": [],
+    "limits": {
+      "perTurn": null,
+      "perCombat": null,
+      "perRound": null,
+      "cooldown": null
+    },
+    "unresolved": [],
+    "source": "Respiração do Som.md"
+  },
+  "folder": "30e9357d6e8fa3ab",
+  "sort": 80,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

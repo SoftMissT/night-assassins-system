@@ -1,0 +1,236 @@
+{
+  "_id": "730c28269457d973",
+  "_key": "!items!730c28269457d973",
+  "name": "10ª Forma - Domínio da Morte Venenosa",
+  "type": "form",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "breathing": "veneno",
+    "catalogId": "",
+    "itemKey": "veneno.10",
+    "groupKey": "",
+    "variantLabel": "",
+    "order": 10,
+    "name": "Domínio da Morte Venenosa",
+    "nameJp": "",
+    "sheet": "Respiração do Veneno.md:324",
+    "maneuver": {
+      "label": "Completa",
+      "mode": "one",
+      "keys": [
+        "completa"
+      ]
+    },
+    "requiredBreathingLevel": 3,
+    "levelsShared": false,
+    "note": "Jū no Kata - Dokudoku no Ryōiki Tipo de Manobra: Completa Limite: Uma vez por combate. O praticante libera simultaneamente as três câmaras do Reservatório Venefício, formando uma zona material de névoa, gotas corrosivas e espinhos suspensos ao redor de um ponto que possa alcançar com a arma ou um disparo. A área não atravessa Cobertura Total. O efeito inicial é resolvido por VIT (C.D. 12 + CAR) para todas as criaturas atingidas. Em sucesso, recebem metade do dano inicial e nenhuma Dose; em falha, recebem o dano integral e as Doses descritas. A exposição acontece quando uma criatura entra ou inicia seu turno na área. Não gera Doses extras e não ocorre imediatamente apenas porque a área foi criada sob o alvo. O dano ambiental desta Forma não ultrapassa uma ocorrência por rodada contra cada criatura, mesmo que outras nuvens do usuário ocupem parte do mesmo espaço. A área é perigosa para todos, inclusive aliados, mas o usuário pode, no momento da ativação, deixar até dois corredores de 1,5 metro de largura livres da nuvem; criaturas nesses corredores não são atingidas pelo efeito inicial nem pela exposição enquanto permanecerem neles. Os corredores permanecem na mesma posição durante a duração, não protegem quem sair deles e não impedem que inimigos também os utilizem. O usuário ignora suas próprias toxinas pela passiva Imunidade Alta. A técnica não altera as regras do Veneno do Usuário, não remove imunidade a Envenenamento e não impede automaticamente que um Oni utilize Kekkijutsu.",
+    "levels": [
+      {
+        "level": 1,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "intencional",
+        "mechanic": null,
+        "cost": {
+          "pdr": null,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [],
+        "source": "Respiração do Veneno.md",
+        "note": "Nível 1 - Não é possível utilizar esta técnica."
+      },
+      {
+        "level": 2,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "intencional",
+        "mechanic": null,
+        "cost": {
+          "pdr": null,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [],
+        "source": "Respiração do Veneno.md",
+        "note": "Nível 2 - Não é possível utilizar esta técnica."
+      },
+      {
+        "level": 3,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração do Veneno.md",
+        "cost": {
+          "pdr": 8,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 3 - Cria uma área de 4,5 metros de raio. O efeito inicial causa 6d10 + CAR de Dano de Envenenamento e aplica 2 Doses de Contaminação a cada alvo que falhar. A área permanece até o início do segundo turno seguinte do usuário e causa 2d8 de Envenenamento por exposição, uma vez por rodada. 8 PDR."
+        ],
+        "note": "Nível 3 - Cria uma área de 4,5 metros de raio. O efeito inicial causa 6d10 + CAR de Dano de Envenenamento e aplica 2 Doses de Contaminação a cada alvo que falhar. A área permanece até o início do segundo turno seguinte do usuário e causa 2d8 de Envenenamento por exposição, uma vez por rodada. 8 PDR."
+      },
+      {
+        "level": 4,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração do Veneno.md",
+        "cost": {
+          "pdr": 10,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 4 - Cria uma área de 6 metros de raio. O efeito inicial causa 9d10 + CAR de Dano de Envenenamento e aplica 3 Doses de Contaminação a cada alvo que falhar. A área permanece até o início do terceiro turno seguinte do usuário e causa 3d8 de Envenenamento por exposição, uma vez por rodada. 10 PDR."
+        ],
+        "note": "Nível 4 - Cria uma área de 6 metros de raio. O efeito inicial causa 9d10 + CAR de Dano de Envenenamento e aplica 3 Doses de Contaminação a cada alvo que falhar. A área permanece até o início do terceiro turno seguinte do usuário e causa 3d8 de Envenenamento por exposição, uma vez por rodada. 10 PDR."
+      }
+    ],
+    "variants": [],
+    "effects": [],
+    "uncertain": [],
+    "unresolved": [],
+    "source": "Respiração do Veneno.md"
+  },
+  "folder": "cd7175f098105ef6",
+  "sort": 90,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

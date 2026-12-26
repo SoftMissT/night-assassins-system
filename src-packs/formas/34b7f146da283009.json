@@ -1,0 +1,249 @@
+{
+  "_id": "34b7f146da283009",
+  "_key": "!items!34b7f146da283009",
+  "name": "5ª Forma - Ametista Enigmática",
+  "type": "form",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "breathing": "cristal",
+    "catalogId": "cristal_05",
+    "itemKey": "cristal.5",
+    "groupKey": "",
+    "variantLabel": "",
+    "order": 5,
+    "name": "Ametista Enigmática",
+    "nameJp": "",
+    "sheet": "Respiração do Cristal.md:226",
+    "maneuver": {
+      "label": "Especial",
+      "mode": "one",
+      "keys": [
+        "especial"
+      ]
+    },
+    "requiredBreathingLevel": 1,
+    "levelsShared": false,
+    "note": "Go no Kata - Nazo no Amejisuto Tipo de Manobra: Especial O praticante reveste sua arma de cristais violeta que dispersam reflexos e fragmentos cortantes, dificultando a percepção do inimigo e enfraquecendo suas reações. Duração: 2 turnos, incluindo o da ativação.",
+    "levels": [
+      {
+        "level": 1,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração do Cristal.md",
+        "cost": {
+          "pdr": 3,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 1 - No primeiro ataque bem-sucedido durante a ativação, o inimigo realiza um teste de VIT contra CD 10 + CAR. Se falhar, recebe Desequilibrado. 3 PDR."
+        ],
+        "note": "Nível 1 - No primeiro ataque bem-sucedido durante a ativação, o inimigo realiza um teste de VIT contra CD 10 + CAR. Se falhar, recebe Desequilibrado. 3 PDR."
+      },
+      {
+        "level": 2,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração do Cristal.md",
+        "cost": {
+          "pdr": 4,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 2 - Mantém o efeito anterior e acrescenta 1d4 de Dano Perfurante ao primeiro ataque bem-sucedido de cada turno. 4 PDR."
+        ],
+        "note": "Nível 2 - Mantém o efeito anterior e acrescenta 1d4 de Dano Perfurante ao primeiro ataque bem-sucedido de cada turno. 4 PDR."
+      },
+      {
+        "level": 3,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração do Cristal.md",
+        "cost": {
+          "pdr": 5,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 3 - O dano adicional aumenta para 1d6. Caso o inimigo falhe no teste de VIT, recebe Desorientado por 1 turno em vez de Desequilibrado. 5 PDR."
+        ],
+        "note": "Nível 3 - O dano adicional aumenta para 1d6. Caso o inimigo falhe no teste de VIT, recebe Desorientado por 1 turno em vez de Desequilibrado. 5 PDR."
+      },
+      {
+        "level": 4,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "source": "Respiração do Cristal.md",
+        "cost": {
+          "pdr": 5,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "texto da fase 2, ainda não tipado: Nível 4 - O dano adicional aumenta para 2d4, mantendo o efeito de Desorientado. 5 PDR."
+        ],
+        "note": "Nível 4 - O dano adicional aumenta para 2d4, mantendo o efeito de Desorientado. 5 PDR."
+      }
+    ],
+    "variants": [],
+    "effects": [
+      {
+        "name": "Afinidade com Centros Urbanos",
+        "note": "Quando estiver combatendo em uma grande cidade ou vilarejo, o praticante recebe +1 em sua primeira Esquiva de cada turno enquanto a Forma estiver ativa."
+      },
+      {
+        "name": "Restrições",
+        "note": "O teste para aplicar Desequilibrado ou Desorientado ocorre apenas uma vez por ativação. Os dados adicionais são aplicados uma única vez por turno. A técnica não concede Ações de Ataque adicionais. A técnica não aplica Exaustão automaticamente. O dano adicional não aumenta os dados de Sangramento ou Envenenamento já presentes no alvo. Ativar outra gema encerra imediatamente esta Forma. Desequilibrado: Aplica −2 na próxima Defesa do alvo. Desorientado: Aplica −2 em Acerto e impede o uso de Reações por 1 turno."
+      }
+    ],
+    "uncertain": [],
+    "unresolved": [],
+    "source": "Respiração do Cristal.md"
+  },
+  "folder": "1a24346554931729",
+  "sort": 40,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

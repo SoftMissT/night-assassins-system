@@ -1,22 +1,36 @@
 {
   "_id": "bde1838f19411c32",
   "_key": "!items!bde1838f19411c32",
-  "name": "Regras Gerais da Respiração da Pedra",
+  "name": "Passiva Especial - Regras Gerais da Respiração da Pedra",
   "type": "breathing-passive",
   "img": "icons/svg/book.svg",
   "system": {
     "breathing": "pedra",
     "order": 2,
-    "name": "Regras Gerais da Respiração da Pedra",
+    "name": "Passiva Especial - Regras Gerais da Respiração da Pedra",
     "nameJp": "",
-    "sheet": "Respiração da Pedra.md:274",
+    "sheet": "Respiração da Pedra.md:Respiração da Pedra.md:L274-L288",
     "kind": "regra",
-    "note": "Dano de Concussão: Representa esmagamento, vibração e impacto físico direto. Pode gerar Status de Quebra. Dano de Ferida: Reduz permanentemente o PDV Máximo do alvo. Não é recuperado por regeneração comum. Sangramento: Causa o dano indicado no início do turno do alvo durante sua duração. Derrubado: Aplica as penalidades normais do status. Levantar-se custa metade da Ação de Movimento. Resistência: Reduz à metade o dano do tipo especificado, após as reduções numéricas aplicáveis. Barreira Sísmica: Não reduz tipos de dano que expressamente ignoram barreiras ou proíbem redução. Acertos Críticos: O Status de Quebra altera somente o resultado natural necessário para obter um crítico. Não concede acertos automáticos adicionais nem ataques extras.",
+    "note": "",
     "effects": [],
-    "uncertain": []
+    "uncertain": [],
+    "unresolved": [
+      "L278: Dano de Ferida reduz permanentemente o PDV Máximo e não é recuperado por regeneração comum: efeito de tipo Ferida sem campo no contrato.",
+      "L280: Sangramento causa o dano indicado no início do turno do alvo: tipado nas Formas (perTurn).",
+      "L284-L286: Resistência reduz à metade o dano do tipo especificado, após as reduções numéricas; Barreira não reduz tipos que ignoram barreiras: sem ordem de reduções."
+    ],
+    "source": "Respiração da Pedra.md:L276;L278;L280;L282;L284;L286;L288",
+    "resources": [],
+    "states": [],
+    "limits": {
+      "perTurn": null,
+      "perCombat": null,
+      "perRound": null,
+      "cooldown": null
+    }
   },
   "folder": "3f88f30b98888555",
-  "sort": 60,
+  "sort": 70,
   "flags": {},
   "effects": [],
   "_stats": {}

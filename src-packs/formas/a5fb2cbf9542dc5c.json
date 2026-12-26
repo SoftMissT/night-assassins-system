@@ -1,16 +1,19 @@
 {
   "_id": "a5fb2cbf9542dc5c",
   "_key": "!items!a5fb2cbf9542dc5c",
-  "name": "2º PACTO HEMODIÁLISE",
+  "name": "2ª Forma - Hemodiálise",
   "type": "form",
   "img": "icons/svg/item-bag.svg",
   "system": {
     "breathing": "sangue",
     "catalogId": "sangue_02",
+    "itemKey": "sangue.2",
+    "groupKey": "",
+    "variantLabel": "",
     "order": 2,
-    "name": "PACTO HEMODIÁLISE",
-    "nameJp": "",
-    "sheet": "Respiração do Sangue.md:168",
+    "name": "2ª Forma - Hemodiálise",
+    "nameJp": "Dai Ni Kyotei Ketsueki Tōseki",
+    "sheet": "Respiração do Sangue.md:L168-L189",
     "maneuver": {
       "label": "Ataque ou Única",
       "mode": "or",
@@ -21,71 +24,301 @@
     },
     "requiredBreathingLevel": 1,
     "levelsShared": false,
-    "note": "Dai Ni Kyotei Ketsueki Tōseki Tipo de Manobra: Ataque ou Única, à escolha no momento de usar. A partir do nível 3, também pode ser usada como Reação. Alcance: usuário ou um aliado por toque (1,5 m). Frequência: até uma utilização por rodada, qualquer que seja o tipo de ação escolhido. A pulsação do usuário se alinha com a do paciente. O sangue visível se organiza em finas fitas que envolvem o ferimento, retiram impurezas sobrenaturais e restabelecem a circulação. A técnica cura PDV e remove as condições indicadas para seu nível. Uso como Reação, a partir do nível 3: quando o usuário ou um aliado ao alcance sofrer dano ou receber uma condição que a técnica possa tratar, é possível conjurar Hemodiálise depois de aplicar a ocorrência, gastando a Reação disponível. A cura não impede retroativamente o ataque nem a aplicação de Dano de Ferida. Amplificação opcional: pague 2 PDV para adicionar +1d6 de cura ao alvo. Essa ativação não devolve os PDV sacrificados ao próprio usuário. Limites: não cura Dano Necrótico durante combate; não restaura PDV máximo reduzido por Ferida; não remove Corrupção, maldições permanentes ou morte consumada, salvo regra específica que permita. Caso cure um aliado a 0 PDV, aplique integralmente a regra de Cura em 0 PDV, inclusive +1 Exaustão, Desequilibrado e perda temporária da Reação.",
+    "note": "",
     "levels": [
       {
         "level": 1,
+        "remove": [
+          "envenenado"
+        ],
+        "immunity": [],
+        "push": null,
         "gap": "",
-        "pdr": 2,
-        "mechanic": "texto",
-        "damage": "",
-        "damageTypes": [],
-        "test": "",
-        "apply": "",
-        "buff": "",
-        "resource": "",
-        "limits": "",
-        "note": "Nível 1 - Recupera 1d6 + VIT de PDV e remove Envenenamento ativo. Custo: 2 PDR"
+        "mechanic": "recurso",
+        "cost": {
+          "pdr": 2,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [
+          {
+            "name": "PDV",
+            "target": "aliado",
+            "gain": 0,
+            "spend": 0,
+            "cap": null,
+            "when": "uso",
+            "per": null,
+            "condition": "usuário ou aliado a até 1,5 m; remove Envenenamento ativo (L177)",
+            "mode": "",
+            "dice": "1d6",
+            "attrs": [
+              "VIT"
+            ],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": 1,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [],
+        "source": "Respiração do Sangue.md:L177; Respiração do Sangue.md:L173; Respiração do Sangue.md:L175; Respiração do Sangue.md:L185; Respiração do Sangue.md:L189",
+        "note": "Nível 1 - Recupera 1d6 + VIT de PDV e remove Envenenamento ativo. Custo: 2 PDR."
       },
       {
         "level": 2,
+        "remove": [
+          "envenenado",
+          "sangramento"
+        ],
+        "immunity": [],
+        "push": null,
         "gap": "",
-        "pdr": 2,
-        "mechanic": "texto",
-        "damage": "",
-        "damageTypes": [],
-        "test": "",
-        "apply": "",
-        "buff": "",
-        "resource": "",
-        "limits": "",
-        "note": "Nível 2 - Recupera 1d8 + VIT de PDV e remove Envenenamento e Sangramento ativos. Custo: 2 PDR"
+        "mechanic": "recurso",
+        "cost": {
+          "pdr": 2,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [
+          {
+            "name": "PDV",
+            "target": "aliado",
+            "gain": 0,
+            "spend": 0,
+            "cap": null,
+            "when": "uso",
+            "per": null,
+            "condition": "usuário ou aliado a até 1,5 m; remove Envenenamento e Sangramento ativos (L179)",
+            "mode": "",
+            "dice": "1d8",
+            "attrs": [
+              "VIT"
+            ],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": 1,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [],
+        "source": "Respiração do Sangue.md:L179; Respiração do Sangue.md:L173; Respiração do Sangue.md:L175; Respiração do Sangue.md:L185; Respiração do Sangue.md:L189",
+        "note": "Nível 2 - Recupera 1d8 + VIT de PDV e remove Envenenamento e Sangramento ativos. Custo: 2 PDR."
       },
       {
         "level": 3,
+        "remove": [
+          "envenenado",
+          "sangramento"
+        ],
+        "immunity": [],
+        "push": null,
         "gap": "",
-        "pdr": 3,
-        "mechanic": "texto",
-        "damage": "",
-        "damageTypes": [],
-        "test": "",
-        "apply": "",
-        "buff": "",
-        "resource": "",
-        "limits": "",
-        "note": "Nível 3 - Recupera 2d6 + VIT de PDV. Remove Envenenamento e Sangramento ativos, além de 1 efeito negativo removível aplicado por técnica ou Kekkijutsu. Custo: 3 PDR"
+        "mechanic": "recurso",
+        "cost": {
+          "pdr": 3,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [
+          {
+            "name": "PDV",
+            "target": "aliado",
+            "gain": 0,
+            "spend": 0,
+            "cap": null,
+            "when": "uso",
+            "per": null,
+            "condition": "usuário ou aliado a até 1,5 m; remove Envenenamento e Sangramento, e 1 efeito negativo removível de técnica ou Kekkijutsu (L181)",
+            "mode": "",
+            "dice": "2d6",
+            "attrs": [
+              "VIT"
+            ],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": 1,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [],
+        "source": "Respiração do Sangue.md:L181; Respiração do Sangue.md:L173; Respiração do Sangue.md:L175; Respiração do Sangue.md:L185; Respiração do Sangue.md:L189",
+        "note": "Nível 3 - Recupera 2d6 + VIT de PDV. Remove Envenenamento e Sangramento ativos, além de 1 efeito negativo removível aplicado por técnica ou Kekkijutsu. Custo: 3 PDR."
       },
       {
         "level": 4,
+        "remove": [
+          "envenenado",
+          "sangramento"
+        ],
+        "immunity": [],
+        "push": null,
         "gap": "",
-        "pdr": 4,
-        "mechanic": "texto",
-        "damage": "",
-        "damageTypes": [],
-        "test": "",
-        "apply": "",
-        "buff": "",
-        "resource": "",
-        "limits": "",
-        "note": "Nível 4 - Recupera 2d8 + VIT de PDV. Remove Envenenamento, Sangramento, 1 efeito negativo removível de técnica ou Kekkijutsu e 1 nível de Exaustão. Não reverte morte já consumada. Custo: 4 PDR"
+        "mechanic": "recurso",
+        "cost": {
+          "pdr": 4,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [
+          {
+            "name": "PDV",
+            "target": "aliado",
+            "gain": 0,
+            "spend": 0,
+            "cap": null,
+            "when": "uso",
+            "per": null,
+            "condition": "usuário ou aliado a até 1,5 m; remove Envenenamento, Sangramento e 1 efeito negativo removível; e 1 nível de Exaustão (L183)",
+            "mode": "",
+            "dice": "2d8",
+            "attrs": [
+              "VIT"
+            ],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": 1,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [],
+        "source": "Respiração do Sangue.md:L183; Respiração do Sangue.md:L173; Respiração do Sangue.md:L175; Respiração do Sangue.md:L185; Respiração do Sangue.md:L189",
+        "note": "Nível 4 - Recupera 2d8 + VIT de PDV. Remove Envenenamento, Sangramento, 1 efeito negativo removível de técnica ou Kekkijutsu e 1 nível de Exaustão. Não reverte morte já consumada. Custo: 4 PDR."
       }
     ],
     "variants": [],
     "effects": [],
-    "uncertain": []
+    "uncertain": [
+      "L171: a partir do nível 3, também pode ser usada como Reação (L185); a manobra de Reação não é uma das manobras de Forma tipadas aqui."
+    ],
+    "unresolved": [
+      "L187: amplificação com 2 PDV para +1d6 de cura: dado de amplificação fora desta linha, não tipado.",
+      "L189: limites: Dano Necrótico, Ferida e Corrupção não são curados; Cura em 0 PDV aplica as consequências (regra geral)."
+    ],
+    "source": "Respiração do Sangue.md"
   },
   "folder": "cb728f733de015f5",
-  "sort": 10,
+  "sort": 20,
   "flags": {},
   "effects": [],
   "_stats": {}

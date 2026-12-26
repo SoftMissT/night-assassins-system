@@ -1,0 +1,66 @@
+{
+  "_id": "9b144b3178953eff",
+  "_key": "!items!9b144b3178953eff",
+  "name": "Passiva Especial - Fôlego da Tempestade",
+  "type": "breathing-passive",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "breathing": "vento",
+    "order": 3,
+    "name": "Passiva Especial - Fôlego da Tempestade",
+    "nameJp": "",
+    "sheet": "Respiração do Vento.md:L96-L120;L572-L578",
+    "kind": "passiva",
+    "note": "",
+    "effects": [],
+    "uncertain": [],
+    "unresolved": [],
+    "source": "Respiração do Vento.md:L96;L100;L106;L110;L112;L114;L116;L118;L120",
+    "resources": [
+      {
+        "name": "Dano Suportado",
+        "unit": "PDV",
+        "cap": null,
+        "gains": [
+          {
+            "when": "dano-sofrido",
+            "amount": 1,
+            "per": null,
+            "damageTypes": [],
+            "condition": "PDV perdido por inimigo ou efeito hostil; não conta Sangramento no turno do inimigo, custo voluntário, autolesão nem dano de aliado",
+            "bonusIfSwitch": 0,
+            "faixa": null
+          }
+        ],
+        "losses": [
+          {
+            "when": "combate",
+            "amount": null,
+            "condition": "reserva desaparece ao término do combate"
+          }
+        ],
+        "spends": [],
+        "tiers": [],
+        "recover": {
+          "fraction": 0.5,
+          "of": "menor-entre-reserva-e-dano-direto",
+          "perRound": 1,
+          "rounding": "baixo"
+        },
+        "clearsAt": "combate"
+      }
+    ],
+    "states": [],
+    "limits": {
+      "perTurn": null,
+      "perCombat": null,
+      "perRound": null,
+      "cooldown": null
+    }
+  },
+  "folder": "ca8acdbe6e9ac05c",
+  "sort": 160,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

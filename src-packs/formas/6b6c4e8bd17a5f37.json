@@ -1,0 +1,354 @@
+{
+  "_id": "6b6c4e8bd17a5f37",
+  "_key": "!items!6b6c4e8bd17a5f37",
+  "name": "8ª Forma - O Último Sacrifício - Modo II Sacrifício Escarlate",
+  "type": "form",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "breathing": "sangue",
+    "catalogId": "",
+    "itemKey": "sangue.8.2",
+    "groupKey": "sangue.8",
+    "variantLabel": "Modo II Sacrifício Escarlate",
+    "order": 8,
+    "name": "8ª Forma - O Último Sacrifício - Modo II Sacrifício Escarlate",
+    "nameJp": "Dai Hachi Kyotei Saigo no Gisei",
+    "sheet": "Respiração do Sangue.md:L378-L396",
+    "maneuver": {
+      "label": "Completa",
+      "mode": "one",
+      "keys": [
+        "completa"
+      ]
+    },
+    "requiredBreathingLevel": 2,
+    "levelsShared": false,
+    "note": "",
+    "levels": [
+      {
+        "level": 1,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "intencional",
+        "mechanic": null,
+        "cost": {
+          "pdr": null,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [],
+        "source": "Respiração do Sangue.md:L384",
+        "note": "Nível 1 - Não é possível utilizar esta técnica neste nível."
+      },
+      {
+        "level": 2,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "ataque-area",
+        "cost": {
+          "pdr": 6,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [
+          {
+            "dice": "10d20",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "indefinido",
+            "scope": "area",
+            "when": "sempre",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": 1,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": {
+          "shape": "circulo",
+          "radius": 6,
+          "length": null,
+          "maxTargets": null,
+          "includesAllies": false,
+          "turns": null
+        },
+        "move": null,
+        "range": null,
+        "requires": [
+          {
+            "kind": "recurso-minimo",
+            "value": "PDV ≥ 5 e VIT ≥ 3 ao ativar (L382)"
+          }
+        ],
+        "choice": [],
+        "unresolved": [],
+        "source": "Respiração do Sangue.md:L386; Respiração do Sangue.md:L353; Respiração do Sangue.md:L380; Respiração do Sangue.md:L382; Respiração do Sangue.md:L392",
+        "note": "Nível 2 - Causa 10d20 de dano a cada inimigo afetado. Consequência: Cai a 0 PDV, entra À Beira da Morte e realiza o Teste de Morte exigido por este Pacto. Custo: 6 PDR."
+      },
+      {
+        "level": 3,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "ataque-area",
+        "cost": {
+          "pdr": 6,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [
+          {
+            "dice": "12d20",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "indefinido",
+            "scope": "area",
+            "when": "sempre",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": 1,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": {
+          "shape": "circulo",
+          "radius": 6,
+          "length": null,
+          "maxTargets": null,
+          "includesAllies": false,
+          "turns": null
+        },
+        "move": null,
+        "range": null,
+        "requires": [
+          {
+            "kind": "recurso-minimo",
+            "value": "PDV ≥ 5 e VIT ≥ 3 ao ativar (L382)"
+          }
+        ],
+        "choice": [],
+        "unresolved": [],
+        "source": "Respiração do Sangue.md:L388; Respiração do Sangue.md:L353; Respiração do Sangue.md:L380; Respiração do Sangue.md:L382; Respiração do Sangue.md:L392",
+        "note": "Nível 3 - Causa 12d20 de dano a cada inimigo afetado. Consequência: cai a 0 PDV, entra À Beira da Morte e realiza duas rolagens de Teste de Morte, escolhendo o resultado mais favorável conforme a regra de Vida e Morte. Custo: 6 PDR."
+      },
+      {
+        "level": 4,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "ataque-area",
+        "cost": {
+          "pdr": 6,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [
+          {
+            "dice": "12d20",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "indefinido",
+            "scope": "area",
+            "when": "sempre",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          },
+          {
+            "dice": "",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": {
+              "unit": "attr",
+              "attr": "FOR",
+              "min": 0,
+              "max": null
+            },
+            "flatPerUnit": 4,
+            "type": "indefinido",
+            "scope": "area",
+            "when": "sempre",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": 1,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": {
+          "shape": "circulo",
+          "radius": 6,
+          "length": null,
+          "maxTargets": null,
+          "includesAllies": false,
+          "turns": null
+        },
+        "move": null,
+        "range": null,
+        "requires": [
+          {
+            "kind": "recurso-minimo",
+            "value": "PDV ≥ 5 e VIT ≥ 3 ao ativar (L382)"
+          }
+        ],
+        "choice": [
+          "FOR",
+          "DEX"
+        ],
+        "unresolved": [],
+        "source": "Respiração do Sangue.md:L390; Respiração do Sangue.md:L353; Respiração do Sangue.md:L380; Respiração do Sangue.md:L382; Respiração do Sangue.md:L392",
+        "note": "Nível 4 - Causa 12d20 + (4 × FOR) ou 12d20 + (4 × DEX) de dano a cada inimigo afetado, à escolha do praticante. Consequência: permanece com 1 PDV e fica desmaiado pelo restante do combate. Custo: 6 PDR."
+      }
+    ],
+    "variants": [],
+    "effects": [],
+    "uncertain": [
+      "L392: \"Teste de Morte com vantagem\" é lido como rolar duas vezes e escolher o resultado mais favorável (correção da ficha): a vantagem do Teste de Morte não tem campo no contrato."
+    ],
+    "unresolved": [
+      "L390: a escolha FOR ou DEX (4 × atributo) é do praticante: o contrato tipa FOR; a troca por DEX depende de ctx.escolha no adaptador.",
+      "L386-L394: consequências de cair a 0 PDV, À Beira da Morte, Teste de Morte, permanência com 1 PDV e desmaio: regras de vida e morte não têm campo.",
+      "L382: obstáculos sólidos bloqueiam o efeito; a explosão atinge inimigos na área visível: sem campo de visibilidade.",
+      "L396: a exceção de 50 Aura não é convertida para 7 Gotas (decisão de balanceamento): nota de revisão."
+    ],
+    "source": "Respiração do Sangue.md"
+  },
+  "folder": "cb728f733de015f5",
+  "sort": 110,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

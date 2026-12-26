@@ -1,0 +1,61 @@
+{
+  "_id": "1dc82264af2d1a47",
+  "_key": "!items!1dc82264af2d1a47",
+  "name": "Passiva Especial - Overpower - Sobrecarga Explosiva",
+  "type": "breathing-passive",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "breathing": "trovao",
+    "order": 5,
+    "name": "Passiva Especial - Overpower - Sobrecarga Explosiva",
+    "nameJp": "",
+    "sheet": "Respiração do Trovão.md:Respiração do Trovão.md:L199-L226",
+    "kind": "estado",
+    "note": "",
+    "effects": [],
+    "uncertain": [],
+    "unresolved": [
+      "L203: ativação no início do turno com 45 ou mais pontos de Energia: requisito e ativação não têm campo em estado.",
+      "L215 e L217: +2 de Dano Trovejante no primeiro golpe do 1º Estilo e +2d6 de Dano Trovejante no primeiro golpe dos demais Estilos ofensivos: dano de estado não tipado (estados só aceitam bônus).",
+      "L222: ao final do turno, 1 ponto de Exaustão; a Energia volta a 5 (está em Acúmulo de Energia): Exaustão de estado não tem campo.",
+      "L224 e L226: o 7º Estilo encerra a Sobrecarga e consome toda a Energia, sem somar Exaustões na mesma execução: interação não tipada."
+    ],
+    "source": "Respiração do Trovão.md:L201;L203;L205;L207;L209;L213;L215;L217;L219;L222;L224;L226",
+    "resources": [],
+    "states": [
+      {
+        "name": "Overpower (Sobrecarga Explosiva)",
+        "effects": [
+          {
+            "target": "self",
+            "stat": "acerto",
+            "value": 2,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "Ataques Padrão e técnicas do 1º Estilo (L213)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ]
+      }
+    ],
+    "limits": {
+      "perTurn": null,
+      "perCombat": 1,
+      "perRound": null,
+      "cooldown": null
+    }
+  },
+  "folder": "88938084b7027587",
+  "sort": 150,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

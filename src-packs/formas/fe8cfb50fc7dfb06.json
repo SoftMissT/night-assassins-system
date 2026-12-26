@@ -1,0 +1,42 @@
+{
+  "_id": "fe8cfb50fc7dfb06",
+  "_key": "!items!fe8cfb50fc7dfb06",
+  "name": "Técnica Final da Partitura - Tomorrowland",
+  "type": "breathing-passive",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "breathing": "som",
+    "order": 2,
+    "name": "Técnica Final da Partitura - Tomorrowland",
+    "nameJp": "",
+    "sheet": "Respiração do Som.md:331",
+    "kind": "tecnica",
+    "note": "Tipo de Manobra: Completa Requisito: Alcançar 200 BPM. Custo: Todos os 200 BPM acumulados. O praticante lê completamente a sequência de movimentos do inimigo e executa seis golpes sincronizados, finalizando com uma explosão devastadora.",
+    "effects": [
+      {
+        "name": "Seis Golpes",
+        "note": "Cada golpe exige uma rolagem de Acerto independente contra um único inimigo. Nível 1: 1d4 Cortante por golpe. Nível 2: 1d6 Cortante por golpe. Nível 3: 1d8 Cortante por golpe. Nível 4: 1d8 Cortante por golpe. Não existem críticos automáticos. Os resultados seguem as regras normais."
+      },
+      {
+        "name": "Explosão Final",
+        "note": "Após os seis golpes, o alvo sofre uma explosão sonora. Nível 1: 2d8 Sonoro. Nível 2: 3d8 Sonoro. Nível 3: 4d8 Sonoro. Nível 4: 4d10 Sonoro. O alvo realiza VIT contra CD 10 + DEX + FDV, recebendo metade do Dano Sonoro em caso de sucesso. Essa explosão ocorre mesmo que alguns golpes anteriores errem. Após a execução: BPM zerado e 2 níveis de Exaustão. Limite: Uma utilização por combate. Os benefícios da Partitura permanecem válidos durante a resolução de Tomorrowland, sendo encerrados ao final da técnica."
+      }
+    ],
+    "uncertain": [],
+    "resources": [],
+    "states": [],
+    "limits": {
+      "perTurn": null,
+      "perCombat": null,
+      "perRound": null,
+      "cooldown": null
+    },
+    "unresolved": [],
+    "source": "Respiração do Som.md"
+  },
+  "folder": "30e9357d6e8fa3ab",
+  "sort": 90,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

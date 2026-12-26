@@ -1,16 +1,19 @@
 {
   "_id": "bb70c88f2bb64c7c",
   "_key": "!items!bb70c88f2bb64c7c",
-  "name": "2º Estilo - Céu em Chamas Ascendentes",
+  "name": "2ª Forma - Céu em Chamas Ascendentes",
   "type": "form",
   "img": "icons/svg/item-bag.svg",
   "system": {
     "breathing": "chamas",
     "catalogId": "chamas_03",
+    "itemKey": "chamas.2",
+    "groupKey": "",
+    "variantLabel": "",
     "order": 2,
-    "name": "Céu em Chamas Ascendentes",
-    "nameJp": "",
-    "sheet": "Respiração da Chamas.md:51",
+    "name": "2ª Forma - Céu em Chamas Ascendentes",
+    "nameJp": "Ni no Kata - Nobori En Ten",
+    "sheet": "Respiração da Chamas.md:L51-L76",
     "maneuver": {
       "label": "Ataque",
       "mode": "one",
@@ -20,73 +23,577 @@
     },
     "requiredBreathingLevel": 1,
     "levelsShared": false,
-    "note": "Ni no Kata - Nobori En Ten Tipo de Manobra: Ataque O praticante desfere um poderoso corte ascendente, concentrando suas chamas em um único golpe capaz de dilacerar e incendiar o inimigo. Ao utilizar a técnica, recebe 5 Pontos de Fogo Fátuo na arma, independentemente de acertar. Caso acerte, o inimigo recebe 7 Pontos de Brasas Ardentes, incluindo o ponto normal concedido pela passiva Esquentar. Se a arma possuir pelo menos 10 Pontos de Fogo Fátuo, recebe +2 em Acerto nesta técnica.",
+    "note": "",
     "levels": [
       {
         "level": 1,
+        "remove": [],
+        "immunity": [],
+        "push": null,
         "gap": "",
-        "pdr": 3,
         "mechanic": "ataque",
-        "damage": "dano da arma + 2d10 de Dano de Fogo",
-        "damageTypes": [],
-        "test": "",
-        "apply": "",
-        "buff": "",
-        "resource": "",
-        "limits": "",
-        "note": "Nível 1 - Realiza um único ataque que causa o dano da arma + 2d10 de Dano de Fogo. Caso acerte, o golpe será automaticamente considerado um Acerto Crítico. 3 PDR."
+        "cost": {
+          "pdr": 3,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "acerto",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "automatico",
+          "extraAttacks": 0,
+          "conditionalBonus": [
+            {
+              "resource": "fogo-fatuo",
+              "min": 10,
+              "bonus": 2
+            }
+          ]
+        },
+        "damage": [
+          {
+            "dice": "",
+            "flat": 0,
+            "attrs": [],
+            "weapon": {
+              "mode": "soma",
+              "multiplier": 1,
+              "attrsBefore": []
+            },
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "da-arma",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          },
+          {
+            "dice": "2d10",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Fogo",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [
+          {
+            "name": "fogo-fatuo",
+            "target": "self",
+            "gain": 5,
+            "spend": 0,
+            "cap": null,
+            "when": "uso",
+            "per": null,
+            "condition": "na arma; independe de acertar",
+            "mode": "",
+            "dice": "",
+            "attrs": [],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          },
+          {
+            "name": "brasas",
+            "target": "inimigo",
+            "gain": 7,
+            "spend": 0,
+            "cap": null,
+            "when": "acerto",
+            "per": null,
+            "condition": "ataque que acerta; incluindo o ponto normal da passiva Esquentar",
+            "mode": "",
+            "dice": "",
+            "attrs": [],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [],
+        "source": "Respiração da Chamas.md:L57; Respiração da Chamas.md:L59; Respiração da Chamas.md:L61; Respiração da Chamas.md:L63; Respiração da Chamas.md:L65; Respiração da Chamas.md:L70; Respiração da Chamas.md:L72; Respiração da Chamas.md:L74; Respiração da Chamas.md:L76",
+        "note": "O praticante desfere um poderoso corte ascendente, concentrando suas chamas em um único golpe capaz de dilacerar e incendiar o inimigo."
       },
       {
         "level": 2,
+        "remove": [],
+        "immunity": [],
+        "push": null,
         "gap": "",
-        "pdr": 3,
         "mechanic": "ataque",
-        "damage": "dano da arma + 4d10 de Dano de Fogo",
-        "damageTypes": [],
-        "test": "",
-        "apply": "",
-        "buff": "",
-        "resource": "",
-        "limits": "",
-        "note": "Nível 2 - O dano aumenta para dano da arma + 4d10 de Dano de Fogo. O inimigo atingido também recebe −2 em Bloqueio durante seus próximos 2 turnos. Mantém o Crítico Automático. 3 PDR."
+        "cost": {
+          "pdr": 3,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "acerto",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "automatico",
+          "extraAttacks": 0,
+          "conditionalBonus": [
+            {
+              "resource": "fogo-fatuo",
+              "min": 10,
+              "bonus": 2
+            }
+          ]
+        },
+        "damage": [
+          {
+            "dice": "",
+            "flat": 0,
+            "attrs": [],
+            "weapon": {
+              "mode": "soma",
+              "multiplier": 1,
+              "attrsBefore": []
+            },
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "da-arma",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          },
+          {
+            "dice": "4d10",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Fogo",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": null,
+        "apply": [],
+        "buff": [
+          {
+            "target": "alvo",
+            "stat": "bloqueio",
+            "value": -2,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "próximos 2 turnos do alvo (L66)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
+        "resource": [
+          {
+            "name": "fogo-fatuo",
+            "target": "self",
+            "gain": 5,
+            "spend": 0,
+            "cap": null,
+            "when": "uso",
+            "per": null,
+            "condition": "na arma; independe de acertar",
+            "mode": "",
+            "dice": "",
+            "attrs": [],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          },
+          {
+            "name": "brasas",
+            "target": "inimigo",
+            "gain": 7,
+            "spend": 0,
+            "cap": null,
+            "when": "acerto",
+            "per": null,
+            "condition": "ataque que acerta; incluindo o ponto normal da passiva Esquentar",
+            "mode": "",
+            "dice": "",
+            "attrs": [],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [],
+        "source": "Respiração da Chamas.md:L57; Respiração da Chamas.md:L59; Respiração da Chamas.md:L61; Respiração da Chamas.md:L63; Respiração da Chamas.md:L66; Respiração da Chamas.md:L70; Respiração da Chamas.md:L72; Respiração da Chamas.md:L74; Respiração da Chamas.md:L76",
+        "note": "O praticante desfere um poderoso corte ascendente, concentrando suas chamas em um único golpe capaz de dilacerar e incendiar o inimigo."
       },
       {
         "level": 3,
+        "remove": [],
+        "immunity": [],
+        "push": null,
         "gap": "",
-        "pdr": 3,
         "mechanic": "ataque",
-        "damage": "dano da arma + 6d10 de Dano de Fogo + FOR",
-        "damageTypes": [],
-        "test": "",
-        "apply": "",
-        "buff": "",
-        "resource": "",
-        "limits": "",
-        "note": "Nível 3 - O dano aumenta para dano da arma + 6d10 de Dano de Fogo + FOR. Recebe +1 adicional em Acerto, mantendo os efeitos anteriores. 3 PDR."
+        "cost": {
+          "pdr": 3,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "acerto",
+          "bonus": 1,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "automatico",
+          "extraAttacks": 0,
+          "conditionalBonus": [
+            {
+              "resource": "fogo-fatuo",
+              "min": 10,
+              "bonus": 2
+            }
+          ]
+        },
+        "damage": [
+          {
+            "dice": "",
+            "flat": 0,
+            "attrs": [],
+            "weapon": {
+              "mode": "soma",
+              "multiplier": 1,
+              "attrsBefore": []
+            },
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "da-arma",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          },
+          {
+            "dice": "6d10",
+            "flat": 0,
+            "attrs": [
+              "FOR"
+            ],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Fogo",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": null,
+        "apply": [],
+        "buff": [
+          {
+            "target": "alvo",
+            "stat": "bloqueio",
+            "value": -2,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "próximos 2 turnos do alvo (L66)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
+        "resource": [
+          {
+            "name": "fogo-fatuo",
+            "target": "self",
+            "gain": 5,
+            "spend": 0,
+            "cap": null,
+            "when": "uso",
+            "per": null,
+            "condition": "na arma; independe de acertar",
+            "mode": "",
+            "dice": "",
+            "attrs": [],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          },
+          {
+            "name": "brasas",
+            "target": "inimigo",
+            "gain": 7,
+            "spend": 0,
+            "cap": null,
+            "when": "acerto",
+            "per": null,
+            "condition": "ataque que acerta; incluindo o ponto normal da passiva Esquentar",
+            "mode": "",
+            "dice": "",
+            "attrs": [],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [],
+        "source": "Respiração da Chamas.md:L57; Respiração da Chamas.md:L59; Respiração da Chamas.md:L61; Respiração da Chamas.md:L63; Respiração da Chamas.md:L67; Respiração da Chamas.md:L70; Respiração da Chamas.md:L72; Respiração da Chamas.md:L74; Respiração da Chamas.md:L76",
+        "note": "O praticante desfere um poderoso corte ascendente, concentrando suas chamas em um único golpe capaz de dilacerar e incendiar o inimigo."
       },
       {
         "level": 4,
+        "remove": [],
+        "immunity": [],
+        "push": null,
         "gap": "",
-        "pdr": 3,
         "mechanic": "ataque",
-        "damage": "dano da arma + 8d10 de Dano de Fogo + FOR + FDV",
-        "damageTypes": [],
-        "test": "",
-        "apply": "",
-        "buff": "",
-        "resource": "",
-        "limits": "",
-        "note": "Nível 4 - O dano aumenta para dano da arma + 8d10 de Dano de Fogo + FOR + FDV. O bônus adicional de Acerto aumenta para +2, mantendo os efeitos anteriores. 3 PDR."
+        "cost": {
+          "pdr": 3,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "acerto",
+          "bonus": 2,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "automatico",
+          "extraAttacks": 0,
+          "conditionalBonus": [
+            {
+              "resource": "fogo-fatuo",
+              "min": 10,
+              "bonus": 2
+            }
+          ]
+        },
+        "damage": [
+          {
+            "dice": "",
+            "flat": 0,
+            "attrs": [],
+            "weapon": {
+              "mode": "soma",
+              "multiplier": 1,
+              "attrsBefore": []
+            },
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "da-arma",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          },
+          {
+            "dice": "8d10",
+            "flat": 0,
+            "attrs": [
+              "FOR",
+              "FDV"
+            ],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Fogo",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": null,
+        "apply": [],
+        "buff": [
+          {
+            "target": "alvo",
+            "stat": "bloqueio",
+            "value": -2,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "próximos 2 turnos do alvo (L66)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
+        "resource": [
+          {
+            "name": "fogo-fatuo",
+            "target": "self",
+            "gain": 5,
+            "spend": 0,
+            "cap": null,
+            "when": "uso",
+            "per": null,
+            "condition": "na arma; independe de acertar",
+            "mode": "",
+            "dice": "",
+            "attrs": [],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          },
+          {
+            "name": "brasas",
+            "target": "inimigo",
+            "gain": 7,
+            "spend": 0,
+            "cap": null,
+            "when": "acerto",
+            "per": null,
+            "condition": "ataque que acerta; incluindo o ponto normal da passiva Esquentar",
+            "mode": "",
+            "dice": "",
+            "attrs": [],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [],
+        "source": "Respiração da Chamas.md:L57; Respiração da Chamas.md:L59; Respiração da Chamas.md:L61; Respiração da Chamas.md:L63; Respiração da Chamas.md:L68; Respiração da Chamas.md:L70; Respiração da Chamas.md:L72; Respiração da Chamas.md:L74; Respiração da Chamas.md:L76",
+        "note": "O praticante desfere um poderoso corte ascendente, concentrando suas chamas em um único golpe capaz de dilacerar e incendiar o inimigo."
       }
     ],
     "variants": [],
-    "effects": [
-      {
-        "name": "Efeito Especial - Chamas Ascendentes",
-        "note": "O Acerto Crítico Automático é aplicado somente se o ataque atingir o inimigo. O crítico dobra o dano final do golpe, incluindo os dados adicionais de Fogo e os bônus aplicáveis, conforme as regras de Night Assassin's V2.5.1. Os bônus de Acerto da técnica e de Fogo Fátuo podem ser somados. O praticante realiza apenas um ataque com esta Forma durante o turno."
-      }
-    ],
-    "uncertain": []
+    "effects": [],
+    "uncertain": [],
+    "unresolved": [],
+    "source": "Respiração da Chamas.md"
   },
   "folder": "26ff01884e6dc8c3",
   "sort": 10,
