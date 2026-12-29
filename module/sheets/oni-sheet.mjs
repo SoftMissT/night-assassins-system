@@ -64,6 +64,8 @@ import { effectHtml } from '../core/effect-text.mjs';
 import { DAMAGE_TYPES, normalizeDamageType } from '../core/damage.mjs';
 import { animateBars, makeTabs, maximizeSheet, minimizeSheet } from './sheet-ui.mjs';
 import { restoreScrollPositions, saveScrollPositions } from './slayer-sheet.mjs';
+import { openIdentityConfigDialog, toggleIdentityMode } from '../apps/identity-toggle.mjs';
+import { IDENTITY_MODES, normalizeIdentityMode } from '../core/identity.mjs';
 import { guardActions } from '../apps/error-log.mjs';
 const { HandlebarsApplicationMixin, DialogV2 } = foundry.applications.api;
 const { ActorSheetV2 } = foundry.applications.sheets;
@@ -262,6 +264,8 @@ export class OniSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
                 removeTick: this._onRemoveTick,
                 addDefense: this._onAddDefense,
                 removeDefense: this._onRemoveDefense,
+                toggleIdentity: this._onToggleIdentity,
+                configureIdentity: this._onConfigureIdentity,
             },
             'OniSheet'
         ),
@@ -535,6 +539,8 @@ export class OniSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
             actor,
             system: data,
             d,
+            identityMode: normalizeIdentityMode(data.identity?.mode),
+            identityIsCivil: normalizeIdentityMode(data.identity?.mode) === IDENTITY_MODES.CIVILIAN,
             attributes,
             origins,
             specializations,
@@ -1204,5 +1210,13 @@ export class OniSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
                 (t) => t !== target.dataset.type
             ),
         });
+    }
+    static async _onToggleIdentity() {
+        if (!this.isEditable) return;
+        await toggleIdentityMode(this.document);
+    }
+    static async _onConfigureIdentity() {
+        if (!this.isEditable) return;
+        await openIdentityConfigDialog(this.document);
     }
 }

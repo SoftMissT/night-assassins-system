@@ -241,6 +241,61 @@
     justify-content: center;
     line-height: 1;
 }
+:is(.nas-sheet, .oni-sheet) .nas-identity-switch {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+:is(.nas-sheet, .oni-sheet) .nas-id-toggle {
+    flex: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    height: 28px;
+    padding: 0 10px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    border: 1px solid var(--na-line);
+    border-radius: 4px;
+    background: rgba(180, 13, 25, 0.14);
+    color: var(--na-text);
+    cursor: pointer;
+}
+:is(.nas-sheet, .oni-sheet) .nas-id-toggle.is-civil {
+    background: rgba(72, 199, 173, 0.14);
+    border-color: rgba(72, 199, 173, 0.45);
+}
+:is(.nas-sheet, .oni-sheet) .nas-id-config {
+    flex: none;
+    display: inline-grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border: 1px solid var(--na-line);
+    border-radius: 4px;
+    background: rgba(216, 166, 96, 0.08);
+    color: var(--na-gold);
+    cursor: pointer;
+}
+.nas-id-slot-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+.nas-id-slot-row input {
+    flex: 1;
+    min-width: 0;
+}
+.nas-id-slot-row button {
+    flex: none;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    justify-content: center;
+}
 .nas-sheet .nas-quick button {
     display: flex;
     align-items: center;

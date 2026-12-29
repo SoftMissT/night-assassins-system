@@ -34,6 +34,7 @@ import {
     seedFactions,
     sortFactions,
     thumbHtml,
+    toggleDossierField,
     upsertRecord,
     visibilityLabel,
     withNoteDraft,
@@ -1279,6 +1280,14 @@ const ACTIONS = {
         await patchById('bestiary', id, () => ({
             actorUuid: '',
         }));
+    },
+    /** Alterna a visibilidade individual de um campo do dossiê (Nome, Respiração, Patente, etc.) para jogadores. */
+    async dossierFieldToggle(event, target) {
+        if (!game.user.isGM) return;
+        const id = target.dataset.id ?? this.selected.bestiary;
+        const field = target.dataset.field;
+        if (!id || !field) return;
+        await change('bestiary', (list) => toggleDossierField(list, id, field));
     },
     /** Liberar ou trancar a Ascensão Nefilim para os jogadores. Avisa os clientes pelo journal-refresh. */
     async nefilimToggle() {

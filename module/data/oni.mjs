@@ -68,6 +68,28 @@ export class OniData extends foundry.abstract.TypeDataModel {
                 initial: '',
                 blank: true,
             }),
+            identity: new f.SchemaField({
+                mode: new f.StringField({
+                    initial: 'traje',
+                    choices: ['traje', 'civil'],
+                }),
+                suitImg: new f.StringField({
+                    initial: '',
+                    blank: true,
+                }),
+                suitTokenImg: new f.StringField({
+                    initial: '',
+                    blank: true,
+                }),
+                civilianImg: new f.StringField({
+                    initial: '',
+                    blank: true,
+                }),
+                civilianTokenImg: new f.StringField({
+                    initial: '',
+                    blank: true,
+                }),
+            }),
             attributes: new f.SchemaField(
                 Object.fromEntries(ATTRIBUTE_IDS.map((id) => [id, attribute()]))
             ),

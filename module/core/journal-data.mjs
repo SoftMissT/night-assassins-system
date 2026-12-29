@@ -184,7 +184,8 @@ const FIELDS = {
         ['title', 'Nome'],
         ['factionId', 'Facção', 'ref'],
         ['alias', 'Alcunha'],
-        ['rank', 'Rank / posto'],
+        ['breathing', 'Respiração / Kekkijutsu'],
+        ['rank', 'Patente / Rank'],
         ['status', 'Situação', 'select', DOSSIER_LABELS],
         ['threat', 'Ameaça'],
         ['lastSeen', 'Último avistamento'],
@@ -431,7 +432,10 @@ function normalize(kind, raw) {
         record.rich = raw.rich === true;
         record.image = safeImage(raw.image);
     }
-    if (kind === 'bestiary') record.actorUuid = safeUuid(raw.actorUuid);
+    if (kind === 'bestiary') {
+        record.actorUuid = safeUuid(raw.actorUuid);
+        record.fieldVisibility = normalizeFieldVisibility(raw.fieldVisibility);
+    }
     if (kind === 'factions') {
         Object.assign(record, {
             name: clip(raw.name, 80),
@@ -707,9 +711,19 @@ export function addActorToFaction(bestiary, factionId, actor, newId) {
             created: false,
         };
     }
+    const breathing = clip(
+        actor.system?.derived?.breathing?.name ?? actor.system?.breathing ?? '',
+        120
+    );
+    const rank = clip(
+        actor.system?.derived?.patente ?? actor.system?.derived?.specializationRank ?? '',
+        120
+    );
     const record = newRecord('bestiary', newId, {
         title: clip(actor.name, 120) || 'Sem nome',
         image: actor.img,
+        breathing,
+        rank,
         actorUuid: uuid,
         factionId: faction,
         status: 'desconhecido',
@@ -1258,15 +1272,64 @@ export function referenceData({
         honor,
     };
 }
-/** Dossiê com os campos de leitura prontos (carimbo, rótulo e se tem ficha ligada). */
-function dossierView(entry) {
-    const status = DOSSIER_STATUS[entry.status] ?? DOSSIER_STATUS.desconhecido;
+/** Campos do dossiê com controle individual de visibilidade para jogadores (olhinho por campo). */
+export const DOSSIER_VISIBILITY_FIELDS = Object.freeze([
+    'title',
+    'alias',
+    'breathing',
+    'rank',
+    'status',
+    'threat',
+    'lastSeen',
+    'traits',
+    'text',
+]);
+export function normalizeFieldVisibility(raw) {
+    const out = {};
+    const src = raw && typeof raw === 'object' ? raw : {};
+    for (const field of DOSSIER_VISIBILITY_FIELDS) {
+        out[field] = src[field] !== false;
+    }
+    return out;
+}
+/** Alterna a visibilidade individual de um campo de um dossiê (puro, imutável). */
+export function toggleDossierField(bestiary, id, field) {
+    if (!DOSSIER_VISIBILITY_FIELDS.includes(field) || !Array.isArray(bestiary)) return bestiary;
+    return bestiary.map((b) => {
+        if (b.id !== id) return b;
+        const vis = normalizeFieldVisibility(b.fieldVisibility);
+        return {
+            ...b,
+            fieldVisibility: {
+                ...vis,
+                [field]: !vis[field],
+            },
+        };
+    });
+}
+/** Dossiê com os campos de leitura prontos (carimbo, rótulo, privacidade por campo e se tem ficha ligada). */
+function dossierView(entry, isGM = true) {
+    const fieldVis = normalizeFieldVisibility(entry.fieldVisibility);
+    const show = (field) => isGM || fieldVis[field];
+    const effectiveStatus = show('status') ? entry.status : 'desconhecido';
+    const status = DOSSIER_STATUS[effectiveStatus] ?? DOSSIER_STATUS.desconhecido;
+    const textVal = show('text') ? entry.text : '';
     return {
         ...entry,
-        paragraphs: paragraphs(entry.text),
+        title: show('title') ? entry.title : '???',
+        alias: show('alias') ? entry.alias : '',
+        breathing: show('breathing') ? entry.breathing : '',
+        rank: show('rank') ? entry.rank : '',
+        status: effectiveStatus,
+        threat: show('threat') ? entry.threat : '',
+        lastSeen: show('lastSeen') ? entry.lastSeen : '',
+        traits: show('traits') ? entry.traits : [],
+        text: textVal,
+        paragraphs: paragraphs(textVal),
         statusLabel: status.label,
         stamp: status.stamp,
         hasActor: Boolean(entry.actorUuid),
+        fieldVis,
     };
 }
 
@@ -1338,7 +1401,7 @@ export function buildContext(
         !isGM && entry.factionId && factions.some((f) => f.id === entry.factionId && !f.visible);
     const bestiaryEntries = all('bestiary', 'text')
         .filter((entry) => !hiddenFaction(entry))
-        .map(dossierView);
+        .map((entry) => dossierView(entry, isGM));
     const bestiaryPane = pane(bestiaryEntries, selected.bestiary);
     bestiaryPane.groups = factionGroups(bestiaryEntries, factions, isGM);
     const shortcuts = [

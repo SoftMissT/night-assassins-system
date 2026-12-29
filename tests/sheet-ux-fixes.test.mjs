@@ -156,6 +156,39 @@ test('Anotações do Diário J suportam pastas, subpastas e exportação em Mark
     assert.match(all.content, /## Campanha\/Sessão 1/);
 });
 
+test('Dossiê do Diário J suporta Respiração, olhinho por campo com privacidade e foco no topo do retrato', async () => {
+    const { buildContext, newRecord, toggleDossierField } = await import(
+        '../module/core/journal-data.mjs'
+    );
+    const css = await fs.readFile(path.resolve('styles/journal-hud.css'), 'utf8');
+    assert.match(css, /\.naj-dossier-portrait img\s*\{[^}]*object-position:\s*top center/s);
+
+    const dossier = newRecord('bestiary', 'd1', {
+        title: 'Kang Jinhyuk',
+        breathing: 'Respiração do Trovão',
+        rank: 'Kanoto',
+        status: 'vivo',
+        text: 'Segredo do personagem',
+        visible: true,
+    });
+    let list = [dossier];
+    list = toggleDossierField(list, 'd1', 'breathing');
+    list = toggleDossierField(list, 'd1', 'title');
+    list = toggleDossierField(list, 'd1', 'text');
+
+    const playerCtx = buildContext({ bestiary: list }, { selected: { bestiary: 'd1' } }, { isGM: false });
+    assert.equal(playerCtx.bestiary.selected.title, '???');
+    assert.equal(playerCtx.bestiary.selected.breathing, '');
+    assert.equal(playerCtx.bestiary.selected.text, '');
+    assert.equal(playerCtx.bestiary.selected.rank, 'Kanoto');
+
+    const gmCtx = buildContext({ bestiary: list }, { selected: { bestiary: 'd1' } }, { isGM: true });
+    assert.equal(gmCtx.bestiary.selected.title, 'Kang Jinhyuk');
+    assert.equal(gmCtx.bestiary.selected.breathing, 'Respiração do Trovão');
+    assert.equal(gmCtx.bestiary.selected.fieldVis.breathing, false);
+    assert.equal(gmCtx.bestiary.selected.fieldVis.rank, true);
+});
+
 test('SlayerSheet sincroniza Formas automaticamente no render e na troca de Respiração secundária', async () => {
     const slayerSrc = await fs.readFile(path.resolve('module/sheets/slayer-sheet.mjs'), 'utf8');
     assert.match(slayerSrc, /syncTypedForms\(this\.document\)/);

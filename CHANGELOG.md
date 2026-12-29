@@ -4,6 +4,17 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
 ## [Não publicado]
 
+## [1.0.3] - 2026-12-29
+
+### Adicionado
+
+- **Diário J · Dossiê com olhinho individual por campo e Respiração/Kekkijutsu:** adicionado o campo `Respiração / Kekkijutsu` (`breathing`) com auto-preenchimento ao ligar Actor, e controle individual de visibilidade (`fieldVisibility` + ação GM `dossierFieldToggle`) para Nome, Alcunha, Respiração/Kekkijutsu, Patente/Rank, Situação, Ameaça, Último avistamento, Traços e Descrição — campos ocultos não são enviados no contexto dos jogadores.
+- **Troca Civil ↔ Traje com atualização de tokens (`Slayer` e `Oni`):** schema `system.identity` com 4 slots (`suitImg`, `suitTokenImg`, `civilianImg`, `civilianTokenImg`), módulo puro `module/core/identity.mjs` (auto-seed dos slots vazios na primeira troca e agrupamento em lote por cena) e adaptador `module/apps/identity-toggle.mjs` com toggle direto sob o retrato e diálogo de 4 slots com `FilePicker`, atualizando `actor.img`, `prototypeToken.texture.src` e tokens colocados em cena.
+
+### Corrigido
+
+- **Diário J · enquadramento de retrato no Dossiê:** `.naj-dossier-portrait img` e `.naj-row-thumb` agora usam `object-position: top center` para não cortar o topo da cabeça dos personagens.
+
 ## [1.0.2] - 2026-12-29
 
 ### Adicionado

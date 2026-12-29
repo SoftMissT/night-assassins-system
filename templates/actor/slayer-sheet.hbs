@@ -25,6 +25,17 @@
         <strong class="nas-level-value" aria-label="Nível {{system.level}}" data-tooltip="Muda só por Subir ou Descer de nível">{{system.level}}</strong>
       </label>
     </div>
+    {{#if editable}}
+      <div class="nas-identity-switch" role="group" aria-label="Alternar visual Civil ou Traje">
+        <button type="button" class="nas-id-toggle {{#if identityIsCivil}}is-civil{{/if}}" data-action="toggleIdentity" data-tooltip="Trocar entre Traje e Civil (atualiza retrato e tokens em cena)">
+          <i class="fa-solid {{#if identityIsCivil}}fa-user{{else}}fa-user-ninja{{/if}}" aria-hidden="true"></i>
+          <span>{{#if identityIsCivil}}Civil{{else}}Traje{{/if}}</span>
+        </button>
+        <button type="button" class="nas-id-config" data-action="configureIdentity" data-tooltip="Configurar imagens de Retrato e Token (Traje / Civil)" aria-label="Configurar imagens Civil e Traje">
+          <i class="fa-solid fa-images" aria-hidden="true"></i>
+        </button>
+      </div>
+    {{/if}}
     <div class="nas-seals" role="group" aria-label="Selos de combate">
       {{#each combatStats}}
         <button type="button" class="nas-seal nas-stat-roll" data-action="combat" data-test="{{test}}" data-tooltip="{{hint}}"><span class="nas-seal-label">{{label}}</span><strong>{{value}}</strong></button>

@@ -459,25 +459,67 @@
                   <header class="naj-sheet-head naj-dossier-head">
                     <span class="naj-dossier-stamp naj-stamp-{{status}}" aria-hidden="true">{{stamp}}</span>
                     <p class="naj-sheet-kicker">Dossiê · {{statusLabel}}</p>
-                    <h2 class="naj-sheet-title">{{title}}</h2>
-                    {{#if alias}}<p class="naj-sheet-sub">“{{alias}}”</p>{{/if}}
+                    <div class="naj-dossier-title-row {{#unless fieldVis.title}}is-field-hidden{{/unless}}">
+                      <h2 class="naj-sheet-title">{{title}}</h2>
+                      {{#if @root.isGM}}
+                        <button type="button" class="naj-field-eye" data-action="dossierFieldToggle" data-id="{{id}}" data-field="title" aria-pressed="{{#if fieldVis.title}}true{{else}}false{{/if}}" title="{{#if fieldVis.title}}Nome visível aos jogadores{{else}}Nome oculto dos jogadores{{/if}}"><i class="fa-solid {{#if fieldVis.title}}fa-eye{{else}}fa-eye-slash{{/if}}" aria-hidden="true"></i></button>
+                      {{/if}}
+                    </div>
+                    {{#if alias}}
+                      <p class="naj-sheet-sub naj-dossier-sub-row {{#unless fieldVis.alias}}is-field-hidden{{/unless}}">
+                        <span>“{{alias}}”</span>
+                        {{#if @root.isGM}}
+                          <button type="button" class="naj-field-eye" data-action="dossierFieldToggle" data-id="{{id}}" data-field="alias" aria-pressed="{{#if fieldVis.alias}}true{{else}}false{{/if}}" title="{{#if fieldVis.alias}}Alcunha visível aos jogadores{{else}}Alcunha oculta dos jogadores{{/if}}"><i class="fa-solid {{#if fieldVis.alias}}fa-eye{{else}}fa-eye-slash{{/if}}" aria-hidden="true"></i></button>
+                        {{/if}}
+                      </p>
+                    {{/if}}
                     {{#if @root.isGM}}{{#unless visible}}<p class="naj-sheet-flag"><i class="fa-solid fa-eye-slash" aria-hidden="true"></i> Só o Mestre vê este dossiê</p>{{/unless}}{{/if}}
                   </header>
                   <div class="naj-dossier-grid">
                     <figure class="naj-dossier-portrait">{{#if image}}<img src="{{image}}" alt="{{title}}" loading="lazy">{{else}}<span class="naj-dossier-noimg" aria-hidden="true"><i class="fa-solid fa-user-ninja"></i></span>{{/if}}</figure>
                     <div class="naj-dossier-fields">
                       <dl class="naj-facts">
-                        <div><dt>Situação</dt><dd>{{statusLabel}}</dd></div>
-                        {{#if rank}}<div><dt>Patamar</dt><dd>{{rank}}</dd></div>{{/if}}
-                        {{#if threat}}<div><dt>Ameaça</dt><dd>{{threat}}</dd></div>{{/if}}
-                        {{#if lastSeen}}<div><dt>Último avistamento</dt><dd>{{lastSeen}}</dd></div>{{/if}}
+                        <div class="{{#unless fieldVis.status}}is-field-hidden{{/unless}}">
+                          <dt>Situação {{#if @root.isGM}}<button type="button" class="naj-field-eye" data-action="dossierFieldToggle" data-id="{{id}}" data-field="status" aria-pressed="{{#if fieldVis.status}}true{{else}}false{{/if}}" title="{{#if fieldVis.status}}Situação visível aos jogadores{{else}}Situação oculta dos jogadores{{/if}}"><i class="fa-solid {{#if fieldVis.status}}fa-eye{{else}}fa-eye-slash{{/if}}" aria-hidden="true"></i></button>{{/if}}</dt>
+                          <dd>{{statusLabel}}</dd>
+                        </div>
+                        {{#if (or breathing @root.isGM)}}
+                          <div class="{{#unless fieldVis.breathing}}is-field-hidden{{/unless}}">
+                            <dt>Respiração / Kekkijutsu {{#if @root.isGM}}<button type="button" class="naj-field-eye" data-action="dossierFieldToggle" data-id="{{id}}" data-field="breathing" aria-pressed="{{#if fieldVis.breathing}}true{{else}}false{{/if}}" title="{{#if fieldVis.breathing}}Respiração visível aos jogadores{{else}}Respiração oculta dos jogadores{{/if}}"><i class="fa-solid {{#if fieldVis.breathing}}fa-eye{{else}}fa-eye-slash{{/if}}" aria-hidden="true"></i></button>{{/if}}</dt>
+                            <dd>{{#if breathing}}{{breathing}}{{else}}<span class="naj-muted">—</span>{{/if}}</dd>
+                          </div>
+                        {{/if}}
+                        {{#if (or rank @root.isGM)}}
+                          <div class="{{#unless fieldVis.rank}}is-field-hidden{{/unless}}">
+                            <dt>Patente / Rank {{#if @root.isGM}}<button type="button" class="naj-field-eye" data-action="dossierFieldToggle" data-id="{{id}}" data-field="rank" aria-pressed="{{#if fieldVis.rank}}true{{else}}false{{/if}}" title="{{#if fieldVis.rank}}Patente/Rank visível aos jogadores{{else}}Patente/Rank oculto dos jogadores{{/if}}"><i class="fa-solid {{#if fieldVis.rank}}fa-eye{{else}}fa-eye-slash{{/if}}" aria-hidden="true"></i></button>{{/if}}</dt>
+                            <dd>{{#if rank}}{{rank}}{{else}}<span class="naj-muted">—</span>{{/if}}</dd>
+                          </div>
+                        {{/if}}
+                        {{#if threat}}
+                          <div class="{{#unless fieldVis.threat}}is-field-hidden{{/unless}}">
+                            <dt>Ameaça {{#if @root.isGM}}<button type="button" class="naj-field-eye" data-action="dossierFieldToggle" data-id="{{id}}" data-field="threat" aria-pressed="{{#if fieldVis.threat}}true{{else}}false{{/if}}" title="{{#if fieldVis.threat}}Ameaça visível aos jogadores{{else}}Ameaça oculta dos jogadores{{/if}}"><i class="fa-solid {{#if fieldVis.threat}}fa-eye{{else}}fa-eye-slash{{/if}}" aria-hidden="true"></i></button>{{/if}}</dt>
+                            <dd>{{threat}}</dd>
+                          </div>
+                        {{/if}}
+                        {{#if lastSeen}}
+                          <div class="{{#unless fieldVis.lastSeen}}is-field-hidden{{/unless}}">
+                            <dt>Último avistamento {{#if @root.isGM}}<button type="button" class="naj-field-eye" data-action="dossierFieldToggle" data-id="{{id}}" data-field="lastSeen" aria-pressed="{{#if fieldVis.lastSeen}}true{{else}}false{{/if}}" title="{{#if fieldVis.lastSeen}}Avistamento visível aos jogadores{{else}}Avistamento oculto dos jogadores{{/if}}"><i class="fa-solid {{#if fieldVis.lastSeen}}fa-eye{{else}}fa-eye-slash{{/if}}" aria-hidden="true"></i></button>{{/if}}</dt>
+                            <dd>{{lastSeen}}</dd>
+                          </div>
+                        {{/if}}
                       </dl>
                       {{#if traits.length}}
-                        <ul class="naj-traits" aria-label="Traços">{{#each traits}}<li>{{this}}</li>{{/each}}</ul>
+                        <div class="naj-dossier-traits-wrap {{#unless fieldVis.traits}}is-field-hidden{{/unless}}">
+                          {{#if @root.isGM}}<button type="button" class="naj-field-eye" data-action="dossierFieldToggle" data-id="{{id}}" data-field="traits" aria-pressed="{{#if fieldVis.traits}}true{{else}}false{{/if}}" title="{{#if fieldVis.traits}}Traços visíveis aos jogadores{{else}}Traços ocultos dos jogadores{{/if}}"><i class="fa-solid {{#if fieldVis.traits}}fa-eye{{else}}fa-eye-slash{{/if}}" aria-hidden="true"></i></button>{{/if}}
+                          <ul class="naj-traits" aria-label="Traços">{{#each traits}}<li>{{this}}</li>{{/each}}</ul>
+                        </div>
                       {{/if}}
                     </div>
                   </div>
-                  <div class="naj-sheet-body">{{> najParagraphs paragraphs=paragraphs fallback=text}}</div>
+                  <div class="naj-sheet-body naj-dossier-text-wrap {{#unless fieldVis.text}}is-field-hidden{{/unless}}">
+                    {{#if @root.isGM}}<div class="naj-dossier-text-bar"><span>Descrição</span><button type="button" class="naj-field-eye" data-action="dossierFieldToggle" data-id="{{id}}" data-field="text" aria-pressed="{{#if fieldVis.text}}true{{else}}false{{/if}}" title="{{#if fieldVis.text}}Descrição visível aos jogadores{{else}}Descrição oculta dos jogadores{{/if}}"><i class="fa-solid {{#if fieldVis.text}}fa-eye{{else}}fa-eye-slash{{/if}}" aria-hidden="true"></i></button></div>{{/if}}
+                    {{> najParagraphs paragraphs=paragraphs fallback=text}}
+                  </div>
                   {{#if hasActor}}
                     <div class="naj-dossier-actions">
                       <button type="button" class="naj-add" data-action="openActor" data-id="{{id}}"><i class="fa-solid fa-id-card" aria-hidden="true"></i> Abrir ficha</button>

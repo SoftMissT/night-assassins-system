@@ -57,6 +57,8 @@ import {
     worldCurrency,
 } from '../settings.mjs';
 import { askFormItemLevel, useFormItem } from '../apps/form-item-use.mjs';
+import { openIdentityConfigDialog, toggleIdentityMode } from '../apps/identity-toggle.mjs';
+import { IDENTITY_MODES, normalizeIdentityMode } from '../core/identity.mjs';
 import { dropTypedForm, recordRemovedForm, syncTypedForms } from '../apps/forms-items-sync.mjs';
 import {
     FLAG_SCOPE,
@@ -657,6 +659,8 @@ export class SlayerSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
                 rollNichirinColor: this._onRollNichirinColor,
                 estudarPergaminho: this._onEstudarPergaminho,
                 dominarPergaminho: this._onDominarPergaminho,
+                toggleIdentity: this._onToggleIdentity,
+                configureIdentity: this._onConfigureIdentity,
             },
             'SlayerSheet'
         ),
@@ -739,6 +743,8 @@ export class SlayerSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
             actor,
             system: data,
             d,
+            identityMode: normalizeIdentityMode(data.identity?.mode),
+            identityIsCivil: normalizeIdentityMode(data.identity?.mode) === IDENTITY_MODES.CIVILIAN,
             editable: this.isEditable,
             isGM: game.user.isGM,
             gmEditable: this.isEditable && game.user.isGM,
@@ -1454,6 +1460,14 @@ export class SlayerSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
         this._itemFrom(target)?.sheet.render({
             force: true,
         });
+    }
+    static async _onToggleIdentity() {
+        if (!this.isEditable) return;
+        await toggleIdentityMode(this.document);
+    }
+    static async _onConfigureIdentity() {
+        if (!this.isEditable) return;
+        await openIdentityConfigDialog(this.document);
     }
     static async _onDeleteItem(event, target) {
         const item = this._itemFrom(target);

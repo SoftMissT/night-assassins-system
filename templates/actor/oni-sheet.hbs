@@ -28,6 +28,17 @@
       </figure>
       <label class="nas-level"><span>Nível</span><strong class="nas-level-value" aria-label="Nível do Oni {{system.level}}" data-tooltip="Muda só por Subir ou Descer de nível">{{system.level}}</strong></label>
     </div>
+    {{#if editable}}
+      <div class="nas-identity-switch" role="group" aria-label="Alternar visual Forma Oni ou Disfarce Humano">
+        <button type="button" class="nas-id-toggle {{#if identityIsCivil}}is-civil{{/if}}" data-action="toggleIdentity" data-tooltip="Trocar entre Forma Oni e Disfarce Humano (atualiza retrato e tokens em cena)">
+          <i class="fa-solid {{#if identityIsCivil}}fa-user{{else}}fa-mask{{/if}}" aria-hidden="true"></i>
+          <span>{{#if identityIsCivil}}Humano{{else}}Oni{{/if}}</span>
+        </button>
+        <button type="button" class="nas-id-config" data-action="configureIdentity" data-tooltip="Configurar imagens de Retrato e Token (Oni / Humano)" aria-label="Configurar imagens Oni e Humano">
+          <i class="fa-solid fa-images" aria-hidden="true"></i>
+        </button>
+      </div>
+    {{/if}}
     <div class="nas-seals is-two-by-two" role="group" aria-label="Selos de combate">
       {{#each combatBand}}
         {{#if split}}
