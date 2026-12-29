@@ -63,6 +63,64 @@ export const CURRENCY_DEFAULT = Object.freeze({
     name: 'Iene',
     symbol: '¥',
 });
+/** Presets de moedas reais do mundo com nome em português e símbolo oficial. */
+export const WORLD_CURRENCY_PRESETS = Object.freeze({
+    custom: { name: '', symbol: '', label: 'Personalizada (usar nome e símbolo abaixo)' },
+    jpy: { name: 'Iene', symbol: '¥', label: 'Iene Japonês (¥ · JPY)' },
+    krw: { name: 'Won', symbol: '₩', label: 'Won Sul-Coreano (₩ · KRW)' },
+    brl: { name: 'Real', symbol: 'R$', label: 'Real Brasileiro (R$ · BRL)' },
+    usd: { name: 'Dólar', symbol: 'US$', label: 'Dólar Americano (US$ · USD)' },
+    eur: { name: 'Euro', symbol: '€', label: 'Euro (€ · EUR)' },
+    gbp: { name: 'Libra', symbol: '£', label: 'Libra Esterlina (£ · GBP)' },
+    cny: { name: 'Yuan', symbol: 'CN¥', label: 'Yuan Chinês / Renminbi (CN¥ · CNY)' },
+    twd: { name: 'Novo Dólar Taiwanês', symbol: 'NT$', label: 'Novo Dólar Taiwanês (NT$ · TWD)' },
+    hkd: { name: 'Dólar de Hong Kong', symbol: 'HK$', label: 'Dólar de Hong Kong (HK$ · HKD)' },
+    sgd: { name: 'Dólar de Singapura', symbol: 'S$', label: 'Dólar de Singapura (S$ · SGD)' },
+    cad: { name: 'Dólar Canadense', symbol: 'C$', label: 'Dólar Canadense (C$ · CAD)' },
+    aud: { name: 'Dólar Australiano', symbol: 'A$', label: 'Dólar Australiano (A$ · AUD)' },
+    nzd: { name: 'Dólar Neozelandês', symbol: 'NZ$', label: 'Dólar Neozelandês (NZ$ · NZD)' },
+    chf: { name: 'Franco Suíço', symbol: 'CHF', label: 'Franco Suíço (CHF)' },
+    ars: { name: 'Peso Argentino', symbol: 'ARS$', label: 'Peso Argentino (ARS$ · ARS)' },
+    mxn: { name: 'Peso Mexicano', symbol: 'MX$', label: 'Peso Mexicano (MX$ · MXN)' },
+    clp: { name: 'Peso Chileno', symbol: 'CLP$', label: 'Peso Chileno (CLP$ · CLP)' },
+    cop: { name: 'Peso Colombiano', symbol: 'COL$', label: 'Peso Colombiano (COL$ · COP)' },
+    pen: { name: 'Sol Peruano', symbol: 'S/', label: 'Sol Peruano (S/ · PEN)' },
+    uyu: { name: 'Peso Uruguaio', symbol: '$U', label: 'Peso Uruguaio ($U · UYU)' },
+    pyg: { name: 'Guarani', symbol: '₲', label: 'Guarani Paraguaio (₲ · PYG)' },
+    bob: { name: 'Boliviano', symbol: 'Bs', label: 'Boliviano (Bs · BOB)' },
+    inr: { name: 'Rúpia Indiana', symbol: '₹', label: 'Rúpia Indiana (₹ · INR)' },
+    thb: { name: 'Baht', symbol: '฿', label: 'Baht Tailandês (฿ · THB)' },
+    vnd: { name: 'Dong', symbol: '₫', label: 'Dong Vietnamita (₫ · VND)' },
+    php: { name: 'Peso Filipino', symbol: '₱', label: 'Peso Filipino (₱ · PHP)' },
+    idr: { name: 'Rúpia Indonésia', symbol: 'Rp', label: 'Rúpia Indonésia (Rp · IDR)' },
+    myr: { name: 'Ringgit', symbol: 'RM', label: 'Ringgit Malaio (RM · MYR)' },
+    pkr: { name: 'Rúpia Paquistanesa', symbol: '₨', label: 'Rúpia Paquistanesa (₨ · PKR)' },
+    bdt: { name: 'Taka', symbol: '৳', label: 'Taka de Bangladesh (৳ · BDT)' },
+    rub: { name: 'Rublo', symbol: '₽', label: 'Rublo Russo (₽ · RUB)' },
+    try: { name: 'Lira Turca', symbol: '₺', label: 'Lira Turca (₺ · TRY)' },
+    pln: { name: 'Zlóti', symbol: 'zł', label: 'Zlóti Polonês (zł · PLN)' },
+    sek: { name: 'Coroa Sueca', symbol: 'kr', label: 'Coroa Sueca (kr · SEK)' },
+    nok: { name: 'Coroa Norueguesa', symbol: 'kr', label: 'Coroa Norueguesa (kr · NOK)' },
+    dkk: { name: 'Coroa Dinamarquesa', symbol: 'kr', label: 'Coroa Dinamarquesa (kr · DKK)' },
+    czk: { name: 'Coroa Tcheca', symbol: 'Kč', label: 'Coroa Tcheca (Kč · CZK)' },
+    huf: { name: 'Forint', symbol: 'Ft', label: 'Forint Húngaro (Ft · HUF)' },
+    ron: { name: 'Leu Romeno', symbol: 'lei', label: 'Leu Romeno (lei · RON)' },
+    uah: { name: 'Hryvnia', symbol: '₴', label: 'Hryvnia Ucraniana (₴ · UAH)' },
+    aed: { name: 'Dirham', symbol: 'د.إ', label: 'Dirham dos Emirados (د.إ · AED)' },
+    sar: { name: 'Riyal Saudita', symbol: '﷼', label: 'Riyal Saudita (﷼ · SAR)' },
+    ils: { name: 'Novo Shekel', symbol: '₪', label: 'Novo Shekel Israelense (₪ · ILS)' },
+    egp: { name: 'Libra Egípcia', symbol: 'E£', label: 'Libra Egípcia (E£ · EGP)' },
+    zar: { name: 'Rand', symbol: 'R', label: 'Rand Sul-Africano (R · ZAR)' },
+    ngn: { name: 'Naira', symbol: '₦', label: 'Naira Nigeriana (₦ · NGN)' },
+    kes: { name: 'Xelim Queniano', symbol: 'KSh', label: 'Xelim Queniano (KSh · KES)' },
+    mad: { name: 'Dirham Marroquino', symbol: 'MAD', label: 'Dirham Marroquino (MAD)' },
+    aoa: { name: 'Kwanza', symbol: 'Kz', label: 'Kwanza Angolano (Kz · AOA)' },
+    mzn: { name: 'Metical', symbol: 'MT', label: 'Metical Moçambicano (MT · MZN)' },
+    cve: { name: 'Escudo Cabo-Verdiano', symbol: 'Esc', label: 'Escudo Cabo-Verdiano (Esc · CVE)' },
+});
+const CURRENCY_PRESET_CHOICES = Object.freeze(
+    Object.fromEntries(Object.entries(WORLD_CURRENCY_PRESETS).map(([k, v]) => [k, v.label]))
+);
 /** Fichas Slayer abertas e o Diário J se redesenham quando a moeda muda (todos os clientes, pela setting de mundo). */
 function refreshCurrencyViews() {
     for (const actor of globalThis.game?.actors ?? []) {
@@ -71,10 +129,18 @@ function refreshCurrencyViews() {
     globalThis.Hooks?.callAll?.('nasCurrencyChanged');
 }
 /**
- * Moeda do mundo: nome e símbolo das duas settings de mundo (padrão Iene ¥). Texto vazio ou só espaços volta ao padrão,
- * então a ficha nunca mostra um rótulo em branco.
+ * Moeda do mundo: se um preset real estiver escolhido, usa nome e símbolo dele; em "Personalizada" (padrão),
+ * lê `currencyName` e `currencySymbol` (padrão Iene ¥). Texto vazio ou só espaços volta ao padrão.
  */
 export function worldCurrency() {
+    const presetKey = String(readSetting('currencyPreset', 'custom') ?? 'custom');
+    const preset = presetKey !== 'custom' ? WORLD_CURRENCY_PRESETS[presetKey] : null;
+    if (preset) {
+        return {
+            name: preset.name,
+            symbol: preset.symbol,
+        };
+    }
     const name =
         String(readSetting('currencyName', CURRENCY_DEFAULT.name) ?? '').trim() ||
         CURRENCY_DEFAULT.name;
@@ -100,6 +166,25 @@ export function registerSettings() {
             min: 1,
             max: 20,
             step: 1,
+        },
+    });
+    globalThis.game.settings.register(SYSTEM_ID, 'currencyPreset', {
+        name: 'Moeda do mundo (preset)',
+        hint: 'Escolha uma moeda real com nome e símbolo já configurados, ou deixe em "Personalizada" para usar os campos abaixo. A Moeda de Honra não muda.',
+        scope: 'world',
+        config: true,
+        type: String,
+        choices: CURRENCY_PRESET_CHOICES,
+        default: 'custom',
+        onChange: (value) => {
+            const preset = value !== 'custom' ? WORLD_CURRENCY_PRESETS[value] : null;
+            if (preset && globalThis.game?.user?.isGM && typeof globalThis.game?.settings?.set === 'function') {
+                Promise.all([
+                    globalThis.game.settings.set(SYSTEM_ID, 'currencyName', preset.name),
+                    globalThis.game.settings.set(SYSTEM_ID, 'currencySymbol', preset.symbol),
+                ]).catch(() => {});
+            }
+            refreshCurrencyViews();
         },
     });
     globalThis.game.settings.register(SYSTEM_ID, 'currencyName', {
@@ -149,6 +234,15 @@ export function registerSettings() {
         config: true,
         type: Boolean,
         default: true,
+    });
+    // Versão do sistema já sincronizada nos compêndios do mundo (Macros e Armas). Oculta; só o GM grava.
+    globalThis.game.settings.register(SYSTEM_ID, 'worldBootstrapVersion', {
+        name: 'Versão sincronizada dos compêndios no mundo',
+        hint: 'Uso interno: evita reimportar Macros e Armas a cada F5 enquanto a versão do sistema não mudar.',
+        scope: 'world',
+        config: false,
+        type: String,
+        default: '',
     });
     // Livro do relay: cada card aplicado a um alvo. Oculto; só o Mestre (dono do mundo) grava, antes de aplicar.
     globalThis.game.settings.register(SYSTEM_ID, 'damageLedger', {

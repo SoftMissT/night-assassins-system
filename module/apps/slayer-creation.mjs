@@ -28,7 +28,7 @@ import {
 } from '../core/creation.mjs';
 import { giftAttributeBonuses } from '../core/bonuses.mjs';
 import { creationLevelOneTexts } from '../core/origin-texts.mjs';
-import { patchBreathingsFor } from '../core/breathing.mjs';
+import { allowedInPatch, patchBreathingsFor } from '../core/breathing.mjs';
 import { earlyCreationClassOptions, resolveEarlyCreationClass } from '../core/classes.mjs';
 import { canChoose, chatNotice, rollToChat, nasDialog, nasConfirm } from './rolls.mjs';
 import { guardActions } from './error-log.mjs';
@@ -250,7 +250,7 @@ export class SlayerCreationApp extends HandlebarsApplicationMixin(ApplicationV2)
             breathings: patchBreathingsFor(s.breathing).map((b) => ({
                 name: b.name,
                 selected: b.name === s.breathing,
-                missing: !b.formsCatalogued,
+                missing: !b.formsCatalogued && !allowedInPatch(b.key),
             })),
             earlyClasses: canChoose('allowEarlyClass')
                 ? earlyCreationClassOptions(s.earlyClass)

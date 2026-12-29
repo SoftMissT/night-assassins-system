@@ -685,33 +685,63 @@
         </section>
       {{/if}}
       {{#if (eq activeTab "notes")}}
-        {{#unless notes.entries.length}}
+        {{#unless (or notes.entries.length notes.folders.length)}}
           <div class="naj-page-empty">
             {{> najEmpty icon="fa-feather" title="Caderno em branco" hint="Só você vê o que escrever aqui." addAction="noteCreate" addLabel="Nova anotação"}}
           </div>
         {{else}}
         <div class="naj-split">
           <section class="naj-list" aria-label="Minhas anotações">
-            <header class="naj-list-head">
+            <header class="naj-list-head naj-note-list-head">
               <h2 class="naj-list-title"><i class="fa-solid fa-pen" aria-hidden="true"></i> Minhas anotações</h2>
-              <button type="button" class="naj-add" data-action="noteCreate"><i class="fa-solid fa-plus" aria-hidden="true"></i> Nova anotação</button>
+              <div class="naj-note-head-actions">
+                <button type="button" class="naj-add" data-action="noteCreate"><i class="fa-solid fa-plus" aria-hidden="true"></i> Nova</button>
+                <button type="button" class="naj-add" data-action="noteFolderCreate" title="Criar pasta"><i class="fa-solid fa-folder-plus" aria-hidden="true"></i> Pasta</button>
+                {{#if notes.entries.length}}<button type="button" class="naj-add" data-action="noteExportAll" title="Exportar todas as anotações (.md)"><i class="fa-solid fa-file-export" aria-hidden="true"></i> Exportar</button>{{/if}}
+              </div>
             </header>
-            {{#if notes.entries.length}}
-              <ul class="naj-rows">
-                {{#each notes.entries}}
-                  <li>
-                    <button type="button" class="naj-row {{#if (eq id @root.notes.selected.id)}}is-selected{{/if}}" data-action="select" data-kind="notes" data-id="{{id}}" {{#if (eq id @root.notes.selected.id)}}aria-current="true"{{/if}}>
-                      <span class="naj-row-text">
-                        <span class="naj-row-title">{{#if title}}{{title}}{{else}}Sem título{{/if}}</span>
-                        {{#if updated}}<span class="naj-row-sub">{{timeSince updated}}</span>{{/if}}
-                      </span>
-                    </button>
-                  </li>
-                {{/each}}
-              </ul>
-            {{else}}
-              {{> najEmpty icon="fa-pen" title="Caderno em branco." hint="Só você vê o que escrever aqui."}}
-            {{/if}}
+            <div class="naj-note-tree">
+              {{#if notes.rootNotes.length}}
+                <ul class="naj-rows">
+                  {{#each notes.rootNotes}}
+                    <li>
+                      <button type="button" class="naj-row {{#if (eq id @root.notes.selected.id)}}is-selected{{/if}}" data-action="select" data-kind="notes" data-id="{{id}}" {{#if (eq id @root.notes.selected.id)}}aria-current="true"{{/if}}>
+                        <span class="naj-row-text">
+                          <span class="naj-row-title">{{#if title}}{{title}}{{else}}Sem título{{/if}}</span>
+                          {{#if updated}}<span class="naj-row-sub">{{timeSince updated}}</span>{{/if}}
+                        </span>
+                      </button>
+                    </li>
+                  {{/each}}
+                </ul>
+              {{/if}}
+              {{#each notes.folders}}
+                <div class="naj-note-folder" style="--naj-depth:{{depth}}">
+                  <div class="naj-note-folder-head">
+                    <span class="naj-note-folder-name"><i class="fa-solid fa-folder" aria-hidden="true"></i> {{name}} <small>({{count}})</small></span>
+                    <span class="naj-note-folder-actions">
+                      <button type="button" class="naj-icon-btn" data-action="noteCreate" data-folder="{{path}}" title="Nova anotação nesta pasta" aria-label="Nova anotação em {{name}}"><i class="fa-solid fa-file-circle-plus" aria-hidden="true"></i></button>
+                      <button type="button" class="naj-icon-btn" data-action="noteFolderCreate" data-parent="{{path}}" title="Nova subpasta" aria-label="Nova subpasta em {{name}}"><i class="fa-solid fa-folder-plus" aria-hidden="true"></i></button>
+                      <button type="button" class="naj-icon-btn" data-action="noteFolderDelete" data-folder="{{path}}" title="Remover pasta (mantém anotações)" aria-label="Remover pasta {{name}}"><i class="fa-solid fa-trash-can" aria-hidden="true"></i></button>
+                    </span>
+                  </div>
+                  {{#if entries.length}}
+                    <ul class="naj-rows naj-note-folder-rows">
+                      {{#each entries}}
+                        <li>
+                          <button type="button" class="naj-row {{#if (eq id @root.notes.selected.id)}}is-selected{{/if}}" data-action="select" data-kind="notes" data-id="{{id}}" {{#if (eq id @root.notes.selected.id)}}aria-current="true"{{/if}}>
+                            <span class="naj-row-text">
+                              <span class="naj-row-title">{{#if title}}{{title}}{{else}}Sem título{{/if}}</span>
+                              {{#if updated}}<span class="naj-row-sub">{{timeSince updated}}</span>{{/if}}
+                            </span>
+                          </button>
+                        </li>
+                      {{/each}}
+                    </ul>
+                  {{/if}}
+                </div>
+              {{/each}}
+            </div>
           </section>
 
           <article class="naj-reader" aria-live="polite">
@@ -722,13 +752,25 @@
                     <p class="naj-sheet-kicker">Anotação pessoal · só você vê</p>
                     <label class="naj-sr" for="naj-note-title">Título da anotação</label>
                     <input id="naj-note-title" class="naj-note-title" type="text" name="noteTitle" value="{{title}}" placeholder="Sem título" maxlength="120" autocomplete="off">
-                    {{#if updated}}<p class="naj-sheet-sub">Atualizada {{timeSince updated}}</p>{{/if}}
+                    <div class="naj-note-meta-bar">
+                      <label class="naj-note-folder-pick">
+                        <span><i class="fa-solid fa-folder" aria-hidden="true"></i> Pasta</span>
+                        <select name="noteFolder">
+                          <option value="">Sem pasta (Raiz)</option>
+                          {{#each @root.notes.folderOptions}}
+                            <option value="{{this}}" {{#if (eq this ../folder)}}selected{{/if}}>{{this}}</option>
+                          {{/each}}
+                        </select>
+                      </label>
+                      {{#if updated}}<p class="naj-sheet-sub">Atualizada {{timeSince updated}}</p>{{/if}}
+                    </div>
                   </header>
                   <label class="naj-sr" for="naj-note-text">Texto da anotação</label>
                   <textarea id="naj-note-text" class="naj-note-text" name="noteText" placeholder="Escreva aqui. O texto é salvo ao sair do campo, em Salvar ou ao fechar o diário." spellcheck="true">{{text}}</textarea>
                 </div>
                 <div class="naj-gm-bar naj-owner-bar" role="group" aria-label="Anotação">
                   <button type="button" class="naj-tool" data-action="noteSave" data-id="{{id}}"><i class="fa-solid fa-floppy-disk" aria-hidden="true"></i> Salvar</button>
+                  <button type="button" class="naj-tool" data-action="noteExport" data-id="{{id}}"><i class="fa-solid fa-file-export" aria-hidden="true"></i> Exportar (.md)</button>
                   <button type="button" class="naj-tool naj-tool-danger" data-action="noteDelete" data-id="{{id}}"><i class="fa-solid fa-trash-can" aria-hidden="true"></i> Apagar</button>
                 </div>
               {{/with}}
@@ -774,7 +816,7 @@
                     <ul class="naj-livro-pages" id="naj-livro-lista-{{id}}" data-livro-lista{{#unless aberto}} hidden{{/unless}}>
                       {{#each paginas}}
                         <li class="naj-livro-row" data-livro-page data-title="{{titulo}}">
-                          <button type="button" class="naj-livro-page{{#if ativa}} is-ativa{{/if}}" data-action="selectLivroPage" data-key="{{key}}"{{#if ativa}} aria-current="page"{{/if}}>{{titulo}}</button>
+                          <button type="button" class="naj-livro-page{{#if ativa}} is-ativa{{/if}}" data-action="selectLivroPage" data-key="{{key}}"{{#if ativa}} aria-current="page"{{/if}}><span class="naj-livro-pnum">{{numero}}</span><span class="naj-livro-ptext">{{titulo}}</span></button>
                           {{#if @root.isGM}}
                             <span class="naj-livro-state is-{{estado}}" title="{{rotulo}}">{{rotuloCurto}}</span>
                             <button type="button" class="naj-livro-eye" data-action="livroPagina" data-key="{{key}}" data-to="{{#if (eq estado "visivel")}}oculto{{else}}visivel{{/if}}" title="{{#if (eq estado "so-mestre")}}Liberar aos jogadores{{else if (eq estado "visivel")}}Ocultar dos jogadores{{else}}Mostrar aos jogadores{{/if}}" aria-label="{{#if (eq estado "so-mestre")}}Liberar {{titulo}} aos jogadores{{else if (eq estado "visivel")}}Ocultar {{titulo}} dos jogadores{{else}}Mostrar {{titulo}} aos jogadores{{/if}}"><i class="fa-solid {{#if (eq estado "visivel")}}fa-eye{{else}}fa-eye-slash{{/if}}" aria-hidden="true"></i></button>
@@ -801,7 +843,7 @@
                 <div class="naj-livro-body naj-reference-body" data-livro-body></div>
                 <footer class="naj-livro-passos">
                   <button type="button" class="naj-add" data-action="selectLivroPage" data-key="{{system.livro.anterior}}"{{#unless system.livro.anterior}} disabled{{/unless}}><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Anterior</button>
-                  <span class="naj-livro-posicao">{{system.livro.total}} páginas</span>
+                  <span class="naj-livro-posicao">Página {{system.livro.selecionada.numero}} de {{system.livro.total}}</span>
                   <button type="button" class="naj-add" data-action="selectLivroPage" data-key="{{system.livro.proxima}}"{{#unless system.livro.proxima}} disabled{{/unless}}>Próxima <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
                 </footer>
               {{else}}

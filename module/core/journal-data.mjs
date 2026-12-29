@@ -410,7 +410,10 @@ function normalize(kind, raw) {
             x: clamp(raw.x, 1),
             y: clamp(raw.y, 1),
         });
-    if (kind === 'notes') record.updated = text(raw.updated);
+    if (kind === 'notes') {
+        record.updated = text(raw.updated);
+        record.folder = normalizeNoteFolder(raw.folder);
+    }
     if (kind === 'missions') {
         const reward = normalizeReward(raw.reward);
         if (typeof raw.rewardText === 'string') reward.text = clip(raw.rewardText, 2000);
@@ -728,6 +731,126 @@ export const removeFromFaction = (bestiary, id) =>
               }
             : b
     );
+/** Caminho de pasta/subpasta de anotação normalizado (ex.: "Campanha/Sessão 1"), ou "" para raiz. */
+export function normalizeNoteFolder(raw) {
+    if (typeof raw !== 'string') return '';
+    return raw
+        .split(/[\\/]/)
+        .map((seg) => seg.trim())
+        .filter(Boolean)
+        .join('/')
+        .slice(0, 160);
+}
+export function normalizeNoteFolders(raw) {
+    if (!Array.isArray(raw)) return [];
+    const set = new Set();
+    for (const entry of raw) {
+        const clean = normalizeNoteFolder(entry);
+        if (!clean) continue;
+        const parts = clean.split('/');
+        for (let i = 1; i <= parts.length; i++) set.add(parts.slice(0, i).join('/'));
+    }
+    return [...set].sort((a, b) => a.localeCompare(b, 'pt-BR', { sensitivity: 'base' }));
+}
+/** Árvore plana de pastas e subpastas para renderizar a sidebar de Anotações. */
+export function buildNoteTree(notes = [], extraFolders = []) {
+    const allPaths = new Set(normalizeNoteFolders(extraFolders));
+    for (const note of notes) {
+        const f = normalizeNoteFolder(note?.folder);
+        if (!f) continue;
+        const parts = f.split('/');
+        for (let i = 1; i <= parts.length; i++) allPaths.add(parts.slice(0, i).join('/'));
+    }
+    const sortedPaths = [...allPaths].sort((a, b) =>
+        a.localeCompare(b, 'pt-BR', { sensitivity: 'base' })
+    );
+    const byFolder = new Map();
+    const rootNotes = [];
+    for (const note of notes) {
+        const f = normalizeNoteFolder(note?.folder);
+        if (!f) rootNotes.push(note);
+        else {
+            if (!byFolder.has(f)) byFolder.set(f, []);
+            byFolder.get(f).push(note);
+        }
+    }
+    const folders = sortedPaths.map((path) => {
+        const parts = path.split('/');
+        const entries = byFolder.get(path) ?? [];
+        const prefix = `${path}/`;
+        const total =
+            entries.length +
+            notes.filter((n) => normalizeNoteFolder(n?.folder).startsWith(prefix)).length;
+        return {
+            path,
+            name: parts[parts.length - 1],
+            parent: parts.slice(0, -1).join('/'),
+            depth: parts.length - 1,
+            entries,
+            count: total,
+        };
+    });
+    return {
+        rootNotes,
+        folders,
+        folderOptions: sortedPaths,
+    };
+}
+const slugFilename = (title, fallback = 'anotacao') => {
+    const slug = String(title ?? '')
+        .normalize('NFD')
+        .replace(/\p{M}/gu, '')
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-+|-+$/g, '')
+        .slice(0, 60);
+    return `${slug || fallback}.md`;
+};
+/** Exporta uma única anotação em Markdown com nome de arquivo seguro. */
+export function exportNoteMarkdown(note) {
+    const title = String(note?.title ?? '').trim() || 'Sem título';
+    const folder = normalizeNoteFolder(note?.folder);
+    const body = String(note?.text ?? '').trim();
+    const linesOut = [`# ${title}`];
+    if (folder) linesOut.push('', `> Pasta: ${folder}`);
+    if (body) linesOut.push('', body);
+    return {
+        filename: slugFilename(title),
+        content: `${linesOut.join('\n')}\n`,
+    };
+}
+/** Exporta todas as anotações pessoais agrupadas por pasta/subpasta em Markdown. */
+export function exportAllNotesMarkdown(notes = [], extraFolders = []) {
+    const tree = buildNoteTree(notes, extraFolders);
+    const sections = ['# Minhas Anotações'];
+    if (tree.rootNotes.length) {
+        sections.push('', '## Sem pasta');
+        for (const n of tree.rootNotes) {
+            sections.push(
+                '',
+                `### ${String(n.title ?? '').trim() || 'Sem título'}`,
+                '',
+                String(n.text ?? '').trim()
+            );
+        }
+    }
+    for (const folder of tree.folders) {
+        if (!folder.entries.length) continue;
+        sections.push('', `## ${folder.path}`);
+        for (const n of folder.entries) {
+            sections.push(
+                '',
+                `### ${String(n.title ?? '').trim() || 'Sem título'}`,
+                '',
+                String(n.text ?? '').trim()
+            );
+        }
+    }
+    return {
+        filename: 'minhas-anotacoes.md',
+        content: `${sections.join('\n').trim()}\n`,
+    };
+}
 /** Rascunho da anotação aberta por cima do que está gravado: um re-render não apaga o que ainda não foi salvo. */
 export function withNoteDraft(notes, draft) {
     if (!draft?.id || !Array.isArray(notes)) return notes;
@@ -737,6 +860,10 @@ export function withNoteDraft(notes, draft) {
                   ...note,
                   title: text(draft.title),
                   text: text(draft.text),
+                  folder:
+                      draft.folder !== undefined
+                          ? normalizeNoteFolder(draft.folder)
+                          : normalizeNoteFolder(note.folder),
               }
             : note
     );
@@ -1261,7 +1388,10 @@ export function buildContext(
             )
         ),
         bestiary: bestiaryPane,
-        notes: pane(notes, selected.notes),
+        notes: {
+            ...pane(notes, selected.notes),
+            ...buildNoteTree(notes, data.noteFolders),
+        },
         // Aba Personagem: leitura do Caçador do usuário (jogador) ou do escolhido pelo GM; nada é gravado.
         personagem: personagem ?? {
             view: {

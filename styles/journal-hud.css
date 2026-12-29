@@ -541,8 +541,6 @@
     position: relative;
     flex: none;
     width: 100%;
-    max-width: 1080px;
-    margin-inline: auto;
     padding: 34px 44px 36px 52px;
     color: var(--naj-text-2);
     background: linear-gradient(180deg, var(--naj-glass-strong), rgba(10, 6, 7, 0.86));
@@ -640,7 +638,6 @@
 }
 .naj-sheet-body {
     margin-top: 20px;
-    max-width: 70ch;
     font-size: 15px;
     line-height: 1.7;
 }
@@ -1763,10 +1760,10 @@
 }
 .naj-dossier-grid {
     display: grid;
-    grid-template-columns: minmax(120px, 36%) minmax(0, 1fr);
+    grid-template-columns: minmax(150px, 220px) minmax(0, 1fr);
     gap: 18px;
     align-items: start;
-    margin-top: 16px;
+    margin-top: 12px;
 }
 .naj-dossier-portrait {
     margin: 0;
@@ -1800,6 +1797,86 @@
 }
 
 /* ---------- anotação: editor na própria página (sem diálogo) ---------- */
+.naj-note-list-head {
+    flex-wrap: wrap;
+    gap: 8px;
+}
+.naj-note-head-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+.naj-note-tree {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+.naj-note-folder {
+    padding-left: calc(var(--naj-depth, 0) * 14px);
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+.naj-note-folder-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    padding: 5px 8px;
+    border: 1px solid var(--naj-line);
+    border-radius: 4px;
+    background: rgba(216, 166, 96, 0.06);
+}
+.naj-note-folder-name {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--naj-gold-soft);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.naj-note-folder-name small {
+    color: var(--naj-muted);
+    font-weight: 400;
+}
+.naj-note-folder-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    flex: none;
+}
+.naj-note-folder-rows {
+    padding-left: 10px;
+    border-left: 1px solid var(--naj-line);
+    margin-left: 8px;
+}
+.naj-note-meta-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 8px;
+}
+.naj-note-folder-pick {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12.5px;
+    color: var(--naj-muted);
+}
+.naj-note-folder-pick select {
+    min-width: 170px;
+    padding: 4px 8px;
+    border: 1px solid var(--naj-line-strong);
+    border-radius: 4px;
+    background: #140c0f;
+    color: var(--naj-text);
+    font-size: 12.5px;
+}
 .naj-note-editor {
     display: flex;
     flex-direction: column;
@@ -2188,8 +2265,10 @@
 /* Fase 4: aba Personagem do Diário J (leitura por usuário; nada gravado). */
 .naj-personagem {
     display: grid;
-    gap: 14px;
+    gap: 12px;
     align-content: start;
+    height: 100%;
+    max-height: 100%;
     min-height: 0;
     overflow-y: auto;
     padding-right: 6px;
@@ -2386,7 +2465,7 @@
 .naj-livro-row {
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: 4px;
 }
 .naj-livro-row[hidden] {
     display: none;
@@ -2394,10 +2473,14 @@
 .naj-livro-page {
     flex: 1;
     min-width: 0;
-    padding: 6px 10px;
+    display: flex;
+    align-items: baseline;
+    justify-content: flex-start;
+    gap: 8px;
+    padding: 4px 8px;
     text-align: left;
-    font-size: 13px;
-    line-height: 1.35;
+    font-size: 12.5px;
+    line-height: 1.3;
     color: var(--naj-muted);
     background: transparent;
     border: 0;
@@ -2405,6 +2488,19 @@
     border-radius: 3px;
     cursor: pointer;
     overflow-wrap: break-word;
+}
+.naj-livro-pnum {
+    flex: none;
+    min-width: 24px;
+    font-size: 11px;
+    font-variant-numeric: tabular-nums;
+    color: rgba(216, 166, 96, 0.55);
+    text-align: right;
+}
+.naj-livro-ptext {
+    flex: 1;
+    min-width: 0;
+    text-align: left;
 }
 .naj-livro-page:hover {
     color: var(--naj-text);
@@ -2499,7 +2595,7 @@
     color: var(--naj-text);
 }
 .naj-livro-body > * {
-    max-width: 78ch;
+    max-width: 100%;
 }
 .naj-livro-body > table {
     max-width: 100%;

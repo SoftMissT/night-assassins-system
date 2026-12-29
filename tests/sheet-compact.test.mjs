@@ -73,8 +73,8 @@ test('casca 798×928 (Caçador e Oni): nav em uma linha, retrato 244px com Níve
     // Aba Personagem: Persona e Marcos lado a lado.
     assert.match(slayer, /class="nas-grid nas-grid-2 nas-personagem-cols"/);
     assert.match(css, /\.nas-sheet \.nas-grid\.nas-personagem-cols \{\s*grid-template-columns: minmax\(0, 1\.2fr\) minmax\(0, 1fr\);/);
-    // Coluna esquerda: Persona (Patente e Deslocamento) e Marcos; direita: Respiração, Origem e Dom.
-    assert.match(slayer, /nas-pcol[\s\S]*?Respiração[\s\S]*?Origem e Dom/);
+    // Coluna esquerda: Persona (Patente e Deslocamento) e Origem e Dom; direita: Respiração.
+    assert.match(slayer, /nas-pcol[\s\S]*?Persona[\s\S]*?Origem e Dom[\s\S]*?nas-pcol[\s\S]*?Respiração/);
     assert.match(css, /\.nas-personagem-cols > \.nas-pcol \{/);
 });
 

@@ -121,6 +121,17 @@ describe('Moeda do mundo: settings e leitura', () => {
             symbol: '$',
         });
     });
+    test('preset de moeda devolve nome e símbolo oficiais (ex.: Won ₩ e Real R$)', () => {
+        registerSettings();
+        values.set(`${NAMESPACE}.currencyPreset`, 'krw');
+        assert.deepEqual(worldCurrency(), { name: 'Won', symbol: '₩' });
+        values.set(`${NAMESPACE}.currencyPreset`, 'brl');
+        assert.deepEqual(worldCurrency(), { name: 'Real', symbol: 'R$' });
+        values.set(`${NAMESPACE}.currencyPreset`, 'custom');
+        values.set(`${NAMESPACE}.currencyName`, 'Ouro');
+        values.set(`${NAMESPACE}.currencySymbol`, 'G');
+        assert.deepEqual(worldCurrency(), { name: 'Ouro', symbol: 'G' });
+    });
     test('trocar a moeda chama o hook nasCurrencyChanged (o Diário J redesenha) e redesenha as fichas Slayer abertas', () => {
         let slayerRenders = 0;
         let oniRenders = 0;

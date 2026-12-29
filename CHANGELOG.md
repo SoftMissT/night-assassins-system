@@ -4,6 +4,25 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
 ## [Não publicado]
 
+## [1.0.2] - 2026-12-29
+
+### Adicionado
+
+- **Todas as 43 Respirações no Livro do Sistema (Capítulo III · Respirações):** `tools/build-livro-sistema.mjs` agora inclui todas as 43 fichas de `plans/docs-sistema/03 - Respirações/*.md` filtradas para o jogador (`131` páginas públicas em `livro-sistema.json`), com numeração sequencial de páginas no índice e no rodapé (`Página X de Y`).
+- **Anotações do Diário J com pastas, subpastas e exportação `.md`:** criação/remoção de pastas e subpastas sem perder anotações, seletor de pasta no editor e exportação individual ou completa em Markdown (`foundry.utils.saveDataToFile`).
+- **Presets de moedas do mundo (`currencyPreset`):** 51 moedas reais pré-configuradas com nome e símbolo oficiais (Iene `¥`, Won `₩`, Real `R$`, Dólar `US$`, Euro `€`, Libra `£`, etc.) + opção `Personalizada`.
+- **Bônus fixos nos atributos em `Correções do Mestre`:** `system.attributeFixedBonus` para os 7 atributos (`VIT`, `DEX`, `FOR`, `CAR`, `FDV`, `INT`, `SAB`), somado diretamente em `derived.attributes` e exibido nas fontes do atributo.
+- **Importação e atualização automática de Macros e Armas no mundo (`world-bootstrap.mjs`):** na primeira abertura do mundo ou ao atualizar a versão do sistema, o GM ativo importa/atualiza automaticamente as 15 macros em `Night Assassins — Macros` e as 98 armas em `Night Assassins — Armas` com as 5 subpastas por tipo (`worldBootstrapVersion`).
+
+### Alterado
+
+- **Diário J — leitura, índice e dossiês:** removidos limites curtos de largura (`max-width: 78ch` / `70ch`), índice do Livro do Sistema alinhado à esquerda e compactado, scroll habilitado na aba `PERSONAGEM` e retrato proporcional em `ONIS E NPCS` sem cortar botões.
+- **Ficha do Caçador — layout e Formas:** aba `Personagem` balanceada (`Persona` + `Origem e Dom` à esquerda; `Respiração` à direita), trackers de `TÉCNICAS` em badges inline compactos (`.nas-tracker-bar`) e botões `Usar` + lixeira lado a lado na tabela de Formas (`.nas-form-actions`).
+
+### Corrigido
+
+- **Criação e ficha sem rótulo legado `(Formas pela regra escrita)`:** Respirações no patch atual (todas as 43 com Formas tipadas no compêndio `formas`) não exibem mais o aviso antigo de catálogo ausente.
+
 ## [1.0.1] - 2026-12-29
 
 ### Adicionado

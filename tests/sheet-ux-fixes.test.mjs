@@ -120,6 +120,42 @@ test('CSS dos diálogos garante largura mínima para o select de Visibilidade', 
     assert.match(css, /\.nas-dialog-row\s*\{[^}]*minmax\(190px,\s*1fr\)/s);
 });
 
+test('Correções do Mestre possui bônus fixos de atributos no schema e no template', async () => {
+    const slayerDataSrc = await fs.readFile(path.resolve('module/data/slayer.mjs'), 'utf8');
+    assert.match(slayerDataSrc, /attributeFixedBonus:\s*new f\.SchemaField/);
+    assert.match(slayerDataSrc, /attributes\[id\]\s*=\s*atLevel\[id\]\s*\+\s*fixed\s*\+\s*temp/);
+    const hbs = await fs.readFile(path.resolve('templates/actor/slayer-sheet.hbs'), 'utf8');
+    assert.match(hbs, /name="system\.attributeFixedBonus\.\{\{id\}\}"/);
+});
+
+test('Anotações do Diário J suportam pastas, subpastas e exportação em Markdown', async () => {
+    const { buildNoteTree, exportNoteMarkdown, exportAllNotesMarkdown } = await import(
+        '../module/core/journal-data.mjs'
+    );
+    const notes = [
+        { id: '1', title: 'Solta', text: 'texto raiz', folder: '' },
+        { id: '2', title: 'Pista A', text: 'detalhe A', folder: 'Campanha / Sessão 1' },
+    ];
+    const tree = buildNoteTree(notes, ['Campanha/Sessão 1/Sub']);
+    assert.equal(tree.rootNotes.length, 1);
+    assert.deepEqual(
+        tree.folders.map((f) => [f.path, f.depth, f.count]),
+        [
+            ['Campanha', 0, 1],
+            ['Campanha/Sessão 1', 1, 1],
+            ['Campanha/Sessão 1/Sub', 2, 0],
+        ]
+    );
+    const one = exportNoteMarkdown(notes[1]);
+    assert.equal(one.filename, 'pista-a.md');
+    assert.match(one.content, /# Pista A/);
+    assert.match(one.content, /> Pasta: Campanha\/Sessão 1/);
+    const all = exportAllNotesMarkdown(notes, ['Campanha/Sessão 1/Sub']);
+    assert.equal(all.filename, 'minhas-anotacoes.md');
+    assert.match(all.content, /## Sem pasta/);
+    assert.match(all.content, /## Campanha\/Sessão 1/);
+});
+
 test('SlayerSheet sincroniza Formas automaticamente no render e na troca de Respiração secundária', async () => {
     const slayerSrc = await fs.readFile(path.resolve('module/sheets/slayer-sheet.mjs'), 'utf8');
     assert.match(slayerSrc, /syncTypedForms\(this\.document\)/);

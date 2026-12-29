@@ -72,21 +72,7 @@
                 <div><dt>Deslocamento</dt><dd>{{d.movement}} m</dd></div>
               </dl>
             </section>
-                        </div>
-          <div class="nas-pcol">
-          <section class="nas-panel">
-            <h3 class="nas-panel-title"><i class="fa-solid fa-wind" aria-hidden="true"></i> Respiração</h3>
-            {{#if breathingName}}
-              <div class="nas-breath">
-                {{#if breathingIcon}}<img src="{{breathingIcon}}" alt="">{{/if}}
-                <div><strong>{{breathingName}}</strong><span class="nas-muted">Nível de Respiração {{d.breathingLevel}} · use na aba Combate.</span>{{#if breathingOutOfPatch}}<span class="nas-dual-alert"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> {{localize "NA.Dual.OutOfPatch"}}</span>{{/if}}</div>
-              </div>
-            {{else}}
-              <div class="nas-empty"><i class="fa-solid fa-wind" aria-hidden="true"></i><strong>Nenhuma Respiração definida</strong><p>A Respiração Primária é escolhida na criação.</p></div>
-            {{/if}}
-          </section>
-            {{> nas-dual-breathing}}
-              <section class="nas-panel">
+            <section class="nas-panel">
               <h3 class="nas-panel-title"><i class="fa-solid fa-id-card" aria-hidden="true"></i> Origem e Dom</h3>
               <dl class="nas-readouts">
                 <div><dt>Origem</dt><dd>{{#if originName}}{{originName}}{{#if system.creation.originMethod}} <small class="nas-muted">({{system.creation.originMethod}}{{#if (eq system.creation.originMethod "rolada")}} · {{originDie}}{{/if}})</small>{{/if}}{{else}}—{{/if}}</dd></div>
@@ -117,7 +103,21 @@
                 </ul>
               {{/if}}
             </section>
-            </div>
+          </div>
+          <div class="nas-pcol">
+            <section class="nas-panel">
+              <h3 class="nas-panel-title"><i class="fa-solid fa-wind" aria-hidden="true"></i> Respiração</h3>
+              {{#if breathingName}}
+                <div class="nas-breath">
+                  {{#if breathingIcon}}<img src="{{breathingIcon}}" alt="">{{/if}}
+                  <div><strong>{{breathingName}}</strong><span class="nas-muted">Nível de Respiração {{d.breathingLevel}} · use na aba Combate.</span>{{#if breathingOutOfPatch}}<span class="nas-dual-alert"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> {{localize "NA.Dual.OutOfPatch"}}</span>{{/if}}</div>
+                </div>
+              {{else}}
+                <div class="nas-empty"><i class="fa-solid fa-wind" aria-hidden="true"></i><strong>Nenhuma Respiração definida</strong><p>A Respiração Primária é escolhida na criação.</p></div>
+              {{/if}}
+            </section>
+            {{> nas-dual-breathing}}
+          </div>
         </div>
       </section>
 
@@ -207,10 +207,10 @@
               
             </span></h3>
           {{#if breathingTrackers.resources.length}}
-            <div class="nas-quick" style="margin-bottom:8px;">
+            <div class="nas-tracker-bar">
               {{#each breathingTrackers.resources}}
                 <span class="nas-pacto-badge" data-tooltip="{{hint}}">
-                  <strong>{{name}}:</strong> {{value}}{{#if max}}/{{max}}{{/if}}
+                  <strong>{{name}}:</strong> <span class="nas-tracker-val">{{value}}{{#if max}}/{{max}}{{/if}}</span>
                   <button type="button" class="nas-inline-btn" data-action="adjBreathingResource" data-key="{{key}}" data-breathing="{{breathing}}" data-delta="-1" {{#unless ../editable}}disabled{{/unless}}>−</button>
                   <button type="button" class="nas-inline-btn" data-action="adjBreathingResource" data-key="{{key}}" data-breathing="{{breathing}}" data-delta="1" {{#unless ../editable}}disabled{{/unless}}>+</button>
                 </span>
@@ -223,7 +223,7 @@
             </div>
           {{else}}
             {{#if breathingTrackers.states.length}}
-              <div class="nas-quick" style="margin-bottom:8px;">
+              <div class="nas-tracker-bar">
                 {{#each breathingTrackers.states}}
                   <button type="button" class="nas-pacto-badge {{#if active}}is-active{{/if}}" data-action="toggleBreathingState" data-key="{{key}}" data-tooltip="{{hint}}" {{#unless ../editable}}disabled{{/unless}}>
                     <i class="fa-solid fa-sparkles" aria-hidden="true"></i> {{name}} {{#if active}}(ATIVO){{/if}}
@@ -245,7 +245,7 @@
                         <tr class="nas-form-row">
                           <td><strong>{{name}}</strong> <small>{{nameJp}}</small></td>
                           <td colspan="4"><div class="nas-form-effect">{{{effect}}}</div></td>
-                          <td>{{#if itemId}}<button type="button" class="nas-inline-btn" data-action="deleteItem" data-item-id="{{itemId}}" data-tooltip="Descartar da ficha" {{#unless @root.editable}}disabled{{/unless}}><i class="fa-solid fa-trash" aria-hidden="true"></i></button>{{/if}}</td>
+                          <td><div class="nas-form-actions">{{#if itemId}}<button type="button" class="nas-inline-btn nas-form-del" data-action="deleteItem" data-item-id="{{itemId}}" data-tooltip="Descartar da ficha" {{#unless @root.editable}}disabled{{/unless}}><i class="fa-solid fa-trash" aria-hidden="true"></i></button>{{/if}}</div></td>
                         </tr>
                       {{else}}
                         <tr class="nas-form-row {{#unless unlocked}}is-locked{{/unless}}">
@@ -255,8 +255,10 @@
                           <td class="nas-num">{{cost}}</td>
                           <td>{{damage}}</td>
                           <td>
-                            {{#if unlocked}}{{#if usable}}{{#if itemId}}<button type="button" class="nas-use" data-action="useFormItem" data-item-id="{{itemId}}" {{#unless @root.editable}}disabled{{/unless}}>Usar</button>{{else}}<button type="button" class="nas-use" data-action="useForm" data-form="{{catalogId}}" data-breathing="{{breathing}}" {{#unless @root.editable}}disabled{{/unless}}>Usar</button>{{/if}}{{/if}}{{else}}<small class="nas-muted">{{reason}}</small>{{#if pergaminho.podeEstudar}} <button type="button" class="nas-inline-btn" data-action="estudarPergaminho" data-form="{{catalogId}}" data-name="{{name}}" {{#unless @root.editable}}disabled{{/unless}}>Estudar (INT/SAB)</button>{{/if}}{{#if pergaminho.podeDominar}} <button type="button" class="nas-inline-btn" data-action="dominarPergaminho" data-form="{{catalogId}}" data-name="{{name}}" {{#unless @root.editable}}disabled{{/unless}}>Dominar (FOR/DEX/VIT)</button>{{/if}}{{/if}}
-                            {{#if itemId}}<button type="button" class="nas-inline-btn" data-action="deleteItem" data-item-id="{{itemId}}" data-tooltip="Descartar da ficha" {{#unless @root.editable}}disabled{{/unless}}><i class="fa-solid fa-trash" aria-hidden="true"></i></button>{{/if}}
+                            <div class="nas-form-actions">
+                              {{#if unlocked}}{{#if usable}}{{#if itemId}}<button type="button" class="nas-use" data-action="useFormItem" data-item-id="{{itemId}}" {{#unless @root.editable}}disabled{{/unless}}>Usar</button>{{else}}<button type="button" class="nas-use" data-action="useForm" data-form="{{catalogId}}" data-breathing="{{breathing}}" {{#unless @root.editable}}disabled{{/unless}}>Usar</button>{{/if}}{{/if}}{{else}}<small class="nas-muted">{{reason}}</small>{{#if pergaminho.podeEstudar}} <button type="button" class="nas-inline-btn" data-action="estudarPergaminho" data-form="{{catalogId}}" data-name="{{name}}" {{#unless @root.editable}}disabled{{/unless}}>Estudar (INT/SAB)</button>{{/if}}{{#if pergaminho.podeDominar}} <button type="button" class="nas-inline-btn" data-action="dominarPergaminho" data-form="{{catalogId}}" data-name="{{name}}" {{#unless @root.editable}}disabled{{/unless}}>Dominar (FOR/DEX/VIT)</button>{{/if}}{{/if}}
+                              {{#if itemId}}<button type="button" class="nas-inline-btn nas-form-del" data-action="deleteItem" data-item-id="{{itemId}}" data-tooltip="Descartar da ficha" {{#unless @root.editable}}disabled{{/unless}}><i class="fa-solid fa-trash" aria-hidden="true"></i></button>{{/if}}
+                            </div>
                           </td>
                         </tr>
                         <tr class="nas-form-effect-row {{#unless unlocked}}is-locked{{/unless}}">
@@ -817,6 +819,9 @@
             {{#if gmEditable}}
               <div class="nas-bonus-grid nas-bonus-grid-7">
                 {{#each attributes}}<label>{{name}} <small>criação</small><input type="number" min="0" name="system.attributes.{{id}}" value="{{base}}"></label>{{/each}}
+              </div>
+              <div class="nas-bonus-grid nas-bonus-grid-7">
+                {{#each attributes}}<label>{{name}} <small>bônus fixo</small><input type="number" name="system.attributeFixedBonus.{{id}}" value="{{lookup ../system.attributeFixedBonus id}}"></label>{{/each}}
               </div>
               <div class="nas-fields">
                 <label>Origem<select name="system.originId"><option value="">—</option>{{#each origins}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{name}}</option>{{/each}}</select></label>

@@ -18,7 +18,7 @@ import { useOriginClassAbility } from '../apps/origin-class-use.mjs';
 import { ILLUMINATION_MASTERIES, stageAbilities } from '../core/abilities.mjs';
 import { originDie } from '../core/creation.mjs';
 import { BONUS_CHANNELS, CHANNEL_LABELS, METALS } from '../core/bonuses.mjs';
-import { catalogExecIdOf, formsFor, isOutOfPatch } from '../core/breathing.mjs';
+import { allowedInPatch, catalogExecIdOf, formsFor, isOutOfPatch } from '../core/breathing.mjs';
 import { effectHtml } from '../core/effect-text.mjs';
 import { COMBAT_TESTS, naturalResult } from '../core/checks.mjs';
 import { deathTestResult } from '../core/combat.mjs';
@@ -801,7 +801,11 @@ export class SlayerSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
                     detail: effectHtml(row.detail),
                 })),
             })),
-            formsMissing: breathing && !breathing.formsCatalogued && !breathing.custom,
+            formsMissing:
+                Boolean(breathing) &&
+                !breathing.formsCatalogued &&
+                !breathing.custom &&
+                !allowedInPatch(breathing.key),
             combatStats: [
                 {
                     label: 'Acerto',

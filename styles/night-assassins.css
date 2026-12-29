@@ -216,6 +216,31 @@
     display: grid;
     gap: 8px;
 }
+.nas-sheet .nas-tracker-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+.nas-sheet .nas-tracker-bar .nas-pacto-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    width: auto;
+    padding: 4px 10px;
+    font-size: 13px;
+}
+.nas-sheet .nas-tracker-bar .nas-tracker-val {
+    font-variant-numeric: tabular-nums;
+}
+.nas-sheet .nas-tracker-bar .nas-inline-btn {
+    min-width: 24px;
+    height: 24px;
+    padding: 0 6px;
+    justify-content: center;
+    line-height: 1;
+}
 .nas-sheet .nas-quick button {
     display: flex;
     align-items: center;
@@ -3739,22 +3764,45 @@
     width: 100%;
 }
 .nas-sheet .nas-forms-table th:nth-child(1) {
-    width: 30%;
+    width: 34%;
 }
 .nas-sheet .nas-forms-table th:nth-child(2) {
-    width: 12%;
+    width: 8%;
 }
 .nas-sheet .nas-forms-table th:nth-child(3) {
-    width: 14%;
+    width: 13%;
 }
 .nas-sheet .nas-forms-table th:nth-child(4) {
-    width: 10%;
+    width: 8%;
 }
 .nas-sheet .nas-forms-table th:nth-child(5) {
-    width: 16%;
+    width: 17%;
 }
 .nas-sheet .nas-forms-table th:nth-child(6) {
-    width: 18%;
+    width: 20%;
+}
+.nas-sheet .nas-forms-table .nas-form-row td {
+    vertical-align: middle;
+}
+.nas-sheet .nas-form-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 6px;
+    flex-wrap: nowrap;
+}
+.nas-sheet .nas-form-actions .nas-use {
+    flex: none;
+    white-space: nowrap;
+    padding: 4px 10px;
+}
+.nas-sheet .nas-form-actions .nas-form-del {
+    flex: none;
+    width: 28px;
+    min-width: 28px;
+    height: 28px;
+    padding: 0;
+    justify-content: center;
 }
 .nas-sheet .nas-forms-table .nas-form-effect-row td {
     padding-top: 0;

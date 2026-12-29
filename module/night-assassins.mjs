@@ -21,6 +21,7 @@ import { STATUSES } from './core/statuses.mjs';
 import { INITIATIVE_FORMULA } from './core/combat.mjs';
 import { weaponCreateSource, weaponProficient } from './core/weapons.mjs';
 import { backfillTypedForms, syncTypedForms } from './apps/forms-items-sync.mjs';
+import { syncWorldCompendia } from './apps/world-bootstrap.mjs';
 import { migrateAllOniKekkijutsu } from './apps/kekkijutsu-migration.mjs';
 /** World settings (GM-only): which creation steps players may choose instead of rolling. */
 const GM_PERMISSIONS = Object.freeze({
@@ -177,12 +178,15 @@ Hooks.on(
         }
     )
 );
-// Carregamento do mundo: só o GM ativo faz o backfill das Formas e migra Kekkijutsu antigos de Oni.
+// Carregamento do mundo: só o GM ativo sincroniza Macros/Armas dos compêndios, faz backfill de Formas e migra Kekkijutsu.
 Hooks.once(
     'ready',
     guard(
         async () => {
-            if (game.users.activeGM?.id === game.user.id) await backfillTypedForms();
+            if (game.users.activeGM?.id === game.user.id) {
+                await syncWorldCompendia();
+                await backfillTypedForms();
+            }
             await migrateAllOniKekkijutsu();
         },
         {

@@ -18,6 +18,8 @@ import {
     entryData,
     entryFormHtml,
     escapeHtml,
+    exportAllNotesMarkdown,
+    exportNoteMarkdown,
     formHtml,
     formRecord,
     isSafeUrl,
@@ -25,6 +27,8 @@ import {
     newRecord,
     normalizeList,
     normalizeNefilim,
+    normalizeNoteFolder,
+    normalizeNoteFolders,
     removeFromFaction,
     removeRecord,
     seedFactions,
@@ -172,8 +176,15 @@ let hud = null;
 export const getJournalHud = () => hud;
 /** Missões com pagamento em andamento, por id: a segunda chamada no mesmo cliente não paga de novo. */
 const settling = new Set();
+const NOTES_FOLDERS_FLAG = 'journalNoteFolders';
 const read = (key) => game.settings.get(SYSTEM_ID, `journal.${key}`);
 const readNotes = () => game.user.getFlag(SYSTEM_ID, NOTES_FLAG) ?? [];
+const readNoteFolders = () =>
+    normalizeNoteFolders(game.user.getFlag(SYSTEM_ID, NOTES_FOLDERS_FLAG) ?? []);
+const writeNoteFolders = async (folders, { render = true } = {}) => {
+    await game.user.setFlag(SYSTEM_ID, NOTES_FOLDERS_FLAG, normalizeNoteFolders(folders));
+    if (render) await refresh();
+};
 const refresh = () => (hud?.rendered ? hud.render() : undefined);
 /**
  * World data: GM only. The socket does not echo to the sender, so render locally too.
@@ -482,8 +493,9 @@ const noteRecord = (id, data) =>
 const NOTE_FIELDS = {
     noteTitle: 'title',
     noteText: 'text',
+    noteFolder: 'folder',
 };
-/** Lê o editor da anotação aberta: { id, title, text }, ou null se a aba não está nas anotações. */
+/** Lê o editor da anotação aberta: { id, title, text, folder }, ou null se a aba não está nas anotações. */
 function readNoteEditor(root) {
     const editor = root?.querySelector?.('[data-note-id]');
     if (!editor) return null;
@@ -491,6 +503,7 @@ function readNoteEditor(root) {
         id: editor.dataset.noteId,
         title: editor.querySelector('[name="noteTitle"]')?.value ?? '',
         text: editor.querySelector('[name="noteText"]')?.value ?? '',
+        folder: normalizeNoteFolder(editor.querySelector('[name="noteFolder"]')?.value ?? ''),
     };
 }
 /**
@@ -502,7 +515,12 @@ async function saveNoteDraft(app, { render = false } = {}) {
     if (!draft) return false;
     const record = normalizeList('notes', readNotes()).find((note) => note.id === draft.id);
     let saved = false;
-    if (record && (record.title !== draft.title || record.text !== draft.text)) {
+    if (
+        record &&
+        (record.title !== draft.title ||
+            record.text !== draft.text ||
+            normalizeNoteFolder(record.folder) !== normalizeNoteFolder(draft.folder))
+    ) {
         await changeNotes((list) => upsertRecord(list, noteRecord(draft.id, draft)), {
             render,
         });
@@ -1379,16 +1397,92 @@ const ACTIONS = {
         await write('factions', latest.factions);
         if (latest.moved) await write('bestiary', latest.bestiary);
     },
-    /** Nova anotação: nasce vazia, abre no editor da página e o cursor vai para o título. Sem diálogo. */
-    async noteCreate() {
+    /** Nova anotação: nasce vazia (na pasta clicada ou na raiz), abre no editor da página e foca o título. */
+    async noteCreate(event, target) {
         await saveNoteDraft(this);
+        const folder = normalizeNoteFolder(target?.dataset?.folder ?? '');
         const note = noteRecord(foundry.utils.randomID(), {
             title: '',
             text: '',
+            folder,
         });
         this.selected.notes = note.id;
         this.focusNote = 'noteTitle';
         await changeNotes((list) => upsertRecord(list, note));
+    },
+    /** Nova pasta ou subpasta nas anotações pessoais. */
+    async noteFolderCreate(event, target) {
+        await saveNoteDraft(this);
+        const parent = normalizeNoteFolder(target?.dataset?.parent ?? '');
+        const title = parent ? `Nova subpasta em ${parent}` : 'Nova pasta de anotações';
+        const name = await openDialog(this, () =>
+            DialogV2.wait(
+                nasDialog({
+                    window: { title },
+                    content: `<div class="nas-dialog"><label class="nas-dialog-field">Nome da pasta${parent ? ` (dentro de ${escapeHtml(parent)})` : ''}
+                      <input type="text" name="folderName" placeholder="Ex.: Sessão 1 ou Pistas/Daejeon" maxlength="80" autofocus>
+                    </label></div>`,
+                    buttons: [
+                        {
+                            action: 'create',
+                            label: 'Criar pasta',
+                            default: true,
+                            callback: (ev, btn) => btn.form.elements.folderName.value,
+                        },
+                        { action: 'cancel', label: 'Cancelar', callback: () => false },
+                    ],
+                    rejectClose: false,
+                })
+            )
+        );
+        if (!name || typeof name !== 'string') return;
+        const clean = normalizeNoteFolder(parent ? `${parent}/${name}` : name);
+        if (!clean) return;
+        await writeNoteFolders([...readNoteFolders(), clean]);
+    },
+    /** Apaga uma pasta (e subpastas), movendo as anotações dela para a pasta pai ou raiz. */
+    async noteFolderDelete(event, target) {
+        await saveNoteDraft(this);
+        const path = normalizeNoteFolder(target?.dataset?.folder ?? '');
+        if (!path) return;
+        const ok = await confirmDelete(this, `pasta "${path}" (as anotações serão mantidas)`);
+        if (!ok) return;
+        const parent = path.split('/').slice(0, -1).join('/');
+        const prefix = `${path}/`;
+        await changeNotes(
+            (list) =>
+                list.map((note) => {
+                    const f = normalizeNoteFolder(note.folder);
+                    if (f === path || f.startsWith(prefix)) {
+                        return { ...note, folder: parent };
+                    }
+                    return note;
+                }),
+            { render: false }
+        );
+        const remaining = readNoteFolders().filter((f) => f !== path && !f.startsWith(prefix));
+        await writeNoteFolders(remaining);
+    },
+    /** Exporta a anotação aberta como arquivo Markdown (.md). */
+    async noteExport(event, target) {
+        const editor = readNoteEditor(this.element);
+        if (editor) this.noteDraft = editor;
+        await saveNoteDraft(this);
+        const id = target?.dataset?.id ?? this.contextFor().notes.selected?.id;
+        const note = normalizeList('notes', readNotes()).find((n) => n.id === id);
+        if (!note) return ui.notifications.warn('Nenhuma anotação selecionada para exportar.');
+        const { filename, content } = exportNoteMarkdown(note);
+        foundry.utils.saveDataToFile(content, 'text/markdown', filename);
+    },
+    /** Exporta todas as anotações pessoais agrupadas por pasta/subpasta em Markdown (.md). */
+    async noteExportAll() {
+        const editor = readNoteEditor(this.element);
+        if (editor) this.noteDraft = editor;
+        await saveNoteDraft(this);
+        const notes = normalizeList('notes', readNotes());
+        if (!notes.length) return ui.notifications.warn('Nenhuma anotação para exportar.');
+        const { filename, content } = exportAllNotesMarkdown(notes, readNoteFolders());
+        foundry.utils.saveDataToFile(content, 'text/markdown', filename);
     },
     /** Salvar explícito (o texto também salva ao sair do campo e ao fechar o diário). */
     async noteSave() {
@@ -1692,13 +1786,15 @@ export class JournalHud extends HandlebarsApplicationMixin(ApplicationV2) {
         }
         return this.#onNoteChange(event);
     }
-    /** Sair do campo grava sem redesenhar; o título da linha na lista é trocado direto. */
+    /** Sair do campo grava sem redesenhar; trocar a pasta redesenha para mover na árvore. */
     async #onNoteChange(event) {
         if (!NOTE_FIELDS[event.target?.name]) return;
         const editor = readNoteEditor(this.element);
         if (!editor) return;
         this.noteDraft = editor;
-        await saveNoteDraft(this);
+        const movedFolder = event.target?.name === 'noteFolder';
+        await saveNoteDraft(this, { render: movedFolder });
+        if (movedFolder) return;
         const rows =
             this.element?.querySelectorAll?.('[data-action="select"][data-kind="notes"]') ?? [];
         const row = [...rows]
@@ -1968,6 +2064,7 @@ export class JournalHud extends HandlebarsApplicationMixin(ApplicationV2) {
     contextFor() {
         const data = Object.fromEntries(Object.keys(SETTINGS).map((key) => [key, read(key)]));
         data.notes = withNoteDraft(readNotes(), this.noteDraft);
+        data.noteFolders = readNoteFolders();
         const context = buildContext(data, this, {
             isGM: game.user.isGM,
             userName: game.user.name,

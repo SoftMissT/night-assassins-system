@@ -2,12 +2,12 @@
 // Só fontes públicas: os capítulos do Livro Base já filtrados (tools/lib/visibilidade.mjs), Metais e Cores (versão do
 // jogador), Recursos e Pergaminhos das Respirações e Armas de Treino. O que é só do Mestre não entra aqui: fica no pack
 // livro-mestre, que o servidor não entrega ao jogador.
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { BREATHING_RESOURCE_DEFS } from '../module/core/breathing-resources.mjs';
-import { compendioId } from './lib/compendio.mjs';
-import { buildLivroBase } from './lib/livros.mjs';
+import { compareNames, compendioId } from './lib/compendio.mjs';
+import { RESPIRACOES_FOLDER, TITULO_DO_CATALOGO, buildLivroBase } from './lib/livros.mjs';
 import { markdownToHtml } from './lib/markdown-html.mjs';
 import { exigirFonteDoJogador, filtrarRegras } from './lib/visibilidade.mjs';
 
@@ -87,6 +87,27 @@ export function pergaminhosMarkdown(root = ROOT) {
     ].join('\n');
 }
 
+/** Páginas das 43 Respirações (plans/docs-sistema/03 - Respirações/*.md), filtradas para o jogador. */
+function respiracoesPaginas(root = ROOT) {
+    const dir = path.join(root, 'plans/docs-sistema', RESPIRACOES_FOLDER);
+    const files = readdirSync(dir, { withFileTypes: true })
+        .filter((e) => e.isFile() && e.name.endsWith('.md'))
+        .map((e) => e.name)
+        .sort(compareNames);
+    return files.map((file) => {
+        const baseName = file.slice(0, -3);
+        const titulo = TITULO_DO_CATALOGO[baseName] ?? baseName;
+        const rel = `${RESPIRACOES_FOLDER}/${file}`;
+        const md = readFileSync(path.join(dir, file), 'utf8');
+        const filtrado = filtrarRegras(md, rel);
+        return {
+            id: idDo('respiracao', baseName),
+            titulo,
+            html: markdownToHtml(filtrado),
+        };
+    });
+}
+
 /** Catálogo do Livro do Sistema do jogador: { id, capitulos: [{ id, titulo, paginas: [{ id, titulo, html }] }] }. */
 export function buildLivroSistema({ root = ROOT } = {}) {
     const base = buildLivroBase({ root: path.join(root, 'plans/docs-sistema') }).map((entry) => ({
@@ -117,6 +138,7 @@ export function buildLivroSistema({ root = ROOT } = {}) {
                 titulo: 'Regra de Pergaminhos',
                 html: markdownToHtml(pergaminhosMarkdown(root)),
             },
+            ...respiracoesPaginas(root),
         ],
     };
     const nichirin = {

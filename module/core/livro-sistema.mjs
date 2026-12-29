@@ -253,6 +253,7 @@ export function livroSistemaView({
     }
 
     const visiveis = itens;
+    const numeroDaPagina = new Map(visiveis.map((item, idx) => [item.key, idx + 1]));
     const escolhida =
         visiveis.find((i) => i.key === selecionada) ??
         visiveis.find((i) => i.key === ultimaLida) ??
@@ -268,7 +269,11 @@ export function livroSistemaView({
             numero,
             ativo,
             aberto: abertos === null ? ativo : abertos.includes(cap.key),
-            paginas: cap.paginas.map((p) => ({ ...p, ativa: escolhida?.key === p.key })),
+            paginas: cap.paginas.map((p) => ({
+                ...p,
+                numero: numeroDaPagina.get(p.key) ?? 0,
+                ativa: escolhida?.key === p.key,
+            })),
         };
     });
     return {
@@ -280,6 +285,7 @@ export function livroSistemaView({
             ? {
                   key: escolhida.key,
                   id: escolhida.id,
+                  numero: numeroDaPagina.get(escolhida.key) ?? 0,
                   titulo: escolhida.titulo,
                   capitulo: capitulos.find((c) => c.key === escolhida.capituloKey)?.titulo ?? '',
                   grupo: escolhida.grupo,

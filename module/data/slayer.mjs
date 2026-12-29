@@ -294,6 +294,7 @@ export class SlayerData extends foundry.abstract.TypeDataModel {
 				}),
 			]))),
 			attributeBonus: new f.SchemaField(Object.fromEntries(ATTRIBUTE_IDS.map((id) => [id, int(0)]))), // temporary
+			attributeFixedBonus: new f.SchemaField(Object.fromEntries(ATTRIBUTE_IDS.map((id) => [id, int(0)]))), // Bônus fixo (Mestre)
 			bonuses: new f.SchemaField(Object.fromEntries(BONUS_CHANNELS.map((c) => [c, int(0)]))), // "Bônus fixos"
 			// Resistance/Vulnerability by damage type (Tipos de Dano): keys of DAMAGE_TYPES, GM-edited on the Estados tab.
 			resistances: new f.ArrayField(new f.StringField({
@@ -779,8 +780,9 @@ export class SlayerData extends foundry.abstract.TypeDataModel {
 		const attributeSources = {};
 		for (const id of ATTRIBUTE_IDS) {
 			const gains = atLevel[id] - permanent[id];
+			const fixed = this.attributeFixedBonus?.[id] ?? 0;
 			const temp = this.attributeBonus[id];
-			attributes[id] = atLevel[id] + temp;
+			attributes[id] = atLevel[id] + fixed + temp;
 			attributeSources[id] = [{
 					label: 'Criação',
 					value: this.attributes[id],
@@ -792,6 +794,10 @@ export class SlayerData extends foundry.abstract.TypeDataModel {
 				gift[id] ? {
 					label: 'Dom do Sangue',
 					value: gift[id],
+				} : null,
+				fixed ? {
+					label: 'Bônus fixo',
+					value: fixed,
 				} : null,
 				temp ? {
 					label: 'Temporário',

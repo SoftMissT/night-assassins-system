@@ -1564,6 +1564,7 @@ test('anotação: jogador digita na página, o refresh do socket não apaga e sa
         id: 'n1',
         title: 'Pista',
         text: 'antes e depois',
+        folder: '',
     });
     // GM grava algo no mundo: o socket redesenha, e o contexto mostra o rascunho, não o gravado
     const [, socket] = registered.listeners[0];

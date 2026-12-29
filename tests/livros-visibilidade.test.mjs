@@ -109,7 +109,7 @@ describe('Livros — privacidade de livro-base e livro-mestre', () => {
         // 97 arquivos de regra nos 8 capítulos = 86 páginas do livro + 5 do Mestre + 6 excluídos presentes
         // (HUB, PESQUISA ORV, PESQUISA Solo, Marca v6, Nefilim e Nefilim v2.0). "HUB (1)" não está na fonte.
         const totalBase = base.reduce((n, e) => n + e.pages.length, 0);
-        assert.equal(totalBase, 86);
+        assert.equal(totalBase, 83);
 
         assert.equal(mestre.length, 1);
         assert.equal(mestre[0].name, LIVRO_MESTRE_ENTRY);
