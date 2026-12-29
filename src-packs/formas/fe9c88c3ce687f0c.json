@@ -1,0 +1,174 @@
+{
+  "_id": "fe9c88c3ce687f0c",
+  "_key": "!items!fe9c88c3ce687f0c",
+  "name": "Passiva Especial - Troféus de Caça",
+  "type": "breathing-passive",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_tigre.webp",
+  "system": {
+    "breathing": "tigre",
+    "order": 1,
+    "name": "Passiva Especial - Troféus de Caça",
+    "nameJp": "",
+    "sheet": "Respiração do Tigre.md:Respiração do Tigre.md:L28-L49",
+    "kind": "passiva",
+    "note": "",
+    "effects": [],
+    "uncertain": [],
+    "unresolved": [
+      "L36: +1 em Iniciativa (5 Troféus): Iniciativa não é stat de buff no contrato.",
+      "L44: ampliação de margem de crítico em 1 (30 Troféus), sem acumular: a margem fica como nota (critMin é por Forma).",
+      "L46: Vantagem em Intimidação contra Onis (50 Troféus): teste de Intimidação sem campo.",
+      "L49: os benefícios permanecem mesmo sem o adorno físico: regra sem campo."
+    ],
+    "source": "Respiração do Tigre.md:L32;L34;L36;L38;L40;L42;L44;L46;L49",
+    "resources": [
+      {
+        "name": "Troféus de Caça",
+        "unit": "Troféu",
+        "cap": null,
+        "gains": [
+          {
+            "when": "uso",
+            "amount": 1,
+            "faixa": null,
+            "per": null,
+            "damageTypes": [],
+            "condition": "participação decisiva na derrota de um Oni de nível superior ao seu; um por combate (L32)",
+            "bonusIfSwitch": 0
+          }
+        ],
+        "losses": [],
+        "spends": [],
+        "tiers": [
+          {
+            "at": 5,
+            "buff": [],
+            "damage": [],
+            "apply": [],
+            "note": "+1 em Iniciativa (L36)"
+          },
+          {
+            "at": 10,
+            "buff": [
+              {
+                "target": "self",
+                "stat": "deslocamento",
+                "value": 1.5,
+                "dice": "",
+                "attr": "",
+                "attrNeg": false,
+                "attrOpt": [],
+                "attrHalf": false,
+                "duration": "combate",
+                "turns": null,
+                "turnsAttr": "",
+                "stacking": "soma",
+                "condition": "+1,5 m de Deslocamento (L38)",
+                "minBreathingLevel": null,
+                "when": ""
+              }
+            ],
+            "damage": [],
+            "apply": [],
+            "note": ""
+          },
+          {
+            "at": 15,
+            "buff": [
+              {
+                "target": "self",
+                "stat": "dano-arma",
+                "value": 1,
+                "dice": "",
+                "attr": "",
+                "attrNeg": false,
+                "attrOpt": [],
+                "attrHalf": false,
+                "duration": "turno",
+                "turns": null,
+                "turnsAttr": "",
+                "stacking": "soma",
+                "condition": "+1 de dano no primeiro ataque bem-sucedido de cada turno (L40)",
+                "minBreathingLevel": null,
+                "when": ""
+              }
+            ],
+            "damage": [],
+            "apply": [],
+            "note": ""
+          },
+          {
+            "at": 20,
+            "buff": [
+              {
+                "target": "self",
+                "stat": "esquiva",
+                "value": 1,
+                "dice": "",
+                "attr": "",
+                "attrNeg": false,
+                "attrOpt": [],
+                "attrHalf": false,
+                "duration": "combate",
+                "turns": null,
+                "turnsAttr": "",
+                "stacking": "soma",
+                "condition": "+1 em Esquiva (L42)",
+                "minBreathingLevel": null,
+                "when": ""
+              },
+              {
+                "target": "self",
+                "stat": "bloqueio",
+                "value": 1,
+                "dice": "",
+                "attr": "",
+                "attrNeg": false,
+                "attrOpt": [],
+                "attrHalf": false,
+                "duration": "combate",
+                "turns": null,
+                "turnsAttr": "",
+                "stacking": "soma",
+                "condition": "+1 em Bloqueio (L42)",
+                "minBreathingLevel": null,
+                "when": ""
+              }
+            ],
+            "damage": [],
+            "apply": [],
+            "note": ""
+          },
+          {
+            "at": 30,
+            "buff": [],
+            "damage": [],
+            "apply": [],
+            "note": "Amplia a margem de crítico em 1, sem acumular com outras ampliações da mesma categoria (L44)"
+          },
+          {
+            "at": 50,
+            "buff": [],
+            "damage": [],
+            "apply": [],
+            "note": "Vantagem em Intimidação contra Onis e +2 em testes de resistência contra Amedrontado (L46)"
+          }
+        ],
+        "recover": null,
+        "clearsAt": ""
+      }
+    ],
+    "states": [],
+    "limits": {
+      "perTurn": null,
+      "perCombat": 1,
+      "perRound": null,
+      "cooldown": null
+    }
+  },
+  "folder": "e9c8155b1cd75688",
+  "sort": 100,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

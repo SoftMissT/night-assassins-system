@@ -3,7 +3,7 @@
   "_key": "!items!532407966ca1b879",
   "name": "2º Estilo - Localizar e Reportar",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_corvo.webp",
   "system": {
     "breathing": "corvo",
     "catalogId": "corvo_05",
@@ -11,9 +11,9 @@
     "groupKey": "",
     "variantLabel": "",
     "order": 2,
-    "name": "Localizar e Reportar",
-    "nameJp": "",
-    "sheet": "Respiração do Corvo.md:135",
+    "name": "2º Estilo - Localizar e Reportar",
+    "nameJp": "Ni no Kata - Mitsukete Hōkoku Suru",
+    "sheet": "Respiração do Corvo.md:L135-L169",
     "maneuver": {
       "label": "Ataque",
       "mode": "one",
@@ -23,7 +23,8 @@
     },
     "requiredBreathingLevel": 1,
     "levelsShared": false,
-    "note": "Ni no Kata - Mitsukete Hōkoku Suru Tipo de Manobra: Ataque O praticante ordena ao Kasugai que observe o campo de batalha, identifique movimentações suspeitas e transmita informações úteis à equipe.",
+    "niveisSaoQuantidade": false,
+    "note": "",
     "levels": [
       {
         "level": 1,
@@ -31,12 +32,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Corvo.md",
+        "mechanic": "utilidade",
         "cost": {
           "pdr": 2,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -57,7 +58,25 @@
         "damage": [],
         "test": null,
         "apply": [],
-        "buff": [],
+        "buff": [
+          {
+            "target": "aliado",
+            "stat": "defesa",
+            "value": 1,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": 1,
+            "turnsAttr": "",
+            "stacking": "nao-acumula",
+            "condition": "primeira Defesa contra ataque de inimigo Furtivo; até 1 aliado(s) a até 9 m (L157)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
         "resource": [],
         "limits": {
           "perTurn": null,
@@ -71,8 +90,10 @@
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 1 - Escolha 1 aliado a até 9m. Ele recebe +1 na primeira Defesa contra um ataque de inimigo Furtivo até o início de seu próximo turno. 2 PDR."
+          "L157: até 1 aliado(s) escolhidos: a quantidade de alvos não tem campo."
         ],
+        "maneuver": null,
+        "source": "Respiração do Corvo.md:L157; Respiração do Corvo.md:L139; Respiração do Corvo.md:L169",
         "note": "Nível 1 - Escolha 1 aliado a até 9m. Ele recebe +1 na primeira Defesa contra um ataque de inimigo Furtivo até o início de seu próximo turno. 2 PDR."
       },
       {
@@ -81,12 +102,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Corvo.md",
+        "mechanic": "utilidade",
         "cost": {
           "pdr": 2,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -107,7 +128,25 @@
         "damage": [],
         "test": null,
         "apply": [],
-        "buff": [],
+        "buff": [
+          {
+            "target": "aliado",
+            "stat": "defesa",
+            "value": 1,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": 1,
+            "turnsAttr": "",
+            "stacking": "nao-acumula",
+            "condition": "primeira Defesa contra ataque de inimigo Furtivo; até 2 aliado(s) a até 9 m (L159)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
         "resource": [],
         "limits": {
           "perTurn": null,
@@ -121,8 +160,10 @@
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 2 - O benefício poderá ser concedido a até 2 aliados. 2 PDR."
+          "L159: até 2 aliado(s) escolhidos: a quantidade de alvos não tem campo."
         ],
+        "maneuver": null,
+        "source": "Respiração do Corvo.md:L159; Respiração do Corvo.md:L139; Respiração do Corvo.md:L169",
         "note": "Nível 2 - O benefício poderá ser concedido a até 2 aliados. 2 PDR."
       },
       {
@@ -131,12 +172,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Corvo.md",
+        "mechanic": "utilidade",
         "cost": {
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -157,7 +198,25 @@
         "damage": [],
         "test": null,
         "apply": [],
-        "buff": [],
+        "buff": [
+          {
+            "target": "aliado",
+            "stat": "defesa",
+            "value": 2,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": 1,
+            "turnsAttr": "",
+            "stacking": "nao-acumula",
+            "condition": "primeira Defesa contra ataque de inimigo Furtivo; até 3 aliado(s) a até 9 m (L161)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
         "resource": [],
         "limits": {
           "perTurn": null,
@@ -171,8 +230,10 @@
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 3 - O benefício poderá ser concedido a até 3 aliados e o bônus aumenta para +2. 3 PDR."
+          "L161: até 3 aliado(s) escolhidos: a quantidade de alvos não tem campo."
         ],
+        "maneuver": null,
+        "source": "Respiração do Corvo.md:L161; Respiração do Corvo.md:L139; Respiração do Corvo.md:L169",
         "note": "Nível 3 - O benefício poderá ser concedido a até 3 aliados e o bônus aumenta para +2. 3 PDR."
       },
       {
@@ -181,12 +242,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Corvo.md",
+        "mechanic": "utilidade",
         "cost": {
           "pdr": 4,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -207,7 +268,25 @@
         "damage": [],
         "test": null,
         "apply": [],
-        "buff": [],
+        "buff": [
+          {
+            "target": "aliado",
+            "stat": "defesa",
+            "value": 2,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": 1,
+            "turnsAttr": "",
+            "stacking": "nao-acumula",
+            "condition": "primeira Defesa contra ataque de inimigo Furtivo; até 4 aliado(s) a até 9 m (L163)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
         "resource": [],
         "limits": {
           "perTurn": null,
@@ -221,24 +300,20 @@
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 4 - O benefício poderá ser concedido a até 4 aliados, mantendo o bônus de +2. 4 PDR."
+          "L163: até 4 aliado(s) escolhidos: a quantidade de alvos não tem campo."
         ],
+        "maneuver": null,
+        "source": "Respiração do Corvo.md:L163; Respiração do Corvo.md:L139; Respiração do Corvo.md:L169",
         "note": "Nível 4 - O benefício poderá ser concedido a até 4 aliados, mantendo o bônus de +2. 4 PDR."
       }
     ],
     "variants": [],
-    "effects": [
-      {
-        "name": "Fora de Combate",
-        "note": "O corvo poderá investigar uma região de até 500m de raio, desde que seja possível sobrevoá-la. Realize um teste de 1d20 + SAB contra uma CD definida pelo Mestre, sendo 10 para uma investigação simples. Em caso de sucesso, o corvo retorna com informações que tenha conseguido observar, como movimentações, possíveis emboscadas e caminhos acessíveis. Um Acerto Crítico poderá revelar uma pista especialmente importante, caso exista alguma informação disponível na região. O corvo não consegue identificar automaticamente criaturas escondidas por meios que impeçam sua observação."
-      },
-      {
-        "name": "Dentro de Combate",
-        "note": "Coordenação de Iniciativa: A partir do Nível 3, uma vez por combate, o praticante poderá trocar as posições de 2 aliados voluntários na ordem de Iniciativa da próxima rodada. Essa troca não concede turnos ou ações adicionais e não permite que um personagem atue novamente na rodada atual. Limite: Os bônus desta Forma não se acumulam com os da passiva Vigília. Aplica-se apenas o maior."
-      }
-    ],
+    "effects": [],
     "uncertain": [],
-    "unresolved": [],
+    "unresolved": [
+      "L145-L147: fora de combate, sobrevoo de 500 m de raio com teste de 1d20 + SAB contra CD do Mestre (10 para investigação simples): ação fora de combate sem campo.",
+      "L165: Coordenação de Iniciativa (a partir do Nível 3, uma vez por combate, troca 2 aliados voluntários na Iniciativa): sem campo."
+    ],
     "source": "Respiração do Corvo.md"
   },
   "folder": "1608c7ad3238366b",

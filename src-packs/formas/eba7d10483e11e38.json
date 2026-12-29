@@ -3,48 +3,57 @@
   "_key": "!items!eba7d10483e11e38",
   "name": "13ª Forma - A Valsa Completa",
   "type": "form-combo",
-  "img": "icons/svg/book.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_sol.webp",
   "system": {
     "breathing": "sol",
     "order": 1,
     "name": "13ª Forma - A Valsa Completa",
-    "sheet": "Respiração do Sol.md:337",
+    "sheet": "Respiração do Sol.md:L329-L385",
     "steps": [
       {
         "form": "sol.1",
-        "role": "1º turno: 1ª a 4ª Forma, CD 12, 4d8 + FDV Cortante",
+        "role": "1º turno: 1ª a 4ª (CD 12; 4d8 + FDV Cortante, L348)",
         "note": ""
       },
       {
-        "form": "sol.5",
-        "role": "2º turno: 5ª a 8ª Forma, CD 14, 5d8 + FDV Cortante",
+        "form": "sol.5.1",
+        "role": "2º turno: 5ª a 8ª (CD 14; 5d8 + FDV Cortante, L349); a 5ª não tem nível próprio, o passo usa a 1ª variação (decisão do operador)",
         "note": ""
       },
       {
         "form": "sol.9",
-        "role": "3º turno: 9ª a 12ª Forma, CD 16, 6d8 + FDV Cortante",
+        "role": "3º turno: 9ª a 12ª (CD 16; 6d8 + FDV Cortante, L350)",
         "note": ""
       }
     ],
+    "levels": [],
     "fixedCost": 12,
     "costUnit": "PDR",
     "limit": "Uma utilização por combate.",
-    "requires": "Nível 4 de Respiração, FDV 6 ou superior e 6 Raios de Luz.",
-    "finisher": "",
-    "note": "Execução · Conclusão: Aurora do Sol Primordial · Restrições · Jū San no Kata - Hinokami Kagura Tipo de Manobra: Sequência de três Ações Completas Requisitos: Nível 4 de Respiração, FDV 6 ou superior e 6 Raios de Luz. Custo Fixo: 12 PDR e todos os Raios acumulados. Limite: Uma utilização por combate. O praticante conecta as doze Formas da Respiração do Sol numa dança contínua, atingindo o inimigo por diferentes ângulos enquanto mantém o ritmo respiratório. Durante três turnos consecutivos, o praticante utiliza suas Ações de Ataque e Movimento para executar a dança. No início de cada turno, realiza um teste de FDV para manter a sequência. Etapa · Formas encadeadas · Teste FDV · Dano 1º turno · 1ª a 4ª · CD 12 · 4d8 + FDV Cortante 2º turno · 5ª a 8ª · CD 14 · 5d8 + FDV Cortante 3º turno · 9ª a 12ª · CD 16 · 6d8 + FDV Cortante Cada etapa possui uma única rolagem de Acerto contra o alvo principal, que deve permanecer ao alcance da sequência. Sucesso no FDV: A dança continua normalmente. Falha no FDV: Pode receber 1 nível de Exaustão para continuar a execução. Se não aceitar, a dança termina imediatamente. Limite de Exaustão: No máximo 2 níveis podem ser aceitos dessa maneira. Uma terceira falha encerra a dança. Uma falha no Acerto faz perder apenas o dano daquela etapa, não interrompendo automaticamente a execução. Se chegar ao final do terceiro turno e tiver acertado pelo menos duas das três etapas, poderá executar um último golpe. Dano: 6d10 + FDV Cortante. O golpe final exige nova rolagem de Acerto. Se acertar um Oni, a regeneração do dano causado por esse golpe fica impedida por 2 turnos. O dano não se converte automaticamente em Dano de Ferida. As doze Formas são reproduzidas como movimentos de uma única sequência. Seus efeitos individuais não são ativados separadamente. Não é necessário pagar novamente o PDR das Formas encadeadas. O praticante não pode executar outras Formas durante esses três turnos. Pode defender-se normalmente, mas ficar inconsciente interrompe a dança. Raios de Luz não são acumulados durante a 13ª Forma. Ao concluir ou interromper a dança, recebe 1 nível de Exaustão adicional.",
-    "uncertain": [],
-    "levels": [],
     "limits": {
       "perTurn": null,
       "perCombat": null,
       "perRound": null,
       "cooldown": null
     },
-    "unresolved": [],
+    "requires": "Nível 4 de Respiração, FDV 6 ou superior e 6 Raios de Luz (L334)",
+    "finisher": "Conclusão: 6d10 + FDV Cortante após o 3º turno, com nova rolagem de Acerto (L366); acerto em Oni impede regeneração por 2 turnos (L370)",
+    "note": "",
+    "uncertain": [],
+    "unresolved": [
+      "L334: requisito FDV 6 ou superior: o contrato não tem requisito de atributo mínimo (só DEX).",
+      "L344: teste de FDV no início de cada turno para manter a sequência (CD 12, 14 e 16 em L348-L350): sem executor.",
+      "L348: 1º turno, Formas 1 a 4, CD 12, dano 4d8 + FDV Cortante; L349: 2º turno, Formas 5 a 8, CD 14, dano 5d8 + FDV Cortante; L350: 3º turno, Formas 9 a 12, CD 16, dano 6d8 + FDV Cortante.",
+      "L352 e L358: falha no FDV permite aceitar 1 nível de Exaustão para continuar, no máximo 2 vezes; a terceira falha encerra a dança: sem executor.",
+      "L360: falha no Acerto de uma etapa perde só o dano daquela etapa: sem executor.",
+      "L364 a L366: ao fim do 3º turno, com ao menos 2 de 3 etapas acertadas, golpe final de 6d10 + FDV Cortante; a regeneração do dano causado fica impedida por 2 turnos (L370): sem executor.",
+      "L374 a L384: as doze Formas se encadeiam sem ativação separada; não pagam PDR de novo; impedem outras Formas nos três turnos; Raios não acumulam; ao concluir ou interromper, +1 nível de Exaustão: sem executor.",
+      "L335: custo fixo de 12 PDR e todos os Raios acumulados (consumo dos Raios: pendência de execução)."
+    ],
     "source": "Respiração do Sol.md"
   },
   "folder": "5d1bd541662c52de",
-  "sort": 140,
+  "sort": 160,
   "flags": {},
   "effects": [],
   "_stats": {}

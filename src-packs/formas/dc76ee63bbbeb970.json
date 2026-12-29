@@ -3,7 +3,7 @@
   "_key": "!items!dc76ee63bbbeb970",
   "name": "4ª Hora - Aquilo que nos Difere!",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_tempo.webp",
   "system": {
     "breathing": "tempo",
     "catalogId": "tempo_04",
@@ -11,9 +11,9 @@
     "groupKey": "",
     "variantLabel": "",
     "order": 4,
-    "name": "Aquilo que nos Difere!",
-    "nameJp": "",
-    "sheet": "Respiração do Tempo.md:89",
+    "name": "4ª Hora - Aquilo que nos Difere!",
+    "nameJp": "Shi no Jikan - Watashitachi no Chigai wa Nanidesu ka!",
+    "sheet": "Respiração do Tempo.md:L89-L113",
     "maneuver": {
       "label": "Única",
       "mode": "one",
@@ -23,7 +23,8 @@
     },
     "requiredBreathingLevel": 1,
     "levelsShared": false,
-    "note": "Shi no Jikan - Watashitachi no Chigai wa Nanidesu ka! Tipo de Manobra: Única Custo: 2 PDR. Limite: Uma vez por combate. O praticante controla sua respiração para estabilizar o próprio fluxo de energia. Recupera 1 PDR ao ativar. Se utilizou uma Respiração de Recuperação com sucesso neste turno ou no anterior, recebe também: A recuperação respeita os valores máximos de PDV e PDR. A ativação sem uma Respiração de Recuperação é permitida, mas concede somente o primeiro PDR. Dessa maneira, a técnica continua utilizável para preparar a Sentença de Cronos.",
+    "niveisSaoQuantidade": false,
+    "note": "",
     "levels": [
       {
         "level": 1,
@@ -31,12 +32,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Tempo.md",
+        "mechanic": "recurso",
         "cost": {
           "pdr": 2,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -58,10 +59,59 @@
         "test": null,
         "apply": [],
         "buff": [],
-        "resource": [],
+        "resource": [
+          {
+            "name": "PDR",
+            "target": "self",
+            "gain": 1,
+            "spend": 0,
+            "cap": null,
+            "when": "uso",
+            "per": null,
+            "condition": "base ao ativar (L98)",
+            "mode": "",
+            "dice": "",
+            "attrs": [],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          },
+          {
+            "name": "PDV",
+            "target": "self",
+            "gain": 0,
+            "spend": 0,
+            "cap": null,
+            "when": "uso",
+            "per": null,
+            "condition": "com Respiração de Recuperação com sucesso neste ou no turno anterior (L100)",
+            "mode": "",
+            "dice": "1d4",
+            "attrs": [],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          },
+          {
+            "name": "PDR",
+            "target": "self",
+            "gain": 1,
+            "spend": 0,
+            "cap": null,
+            "when": "uso",
+            "per": null,
+            "condition": "com Respiração de Recuperação com sucesso neste ou no turno anterior (L100)",
+            "mode": "",
+            "dice": "",
+            "attrs": [],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
         "limits": {
           "perTurn": null,
-          "perCombat": null,
+          "perCombat": 1,
           "perRound": null,
           "cooldown": null
         },
@@ -70,9 +120,9 @@
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 1: +1d4 PDV e +1 PDR."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração do Tempo.md:L102; Respiração do Tempo.md:L93; Respiração do Tempo.md:L98; Respiração do Tempo.md:L100; Respiração do Tempo.md:L111; Respiração do Tempo.md:L113",
         "note": "Nível 1: +1d4 PDV e +1 PDR."
       },
       {
@@ -81,12 +131,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Tempo.md",
+        "mechanic": "recurso",
         "cost": {
           "pdr": 2,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -108,10 +158,59 @@
         "test": null,
         "apply": [],
         "buff": [],
-        "resource": [],
+        "resource": [
+          {
+            "name": "PDR",
+            "target": "self",
+            "gain": 1,
+            "spend": 0,
+            "cap": null,
+            "when": "uso",
+            "per": null,
+            "condition": "base ao ativar (L98)",
+            "mode": "",
+            "dice": "",
+            "attrs": [],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          },
+          {
+            "name": "PDV",
+            "target": "self",
+            "gain": 0,
+            "spend": 0,
+            "cap": null,
+            "when": "uso",
+            "per": null,
+            "condition": "com Respiração de Recuperação com sucesso neste ou no turno anterior (L100)",
+            "mode": "",
+            "dice": "1d4",
+            "attrs": [],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          },
+          {
+            "name": "PDR",
+            "target": "self",
+            "gain": 2,
+            "spend": 0,
+            "cap": null,
+            "when": "uso",
+            "per": null,
+            "condition": "com Respiração de Recuperação com sucesso neste ou no turno anterior (L100)",
+            "mode": "",
+            "dice": "",
+            "attrs": [],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
         "limits": {
           "perTurn": null,
-          "perCombat": null,
+          "perCombat": 1,
           "perRound": null,
           "cooldown": null
         },
@@ -120,9 +219,9 @@
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 2: +1d4 PDV e +2 PDR."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração do Tempo.md:L104; Respiração do Tempo.md:L93; Respiração do Tempo.md:L98; Respiração do Tempo.md:L100; Respiração do Tempo.md:L111; Respiração do Tempo.md:L113",
         "note": "Nível 2: +1d4 PDV e +2 PDR."
       },
       {
@@ -131,12 +230,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Tempo.md",
+        "mechanic": "recurso",
         "cost": {
           "pdr": 2,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -158,10 +257,59 @@
         "test": null,
         "apply": [],
         "buff": [],
-        "resource": [],
+        "resource": [
+          {
+            "name": "PDR",
+            "target": "self",
+            "gain": 1,
+            "spend": 0,
+            "cap": null,
+            "when": "uso",
+            "per": null,
+            "condition": "base ao ativar (L98)",
+            "mode": "",
+            "dice": "",
+            "attrs": [],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          },
+          {
+            "name": "PDV",
+            "target": "self",
+            "gain": 0,
+            "spend": 0,
+            "cap": null,
+            "when": "uso",
+            "per": null,
+            "condition": "com Respiração de Recuperação com sucesso neste ou no turno anterior (L100)",
+            "mode": "",
+            "dice": "1d4",
+            "attrs": [],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          },
+          {
+            "name": "PDR",
+            "target": "self",
+            "gain": 3,
+            "spend": 0,
+            "cap": null,
+            "when": "uso",
+            "per": null,
+            "condition": "com Respiração de Recuperação com sucesso neste ou no turno anterior (L100)",
+            "mode": "",
+            "dice": "",
+            "attrs": [],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
         "limits": {
           "perTurn": null,
-          "perCombat": null,
+          "perCombat": 1,
           "perRound": null,
           "cooldown": null
         },
@@ -170,9 +318,9 @@
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 3: +1d4 PDV e +3 PDR."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração do Tempo.md:L106; Respiração do Tempo.md:L93; Respiração do Tempo.md:L98; Respiração do Tempo.md:L100; Respiração do Tempo.md:L111; Respiração do Tempo.md:L113",
         "note": "Nível 3: +1d4 PDV e +3 PDR."
       },
       {
@@ -181,12 +329,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Tempo.md",
+        "mechanic": "recurso",
         "cost": {
           "pdr": 2,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -208,10 +356,59 @@
         "test": null,
         "apply": [],
         "buff": [],
-        "resource": [],
+        "resource": [
+          {
+            "name": "PDR",
+            "target": "self",
+            "gain": 1,
+            "spend": 0,
+            "cap": null,
+            "when": "uso",
+            "per": null,
+            "condition": "base ao ativar (L98)",
+            "mode": "",
+            "dice": "",
+            "attrs": [],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          },
+          {
+            "name": "PDV",
+            "target": "self",
+            "gain": 0,
+            "spend": 0,
+            "cap": null,
+            "when": "uso",
+            "per": null,
+            "condition": "com Respiração de Recuperação com sucesso neste ou no turno anterior (L100)",
+            "mode": "",
+            "dice": "1d4",
+            "attrs": [],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          },
+          {
+            "name": "PDR",
+            "target": "self",
+            "gain": 4,
+            "spend": 0,
+            "cap": null,
+            "when": "uso",
+            "per": null,
+            "condition": "com Respiração de Recuperação com sucesso neste ou no turno anterior (L100)",
+            "mode": "",
+            "dice": "",
+            "attrs": [],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
         "limits": {
           "perTurn": null,
-          "perCombat": null,
+          "perCombat": 1,
           "perRound": null,
           "cooldown": null
         },
@@ -220,20 +417,26 @@
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 4: +1d4 PDV e +4 PDR."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração do Tempo.md:L108; Respiração do Tempo.md:L93; Respiração do Tempo.md:L98; Respiração do Tempo.md:L100; Respiração do Tempo.md:L111; Respiração do Tempo.md:L113",
         "note": "Nível 4: +1d4 PDV e +4 PDR."
       }
     ],
     "variants": [],
     "effects": [],
     "uncertain": [],
-    "unresolved": [],
+    "unresolved": [
+      "L94: limite de uma vez por combate.",
+      "L98: ao ativar, recupera 1 PDR (a base vale sempre).",
+      "L100: a parte extra exige Respiração de Recuperação com sucesso neste turno ou no anterior.",
+      "L111: a recuperação respeita os máximos de PDV e PDR.",
+      "L113: sem Respiração de Recuperação a ativação é permitida e concede só o primeiro PDR; a técnica segue utilizável para preparar a Sentença de Cronos."
+    ],
     "source": "Respiração do Tempo.md"
   },
   "folder": "6af11245b33e6ef3",
-  "sort": 20,
+  "sort": 30,
   "flags": {},
   "effects": [],
   "_stats": {}

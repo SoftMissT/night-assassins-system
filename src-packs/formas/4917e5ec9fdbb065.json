@@ -3,7 +3,7 @@
   "_key": "!items!4917e5ec9fdbb065",
   "name": "1ª Forma - Nuvem Tóxica",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_veneno.webp",
   "system": {
     "breathing": "veneno",
     "catalogId": "veneno_02",
@@ -11,9 +11,9 @@
     "groupKey": "",
     "variantLabel": "",
     "order": 1,
-    "name": "Nuvem Tóxica",
-    "nameJp": "",
-    "sheet": "Respiração do Veneno.md:165",
+    "name": "1ª Forma - Nuvem Tóxica",
+    "nameJp": "Ichi no Kata - Yudokuna Kumo",
+    "sheet": "Respiração do Veneno.md:L165-L178",
     "maneuver": {
       "label": "Especial",
       "mode": "one",
@@ -23,7 +23,8 @@
     },
     "requiredBreathingLevel": 1,
     "levelsShared": false,
-    "note": "Ichi no Kata - Yudokuna Kumo Tipo de Manobra: Especial O praticante envolve sua arma ou os disparos em uma névoa venenosa por 2 turnos, incluindo a ativação. O primeiro ataque direto bem-sucedido de cada ação recebe dano adicional. A técnica não exige uma munição extra. O efeito ocorre uma vez por ação, mesmo que a ação contenha vários disparos ou cortes. Aplica as Doses normais do acerto. Não concede ataques adicionais.",
+    "niveisSaoQuantidade": false,
+    "note": "",
     "levels": [
       {
         "level": 1,
@@ -31,12 +32,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Veneno.md",
+        "mechanic": "dano-proximo-ataque",
         "cost": {
           "pdr": 2,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -54,7 +55,25 @@
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
+        "damage": [
+          {
+            "dice": "2d6",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Envenenamento",
+            "scope": "proximo-ataque",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
         "test": null,
         "apply": [],
         "buff": [],
@@ -71,8 +90,10 @@
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 1 - O ataque causa +2d6 + metade de CAR, arredondada para cima, de Dano de Envenenamento. 2 PDR."
+          "L173: \"+2d6 + metade de CAR, arredondada para cima\" (metade de atributo sem campo no dano)."
         ],
+        "maneuver": null,
+        "source": "Respiração do Veneno.md:L173; Respiração do Veneno.md:L171; Respiração do Veneno.md:L178",
         "note": "Nível 1 - O ataque causa +2d6 + metade de CAR, arredondada para cima, de Dano de Envenenamento. 2 PDR."
       },
       {
@@ -81,12 +102,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Veneno.md",
+        "mechanic": "dano-proximo-ataque",
         "cost": {
           "pdr": 2,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -104,7 +125,27 @@
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
+        "damage": [
+          {
+            "dice": "3d6",
+            "flat": 0,
+            "attrs": [
+              "CAR"
+            ],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Envenenamento",
+            "scope": "proximo-ataque",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
         "test": null,
         "apply": [],
         "buff": [],
@@ -120,9 +161,9 @@
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 2 - O dano adicional aumenta para 3d6 + CAR. 2 PDR."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração do Veneno.md:L174; Respiração do Veneno.md:L171; Respiração do Veneno.md:L178",
         "note": "Nível 2 - O dano adicional aumenta para 3d6 + CAR. 2 PDR."
       },
       {
@@ -131,12 +172,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Veneno.md",
+        "mechanic": "dano-proximo-ataque",
         "cost": {
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -154,7 +195,27 @@
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
+        "damage": [
+          {
+            "dice": "3d8",
+            "flat": 0,
+            "attrs": [
+              "CAR"
+            ],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Envenenamento",
+            "scope": "proximo-ataque",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
         "test": null,
         "apply": [],
         "buff": [],
@@ -171,8 +232,10 @@
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 3 - O dano adicional aumenta para 3d8 + CAR + metade de DEX, arredondada para cima. 3 PDR."
+          "L175: \"+ metade de DEX, arredondada para cima\" (metade de atributo sem campo no dano; só CAR está tipado)."
         ],
+        "maneuver": null,
+        "source": "Respiração do Veneno.md:L175; Respiração do Veneno.md:L171; Respiração do Veneno.md:L178",
         "note": "Nível 3 - O dano adicional aumenta para 3d8 + CAR + metade de DEX, arredondada para cima. 3 PDR."
       },
       {
@@ -181,12 +244,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Veneno.md",
+        "mechanic": "dano-proximo-ataque",
         "cost": {
           "pdr": 4,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -204,7 +267,28 @@
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
+        "damage": [
+          {
+            "dice": "4d8",
+            "flat": 0,
+            "attrs": [
+              "CAR",
+              "DEX"
+            ],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Envenenamento",
+            "scope": "proximo-ataque",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
         "test": null,
         "apply": [],
         "buff": [],
@@ -220,16 +304,19 @@
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 4 - O dano adicional aumenta para 4d8 + CAR + DEX. 4 PDR."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração do Veneno.md:L176; Respiração do Veneno.md:L171; Respiração do Veneno.md:L178",
         "note": "Nível 4 - O dano adicional aumenta para 4d8 + CAR + DEX. 4 PDR."
       }
     ],
     "variants": [],
     "effects": [],
     "uncertain": [],
-    "unresolved": [],
+    "unresolved": [
+      "L171: a névoa dura 2 turnos, incluindo a ativação; o primeiro ataque direto bem-sucedido de cada ação recebe o dano adicional (duração em turnos do usuário sem campo).",
+      "L178: o efeito ocorre uma vez por ação, mesmo com vários disparos ou cortes; aplica as Doses normais do acerto e não concede ataques adicionais."
+    ],
     "source": "Respiração do Veneno.md"
   },
   "folder": "cd7175f098105ef6",

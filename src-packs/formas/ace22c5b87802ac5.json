@@ -1,0 +1,198 @@
+{
+  "_id": "ace22c5b87802ac5",
+  "_key": "!items!ace22c5b87802ac5",
+  "name": "Passiva Especial - Anéis de Cerco",
+  "type": "breathing-passive",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_serpente.webp",
+  "system": {
+    "breathing": "serpente",
+    "order": 1,
+    "name": "Passiva Especial - Anéis de Cerco",
+    "nameJp": "",
+    "sheet": "Respiração da Serpente.md:Respiração da Serpente.md:L24-L36",
+    "kind": "passiva",
+    "note": "",
+    "effects": [],
+    "uncertain": [],
+    "unresolved": [
+      "L28: limite de 5 Anéis por alvo e de 1 por ação: o limite por ação não tem campo no recurso.",
+      "L34: O Bote consome os 5 Anéis e é uma vez por alvo por combate: o consumo total do recurso e a trava por alvo não têm campo.",
+      "L36: desaparecimento por distância, estado do praticante ou fim do combate: condições de perda sem campo de distância."
+    ],
+    "source": "Respiração da Serpente.md:L26;L28;L30;L32;L34;L36",
+    "resources": [
+      {
+        "name": "Anéis de Cerco",
+        "unit": "Anel",
+        "cap": 5,
+        "gains": [
+          {
+            "when": "acerto",
+            "amount": 1,
+            "faixa": null,
+            "per": null,
+            "damageTypes": [],
+            "condition": "acerto de Forma após mudar o ângulo de ataque com deslocamento de pelo menos 1,5 m (L26); 1 por ação (L28)",
+            "bonusIfSwitch": 0
+          }
+        ],
+        "losses": [
+          {
+            "when": "",
+            "amount": 2,
+            "condition": "Desengajar remove 2 Anéis (L36)"
+          },
+          {
+            "when": "",
+            "amount": null,
+            "condition": "alvo se afastar mais de 9 m, praticante Atordoado ou Inconsciente, ou fim do combate (L36)"
+          }
+        ],
+        "spends": [],
+        "tiers": [
+          {
+            "at": 1,
+            "buff": [
+              {
+                "target": "alvo",
+                "stat": "acerto",
+                "value": 1,
+                "dice": "",
+                "attr": "",
+                "attrNeg": false,
+                "attrOpt": [],
+                "attrHalf": false,
+                "duration": "enquanto-acumulo",
+                "turns": null,
+                "turnsAttr": "",
+                "stacking": "substitui",
+                "condition": "1–2 Anéis: +1 de Acerto contra o alvo (L30)",
+                "minBreathingLevel": null,
+                "when": ""
+              }
+            ],
+            "damage": [],
+            "apply": [],
+            "note": ""
+          },
+          {
+            "at": 3,
+            "buff": [
+              {
+                "target": "alvo",
+                "stat": "acerto",
+                "value": 2,
+                "dice": "",
+                "attr": "",
+                "attrNeg": false,
+                "attrOpt": [],
+                "attrHalf": false,
+                "duration": "enquanto-acumulo",
+                "turns": null,
+                "turnsAttr": "",
+                "stacking": "substitui",
+                "condition": "3–4 Anéis: +2 de Acerto contra o alvo (L32)",
+                "minBreathingLevel": null,
+                "when": ""
+              },
+              {
+                "target": "alvo",
+                "stat": "bloqueio",
+                "value": -1,
+                "dice": "",
+                "attr": "",
+                "attrNeg": false,
+                "attrOpt": [],
+                "attrHalf": false,
+                "duration": "enquanto-acumulo",
+                "turns": null,
+                "turnsAttr": "",
+                "stacking": "substitui",
+                "condition": "3–4 Anéis: −1 no Bloqueio do alvo contra o praticante (L32)",
+                "minBreathingLevel": null,
+                "when": ""
+              }
+            ],
+            "damage": [],
+            "apply": [],
+            "note": ""
+          },
+          {
+            "at": 5,
+            "buff": [
+              {
+                "target": "self",
+                "stat": "vantagem-acerto",
+                "value": 1,
+                "dice": "",
+                "attr": "",
+                "attrNeg": false,
+                "attrOpt": [],
+                "attrHalf": false,
+                "duration": "proximo-ataque",
+                "turns": null,
+                "turnsAttr": "",
+                "stacking": "soma",
+                "condition": "O Bote: consome os 5 Anéis; próximo ataque contra o alvo (L34)",
+                "minBreathingLevel": null,
+                "when": ""
+              }
+            ],
+            "damage": [
+              {
+                "dice": "2d6",
+                "flat": 0,
+                "attrs": [],
+                "weapon": null,
+                "perUnit": null,
+                "flatPerUnit": 0,
+                "type": "Cortante",
+                "scope": "alvo",
+                "when": "acerto",
+                "perTarget": false,
+                "ignoresResistance": false,
+                "afterMultiplier": false,
+                "trigger": null,
+                "breathingLevel": null,
+                "maxOnCrit": false
+              }
+            ],
+            "apply": [
+              {
+                "status": "desequilibrado",
+                "dice": "",
+                "flat": 0,
+                "amountAttrs": [],
+                "perTurn": false,
+                "duration": {
+                  "turns": null,
+                  "until": ""
+                },
+                "stacking": "nenhum",
+                "condition": "acerto",
+                "once": true,
+                "test": null,
+                "recover": ""
+              }
+            ],
+            "note": "O Bote: uma vez por alvo por combate (L34)"
+          }
+        ],
+        "recover": null,
+        "clearsAt": "combate"
+      }
+    ],
+    "states": [],
+    "limits": {
+      "perTurn": null,
+      "perCombat": null,
+      "perRound": null,
+      "cooldown": null
+    }
+  },
+  "folder": "ecb8e9e4e75af53a",
+  "sort": 50,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

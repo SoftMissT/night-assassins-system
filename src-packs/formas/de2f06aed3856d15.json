@@ -3,7 +3,7 @@
   "_key": "!items!de2f06aed3856d15",
   "name": "4º Estilo - Investida do Demônio",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_tormenta.webp",
   "system": {
     "breathing": "tormenta",
     "catalogId": "",
@@ -11,9 +11,9 @@
     "groupKey": "",
     "variantLabel": "",
     "order": 4,
-    "name": "Investida do Demônio",
-    "nameJp": "",
-    "sheet": "Respiração da Tormenta.md:156",
+    "name": "4º Estilo - Investida do Demônio",
+    "nameJp": "Shi no Kata - Kijin no Totsunyū",
+    "sheet": "Respiração da Tormenta.md:L156-L176",
     "maneuver": {
       "label": "Completa",
       "mode": "one",
@@ -23,7 +23,8 @@
     },
     "requiredBreathingLevel": 1,
     "levelsShared": false,
-    "note": "Shi no Kata - Kijin no Totsunyū Tipo de Manobra: Completa O praticante avança até 12m em linha reta, atravessando a formação inimiga com um corte acompanhado de intensa pressão atmosférica. Uma única rolagem de Acerto é comparada à Defesa de cada inimigo na trajetória. O deslocamento faz parte da Forma e não provoca Ataques de Oportunidade dos inimigos atravessados. Os testes de VIT utilizam a CD da Tormenta. A técnica não provoca Atordoamento.",
+    "niveisSaoQuantidade": false,
+    "note": "",
     "levels": [
       {
         "level": 1,
@@ -31,12 +32,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Tormenta.md",
+        "mechanic": "ataque-area",
         "cost": {
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -44,7 +45,7 @@
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
+          "roll": "acerto",
           "bonus": 0,
           "advantage": false,
           "count": 1,
@@ -54,9 +55,78 @@
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
-        "test": null,
-        "apply": [],
+        "damage": [
+          {
+            "dice": "1d10",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Cortante",
+            "scope": "area",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          },
+          {
+            "dice": "",
+            "flat": 0,
+            "attrs": [
+              "FOR"
+            ],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Impacto",
+            "scope": "area",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": {
+          "attr": "VIT",
+          "cd": {
+            "base": 8,
+            "attrs": [
+              "FOR"
+            ],
+            "levelHalf": true,
+            "fromRoll": "",
+            "perDamage": null
+          },
+          "onSuccess": "nada",
+          "onFail": "status",
+          "once": "nenhum",
+          "who": "alvo"
+        },
+        "apply": [
+          {
+            "status": "derrubado",
+            "dice": "",
+            "flat": 0,
+            "amountAttrs": [],
+            "perTurn": false,
+            "duration": {
+              "turns": null,
+              "until": ""
+            },
+            "stacking": "nenhum",
+            "condition": "falha-no-teste",
+            "once": false,
+            "test": null,
+            "recover": ""
+          }
+        ],
         "buff": [],
         "resource": [],
         "limits": {
@@ -65,14 +135,24 @@
           "perRound": null,
           "cooldown": null
         },
-        "area": null,
-        "move": null,
+        "area": {
+          "shape": "linha",
+          "radius": null,
+          "length": 12,
+          "maxTargets": null,
+          "includesAllies": false,
+          "turns": null
+        },
+        "move": {
+          "distance": 12,
+          "noOA": true
+        },
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 1 - Causa 1d10 Cortante + FOR de Impacto. Inimigos atingidos testam VIT; falha: Derrubado. 3 PDR."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração da Tormenta.md:L164; Respiração da Tormenta.md:L172; Respiração da Tormenta.md:L174; Respiração da Tormenta.md:L176",
         "note": "Nível 1 - Causa 1d10 Cortante + FOR de Impacto. Inimigos atingidos testam VIT; falha: Derrubado. 3 PDR."
       },
       {
@@ -81,12 +161,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Tormenta.md",
+        "mechanic": "ataque-area",
         "cost": {
           "pdr": 4,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -94,7 +174,7 @@
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
+          "roll": "acerto",
           "bonus": 0,
           "advantage": false,
           "count": 1,
@@ -104,9 +184,94 @@
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
-        "test": null,
-        "apply": [],
+        "damage": [
+          {
+            "dice": "1d12",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Cortante",
+            "scope": "area",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          },
+          {
+            "dice": "",
+            "flat": 0,
+            "attrs": [
+              "FOR"
+            ],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Impacto",
+            "scope": "area",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": {
+          "attr": "VIT",
+          "cd": {
+            "base": 8,
+            "attrs": [
+              "FOR"
+            ],
+            "levelHalf": true,
+            "fromRoll": "",
+            "perDamage": null
+          },
+          "onSuccess": "nada",
+          "onFail": "status",
+          "once": "nenhum",
+          "who": "alvo"
+        },
+        "apply": [
+          {
+            "status": "derrubado",
+            "dice": "",
+            "flat": 0,
+            "amountAttrs": [],
+            "perTurn": false,
+            "duration": {
+              "turns": null,
+              "until": ""
+            },
+            "stacking": "nenhum",
+            "condition": "falha-no-teste",
+            "once": false,
+            "test": null,
+            "recover": ""
+          },
+          {
+            "status": "desequilibrado",
+            "dice": "",
+            "flat": 0,
+            "amountAttrs": [],
+            "perTurn": false,
+            "duration": {
+              "turns": null,
+              "until": ""
+            },
+            "stacking": "nenhum",
+            "condition": "falha-no-teste",
+            "once": false,
+            "test": null,
+            "recover": ""
+          }
+        ],
         "buff": [],
         "resource": [],
         "limits": {
@@ -115,14 +280,26 @@
           "perRound": null,
           "cooldown": null
         },
-        "area": null,
-        "move": null,
+        "area": {
+          "shape": "linha",
+          "radius": null,
+          "length": 12,
+          "maxTargets": null,
+          "includesAllies": false,
+          "turns": null
+        },
+        "move": {
+          "distance": 12,
+          "noOA": true
+        },
         "range": null,
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 2 - O dano aumenta para 1d12 Cortante + FOR de Impacto. Alvos Derrubados também recebem Desequilibrado. 4 PDR."
+          "L166: Desequilibrado só em alvo Derrubado: Derrubado vem da mesma falha de VIT, então a condição é a mesma."
         ],
+        "maneuver": null,
+        "source": "Respiração da Tormenta.md:L166; Respiração da Tormenta.md:L172; Respiração da Tormenta.md:L174; Respiração da Tormenta.md:L176",
         "note": "Nível 2 - O dano aumenta para 1d12 Cortante + FOR de Impacto. Alvos Derrubados também recebem Desequilibrado. 4 PDR."
       },
       {
@@ -131,12 +308,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Tormenta.md",
+        "mechanic": "ataque-area",
         "cost": {
           "pdr": 5,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -144,7 +321,7 @@
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
+          "roll": "acerto",
           "bonus": 0,
           "advantage": false,
           "count": 1,
@@ -154,9 +331,94 @@
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
-        "test": null,
-        "apply": [],
+        "damage": [
+          {
+            "dice": "2d6",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Cortante",
+            "scope": "area",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          },
+          {
+            "dice": "",
+            "flat": 0,
+            "attrs": [
+              "FOR"
+            ],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Impacto",
+            "scope": "area",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": {
+          "attr": "VIT",
+          "cd": {
+            "base": 8,
+            "attrs": [
+              "FOR"
+            ],
+            "levelHalf": true,
+            "fromRoll": "",
+            "perDamage": null
+          },
+          "onSuccess": "nada",
+          "onFail": "status",
+          "once": "nenhum",
+          "who": "alvo"
+        },
+        "apply": [
+          {
+            "status": "derrubado",
+            "dice": "",
+            "flat": 0,
+            "amountAttrs": [],
+            "perTurn": false,
+            "duration": {
+              "turns": null,
+              "until": ""
+            },
+            "stacking": "nenhum",
+            "condition": "falha-no-teste",
+            "once": false,
+            "test": null,
+            "recover": ""
+          },
+          {
+            "status": "desequilibrado",
+            "dice": "",
+            "flat": 0,
+            "amountAttrs": [],
+            "perTurn": false,
+            "duration": {
+              "turns": null,
+              "until": ""
+            },
+            "stacking": "nenhum",
+            "condition": "falha-no-teste",
+            "once": false,
+            "test": null,
+            "recover": ""
+          }
+        ],
         "buff": [],
         "resource": [],
         "limits": {
@@ -165,14 +427,26 @@
           "perRound": null,
           "cooldown": null
         },
-        "area": null,
-        "move": null,
+        "area": {
+          "shape": "linha",
+          "radius": null,
+          "length": 12,
+          "maxTargets": null,
+          "includesAllies": false,
+          "turns": null
+        },
+        "move": {
+          "distance": 12,
+          "noOA": true
+        },
         "range": null,
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 3 - O dano aumenta para 2d6 Cortante + FOR de Impacto. 5 PDR."
+          "L168: o nível diz só \"o dano aumenta\": teste de VIT, Derrubado e Desequilibrado são herdados do N2 (L166) por leitura de variação."
         ],
+        "maneuver": null,
+        "source": "Respiração da Tormenta.md:L168; Respiração da Tormenta.md:L172; Respiração da Tormenta.md:L174; Respiração da Tormenta.md:L176",
         "note": "Nível 3 - O dano aumenta para 2d6 Cortante + FOR de Impacto. 5 PDR."
       },
       {
@@ -181,12 +455,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Tormenta.md",
+        "mechanic": "ataque-area",
         "cost": {
           "pdr": 6,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -194,7 +468,7 @@
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
+          "roll": "acerto",
           "bonus": 0,
           "advantage": false,
           "count": 1,
@@ -204,9 +478,94 @@
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
-        "test": null,
-        "apply": [],
+        "damage": [
+          {
+            "dice": "2d8",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Cortante",
+            "scope": "area",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          },
+          {
+            "dice": "",
+            "flat": 0,
+            "attrs": [
+              "FOR"
+            ],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Impacto",
+            "scope": "area",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": {
+          "attr": "VIT",
+          "cd": {
+            "base": 8,
+            "attrs": [
+              "FOR"
+            ],
+            "levelHalf": true,
+            "fromRoll": "",
+            "perDamage": null
+          },
+          "onSuccess": "nada",
+          "onFail": "status",
+          "once": "nenhum",
+          "who": "alvo"
+        },
+        "apply": [
+          {
+            "status": "derrubado",
+            "dice": "",
+            "flat": 0,
+            "amountAttrs": [],
+            "perTurn": false,
+            "duration": {
+              "turns": null,
+              "until": ""
+            },
+            "stacking": "nenhum",
+            "condition": "falha-no-teste",
+            "once": false,
+            "test": null,
+            "recover": ""
+          },
+          {
+            "status": "desequilibrado",
+            "dice": "",
+            "flat": 0,
+            "amountAttrs": [],
+            "perTurn": false,
+            "duration": {
+              "turns": null,
+              "until": ""
+            },
+            "stacking": "nenhum",
+            "condition": "falha-no-teste",
+            "once": false,
+            "test": null,
+            "recover": ""
+          }
+        ],
         "buff": [],
         "resource": [],
         "limits": {
@@ -215,21 +574,35 @@
           "perRound": null,
           "cooldown": null
         },
-        "area": null,
-        "move": null,
+        "area": {
+          "shape": "linha",
+          "radius": null,
+          "length": 12,
+          "maxTargets": null,
+          "includesAllies": false,
+          "turns": null
+        },
+        "move": {
+          "distance": 12,
+          "noOA": true
+        },
         "range": null,
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 4 - O dano aumenta para 2d8 Cortante + FOR de Impacto. 6 PDR."
+          "L170: o nível diz só \"o dano aumenta\": teste de VIT, Derrubado e Desequilibrado são herdados do N2 (L166) por leitura de variação."
         ],
+        "maneuver": null,
+        "source": "Respiração da Tormenta.md:L170; Respiração da Tormenta.md:L172; Respiração da Tormenta.md:L174; Respiração da Tormenta.md:L176",
         "note": "Nível 4 - O dano aumenta para 2d8 Cortante + FOR de Impacto. 6 PDR."
       }
     ],
     "variants": [],
     "effects": [],
     "uncertain": [],
-    "unresolved": [],
+    "unresolved": [
+      "L176: a técnica não provoca Atordoamento: exceção de status não tipada."
+    ],
     "source": "Respiração da Tormenta.md"
   },
   "folder": "5124018bf4f94378",

@@ -33,7 +33,6 @@ import {
     oniMaxResources,
     oniSpecializationRank,
 } from '../module/core/oni.mjs';
-
 test('all d100 faces follow the homebrew Habilidades Especiais table', () => {
     // Habilidades Especiais.md: 01-25, 26-36, 37-47, 48-58, 59-69, 70-80, 81-91, 92-98, 99, 100.
     const ranges = [
@@ -63,13 +62,11 @@ test('all d100 faces follow the homebrew Habilidades Especiais table', () => {
     assert.equal(giftLabel(98), '98 → Marechi');
     assert.equal(giftLabel(0), '0');
 });
-
 test('Gift rolls: 2, or 3 for Descendente Perdido / sangue antigo (§4.1)', () => {
     assert.equal(giftRollCount('origem_ninja'), 2);
     assert.equal(giftRollCount('origem_descendente_perdido'), 3);
     assert.equal(giftRollCount('origem_samurai', true), 3);
 });
-
 test('all d12 faces map to the twelve homebrew Origins; there is no other Origin', () => {
     const expected = [
         'origem_artista_marcial',
@@ -95,7 +92,6 @@ test('all d12 faces map to the twelve homebrew Origins; there is no other Origin
     for (const id of [...Object.keys(ORIGINS), ...Object.keys(GIFTS)])
         assert.ok(!id.startsWith('vanilla_'), id);
 });
-
 test('catalog version 3; only sheets created on version 2 rolled the Origin on a d22', () => {
     assert.equal(CREATION_CATALOG_VERSION, 3);
     assert.equal(D22_CATALOG_VERSION, 2);
@@ -104,7 +100,6 @@ test('catalog version 3; only sheets created on version 2 rolled the Origin on a
     assert.equal(originDie(CREATION_CATALOG_VERSION), 'd12');
     assert.equal(originDie(undefined), 'd12');
 });
-
 test('homebrew Origin milestones: level 1 and level 6 abilities', () => {
     const marks = originMilestones(ORIGINS.origem_ninja, 5);
     assert.deepEqual(
@@ -116,17 +111,29 @@ test('homebrew Origin milestones: level 1 and level 6 abilities', () => {
     );
     assert.deepEqual(originMilestones(null, 5), []);
 });
-
 test('Tsuguko with Marechi keeps its values', () => {
-    const snapshots = attributeSnapshots({ vit: 3, fdv: 2 });
+    const snapshots = attributeSnapshots({
+        vit: 3,
+        fdv: 2,
+    });
     assert.deepEqual(
-        slayerMaxResources({ level: 1, origin: 'origem_tsuguko', snapshots, gift: 'marechi' }),
-        { pdv: 15, pdr: 19 }
+        slayerMaxResources({
+            level: 1,
+            origin: 'origem_tsuguko',
+            snapshots,
+            gift: 'marechi',
+        }),
+        {
+            pdv: 15,
+            pdr: 19,
+        }
     );
 });
-
 test('sheets saved with removed vanilla ids degrade without throwing', () => {
-    const snapshots = attributeSnapshots({ vit: 3, fdv: 2 });
+    const snapshots = attributeSnapshots({
+        vit: 3,
+        fdv: 2,
+    });
     const legacyOrigins = ['vanilla_aldeao', 'vanilla_tsuguko', 'vanilla_mestre_uma_coisa'];
     const legacyGifts = [
         'vanilla_marechi',
@@ -138,8 +145,16 @@ test('sheets saved with removed vanilla ids degrade without throwing', () => {
     for (const origin of legacyOrigins) {
         // Unknown Origin: PDV/PDR stay uncalculated until the GM re-chooses in Correções do Mestre.
         assert.deepEqual(
-            slayerMaxResources({ level: 5, origin, snapshots, gift: 'vanilla_marechi' }),
-            { pdv: null, pdr: null }
+            slayerMaxResources({
+                level: 5,
+                origin,
+                snapshots,
+                gift: 'vanilla_marechi',
+            }),
+            {
+                pdv: null,
+                pdr: null,
+            }
         );
         assert.deepEqual(originMilestones(ORIGINS[origin], 6), []);
         assert.equal(catalogLabel(ORIGINS, origin), `${origin} (fora do catálogo)`);
@@ -159,20 +174,49 @@ test('sheets saved with removed vanilla ids degrade without throwing', () => {
     }
     for (const gift of legacyGifts) {
         // Unknown Gift: grants nothing; a homebrew Origin still computes its maxima.
-        assert.deepEqual(giftBonusPerLevel(gift, 5), { pdv: 0, pdr: 0 });
+        assert.deepEqual(giftBonusPerLevel(gift, 5), {
+            pdv: 0,
+            pdr: 0,
+        });
         assert.deepEqual(giftAttributeBonuses(gift, 6, 'vit'), noGift);
-        assert.deepEqual(resolveBonuses({ gift, level: 6 }), resolveBonuses({ level: 6 }));
         assert.deepEqual(
-            slayerMaxResources({ level: 3, origin: 'origem_ninja', snapshots, gift }),
-            slayerMaxResources({ level: 3, origin: 'origem_ninja', snapshots })
+            resolveBonuses({
+                gift,
+                level: 6,
+            }),
+            resolveBonuses({
+                level: 6,
+            })
+        );
+        assert.deepEqual(
+            slayerMaxResources({
+                level: 3,
+                origin: 'origem_ninja',
+                snapshots,
+                gift,
+            }),
+            slayerMaxResources({
+                level: 3,
+                origin: 'origem_ninja',
+                snapshots,
+            })
         );
         assert.equal(catalogLabel(GIFTS, gift), `${gift} (fora do catálogo)`);
         assert.equal(catalogChoices(GIFTS, gift)[0].legacy, true);
     }
     // A level-13 gain already stored (by a removed vanilla Origin) is still honoured; nothing writes a new one.
-    assert.equal(attributeSnapshots({ vit: 3 }, '', '', 'vit')[13].vit, 4);
+    assert.equal(
+        attributeSnapshots(
+            {
+                vit: 3,
+            },
+            '',
+            '',
+            'vit'
+        )[13].vit,
+        4
+    );
 });
-
 test('catalog labels and choices for current ids', () => {
     assert.equal(catalogLabel(ORIGINS, 'origem_tsuguko'), 'Tsuguko');
     assert.equal(catalogLabel(GIFTS, 'sem_habilidade'), 'Sem Habilidade');
@@ -190,13 +234,20 @@ test('catalog labels and choices for current ids', () => {
     );
     assert.equal(catalogChoices(GIFTS, '').length, 10);
 });
-
 test('7d4 attempts: 1st use/reroll, 2nd use 1st or 2nd/reroll, 3rd mandatory (§1.2)', () => {
-    assert.deepEqual(poolAttemptOptions(1), { canReroll: true, usable: [1] });
-    assert.deepEqual(poolAttemptOptions(2), { canReroll: true, usable: [1, 2] });
-    assert.deepEqual(poolAttemptOptions(3), { canReroll: false, usable: [3] });
+    assert.deepEqual(poolAttemptOptions(1), {
+        canReroll: true,
+        usable: [1],
+    });
+    assert.deepEqual(poolAttemptOptions(2), {
+        canReroll: true,
+        usable: [1, 2],
+    });
+    assert.deepEqual(poolAttemptOptions(3), {
+        canReroll: false,
+        usable: [3],
+    });
 });
-
 test('Discord pool: exactly seven integers ≥ 1, legacy counter text', () => {
     assert.deepEqual(parseDiscordPool('4, 3, 2; 2 1 1 1'), {
         values: [4, 3, 2, 2, 1, 1, 1],
@@ -208,7 +259,6 @@ test('Discord pool: exactly seven integers ≥ 1, legacy counter text', () => {
     assert.equal(parseDiscordPool('1 1 1 1 1 1 1 1').text, '1 valor excedente');
     assert.equal(parseDiscordPool('4 3 2 2 1 1 0').ok, false);
 });
-
 test('pool distribution uses each value exactly once', () => {
     const ok = assignPool(STANDARD_POOL, {
         vit: 0,
@@ -220,7 +270,15 @@ test('pool distribution uses each value exactly once', () => {
         sab: 6,
     });
     assert.equal(ok.ok, true);
-    assert.deepEqual(ok.values, { vit: 4, dex: 3, for: 2, car: 2, fdv: 1, int: 1, sab: 1 });
+    assert.deepEqual(ok.values, {
+        vit: 4,
+        dex: 3,
+        for: 2,
+        car: 2,
+        fdv: 1,
+        int: 1,
+        sab: 1,
+    });
     assert.equal(poolMatches(STANDARD_POOL, ok.values), true);
     const dup = assignPool(STANDARD_POOL, {
         vit: 0,
@@ -233,16 +291,36 @@ test('pool distribution uses each value exactly once', () => {
     });
     assert.equal(dup.ok, false);
     assert.deepEqual(dup.duplicated, ['dex']);
-    assert.deepEqual(assignPool(STANDARD_POOL, { vit: 0 }).missing.length, 6);
+    assert.deepEqual(
+        assignPool(STANDARD_POOL, {
+            vit: 0,
+        }).missing.length,
+        6
+    );
 });
-
 test('Oni: level 1 is Origin only; accumulated PDK matches §7.2 (+72 at 10, +254 at 20)', () => {
-    const attrs = { vit: 3, fdv: 2 };
-    const l1 = oniMaxResources({ level: 1, origin: 'oni_comum', attributes: attrs });
-    assert.deepEqual(l1, { pdv: 21, pdk: 14, missingRolls: [] });
+    const attrs = {
+        vit: 3,
+        fdv: 2,
+    };
+    const l1 = oniMaxResources({
+        level: 1,
+        origin: 'oni_comum',
+        attributes: attrs,
+    });
+    assert.deepEqual(l1, {
+        pdv: 21,
+        pdk: 14,
+        missingRolls: [],
+    });
     const rolls = Object.fromEntries([2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map((l) => [l, 3]));
     assert.equal(
-        oniMaxResources({ level: 10, origin: 'oni_comum', attributes: attrs, pdvRolls: rolls }).pdk,
+        oniMaxResources({
+            level: 10,
+            origin: 'oni_comum',
+            attributes: attrs,
+            pdvRolls: rolls,
+        }).pdk,
         14 + 72
     );
     const l20 = oniMaxResources({
@@ -255,24 +333,33 @@ test('Oni: level 1 is Origin only; accumulated PDK matches §7.2 (+72 at 10, +25
     assert.equal(l20.pdv, 21 + 11 * 3 + 300 + 3 * 12, '11 níveis de dado (2–12) + fixos 13–20');
     assert.equal(ONI_LEVEL_GAINS[9].pdk, 20, 'nível 9 inclui o Pulso de Sangue Superior');
 });
-
 test('Oni: missing PDV rolls are reported, never guessed', () => {
     const r = oniMaxResources({
         level: 4,
         origin: 'oni_comum',
-        attributes: { vit: 2, fdv: 1 },
-        pdvRolls: { 2: 4 },
+        attributes: {
+            vit: 2,
+            fdv: 1,
+        },
+        pdvRolls: {
+            2: 4,
+        },
     });
     assert.deepEqual(r.missingRolls, [3, 4]);
     const zero = oniMaxResources({
         level: 4,
         origin: 'oni_comum',
-        attributes: { vit: 2, fdv: 1 },
-        pdvRolls: { 2: 4, 3: 0 },
+        attributes: {
+            vit: 2,
+            fdv: 1,
+        },
+        pdvRolls: {
+            2: 4,
+            3: 0,
+        },
     });
     assert.deepEqual(zero.missingRolls, [3, 4], '0 is not a possible roll and must stay pending');
 });
-
 test('Oni: rank da Especialização segue a tabela de graus (D 1–4 … SS 20)', () => {
     assert.equal(oniSpecializationRank(0), null);
     assert.equal(oniSpecializationRank(1), 'D');
@@ -286,7 +373,6 @@ test('Oni: rank da Especialização segue a tabela de graus (D 1–4 … SS 20)'
     assert.equal(oniSpecializationRank(19), 'S');
     assert.equal(oniSpecializationRank(20), 'SS');
 });
-
 test('Oni: títulos de nível e Rank do Kekkijutsu seguem a progressão', () => {
     assert.equal(oniKekkijutsuRank(4), null);
     assert.equal(oniKekkijutsuRank(5), 'C');

@@ -3,7 +3,7 @@
   "_key": "!items!229ddf1eac622780",
   "name": "2º Estilo - Natureza Efêmera",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_cerejeira.webp",
   "system": {
     "breathing": "cerejeira",
     "catalogId": "cerejeira_02",
@@ -11,9 +11,9 @@
     "groupKey": "",
     "variantLabel": "",
     "order": 2,
-    "name": "Natureza Efêmera",
-    "nameJp": "",
-    "sheet": "Respiração da Cerejeira.md:56",
+    "name": "2º Estilo - Natureza Efêmera",
+    "nameJp": "Ni no Kata - Hakanai Seishitsu",
+    "sheet": "Respiração da Cerejeira.md:L56-L74",
     "maneuver": {
       "label": "Especial",
       "mode": "one",
@@ -23,7 +23,8 @@
     },
     "requiredBreathingLevel": 1,
     "levelsShared": false,
-    "note": "Ni no Kata - Hakanai Seishitsu Tipo de Manobra: Especial O praticante libera uma corrente de pétalas de cerejeira, formando um corredor de vento com 5m de comprimento e 2m de largura. Ataques inimigos que atravessem ou tenham origem no corredor recebem penalidades. Nos níveis superiores, ataques aliados também são fortalecidos. Os efeitos somente se aplicam aos ataques que atendam às condições de posicionamento do corredor.",
+    "niveisSaoQuantidade": false,
+    "note": "",
     "levels": [
       {
         "level": 1,
@@ -31,12 +32,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Cerejeira.md",
+        "mechanic": "utilidade",
         "cost": {
           "pdr": 2,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -57,7 +58,25 @@
         "damage": [],
         "test": null,
         "apply": [],
-        "buff": [],
+        "buff": [
+          {
+            "target": "alvo",
+            "stat": "acerto",
+            "value": -2,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "enquanto-area",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "ataques inimigos que atravessam ou têm origem no corredor, até o início do próximo turno do praticante (L66)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
         "resource": [],
         "limits": {
           "perTurn": null,
@@ -65,14 +84,21 @@
           "perRound": null,
           "cooldown": null
         },
-        "area": null,
+        "area": {
+          "shape": "linha",
+          "radius": null,
+          "length": 5,
+          "maxTargets": null,
+          "includesAllies": true,
+          "turns": null
+        },
         "move": null,
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 1 - Ataques inimigos recebem -2 no Acerto. O efeito dura até o início do próximo turno do praticante. 2 PDR."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração da Cerejeira.md:L66; Respiração da Cerejeira.md:L62",
         "note": "Nível 1 - Ataques inimigos recebem -2 no Acerto. O efeito dura até o início do próximo turno do praticante. 2 PDR."
       },
       {
@@ -81,12 +107,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Cerejeira.md",
+        "mechanic": "utilidade",
         "cost": {
           "pdr": 2,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -107,7 +133,25 @@
         "damage": [],
         "test": null,
         "apply": [],
-        "buff": [],
+        "buff": [
+          {
+            "target": "alvo",
+            "stat": "acerto",
+            "value": -3,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "enquanto-area",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "penalidade de -3 nos ataques inimigos, mesma duração (L68)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
         "resource": [],
         "limits": {
           "perTurn": null,
@@ -115,14 +159,21 @@
           "perRound": null,
           "cooldown": null
         },
-        "area": null,
+        "area": {
+          "shape": "linha",
+          "radius": null,
+          "length": 5,
+          "maxTargets": null,
+          "includesAllies": true,
+          "turns": null
+        },
         "move": null,
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 2 - A penalidade aumenta para -3, mantendo a mesma duração. 2 PDR."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração da Cerejeira.md:L68; Respiração da Cerejeira.md:L62",
         "note": "Nível 2 - A penalidade aumenta para -3, mantendo a mesma duração. 2 PDR."
       },
       {
@@ -131,12 +182,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Cerejeira.md",
+        "mechanic": "utilidade",
         "cost": {
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -157,7 +208,42 @@
         "damage": [],
         "test": null,
         "apply": [],
-        "buff": [],
+        "buff": [
+          {
+            "target": "alvo",
+            "stat": "acerto",
+            "value": -3,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "enquanto-area",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "mantém -3 nos ataques inimigos, até o final do próximo turno do praticante (L70)",
+            "minBreathingLevel": null,
+            "when": ""
+          },
+          {
+            "target": "aliado",
+            "stat": "acerto",
+            "value": 1,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "enquanto-area",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "+1 no Acerto de aliados que atacam a partir do corredor, mesma duração (L70)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
         "resource": [],
         "limits": {
           "perTurn": null,
@@ -165,14 +251,21 @@
           "perRound": null,
           "cooldown": null
         },
-        "area": null,
+        "area": {
+          "shape": "linha",
+          "radius": null,
+          "length": 5,
+          "maxTargets": null,
+          "includesAllies": true,
+          "turns": null
+        },
         "move": null,
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 3 - Mantém -3 no Acerto inimigo e concede +1 no Acerto dos aliados que atacarem a partir do corredor. O efeito dura até o final do próximo turno do praticante. 3 PDR."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração da Cerejeira.md:L70; Respiração da Cerejeira.md:L62",
         "note": "Nível 3 - Mantém -3 no Acerto inimigo e concede +1 no Acerto dos aliados que atacarem a partir do corredor. O efeito dura até o final do próximo turno do praticante. 3 PDR."
       },
       {
@@ -181,12 +274,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Cerejeira.md",
+        "mechanic": "utilidade",
         "cost": {
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -207,7 +300,42 @@
         "damage": [],
         "test": null,
         "apply": [],
-        "buff": [],
+        "buff": [
+          {
+            "target": "alvo",
+            "stat": "acerto",
+            "value": -3,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "enquanto-area",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "mantém -3 nos ataques inimigos (L72)",
+            "minBreathingLevel": null,
+            "when": ""
+          },
+          {
+            "target": "aliado",
+            "stat": "acerto",
+            "value": 2,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "enquanto-area",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "+2 no Acerto de aliados que atacam a partir do corredor (L72)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
         "resource": [],
         "limits": {
           "perTurn": null,
@@ -215,25 +343,35 @@
           "perRound": null,
           "cooldown": null
         },
-        "area": null,
+        "area": {
+          "shape": "linha",
+          "radius": null,
+          "length": 5,
+          "maxTargets": null,
+          "includesAllies": true,
+          "turns": null
+        },
         "move": null,
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 4 - Mantém -3 no Acerto inimigo e aumenta o bônus dos aliados para +2, com a mesma duração. 3 PDR."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração da Cerejeira.md:L72; Respiração da Cerejeira.md:L62",
         "note": "Nível 4 - Mantém -3 no Acerto inimigo e aumenta o bônus dos aliados para +2, com a mesma duração. 3 PDR."
       }
     ],
     "variants": [],
     "effects": [],
     "uncertain": [],
-    "unresolved": [],
+    "unresolved": [
+      "L62: o corredor tem 2 m de largura, e o contrato só tem comprimento (area.length); a largura fica sem campo.",
+      "L74: os efeitos só valem para ataques que atendam às condições de posicionamento do corredor: condição de origem sem campo."
+    ],
     "source": "Respiração da Cerejeira.md"
   },
   "folder": "b16fd89fdfbfdfe5",
-  "sort": 10,
+  "sort": 20,
   "flags": {},
   "effects": [],
   "_stats": {}

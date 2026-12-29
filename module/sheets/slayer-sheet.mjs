@@ -8,31 +8,96 @@ import {
     ORIGINS,
     catalogChoices,
     catalogLabel,
-    originMilestones,
 } from '../core/progression.mjs';
+import {
+    classAbilityRows,
+    giftAbilityRows,
+    originAbilityRows,
+} from '../core/origin-class-abilities.mjs';
+import { useOriginClassAbility } from '../apps/origin-class-use.mjs';
 import { ILLUMINATION_MASTERIES, stageAbilities } from '../core/abilities.mjs';
 import { originDie } from '../core/creation.mjs';
 import { BONUS_CHANNELS, CHANNEL_LABELS, METALS } from '../core/bonuses.mjs';
-import { damageLabel, formEffectLine, formsFor } from '../core/breathing.mjs';
+import { catalogExecIdOf, formsFor, isOutOfPatch } from '../core/breathing.mjs';
 import { effectHtml } from '../core/effect-text.mjs';
-import { giftMilestones, originAbilityText } from '../core/origin-texts.mjs';
-import { COMBAT_TESTS, ROLL_MODES, manualTerm } from '../core/checks.mjs';
-import { levelEvents, LEVELS } from '../core/levels.mjs';
-import { shortMilestoneLabel } from '../core/milestone-summary.mjs';
+import { COMBAT_TESTS } from '../core/checks.mjs';
 import { STATUSES } from '../core/statuses.mjs';
+import {
+    concentracaoBloqueio,
+    recuperacaoBloqueio,
+    recuperacaoDados,
+    recuperacaoEfeitos,
+    recuperacaoModoTeste,
+} from '../core/respiracoes-suporte.mjs';
+import { defenseWithoutBonus, statusModifiers } from '../core/status-rules.mjs';
 import { SlayerCreationApp } from '../apps/slayer-creation.mjs';
-import { BreathingCreator } from '../apps/breathing-creator.mjs';
+import { PactoCeremonyApp, playUrnaAnimation } from '../apps/pacto-ceremony.mjs';
+import { SYSTEM_ID, chatNotice, rollToChat, nasDialog, nasConfirm } from '../apps/rolls.mjs';
+import { setTradeOpen, startItemTrade, startMoneyTrade } from '../apps/trade.mjs';
+import { TRADE_ITEM_TYPES } from '../core/trade.mjs';
+import {
+    ALLY_WILL_CLASH_BONUS,
+    LIBERATION_REQUIREMENTS,
+    POSSESSION_PHASES,
+    URNA_WEAPONS,
+    advancePossession,
+    canAdvanceStage,
+    clampAllies,
+    naturalD20,
+    possessionReachedTotal,
+    recoverPossession,
+    rupturaResult,
+    willClashResult,
+} from '../core/pacto.mjs';
+import {
+    pactoAllyCap,
+    pactoAnimationOnActivate,
+    pactoAnimationOnStage,
+    worldCurrency,
+} from '../settings.mjs';
+import { askFormItemLevel, useFormItem } from '../apps/form-item-use.mjs';
+import { dropTypedForm } from '../apps/forms-items-sync.mjs';
+import { breathingLevelsOf } from '../core/forms-items-sync.mjs';
+import { catalogRowsOf, groupTechniques, techniqueRows } from '../core/forms-rows.mjs';
+import {
+    DOMINIO_ATRIBUTOS,
+    ESTUDO_ATRIBUTOS,
+    FRAGMENTOS_POR_FORMA,
+    PERGAMINHO_FLAG_KEY,
+    PERGAMINHO_FLAG_SCOPE,
+    estadoForma,
+    podeUsarForma,
+    registrarDominio,
+    registrarEstudo,
+} from '../core/pergaminhos.mjs';
+import { ITEM_TYPES } from '../core/forms-item.mjs';
+import { breathingIconPath } from '../core/breathing-icons.mjs';
+import { clampBreathingResource, formSideInfo } from '../core/breathing-resources.mjs';
+import {
+    MARCA_PHYSICAL_ATTRS,
+    MARCA_PULSE_CD,
+    MARCA_REFUSE_DEATH_PDR,
+    MARCA_RUPTURE_PDR,
+    canRefuseDeath,
+    resolveScarAttr,
+} from '../core/marca.mjs';
 import { deleteVariation, editVariation } from '../apps/variation-dialog.mjs';
 import { CLASSES, findClass } from '../core/classes.mjs';
 import { levelUp } from '../apps/level-up.mjs';
+import { levelDown } from '../apps/level-down.mjs';
+import { resetCharacter } from '../apps/character-reset.mjs';
+import { abrirDiarioJ } from '../apps/journal-hud.mjs';
+import { NICHIRIN_CORES, NICHIRIN_METAIS, corPorD12 } from '../core/character-journal.mjs';
 import {
     rollCheck,
     blockedByDeath,
     applyToActor,
+    applyExhaustion,
     useForm,
     askRoll,
     askFormLevel,
     askAttack,
+    ataqueGasto,
     attackWithWeapon,
     toggleEquip,
     useGear,
@@ -40,8 +105,6 @@ import {
     weaponThreshold,
     askDamage,
     rollDamageEntries,
-    rollModifiers,
-    consumeUsed,
     addReminder,
     removeReminder,
     useFreeze,
@@ -51,18 +114,51 @@ import {
     releaseRest,
     activateField,
     activateAbsoluteForm,
+    activateConcentracao,
+    activateRecuperacao,
+    ajudaDeAliado,
+    recuperarFolego,
+    rollInitiativeProposal,
 } from '../apps/combat-actions.mjs';
 import { FREEZE_STACKS, flameTier } from '../core/passives.mjs';
 import { REMINDER_MODES, REMINDER_SCOPES, reminderSummary } from '../core/reminders.mjs';
-import { INITIATIVE_FORMULA } from '../core/combat.mjs';
 import { breathingOptions, dualBreathingContext, secondaryUpdate } from './dual-breathing-ui.mjs';
-import { animateBars, makeTabs, restoredSheetHeight } from './sheet-ui.mjs';
+import { animateBars, makeTabs, maximizeSheet, minimizeSheet } from './sheet-ui.mjs';
 import { proficientByLegacyName, profileLabel, weaponProficient } from '../core/weapons.mjs';
 import { GEAR_CATEGORIES, RARITIES } from '../data/items.mjs';
 import { DAMAGE_TYPES } from '../core/damage.mjs';
 import { guardActions } from '../apps/error-log.mjs';
+import { SKILLS } from '../core/skills.mjs';
+import { signedBonus } from '../core/oni.mjs';
 const { HandlebarsApplicationMixin, DialogV2 } = foundry.applications.api;
 const { ActorSheetV2 } = foundry.applications.sheets;
+const esc = (t) =>
+    String(t ?? '').replace(
+        /[&<>"']/g,
+        (c) =>
+            ({
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                '"': '&quot;',
+                "'": '&#39;',
+            })[c]
+    );
+/** Visibilidade do familiar (v3.0 §3.3). `oculto` = card só para Mestre e donos. */
+const FAMILIAR_VISIBILITY_OPTIONS = Object.freeze([
+    {
+        id: 'oculto',
+        label: 'Oculto (só Mestre e donos)',
+    },
+    {
+        id: 'cacadores',
+        label: 'Só Caçadores',
+    },
+    {
+        id: 'todos',
+        label: 'Todos',
+    },
+]);
 const ATTRIBUTES = Object.freeze([
     {
         id: 'vit',
@@ -109,80 +205,6 @@ const ATTRIBUTES = Object.freeze([
 ]);
 const ATTR = Object.fromEntries(ATTRIBUTES.map((a) => [a.id, a]));
 /** Skill → attribute pairing: table rule (perguntas-abertas #4). Percepção asks visual/auditiva (bonus channels). */
-const SKILLS = Object.freeze([
-    {
-        name: 'Arremesso',
-        attr: 'for',
-    },
-    {
-        name: 'Atletismo',
-        attr: 'for',
-    },
-    {
-        name: 'Arrombamento',
-        attr: 'dex',
-    },
-    {
-        name: 'Acrobacia',
-        attr: 'dex',
-    },
-    {
-        name: 'Corrida',
-        attr: 'dex',
-    },
-    {
-        name: 'História',
-        attr: 'int',
-    },
-    {
-        name: 'Intuição',
-        attr: 'sab',
-    },
-    {
-        name: 'Religião',
-        attr: 'sab',
-    },
-    {
-        name: 'Foco',
-        attr: 'fdv',
-    },
-    {
-        name: 'Adestramento',
-        attr: 'fdv',
-    },
-    {
-        name: 'Percepção',
-        attr: 'sab',
-    },
-    {
-        name: 'Linguística',
-        attr: 'int',
-    },
-    {
-        name: 'Sobrevivência',
-        attr: 'sab',
-    },
-    {
-        name: 'Enganação',
-        attr: 'car',
-    },
-    {
-        name: 'Investigação',
-        attr: 'int',
-    },
-    {
-        name: 'Presença',
-        attr: 'car',
-    },
-    {
-        name: 'Etiqueta',
-        attr: 'car',
-    },
-    {
-        name: 'Performance',
-        attr: 'car',
-    },
-]);
 const ACTION_SLOTS = Object.freeze([
     {
         key: 'movimento',
@@ -295,14 +317,182 @@ const INV_FILTERS = Object.freeze([
 const kg = (n) =>
     `${(Math.round(n * 10) / 10).toLocaleString('pt-BR', { minimumFractionDigits: 1 })} kg`;
 const pct = (value, max) => (max > 0 ? Math.min(100, Math.max(0, (value / max) * 100)) : 0);
-/** Milestone shown on the sheet: short name, full catalog label kept as the tooltip. */
-const shortEvent = (event) => ({
-    ...event,
-    label: shortMilestoneLabel(event.label),
-    full: event.label,
-});
 const sourcesText = (sources) =>
     sources.map((s) => `${s.label} ${s.value > 0 ? '+' : ''}${s.value}`).join(' · ');
+/**
+ * Avanço de Liberação (I→II, II→III): só com os quatro requisitos marcados pelo Mestre.
+ * Grava estágio, nome e zera os requisitos no mesmo update; cancelar o diálogo não altera nada.
+ * Quem chama confere a permissão de edição (a ficha confere isEditable; a macro do Mestre confere isGM).
+ */
+export async function advancePactoStage(actor) {
+    const p = actor.system.pacto ?? {};
+    const gate = canAdvanceStage({
+        stage: p.stage,
+        liberation: p.liberation,
+    });
+    if (!gate.ok) return ui.notifications.warn(gate.reason);
+    const name = await DialogV2.wait(
+        nasDialog({
+            window: {
+                title: `${gate.nextLabel} · ${p.demonName || 'Demônio'}`,
+            },
+            content: `<div class="nas-dialog">
+            <p>Os quatro requisitos estão marcados. Dê um nome a esta Liberação (opcional): ele aparece na ficha e no card.</p>
+            <label class="nas-dialog-field">Nome da Liberação<input type="text" name="name" maxlength="60" value=""></label>
+        </div>`,
+            buttons: [
+                {
+                    action: 'advance',
+                    label: `Avançar para ${gate.nextLabel}`,
+                    default: true,
+                    callback: (e, b) => String(b.form.elements.name.value ?? '').trim(),
+                },
+                // Callback que devolve false: o Foundry troca retorno null por action ('cancel'); false passa intacto.
+                {
+                    action: 'cancel',
+                    label: 'Cancelar',
+                    callback: () => false,
+                },
+            ],
+            rejectClose: false,
+        })
+    );
+    if (name === null || name === false) return;
+    // Revalida: o estado pode ter mudado com o diálogo aberto.
+    const fresh = actor.system.pacto ?? {};
+    const again = canAdvanceStage({
+        stage: fresh.stage,
+        liberation: fresh.liberation,
+    });
+    if (!again.ok) return ui.notifications.warn(again.reason);
+    const update = {
+        'system.pacto.stage': again.next,
+        [again.next === 2 ? 'system.pacto.firstLiberationName' : 'system.pacto.trueLiberationName']:
+            name || again.nextLabel,
+    };
+    for (const r of LIBERATION_REQUIREMENTS) update[`system.pacto.liberation.${r.key}`] = false;
+    await actor.update(update);
+    const title = again.nextLabel;
+    await chatNotice(
+        actor,
+        `<div class="nas-chat-card nas-chat-card--pacto">
+            <h3>${esc(title)} · ${esc(fresh.weaponName || 'Arma de Pacto')}</h3>
+            <p><strong>${esc(actor.name)}</strong> cumpriu os quatro requisitos${name ? ` e nomeia a Liberação <em>${esc(name)}</em>` : ''}.</p>
+            <p class="nas-muted">Os requisitos da próxima Liberação voltam a ser marcados pelo Mestre.</p>
+        </div>`
+    );
+    if (pactoAnimationOnStage()) {
+        void playUrnaAnimation({
+            title,
+            subtitle: name || `${fresh.weaponName || 'A arma'} se transforma.`,
+            weaponName: fresh.weaponName || 'Arma de Pacto',
+            demonName: fresh.demonName || '',
+            broadcast: true,
+        });
+    }
+}
+/**
+ * Painel "Respirações de Suporte" (02 - Combate/Respirações de Suporte): Recuperação (Ação Especial), Concentração Total
+ * (Estágio 2 com Ação Especial no início do turno; Estágio 3 pelo treino) e o treino da Mansão Borboleta, que só o Mestre
+ * marca (macro com guarda de GM). Monta só dados para o template; regra fica em core/respiracoes-suporte.mjs.
+ */
+function suporteContext(actor, data, d) {
+    const sup = data.suporte ?? {};
+    const emCombate = Boolean(game.combat?.started);
+    const especialGasta = Boolean(data.actions?.especial);
+    const dados = recuperacaoDados(data.level);
+    const bloqueioRec = recuperacaoBloqueio({
+        ofegante: actor.statuses.has('ofegante'),
+        aBeiraDaMorte: actor.statuses.has('beira_da_morte'),
+        sucessoNoCombate: Boolean(sup.recuperacao?.sucessoCombate),
+    });
+    const motivoRec = !emCombate
+        ? 'Ative em combate.'
+        : (bloqueioRec ?? (especialGasta ? 'A Ação Especial deste turno já foi gasta.' : ''));
+    const acoesGastas = ['movimento', 'ataque', 'unica', 'completa', 'especial'].filter(
+        (k) => data.actions?.[k]
+    ).length;
+    const motivoConc = !emCombate
+        ? 'Ative em combate.'
+        : concentracaoBloqueio({
+              estagio2: Boolean(d.suporte?.estagio2),
+              pdrAtual: data.resources.pdr.value,
+              ofegante: actor.statuses.has('ofegante'),
+              ativa: Boolean(sup.concentracao?.ativa),
+              acoesGastas,
+              emCombateDoTurno: game.combat?.combatant?.actor?.id === actor.id,
+          });
+    const nomeFadiga = (id) => STATUSES.find((s) => s.id === id)?.name ?? id;
+    const treino = sup.treino ?? {};
+    const efeitos = recuperacaoEfeitos(data.level);
+    return {
+        emCombate,
+        recuperacao: {
+            nivel: dados.nivel,
+            cd: dados.cd,
+            pdv: dados.pdv.formula,
+            pdr: dados.pdr.formula,
+            podeAtivar: !motivoRec,
+            motivo: motivoRec,
+            tentou: Boolean(sup.recuperacao?.tentouCombate),
+            sucesso: Boolean(sup.recuperacao?.sucessoCombate),
+            venenoIgnorado: Boolean(sup.recuperacao?.venenoIgnorado),
+            fadigaSuspensa: sup.recuperacao?.fadigaSuspensa
+                ? nomeFadiga(sup.recuperacao.fadigaSuspensa)
+                : '',
+            desvantagem:
+                recuperacaoModoTeste({
+                    pdrAtual: data.resources.pdr.value,
+                }) === 'desvantagem',
+            sangramento: efeitos.removeSangramento,
+            veneno: efeitos.ignoraVeneno,
+            fadiga: efeitos.suspendeFadiga,
+        },
+        concentracao: {
+            estagio2: Boolean(d.suporte?.estagio2),
+            estagio3: Boolean(d.suporte?.estagio3),
+            ativa: Boolean(d.suporte?.concentracaoAtiva),
+            fdv: sup.concentracao?.fdv ?? 0,
+            // Última rodada da duração (a ativação conta como a primeira, L102): o número não envelhece entre renders.
+            ateRodada: sup.concentracao?.ativa
+                ? (Number(sup.concentracao.inicioRodada) || 0) +
+                  Math.max(1, Number(sup.concentracao.fdv) || 0) -
+                  1
+                : null,
+            podeAtivar: Boolean(d.suporte?.estagio2) && !motivoConc && !sup.concentracao?.ativa,
+            motivo: motivoConc,
+            bonusVit: d.suporte?.bonusVit ?? 0,
+            bonusMovimento: d.suporte?.bonusMovimento ?? 0,
+        },
+        ofegante: actor.statuses.has('ofegante'),
+        treino: {
+            concluido: Boolean(d.suporte?.treinoConcluido),
+            etapas: [
+                {
+                    id: 'cabacaPequena',
+                    rotulo: 'Cabaça Pequena (VIT, CD 14)',
+                    marcado: Boolean(treino.cabacaPequena),
+                },
+                {
+                    id: 'cabacaMedia',
+                    rotulo: 'Cabaça Média (VIT + FDV, CD 16)',
+                    marcado: Boolean(treino.cabacaMedia),
+                },
+                {
+                    id: 'cabacaGigante',
+                    rotulo: 'Cabaça Gigante (VIT + FDV, CD 18)',
+                    marcado: Boolean(treino.cabacaGigante),
+                },
+                {
+                    id: 'cha',
+                    rotulo: 'Copo de Chá (DEX, CD 20, opcional)',
+                    marcado: Boolean(treino.cha),
+                },
+            ],
+            gm: game.user.isGM,
+        },
+    };
+}
 export class SlayerSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
     tabGroups = {
         primary: 'personagem',
@@ -315,9 +505,10 @@ export class SlayerSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
     };
     static DEFAULT_OPTIONS = {
         classes: ['nas-sheet', 'nas-slayer-sheet'],
+        // Janela padrão 798×928 (medida da ficha em uso); o conteúdo se adapta pela largura da janela.
         position: {
-            width: 1440,
-            height: 860,
+            width: 798,
+            height: 928,
         },
         window: {
             resizable: true,
@@ -326,56 +517,91 @@ export class SlayerSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
             submitOnChange: true,
             closeOnSubmit: false,
         },
-        actions: guardActions({
-            nav: this._onNav,
-            attribute: this._onAttribute,
-            skill: this._onSkill,
-            combat: this._onCombat,
-            initiative: this._onInitiative,
-            useForm: this._onUseForm,
-            toggleStatus: this._onToggleStatus,
-            toggleAction: this._onToggleAction,
-            resetTurn: this._onResetTurn,
-            deathMark: this._onDeathMark,
-            fall: this._onFall,
-            toggleEpic: this._onToggleEpic,
-            selfDamage: this._onSelfDamage,
-            startCreation: this._onStartCreation,
-            createBreathing: this._onCreateBreathing,
-            createSecondaryBreathing: this._onCreateSecondaryBreathing,
-            addVariation: this._onAddVariation,
-            editVariation: this._onEditVariation,
-            removeVariation: this._onRemoveVariation,
-            levelUp: this._onLevelUp,
-            unfinished: this._onUnfinished,
-            invFilter: this._onInvFilter,
-            invSelect: this._onInvSelect,
-            equipItem: this._onEquipItem,
-            toggleProficient: this._onToggleProficient,
-            attackWeapon: this._onAttackWeapon,
-            useItem: this._onUseItem,
-            editItem: this._onEditItem,
-            deleteItem: this._onDeleteItem,
-            addCatalogWeapon: this._onAddCatalogWeapon,
-            createItem: this._onCreateItem,
-            setProfile: this._onSetProfile,
-            rollDamageDialog: this._onRollDamageDialog,
-            addReminder: this._onAddReminder,
-            removeReminder: this._onRemoveReminder,
-            addResistance: this._onAddResistance,
-            removeResistance: this._onRemoveResistance,
-            addVulnerability: this._onAddVulnerability,
-            removeVulnerability: this._onRemoveVulnerability,
-            useFreeze: this._onUseFreeze,
-            windLongRest: this._onWindLongRest,
-            stabilize: this._onStabilize,
-            rest: this._onRest,
-            restRelease: this._onRestRelease,
-            field: this._onField,
-            absoluteForm: this._onAbsoluteForm,
-            awakenMundoTransparente: this._onAwakenMundoTransparente,
-            evolveMundoTransparente: this._onEvolveMundoTransparente,
-        }, 'SlayerSheet'),
+        actions: guardActions(
+            {
+                nav: this._onNav,
+                attribute: this._onAttribute,
+                skill: this._onSkill,
+                combat: this._onCombat,
+                initiative: this._onInitiative,
+                useForm: this._onUseForm,
+                toggleStatus: this._onToggleStatus,
+                toggleAction: this._onToggleAction,
+                resetTurn: this._onResetTurn,
+                deathMark: this._onDeathMark,
+                fall: this._onFall,
+                toggleEpic: this._onToggleEpic,
+                selfDamage: this._onSelfDamage,
+                startCreation: this._onStartCreation,
+                addVariation: this._onAddVariation,
+                editVariation: this._onEditVariation,
+                removeVariation: this._onRemoveVariation,
+                levelUp: this._onLevelUp,
+                levelDown: this._onLevelDown,
+                abrirDiario: this._onAbrirDiario,
+                resetCharacter: this._onResetCharacter,
+                unfinished: this._onUnfinished,
+                invFilter: this._onInvFilter,
+                invSelect: this._onInvSelect,
+                equipItem: this._onEquipItem,
+                toggleProficient: this._onToggleProficient,
+                attackWeapon: this._onAttackWeapon,
+                useItem: this._onUseItem,
+                editItem: this._onEditItem,
+                deleteItem: this._onDeleteItem,
+                addCatalogWeapon: this._onAddCatalogWeapon,
+                createItem: this._onCreateItem,
+                setProfile: this._onSetProfile,
+                rollDamageDialog: this._onRollDamageDialog,
+                addReminder: this._onAddReminder,
+                removeReminder: this._onRemoveReminder,
+                addResistance: this._onAddResistance,
+                removeResistance: this._onRemoveResistance,
+                addVulnerability: this._onAddVulnerability,
+                removeVulnerability: this._onRemoveVulnerability,
+                useFreeze: this._onUseFreeze,
+                windLongRest: this._onWindLongRest,
+                stabilize: this._onStabilize,
+                rest: this._onRest,
+                restRelease: this._onRestRelease,
+                field: this._onField,
+                absoluteForm: this._onAbsoluteForm,
+                suporteRecuperacao: this._onSuporteRecuperacao,
+                suporteConcentracao: this._onSuporteConcentracao,
+                suporteFolego: this._onSuporteFolego,
+                suporteAliado: this._onSuporteAliado,
+                awakenMundoTransparente: this._onAwakenMundoTransparente,
+                evolveMundoTransparente: this._onEvolveMundoTransparente,
+                awakenMarca: this._onAwakenMarca,
+                activateMarca: this._onActivateMarca,
+                deactivateMarca: this._onDeactivateMarca,
+                marcaExtraAttack: this._onMarcaExtraAttack,
+                marcaCorte: this._onMarcaCorte,
+                marcaRefuseDeath: this._onMarcaRefuseDeath,
+                marcaReflex: this._onMarcaReflex,
+                openPactoCeremony: this._onOpenPactoCeremony,
+                replayUrnaVideo: this._onReplayUrnaVideo,
+                togglePactoActive: this._onTogglePactoActive,
+                pactoRuptura: this._onPactoRuptura,
+                pactoWillClash: this._onPactoWillClash,
+                pactoRecoverPossession: this._onPactoRecoverPossession,
+                pactoAdvanceStage: this._onPactoAdvanceStage,
+                pactoConcession: this._onPactoConcession,
+                pactoFamiliar: this._onPactoFamiliar,
+                pactWeapon: this._onPactWeapon,
+                useFormItem: this._onUseFormItem,
+                useClassOriginAbility: this._onUseClassOriginAbility,
+                adjBreathingResource: this._onAdjBreathingResource,
+                toggleBreathingState: this._onToggleBreathingState,
+                sendItem: this._onSendItem,
+                sendMoney: this._onSendMoney,
+                toggleTradeOpen: this._onToggleTradeOpen,
+                rollNichirinColor: this._onRollNichirinColor,
+                estudarPergaminho: this._onEstudarPergaminho,
+                dominarPergaminho: this._onDominarPergaminho,
+            },
+            'SlayerSheet'
+        ),
     };
     static PARTS = {
         body: {
@@ -422,11 +648,26 @@ export class SlayerSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
         });
         const className = findClass(data.classId)?.name;
         const b = d.bonuses;
+        const acertoStatus = statusModifiers(actor.statuses, {
+            channel: 'acerto',
+            melee: null,
+        });
+        // Defesas: mesma soma de status que a rolagem (Esquiva por DEX, Bloqueio por FOR); Desnorteado zera a defesa.
+        const bloqueioStatus = statusModifiers(actor.statuses, {
+            channel: 'bloqueio',
+            attrId: 'for',
+            melee: null,
+        });
+        const esquivaStatus = statusModifiers(actor.statuses, {
+            channel: 'esquiva',
+            attrId: 'dex',
+            melee: null,
+        });
+        const semBonusDefesa = (channel) => defenseWithoutBonus(actor.statuses, channel);
         const breathing = d.breathing;
         const forms = breathing ? formsFor(breathing, d.breathingLevel) : [];
         const activeStatuses = actor.statuses;
         const groups = [...new Set(STATUSES.map((s) => s.group))];
-        const nextEvents = level < MAX_SLAYER_LEVEL && level >= 1 ? levelEvents(level + 1) : [];
         const inventory = await this._inventoryContext();
         return {
             ...context,
@@ -437,8 +678,14 @@ export class SlayerSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
             editable: this.isEditable,
             isGM: game.user.isGM,
             gmEditable: this.isEditable && game.user.isGM,
+            // Troca entre fichas (apps/trade.mjs): quem é dono da ficha envia; o Mestre libera NPCs para jogadores.
+            canSend: this.document.isOwner,
+            hasPlayerOwner: Boolean(this.document.hasPlayerOwner),
+            tradeOpen: this.document.getFlag(SYSTEM_ID, 'tradeOpen') === true,
             notCreated: level < 1,
             canLevelUp: this.isEditable && level >= 1 && level < MAX_SLAYER_LEVEL,
+            canLevelDown: this.isEditable && level > 1 && level <= MAX_SLAYER_LEVEL,
+            canReset: this.isEditable && level >= 1,
             ...makeTabs(NAV, active),
             resources,
             attributes: ATTRIBUTES.map((a) => ({
@@ -452,8 +699,11 @@ export class SlayerSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
                 attrLabel: ATTR[s.attr].name,
                 color: ATTR[s.attr].color,
                 value: d.attributes[s.attr],
+                valueText: signedBonus(d.attributes[s.attr]),
             })),
+            // Cabeçalho: Origem de Caçador, Classe, Rank e Respiração (o texto completo fica no Diário J).
             identityLine: [
+                catalogLabel(ORIGINS, data.originId) || null,
                 d.classVisible && className ? className : null,
                 d.classRank ? `Rank ${d.classRank}` : null,
                 breathing?.name ?? (data.breathing || null),
@@ -463,64 +713,69 @@ export class SlayerSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
             classShown: d.classVisible,
             className: className ?? '',
             breathingName: breathing?.name ?? data.breathing,
-            breathingDescription: breathing?.custom ? (breathing.description ?? '') : '',
-            hasCustomBreathing: !!breathing?.custom,
-            breathingIcon:
-                breathing && !breathing.custom
-                    ? `systems/night-assassins/assets/icons/breathing/resp_${breathing.key === 'flores' ? 'flor' : breathing.key === 'insetos' ? 'inseto' : breathing.key}.webp`
-                    : '',
+            breathingIcon: breathing && !breathing.custom ? breathingIconPath(breathing.key) : '',
+            // Respiração guardada fora do patch atual: a ficha segue usando-a, só avisa.
+            breathingOutOfPatch:
+                Boolean(breathing) && !breathing.custom && isOutOfPatch(breathing.key),
+            // Moeda do mundo (nome e símbolo) para o bloco de dinheiro do Inventário.
+            currency: worldCurrency(),
             breathingPassives: this._passivesContext(forms),
-            breathingForms: forms
-                .filter((f) => !f.passive)
-                .map((f) => ({
-                    id: f.id,
-                    name: f.name,
-                    nameJp: f.nameJp,
-                    unlocked: f.unlocked,
-                    req: f.requiredBreathingLevel,
-                    levels:
-                        f.available.length > 1
-                            ? `${f.available[0].level}–${f.entry.level}`
-                            : f.entry
-                              ? String(f.entry.level)
-                              : '—',
-                    cost:
-                        f.available.length > 1
-                            ? `${Math.min(...f.available.map((l) => l.cost))}–${Math.max(...f.available.map((l) => l.cost))}`
-                            : (f.entry?.cost ?? '—'),
-                    damage: damageLabel(f.entry?.damage) || '—',
-                    // One mechanical line in the table; the full Form text is collapsed in the row.
-                    effect: effectHtml(formEffectLine(f, f.entry)),
-                    detail: effectHtml(f.description || f.entry?.effect || ''),
-                    action: f.action.keys.length ? f.action.label : '—',
-                    affordable: f.available.some((l) => data.resources.pdr.value >= l.cost),
+            techniqueGroups: groupTechniques(
+                techniqueRows({
+                    items: actor.items.contents,
+                    levels: breathingLevelsOf(d),
+                    catalogRows: this._catalogRows(d),
+                    primaryKey: d.breathing?.key ?? '',
+                    pergaminhos: actor.getFlag(PERGAMINHO_FLAG_SCOPE, PERGAMINHO_FLAG_KEY) ?? {},
+                })
+            ).map((group) => ({
+                ...group,
+                rows: group.rows.map((row) => ({
+                    ...row,
+                    effect: effectHtml(row.effect),
+                    detail: effectHtml(row.detail),
                 })),
+            })),
             formsMissing: breathing && !breathing.formsCatalogued && !breathing.custom,
             combatStats: [
                 {
                     label: 'Acerto',
                     icon: 'fa-crosshairs',
                     test: 'acerto',
-                    value: `+${Math.max(d.attributes.for, d.attributes.dex) + b.acerto.total}`,
-                    hint: `FOR ${d.attributes.for} ou DEX ${d.attributes.dex}${b.acerto.total ? ` · ${sourcesText(b.acerto.sources)}` : ''}`,
+                    // Mesmo total que a rolagem de Acerto usa (combat-actions attackRoll): bônus do canal + status do Acerto.
+                    value: signedBonus(
+                        Math.max(d.attributes.for, d.attributes.dex) +
+                            b.acerto.total +
+                            acertoStatus.total
+                    ),
+                    hint: `FOR ${d.attributes.for} ou DEX ${d.attributes.dex}${b.acerto.total ? ` · ${sourcesText(b.acerto.sources)}` : ''}${acertoStatus.parts.length ? ` · ${acertoStatus.parts.map((p) => `${p.label} ${p.value}`).join(', ')}` : ''}`,
                 },
                 {
                     label: 'Bloqueio',
                     icon: 'fa-shield-halved',
                     test: 'bloqueio',
-                    value: `+${d.attributes.for + b.bloqueio.total}`,
-                    hint: `FOR ${d.attributes.for}${b.bloqueio.total ? ` · ${sourcesText(b.bloqueio.sources)}` : ''}`,
+                    // Mesmo total da rolagem de Bloqueio (rollCheck): canal + status; Desnorteado zera a defesa.
+                    value: signedBonus(
+                        semBonusDefesa('bloqueio')
+                            ? 0
+                            : d.attributes.for + b.bloqueio.total + bloqueioStatus.total
+                    ),
+                    hint: `FOR ${d.attributes.for}${b.bloqueio.total ? ` · ${sourcesText(b.bloqueio.sources)}` : ''}${bloqueioStatus.parts.length ? ` · ${bloqueioStatus.parts.map((p) => `${p.label} ${p.value}`).join(', ')}` : ''}`,
                 },
                 {
                     label: 'Esquiva',
                     icon: 'fa-person-running',
                     test: 'esquiva',
-                    value: `+${d.attributes.dex + b.esquiva.total}`,
-                    hint: `DEX ${d.attributes.dex}${b.esquiva.total ? ` · ${sourcesText(b.esquiva.sources)}` : ''}`,
+                    value: signedBonus(
+                        semBonusDefesa('esquiva')
+                            ? 0
+                            : d.attributes.dex + b.esquiva.total + esquivaStatus.total
+                    ),
+                    hint: `DEX ${d.attributes.dex}${b.esquiva.total ? ` · ${sourcesText(b.esquiva.sources)}` : ''}${esquivaStatus.parts.length ? ` · ${esquivaStatus.parts.map((p) => `${p.label} ${p.value}`).join(', ')}` : ''}`,
                 },
             ],
             initiative: {
-                value: `+${d.attributes.dex + b.iniciativa.total}`,
+                value: signedBonus(d.attributes.dex + b.iniciativa.total),
                 hint: `Proposta de mesa: 1d20 + DEX ${d.attributes.dex}${b.iniciativa.total ? ` · ${sourcesText(b.iniciativa.sources)}` : ''}`,
             },
             bonusList: BONUS_CHANNELS.map((c) => ({
@@ -530,9 +785,13 @@ export class SlayerSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
                 total: b[c].total,
                 sources: sourcesText(b[c].sources),
             })),
+            // Completa não é reserva própria: está gasta quando Movimento ou Ataque já foram (Tipos de ação.md:64-68).
             actionSlots: ACTION_SLOTS.map((s) => ({
                 ...s,
-                used: data.actions[s.key],
+                used:
+                    s.key === 'completa'
+                        ? Boolean(data.actions.movimento || data.actions.ataque)
+                        : data.actions[s.key],
             })),
             deathPips: [1, 2, 3].map((n) => ({
                 n,
@@ -559,9 +818,18 @@ export class SlayerSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
                 illuminationMastery: data.abilities?.illuminationMastery ?? '',
                 campoAspect: data.abilities?.campoAspect ?? '',
                 formaAbsolutaProfile: data.abilities?.formaAbsoluta ?? '',
-                masteries: Object.entries(ILLUMINATION_MASTERIES).map(([id, m]) => ({ id, ...m })),
-                forms: forms.filter((f) => f.unlocked).map((f) => ({ id: f.id, name: f.name })),
+                masteries: Object.entries(ILLUMINATION_MASTERIES).map(([id, m]) => ({
+                    id,
+                    ...m,
+                })),
+                forms: forms
+                    .filter((f) => f.unlocked)
+                    .map((f) => ({
+                        id: f.id,
+                        name: f.name,
+                    })),
             },
+            suporte: suporteContext(actor, data, d),
             mundoTransparente: {
                 visible:
                     level >= 7 ||
@@ -571,45 +839,42 @@ export class SlayerSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
                 pontoVitalUsed: Boolean(data.mundoTransparente?.pontoVitalUsed),
                 corteAntecipadoUsed: Boolean(data.mundoTransparente?.corteAntecipadoUsed),
             },
-            milestones: {
-                patente: d.patente,
-                breathingLevel: d.breathingLevel,
-                // Short names on the sheet; the full catalog label stays in the tooltip.
-                current: (level >= 1 ? levelEvents(level) : []).map(shortEvent),
-                next: nextEvents.map(shortEvent),
-                nextPatente:
-                    level >= 1 && level < MAX_SLAYER_LEVEL
-                        ? LEVELS[String(level + 1)]?.patente
-                        : null,
-                // Rules text from origin-texts.mjs, escaped by effectHtml; ids outside the catalog get no text.
-                origin: originMilestones(d.origin, level).map((m) => {
-                    const t = originAbilityText(data.originId, m.level);
-                    return {
-                        ...m,
-                        subtitle: t?.subtitle ?? '',
-                        effect: t ? effectHtml(t.text) : '',
-                    };
-                }),
-                gift: catalogLabel(GIFTS, data.gift),
-                giftLevels: giftMilestones(data.gift, level).map((m) => ({
-                    ...m,
-                    effect: effectHtml(m.text),
-                })),
-            },
+            // Habilidades de Origem e de Classe: rótulo da fonte e botão Usar só onde a regra tem custo ou rolagem.
+            giftName: catalogLabel(GIFTS, data.gift),
+            originAbilities: originAbilityRows(data.originId, level),
+            classAbilities: classAbilityRows(data.classId, level),
+            giftAbilities: giftAbilityRows(data.gift, level),
             // A stored id removed from the catalog stays selected, so submitOnChange does not erase it.
             origins: catalogChoices(ORIGINS, data.originId),
             gifts: catalogChoices(GIFTS, data.gift),
-            classes: CLASSES.map(({ id, name }) => ({ id, name, selected: id === data.classId })),
+            classes: CLASSES.map(({ id, name }) => ({
+                id,
+                name,
+                selected: id === data.classId,
+            })),
             // Lists the stored/own Breathing too: a select without it would submit "" and erase it.
             breathings: breathingOptions({
                 stored: breathing ?? data.breathing,
                 custom: data.customBreathing,
             }),
-            dual: dualBreathingContext(data, { editable: this.isEditable, isGM: game.user.isGM }),
+            dual: dualBreathingContext(data, {
+                editable: this.isEditable,
+                isGM: game.user.isGM,
+            }),
             metals: Object.entries(METALS).map(([id, name]) => ({
                 id,
                 name,
                 selected: id === data.metal,
+            })),
+            nichirinMetais: NICHIRIN_METAIS.map((m) => ({
+                id: m.id,
+                nome: m.nome,
+                selected: m.id === (data.nichirin?.metal ?? ''),
+            })),
+            nichirinCores: NICHIRIN_CORES.map((c) => ({
+                id: c.id,
+                nome: c.nome,
+                selected: c.id === (data.nichirin?.cor ?? ''),
             })),
             metalUnlocked: level >= 2,
             originName: catalogLabel(ORIGINS, data.originId),
@@ -646,7 +911,120 @@ export class SlayerSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
                 id: t,
                 label: DAMAGE_TYPES[t] ?? t,
             })),
+            alma: {
+                ...(d.alma ?? {}),
+                raw: data.alma ?? {},
+            },
+            pacto: {
+                ...(d.pacto ?? {}),
+                raw: data.pacto ?? {},
+                relationMarks: (data.pacto?.relationMarks ?? []).filter(Boolean),
+                familiarVisibility: FAMILIAR_VISIBILITY_OPTIONS.map((o) => ({
+                    ...o,
+                    selected: o.id === (data.pacto?.familiarVisible || 'cacadores'),
+                })),
+            },
+            marca: {
+                visible: level >= 12 || Boolean(data.marca?.awakened) || game.user.isGM,
+                ...(d.marca ?? {}),
+                raw: data.marca ?? {},
+                scarLabel: d.marca?.scarAttr ? d.marca.scarAttr.toUpperCase() : '—',
+                canRefuseDeath: canRefuseDeath({
+                    active: d.marca?.active,
+                    used: data.marca?.refuseDeathUsed,
+                    pdr: data.resources?.pdr?.value ?? 0,
+                    hasReaction: !data.actions?.reacao,
+                }),
+                scarChoices: MARCA_PHYSICAL_ATTRS.map((id) => ({
+                    id,
+                    label: id.toUpperCase(),
+                    selected: id === d.marca?.scarAttr,
+                })),
+            },
+            breathingTrackers: d.breathingTrackers ?? {
+                resources: [],
+                states: [],
+            },
         };
+    }
+    /** Lado da ficha (principal ou secundária) de uma chave de Respiração, com o nível atual dele. Nulo se não há. */
+    _catalogSide(key) {
+        const d = this.document.system.derived;
+        const k = String(key ?? '').toLowerCase();
+        const secondaryKey = String(d.secondaryBreathing?.key ?? '').toLowerCase();
+        const primaryKey = String(d.breathing?.key ?? '').toLowerCase();
+        if (secondaryKey && k === secondaryKey && k !== primaryKey) {
+            return {
+                source: d.secondaryBreathing,
+                level: d.secondaryLevel,
+            };
+        }
+        return d.breathing
+            ? {
+                  source: d.breathing,
+                  level: d.breathingLevel,
+              }
+            : null;
+    }
+    /** Formas do catálogo das Respirações ativas (principal e secundária), no nível de cada uma. Sem Item, só o catálogo as lista. */
+    _catalogRows(d) {
+        return catalogRowsOf(d, this.document.system.resources.pdr.value, {
+            sistema: this.document.system,
+            rodada: game.combat?.started ? game.combat.round : 0,
+        });
+    }
+    /**
+     * Soltar um item de outra ficha (arma ou gear) inicia a troca, em vez de copiar: a origem é a ficha de onde veio.
+     * Qualquer ficha aceita o drop (a permissão é checada na troca). Formas do compêndio ou de outro ator entram
+     * se a Respiração for da ficha; o resto só copia numa ficha editável.
+     */
+    _canDragDrop() {
+        return true;
+    }
+    async _onDropItem(event, item) {
+        if (
+            TRADE_ITEM_TYPES.includes(item.type) &&
+            item.parent &&
+            item.parent.documentName === 'Actor' &&
+            item.parent !== this.document
+        ) {
+            await startItemTrade({
+                source: item.parent,
+                item,
+                destination: this.document,
+            });
+            return null;
+        }
+        if (ITEM_TYPES.includes(item.type) && item.parent !== this.document) {
+            if (!this.isEditable) return null;
+            return dropTypedForm(this.document, item);
+        }
+        if (!this.isEditable) return null;
+        return super._onDropItem(event, item);
+    }
+    /** Enviar um item desta ficha para outra (arma ou gear). */
+    static async _onSendItem(event, target) {
+        const item = this._itemFrom(target);
+        if (item && this.document.isOwner)
+            await startItemTrade({
+                source: this.document,
+                item,
+            });
+    }
+    /** Enviar dinheiro (mundo ou Moedas de Honra) para outra ficha de Caçador. */
+    static async _onSendMoney() {
+        if (this.document.isOwner)
+            await startMoneyTrade({
+                source: this.document,
+            });
+    }
+    /** Mestre libera ou fecha esta ficha de NPC para receber trocas dos jogadores. */
+    static async _onToggleTradeOpen() {
+        if (!game.user.isGM) return;
+        await setTradeOpen(
+            this.document,
+            !(this.document.getFlag(SYSTEM_ID, 'tradeOpen') === true)
+        );
     }
     /**
      * Breathing passives (always on): rule text + live state for the automated ones. Pedra's Quebra has no catalog
@@ -866,23 +1244,31 @@ export class SlayerSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
         const empty = this.element.querySelector('.nas-inv-noresult');
         if (empty) empty.hidden = shown > 0 || !this.document.items.size;
     }
-    /**
-     * Restoring a minimized sheet: a window left at "auto" or header-only height collapses the sheet to its frame.
-     * Bring back the sheet's drawn height when the stored one is not usable.
-     */
-    async maximize(...args) {
-        const result = await super.maximize?.(...args);
-        const height = restoredSheetHeight(
-            this.position?.height,
-            this.element?.offsetHeight,
-            SlayerSheet.DEFAULT_OPTIONS.position.height
-        );
-        if (height !== null) await this.setPosition({ height });
-        return result;
+    /** Minimize/restore through sheet-ui: the sheet's CSS minimums otherwise keep an empty frame on screen. */
+    async minimize(...args) {
+        return minimizeSheet(this, () => super.minimize(...args));
     }
-
+    async maximize(...args) {
+        return maximizeSheet(
+            this,
+            () => super.maximize(...args),
+            SlayerSheet.DEFAULT_OPTIONS.position
+        );
+    }
+    /** Guarda quais <details data-keep> estavam abertos: a mudança de um campo re-renderiza a ficha e fecharia o bloco. */
+    async _preRender(context, options) {
+        await super._preRender(context, options);
+        this._openKeep = new Set(
+            [...(this.element?.querySelectorAll('details[data-keep][open]') ?? [])].map(
+                (el) => el.dataset.keep
+            )
+        );
+    }
     async _onRender(context, options) {
         await super._onRender(context, options);
+        this.element?.querySelectorAll('details[data-keep]').forEach((el) => {
+            el.open = this._openKeep?.has(el.dataset.keep) ?? false;
+        });
         animateBars(this);
         const search = this.element.querySelector('.nas-inv-search input');
         if (search) {
@@ -946,6 +1332,9 @@ export class SlayerSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
     /** Attack with the clicked weapon, else the equipped one, else bare Acerto (crit 20). Shift skips the dialog. */
     static async _onAttackWeapon(event, target) {
         const actor = this.document;
+        // Ação de Ataque já gasta: barra antes do diálogo (aviso em attackWithWeapon, sem rolagem).
+        if (ataqueGasto(actor))
+            return ui.notifications.warn(`${actor.name}: Ação de Ataque já usada neste turno.`);
         const item =
             this._itemFrom(target) ??
             actor.items.find((i) => i.type === 'weapon' && i.system.equipped) ??
@@ -971,7 +1360,7 @@ export class SlayerSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
     static async _onDeleteItem(event, target) {
         const item = this._itemFrom(target);
         if (!item || !this.isEditable) return;
-        const ok = await DialogV2.confirm({
+        const ok = await nasConfirm({
             window: {
                 title: 'Descartar item',
             },
@@ -1035,28 +1424,35 @@ export class SlayerSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
         if (!skill) return;
         let channel = 'teste';
         if (skill.name === 'Percepção') {
-            channel = await DialogV2.wait({
-                window: {
-                    title: 'Percepção',
-                },
-                content: '<p>Qual sentido?</p>',
-                buttons: [
-                    {
-                        action: 'percepcaoVisual',
-                        label: 'Visual',
-                        default: true,
+            channel = await DialogV2.wait(
+                nasDialog({
+                    window: {
+                        title: 'Percepção',
                     },
-                    {
-                        action: 'percepcaoAuditiva',
-                        label: 'Auditiva',
-                    },
-                    {
-                        action: 'teste',
-                        label: 'Geral',
-                    },
-                ],
-                rejectClose: false,
-            });
+                    content: '<p>Qual sentido?</p>',
+                    buttons: [
+                        {
+                            action: 'percepcaoVisual',
+                            label: 'Visual',
+                            default: true,
+                        },
+                        {
+                            action: 'percepcaoAuditiva',
+                            label: 'Auditiva',
+                        },
+                        {
+                            action: 'teste',
+                            label: 'Geral',
+                        },
+                        {
+                            action: 'cancel',
+                            label: 'Cancelar',
+                            callback: () => false,
+                        },
+                    ],
+                    rejectClose: false,
+                })
+            );
             if (!channel) return;
         }
         const label =
@@ -1085,49 +1481,14 @@ export class SlayerSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
         });
     }
     static async _onInitiative(event) {
-        const actor = this.document;
         const opts = {
             label: 'Iniciativa (proposta de mesa)',
             attrId: 'dex',
             channel: 'iniciativa',
         };
-        const combatant = game.combat?.getCombatantsByActor?.(actor)?.[0];
-        if (!combatant) {
-            ui.notifications.info('Fora de combate: rolando Iniciativa só no chat.');
-            return this._roll(event, opts);
-        }
-        const choice = event.shiftKey
-            ? {
-                  mode: 'normal',
-                  manual: '',
-              }
-            : await askRoll(actor, {
-                  ...opts,
-                  mode: 'normal',
-              });
-        if (!choice) return;
-        // Reminders for initiative change the die and add their terms, like any other roll.
-        const ids =
-            choice.reminders ??
-            actor.system.reminders
-                .filter((r) => r.scope === 'iniciativa' || r.scope === 'todos')
-                .map((r) => r.id);
-        const mods = rollModifiers(actor, {
-            attrId: 'dex',
-            scope: 'iniciativa',
-            ids,
-            mode: choice.mode,
+        return rollInitiativeProposal(this.document, event, {
+            rollOutOfCombat: (e) => this._roll(e, opts),
         });
-        const term = manualTerm(choice.manual);
-        const formula = `${INITIATIVE_FORMULA.replace('1d20', ROLL_MODES[mods.finalMode].die)}${term ? ` ${term}` : ''}${mods.terms.map((t) => ` ${t}`).join('')}`;
-        await actor.rollInitiative({
-            createCombatants: false,
-            rerollInitiative: true,
-            initiativeOptions: {
-                formula,
-            },
-        });
-        await consumeUsed(actor, ids);
     }
     /** Every d20 test goes through the pre-roll dialog (reminders, manual bonus, CD, mode); Shift-click rolls straight away. */
     async _roll(event, opts) {
@@ -1191,7 +1552,9 @@ export class SlayerSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
             return ui.notifications.info(
                 `${this.document.name}: ${DAMAGE_TYPES[type] ?? type} já está na lista.`
             );
-        await this.document.update({ [`system.${key}`]: [...list, type] });
+        await this.document.update({
+            [`system.${key}`]: [...list, type],
+        });
     }
     static async _removeDefense(target, key) {
         if (!this.isEditable || !game.user.isGM) return;
@@ -1215,9 +1578,14 @@ export class SlayerSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
     static async _onUseFreeze() {
         if (this.isEditable) await useFreeze(this.document);
     }
+    /** Usar de Origem ou Classe (module/apps/origin-class-use.mjs): debita PDR quando a fonte dá custo e posta o card. */
+    static async _onUseClassOriginAbility(event, target) {
+        if (!this.isEditable) return;
+        await useOriginClassAbility(this.document, target.dataset.key, target.dataset.option ?? '');
+    }
     static async _onWindLongRest() {
         if (!this.isEditable) return;
-        const ok = await DialogV2.confirm({
+        const ok = await nasConfirm({
             window: {
                 title: 'Sangue Especial · descanso longo',
             },
@@ -1242,12 +1610,16 @@ export class SlayerSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
         await releaseRest(this.document);
     }
     static async _onUseForm(event, target) {
-        const d = this.document.system.derived;
-        const form = d.breathing
-            ? formsFor(d.breathing, d.breathingLevel).find((f) => f.id === target.dataset.form)
+        const side = this._catalogSide(target.dataset.breathing);
+        const form = side
+            ? formsFor(side.source, side.level).find((f) => f.id === target.dataset.form)
             : null;
         if (!form?.unlocked)
             return ui.notifications.warn('Forma ainda não liberada no seu nível de Respiração.');
+        const acesso = podeUsarForma(this.document, form.id, {
+            breathing: target.dataset.breathing,
+        });
+        if (!acesso.ok) return ui.notifications.warn(`${form.name}: ${acesso.motivo}`);
         const choice = await askFormLevel(this.document, form);
         if (!choice) return;
         await useForm(this.document, form, choice.level, choice.manual, {
@@ -1262,11 +1634,28 @@ export class SlayerSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
     static async _onToggleAction(event, target) {
         const key = target.dataset.key;
         if (!this.isEditable || !ACTION_SLOTS.some((s) => s.key === key)) return;
-        const used = this.document.system.actions[key];
+        const actions = this.document.system.actions;
+        // Completa = Movimento + Ataque (Tipos de ação.md:64-68): marcar gasta os dois; já gasta por qualquer um, não marca.
+        if (key === 'completa') {
+            if (actions.movimento || actions.ataque)
+                return ui.notifications.warn(
+                    'Ação Completa indisponível: Movimento ou Ataque já foi gasto neste turno.'
+                );
+            if (blockedByDeath(this.document, 'movimento')) return;
+            return this.document.update({
+                'system.actions.movimento': true,
+                'system.actions.ataque': true,
+            });
+        }
+        const used = actions[key];
         // §1: marcar é gastar a ação, e caído não gasta. Desmarcar é correção e continua livre.
-        if (!used && blockedByDeath(this.document, key === 'movimento' ? 'movimento' : 'agir'))
-            return;
-        await this.document.update({ [`system.actions.${key}`]: !used });
+        // Reação tem trava própria (Desorientado, Distraído, Desnorteado, Inconsciente, Sonhando): Atordoamento perde o
+        // turno, mas a fonte não diz que tira a Reação (Tipos de Status:205-207).
+        const kind = key === 'movimento' ? 'movimento' : key === 'reacao' ? 'reacao' : 'agir';
+        if (!used && blockedByDeath(this.document, kind)) return;
+        await this.document.update({
+            [`system.actions.${key}`]: !used,
+        });
     }
     static async _onResetTurn() {
         if (!this.isEditable) return;
@@ -1308,7 +1697,7 @@ export class SlayerSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
         if (blockedByDeath(actor, 'agir')) return;
         if (sys.resources.folego.value < 5)
             return ui.notifications.warn('A Ação Épica custa 5 de Fôlego de Combate.');
-        const ok = await DialogV2.confirm({
+        const ok = await nasConfirm({
             window: {
                 title: 'Ação Épica',
             },
@@ -1332,18 +1721,24 @@ export class SlayerSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
     /** Damage or healing typed on the sheet (e.g. from a GM narration), through the same rules as the chat cards. */
     static async _onSelfDamage(event, target) {
         const healing = target.dataset.mode === 'heal';
-        const amount = await DialogV2.prompt({
-            window: {
-                title: healing ? 'Curar PDV' : 'Receber dano',
-            },
-            content: `<label>Quantidade <input type="number" name="amount" min="0" value="0" autofocus></label>`,
-            ok: {
-                label: healing ? 'Curar' : 'Aplicar',
-                callback: (ev, button) => Number(button.form.elements.amount.value) || 0,
-            },
-            rejectClose: false,
-        });
-        if (amount) await applyToActor(this.document, amount, healing);
+        const amount = await DialogV2.prompt(
+            nasDialog({
+                window: {
+                    title: healing ? 'Curar PDV' : 'Receber dano',
+                },
+                content: `<label>Quantidade <input type="number" name="amount" min="0" value="0" autofocus></label>`,
+                ok: {
+                    label: healing ? 'Curar' : 'Aplicar',
+                    callback: (ev, button) => Number(button.form.elements.amount.value) || 0,
+                },
+                rejectClose: false,
+            })
+        );
+        // Aplicação manual pela ficha não é ataque: a Última Chance não se aplica (L69).
+        if (amount)
+            await applyToActor(this.document, amount, healing, [], {
+                naoEAtaque: true,
+            });
     }
     static async _onStartCreation() {
         if (!this.isEditable) return;
@@ -1368,39 +1763,34 @@ export class SlayerSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
             await this.render();
         }
     }
-
-    static async _onCreateSecondaryBreathing() {
-        if (!this.isEditable) return;
-        const app =
-            foundry.applications.instances.get(`nas-breathing-secondary-${this.document.id}`) ??
-            new BreathingCreator(this.document, { secondary: true });
-        await app.render({ force: true });
-    }
-
     static async _onAddVariation() {
         if (this.isEditable) await editVariation(this.document);
     }
-
     static async _onEditVariation(event, target) {
         const id = target.closest('[data-variation-id]')?.dataset.variationId;
         if (this.isEditable && id) await editVariation(this.document, id);
     }
-
     static async _onRemoveVariation(event, target) {
         const id = target.closest('[data-variation-id]')?.dataset.variationId;
         if (this.isEditable && id) await deleteVariation(this.document, id);
     }
-
-    static async _onCreateBreathing() {
-        if (!this.isEditable) return;
-        const app =
-            foundry.applications.instances.get(`nas-breathing-${this.document.id}`) ??
-            new BreathingCreator(this.document);
-        await app.render({ force: true });
-    }
     static async _onLevelUp() {
         if (!this.isEditable) return;
         await levelUp(this.document);
+    }
+    /** Descer de nível: desfaz o último nível pelas escolhas gravadas (apps/level-down.mjs). */
+    /** Diário: a ficha não tem caderno próprio; as anotações do jogador ficam no Diário J (aba Anotações). */
+    static _onAbrirDiario() {
+        abrirDiarioJ('notes');
+    }
+    static async _onLevelDown() {
+        if (!this.isEditable) return;
+        await levelDown(this.document);
+    }
+    /** Resetar ficha: duas confirmações, volta à pré-criação (apps/character-reset.mjs). */
+    static async _onResetCharacter() {
+        if (!this.isEditable) return;
+        await resetCharacter(this.document, 'slayer');
     }
     static async _onField() {
         if (!this.isEditable) return;
@@ -1409,6 +1799,22 @@ export class SlayerSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
     static async _onAbsoluteForm() {
         if (!this.isEditable) return;
         await activateAbsoluteForm(this.document);
+    }
+    static async _onSuporteRecuperacao() {
+        if (!this.isEditable) return;
+        await activateRecuperacao(this.document);
+    }
+    static async _onSuporteConcentracao() {
+        if (!this.isEditable) return;
+        await activateConcentracao(this.document);
+    }
+    static async _onSuporteFolego() {
+        if (!this.isEditable) return;
+        await recuperarFolego(this.document);
+    }
+    static async _onSuporteAliado() {
+        if (!this.isEditable) return;
+        await ajudaDeAliado(this.document);
     }
     static async _onAwakenMundoTransparente() {
         if (!this.isEditable) return;
@@ -1441,7 +1847,9 @@ export class SlayerSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
         });
         if (!roll) return;
         if (roll.total >= 20) {
-            await this.document.update({ 'system.mundoTransparente.grade': mt.nextGrade });
+            await this.document.update({
+                'system.mundoTransparente.grade': mt.nextGrade,
+            });
             ui.notifications.info(
                 `${this.document.name}: Mundo Transparente evoluiu para o Grau ${mt.nextGrade}!`
             );
@@ -1450,6 +1858,807 @@ export class SlayerSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
                 `${this.document.name}: FDV ${roll.total} < CD 20. Mantém o Grau ${mt.grade} sem penalidade.`
             );
         }
+    }
+    static async _onAwakenMarca() {
+        if (!this.isEditable) return;
+        const m = this.document.system.derived?.marca;
+        if (!m?.canAwaken) {
+            return ui.notifications.warn(
+                'Despertar a Marca exige nível 12+ e reconhecimento da cena pelo Mestre.'
+            );
+        }
+        const sys = this.document.system;
+        let passed = m.nascidoMarcado;
+        if (!passed) {
+            const roll = await rollCheck(this.document, {
+                label: `Marca do Caçador · Despertar (FDV CD ${m.awakenCd})`,
+                attrId: 'fdv',
+                cd: m.awakenCd,
+            });
+            if (!roll) return;
+            passed = roll.total >= m.awakenCd;
+        }
+        if (!passed) {
+            return ui.notifications.info(
+                `${this.document.name}: falhou no despertar da Marca (CD ${m.awakenCd}).`
+            );
+        }
+        let scarAttr = resolveScarAttr({
+            scarAttr: sys.marca?.scarAttr,
+            gift: sys.gift,
+            giftAttr: sys.giftAttr,
+        });
+        if (!scarAttr) {
+            scarAttr = await foundry.applications.api.DialogV2.wait(
+                nasDialog({
+                    window: {
+                        title: 'Marca do Caçador · Atributo da Cicatriz',
+                    },
+                    content: `<div class="nas-dialog">
+                    <p>Escolha o <strong>Atributo da Cicatriz</strong> (+1 adicional enquanto a Marca estiver ativa):</p>
+                    <label class="nas-dialog-field">Atributo
+                        <select name="scar">
+                            ${MARCA_PHYSICAL_ATTRS.map((a) => `<option value="${a}">${a.toUpperCase()}</option>`).join('')}
+                        </select>
+                    </label>
+                </div>`,
+                    buttons: [
+                        {
+                            action: 'ok',
+                            label: 'Confirmar',
+                            default: true,
+                            callback: (e, b) => b.form.elements.scar.value,
+                        },
+                        {
+                            action: 'cancel',
+                            label: 'Cancelar',
+                            callback: () => false,
+                        },
+                    ],
+                    rejectClose: false,
+                })
+            );
+            if (!scarAttr) return;
+        }
+        await this.document.update({
+            'system.marca.awakened': true,
+            'system.marca.scarAttr': scarAttr,
+        });
+        await chatNotice(
+            this.document,
+            `<div class="nas-chat-card nas-chat-card--pacto">
+                <h3>Ressonância da Marca · ${m.nascidoMarcado ? 'Nascido Marcado' : 'Marca Desperta'}</h3>
+                <p><strong>${this.document.name}</strong> despertou a Marca do Caçador! Cicatriz: <strong>${scarAttr.toUpperCase()}</strong>.</p>
+                <p><strong>Alcance da Ressonância:</strong> ${m.resonanceMeters} m · ${m.nascidoMarcado ? 'Aliados Exterminadores recebem Pulso sem teste; Onis comuns Paralisados até o fim do próximo turno; Luas Inferiores com Desvantagem na próxima Defesa.' : `Aliados Exterminadores testam <strong>FDV CD ${MARCA_PULSE_CD}</strong> para Pulso da Marca; Onis comuns sofrem -1 no próximo ataque; Luas Inferiores -1 na próxima Defesa.`}</p>
+            </div>`
+        );
+    }
+    static async _onActivateMarca() {
+        if (!this.isEditable) return;
+        const sys = this.document.system;
+        const m = sys.derived?.marca;
+        if (!m?.awakened) return ui.notifications.warn('A Marca ainda não foi desperta.');
+        if (m.active) return;
+        if (blockedByDeath(this.document, 'habilidade')) return;
+        if (sys.marca?.usedThisCombat) {
+            return ui.notifications.warn('A Marca só pode ser ativada 1× por combate.');
+        }
+        if (sys.marca?.needsRestApproval && !game.user.isGM) {
+            return ui.notifications.warn(
+                'Reativar a Marca sem Descanso Completo exige autorização do Mestre.'
+            );
+        }
+        await this.document.update({
+            'system.marca.active': true,
+            'system.marca.usedThisCombat': true,
+        });
+        await chatNotice(
+            this.document,
+            `<div class="nas-chat-card nas-chat-card--pacto">
+                <h3>Marca do Caçador Ativa · ${m.nascidoMarcado ? 'Corpo Perfeito' : 'Corpo Marcado'}</h3>
+                <p><strong>${this.document.name}</strong> ativou a Marca (Ação Livre · 0 PDR). Crítico vs Oni: <strong>${m.critThresholdOni}–20</strong> · Resistência a Congelante e Mental.</p>
+            </div>`
+        );
+    }
+    static async _onDeactivateMarca() {
+        if (!this.isEditable) return;
+        const sys = this.document.system;
+        const m = sys.derived?.marca;
+        if (!m?.active) return;
+        const price = m.endPrice;
+        await this.document.update({
+            'system.marca.active': false,
+            'system.marca.needsRestApproval': true,
+        });
+        await applyExhaustion(this.document, price.exhaustion);
+        let necHtml = '';
+        if (
+            price.necroticFormula &&
+            (this.document.system.resources?.pdv?.value ?? 0) > 0 &&
+            !this.document.statuses.has('morto')
+        ) {
+            const roll = await rollToChat(
+                price.necroticFormula,
+                this.document,
+                'Preço da Marca · Dano Necrótico Irredutível'
+            );
+            const curPdv = this.document.system.resources?.pdv?.value ?? 0;
+            const nextPdv = Math.max(0, curPdv - roll.total);
+            await this.document.update({
+                'system.resources.pdv.value': nextPdv,
+                'system.death.necrotic': (this.document.system.death?.necrotic ?? 0) + roll.total,
+            });
+            necHtml = ` e sofreu <strong>${roll.total}</strong> de Dano Necrótico Irredutível (${curPdv} → ${nextPdv} PDV)`;
+        }
+        await chatNotice(
+            this.document,
+            `<div class="nas-chat-card nas-chat-card--pacto">
+                <h3>Marca Encerrada · Preço Aplicado</h3>
+                <p><strong>${this.document.name}</strong> encerrou a Marca: <strong>+${price.exhaustion} Exaustão</strong>${necHtml}.${price.maldicaoFinal ? ' (Lembrete: Maldição Final se morrer definitivamente pelo desgaste.)' : ''}</p>
+            </div>`
+        );
+    }
+    static async _onMarcaExtraAttack() {
+        if (!this.isEditable) return;
+        const sys = this.document.system;
+        if (!sys.derived?.marca?.active || sys.marca?.extraAttackUsed) return;
+        await this.document.update({
+            'system.marca.extraAttackUsed': true,
+        });
+        await chatNotice(
+            this.document,
+            `<div class="nas-chat-card"><h3>Frequência Cardíaca Elevada</h3><p><strong>${this.document.name}</strong> realiza +1 Ataque Padrão gratuito após sua Ação de Ataque (1×/combate; não repete Nitoryu/Ryōtō/Terceiro Corte).</p></div>`
+        );
+    }
+    static async _onMarcaCorte() {
+        if (!this.isEditable) return;
+        const sys = this.document.system;
+        const corte = sys.derived?.marca?.corte;
+        if (!corte?.usable) {
+            return ui.notifications.warn(
+                `${corte?.name ?? 'Corte'} exige Marca ativa, 1×/combate e ${MARCA_RUPTURE_PDR} PDR.`
+            );
+        }
+        await this.document.update({
+            'system.resources.pdr.value': Math.max(
+                0,
+                (sys.resources.pdr.value ?? 0) - MARCA_RUPTURE_PDR
+            ),
+            'system.marca.corteUsed': true,
+        });
+        await rollToChat(
+            corte.formula,
+            this.document,
+            `${corte.name} (${MARCA_RUPTURE_PDR} PDR · após multiplicadores de crítico vs Oni; não combina com Forma Absoluta–Ruptura / Ação Épica)`
+        );
+    }
+    static async _onMarcaRefuseDeath() {
+        if (!this.isEditable) return;
+        const sys = this.document.system;
+        if (
+            !canRefuseDeath({
+                active: sys.derived?.marca?.active,
+                used: sys.marca?.refuseDeathUsed,
+                pdr: sys.resources?.pdr?.value ?? 0,
+                hasReaction: !sys.actions?.reacao,
+            })
+        ) {
+            return ui.notifications.warn(
+                `Corpo que Recusa a Morte exige Marca ativa, ${MARCA_REFUSE_DEATH_PDR} PDR e Reação disponível.`
+            );
+        }
+        await this.document.update({
+            'system.resources.pdr.value': Math.max(
+                0,
+                (sys.resources.pdr.value ?? 0) - MARCA_REFUSE_DEATH_PDR
+            ),
+            'system.actions.reacao': true,
+            'system.marca.refuseDeathUsed': true,
+            'system.resources.pdv.value': Math.max(1, sys.resources.pdv.value ?? 0),
+        });
+        await chatNotice(
+            this.document,
+            `<div class="nas-chat-card nas-chat-card--pacto"><h3>Corpo que Recusa a Morte</h3><p><strong>${this.document.name}</strong> gastou ${MARCA_REFUSE_DEATH_PDR} PDR e Reação para permanecer com <strong>1 PDV</strong> (não protege contra o preço da própria Marca).</p></div>`
+        );
+    }
+    static async _onMarcaReflex() {
+        if (!this.isEditable) return;
+        const sys = this.document.system;
+        if (!sys.derived?.marca?.active || sys.marca?.reflexUsedThisRound) return;
+        await this.document.update({
+            'system.marca.reflexUsedThisRound': true,
+        });
+        await chatNotice(
+            this.document,
+            `<div class="nas-chat-card"><h3>Reflexo Marcado</h3><p><strong>${this.document.name}</strong> declara <strong>Vantagem</strong> na próxima Defesa desta rodada (1×/rodada).</p></div>`
+        );
+    }
+    static async _onOpenPactoCeremony() {
+        if (!this.isEditable) return;
+        const app =
+            foundry.applications.instances.get(`nas-pacto-ceremony-${this.document.id}`) ??
+            new PactoCeremonyApp(this.document);
+        await app.render({
+            force: true,
+        });
+    }
+    static async _onReplayUrnaVideo() {
+        const p = this.document.system.pacto ?? {};
+        await playUrnaAnimation({
+            title: 'Ritual de Sangue',
+            subtitle: p.declaration
+                ? `“${p.declaration.slice(0, 90)}”`
+                : 'O selo da Urna se rompe.',
+            weaponName: p.weaponName || 'Arma de Pacto',
+            demonName: p.demonName || '',
+            broadcast: true,
+        });
+    }
+    static async _onTogglePactoActive() {
+        if (!this.isEditable) return;
+        const p = this.document.system.pacto ?? {};
+        if ((p.stage ?? 0) < 1) {
+            return ui.notifications.warn(
+                'Realize primeiro a Cerimônia de Vínculo (Pacto Inicial).'
+            );
+        }
+        const next = !p.active;
+        await this.document.update({
+            'system.pacto.active': next,
+        });
+        // Ativação é gratuita e frequente: o vídeo só toca se a setting estiver ligada (padrão desligado). Sem await.
+        if (next && pactoAnimationOnActivate()) {
+            void playUrnaAnimation({
+                title: 'Pacto Desperto',
+                subtitle: `${p.demonName || 'O Demônio'} responde ao próprio nome.`,
+                weaponName: p.weaponName || 'Arma de Pacto',
+                demonName: p.demonName || '',
+                broadcast: true,
+            });
+        }
+        await chatNotice(
+            this.document,
+            `<div class="nas-chat-card nas-chat-card--pacto">
+                <h3>${next ? 'Pacto Desperto' : 'Pacto Recolhido'} · ${p.weaponName || 'Arma de Pacto'}</h3>
+                <p><strong>${this.document.name}</strong> ${next ? `pronuncia o nome de <strong>${p.demonName || 'seu Demônio'}</strong> (sem custo de ação, sem PDR).` : `recolhe o poder de <strong>${p.demonName || 'seu Demônio'}</strong>.`}</p>
+            </div>`
+        );
+    }
+    static async _onPactoRuptura() {
+        if (!this.isEditable) return;
+        const p = this.document.system.pacto ?? {};
+        const cd = Math.max(1, Number(p.rupturaCd) || 15);
+        const fdv = this.document.system.derived?.attributes?.fdv ?? 0;
+        const roll = await rollToChat(
+            `1d20 + ${fdv}`,
+            this.document,
+            `Ruptura Temporária · ${p.demonName || 'Demônio'} (FDV vs CD ${cd})`
+        );
+        const res = rupturaResult({
+            total: roll.total,
+            cd,
+        });
+        await chatNotice(
+            this.document,
+            `<div class="nas-chat-card nas-chat-card--pacto">
+                <h3>Ruptura Temporária · ${res.success ? 'Sucesso' : 'Falha'}</h3>
+                <p>FDV <strong>${res.total}</strong> contra CD individual <strong>${res.cd}</strong>. ${res.success ? 'O portador sustenta o excesso de poder.' : 'O poder não se firma — o Demônio pode reagir ou iniciar uma Disputa de Vontades (Possessão não é automática).'}</p>
+                <p class="nas-muted">Só amplia o poder já conhecido: não desbloqueia Liberação (Guia §5, item 4).</p>
+            </div>`
+        );
+    }
+    static async _onPactoWillClash() {
+        if (!this.isEditable) return;
+        const p = this.document.system.pacto ?? {};
+        const fdv = this.document.system.derived?.attributes?.fdv ?? 0;
+        const demonMod = Number(p.demonWillMod) || 0;
+        const cap = pactoAllyCap();
+        const allies = await foundry.applications.api.DialogV2.wait(
+            nasDialog({
+                window: {
+                    title: `Disputa de Vontades · ${p.demonName || 'Demônio'}`,
+                },
+                content: `<div class="nas-dialog">
+                <p><strong>Portador:</strong> 1d20 + FDV (${fdv}) + aliados × ${ALLY_WILL_CLASH_BONUS}<br><strong>Demônio:</strong> 1d20 + ${demonMod}</p>
+                <label class="nas-dialog-field">Aliados com vínculo intervindo (+${ALLY_WILL_CLASH_BONUS} cada, teto ${cap})<input type="number" name="allies" min="0" max="${cap}" value="0"></label>
+                <p class="nas-muted">Cada aliado conta uma vez por cena. O Mestre confere; o sistema não rastreia isso.</p>
+            </div>`,
+                buttons: [
+                    {
+                        action: 'roll',
+                        label: 'Rolar Disputa',
+                        default: true,
+                        callback: (e, b) => Number(b.form.elements.allies.value) || 0,
+                    },
+                    // Callback que devolve false: o Foundry troca retorno null por action ('cancel'); false passa intacto.
+                    {
+                        action: 'cancel',
+                        label: 'Cancelar',
+                        callback: () => false,
+                    },
+                ],
+                rejectClose: false,
+            })
+        );
+        if (allies === null || allies === false) return;
+        // O teto aplica-se ANTES da rolagem: o bônus de aliados entra no dado do portador.
+        const allyCount = clampAllies(allies, cap);
+        const allyBonus = allyCount * ALLY_WILL_CLASH_BONUS;
+        const rBearer = await rollToChat(
+            `1d20 + ${fdv}${allyBonus ? ` + ${allyBonus}` : ''}`,
+            this.document,
+            `Disputa de Vontades · Portador${allyBonus ? ` (+${allyBonus} aliados)` : ''}`
+        );
+        const rDemon = await rollToChat(
+            `1d20 + ${demonMod}`,
+            this.document,
+            `Disputa de Vontades · ${p.demonName || 'Demônio'}`
+        );
+        const res = willClashResult({
+            bearerTotal: rBearer.total,
+            demonTotal: rDemon.total,
+            allies: allyCount,
+            naturalBearer: naturalD20(rBearer),
+            allyCap: cap,
+        });
+        // Relê a ficha após as rolagens: a fase e os Marcos podem ter mudado enquanto os dados rolavam.
+        const fresh = this.document.system.pacto ?? {};
+        const cur = Number(fresh.possessionPhase) || 0;
+        const nextPhase = res.possessionAdvances ? advancePossession(cur) : cur;
+        const update = {};
+        if (res.possessionAdvances) update['system.pacto.possessionPhase'] = nextPhase;
+        let markLabel = '';
+        if (res.relationMark) {
+            // Rótulo numerado: cada 20 natural abre um Marco novo (sem deduplicação).
+            const marks = [...(fresh.relationMarks ?? [])];
+            const n =
+                marks.filter((m) => String(m).startsWith('Disputa de Vontades: 20 natural'))
+                    .length + 1;
+            markLabel = `Disputa de Vontades: 20 natural #${n}`;
+            marks.push(markLabel);
+            update['system.pacto.relationMarks'] = marks;
+        }
+        if (Object.keys(update).length) await this.document.update(update);
+        if (possessionReachedTotal(cur, nextPhase)) await this._pactoPhaseThreeMoment(p);
+        const demon = esc(p.demonName || 'Demônio');
+        const nat = res.naturalBearer !== null ? ` (natural ${res.naturalBearer})` : '';
+        const verdict =
+            res.reason === 'natural20'
+                ? `Vitória do portador por 20 natural: abre o Marco de Relação <em>${esc(markLabel)}</em>.`
+                : res.reason === 'natural1'
+                  ? `1 natural do portador: o Demônio vence — Possessão Progressiva avança para fase ${nextPhase}/3.`
+                  : res.reason === 'empate'
+                    ? 'Empate: o portador vence (Guia §5, Opção A).'
+                    : res.winner === 'portador'
+                      ? 'Portador vence e resiste à tentativa.'
+                      : `Demônio vence — Possessão Progressiva avança para fase ${nextPhase}/3.`;
+        await chatNotice(
+            this.document,
+            `<div class="nas-chat-card nas-chat-card--pacto">
+                <h3>Disputa de Vontades</h3>
+                <p>Portador <strong>${res.bearerTotal}</strong>${nat} vs ${demon} <strong>${res.demonTotal}</strong> — ${verdict}</p>
+                ${res.allyCount ? `<p class="nas-muted">Aliados contados: ${res.allyCount} (teto ${cap}).</p>` : ''}
+            </div>`
+        );
+    }
+    /** Possessão Total (fase 3): vídeo opcional e aviso de segurança de mesa (v3.0 §12.4). Chamado só na transição de <3 para 3. */
+    async _pactoPhaseThreeMoment(p) {
+        if (pactoAnimationOnStage()) {
+            void playUrnaAnimation({
+                title: 'Possessão Total',
+                subtitle: 'O Demônio assume o corpo.',
+                weaponName: p.weaponName || 'Arma de Pacto',
+                demonName: p.demonName || '',
+                broadcast: true,
+            });
+        }
+        await chatNotice(
+            this.document,
+            `<div class="nas-chat-card nas-chat-card--pacto">
+                <h3>Possessão Total · Aviso de Mesa</h3>
+                <p>Antes de narrar o controle, a mesa confirma os limites de segurança combinados (v3.0 §12.4): tomada de controle, coerção, violência contra aliados e temas emocionais intensos. Quem não estiver confortável pode pedir para pausar ou ajustar a cena.</p>
+            </div>`
+        );
+    }
+    /** Avanço de Liberação: a ficha (pactoAdvanceStage) e a macro do Mestre chamam advancePactoStage. */
+    static async _onPactoAdvanceStage() {
+        if (!this.isEditable) return;
+        await advancePactoStage(this.document);
+    }
+    /**
+     * Concessão voluntária (v3.0 §12.1): escolha real do jogador, sem rolagem, com termos escritos.
+     * Avança uma fase de Possessão. Na fase 3 não há o que conceder: só avisa.
+     */
+    static async _onPactoConcession() {
+        if (!this.isEditable) return;
+        const p = this.document.system.pacto ?? {};
+        if ((Number(p.stage) || 0) < 1)
+            return ui.notifications.warn('Realize primeiro a Cerimônia de Vínculo.');
+        const cur = Number(p.possessionPhase) || 0;
+        if (cur >= 3)
+            return ui.notifications.warn('Possessão Total já alcançada: não há concessão a fazer.');
+        const demon = p.demonName || 'Demônio';
+        const terms = await DialogV2.wait(
+            nasDialog({
+                window: {
+                    title: `Concessão Voluntária · ${demon}`,
+                },
+                content: `<div class="nas-dialog">
+                <p>Concessão é uma <strong>escolha sua</strong>: aceitar a proposta do Demônio em troca de poder, informação, proteção ou vantagem. Não há rolagem. A Possessão avança uma fase.</p>
+                <label class="nas-dialog-field">Termos combinados (obrigatório)<textarea name="terms" rows="3" maxlength="400" placeholder="O que foi oferecido, o que você aceita e o que custa."></textarea></label>
+                <p class="nas-muted">Fase ${cur}/3 → ${Math.min(3, cur + 1)}/3.</p>
+            </div>`,
+                buttons: [
+                    {
+                        action: 'concede',
+                        label: 'Aceitar concessão',
+                        default: true,
+                        callback: (e, b) => String(b.form.elements.terms.value ?? '').trim(),
+                    },
+                    // Callback que devolve false: o Foundry troca retorno null por action ('cancel'); false passa intacto.
+                    {
+                        action: 'cancel',
+                        label: 'Cancelar',
+                        callback: () => false,
+                    },
+                ],
+                rejectClose: false,
+            })
+        );
+        if (terms === null || terms === false) return;
+        if (!terms)
+            return ui.notifications.warn('Descreva os termos da concessão. Nada foi alterado.');
+        const fresh = Number(this.document.system.pacto?.possessionPhase) || 0;
+        if (fresh !== cur)
+            return ui.notifications.warn(
+                'A fase de Possessão mudou durante a confirmação. Tente de novo.'
+            );
+        const next = advancePossession(cur);
+        await this.document.update({
+            'system.pacto.possessionPhase': next,
+        });
+        await chatNotice(
+            this.document,
+            `<div class="nas-chat-card nas-chat-card--pacto">
+                <h3>Concessão Voluntária · ${esc(p.weaponName || 'Arma de Pacto')}</h3>
+                <p><strong>${esc(this.document.name)}</strong> aceita a proposta de <strong>${esc(demon)}</strong>. Possessão Progressiva: fase ${cur}/3 → <strong>${next}/3</strong> (${esc(POSSESSION_PHASES[next].name)}).</p>
+                <p><strong>Termos:</strong> ${esc(terms)}</p>
+            </div>`
+        );
+        if (possessionReachedTotal(cur, next)) await this._pactoPhaseThreeMoment(p);
+    }
+    /**
+     * Manifestar / recolher o familiar (v3.0 §3). Só presença de Roleplay: sem ação, ataque, vida ou bônus.
+     * Visibilidade: `oculto` manda o card só a Mestre e donos; `cacadores` e `todos` postam publicamente.
+     */
+    static async _onPactoFamiliar() {
+        if (!this.isEditable) return;
+        const p = this.document.system.pacto ?? {};
+        if ((Number(p.stage) || 0) < 1)
+            return ui.notifications.warn('Realize primeiro a Cerimônia de Vínculo.');
+        const form = String(p.familiarForm ?? '').trim();
+        if (!form)
+            return ui.notifications.warn(
+                'Defina a forma familiar (animal) na Cerimônia de Vínculo.'
+            );
+        const next = !p.familiarManifested;
+        // Card oculto precisa de destinatários: confere antes de gravar, para não mudar o estado sem card.
+        const oculto = (p.familiarVisible || 'cacadores') === 'oculto';
+        const whisperIds = oculto
+            ? game.users
+                  .filter((u) => u.isGM || this.document.testUserPermission(u, 'OWNER'))
+                  .map((u) => u.id)
+            : [];
+        if (oculto && !whisperIds.length) {
+            return ui.notifications.warn(
+                'Sem Mestre ou dono para ver o card oculto: nada foi alterado.'
+            );
+        }
+        await this.document.update({
+            'system.pacto.familiarManifested': next,
+        });
+        const demon = p.demonName || 'o Demônio';
+        const visible = p.familiarVisible || 'cacadores';
+        const scope =
+            visible === 'todos'
+                ? 'Visível a pessoas comuns (o Demônio escolheu se mostrar).'
+                : visible === 'oculto'
+                  ? 'Oculto: só o Mestre e os donos da ficha veem este card.'
+                  : 'Visível apenas aos Caçadores.';
+        const html = `<div class="nas-chat-card nas-chat-card--pacto">
+                <h3>${next ? 'Familiar Manifestado' : 'Familiar Recolhido'} · ${esc(form)}</h3>
+                <p>${
+                    next
+                        ? `<strong>${esc(this.document.name)}</strong> manifesta ${esc(demon)} na forma de <strong>${esc(form)}</strong>, ao lado do portador.`
+                        : `${esc(demon)} recolhe a forma de <strong>${esc(form)}</strong>.`
+                }</p>
+                <p class="nas-muted">Presença de Roleplay: sem ação extra, ataque, vida ou bônus passivo (v3.0 §3.4). ${esc(scope)}</p>
+            </div>`;
+        if (oculto) {
+            await chatNotice(this.document, html, {
+                whisper: whisperIds,
+            });
+        } else {
+            await chatNotice(this.document, html);
+        }
+    }
+    static async _onPactoRecoverPossession() {
+        if (!this.isEditable) return;
+        const cur = Number(this.document.system.pacto?.possessionPhase) || 0;
+        if (cur <= 0) return;
+        const next = recoverPossession(cur);
+        await this.document.update({
+            'system.pacto.possessionPhase': next,
+        });
+        ui.notifications.info(
+            `${this.document.name}: Possessão Progressiva recuou para fase ${next}/3.`
+        );
+    }
+    static async _onPactWeapon(event, target) {
+        if (!this.isEditable) return;
+        const item = this.document.items.get(target.closest('[data-item-id]')?.dataset.itemId);
+        const wName = item?.name ?? '';
+        const match = URNA_WEAPONS.find((u) => u.weapon.toLowerCase() === wName.toLowerCase());
+        const existing = foundry.applications.instances.get(
+            `nas-pacto-ceremony-${this.document.id}`
+        );
+        if (existing) await existing.close();
+        const app = new PactoCeremonyApp(this.document, {
+            weaponName: wName,
+            demonName: match?.demon ?? '',
+        });
+        await app.render({
+            force: true,
+        });
+    }
+    static async _onUseFormItem(event, target) {
+        if (!this.isEditable) return;
+        const item = this.document.items.get(target.dataset.itemId);
+        if (!item || !ITEM_TYPES.includes(item.type)) return;
+        // Forma com catálogo executa pelo catálogo (buffs, Veneno, Congelar, escolha de dano). Sem catálogo, pela regra tipada.
+        const catalogId = item.type === 'form' ? catalogExecIdOf(item.system) : '';
+        const side = catalogId ? this._catalogSide(item.system.breathing) : null;
+        const catalogForm = side
+            ? formsFor(side.source, side.level).find((f) => f.id === catalogId)
+            : null;
+        if (catalogForm) {
+            if (!catalogForm.unlocked)
+                return ui.notifications.warn(
+                    'Forma ainda não liberada no seu nível de Respiração.'
+                );
+            const acesso = podeUsarForma(this.document, catalogForm.id, {
+                breathing: item.system.breathing,
+            });
+            if (!acesso.ok) return ui.notifications.warn(`${catalogForm.name}: ${acesso.motivo}`);
+            const choice = await askFormLevel(this.document, catalogForm);
+            if (!choice) return;
+            await useForm(this.document, catalogForm, choice.level, choice.manual, {
+                reminders: choice.reminders,
+                messageMode: choice.messageMode,
+            });
+            return;
+        }
+        const picked = await askFormItemLevel(this.document, item);
+        if (picked) await useFormItem(this.document, item, picked);
+    }
+    static async _onAdjBreathingResource(event, target) {
+        if (!this.isEditable) return;
+        const key = target.dataset.key;
+        const delta = Number(target.dataset.delta) || 0;
+        const bKey = target.dataset.breathing || this.document.system.derived?.breathing?.key || '';
+        if (key === 'congelar') {
+            const next = clampBreathingResource(
+                'congelar',
+                (this.document.system.passives?.freeze ?? 0) + delta,
+                bKey
+            );
+            return this.document.update({
+                'system.passives.freeze': next,
+            });
+        }
+        const cur = Number(this.document.system.breathingResources?.[key]) || 0;
+        // Máximo que depende da ficha (Almas Ceifadas): não deixa passar dele, nem corta o que já está gravado.
+        const max = this.document.system.derived?.breathingTrackers?.resources?.find(
+            (r) => r.key === key
+        )?.max;
+        const alvo =
+            delta > 0 && Number.isFinite(max)
+                ? Math.min(cur + delta, Math.max(cur, max))
+                : cur + delta;
+        const next = clampBreathingResource(key, alvo, bKey);
+        await this.document.update({
+            'system.breathingResources': {
+                ...(this.document.system.breathingResources ?? {}),
+                [key]: next,
+            },
+        });
+        const weapon = this.document.items.find((i) => i.type === 'weapon' && i.system.equipped);
+        if (weapon && key === 'fogo-fatuo')
+            await weapon.update({
+                'system.heat': next,
+            });
+        if (weapon && key === 'quebra')
+            await weapon.update({
+                'system.stoneBreak': next,
+            });
+    }
+    static async _onToggleBreathingState(event, target) {
+        if (!this.isEditable) return;
+        const key = target.dataset.key;
+        const states = new Set(this.document.system.breathingStates ?? []);
+        if (states.has(key)) {
+            states.delete(key);
+        } else {
+            if (key === 'metal-branco') {
+                const temp = Number(this.document.system.breathingResources?.temperatura) || 0;
+                if (temp < 6) {
+                    return ui.notifications.warn(
+                        `Metal Branco exige 6 Pontos de Temperatura (atual: ${temp}/6).`
+                    );
+                }
+            }
+            states.add(key);
+        }
+        await this.document.update({
+            'system.breathingStates': [...states],
+        });
+    }
+    /**
+     * Rola 1d12 para definir a Cor da Nichirin.
+     * Fonte: plans/docs-sistema/00 - Sistema/Metal & Cor da Nichirin.md, L50–L54
+     * ("O metal não define a Cor. A Cor continua respondendo sozinha (d12 ou escolha do Mestre).").
+     */
+    static async _onRollNichirinColor() {
+        if (!this.isEditable) return;
+        const roll = await rollToChat('1d12', this.document, 'Cor da Nichirin (1d12)');
+        const cor = corPorD12(roll?.total);
+        if (!cor) return;
+        await this.document.update({
+            'system.nichirin.cor': cor.id,
+        });
+        await chatNotice(
+            this.document,
+            `<div class="nas-chat-card"><h3>Cor da Nichirin · ${esc(cor.nome)}</h3><p><strong>${esc(this.document.name)}</strong> rolou <strong>${roll.total}</strong> no 1d12: a lâmina respondeu na cor <strong>${esc(cor.nome)}</strong>.</p></div>`
+        );
+    }
+    /**
+     * Interlúdio de Estudar e Decifrar um Fragmento de Pergaminho (INT ou SAB contra CD do Mestre).
+     * Fonte: plans/docs-sistema/03 - Respirações/Respiração da Lua.md, L38-L46.
+     */
+    static async _onEstudarPergaminho(event, target) {
+        if (!this.isEditable) return;
+        const catalogId = target.dataset.form;
+        const formName = target.dataset.name || catalogId;
+        if (!catalogId) return;
+        const atuais = this.document.getFlag(PERGAMINHO_FLAG_SCOPE, PERGAMINHO_FLAG_KEY) ?? {};
+        const st = estadoForma(atuais, catalogId);
+        if (st.aprendida || st.compreendidos >= st.fragmentos) {
+            return ui.notifications.warn(
+                `${formName}: nenhum Fragmento pendente de estudo (${st.compreendidos}/${st.fragmentos}).`
+            );
+        }
+        const cd = st.cdEstudo;
+        if (!cd) return ui.notifications.warn(`${formName}: o Mestre define a CD do estudo.`);
+        const attrs = this.document.system.derived?.attributes ?? {};
+        const escolha = await DialogV2.wait(
+            nasDialog({
+                window: {
+                    title: `Estudar Pergaminho: ${formName}`,
+                },
+                content: `<div class="nas-dialog">
+                    <p>Fragmentos: <strong>${st.fragmentos}/${FRAGMENTOS_POR_FORMA}</strong> · Compreendidos: <strong>${st.compreendidos}/${FRAGMENTOS_POR_FORMA}</strong></p>
+                    <label class="nas-dialog-field">Atributo (INT ou SAB)
+                        <select name="attr">${ESTUDO_ATRIBUTOS.map((a) => `<option value="${a}">${a} (${attrs[a.toLowerCase()] ?? 0})</option>`).join('')}</select>
+                    </label>
+                    <p>CD determinada pelo Mestre: <strong>${cd}</strong></p>
+                </div>`,
+                rejectClose: false,
+                buttons: [
+                    {
+                        action: 'roll',
+                        label: 'Rolar Estudo',
+                        default: true,
+                        callback: (e, b) => ({
+                            attr: b.form.elements.attr.value,
+                        }),
+                    },
+                    {
+                        action: 'cancel',
+                        label: 'Cancelar',
+                        callback: () => false,
+                    },
+                ],
+            })
+        );
+        if (!escolha) return;
+        const mod = Number(attrs[escolha.attr.toLowerCase()]) || 0;
+        const roll = await rollToChat(
+            `1d20 + ${mod}`,
+            this.document,
+            `Estudar Pergaminho · ${formName} (${escolha.attr} vs CD ${cd})`
+        );
+        const sucesso = roll.total >= cd;
+        // Relê a flag: o Mestre pode ter concedido outro Fragmento enquanto o diálogo estava aberto.
+        const next = registrarEstudo(
+            this.document.getFlag(PERGAMINHO_FLAG_SCOPE, PERGAMINHO_FLAG_KEY) ?? {},
+            catalogId,
+            sucesso
+        );
+        await this.document.setFlag(PERGAMINHO_FLAG_SCOPE, PERGAMINHO_FLAG_KEY, next);
+        const novo = estadoForma(next, catalogId);
+        await chatNotice(
+            this.document,
+            `<div class="nas-chat-card"><h3>Estudar Pergaminho · ${esc(formName)}</h3><p>${esc(escolha.attr)} <strong>${roll.total}</strong> vs CD <strong>${cd}</strong>: ${sucesso ? `<strong>Sucesso</strong> — Fragmento compreendido (${novo.compreendidos}/${FRAGMENTOS_POR_FORMA}).` : '<strong>Falha</strong> — não decifrou completamente; continue os estudos.'}</p></div>`
+        );
+    }
+    /**
+     * Interlúdio de Dominar a Forma após compreender os 3 Fragmentos (FOR, DEX ou VIT contra CD do Mestre).
+     * Fonte: plans/docs-sistema/03 - Respirações/Respiração da Lua.md, L48-L58.
+     */
+    static async _onDominarPergaminho(event, target) {
+        if (!this.isEditable) return;
+        const catalogId = target.dataset.form;
+        const formName = target.dataset.name || catalogId;
+        if (!catalogId) return;
+        const atuais = this.document.getFlag(PERGAMINHO_FLAG_SCOPE, PERGAMINHO_FLAG_KEY) ?? {};
+        const st = estadoForma(atuais, catalogId);
+        if (st.aprendida) return ui.notifications.info(`${formName}: Forma já aprendida.`);
+        if (st.compreendidos < FRAGMENTOS_POR_FORMA) {
+            return ui.notifications.warn(
+                `${formName}: compreenda os ${FRAGMENTOS_POR_FORMA} Fragmentos antes de dominar (${st.compreendidos}/${FRAGMENTOS_POR_FORMA}).`
+            );
+        }
+        const cd = st.cdDominio;
+        if (!cd) return ui.notifications.warn(`${formName}: o Mestre define a CD do domínio.`);
+        const attrs = this.document.system.derived?.attributes ?? {};
+        const escolha = await DialogV2.wait(
+            nasDialog({
+                window: {
+                    title: `Dominar Forma: ${formName}`,
+                },
+                content: `<div class="nas-dialog">
+                    <p>Todos os <strong>${FRAGMENTOS_POR_FORMA}/${FRAGMENTOS_POR_FORMA}</strong> Fragmentos compreendidos. Teste físico de domínio:</p>
+                    <label class="nas-dialog-field">Atributo (FOR, DEX ou VIT)
+                        <select name="attr">${DOMINIO_ATRIBUTOS.map((a) => `<option value="${a}">${a} (${attrs[a.toLowerCase()] ?? 0})</option>`).join('')}</select>
+                    </label>
+                    <p>CD determinada pelo Mestre: <strong>${cd}</strong></p>
+                </div>`,
+                rejectClose: false,
+                buttons: [
+                    {
+                        action: 'roll',
+                        label: 'Rolar Domínio',
+                        default: true,
+                        callback: (e, b) => ({
+                            attr: b.form.elements.attr.value,
+                        }),
+                    },
+                    {
+                        action: 'cancel',
+                        label: 'Cancelar',
+                        callback: () => false,
+                    },
+                ],
+            })
+        );
+        if (!escolha) return;
+        const mod = Number(attrs[escolha.attr.toLowerCase()]) || 0;
+        const roll = await rollToChat(
+            `1d20 + ${mod}`,
+            this.document,
+            `Dominar Forma · ${formName} (${escolha.attr} vs CD ${cd})`
+        );
+        const sucesso = roll.total >= cd;
+        const next = registrarDominio(
+            this.document.getFlag(PERGAMINHO_FLAG_SCOPE, PERGAMINHO_FLAG_KEY) ?? {},
+            catalogId,
+            sucesso
+        );
+        await this.document.setFlag(PERGAMINHO_FLAG_SCOPE, PERGAMINHO_FLAG_KEY, next);
+        await chatNotice(
+            this.document,
+            `<div class="nas-chat-card"><h3>Dominar Forma · ${esc(formName)}</h3><p>${esc(escolha.attr)} <strong>${roll.total}</strong> vs CD <strong>${cd}</strong>: ${sucesso ? '<strong>Sucesso</strong> — Forma aprendida (respeitando o requisito de Nível de Respiração).' : '<strong>Falha</strong> — não conseguiu dominá-la; continue treinando.'}</p></div>`
+        );
     }
     static _onUnfinished() {
         ui.notifications.info(

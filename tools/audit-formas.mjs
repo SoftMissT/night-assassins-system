@@ -11,7 +11,6 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-
 import {
     LEVELS,
     SHEETS_DIR,
@@ -22,12 +21,10 @@ import {
     readSheets,
     sheetsAvailable,
 } from '../tests/helpers/breathing-sheet-parser.mjs';
-
 const CATALOG_URL = new URL('../module/catalogs/breathings.json', import.meta.url);
 export const REPORT_PATH = fileURLToPath(
     new URL('../docs/superpowers/specs/2026-12-25-formas-fase0-auditoria.md', import.meta.url)
 );
-
 /** Ordem do operador; as demais entram depois, por completude da ficha. */
 export const PRIORITY = Object.freeze([
     'vento',
@@ -39,7 +36,6 @@ export const PRIORITY = Object.freeze([
     'sangue',
     'nevoa',
 ]);
-
 /** Estados de um nível, do ponto de vista da ficha e do catálogo. */
 export const LEVEL_STATES = Object.freeze({
     ok: 'na ficha e no catálogo',
@@ -50,10 +46,13 @@ export const LEVEL_STATES = Object.freeze({
     incerto: 'incerto',
     semFicha: 'sem ficha para comparar',
 });
-
 /** Fichas que declaram mais Formas do que as que têm seção própria. */
-const DECLARED = Object.freeze({ lobo: { forms: 8, line: 202 } });
-
+const DECLARED = Object.freeze({
+    lobo: {
+        forms: 8,
+        line: 202,
+    },
+});
 /** Combos citados fora do padrão "Combinação/Combo/Encadeamento" (linhas conferidas à mão). */
 const COMBO_LINES = Object.freeze({
     eclipse: [356],
@@ -62,7 +61,6 @@ const COMBO_LINES = Object.freeze({
     sol: [144, 354, 384, 413],
     tormenta: [33],
 });
-
 /** Recursos próprios de cada Respiração, com os nomes usados na ficha. */
 const RESOURCES = Object.freeze({
     ameixeira: ['Raízes', 'Raiz', 'Solo Sagrado', 'Vínculo das Irmãs'],
@@ -102,7 +100,6 @@ const RESOURCES = Object.freeze({
     veneno: ['Reservatório', 'Fórmulas', 'Fórmula'],
     vento: ['Corrente', 'Furacão', 'Fôlego da Tempestade', 'Cicatrizes'],
 });
-
 /** Observações de leitura humana, sempre com a linha da ficha. */
 const NOTES = Object.freeze({
     amor: [
@@ -115,9 +112,6 @@ const NOTES = Object.freeze({
         'O arquivo é a ficha do familiar (L11). A seção 7 (L202) dá o nome das 8 Formas e a interação do familiar com elas; só a 4ª tem ficha completa (L260).',
         'As outras Formas estão no catálogo sem ficha para conferir texto, custo ou nível: precisam da fonte do operador.',
         'Presas Giratórias (L143) é técnica combinada do familiar, não uma Forma.',
-    ],
-    lua: [
-        '`lua_04` e `lua_11` têm o mesmo nome no catálogo ("Brilho Distante"); a 11ª da ficha é outra Forma (L352).',
     ],
     macaco: ['"Forma do Conselho" (L240) não tem número e fica fora da contagem.'],
     metal: [
@@ -141,21 +135,21 @@ const NOTES = Object.freeze({
         'Tomorrowland (L331) é técnica final sem número.',
         'A 8ª (L307) pede Nível 4 e 100 BPM: níveis 1 a 3 ausentes por requisito.',
     ],
-    tigre: ['A ficha tem 10 Formas; o catálogo tem 8, com nomes que não batem com nenhuma delas. `tigre_04` (O Rugido da Fera) lembra a passiva Rugido da Fera (L51).'],
+    tigre: [
+        'A ficha tem 10 Formas; o catálogo tem 8, com nomes que não batem com nenhuma delas. `tigre_04` (O Rugido da Fera) lembra a passiva Rugido da Fera (L51).',
+    ],
     vento: [
         'Sangue Especial (L28) está no catálogo como `vento_01`; Corrente do Vendaval (L48) não está.',
     ],
 });
-
 /* ------------------------------------------------------------------ leitura */
-
 const MANOBRA_RE = /^\*\*Tipo de Manobra:\*\*\s*(.*?)\s*$/;
 // Só o título ou o rótulo em negrito conta: "combinação" solta no meio do texto não é combo.
 const COMBO_RE =
     /^\s*(?:#{2,6}\s.*|\*\*[^*]*)(?<!\p{L})(?:Combinaç(?:ão|ões)|Combinada|Combo|Encadeamento)(?!\p{L})/iu;
 const SINERGIA_RE = /^\s*(?:#{2,6}\s|\*\*).*\bSinergia\b/i;
-const BOILERPLATE_RE = /^(regras (gerais|complementares)|identidade|historico|exemplo|referencia rapida)/;
-
+const BOILERPLATE_RE =
+    /^(regras (gerais|complementares)|identidade|historico|exemplo|referencia rapida)/;
 const clip = (text, max = 200) => {
     const clean = String(text).replace(/\*+/g, '').replace(/\s+/g, ' ').trim();
     return clean.length > max ? `${clean.slice(0, max - 3).trimEnd()}...` : clean;
@@ -164,7 +158,6 @@ const wordCount = (text, term) =>
     text.match(
         new RegExp(`(?<![\\p{L}\\d])${term.replace(/[^\p{L}\d ]/gu, '\\$&')}(?![\\p{L}\\d])`, 'giu')
     )?.length ?? 0;
-
 /** Cada seção é dona das linhas até a próxima; o leitor de fichas não conhece essa fronteira nos H1. */
 function withRanges(sections, lines) {
     const starts = [...sections].sort((a, b) => a.line - b.line);
@@ -181,25 +174,47 @@ function withRanges(sections, lines) {
 }
 
 function scan(lines, range, key) {
-    const out = { maneuvers: [], combos: [], synergies: [], headings: [] };
+    const out = {
+        maneuvers: [],
+        combos: [],
+        synergies: [],
+        headings: [],
+    };
     const extra = COMBO_LINES[key] ?? [];
     for (let n = range.from; n <= range.to; n++) {
         const line = lines[n - 1];
         const maneuver = line.match(MANOBRA_RE);
-        if (maneuver) out.maneuvers.push({ line: n, text: maneuver[1] });
-        if (extra.includes(n) || COMBO_RE.test(line)) out.combos.push({ line: n, text: clip(line) });
-        else if (SINERGIA_RE.test(line)) out.synergies.push({ line: n, text: clip(line) });
+        if (maneuver)
+            out.maneuvers.push({
+                line: n,
+                text: maneuver[1],
+            });
+        if (extra.includes(n) || COMBO_RE.test(line))
+            out.combos.push({
+                line: n,
+                text: clip(line),
+            });
+        else if (SINERGIA_RE.test(line))
+            out.synergies.push({
+                line: n,
+                text: clip(line),
+            });
         const heading = line.match(/^#{3,6}\s+(.*)/);
-        if (heading && n !== range.from) out.headings.push({ line: n, text: clip(heading[1], 80) });
+        if (heading && n !== range.from)
+            out.headings.push({
+                line: n,
+                text: clip(heading[1], 80),
+            });
     }
     return out;
 }
-
 const resourcesIn = (key, text) =>
     (RESOURCES[key] ?? [])
-        .map((term) => ({ term, count: wordCount(text, term) }))
+        .map((term) => ({
+            term,
+            count: wordCount(text, term),
+        }))
         .filter((r) => r.count);
-
 /** Situação de cada nível só na ficha: sim, x (declarado indisponível), - (sem linha), todos, ns, ?. */
 function docLevels(section, lines, range) {
     const has = (l) => section.blocks.some((b) => b.levels[l]);
@@ -207,7 +222,8 @@ function docLevels(section, lines, range) {
     const body = lines.slice(range.from, range.to);
     const lineOf = (l) => {
         for (const [i, line] of body.entries()) {
-            if (levelLine(line.replace(/^\s*\|\s*/, ''))?.levels.includes(l)) return range.from + i + 1;
+            if (levelLine(line.replace(/^\s*\|\s*/, ''))?.levels.includes(l))
+                return range.from + i + 1;
         }
         return range.from;
     };
@@ -216,42 +232,87 @@ function docLevels(section, lines, range) {
     const passive = body.findIndex((line) => /\bpassiva\b/i.test(line));
     return Object.fromEntries(
         LEVELS.map((l) => {
-            if (open(l)) return [l, { doc: 'sim', line: lineOf(l) }];
-            if (has(l)) return [l, { doc: 'x', line: lineOf(l) }];
-            if (section.blocks.length) return [l, { doc: '-', line: range.from }];
-            if (all >= 0) return [l, { doc: 'todos', line: range.from + all + 1 }];
+            if (open(l))
+                return [
+                    l,
+                    {
+                        doc: 'sim',
+                        line: lineOf(l),
+                    },
+                ];
+            if (has(l))
+                return [
+                    l,
+                    {
+                        doc: 'x',
+                        line: lineOf(l),
+                    },
+                ];
+            if (section.blocks.length)
+                return [
+                    l,
+                    {
+                        doc: '-',
+                        line: range.from,
+                    },
+                ];
+            if (all >= 0)
+                return [
+                    l,
+                    {
+                        doc: 'todos',
+                        line: range.from + all + 1,
+                    },
+                ];
             if (section.kind !== 'forma' || passive >= 0)
-                return [l, { doc: 'ns', line: range.from, why: 'passiva' }];
+                return [
+                    l,
+                    {
+                        doc: 'ns',
+                        line: range.from,
+                        why: 'passiva',
+                    },
+                ];
             if (cost >= 0)
-                return [l, { doc: 'ns', line: range.from + cost + 1, why: 'custo único' }];
-            return [l, { doc: '?', line: range.from }];
+                return [
+                    l,
+                    {
+                        doc: 'ns',
+                        line: range.from + cost + 1,
+                        why: 'custo único',
+                    },
+                ];
+            return [
+                l,
+                {
+                    doc: '?',
+                    line: range.from,
+                },
+            ];
         })
     );
 }
-
 /** Junta ficha e catálogo num só estado por nível. */
 export function levelState(doc, inCatalog) {
     if (doc === 'sim' || doc === 'todos') return inCatalog ? 'ok' : 'perdeu';
     if (doc === 'x' || doc === '-') return inCatalog ? 'amais' : 'intencional';
     return doc === 'ns' ? 'naoSepara' : 'incerto';
 }
-
 /* ---------------------------------------------------------------- auditoria */
-
 /** Quanto da ficha está escrito: média, por Forma, de níveis com situação definida e ação declarada. */
 function completeness(docForms, declared) {
     const total = declared ?? docForms.length;
     if (!total) return 0;
     const score = docForms.reduce((sum, form) => {
-        const known = LEVELS.filter((l) => ['sim', 'x', 'todos'].includes(form.levels[l].doc)).length / LEVELS.length;
+        const known =
+            LEVELS.filter((l) => ['sim', 'x', 'todos'].includes(form.levels[l].doc)).length /
+            LEVELS.length;
         return sum + (known + (form.maneuvers.length ? 1 : 0)) / 2;
     }, 0);
     return Math.round((score / total) * 100);
 }
-
 /** "Passiva X" no catálogo e "Passiva Especial - X" na ficha são o mesmo nome. */
 const bare = (text) => norm(text).replace(/^passiva (especial |exclusiva |elemental )?/, '');
-
 const matchType = (form, section) => {
     const doc = bare(section.name);
     const cat = bare(form.name);
@@ -264,7 +325,6 @@ function auditBreathing({ key, name }, forms, sheet) {
     const ranges = withRanges(sheet.sections, lines);
     const { pairs } = matchForms(forms, sheet.sections);
     const formOf = new Map(pairs.map(({ form, section }) => [section, form]));
-
     const describe = (section) => {
         const range = ranges.get(section);
         const form = formOf.get(section) ?? null;
@@ -274,7 +334,14 @@ function auditBreathing({ key, name }, forms, sheet) {
             LEVELS.map((l) => {
                 const catalog = inCatalog.has(l);
                 const state = levelState(doc[l].doc, catalog);
-                return [l, { ...doc[l], catalog, state }];
+                return [
+                    l,
+                    {
+                        ...doc[l],
+                        catalog,
+                        state,
+                    },
+                ];
             })
         );
         return {
@@ -293,12 +360,12 @@ function auditBreathing({ key, name }, forms, sheet) {
             resources: resourcesIn(key, lines.slice(range.from - 1, range.to).join('\n')),
         };
     };
-
     const sections = sheet.sections.map(describe).sort((a, b) => a.line - b.line);
     const docForms = sections.filter((s) => s.kind === 'forma');
     const matched = new Set(pairs.map((p) => p.form));
     const seen = new Map();
-    for (const form of forms) seen.set(norm(form.name), [...(seen.get(norm(form.name)) ?? []), form.id]);
+    for (const form of forms)
+        seen.set(norm(form.name), [...(seen.get(norm(form.name)) ?? []), form.id]);
     return {
         key,
         name,
@@ -312,13 +379,16 @@ function auditBreathing({ key, name }, forms, sheet) {
         sections,
         catalogOnly: forms
             .filter((f) => !matched.has(f))
-            .map((f) => ({ id: f.id, name: f.name, levels: f.levels.map((l) => l.level) })),
+            .map((f) => ({
+                id: f.id,
+                name: f.name,
+                levels: f.levels.map((l) => l.level),
+            })),
         duplicates: [...seen.values()].filter((ids) => ids.length > 1),
         completeness: completeness(docForms, DECLARED[key]?.forms),
         notes: NOTES[key] ?? [],
     };
 }
-
 /** Auditoria completa, sem escrever nada. Exige as fichas em plans/docs-sistema. */
 export function audit() {
     const catalog = JSON.parse(readFileSync(CATALOG_URL, 'utf8'));
@@ -327,7 +397,6 @@ export function audit() {
     const breathings = catalog.breathings
         .filter((b) => sheets.get(b.key))
         .map((b) => auditBreathing(b, catalog.forms[b.key] ?? [], sheets.get(b.key)));
-
     // Nome só do catálogo que é título de outra ficha = Forma cadastrada na Respiração errada.
     for (const b of breathings)
         for (const form of b.catalogOnly)
@@ -336,11 +405,13 @@ export function audit() {
                 .flatMap((o) =>
                     o.sections
                         .filter((s) => !s.h1 && bare(s.name) === bare(form.name))
-                        .map((s) => ({ key: o.key, file: o.file, line: s.line }))
+                        .map((s) => ({
+                            key: o.key,
+                            file: o.file,
+                            line: s.line,
+                        }))
                 );
-
-    const pending = (b) =>
-        b.catalogOnly.length + b.docForms.filter((s) => !s.catalogId).length;
+    const pending = (b) => b.catalogOnly.length + b.docForms.filter((s) => !s.catalogId).length;
     const rank = (b) => (PRIORITY.includes(b.key) ? PRIORITY.indexOf(b.key) : PRIORITY.length);
     const order = [...breathings]
         .sort(
@@ -351,7 +422,12 @@ export function audit() {
                 a.key.localeCompare(b.key)
         )
         .map((b) => b.key);
-    return { breathings, order, missingSheets, totals: summarize(catalog, breathings) };
+    return {
+        breathings,
+        order,
+        missingSheets,
+        totals: summarize(catalog, breathings),
+    };
 }
 
 function summarize(catalog, breathings) {
@@ -372,7 +448,8 @@ function summarize(catalog, breathings) {
         pairsWithForm: pairs.filter((s) => s.kind === 'forma').length,
         pairsWithOther: pairs.filter((s) => s.kind !== 'forma').length,
         docOnly: docOnly.length,
-        docOnlyInCatalogued: docOnly.length - emptyOnes(breathings).flatMap((b) => b.docForms).length,
+        docOnlyInCatalogued:
+            docOnly.length - emptyOnes(breathings).flatMap((b) => b.docForms).length,
         catalogOnly: catalogOnly.length,
         divergentNames: pairs.filter((s) => s.match === 'divergente').length,
         formsWithGaps: pairs.filter((s) => LEVELS.some((l) => s.levels[l].state === 'intencional'))
@@ -385,11 +462,8 @@ function summarize(catalog, breathings) {
         states,
     };
 }
-
 const emptyOnes = (breathings) => breathings.filter((b) => !b.catalogCount);
-
 /* ---------------------------------------------------------------- relatório */
-
 const cell = (text) => String(text).replace(/\|/g, '\\|');
 const row = (...cells) => `| ${cells.map(cell).join(' | ')} |`;
 const table = (head, rows) => [row(...head), `|${head.map(() => '---').join('|')}|`, ...rows, ''];
@@ -402,7 +476,17 @@ const LEVEL_MARK = {
     '?': 'incerto',
 };
 const shortLevels = (levels) =>
-    LEVELS.map((l) => ({ sim: l, todos: l, x: 'x', '-': '-', ns: 'n', '?': '?' })[levels[l].doc]).join(' ');
+    LEVELS.map(
+        (l) =>
+            ({
+                sim: l,
+                todos: l,
+                x: 'x',
+                '-': '-',
+                ns: 'n',
+                '?': '?',
+            })[levels[l].doc]
+    ).join(' ');
 const catalogLevels = (s) =>
     s.catalogId ? LEVELS.map((l) => (s.levels[l].catalog ? l : 'x')).join(' ') : 'fora';
 const gapText = (s) => {
@@ -433,16 +517,26 @@ function detail(b, full) {
     );
     for (const note of b.notes) out.push(`- ${note}`);
     if (b.notes.length) out.push('');
-
     const listed = b.sections.filter((s) => s.kind === 'forma' || s.catalogId);
     out.push(
         ...table(
-            ['Linha', 'Ficha', 'Catálogo', 'Níveis ficha', 'Níveis catálogo', 'Lacuna', 'Tipo de Manobra', 'Recursos citados'],
+            [
+                'Linha',
+                'Ficha',
+                'Catálogo',
+                'Níveis ficha',
+                'Níveis catálogo',
+                'Lacuna',
+                'Tipo de Manobra',
+                'Recursos citados',
+            ],
             listed.map((s) =>
                 row(
                     `L${s.line}`,
                     label(s),
-                    s.catalogId ? `\`${s.catalogId}\`${s.match === 'exato' ? '' : ` ${s.catalogName}`}` : 'ausente',
+                    s.catalogId
+                        ? `\`${s.catalogId}\`${s.match === 'exato' ? '' : ` ${s.catalogName}`}`
+                        : 'ausente',
                     shortLevels(s.levels),
                     catalogLevels(s),
                     gapText(s),
@@ -470,7 +564,9 @@ function detail(b, full) {
                 listed.map((s) =>
                     row(
                         label(s),
-                        ...LEVELS.map((l) => `${LEVEL_MARK[s.levels[l].doc]} (L${s.levels[l].line})`)
+                        ...LEVELS.map(
+                            (l) => `${LEVEL_MARK[s.levels[l].doc]} (L${s.levels[l].line})`
+                        )
                     )
                 )
             )
@@ -479,7 +575,9 @@ function detail(b, full) {
         if (own.length) {
             out.push('Partes próprias dentro de cada Forma (subtítulos da ficha):', '');
             for (const s of own)
-                out.push(`- ${label(s)}: ${s.headings.map((h) => `${h.text} (L${h.line})`).join('; ')}`);
+                out.push(
+                    `- ${label(s)}: ${s.headings.map((h) => `${h.text} (L${h.line})`).join('; ')}`
+                );
             out.push('');
         }
     }
@@ -498,7 +596,12 @@ function detail(b, full) {
         ['Combos citados na ficha:', 'combos'],
         ['Sinergias citadas na ficha:', 'synergies'],
     ]) {
-        const found = b.sections.flatMap((s) => s[prop].map((c) => ({ ...c, from: label(s) })));
+        const found = b.sections.flatMap((s) =>
+            s[prop].map((c) => ({
+                ...c,
+                from: label(s),
+            }))
+        );
         if (!found.length) continue;
         out.push(title, '');
         for (const c of found) out.push(`- L${c.line} (${c.from}): ${c.text}`);
@@ -506,13 +609,20 @@ function detail(b, full) {
     }
     return out;
 }
-
 export function buildReport(result) {
     const { breathings, order, totals: t } = result;
     const by = new Map(breathings.map((b) => [b.key, b]));
     const sorted = order.map((k) => by.get(k));
-    const pairs = breathings.flatMap((b) => b.sections.filter((s) => s.catalogId).map((s) => ({ b, s })));
-    const withState = (state) => pairs.filter(({ s }) => LEVELS.some((l) => s.levels[l].state === state));
+    const pairs = breathings.flatMap((b) =>
+        b.sections
+            .filter((s) => s.catalogId)
+            .map((s) => ({
+                b,
+                s,
+            }))
+    );
+    const withState = (state) =>
+        pairs.filter(({ s }) => LEVELS.some((l) => s.levels[l].state === state));
     const out = [
         '# Auditoria das Formas, fase 0: fichas x catálogo',
         '',
@@ -570,7 +680,16 @@ export function buildReport(result) {
         'Na ordem recomendada.',
         '',
         ...table(
-            ['#', 'Respiração', 'Ficha', 'Catálogo', 'Só ficha', 'Só catálogo', 'Nome divergente', 'Completude da ficha'],
+            [
+                '#',
+                'Respiração',
+                'Ficha',
+                'Catálogo',
+                'Só ficha',
+                'Só catálogo',
+                'Nome divergente',
+                'Completude da ficha',
+            ],
             sorted.map((b, i) =>
                 row(
                     i + 1,
@@ -592,7 +711,9 @@ export function buildReport(result) {
             ['Entrada', 'Catálogo', 'Ficha', 'Onde'],
             pairs
                 .filter(({ s }) => s.match === 'divergente')
-                .map(({ b, s }) => row(`\`${s.catalogId}\``, s.catalogName, label(s), `${b.file} L${s.line}`))
+                .map(({ b, s }) =>
+                    row(`\`${s.catalogId}\``, s.catalogName, label(s), `${b.file} L${s.line}`)
+                )
         ),
         '### Formas só na ficha, em Respirações já cadastradas',
         '',
@@ -645,7 +766,12 @@ export function buildReport(result) {
         ...table(
             ['Entrada', 'Ficha', 'Motivo', 'Onde'],
             withState('naoSepara').map(({ b, s }) =>
-                row(`\`${s.catalogId}\``, label(s), s.levels[1].why, `${b.file} L${s.levels[1].line}`)
+                row(
+                    `\`${s.catalogId}\``,
+                    label(s),
+                    s.levels[1].why,
+                    `${b.file} L${s.levels[1].line}`
+                )
             )
         ),
         '### Incertos',
@@ -653,22 +779,36 @@ export function buildReport(result) {
     ];
     const uncertain = breathings.flatMap((b) =>
         b.sections
-            .filter((s) => (s.catalogId || s.kind === 'forma') && LEVELS.some((l) => s.levels[l].doc === '?'))
+            .filter(
+                (s) =>
+                    (s.catalogId || s.kind === 'forma') &&
+                    LEVELS.some((l) => s.levels[l].doc === '?')
+            )
             .map((s) => `- ${b.name}, ${label(s)}: incerto, ${b.file}:${s.line}`)
     );
     const h1 = pairs
         .filter(({ s }) => s.h1)
-        .map(({ b, s }) => `- \`${s.catalogId}\` casa com o título do arquivo (${b.file}:${s.line}), não com uma seção própria.`);
-    out.push(...(uncertain.length ? uncertain : ['- Nenhum nível ficou sem classificação.']), ...h1, '');
-
+        .map(
+            ({ b, s }) =>
+                `- \`${s.catalogId}\` casa com o título do arquivo (${b.file}:${s.line}), não com uma seção própria.`
+        );
+    out.push(
+        ...(uncertain.length ? uncertain : ['- Nenhum nível ficou sem classificação.']),
+        ...h1,
+        ''
+    );
     out.push('## 3. As 7 Respirações sem Formas no catálogo', '');
     for (const b of sorted.filter((x) => !x.catalogCount)) {
-        const available = b.docForms.flatMap((s) => LEVELS.filter((l) => s.levels[l].doc === 'sim')).length;
+        const available = b.docForms.flatMap((s) =>
+            LEVELS.filter((l) => s.levels[l].doc === 'sim')
+        ).length;
         out.push(`### ${b.name}: ${b.docForms.length} Formas, ${available} níveis disponíveis`, '');
         out.push(
             ...table(
                 ['Forma', 'Níveis', 'Tipo de Manobra', 'Linha'],
-                b.docForms.map((s) => row(label(s), shortLevels(s.levels), maneuverText(s), `L${s.line}`))
+                b.docForms.map((s) =>
+                    row(label(s), shortLevels(s.levels), maneuverText(s), `L${s.line}`)
+                )
             )
         );
     }
@@ -676,7 +816,6 @@ export function buildReport(result) {
     for (const b of sorted.filter((x) => PRIORITY.includes(x.key))) out.push(...detail(b, true));
     out.push('## 5. Detalhe das demais', '');
     for (const b of sorted.filter((x) => !PRIORITY.includes(x.key))) out.push(...detail(b, false));
-
     out.push(
         '## 6. Ordem recomendada',
         '',
@@ -691,11 +830,12 @@ export function buildReport(result) {
         '`02 - Combate/Respirações de Suporte/` tem Mundo Transparente, Respiração da Recuperação e Respiração de Concentração Total. São regras gerais, sem entrada no catálogo de Respirações, e não foram contadas.',
         ''
     );
-    return `${out.join('\n').replace(/\n{3,}/g, '\n\n').trimEnd()}\n`;
+    return `${out
+        .join('\n')
+        .replace(/\n{3,}/g, '\n\n')
+        .trimEnd()}\n`;
 }
-
 /* --------------------------------------------------------------------- CLI */
-
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
     const args = new Set(process.argv.slice(2));
     if (!sheetsAvailable()) {
@@ -708,7 +848,9 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
             console.log(JSON.stringify(result.totals, null, 2));
             console.log(`Ordem: ${result.order.join(', ')}`);
             if (!args.has('--dry')) {
-                mkdirSync(dirname(REPORT_PATH), { recursive: true });
+                mkdirSync(dirname(REPORT_PATH), {
+                    recursive: true,
+                });
                 writeFileSync(REPORT_PATH, buildReport(result));
                 console.log(`Relatório: ${REPORT_PATH}`);
             }

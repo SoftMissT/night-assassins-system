@@ -1,0 +1,285 @@
+{
+  "_id": "3175be9419b50625",
+  "_key": "!items!3175be9419b50625",
+  "name": "Passiva Especial - Partitura Musical",
+  "type": "breathing-passive",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_som.webp",
+  "system": {
+    "breathing": "som",
+    "order": 1,
+    "name": "Passiva Especial - Partitura Musical",
+    "nameJp": "Fumen",
+    "sheet": "Respiração do Som.md:Respiração do Som.md:L24-L119",
+    "kind": "recurso",
+    "note": "",
+    "effects": [],
+    "uncertain": [],
+    "unresolved": [
+      "L28: requisito de possuir a Habilidade Especial Audição Aguçada ou Audição Sobrenatural: sem campo de requisito de passiva.",
+      "L34: BPM máximo 200 (cap do recurso).",
+      "L51: Atordoamento ou Inconsciência zera o BPM: o zeramento não tem `clearsAt` próprio (só combate ou descanso); a perda está em `losses`.",
+      "L53: BPM nunca fica negativo, não substitui PDR e não é acumulado por ataques adicionais gerados pela própria Partitura.",
+      "L67: o ataque adicional de Nightcore não aplica efeitos de contato adicionais nem gera BPM; não funciona com Ações Completas nem com ataques concedidos por Reação.",
+      "L69: os benefícios mudam imediatamente quando o BPM aumenta ou diminui.",
+      "L383: BPM é recurso exclusivo da Partitura e não pode ultrapassar 200 (cap)."
+    ],
+    "source": "Respiração do Som.md:L28;L30;L34;L53;L57;L59;L61;L62;L63;L64;L65;L67;L69",
+    "resources": [
+      {
+        "name": "BPM",
+        "unit": "BPM",
+        "cap": 200,
+        "gains": [
+          {
+            "when": "turno",
+            "amount": 5,
+            "faixa": null,
+            "per": null,
+            "damageTypes": [],
+            "condition": "no início de cada turno (L36)",
+            "bonusIfSwitch": 0
+          },
+          {
+            "when": "acerto",
+            "amount": 10,
+            "faixa": null,
+            "per": null,
+            "damageTypes": [],
+            "condition": "ao acertar pelo menos um ataque ou Forma, uma vez por turno (L38)",
+            "bonusIfSwitch": 0
+          },
+          {
+            "when": "esquiva",
+            "amount": 15,
+            "faixa": null,
+            "per": null,
+            "damageTypes": [],
+            "condition": "ao Esquivar com sucesso, uma vez por rodada (L40)",
+            "bonusIfSwitch": 0
+          },
+          {
+            "when": "bloqueio",
+            "amount": 15,
+            "faixa": null,
+            "per": null,
+            "damageTypes": [],
+            "condition": "ao Bloquear com sucesso, uma vez por rodada (L40)",
+            "bonusIfSwitch": 0
+          },
+          {
+            "when": "bloqueio",
+            "amount": 20,
+            "faixa": null,
+            "per": null,
+            "damageTypes": [],
+            "condition": "Defesa Sonora: Estrondo com sucesso, substituindo os +15 da defesa comum (L42; ver Estrondo)",
+            "bonusIfSwitch": 0
+          },
+          {
+            "when": "acerto-critico",
+            "amount": 50,
+            "faixa": null,
+            "per": null,
+            "damageTypes": [],
+            "condition": "ao realizar um Acerto Crítico, uma vez por rodada (L44)",
+            "bonusIfSwitch": 0
+          }
+        ],
+        "losses": [
+          {
+            "when": "dano-direto-no-pdv",
+            "amount": 15,
+            "condition": "sempre que sofrer dano diretamente no PDV (L46)"
+          },
+          {
+            "when": "erro-de-ataque",
+            "amount": 30,
+            "condition": "ao errar um ataque, uma vez por turno (L48)"
+          },
+          {
+            "when": "atordoamento-ou-inconsciencia",
+            "amount": null,
+            "condition": "BPM zerado (L51)"
+          }
+        ],
+        "spends": [],
+        "tiers": [
+          {
+            "at": 0,
+            "buff": [
+              {
+                "target": "self",
+                "stat": "esquiva",
+                "value": 1,
+                "dice": "",
+                "attr": "",
+                "attrNeg": false,
+                "attrOpt": [],
+                "attrHalf": false,
+                "duration": "enquanto-acumulo",
+                "turns": null,
+                "turnsAttr": "",
+                "stacking": "soma",
+                "condition": "",
+                "minBreathingLevel": null,
+                "when": ""
+              },
+              {
+                "target": "self",
+                "stat": "bloqueio",
+                "value": 1,
+                "dice": "",
+                "attr": "",
+                "attrNeg": false,
+                "attrOpt": [],
+                "attrHalf": false,
+                "duration": "enquanto-acumulo",
+                "turns": null,
+                "turnsAttr": "",
+                "stacking": "soma",
+                "condition": "",
+                "minBreathingLevel": null,
+                "when": ""
+              }
+            ],
+            "damage": [],
+            "apply": [],
+            "note": "Aquecimento (0-49 BPM), L61: +1 em Esquiva e Bloqueio."
+          },
+          {
+            "at": 50,
+            "buff": [
+              {
+                "target": "self",
+                "stat": "acerto",
+                "value": 2,
+                "dice": "",
+                "attr": "",
+                "attrNeg": false,
+                "attrOpt": [],
+                "attrHalf": false,
+                "duration": "turno",
+                "turns": null,
+                "turnsAttr": "",
+                "stacking": "soma",
+                "condition": "primeiro Acerto de cada turno",
+                "minBreathingLevel": null,
+                "when": ""
+              }
+            ],
+            "damage": [
+              {
+                "dice": "1d6",
+                "flat": 0,
+                "attrs": [],
+                "weapon": null,
+                "perUnit": null,
+                "flatPerUnit": 0,
+                "type": "Trovejante",
+                "scope": "alvo",
+                "when": "acerto",
+                "perTarget": false,
+                "ignoresResistance": false,
+                "afterMultiplier": false,
+                "trigger": null,
+                "breathingLevel": null,
+                "maxOnCrit": false
+              }
+            ],
+            "apply": [],
+            "note": "Ritmo Constante (50-99), L62: +2 no primeiro Acerto de cada turno; +1d6 Trovejante no primeiro ataque bem-sucedido do turno."
+          },
+          {
+            "at": 100,
+            "buff": [
+              {
+                "target": "self",
+                "stat": "deslocamento",
+                "value": 3,
+                "dice": "",
+                "attr": "",
+                "attrNeg": false,
+                "attrOpt": [],
+                "attrHalf": false,
+                "duration": "enquanto-acumulo",
+                "turns": null,
+                "turnsAttr": "",
+                "stacking": "soma",
+                "condition": "",
+                "minBreathingLevel": null,
+                "when": ""
+              }
+            ],
+            "damage": [],
+            "apply": [],
+            "note": "Nightcore (100-149), L63: +3 m de deslocamento; um Ataque Padrão adicional na Ação de Ataque, uma vez por turno, com −2 em Acerto e metade do dano: o ataque adicional não é tipado."
+          },
+          {
+            "at": 150,
+            "buff": [
+              {
+                "target": "self",
+                "stat": "rd",
+                "value": 3,
+                "dice": "",
+                "attr": "",
+                "attrNeg": false,
+                "attrOpt": [],
+                "attrHalf": false,
+                "duration": "enquanto-acumulo",
+                "turns": null,
+                "turnsAttr": "",
+                "stacking": "soma",
+                "condition": "contra dano físico (L64)",
+                "minBreathingLevel": null,
+                "when": ""
+              }
+            ],
+            "damage": [],
+            "apply": [],
+            "note": "Sinfonia Perfeita (150-199), L64: RD 3 contra dano físico; uma vez por rodada pode anular a Vantagem de um ataque dirigido contra si (sem campo)."
+          },
+          {
+            "at": 200,
+            "buff": [
+              {
+                "target": "self",
+                "stat": "acerto",
+                "value": 3,
+                "dice": "",
+                "attr": "",
+                "attrNeg": false,
+                "attrOpt": [],
+                "attrHalf": false,
+                "duration": "turno",
+                "turns": null,
+                "turnsAttr": "",
+                "stacking": "substitui",
+                "condition": "primeiro Acerto de cada turno; substitui o +2 (L65)",
+                "minBreathingLevel": null,
+                "when": ""
+              }
+            ],
+            "damage": [],
+            "apply": [],
+            "note": "A Partitura (200 BPM), L65: o bônus do primeiro Acerto passa de +2 para +3 e desbloqueia Tomorrowland."
+          }
+        ],
+        "recover": null,
+        "clearsAt": ""
+      }
+    ],
+    "states": [],
+    "limits": {
+      "perTurn": null,
+      "perCombat": null,
+      "perRound": null,
+      "cooldown": null
+    }
+  },
+  "folder": "30e9357d6e8fa3ab",
+  "sort": 80,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

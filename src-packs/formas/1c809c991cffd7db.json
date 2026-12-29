@@ -3,17 +3,17 @@
   "_key": "!items!1c809c991cffd7db",
   "name": "8º Estilo - Rajada Final do Drop Sonoro",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_som.webp",
   "system": {
     "breathing": "som",
-    "catalogId": "",
+    "catalogId": "som_08",
     "itemKey": "som.8",
     "groupKey": "",
     "variantLabel": "",
     "order": 8,
-    "name": "Rajada Final do Drop Sonoro",
-    "nameJp": "",
-    "sheet": "Respiração do Som.md:307",
+    "name": "8º Estilo - Rajada Final do Drop Sonoro",
+    "nameJp": "Hachi no Kata - Onkyō Rakka Kesshō",
+    "sheet": "Respiração do Som.md:L307-L327",
     "maneuver": {
       "label": "Completa",
       "mode": "one",
@@ -23,7 +23,8 @@
     },
     "requiredBreathingLevel": 4,
     "levelsShared": false,
-    "note": "Hachi no Kata - Onkyō Rakka Kesshō Tipo de Manobra: Completa Requisitos: Nível 4 de Respiração e pelo menos 100 BPM. O praticante sincroniza suas lâminas com o ritmo acumulado, produzindo uma sequência de cortes seguida de uma explosão sonora concentrada. O dano Cortante exige Acerto normal contra um único alvo. Se acertar, o alvo sofre também Ressoando, recebendo 1d4 de Dano Sonoro no início de seu próximo turno, resistível normalmente. A técnica não provoca Atordoamento automático. Após executá-la, o praticante recebe 1 nível de Exaustão. Limite: Uma utilização por combate.",
+    "niveisSaoQuantidade": false,
+    "note": "",
     "levels": [
       {
         "level": 1,
@@ -36,6 +37,7 @@
           "pdr": null,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -70,8 +72,9 @@
         "requires": [],
         "choice": [],
         "unresolved": [],
-        "source": "Respiração do Som.md",
-        "note": "Sem linha na ficha para este nível."
+        "source": "Respiração do Som.md:L313; Respiração do Som.md:L315",
+        "note": "Requisitos: Nível 4 de Respiração e pelo menos 100 BPM.",
+        "maneuver": null
       },
       {
         "level": 2,
@@ -84,6 +87,7 @@
           "pdr": null,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -118,8 +122,9 @@
         "requires": [],
         "choice": [],
         "unresolved": [],
-        "source": "Respiração do Som.md",
-        "note": "Sem linha na ficha para este nível."
+        "source": "Respiração do Som.md:L313; Respiração do Som.md:L315",
+        "note": "Requisitos: Nível 4 de Respiração e pelo menos 100 BPM.",
+        "maneuver": null
       },
       {
         "level": 3,
@@ -132,6 +137,7 @@
           "pdr": null,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -166,8 +172,9 @@
         "requires": [],
         "choice": [],
         "unresolved": [],
-        "source": "Respiração do Som.md",
-        "note": "Sem linha na ficha para este nível."
+        "source": "Respiração do Som.md:L313; Respiração do Som.md:L315",
+        "note": "Requisitos: Nível 4 de Respiração e pelo menos 100 BPM.",
+        "maneuver": null
       },
       {
         "level": 4,
@@ -175,20 +182,37 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Som.md",
+        "mechanic": "ataque",
         "cost": {
           "pdr": 9,
           "pdrVariable": null,
           "pdrCondition": "sempre",
-          "extras": [],
+          "pdrSucesso": null,
+          "extras": [
+            {
+              "kind": "recurso",
+              "amount": 50,
+              "when": "uso",
+              "resource": "BPM",
+              "all": false,
+              "max": null
+            },
+            {
+              "kind": "exaustao",
+              "amount": 1,
+              "when": "apos-execucao",
+              "resource": "",
+              "all": false,
+              "max": null
+            }
+          ],
           "upkeep": null,
           "pdv": null
         },
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
+          "roll": "acerto",
           "bonus": 0,
           "advantage": false,
           "count": 1,
@@ -198,14 +222,49 @@
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
+        "damage": [
+          {
+            "dice": "3d10",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Cortante",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          },
+          {
+            "dice": "2d10",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Trovejante",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
         "test": null,
         "apply": [],
         "buff": [],
         "resource": [],
         "limits": {
           "perTurn": null,
-          "perCombat": null,
+          "perCombat": 1,
           "perRound": null,
           "cooldown": null
         },
@@ -214,16 +273,23 @@
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 4: 3d10 de Dano Cortante + 2d10 de Dano Trovejante. 9 PDR + 50 BPM."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração do Som.md:L317; Respiração do Som.md:L313; Respiração do Som.md:L315; Respiração do Som.md:L319; Respiração do Som.md:L323; Respiração do Som.md:L325; Respiração do Som.md:L327",
         "note": "Nível 4: 3d10 de Dano Cortante + 2d10 de Dano Trovejante. 9 PDR + 50 BPM."
       }
     ],
     "variants": [],
     "effects": [],
-    "uncertain": [],
-    "unresolved": [],
+    "uncertain": [
+      "L317: a ficha não diz quando ocorre o Dano Trovejante (2d10); assumido junto ao Acerto do golpe, conferir."
+    ],
+    "unresolved": [
+      "L313: requisitos: Nível 4 de Respiração e pelo menos 100 BPM (requisito de recurso e de nível, sem campo para os dois juntos).",
+      "L321: o alvo sofre Ressoando e recebe 1d4 de Dano Sonoro no início do próximo turno, resistível normalmente: o status Ressoando não existe no catálogo.",
+      "L323: a técnica não provoca Atordoamento automático.",
+      "L327: uma utilização por combate."
+    ],
     "source": "Respiração do Som.md"
   },
   "folder": "30e9357d6e8fa3ab",

@@ -3,7 +3,7 @@
   "_key": "!items!0c5c176f8c913883",
   "name": "1ª Forma - Brilho Anterior",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_estrelas.webp",
   "system": {
     "breathing": "estrelas",
     "catalogId": "",
@@ -11,9 +11,9 @@
     "groupKey": "",
     "variantLabel": "",
     "order": 1,
-    "name": "Brilho Anterior",
-    "nameJp": "",
-    "sheet": "Respiração das Estrelas.md:87",
+    "name": "1ª Forma - Brilho Anterior",
+    "nameJp": "Ichi no Kata - Sente no Hikari",
+    "sheet": "Respiração das Estrelas.md:L87-L109",
     "maneuver": {
       "label": "Ataque",
       "mode": "one",
@@ -23,7 +23,8 @@
     },
     "requiredBreathingLevel": 1,
     "levelsShared": false,
-    "note": "Ichi no Kata - Sente no Hikari Tipo de Manobra: Ataque Alcance: 12m. O praticante dispara um feixe luminoso extremamente preciso, atingindo o inimigo antes que ele consiga identificar completamente sua trajetória. Se o inimigo desconhecer a posição do praticante, o ataque recebe Vantagem. Caso contrário, recebe +2 no Acerto. A partir do Nível 3, contra inimigos desprevenidos a pelo menos 9m, ignora até 3 pontos de RD física, aumentando para 4 no Nível 4. No Nível 4, um alvo atingido enquanto desconhecia a posição do praticante realiza SAB contra a CD das Estrelas. Falha: Desorientado por 1 turno.",
+    "niveisSaoQuantidade": false,
+    "note": "",
     "levels": [
       {
         "level": 1,
@@ -31,12 +32,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração das Estrelas.md",
+        "mechanic": "ataque",
         "cost": {
           "pdr": 2,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -44,7 +45,7 @@
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
+          "roll": "acerto",
           "bonus": 0,
           "advantage": false,
           "count": 1,
@@ -54,10 +55,65 @@
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
+        "damage": [
+          {
+            "dice": "3d6",
+            "flat": 0,
+            "attrs": [
+              "FDV"
+            ],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Perfurante",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
         "test": null,
         "apply": [],
-        "buff": [],
+        "buff": [
+          {
+            "target": "self",
+            "stat": "vantagem-acerto",
+            "value": 1,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "ataque",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "alvo desconhece a posição do praticante (L105)",
+            "minBreathingLevel": null,
+            "when": ""
+          },
+          {
+            "target": "self",
+            "stat": "acerto",
+            "value": 2,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "ataque",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "alvo conhece a posição do praticante: +2 em Acerto (L105)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
         "resource": [],
         "limits": {
           "perTurn": null,
@@ -67,12 +123,15 @@
         },
         "area": null,
         "move": null,
-        "range": null,
+        "range": {
+          "m": 12,
+          "target": "inimigo"
+        },
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 1 - Causa 3d6 + FDV de Dano Perfurante. 2 PDR."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração das Estrelas.md:L97; Respiração das Estrelas.md:L105",
         "note": "Nível 1 - Causa 3d6 + FDV de Dano Perfurante. 2 PDR."
       },
       {
@@ -81,12 +140,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração das Estrelas.md",
+        "mechanic": "ataque",
         "cost": {
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -94,7 +153,7 @@
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
+          "roll": "acerto",
           "bonus": 0,
           "advantage": false,
           "count": 1,
@@ -104,10 +163,65 @@
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
+        "damage": [
+          {
+            "dice": "4d6",
+            "flat": 0,
+            "attrs": [
+              "FDV"
+            ],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Perfurante",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
         "test": null,
         "apply": [],
-        "buff": [],
+        "buff": [
+          {
+            "target": "self",
+            "stat": "vantagem-acerto",
+            "value": 1,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "ataque",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "alvo desconhece a posição do praticante (L105)",
+            "minBreathingLevel": null,
+            "when": ""
+          },
+          {
+            "target": "self",
+            "stat": "acerto",
+            "value": 2,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "ataque",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "alvo conhece a posição do praticante: +2 em Acerto (L105)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
         "resource": [],
         "limits": {
           "perTurn": null,
@@ -117,12 +231,15 @@
         },
         "area": null,
         "move": null,
-        "range": null,
+        "range": {
+          "m": 12,
+          "target": "inimigo"
+        },
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 2 - O dano aumenta para 4d6 + FDV. 3 PDR."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração das Estrelas.md:L99; Respiração das Estrelas.md:L105",
         "note": "Nível 2 - O dano aumenta para 4d6 + FDV. 3 PDR."
       },
       {
@@ -131,12 +248,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração das Estrelas.md",
+        "mechanic": "ataque",
         "cost": {
           "pdr": 4,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -144,7 +261,7 @@
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
+          "roll": "acerto",
           "bonus": 0,
           "advantage": false,
           "count": 1,
@@ -154,10 +271,65 @@
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
+        "damage": [
+          {
+            "dice": "5d6",
+            "flat": 0,
+            "attrs": [
+              "FDV"
+            ],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Perfurante",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
         "test": null,
         "apply": [],
-        "buff": [],
+        "buff": [
+          {
+            "target": "self",
+            "stat": "vantagem-acerto",
+            "value": 1,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "ataque",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "alvo desconhece a posição do praticante (L105)",
+            "minBreathingLevel": null,
+            "when": ""
+          },
+          {
+            "target": "self",
+            "stat": "acerto",
+            "value": 2,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "ataque",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "alvo conhece a posição do praticante: +2 em Acerto (L105)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
         "resource": [],
         "limits": {
           "perTurn": null,
@@ -167,12 +339,15 @@
         },
         "area": null,
         "move": null,
-        "range": null,
+        "range": {
+          "m": 12,
+          "target": "inimigo"
+        },
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 3 - O dano aumenta para 5d6 + FDV. 4 PDR."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração das Estrelas.md:L101; Respiração das Estrelas.md:L105; Respiração das Estrelas.md:L107",
         "note": "Nível 3 - O dano aumenta para 5d6 + FDV. 4 PDR."
       },
       {
@@ -181,12 +356,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração das Estrelas.md",
+        "mechanic": "ataque",
         "cost": {
           "pdr": 5,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -194,7 +369,7 @@
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
+          "roll": "acerto",
           "bonus": 0,
           "advantage": false,
           "count": 1,
@@ -204,10 +379,97 @@
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
-        "test": null,
-        "apply": [],
-        "buff": [],
+        "damage": [
+          {
+            "dice": "6d6",
+            "flat": 0,
+            "attrs": [
+              "FDV"
+            ],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Perfurante",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": {
+          "attr": "SAB",
+          "cd": {
+            "base": 10,
+            "attrs": [
+              "FDV"
+            ],
+            "levelHalf": true,
+            "fromRoll": "",
+            "perDamage": null
+          },
+          "onSuccess": "nada",
+          "onFail": "status",
+          "once": "nenhum",
+          "who": "alvo"
+        },
+        "apply": [
+          {
+            "status": "desorientado",
+            "dice": "",
+            "flat": 0,
+            "amountAttrs": [],
+            "perTurn": false,
+            "duration": {
+              "turns": 1,
+              "until": ""
+            },
+            "stacking": "nenhum",
+            "condition": "falha-no-teste",
+            "once": false,
+            "test": null,
+            "recover": ""
+          }
+        ],
+        "buff": [
+          {
+            "target": "self",
+            "stat": "vantagem-acerto",
+            "value": 1,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "ataque",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "alvo desconhece a posição do praticante (L105)",
+            "minBreathingLevel": null,
+            "when": ""
+          },
+          {
+            "target": "self",
+            "stat": "acerto",
+            "value": 2,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "ataque",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "alvo conhece a posição do praticante: +2 em Acerto (L105)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
         "resource": [],
         "limits": {
           "perTurn": null,
@@ -217,19 +479,25 @@
         },
         "area": null,
         "move": null,
-        "range": null,
+        "range": {
+          "m": 12,
+          "target": "inimigo"
+        },
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 4 - O dano aumenta para 6d6 + FDV. 5 PDR."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração das Estrelas.md:L103; Respiração das Estrelas.md:L105; Respiração das Estrelas.md:L107; Respiração das Estrelas.md:L109",
         "note": "Nível 4 - O dano aumenta para 6d6 + FDV. 5 PDR."
       }
     ],
     "variants": [],
     "effects": [],
     "uncertain": [],
-    "unresolved": [],
+    "unresolved": [
+      "L107: a partir do N3, RD física ignorada (3 no N3 e 4 no N4) contra inimigos desprevenidos a 9 m: ignorar parte da RD não tem campo.",
+      "L109: o teste de SAB do N4 só vale para o alvo que desconhecia a posição do praticante: condição do teste não tem campo."
+    ],
     "source": "Respiração das Estrelas.md"
   },
   "folder": "ed06aa77dd53468d",

@@ -3,7 +3,7 @@
   "_key": "!items!cd6fd62b87c9c86e",
   "name": "2º Estilo - Barreira das Correntes Profundas",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_tartaruga.webp",
   "system": {
     "breathing": "tartaruga",
     "catalogId": "",
@@ -11,9 +11,9 @@
     "groupKey": "",
     "variantLabel": "",
     "order": 2,
-    "name": "Barreira das Correntes Profundas",
-    "nameJp": "",
-    "sheet": "Respiração da Tartaruga.md:84",
+    "name": "2º Estilo - Barreira das Correntes Profundas",
+    "nameJp": "Ni no Kata - Shinkai no Nagare no Kekkai",
+    "sheet": "Respiração da Tartaruga.md:L84-L102",
     "maneuver": {
       "label": "Reação",
       "mode": "one",
@@ -23,7 +23,8 @@
     },
     "requiredBreathingLevel": 1,
     "levelsShared": false,
-    "note": "Ni no Kata - Shinkai no Nagare no Kekkai Tipo de Manobra: Reação Quando um aliado a até 3m sofre um ataque à distância, o praticante interpõe sua carapaça espiritual e assume o golpe em seu lugar. O aliado deixa de receber o ataque. Se o Bloqueio falhar, o praticante recebe o dano normalmente, aplicando suas proteções válidas. Uma interposição efetiva concede 1 Anel.",
+    "niveisSaoQuantidade": false,
+    "note": "",
     "levels": [
       {
         "level": 1,
@@ -31,12 +32,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Tartaruga.md",
+        "mechanic": "utilidade",
         "cost": {
           "pdr": 2,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -57,8 +58,43 @@
         "damage": [],
         "test": null,
         "apply": [],
-        "buff": [],
-        "resource": [],
+        "buff": [
+          {
+            "target": "self",
+            "stat": "bloqueio",
+            "value": 0,
+            "dice": "",
+            "attr": "FDV",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "ataque",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "Bloqueio do ataque redirecionado: +FDV (+ número do nível)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
+        "resource": [
+          {
+            "name": "Anéis",
+            "target": "self",
+            "gain": 1,
+            "spend": 0,
+            "cap": null,
+            "when": "uso",
+            "per": null,
+            "condition": "interposição efetiva (L102)",
+            "mode": "",
+            "dice": "",
+            "attrs": [],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
         "limits": {
           "perTurn": null,
           "perCombat": null,
@@ -67,12 +103,18 @@
         },
         "area": null,
         "move": null,
-        "range": null,
+        "range": {
+          "m": 3,
+          "target": "aliado"
+        },
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 1 - Redireciona o ataque para si e recebe +FDV no Bloqueio. 2 PDR."
+          "L92: redireciona para si o ataque à distância dirigido a aliado a até 3 m: interposição sem campo no contrato.",
+          "L100: o aliado deixa de receber o ataque; se o Bloqueio falhar, o praticante recebe o dano e aplica suas proteções válidas."
         ],
+        "maneuver": null,
+        "source": "Respiração da Tartaruga.md:L92; Respiração da Tartaruga.md:L88; Respiração da Tartaruga.md:L90; Respiração da Tartaruga.md:L100; Respiração da Tartaruga.md:L102",
         "note": "Nível 1 - Redireciona o ataque para si e recebe +FDV no Bloqueio. 2 PDR."
       },
       {
@@ -81,12 +123,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Tartaruga.md",
+        "mechanic": "utilidade",
         "cost": {
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -107,8 +149,43 @@
         "damage": [],
         "test": null,
         "apply": [],
-        "buff": [],
-        "resource": [],
+        "buff": [
+          {
+            "target": "self",
+            "stat": "bloqueio",
+            "value": 1,
+            "dice": "",
+            "attr": "FDV",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "ataque",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "Bloqueio do ataque redirecionado: +FDV (+ número do nível)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
+        "resource": [
+          {
+            "name": "Anéis",
+            "target": "self",
+            "gain": 1,
+            "spend": 0,
+            "cap": null,
+            "when": "uso",
+            "per": null,
+            "condition": "interposição efetiva (L102)",
+            "mode": "",
+            "dice": "",
+            "attrs": [],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
         "limits": {
           "perTurn": null,
           "perCombat": null,
@@ -117,12 +194,18 @@
         },
         "area": null,
         "move": null,
-        "range": null,
+        "range": {
+          "m": 3,
+          "target": "aliado"
+        },
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 2 - O bônus aumenta para FDV + 1. 3 PDR."
+          "L92: redireciona para si o ataque à distância dirigido a aliado a até 3 m: interposição sem campo no contrato.",
+          "L100: o aliado deixa de receber o ataque; se o Bloqueio falhar, o praticante recebe o dano e aplica suas proteções válidas."
         ],
+        "maneuver": null,
+        "source": "Respiração da Tartaruga.md:L94; Respiração da Tartaruga.md:L88; Respiração da Tartaruga.md:L90; Respiração da Tartaruga.md:L100; Respiração da Tartaruga.md:L102",
         "note": "Nível 2 - O bônus aumenta para FDV + 1. 3 PDR."
       },
       {
@@ -131,12 +214,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Tartaruga.md",
+        "mechanic": "utilidade",
         "cost": {
           "pdr": 4,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -157,8 +240,43 @@
         "damage": [],
         "test": null,
         "apply": [],
-        "buff": [],
-        "resource": [],
+        "buff": [
+          {
+            "target": "self",
+            "stat": "bloqueio",
+            "value": 2,
+            "dice": "",
+            "attr": "FDV",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "ataque",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "Bloqueio do ataque redirecionado: +FDV (+ número do nível)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
+        "resource": [
+          {
+            "name": "Anéis",
+            "target": "self",
+            "gain": 1,
+            "spend": 0,
+            "cap": null,
+            "when": "uso",
+            "per": null,
+            "condition": "interposição efetiva (L102)",
+            "mode": "",
+            "dice": "",
+            "attrs": [],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
         "limits": {
           "perTurn": null,
           "perCombat": null,
@@ -167,12 +285,18 @@
         },
         "area": null,
         "move": null,
-        "range": null,
+        "range": {
+          "m": 3,
+          "target": "aliado"
+        },
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 3 - O bônus aumenta para FDV + 2. 4 PDR."
+          "L92: redireciona para si o ataque à distância dirigido a aliado a até 3 m: interposição sem campo no contrato.",
+          "L100: o aliado deixa de receber o ataque; se o Bloqueio falhar, o praticante recebe o dano e aplica suas proteções válidas."
         ],
+        "maneuver": null,
+        "source": "Respiração da Tartaruga.md:L96; Respiração da Tartaruga.md:L88; Respiração da Tartaruga.md:L90; Respiração da Tartaruga.md:L100; Respiração da Tartaruga.md:L102",
         "note": "Nível 3 - O bônus aumenta para FDV + 2. 4 PDR."
       },
       {
@@ -181,12 +305,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Tartaruga.md",
+        "mechanic": "utilidade",
         "cost": {
           "pdr": 5,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -207,8 +331,60 @@
         "damage": [],
         "test": null,
         "apply": [],
-        "buff": [],
-        "resource": [],
+        "buff": [
+          {
+            "target": "self",
+            "stat": "bloqueio",
+            "value": 3,
+            "dice": "",
+            "attr": "FDV",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "ataque",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "Bloqueio do ataque redirecionado: +FDV (+ número do nível)",
+            "minBreathingLevel": null,
+            "when": ""
+          },
+          {
+            "target": "aliado",
+            "stat": "acerto",
+            "value": 2,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "proximo-ataque",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "se Bloquear com sucesso, +2 no próximo Acerto contra o agressor até o fim do próximo turno (L98)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
+        "resource": [
+          {
+            "name": "Anéis",
+            "target": "self",
+            "gain": 1,
+            "spend": 0,
+            "cap": null,
+            "when": "uso",
+            "per": null,
+            "condition": "interposição efetiva (L102)",
+            "mode": "",
+            "dice": "",
+            "attrs": [],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
         "limits": {
           "perTurn": null,
           "perCombat": null,
@@ -217,12 +393,18 @@
         },
         "area": null,
         "move": null,
-        "range": null,
+        "range": {
+          "m": 3,
+          "target": "aliado"
+        },
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 4 - O bônus aumenta para FDV + 3. Se Bloquear com sucesso, o aliado protegido recebe +2 no próximo Acerto contra o agressor até o final do próximo turno. 5 PDR."
+          "L92: redireciona para si o ataque à distância dirigido a aliado a até 3 m: interposição sem campo no contrato.",
+          "L100: o aliado deixa de receber o ataque; se o Bloqueio falhar, o praticante recebe o dano e aplica suas proteções válidas."
         ],
+        "maneuver": null,
+        "source": "Respiração da Tartaruga.md:L98; Respiração da Tartaruga.md:L88; Respiração da Tartaruga.md:L90; Respiração da Tartaruga.md:L100; Respiração da Tartaruga.md:L102",
         "note": "Nível 4 - O bônus aumenta para FDV + 3. Se Bloquear com sucesso, o aliado protegido recebe +2 no próximo Acerto contra o agressor até o final do próximo turno. 5 PDR."
       }
     ],

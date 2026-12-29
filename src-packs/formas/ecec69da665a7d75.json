@@ -3,17 +3,17 @@
   "_key": "!items!ecec69da665a7d75",
   "name": "2º Estilo - Angústia que Envolve o Amor",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_amor.webp",
   "system": {
     "breathing": "amor",
-    "catalogId": "",
+    "catalogId": "amor_02",
     "itemKey": "amor.2",
     "groupKey": "",
     "variantLabel": "",
     "order": 2,
-    "name": "Angústia que Envolve o Amor",
-    "nameJp": "",
-    "sheet": "Respiração do Amor.md:84",
+    "name": "2º Estilo - Angústia que Envolve o Amor",
+    "nameJp": "Ni no Kata - Ōnō Meguru Koi",
+    "sheet": "Respiração do Amor.md:L84-L102",
     "maneuver": {
       "label": "Especial",
       "mode": "one",
@@ -23,7 +23,8 @@
     },
     "requiredBreathingLevel": 1,
     "levelsShared": false,
-    "note": "Ni no Kata - Ōnō Meguru Koi Tipo de Manobra: Especial O praticante executa cortes amplos e curvos, ampliando o alcance de sua arma e dificultando a defesa do adversário. O aumento de alcance representa a extensão dos movimentos ou da arma, não permitindo atravessar paredes ou obstáculos sólidos. Desequilibrado: O inimigo recebe −2 na próxima Defesa.",
+    "niveisSaoQuantidade": false,
+    "note": "",
     "levels": [
       {
         "level": 1,
@@ -32,11 +33,11 @@
         "push": null,
         "gap": "",
         "mechanic": "texto",
-        "source": "Respiração do Amor.md",
         "cost": {
           "pdr": 1,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -67,12 +68,17 @@
         },
         "area": null,
         "move": null,
-        "range": null,
+        "range": {
+          "m": 1.5,
+          "target": ""
+        },
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 1 - Aumenta em 1,5m o alcance do próximo Ataque Padrão ou Técnica de Ataque realizado neste turno. 1 PDR."
+          "L92: aumenta em 1,5 m o alcance do próximo Ataque Padrão ou Técnica de Ataque: modificador do próximo ataque, sem campo de alcance."
         ],
+        "maneuver": null,
+        "source": "Respiração do Amor.md:L92",
         "note": "Nível 1 - Aumenta em 1,5m o alcance do próximo Ataque Padrão ou Técnica de Ataque realizado neste turno. 1 PDR."
       },
       {
@@ -81,12 +87,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Amor.md",
+        "mechanic": "status-no-alvo",
         "cost": {
           "pdr": 2,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -105,8 +111,40 @@
           "conditionalBonus": []
         },
         "damage": [],
-        "test": null,
-        "apply": [],
+        "test": {
+          "attr": "DEX",
+          "cd": {
+            "base": 10,
+            "attrs": [
+              "DEX"
+            ],
+            "levelHalf": false,
+            "fromRoll": "",
+            "perDamage": null
+          },
+          "onSuccess": "nada",
+          "onFail": "status",
+          "once": "nenhum",
+          "who": "alvo"
+        },
+        "apply": [
+          {
+            "status": "desequilibrado",
+            "dice": "",
+            "flat": 0,
+            "amountAttrs": [],
+            "perTurn": false,
+            "duration": {
+              "turns": null,
+              "until": ""
+            },
+            "stacking": "nenhum",
+            "condition": "falha-no-teste",
+            "once": false,
+            "test": null,
+            "recover": ""
+          }
+        ],
         "buff": [],
         "resource": [],
         "limits": {
@@ -117,12 +155,17 @@
         },
         "area": null,
         "move": null,
-        "range": null,
+        "range": {
+          "m": 3,
+          "target": ""
+        },
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 2 - O aumento passa para 3m. Se o ataque acertar, o inimigo realiza DEX contra CD 10 + DEX do praticante. Falha: Desequilibrado. 2 PDR."
+          "L94: o teste de DEX vale se o próximo ataque acertar: condição de acerto do ataque seguinte sem campo."
         ],
+        "maneuver": null,
+        "source": "Respiração do Amor.md:L94",
         "note": "Nível 2 - O aumento passa para 3m. Se o ataque acertar, o inimigo realiza DEX contra CD 10 + DEX do praticante. Falha: Desequilibrado. 2 PDR."
       },
       {
@@ -132,11 +175,11 @@
         "push": null,
         "gap": "",
         "mechanic": "texto",
-        "source": "Respiração do Amor.md",
         "cost": {
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -167,12 +210,17 @@
         },
         "area": null,
         "move": null,
-        "range": null,
+        "range": {
+          "m": 4.5,
+          "target": ""
+        },
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 3 - O aumento passa para 4,5m. O ataque poderá contornar uma cobertura parcial, desde que exista uma trajetória física possível. 3 PDR."
+          "L96: o alcance contorna cobertura parcial quando há trajetória física possível: sem campo."
         ],
+        "maneuver": null,
+        "source": "Respiração do Amor.md:L96",
         "note": "Nível 3 - O aumento passa para 4,5m. O ataque poderá contornar uma cobertura parcial, desde que exista uma trajetória física possível. 3 PDR."
       },
       {
@@ -181,12 +229,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Amor.md",
+        "mechanic": "utilidade",
         "cost": {
           "pdr": 4,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -207,7 +255,25 @@
         "damage": [],
         "test": null,
         "apply": [],
-        "buff": [],
+        "buff": [
+          {
+            "target": "self",
+            "stat": "acerto",
+            "value": 1,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "proximo-ataque",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "próximo ataque: +1 em Acerto (L98), com alcance de 6 m",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
         "resource": [],
         "limits": {
           "perTurn": null,
@@ -217,19 +283,27 @@
         },
         "area": null,
         "move": null,
-        "range": null,
+        "range": {
+          "m": 6,
+          "target": ""
+        },
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 4 - O aumento passa para 6m e o ataque recebe +1 em Acerto. 4 PDR."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração do Amor.md:L98",
         "note": "Nível 4 - O aumento passa para 6m e o ataque recebe +1 em Acerto. 4 PDR."
       }
     ],
     "variants": [],
     "effects": [],
     "uncertain": [],
-    "unresolved": [],
+    "unresolved": [
+      "L92: o número é o aumento de alcance (1,5 m, 3 m, 4,5 m ou 6 m), guardado em range.m; o alcance total depende da arma (sem campo).",
+      "L96: contorna cobertura parcial quando há trajetória física possível: sem campo.",
+      "L100: o aumento de alcance não atravessa paredes nem obstáculos sólidos: sem campo.",
+      "L102: Desequilibrado: −2 na próxima Defesa do inimigo, sem duração fixa na ficha: duração sem campo."
+    ],
     "source": "Respiração do Amor.md"
   },
   "folder": "eb8834add5ea4769",

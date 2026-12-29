@@ -1,9 +1,9 @@
 {
   "_id": "2e7a389dc3ed1c24",
   "_key": "!items!2e7a389dc3ed1c24",
-  "name": "8º Estilo Campo de Vagalumes",
+  "name": "8º Estilo - Campo de Vagalumes",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_vagalume.webp",
   "system": {
     "breathing": "vagalume",
     "catalogId": "vagalume_09",
@@ -11,9 +11,9 @@
     "groupKey": "",
     "variantLabel": "",
     "order": 8,
-    "name": "Estilo Campo de Vagalumes",
-    "nameJp": "",
-    "sheet": "Respiração do Vagalume.md:204",
+    "name": "8º Estilo - Campo de Vagalumes",
+    "nameJp": "Hachi no Kata Hotaru Hata",
+    "sheet": "Respiração do Vagalume.md:L204-L216",
     "maneuver": {
       "label": "Especial",
       "mode": "one",
@@ -23,7 +23,8 @@
     },
     "requiredBreathingLevel": 1,
     "levelsShared": false,
-    "note": "Hachi no Kata Hotaru Hata Tipo de Manobra: Especial O usuário realiza rotações e reviravoltas em alta velocidade, criando imagens posteriores usadas para desviar de ataques mais efetivas contra inimigos com boa visão. Dura um número de turnos igual a metade de FDV ou CAR (à escolha, arredonda para cima). Nível · Penalidade de Acerto do Inimigo · Custo 📂 [[Respiração da Água|Respiração da Água]]",
+    "niveisSaoQuantidade": false,
+    "note": "",
     "levels": [
       {
         "level": 1,
@@ -31,12 +32,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Vagalume.md",
+        "mechanic": "utilidade",
         "cost": {
           "pdr": 2,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -57,7 +58,25 @@
         "damage": [],
         "test": null,
         "apply": [],
-        "buff": [],
+        "buff": [
+          {
+            "target": "alvo",
+            "stat": "acerto",
+            "value": 0,
+            "dice": "",
+            "attr": "SAB",
+            "attrNeg": true,
+            "attrOpt": [],
+            "attrHalf": true,
+            "duration": "turno",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "penalidade de Acerto do inimigo = metade da SAB do usuário, arredondada para cima (L213)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
         "resource": [],
         "limits": {
           "perTurn": null,
@@ -71,8 +90,10 @@
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Níveis 1–2 · Metade da SAB do usuário · 2 PDR"
+          "L209: duração de metade de FDV ou CAR (à escolha, arredondada para cima); o valor da duração não tem campo no buff."
         ],
+        "maneuver": null,
+        "source": "Respiração do Vagalume.md:L213; Respiração do Vagalume.md:L209; Respiração do Vagalume.md:L211",
         "note": "Níveis 1–2 · Metade da SAB do usuário · 2 PDR"
       },
       {
@@ -81,12 +102,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Vagalume.md",
+        "mechanic": "utilidade",
         "cost": {
           "pdr": 2,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -107,7 +128,25 @@
         "damage": [],
         "test": null,
         "apply": [],
-        "buff": [],
+        "buff": [
+          {
+            "target": "alvo",
+            "stat": "acerto",
+            "value": 0,
+            "dice": "",
+            "attr": "SAB",
+            "attrNeg": true,
+            "attrOpt": [],
+            "attrHalf": true,
+            "duration": "turno",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "penalidade de Acerto do inimigo = metade da SAB do usuário, arredondada para cima (L213)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
         "resource": [],
         "limits": {
           "perTurn": null,
@@ -121,8 +160,10 @@
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Níveis 1–2 · Metade da SAB do usuário · 2 PDR"
+          "L209: duração de metade de FDV ou CAR (à escolha, arredondada para cima); o valor da duração não tem campo no buff."
         ],
+        "maneuver": null,
+        "source": "Respiração do Vagalume.md:L213; Respiração do Vagalume.md:L209; Respiração do Vagalume.md:L211",
         "note": "Níveis 1–2 · Metade da SAB do usuário · 2 PDR"
       },
       {
@@ -131,12 +172,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Vagalume.md",
+        "mechanic": "utilidade",
         "cost": {
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -157,7 +198,25 @@
         "damage": [],
         "test": null,
         "apply": [],
-        "buff": [],
+        "buff": [
+          {
+            "target": "alvo",
+            "stat": "acerto",
+            "value": 0,
+            "dice": "",
+            "attr": "SAB",
+            "attrNeg": true,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "penalidade de Acerto do inimigo = SAB completa do usuário (L214)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
         "resource": [],
         "limits": {
           "perTurn": null,
@@ -171,8 +230,10 @@
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Níveis 3–4 · SAB completa do usuário · 3 PDR"
+          "L209: duração de metade de FDV ou CAR (à escolha, arredondada para cima); o valor da duração não tem campo no buff."
         ],
+        "maneuver": null,
+        "source": "Respiração do Vagalume.md:L214; Respiração do Vagalume.md:L209; Respiração do Vagalume.md:L211",
         "note": "Níveis 3–4 · SAB completa do usuário · 3 PDR"
       },
       {
@@ -181,12 +242,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Vagalume.md",
+        "mechanic": "utilidade",
         "cost": {
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -207,7 +268,25 @@
         "damage": [],
         "test": null,
         "apply": [],
-        "buff": [],
+        "buff": [
+          {
+            "target": "alvo",
+            "stat": "acerto",
+            "value": 0,
+            "dice": "",
+            "attr": "SAB",
+            "attrNeg": true,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "penalidade de Acerto do inimigo = SAB completa do usuário (L214)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
         "resource": [],
         "limits": {
           "perTurn": null,
@@ -221,19 +300,23 @@
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Níveis 3–4 · SAB completa do usuário · 3 PDR"
+          "L209: duração de metade de FDV ou CAR (à escolha, arredondada para cima); o valor da duração não tem campo no buff."
         ],
+        "maneuver": null,
+        "source": "Respiração do Vagalume.md:L214; Respiração do Vagalume.md:L209; Respiração do Vagalume.md:L211",
         "note": "Níveis 3–4 · SAB completa do usuário · 3 PDR"
       }
     ],
     "variants": [],
     "effects": [],
     "uncertain": [],
-    "unresolved": [],
+    "unresolved": [
+      "L209: imagens posteriores desviam de ataques contra inimigos com boa visão: efeito sem campo (a penalidade se aplica aos ataques dos inimigos afetados)."
+    ],
     "source": "Respiração do Vagalume.md"
   },
   "folder": "bef6726cec78c634",
-  "sort": 70,
+  "sort": 80,
   "flags": {},
   "effects": [],
   "_stats": {}

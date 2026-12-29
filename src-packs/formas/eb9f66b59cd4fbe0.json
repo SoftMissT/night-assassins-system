@@ -3,7 +3,7 @@
   "_key": "!items!eb9f66b59cd4fbe0",
   "name": "5º Estilo - Ira do Deserto",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_areia.webp",
   "system": {
     "breathing": "areia",
     "catalogId": "areia_05",
@@ -11,9 +11,9 @@
     "groupKey": "",
     "variantLabel": "",
     "order": 5,
-    "name": "Ira do Deserto",
-    "nameJp": "",
-    "sheet": "Respiração da Areia.md:114",
+    "name": "5º Estilo - Ira do Deserto",
+    "nameJp": "Go no Kata - Sabaku no Ikari",
+    "sheet": "Respiração da Areia.md:L114-L136",
     "maneuver": {
       "label": "Especial",
       "mode": "one",
@@ -23,7 +23,8 @@
     },
     "requiredBreathingLevel": 2,
     "levelsShared": true,
-    "note": "Go no Kata - Sabaku no Ikari Tipo de Manobra: Especial Requisito: Nível 2 de Respiração ou superior. Custo Fixo: 5 PDR O praticante envolve a percepção do inimigo em uma miragem, fazendo-o acreditar que o campo de batalha se transformou em um deserto vazio e interminável. O alvo deverá realizar um teste de INT contra CD 12 + FDV do praticante. Em caso de falha, a miragem permanece durante 2 turnos. Enquanto durar, o praticante da Areia realizará Acertos Críticos com resultados naturais de 17 a 20 em suas rolagens de Acerto. Sinergia: Durante a miragem, o praticante poderá conceder 5 PDR temporários a cada aliado de uma Respiração compatível, até um número de aliados igual ao seu Nível de Respiração. Esses PDR deverão ser utilizados durante a duração da miragem. Os pontos restantes desaparecem quando o efeito terminar. Respirações de Sinergia: Névoa, Vento e Sol. Resistência à Miragem: Caso o inimigo seja bem-sucedido no teste de INT, ficará imune a novas utilizações de Ira do Deserto durante 12 horas.",
+    "niveisSaoQuantidade": false,
+    "note": "",
     "levels": [
       {
         "level": 1,
@@ -36,6 +37,7 @@
           "pdr": null,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -70,8 +72,9 @@
         "requires": [],
         "choice": [],
         "unresolved": [],
-        "source": "Respiração da Areia.md",
-        "note": "Sem linha na ficha para este nível."
+        "source": "Respiração da Areia.md:L120",
+        "note": "Requisito: Nível 2 de Respiração ou superior.",
+        "maneuver": null
       },
       {
         "level": 2,
@@ -79,12 +82,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Areia.md",
+        "mechanic": "ataque-teste-alvo",
         "cost": {
           "pdr": 5,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -103,7 +106,22 @@
           "conditionalBonus": []
         },
         "damage": [],
-        "test": null,
+        "test": {
+          "attr": "INT",
+          "cd": {
+            "base": 12,
+            "attrs": [
+              "FDV"
+            ],
+            "levelHalf": false,
+            "fromRoll": "",
+            "perDamage": null
+          },
+          "onSuccess": "nada",
+          "onFail": "status",
+          "once": "por-ativacao",
+          "who": "alvo"
+        },
         "apply": [],
         "buff": [],
         "resource": [],
@@ -118,10 +136,10 @@
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: (sem texto)"
-        ],
-        "note": ""
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração da Areia.md:L122; Respiração da Areia.md:L118; Respiração da Areia.md:L124; Respiração da Areia.md:L126; Respiração da Areia.md:L128; Respiração da Areia.md:L130; Respiração da Areia.md:L132; Respiração da Areia.md:L134; Respiração da Areia.md:L136",
+        "note": "Custo Fixo: 5 PDR"
       },
       {
         "level": 3,
@@ -129,12 +147,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Areia.md",
+        "mechanic": "ataque-teste-alvo",
         "cost": {
           "pdr": 5,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -153,7 +171,22 @@
           "conditionalBonus": []
         },
         "damage": [],
-        "test": null,
+        "test": {
+          "attr": "INT",
+          "cd": {
+            "base": 12,
+            "attrs": [
+              "FDV"
+            ],
+            "levelHalf": false,
+            "fromRoll": "",
+            "perDamage": null
+          },
+          "onSuccess": "nada",
+          "onFail": "status",
+          "once": "por-ativacao",
+          "who": "alvo"
+        },
         "apply": [],
         "buff": [],
         "resource": [],
@@ -168,10 +201,10 @@
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: (sem texto)"
-        ],
-        "note": ""
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração da Areia.md:L122; Respiração da Areia.md:L118; Respiração da Areia.md:L124; Respiração da Areia.md:L126; Respiração da Areia.md:L128; Respiração da Areia.md:L130; Respiração da Areia.md:L132; Respiração da Areia.md:L134; Respiração da Areia.md:L136",
+        "note": "Custo Fixo: 5 PDR"
       },
       {
         "level": 4,
@@ -179,12 +212,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Areia.md",
+        "mechanic": "ataque-teste-alvo",
         "cost": {
           "pdr": 5,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -203,7 +236,22 @@
           "conditionalBonus": []
         },
         "damage": [],
-        "test": null,
+        "test": {
+          "attr": "INT",
+          "cd": {
+            "base": 12,
+            "attrs": [
+              "FDV"
+            ],
+            "levelHalf": false,
+            "fromRoll": "",
+            "perDamage": null
+          },
+          "onSuccess": "nada",
+          "onFail": "status",
+          "once": "por-ativacao",
+          "who": "alvo"
+        },
         "apply": [],
         "buff": [],
         "resource": [],
@@ -218,16 +266,23 @@
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: (sem texto)"
-        ],
-        "note": ""
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração da Areia.md:L122; Respiração da Areia.md:L118; Respiração da Areia.md:L124; Respiração da Areia.md:L126; Respiração da Areia.md:L128; Respiração da Areia.md:L130; Respiração da Areia.md:L132; Respiração da Areia.md:L134; Respiração da Areia.md:L136",
+        "note": "Custo Fixo: 5 PDR"
       }
     ],
     "variants": [],
     "effects": [],
     "uncertain": [],
-    "unresolved": [],
+    "unresolved": [
+      "L120: Requisito de Nível 2 de Respiração ou superior: o Nível 1 não é possível (lacuna por requisito).",
+      "L128: durante a miragem, Acertos Críticos com resultado natural de 17 a 20 nas rolagens de Acerto do praticante: crítico ampliado sem duração no contrato.",
+      "L130: sinergia: durante a miragem, 5 PDR temporários a cada aliado de Respiração compatível, até o Nível de Respiração: PDR temporário sem campo.",
+      "L132: os PDR temporários desaparecem quando a miragem terminar.",
+      "L134: Respirações de sinergia: Névoa, Vento e Sol.",
+      "L136: quem vence o teste de INT fica imune a nova Ira do Deserto por 12 horas (prazo fora de combate, sem campo)."
+    ],
     "source": "Respiração da Areia.md"
   },
   "folder": "2c285404b10519f9",

@@ -3,7 +3,7 @@
   "_key": "!items!a63be0127606c769",
   "name": "3ª Forma - Resplandecer",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_luz.webp",
   "system": {
     "breathing": "luz",
     "catalogId": "luz_04",
@@ -11,9 +11,9 @@
     "groupKey": "",
     "variantLabel": "",
     "order": 3,
-    "name": "Resplandecer",
-    "nameJp": "",
-    "sheet": "Respiração da Luz.md:92",
+    "name": "3ª Forma - Resplandecer",
+    "nameJp": "San no Kata - Kagayaku",
+    "sheet": "Respiração da Luz.md:L92-L114",
     "maneuver": {
       "label": "Reação",
       "mode": "one",
@@ -23,7 +23,8 @@
     },
     "requiredBreathingLevel": 1,
     "levelsShared": false,
-    "note": "San no Kata - Kagayaku Tipo de Manobra: Reação Quando um aliado atinge um inimigo e aplica um Efeito de Contato, o praticante poderá liberar um raio de luz contra o mesmo alvo, enfraquecendo suas defesas. Os efeitos duram 2 turnos. Condição: O aliado deverá acertar o ataque e aplicar efetivamente um Efeito de Contato antes da ativação. A técnica não causa dano adicional. O raio luminoso representa a aplicação dos efeitos descritos. A suspensão de Resistências não remove Reduções de Dano fixas, salvo quando uma regra indicar que elas também são anuladas.",
+    "niveisSaoQuantidade": false,
+    "note": "",
     "levels": [
       {
         "level": 1,
@@ -32,11 +33,11 @@
         "push": null,
         "gap": "",
         "mechanic": "texto",
-        "source": "Respiração da Luz.md",
         "cost": {
           "pdr": 2,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -71,8 +72,10 @@
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 1 - Suspende as Resistências a dano do inimigo. 2 PDR."
+          "L102: suspende as Resistências a dano do inimigo por 2 turnos: suspensão de Resistência sem campo no contrato."
         ],
+        "maneuver": null,
+        "source": "Respiração da Luz.md:L102; Respiração da Luz.md:L98; Respiração da Luz.md:L100; Respiração da Luz.md:L110; Respiração da Luz.md:L112; Respiração da Luz.md:L114",
         "note": "Nível 1 - Suspende as Resistências a dano do inimigo. 2 PDR."
       },
       {
@@ -81,12 +84,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Luz.md",
+        "mechanic": "utilidade",
         "cost": {
           "pdr": 2,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -107,7 +110,42 @@
         "damage": [],
         "test": null,
         "apply": [],
-        "buff": [],
+        "buff": [
+          {
+            "target": "alvo",
+            "stat": "esquiva",
+            "value": -1,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": 2,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "",
+            "minBreathingLevel": null,
+            "when": ""
+          },
+          {
+            "target": "alvo",
+            "stat": "bloqueio",
+            "value": -1,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": 2,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
         "resource": [],
         "limits": {
           "perTurn": null,
@@ -121,8 +159,10 @@
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 2 - Igual ao nível anterior, aplicando -1 em Esquiva e Bloqueio. 2 PDR."
+          "L104: mantém a suspensão de Resistências a dano do inimigo (sem campo) e aplica -1 em Esquiva e Bloqueio."
         ],
+        "maneuver": null,
+        "source": "Respiração da Luz.md:L104; Respiração da Luz.md:L98; Respiração da Luz.md:L100; Respiração da Luz.md:L110; Respiração da Luz.md:L112; Respiração da Luz.md:L114",
         "note": "Nível 2 - Igual ao nível anterior, aplicando -1 em Esquiva e Bloqueio. 2 PDR."
       },
       {
@@ -131,12 +171,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Luz.md",
+        "mechanic": "utilidade",
         "cost": {
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -156,8 +196,60 @@
         },
         "damage": [],
         "test": null,
-        "apply": [],
-        "buff": [],
+        "apply": [
+          {
+            "status": "regeneracao_suprimida",
+            "dice": "",
+            "flat": 0,
+            "amountAttrs": [],
+            "perTurn": false,
+            "duration": {
+              "turns": 2,
+              "until": ""
+            },
+            "stacking": "nenhum",
+            "condition": "sempre",
+            "once": false,
+            "test": null,
+            "recover": ""
+          }
+        ],
+        "buff": [
+          {
+            "target": "alvo",
+            "stat": "esquiva",
+            "value": -1,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": 2,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "",
+            "minBreathingLevel": null,
+            "when": ""
+          },
+          {
+            "target": "alvo",
+            "stat": "bloqueio",
+            "value": -1,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": 2,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
         "resource": [],
         "limits": {
           "perTurn": null,
@@ -171,8 +263,10 @@
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 3 - Igual ao nível anterior, impedindo também a Regeneração de PDV do inimigo. 3 PDR."
+          "L106: mantém a suspensão de Resistências e as penalidades de Esquiva e Bloqueio (L104); a Regeneração suprimida é o status do catálogo."
         ],
+        "maneuver": null,
+        "source": "Respiração da Luz.md:L106; Respiração da Luz.md:L98; Respiração da Luz.md:L100; Respiração da Luz.md:L104; Respiração da Luz.md:L110; Respiração da Luz.md:L112; Respiração da Luz.md:L114",
         "note": "Nível 3 - Igual ao nível anterior, impedindo também a Regeneração de PDV do inimigo. 3 PDR."
       },
       {
@@ -181,12 +275,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Luz.md",
+        "mechanic": "utilidade",
         "cost": {
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -206,8 +300,60 @@
         },
         "damage": [],
         "test": null,
-        "apply": [],
-        "buff": [],
+        "apply": [
+          {
+            "status": "regeneracao_suprimida",
+            "dice": "",
+            "flat": 0,
+            "amountAttrs": [],
+            "perTurn": false,
+            "duration": {
+              "turns": 2,
+              "until": ""
+            },
+            "stacking": "nenhum",
+            "condition": "sempre",
+            "once": false,
+            "test": null,
+            "recover": ""
+          }
+        ],
+        "buff": [
+          {
+            "target": "alvo",
+            "stat": "esquiva",
+            "value": -2,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": 2,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "",
+            "minBreathingLevel": null,
+            "when": ""
+          },
+          {
+            "target": "alvo",
+            "stat": "bloqueio",
+            "value": -2,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": 2,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
         "resource": [],
         "limits": {
           "perTurn": null,
@@ -221,15 +367,22 @@
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 4 - A penalidade de Esquiva e Bloqueio aumenta para -2, mantendo os demais efeitos. 3 PDR."
+          "L108: penalidade de Esquiva e Bloqueio passa a -2; demais efeitos mantidos (L104 e L106).",
+          "L110: condição do aliado que acertou e aplicou Efeito de Contato antes da ativação: sem campo."
         ],
+        "maneuver": null,
+        "source": "Respiração da Luz.md:L108; Respiração da Luz.md:L98; Respiração da Luz.md:L100; Respiração da Luz.md:L104; Respiração da Luz.md:L110; Respiração da Luz.md:L112; Respiração da Luz.md:L114",
         "note": "Nível 4 - A penalidade de Esquiva e Bloqueio aumenta para -2, mantendo os demais efeitos. 3 PDR."
       }
     ],
     "variants": [],
     "effects": [],
     "uncertain": [],
-    "unresolved": [],
+    "unresolved": [
+      "L110: o aliado deve acertar o ataque e aplicar efetivamente um Efeito de Contato antes da ativação: condição sem campo.",
+      "L112: a técnica não causa dano adicional (o raio representa a aplicação dos efeitos).",
+      "L114: suspender Resistências não remove Reduções de Dano fixas, salvo regra que as anule: sem campo."
+    ],
     "source": "Respiração da Luz.md"
   },
   "folder": "e63abe30e7a7f1c9",

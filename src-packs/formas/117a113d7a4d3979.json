@@ -1,19 +1,28 @@
 {
   "_id": "117a113d7a4d3979",
   "_key": "!items!117a113d7a4d3979",
-  "name": "Regras Gerais",
+  "name": "Passiva Especial - Regras Gerais",
   "type": "breathing-passive",
-  "img": "icons/svg/book.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_tartaruga.webp",
   "system": {
     "breathing": "tartaruga",
-    "order": 2,
-    "name": "Regras Gerais",
+    "order": 3,
+    "name": "Passiva Especial - Regras Gerais",
     "nameJp": "",
-    "sheet": "Respiração da Tartaruga.md:302",
+    "sheet": "Respiração da Tartaruga.md:L302-L320",
     "kind": "regra",
-    "note": "Redução de Dano: Subtrai o valor indicado do dano recebido. Reduções provenientes dos Anéis, de Genbu e das Formas não se somam entre si; aplica-se a maior. Resistência: Reduz à metade o dano final do tipo protegido. Aplica-se a RD válida primeiro e depois a Resistência. Dano de Concussão: É o principal dano ofensivo da Tartaruga, representando pressão e impactos físicos. Derrubado: O alvo fica caído e sofre as penalidades normais de combate. Desequilibrado: Aplica −2 na próxima Defesa. Restrição de Movimentos: Impede deslocamento e Ação de Movimento. Atordoamento: Faz o personagem perder completamente seu turno. Reações: O praticante possui normalmente 1 Reação por rodada, independentemente da quantidade de Formas defensivas conhecidas. Acertos Críticos: Seguem as regras gerais do Night Assassin's V2.5.1.",
+    "note": "",
     "effects": [],
     "uncertain": [],
+    "unresolved": [
+      "L304: Redução de Dano subtrai o valor indicado; reduções de Anéis, Genbu e Formas não se somam (aplica-se a maior).",
+      "L306: Resistência reduz à metade o dano final do tipo protegido, depois de aplicada a RD válida.",
+      "L308: Concussão é o principal dano ofensivo da Tartaruga.",
+      "L310-L316: Derrubado, Desequilibrado (−2 na próxima Defesa), Restrição de Movimentos (sem deslocamento nem Ação de Movimento) e Atordoamento (perde o turno).",
+      "L318: 1 Reação por rodada, independentemente da quantidade de Formas defensivas.",
+      "L320: Acertos Críticos seguem as regras gerais do Night Assassin's V2.5.1."
+    ],
+    "source": "Respiração da Tartaruga.md:L304;L306;L308;L310;L312;L314;L316;L318;L320",
     "resources": [],
     "states": [],
     "limits": {
@@ -21,12 +30,10 @@
       "perCombat": null,
       "perRound": null,
       "cooldown": null
-    },
-    "unresolved": [],
-    "source": "Respiração da Tartaruga.md"
+    }
   },
   "folder": "6accd8354b9d2da1",
-  "sort": 100,
+  "sort": 110,
   "flags": {},
   "effects": [],
   "_stats": {}

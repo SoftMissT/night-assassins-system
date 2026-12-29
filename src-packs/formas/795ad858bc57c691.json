@@ -3,7 +3,7 @@
   "_key": "!items!795ad858bc57c691",
   "name": "7º Estilo - Nada Mais Importa!",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_cerejeira.webp",
   "system": {
     "breathing": "cerejeira",
     "catalogId": "cerejeira_07",
@@ -11,9 +11,9 @@
     "groupKey": "",
     "variantLabel": "",
     "order": 7,
-    "name": "Nada Mais Importa!",
-    "nameJp": "",
-    "sheet": "Respiração da Cerejeira.md:206",
+    "name": "7º Estilo - Nada Mais Importa!",
+    "nameJp": "Shichi no Kata - Hoka ni wa Nani mo Kankei Arimasen!",
+    "sheet": "Respiração da Cerejeira.md:L206-L224",
     "maneuver": {
       "label": "Completa",
       "mode": "one",
@@ -23,7 +23,8 @@
     },
     "requiredBreathingLevel": 2,
     "levelsShared": false,
-    "note": "Shichi no Kata - Hoka ni wa Nani mo Kankei Arimasen! Tipo de Manobra: Completa O praticante libera uma corrente de pétalas carregadas de energia revitalizante, restaurando os ferimentos e a concentração de um aliado distante. Requisito: Ter alcançado pelo menos 60m de deslocamento acumulado pela 6ª Forma, estando no estágio Inalcançável, Vivendo e Vibrante ou Muito Adiante. Limitação: O mesmo aliado não poderá receber novamente esta técnica até o final do próximo turno do praticante da Cerejeira.",
+    "niveisSaoQuantidade": false,
+    "note": "",
     "levels": [
       {
         "level": 1,
@@ -36,6 +37,7 @@
           "pdr": null,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -70,8 +72,9 @@
         "requires": [],
         "choice": [],
         "unresolved": [],
-        "source": "Respiração da Cerejeira.md",
-        "note": "Nível 1 - Não é possível utilizar esta técnica."
+        "source": "Respiração da Cerejeira.md:L216",
+        "note": "Nível 1 - Não é possível utilizar esta técnica.",
+        "maneuver": null
       },
       {
         "level": 2,
@@ -79,12 +82,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Cerejeira.md",
+        "mechanic": "recurso",
         "cost": {
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -106,7 +109,40 @@
         "test": null,
         "apply": [],
         "buff": [],
-        "resource": [],
+        "resource": [
+          {
+            "name": "PDV",
+            "target": "aliado",
+            "gain": 0,
+            "spend": 0,
+            "cap": null,
+            "when": "uso",
+            "per": null,
+            "condition": "Nível 2: 2d4 PDV de um aliado a até 7 m (L218)",
+            "mode": "",
+            "dice": "2d4",
+            "attrs": [],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          },
+          {
+            "name": "PDR",
+            "target": "aliado",
+            "gain": 0,
+            "spend": 0,
+            "cap": null,
+            "when": "uso",
+            "per": null,
+            "condition": "Nível 2: 1d4 PDR de um aliado a até 7 m (L218)",
+            "mode": "",
+            "dice": "1d4",
+            "attrs": [],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
         "limits": {
           "perTurn": null,
           "perCombat": null,
@@ -115,12 +151,20 @@
         },
         "area": null,
         "move": null,
-        "range": null,
-        "requires": [],
-        "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 2 - Recupera 2d4 PDV e 1d4 PDR de um aliado a até 7m. 3 PDR."
+        "range": {
+          "m": 7,
+          "target": "aliado"
+        },
+        "requires": [
+          {
+            "kind": "estado-ativo",
+            "value": "60 m acumulados pela 6ª Forma, em Inalcançável, Vivendo e Vibrante ou Muito Adiante (L214)"
+          }
         ],
+        "choice": [],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração da Cerejeira.md:L218",
         "note": "Nível 2 - Recupera 2d4 PDV e 1d4 PDR de um aliado a até 7m. 3 PDR."
       },
       {
@@ -129,12 +173,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Cerejeira.md",
+        "mechanic": "recurso",
         "cost": {
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -156,7 +200,40 @@
         "test": null,
         "apply": [],
         "buff": [],
-        "resource": [],
+        "resource": [
+          {
+            "name": "PDV",
+            "target": "aliado",
+            "gain": 0,
+            "spend": 0,
+            "cap": null,
+            "when": "uso",
+            "per": null,
+            "condition": "Nível 3: 2d6 PDV, alcance de 9 m (L220)",
+            "mode": "",
+            "dice": "2d6",
+            "attrs": [],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          },
+          {
+            "name": "PDR",
+            "target": "aliado",
+            "gain": 0,
+            "spend": 0,
+            "cap": null,
+            "when": "uso",
+            "per": null,
+            "condition": "Nível 3: 1d6 PDR, alcance de 9 m (L220)",
+            "mode": "",
+            "dice": "1d6",
+            "attrs": [],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
         "limits": {
           "perTurn": null,
           "perCombat": null,
@@ -165,12 +242,20 @@
         },
         "area": null,
         "move": null,
-        "range": null,
-        "requires": [],
-        "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 3 - A recuperação aumenta para 2d6 PDV e 1d6 PDR, com alcance de 9m. 3 PDR."
+        "range": {
+          "m": 9,
+          "target": "aliado"
+        },
+        "requires": [
+          {
+            "kind": "estado-ativo",
+            "value": "60 m acumulados pela 6ª Forma (L214)"
+          }
         ],
+        "choice": [],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração da Cerejeira.md:L220",
         "note": "Nível 3 - A recuperação aumenta para 2d6 PDV e 1d6 PDR, com alcance de 9m. 3 PDR."
       },
       {
@@ -179,12 +264,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Cerejeira.md",
+        "mechanic": "recurso",
         "cost": {
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -205,8 +290,59 @@
         "damage": [],
         "test": null,
         "apply": [],
-        "buff": [],
-        "resource": [],
+        "buff": [
+          {
+            "target": "aliado",
+            "stat": "dano-final",
+            "value": 0,
+            "dice": "2d8",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "proximo-ataque",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "+2d8 de dano na próxima técnica de Respiração bem-sucedida do aliado (L222)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
+        "resource": [
+          {
+            "name": "PDV",
+            "target": "aliado",
+            "gain": 0,
+            "spend": 0,
+            "cap": null,
+            "when": "uso",
+            "per": null,
+            "condition": "Nível 4: 2d8 PDV, alcance de 9 m (L222)",
+            "mode": "",
+            "dice": "2d8",
+            "attrs": [],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          },
+          {
+            "name": "PDR",
+            "target": "aliado",
+            "gain": 0,
+            "spend": 0,
+            "cap": null,
+            "when": "uso",
+            "per": null,
+            "condition": "Nível 4: 1d8 PDR, alcance de 9 m (L222)",
+            "mode": "",
+            "dice": "1d8",
+            "attrs": [],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
         "limits": {
           "perTurn": null,
           "perCombat": null,
@@ -215,23 +351,35 @@
         },
         "area": null,
         "move": null,
-        "range": null,
-        "requires": [],
+        "range": {
+          "m": 9,
+          "target": "aliado"
+        },
+        "requires": [
+          {
+            "kind": "estado-ativo",
+            "value": "60 m acumulados pela 6ª Forma (L214)"
+          }
+        ],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 4 - A recuperação aumenta para 2d8 PDV e 1d8 PDR, mantendo o alcance de 9m. O aliado também recebe +2d8 de dano em sua próxima técnica de Respiração bem-sucedida contra um inimigo. 3 PDR."
+          "L222: o dano é causado pelo aliado (buff no aliado); a técnica dele não é tipada aqui: sem campo de execução por outro personagem."
         ],
+        "maneuver": null,
+        "source": "Respiração da Cerejeira.md:L222",
         "note": "Nível 4 - A recuperação aumenta para 2d8 PDV e 1d8 PDR, mantendo o alcance de 9m. O aliado também recebe +2d8 de dano em sua próxima técnica de Respiração bem-sucedida contra um inimigo. 3 PDR."
       }
     ],
     "variants": [],
     "effects": [],
     "uncertain": [],
-    "unresolved": [],
+    "unresolved": [
+      "L224: o mesmo aliado não recebe a técnica de novo até o fim do próximo turno do praticante da Cerejeira: limite por alvo sem campo."
+    ],
     "source": "Respiração da Cerejeira.md"
   },
   "folder": "b16fd89fdfbfdfe5",
-  "sort": 50,
+  "sort": 60,
   "flags": {},
   "effects": [],
   "_stats": {}

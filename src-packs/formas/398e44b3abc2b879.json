@@ -3,17 +3,17 @@
   "_key": "!items!398e44b3abc2b879",
   "name": "5ª Forma - Traço Célere: Voo das Andorinhas",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_tinta.webp",
   "system": {
     "breathing": "tinta",
-    "catalogId": "",
+    "catalogId": "tinta_06",
     "itemKey": "tinta.5",
     "groupKey": "",
     "variantLabel": "",
     "order": 5,
-    "name": "Traço Célere: Voo das Andorinhas",
-    "nameJp": "",
-    "sheet": "Respiração da Tinta.md:189",
+    "name": "5ª Forma - Traço Célere: Voo das Andorinhas",
+    "nameJp": "Go no Kata - Sōhitsu Tsubame Gaeshi",
+    "sheet": "Respiração da Tinta.md:L189-L207",
     "maneuver": {
       "label": "Especial",
       "mode": "one",
@@ -23,7 +23,8 @@
     },
     "requiredBreathingLevel": 1,
     "levelsShared": false,
-    "note": "Go no Kata - Sōhitsu Tsubame Gaeshi Tipo de Manobra: Especial O praticante cria trajetórias de tinta que permitem aos aliados deslocarem-se rapidamente pelo campo de batalha. O deslocamento imediato não consome uma ação do aliado. Sinergia: Com Kanji Azul, o aliado recebe Vantagem no primeiro ataque realizado após o deslocamento concedido.",
+    "niveisSaoQuantidade": false,
+    "note": "",
     "levels": [
       {
         "level": 1,
@@ -32,11 +33,11 @@
         "push": null,
         "gap": "",
         "mechanic": "texto",
-        "source": "Respiração da Tinta.md",
         "cost": {
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -66,13 +67,21 @@
           "cooldown": null
         },
         "area": null,
-        "move": null,
-        "range": null,
+        "move": {
+          "distance": null,
+          "noOA": false
+        },
+        "range": {
+          "m": 9,
+          "target": "aliado"
+        },
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 1 - Um aliado a até 9m realiza imediatamente um deslocamento adicional igual ao seu Deslocamento Padrão. 3 PDR."
+          "L197: deslocamento adicional igual ao Deslocamento Padrão do aliado: valor não numérico (move.distance fica nulo) e sem campo de efeito (exceção nominal)."
         ],
+        "maneuver": null,
+        "source": "Respiração da Tinta.md:L197",
         "note": "Nível 1 - Um aliado a até 9m realiza imediatamente um deslocamento adicional igual ao seu Deslocamento Padrão. 3 PDR."
       },
       {
@@ -82,11 +91,11 @@
         "push": null,
         "gap": "",
         "mechanic": "texto",
-        "source": "Respiração da Tinta.md",
         "cost": {
           "pdr": 4,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -116,13 +125,21 @@
           "cooldown": null
         },
         "area": null,
-        "move": null,
-        "range": null,
+        "move": {
+          "distance": null,
+          "noOA": true
+        },
+        "range": {
+          "m": 9,
+          "target": "aliado"
+        },
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 2 - O movimento não provoca Ataques de Oportunidade e ignora Terreno Difícil, desde que exista superfície utilizável. 4 PDR."
+          "L199: sem Ataques de Oportunidade no trecho e ignora Terreno Difícil com superfície utilizável: sem campo de efeito (exceção nominal)."
         ],
+        "maneuver": null,
+        "source": "Respiração da Tinta.md:L199",
         "note": "Nível 2 - O movimento não provoca Ataques de Oportunidade e ignora Terreno Difícil, desde que exista superfície utilizável. 4 PDR."
       },
       {
@@ -132,11 +149,11 @@
         "push": null,
         "gap": "",
         "mechanic": "texto",
-        "source": "Respiração da Tinta.md",
         "cost": {
           "pdr": 7,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -167,12 +184,17 @@
         },
         "area": null,
         "move": null,
-        "range": null,
+        "range": {
+          "m": 9,
+          "target": "aliado"
+        },
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 3 - O aliado também recebe uma Ação de Movimento adicional em seu próximo turno. 7 PDR."
+          "L201: Ação de Movimento adicional no próximo turno do aliado: sem campo de ação extra (exceção nominal)."
         ],
+        "maneuver": null,
+        "source": "Respiração da Tinta.md:L201",
         "note": "Nível 3 - O aliado também recebe uma Ação de Movimento adicional em seu próximo turno. 7 PDR."
       },
       {
@@ -181,12 +203,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Tinta.md",
+        "mechanic": "utilidade",
         "cost": {
           "pdr": 10,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -207,7 +229,42 @@
         "damage": [],
         "test": null,
         "apply": [],
-        "buff": [],
+        "buff": [
+          {
+            "target": "aliado",
+            "stat": "esquiva",
+            "value": 2,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": 2,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "aliado +2 em Esquiva por 2 turnos (L203)",
+            "minBreathingLevel": null,
+            "when": ""
+          },
+          {
+            "target": "aliado",
+            "stat": "bloqueio",
+            "value": 2,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": 2,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "aliado +2 em Bloqueio por 2 turnos (L203)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
         "resource": [],
         "limits": {
           "perTurn": null,
@@ -217,19 +274,27 @@
         },
         "area": null,
         "move": null,
-        "range": null,
+        "range": {
+          "m": 9,
+          "target": "aliado"
+        },
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 4 - O aliado recebe +2 em Esquiva e Bloqueio, Deslocamento dobrado e uma Ação de Movimento adicional por turno durante 2 turnos. 10 PDR."
+          "L203: Deslocamento dobrado e uma Ação de Movimento adicional por turno durante 2 turnos: dobro e ação extra sem campo."
         ],
+        "maneuver": null,
+        "source": "Respiração da Tinta.md:L203",
         "note": "Nível 4 - O aliado recebe +2 em Esquiva e Bloqueio, Deslocamento dobrado e uma Ação de Movimento adicional por turno durante 2 turnos. 10 PDR."
       }
     ],
     "variants": [],
     "effects": [],
     "uncertain": [],
-    "unresolved": [],
+    "unresolved": [
+      "L205: o deslocamento imediato não consome uma ação do aliado: sem campo.",
+      "L207: Sinergia com Kanji Azul: o aliado recebe Vantagem no primeiro ataque após o deslocamento concedido: sem campo."
+    ],
     "source": "Respiração da Tinta.md"
   },
   "folder": "849df7619d38ed0e",

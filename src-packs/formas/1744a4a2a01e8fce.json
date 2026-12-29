@@ -1,0 +1,61 @@
+{
+  "_id": "1744a4a2a01e8fce",
+  "_key": "!items!1744a4a2a01e8fce",
+  "name": "Passiva Especial - Cobra Familiar",
+  "type": "breathing-passive",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_serpente.webp",
+  "system": {
+    "breathing": "serpente",
+    "order": 2,
+    "name": "Passiva Especial - Cobra Familiar",
+    "nameJp": "",
+    "sheet": "Respiração da Serpente.md:Respiração da Serpente.md:L146-L166",
+    "kind": "passiva",
+    "note": "",
+    "effects": [
+      {
+        "name": "PDV da Cobra",
+        "note": "10 + Nível de Personagem + CAR (L152)"
+      },
+      {
+        "name": "Instinto Compartilhado",
+        "note": "+1 em Esquiva ou Bloqueio, escolhido no início do combate (L154)"
+      },
+      {
+        "name": "Percepção",
+        "note": "+2 em testes de SAB ou INT para perceber ameaças que a cobra observe (L156)"
+      },
+      {
+        "name": "Orientação",
+        "note": "identifica a posição aproximada de inimigos a até 3 m quando a visão está prejudicada (L158)"
+      },
+      {
+        "name": "Defesa Compartilhada",
+        "note": "Reação, gasta 1 PDR: +2 em uma Defesa contra ataque físico (L164)"
+      },
+      {
+        "name": "Sacrifício",
+        "note": "uma vez por combate, Reação a Acerto Crítico recebido: vira acerto normal; cobra incapacitada pelo restante do combate (L166)"
+      }
+    ],
+    "uncertain": [],
+    "unresolved": [
+      "L160: Ataque da Serpente (1d20 + 2; 1d4 + Nível de Respiração Perfurante, Ação Única): a passiva não tem campo de ataque de companheiro.",
+      "L162: Interferência (Desequilibrado se o ataque da cobra superar a Defesa em 3 ou mais; uma vez por rodada): condição de margem sem campo."
+    ],
+    "source": "Respiração da Serpente.md:L148;L152;L154;L156;L158;L164;L166",
+    "resources": [],
+    "states": [],
+    "limits": {
+      "perTurn": null,
+      "perCombat": null,
+      "perRound": null,
+      "cooldown": null
+    }
+  },
+  "folder": "ecb8e9e4e75af53a",
+  "sort": 60,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

@@ -3,7 +3,7 @@
   "_key": "!items!a13cea9642b4ac8e",
   "name": "4ª Forma - Eclipse Escaldante",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_eclipse.webp",
   "system": {
     "breathing": "eclipse",
     "catalogId": "eclipse_04",
@@ -11,9 +11,9 @@
     "groupKey": "",
     "variantLabel": "",
     "order": 4,
-    "name": "Eclipse Escaldante",
-    "nameJp": "",
-    "sheet": "Respiração do Eclipse.md:235",
+    "name": "4ª Forma - Eclipse Escaldante",
+    "nameJp": "Shi no Kata - Shakunetsu no Nisshoku",
+    "sheet": "Respiração do Eclipse.md:L235-L287",
     "maneuver": {
       "label": "Única",
       "mode": "one",
@@ -23,7 +23,8 @@
     },
     "requiredBreathingLevel": 1,
     "levelsShared": false,
-    "note": "Shi no Kata - Shakunetsu no Nisshoku Tipo de Manobra: Única O praticante executa uma sucessão de cortes rápidos e alternados. Cada golpe deixa uma marca escura contornada por luz, semelhante à silhueta de um eclipse. A sequência procura romper a concentração do adversário, dificultando a utilização de Kekkijutsus.",
+    "niveisSaoQuantidade": false,
+    "note": "",
     "levels": [
       {
         "level": 1,
@@ -31,12 +32,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Eclipse.md",
+        "mechanic": "ataque-multiplo",
         "cost": {
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -44,19 +45,54 @@
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
+          "roll": "acerto",
           "bonus": 0,
           "advantage": false,
-          "count": 1,
+          "count": 3,
           "perAttackRoll": false,
           "vs": "nenhum",
           "critical": "nenhum",
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
+        "damage": [
+          {
+            "dice": "1d4",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Cortante",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
         "test": null,
-        "apply": [],
+        "apply": [
+          {
+            "status": "supressao_kekkijutsu",
+            "dice": "",
+            "flat": 0,
+            "amountAttrs": [],
+            "perTurn": false,
+            "duration": {
+              "turns": null,
+              "until": "proximo-turno"
+            },
+            "stacking": "nenhum",
+            "condition": "dois-acertos-no-alvo",
+            "once": false,
+            "test": null,
+            "recover": ""
+          }
+        ],
         "buff": [],
         "resource": [],
         "limits": {
@@ -70,9 +106,9 @@
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 1 - Realiza até 3 golpes contra um único inimigo, causando 1d4 de Dano Cortante por golpe bem-sucedido. Se acertar pelo menos 2 golpes, aplica Supressão. 3 PDR."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração do Eclipse.md:L249; Respiração do Eclipse.md:L247; Respiração do Eclipse.md:L259; Respiração do Eclipse.md:L267; Respiração do Eclipse.md:L269; Respiração do Eclipse.md:L277",
         "note": "Nível 1 - Realiza até 3 golpes contra um único inimigo, causando 1d4 de Dano Cortante por golpe bem-sucedido. Se acertar pelo menos 2 golpes, aplica Supressão. 3 PDR."
       },
       {
@@ -81,12 +117,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Eclipse.md",
+        "mechanic": "ataque-multiplo",
         "cost": {
           "pdr": 4,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -94,19 +130,54 @@
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
+          "roll": "acerto",
           "bonus": 0,
           "advantage": false,
-          "count": 1,
+          "count": 3,
           "perAttackRoll": false,
           "vs": "nenhum",
           "critical": "nenhum",
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
+        "damage": [
+          {
+            "dice": "1d6",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Cortante",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
         "test": null,
-        "apply": [],
+        "apply": [
+          {
+            "status": "supressao_kekkijutsu",
+            "dice": "",
+            "flat": 0,
+            "amountAttrs": [],
+            "perTurn": false,
+            "duration": {
+              "turns": null,
+              "until": "proximo-turno"
+            },
+            "stacking": "nenhum",
+            "condition": "dois-acertos-no-alvo",
+            "once": false,
+            "test": null,
+            "recover": ""
+          }
+        ],
         "buff": [],
         "resource": [],
         "limits": {
@@ -120,9 +191,9 @@
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 2 - Realiza até 3 golpes, causando 1d6 Cortante por golpe bem-sucedido. Se acertar pelo menos 2, aplica Supressão. 4 PDR."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração do Eclipse.md:L251; Respiração do Eclipse.md:L247; Respiração do Eclipse.md:L259; Respiração do Eclipse.md:L267; Respiração do Eclipse.md:L269; Respiração do Eclipse.md:L277",
         "note": "Nível 2 - Realiza até 3 golpes, causando 1d6 Cortante por golpe bem-sucedido. Se acertar pelo menos 2, aplica Supressão. 4 PDR."
       },
       {
@@ -131,12 +202,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Eclipse.md",
+        "mechanic": "ataque-multiplo",
         "cost": {
           "pdr": 5,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -144,17 +215,35 @@
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
+          "roll": "acerto",
           "bonus": 0,
           "advantage": false,
-          "count": 1,
+          "count": 4,
           "perAttackRoll": false,
           "vs": "nenhum",
           "critical": "nenhum",
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
+        "damage": [
+          {
+            "dice": "1d6",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Cortante",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
         "test": null,
         "apply": [],
         "buff": [],
@@ -171,8 +260,10 @@
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 3 - Realiza até 4 golpes, causando 1d6 Cortante por golpe bem-sucedido. Se acertar pelo menos 3, aplica Supressão. 5 PDR."
+          "L253: a Supressão exige 3 golpes acertados (minimoGolpesEclipse em module/core/status-rules.mjs); não há condição de três acertos no contrato, então o status não é tipado neste nível."
         ],
+        "maneuver": null,
+        "source": "Respiração do Eclipse.md:L253; Respiração do Eclipse.md:L247; Respiração do Eclipse.md:L259; Respiração do Eclipse.md:L267; Respiração do Eclipse.md:L269; Respiração do Eclipse.md:L277",
         "note": "Nível 3 - Realiza até 4 golpes, causando 1d6 Cortante por golpe bem-sucedido. Se acertar pelo menos 3, aplica Supressão. 5 PDR."
       },
       {
@@ -181,12 +272,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Eclipse.md",
+        "mechanic": "ataque-multiplo",
         "cost": {
           "pdr": 6,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -194,18 +285,51 @@
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
+          "roll": "acerto",
           "bonus": 0,
           "advantage": false,
-          "count": 1,
+          "count": 4,
           "perAttackRoll": false,
           "vs": "nenhum",
           "critical": "nenhum",
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
-        "test": null,
+        "damage": [
+          {
+            "dice": "1d8",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Cortante",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": {
+          "attr": "FDV",
+          "cd": {
+            "base": 10,
+            "attrs": [
+              "FDV"
+            ],
+            "levelHalf": false,
+            "fromRoll": "",
+            "perDamage": null
+          },
+          "onSuccess": "nada",
+          "onFail": "status",
+          "once": "nenhum",
+          "who": "alvo"
+        },
         "apply": [],
         "buff": [],
         "resource": [],
@@ -221,32 +345,23 @@
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 4 - Realiza até 4 golpes, causando 1d8 Cortante por golpe bem-sucedido. Se acertar pelo menos 3, aplica Supressão. O alvo poderá sofrer o efeito por 2 turnos caso falhe em um teste de FDV contra CD 10 + FDV do praticante. 6 PDR."
+          "L255: a Supressão exige 3 golpes acertados (sem condição tipada); no FDV CD 10 + FDV, falha estende o efeito para 2 turnos (teste em test; a extensão não tem campo de duração)."
         ],
+        "maneuver": null,
+        "source": "Respiração do Eclipse.md:L255; Respiração do Eclipse.md:L247; Respiração do Eclipse.md:L259; Respiração do Eclipse.md:L267; Respiração do Eclipse.md:L269; Respiração do Eclipse.md:L271; Respiração do Eclipse.md:L277",
         "note": "Nível 4 - Realiza até 4 golpes, causando 1d8 Cortante por golpe bem-sucedido. Se acertar pelo menos 3, aplica Supressão. O alvo poderá sofrer o efeito por 2 turnos caso falhe em um teste de FDV contra CD 10 + FDV do praticante. 6 PDR."
       }
     ],
     "variants": [],
-    "effects": [
-      {
-        "name": "Progressão",
-        "note": ""
-      },
-      {
-        "name": "Execução",
-        "note": "Cada golpe exige uma rolagem de Acerto contra a Defesa do alvo. O dano indicado já representa o dano de cada golpe. Não acrescente novamente o dano normal da arma. Os golpes são realizados contra um único alvo que esteja ao alcance da arma."
-      },
-      {
-        "name": "Status Especial - Supressão",
-        "note": "Um inimigo sob Supressão não poderá utilizar Kekkijutsus enquanto o efeito permanecer ativo. Duração padrão desta Forma: Até o final do próximo turno do inimigo. No Nível 4, caso falhe no teste de FDV, o efeito poderá durar até o final de seu segundo turno após a aplicação. A Supressão não impede Ataques Padrão, movimentação ou Defesas normais, desde que esses recursos não dependam de Kekkijutsus."
-      },
-      {
-        "name": "Restrições",
-        "note": "Acertos Críticos não concedem golpes adicionais. O número de golpes é fixado pelo Nível de Respiração. A técnica não permite dividir os golpes entre inimigos. Os efeitos de contato adicionais são aplicados apenas uma vez durante a execução. Supressões repetidas não acumulam duração. Um mesmo inimigo não poderá sofrer a duração estendida de 2 turnos mais de uma vez por combate."
-      }
-    ],
+    "effects": [],
     "uncertain": [],
-    "unresolved": [],
+    "unresolved": [
+      "L249-L255: o número de golpes é \"até\" o indicado; a quantidade efetiva não tem campo no contrato (o máximo fica em `count`).",
+      "L259-L261: cada golpe exige Acerto contra a Defesa do alvo; o dano indicado já é o de cada golpe, sem somar o dano normal da arma.",
+      "L263: os golpes são contra um único alvo ao alcance da arma.",
+      "L265-L273: Supressão impede o uso de Kekkijutsus durante o efeito; dura até o final do próximo turno do inimigo (proximo-turno); no Nível 4, a falha no FDV pode estender até o fim do segundo turno.",
+      "L277-L287: Acertos Críticos não geram golpes adicionais; efeitos de contato só uma vez por execução; Supressões não acumulam duração; a duração estendida não se repete no mesmo combate contra o mesmo inimigo."
+    ],
     "source": "Respiração do Eclipse.md"
   },
   "folder": "86afac68038de8eb",

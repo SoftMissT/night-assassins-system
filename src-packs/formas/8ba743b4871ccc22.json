@@ -3,17 +3,17 @@
   "_key": "!items!8ba743b4871ccc22",
   "name": "5º Estilo - Amor Oscilante, Garras Desordenadas",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_amor.webp",
   "system": {
     "breathing": "amor",
-    "catalogId": "",
+    "catalogId": "amor_05",
     "itemKey": "amor.5",
     "groupKey": "",
     "variantLabel": "",
     "order": 5,
-    "name": "Amor Oscilante, Garras Desordenadas",
-    "nameJp": "",
-    "sheet": "Respiração do Amor.md:156",
+    "name": "5º Estilo - Amor Oscilante, Garras Desordenadas",
+    "nameJp": "Go no Kata - Yurameku Renjō Midarezume",
+    "sheet": "Respiração do Amor.md:L156-L184",
     "maneuver": {
       "label": "Especial",
       "mode": "one",
@@ -23,7 +23,8 @@
     },
     "requiredBreathingLevel": 2,
     "levelsShared": false,
-    "note": "Go no Kata - Yurameku Renjō Midarezume Tipo de Manobra: Especial O praticante executa uma sequência de movimentos acrobáticos e golpes sinuosos, envolvendo a arma ao redor do adversário para realizar um ataque concentrado. O dano adicional é aplicado uma única vez, mesmo que o ataque realize vários golpes.",
+    "niveisSaoQuantidade": false,
+    "note": "",
     "levels": [
       {
         "level": 1,
@@ -36,6 +37,7 @@
           "pdr": null,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -70,8 +72,9 @@
         "requires": [],
         "choice": [],
         "unresolved": [],
-        "source": "Respiração do Amor.md",
-        "note": "Nível 1 - Não é possível utilizar."
+        "source": "Respiração do Amor.md:L164",
+        "note": "Nível 1 - Não é possível utilizar.",
+        "maneuver": null
       },
       {
         "level": 2,
@@ -79,12 +82,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Amor.md",
+        "mechanic": "dano-proximo-ataque",
         "cost": {
           "pdr": 4,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -102,7 +105,25 @@
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
+        "damage": [
+          {
+            "dice": "2d8",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Cortante",
+            "scope": "proximo-ataque",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
         "test": null,
         "apply": [],
         "buff": [],
@@ -119,8 +140,10 @@
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 2 - Acrescenta 2d8 de Dano Cortante ao próximo Ataque Padrão realizado neste turno, caso acerte. 4 PDR."
+          "L180: Akai-Ito (opção paga, 2 PDR adicionais): 1d4 PDV para o praticante e a Fonte, uma vez por combate: opção sem campo."
         ],
+        "maneuver": null,
+        "source": "Respiração do Amor.md:L166",
         "note": "Nível 2 - Acrescenta 2d8 de Dano Cortante ao próximo Ataque Padrão realizado neste turno, caso acerte. 4 PDR."
       },
       {
@@ -129,12 +152,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Amor.md",
+        "mechanic": "dano-proximo-ataque",
         "cost": {
           "pdr": 5,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -152,7 +175,25 @@
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
+        "damage": [
+          {
+            "dice": "3d8",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Cortante",
+            "scope": "proximo-ataque",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
         "test": null,
         "apply": [],
         "buff": [],
@@ -169,8 +210,10 @@
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 3 - O dano adicional aumenta para 3d8. 5 PDR."
+          "L180: Akai-Ito (opção paga): sem campo."
         ],
+        "maneuver": null,
+        "source": "Respiração do Amor.md:L168",
         "note": "Nível 3 - O dano adicional aumenta para 3d8. 5 PDR."
       },
       {
@@ -179,12 +222,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Amor.md",
+        "mechanic": "dano-proximo-ataque",
         "cost": {
           "pdr": 6,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -202,7 +245,27 @@
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
+        "damage": [
+          {
+            "dice": "4d8",
+            "flat": 0,
+            "attrs": [
+              "CAR"
+            ],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Cortante",
+            "scope": "proximo-ataque",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
         "test": null,
         "apply": [],
         "buff": [],
@@ -219,20 +282,23 @@
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 4 - O dano adicional aumenta para 4d8 + CAR, limitado a +4 de bônus fixo. 6 PDR."
+          "L170: o bônus de CAR é limitado a +4 de bônus fixo: teto escrito como limite, sem campo (flatPerUnit e max não cobrem dado + atributo).",
+          "L180: Akai-Ito (opção paga): sem campo."
         ],
+        "maneuver": null,
+        "source": "Respiração do Amor.md:L170",
         "note": "Nível 4 - O dano adicional aumenta para 4d8 + CAR, limitado a +4 de bônus fixo. 6 PDR."
       }
     ],
     "variants": [],
-    "effects": [
-      {
-        "name": "Fonte de Amor Eterno",
-        "note": "Ao acertar o ataque fortalecido por esta técnica, o praticante poderá pagar 2 PDR adicionais e escolher um dos seguintes efeitos: Romeu e Julieta: Sua Fonte de Amor Eterno recebe Vantagem no próximo ataque realizado até o final do próximo turno dela. Akai-Ito: O praticante e sua Fonte de Amor Eterno recuperam 1d4 PDV cada um, respeitando seus limites máximos de vida. Cada efeito poderá ser ativado uma única vez por combate. Uma mesma execução da 5ª Forma não poderá ativar ambos. Akai-Ito não concede técnicas adicionais, Ações Extras ou novas utilizações da Respiração da Recuperação."
-      }
-    ],
+    "effects": [],
     "uncertain": [],
-    "unresolved": [],
+    "unresolved": [
+      "L176: ao acertar, pode pagar 2 PDR adicionais para escolher um dos efeitos da Fonte de Amor Eterno: custo adicional fora da linha de cada nível, sem campo de opção.",
+      "L178: Romeu e Julieta: a Fonte recebe Vantagem no próximo ataque até o fim do próximo turno dela: efeito em outro personagem sem campo.",
+      "L182: cada efeito da Fonte só uma vez por combate, e uma mesma execução não ativa os dois: limite entre opções sem campo.",
+      "L184: Akai-Ito não concede técnicas adicionais, Ações Extras nem novas utilizações da Respiração da Recuperação: sem campo."
+    ],
     "source": "Respiração do Amor.md"
   },
   "folder": "eb8834add5ea4769",

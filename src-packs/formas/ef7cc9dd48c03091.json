@@ -3,7 +3,7 @@
   "_key": "!items!ef7cc9dd48c03091",
   "name": "4ª Forma - Medo do Escuro",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_sombras.webp",
   "system": {
     "breathing": "sombras",
     "catalogId": "sombras_04",
@@ -11,9 +11,9 @@
     "groupKey": "",
     "variantLabel": "",
     "order": 4,
-    "name": "Medo do Escuro",
-    "nameJp": "",
-    "sheet": "Respiração das Sombras.md:106",
+    "name": "4ª Forma - Medo do Escuro",
+    "nameJp": "Shi no Kata - Kyōfu no Yami",
+    "sheet": "Respiração das Sombras.md:L104-L126",
     "maneuver": {
       "label": "Especial",
       "mode": "one",
@@ -22,8 +22,9 @@
       ]
     },
     "requiredBreathingLevel": 1,
-    "levelsShared": true,
-    "note": "Shi no Kata - Kyōfu no Yami Tipo de Manobra: Especial O praticante manifesta uma figura sombria que assume a aparência dos maiores temores do adversário. Requisito: Estar em um ambiente escuro ou sob o efeito da 1ª Forma. Escolha um inimigo a até 9m. Ele deverá realizar um teste de SAB contra CD 10 + CAR do praticante. Falha - Recebe Amedrontado até o final de seu próximo turno. Sucesso - Resiste à manifestação. Custo Fixo: 3 PDR. Amedrontado: O inimigo sofre −1 em Acerto contra o praticante. Caso receba um Acerto Crítico dele enquanto estiver Amedrontado, fica Atordoado por 1 turno. Limite: Uma tentativa por inimigo durante cada combate.",
+    "levelsShared": false,
+    "niveisSaoQuantidade": false,
+    "note": "",
     "levels": [
       {
         "level": 1,
@@ -31,12 +32,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração das Sombras.md",
+        "mechanic": "status-no-alvo",
         "cost": {
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -55,8 +56,40 @@
           "conditionalBonus": []
         },
         "damage": [],
-        "test": null,
-        "apply": [],
+        "test": {
+          "attr": "SAB",
+          "cd": {
+            "base": 10,
+            "attrs": [
+              "CAR"
+            ],
+            "levelHalf": false,
+            "fromRoll": "",
+            "perDamage": null
+          },
+          "onSuccess": "nada",
+          "onFail": "status",
+          "once": "por-ativacao",
+          "who": "alvo"
+        },
+        "apply": [
+          {
+            "status": "amedrontado",
+            "dice": "",
+            "flat": 0,
+            "amountAttrs": [],
+            "perTurn": false,
+            "duration": {
+              "turns": null,
+              "until": "proximo-turno"
+            },
+            "stacking": "nenhum",
+            "condition": "falha-no-teste",
+            "once": false,
+            "test": null,
+            "recover": ""
+          }
+        ],
         "buff": [],
         "resource": [],
         "limits": {
@@ -67,13 +100,21 @@
         },
         "area": null,
         "move": null,
-        "range": null,
-        "requires": [],
-        "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: (sem texto)"
+        "range": {
+          "m": 9,
+          "target": "inimigo"
+        },
+        "requires": [
+          {
+            "kind": "estado-ativo",
+            "value": "ambiente escuro ou 1ª Forma (Escuridão Eterna) ativa (L114)"
+          }
         ],
-        "note": ""
+        "choice": [],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração das Sombras.md:L116; Respiração das Sombras.md:L114; Respiração das Sombras.md:L118; Respiração das Sombras.md:L120; Respiração das Sombras.md:L122; Respiração das Sombras.md:L124; Respiração das Sombras.md:L126",
+        "note": "Escolha um inimigo a até 9m. Ele deverá realizar um teste de SAB contra CD 10 + CAR do praticante."
       },
       {
         "level": 2,
@@ -81,12 +122,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração das Sombras.md",
+        "mechanic": "status-no-alvo",
         "cost": {
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -105,8 +146,40 @@
           "conditionalBonus": []
         },
         "damage": [],
-        "test": null,
-        "apply": [],
+        "test": {
+          "attr": "SAB",
+          "cd": {
+            "base": 10,
+            "attrs": [
+              "CAR"
+            ],
+            "levelHalf": false,
+            "fromRoll": "",
+            "perDamage": null
+          },
+          "onSuccess": "nada",
+          "onFail": "status",
+          "once": "por-ativacao",
+          "who": "alvo"
+        },
+        "apply": [
+          {
+            "status": "amedrontado",
+            "dice": "",
+            "flat": 0,
+            "amountAttrs": [],
+            "perTurn": false,
+            "duration": {
+              "turns": null,
+              "until": "proximo-turno"
+            },
+            "stacking": "nenhum",
+            "condition": "falha-no-teste",
+            "once": false,
+            "test": null,
+            "recover": ""
+          }
+        ],
         "buff": [],
         "resource": [],
         "limits": {
@@ -117,13 +190,21 @@
         },
         "area": null,
         "move": null,
-        "range": null,
-        "requires": [],
-        "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: (sem texto)"
+        "range": {
+          "m": 9,
+          "target": "inimigo"
+        },
+        "requires": [
+          {
+            "kind": "estado-ativo",
+            "value": "ambiente escuro ou 1ª Forma (Escuridão Eterna) ativa (L114)"
+          }
         ],
-        "note": ""
+        "choice": [],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração das Sombras.md:L116; Respiração das Sombras.md:L114; Respiração das Sombras.md:L118; Respiração das Sombras.md:L120; Respiração das Sombras.md:L122; Respiração das Sombras.md:L124; Respiração das Sombras.md:L126",
+        "note": "Escolha um inimigo a até 9m. Ele deverá realizar um teste de SAB contra CD 10 + CAR do praticante."
       },
       {
         "level": 3,
@@ -131,12 +212,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração das Sombras.md",
+        "mechanic": "status-no-alvo",
         "cost": {
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -155,8 +236,40 @@
           "conditionalBonus": []
         },
         "damage": [],
-        "test": null,
-        "apply": [],
+        "test": {
+          "attr": "SAB",
+          "cd": {
+            "base": 10,
+            "attrs": [
+              "CAR"
+            ],
+            "levelHalf": false,
+            "fromRoll": "",
+            "perDamage": null
+          },
+          "onSuccess": "nada",
+          "onFail": "status",
+          "once": "por-ativacao",
+          "who": "alvo"
+        },
+        "apply": [
+          {
+            "status": "amedrontado",
+            "dice": "",
+            "flat": 0,
+            "amountAttrs": [],
+            "perTurn": false,
+            "duration": {
+              "turns": null,
+              "until": "proximo-turno"
+            },
+            "stacking": "nenhum",
+            "condition": "falha-no-teste",
+            "once": false,
+            "test": null,
+            "recover": ""
+          }
+        ],
         "buff": [],
         "resource": [],
         "limits": {
@@ -167,13 +280,21 @@
         },
         "area": null,
         "move": null,
-        "range": null,
-        "requires": [],
-        "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: (sem texto)"
+        "range": {
+          "m": 9,
+          "target": "inimigo"
+        },
+        "requires": [
+          {
+            "kind": "estado-ativo",
+            "value": "ambiente escuro ou 1ª Forma (Escuridão Eterna) ativa (L114)"
+          }
         ],
-        "note": ""
+        "choice": [],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração das Sombras.md:L116; Respiração das Sombras.md:L114; Respiração das Sombras.md:L118; Respiração das Sombras.md:L120; Respiração das Sombras.md:L122; Respiração das Sombras.md:L124; Respiração das Sombras.md:L126",
+        "note": "Escolha um inimigo a até 9m. Ele deverá realizar um teste de SAB contra CD 10 + CAR do praticante."
       },
       {
         "level": 4,
@@ -181,12 +302,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração das Sombras.md",
+        "mechanic": "status-no-alvo",
         "cost": {
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -205,8 +326,40 @@
           "conditionalBonus": []
         },
         "damage": [],
-        "test": null,
-        "apply": [],
+        "test": {
+          "attr": "SAB",
+          "cd": {
+            "base": 10,
+            "attrs": [
+              "CAR"
+            ],
+            "levelHalf": false,
+            "fromRoll": "",
+            "perDamage": null
+          },
+          "onSuccess": "nada",
+          "onFail": "status",
+          "once": "por-ativacao",
+          "who": "alvo"
+        },
+        "apply": [
+          {
+            "status": "amedrontado",
+            "dice": "",
+            "flat": 0,
+            "amountAttrs": [],
+            "perTurn": false,
+            "duration": {
+              "turns": null,
+              "until": "proximo-turno"
+            },
+            "stacking": "nenhum",
+            "condition": "falha-no-teste",
+            "once": false,
+            "test": null,
+            "recover": ""
+          }
+        ],
         "buff": [],
         "resource": [],
         "limits": {
@@ -217,19 +370,30 @@
         },
         "area": null,
         "move": null,
-        "range": null,
-        "requires": [],
-        "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: (sem texto)"
+        "range": {
+          "m": 9,
+          "target": "inimigo"
+        },
+        "requires": [
+          {
+            "kind": "estado-ativo",
+            "value": "ambiente escuro ou 1ª Forma (Escuridão Eterna) ativa (L114)"
+          }
         ],
-        "note": ""
+        "choice": [],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração das Sombras.md:L116; Respiração das Sombras.md:L114; Respiração das Sombras.md:L118; Respiração das Sombras.md:L120; Respiração das Sombras.md:L122; Respiração das Sombras.md:L124; Respiração das Sombras.md:L126",
+        "note": "Escolha um inimigo a até 9m. Ele deverá realizar um teste de SAB contra CD 10 + CAR do praticante."
       }
     ],
     "variants": [],
     "effects": [],
     "uncertain": [],
-    "unresolved": [],
+    "unresolved": [
+      "L124: Acerto Crítico do praticante contra um alvo Amedrontado causa Atordoamento por 1 turno: vínculo entre a fonte do medo e o alvo não tem campo.",
+      "L126: uma tentativa por inimigo durante cada combate: contador por alvo não tem campo; limits.perCombat não é usado."
+    ],
     "source": "Respiração das Sombras.md"
   },
   "folder": "ef3ea93fa6890ce6",

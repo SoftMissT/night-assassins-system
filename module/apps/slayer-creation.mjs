@@ -28,13 +28,11 @@ import {
 } from '../core/creation.mjs';
 import { giftAttributeBonuses } from '../core/bonuses.mjs';
 import { creationLevelOneTexts } from '../core/origin-texts.mjs';
-import { BREATHINGS } from '../core/breathing.mjs';
-import { EARLY_CREATION_CLASS_IDS, findClass } from '../core/classes.mjs';
-import { canChoose, chatNotice, rollToChat } from './rolls.mjs';
+import { patchBreathingsFor } from '../core/breathing.mjs';
+import { earlyCreationClassOptions, resolveEarlyCreationClass } from '../core/classes.mjs';
+import { canChoose, chatNotice, rollToChat, nasDialog, nasConfirm } from './rolls.mjs';
 import { guardActions } from './error-log.mjs';
-
 const { HandlebarsApplicationMixin, ApplicationV2, DialogV2 } = foundry.applications.api;
-
 const ATTR_LABELS = {
     vit: 'VIT',
     dex: 'DEX',
@@ -46,14 +44,17 @@ const ATTR_LABELS = {
 };
 const STEPS = ['Atributos', 'Origem', 'Habilidade Especial', 'Respiração', 'Resumo'];
 const ORIGIN_CHANCES = 2;
-const EARLY_CLASSES = EARLY_CREATION_CLASS_IDS.map((id) => ({
-    id,
-    name: findClass(id).name,
-}));
 const escapeHtml = (t) =>
     String(t).replace(
         /[&<>"']/g,
-        (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]
+        (c) =>
+            ({
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                '"': '&quot;',
+                "'": '&#39;',
+            })[c]
     );
 const METHOD_TEXT = {
     rolada: 'rolada',
@@ -61,10 +62,12 @@ const METHOD_TEXT = {
     escolhida: 'escolhida com permissão do Mestre',
     escolhido: 'escolhido com permissão do Mestre',
 };
-
 export class SlayerCreationApp extends HandlebarsApplicationMixin(ApplicationV2) {
     constructor(actor, options = {}) {
-        super({ id: `nas-creation-${actor.id}`, ...options });
+        super({
+            id: `nas-creation-${actor.id}`,
+            ...options,
+        });
         this.actor = actor;
         this.wiz = {
             step: 0,
@@ -88,41 +91,48 @@ export class SlayerCreationApp extends HandlebarsApplicationMixin(ApplicationV2)
             busy: false,
         };
     }
-
     static DEFAULT_OPTIONS = {
         classes: ['nas-sheet', 'nas-wizard'],
-        window: { title: 'Criação do Caçador', icon: 'fa-solid fa-scroll', resizable: true },
-        position: { width: 800, height: 'auto' },
-        actions: guardActions({
-            method: this.#onMethod,
-            rollPool: this.#onRollPool,
-            usePool: this.#onUsePool,
-            useDiscord: this.#onUseDiscord,
-            rollOrigin: this.#onRollOrigin,
-            askOrigin: this.#onAskOrigin,
-            rollGift: this.#onRollGift,
-            askGift: this.#onAskGift,
-            toggleAncient: this.#onToggleAncient,
-            next: this.#onNext,
-            back: this.#onBack,
-            finish: this.#onFinish,
-        }, 'SlayerCreationApp'),
+        window: {
+            title: 'Criação do Caçador',
+            icon: 'fa-solid fa-scroll',
+            resizable: true,
+        },
+        position: {
+            width: 800,
+            height: 'auto',
+        },
+        actions: guardActions(
+            {
+                method: this.#onMethod,
+                rollPool: this.#onRollPool,
+                usePool: this.#onUsePool,
+                useDiscord: this.#onUseDiscord,
+                rollOrigin: this.#onRollOrigin,
+                askOrigin: this.#onAskOrigin,
+                rollGift: this.#onRollGift,
+                askGift: this.#onAskGift,
+                toggleAncient: this.#onToggleAncient,
+                next: this.#onNext,
+                back: this.#onBack,
+                finish: this.#onFinish,
+            },
+            'SlayerCreationApp'
+        ),
     };
-
     static PARTS = {
-        body: { template: 'systems/night-assassins/templates/apps/slayer-creation.hbs' },
+        body: {
+            template: 'systems/night-assassins/templates/apps/slayer-creation.hbs',
+        },
     };
-
     get title() {
         return `Criação do Caçador: ${this.actor.name}`;
     }
-
     #values() {
         if (!this.wiz.pool) return null;
         const r = assignPool(this.wiz.pool, this.wiz.slots);
         return r.ok ? r.values : null;
     }
-
     #stepError() {
         const s = this.wiz;
         if (s.step === 0) {
@@ -143,7 +153,6 @@ export class SlayerCreationApp extends HandlebarsApplicationMixin(ApplicationV2)
             return 'Escolha a Respiração Primária (com aprovação do Mestre).';
         return '';
     }
-
     async _prepareContext() {
         const s = this.wiz;
         const values = this.#values();
@@ -161,7 +170,10 @@ export class SlayerCreationApp extends HandlebarsApplicationMixin(ApplicationV2)
                 snapshots: attributeSnapshots(permanent),
                 gift: s.gift,
             });
-            preview = { ...max, folego: folegoMax(permanent.fdv) };
+            preview = {
+                ...max,
+                folego: folegoMax(permanent.fdv),
+            };
         }
         // Hide values already taken by another attribute (the dropdown only lists what is still free).
         const takenBy = Object.fromEntries(
@@ -234,22 +246,25 @@ export class SlayerCreationApp extends HandlebarsApplicationMixin(ApplicationV2)
                 selected: id === s.giftAttr,
             })),
             isGM: game.user.isGM,
-            breathings: BREATHINGS.map((b) => ({
+            // Escolha nova: só o patch atual; a Respiração já no rascunho continua listada.
+            breathings: patchBreathingsFor(s.breathing).map((b) => ({
                 name: b.name,
                 selected: b.name === s.breathing,
                 missing: !b.formsCatalogued,
             })),
             earlyClasses: canChoose('allowEarlyClass')
-                ? EARLY_CLASSES.map((c) => ({ ...c, selected: c.id === s.earlyClass }))
+                ? earlyCreationClassOptions(s.earlyClass)
                 : null,
             values: values
-                ? ATTRIBUTE_IDS.map((id) => ({ label: ATTR_LABELS[id], v: values[id] }))
+                ? ATTRIBUTE_IDS.map((id) => ({
+                      label: ATTR_LABELS[id],
+                      v: values[id],
+                  }))
                 : null,
             methodText: METHOD_TEXT,
             preview,
         };
     }
-
     _onRender(context, options) {
         super._onRender?.(context, options);
         const el = this.element;
@@ -296,11 +311,12 @@ export class SlayerCreationApp extends HandlebarsApplicationMixin(ApplicationV2)
             });
         }
     }
-
     /** "O Mestre deixou escolher?" asked in the flow; a yes is announced in chat so the GM sees it. */
     async #askGM(what) {
-        const yes = await DialogV2.confirm({
-            window: { title: `Escolher ${what}` },
+        const yes = await nasConfirm({
+            window: {
+                title: `Escolher ${what}`,
+            },
             content: `<p>O Mestre deixou você escolher ${what} em vez de rolar?</p><p class="nas-muted">A resposta vai para o chat.</p>`,
             rejectClose: false,
         });
@@ -311,7 +327,6 @@ export class SlayerCreationApp extends HandlebarsApplicationMixin(ApplicationV2)
             );
         return Boolean(yes);
     }
-
     static async #onMethod(event, target) {
         const method = target.dataset.method;
         Object.assign(this.wiz, {
@@ -322,7 +337,6 @@ export class SlayerCreationApp extends HandlebarsApplicationMixin(ApplicationV2)
         });
         this.render();
     }
-
     static async #onRollPool() {
         const s = this.wiz;
         if (s.busy || !poolAttemptOptions(s.attempts.length).canReroll) return;
@@ -344,21 +358,24 @@ export class SlayerCreationApp extends HandlebarsApplicationMixin(ApplicationV2)
             this.render();
         }
     }
-
     static async #onUsePool(event, target) {
         const i = Number(target.dataset.attempt) - 1;
         if (!poolAttemptOptions(this.wiz.attempts.length).usable.includes(i + 1)) return;
-        Object.assign(this.wiz, { pool: this.wiz.attempts[i], slots: {} });
+        Object.assign(this.wiz, {
+            pool: this.wiz.attempts[i],
+            slots: {},
+        });
         this.render();
     }
-
     static async #onUseDiscord() {
         const p = parseDiscordPool(this.wiz.discordRaw);
         if (!p.ok) return ui.notifications.warn(`Valores do Discord: ${p.text}.`);
-        Object.assign(this.wiz, { pool: p.values, slots: {} });
+        Object.assign(this.wiz, {
+            pool: p.values,
+            slots: {},
+        });
         this.render();
     }
-
     /** 1d12, two chances: the second roll replaces the first and is final. */
     static async #onRollOrigin() {
         const s = this.wiz;
@@ -379,33 +396,32 @@ export class SlayerCreationApp extends HandlebarsApplicationMixin(ApplicationV2)
                 `Criação: Origem (1d12), ${n}ª chance${n === ORIGIN_CHANCES ? ' (final)' : ''}`
             );
             s.originRolls.push(roll.total);
-            Object.assign(s, { originId: originFromD12(roll.total), originMethod: 'rolada' });
+            Object.assign(s, {
+                originId: originFromD12(roll.total),
+                originMethod: 'rolada',
+            });
         } finally {
             s.busy = false;
             this.render();
         }
     }
-
     static async #onAskOrigin() {
         if (await this.#askGM('a Origem')) {
             this.wiz.originAllowed = true;
             this.render();
         }
     }
-
     static async #onAskGift() {
         if (await this.#askGM('o Dom do Sangue')) {
             this.wiz.giftAllowed = true;
             this.render();
         }
     }
-
     static async #onToggleAncient() {
         if (!game.user.isGM || this.wiz.giftMethod === 'rolado') return;
         this.wiz.ancientBlood = !this.wiz.ancientBlood;
         this.render();
     }
-
     static async #onRollGift() {
         const s = this.wiz;
         if (s.busy || s.giftMethod === 'rolado') return;
@@ -428,7 +444,6 @@ export class SlayerCreationApp extends HandlebarsApplicationMixin(ApplicationV2)
             this.render();
         }
     }
-
     static async #onNext() {
         if (this.wiz.busy) return;
         const err = this.#stepError();
@@ -436,13 +451,11 @@ export class SlayerCreationApp extends HandlebarsApplicationMixin(ApplicationV2)
         this.wiz.step = Math.min(STEPS.length - 1, this.wiz.step + 1);
         this.render();
     }
-
     static async #onBack() {
         if (this.wiz.busy) return;
         this.wiz.step = Math.max(0, this.wiz.step - 1);
         this.render();
     }
-
     static async #onFinish() {
         const s = this.wiz;
         const values = this.#values();
@@ -500,12 +513,8 @@ export class SlayerCreationApp extends HandlebarsApplicationMixin(ApplicationV2)
             'system.resources.folego.value': folegoMax(permanent.fdv),
         };
         // Exceção de mesa: só vale com a opção ligada pelo Mestre e só para as duas classes permitidas.
-        if (
-            s.earlyClass &&
-            canChoose('allowEarlyClass') &&
-            EARLY_CREATION_CLASS_IDS.includes(s.earlyClass)
-        )
-            update['system.classId'] = s.earlyClass;
+        const earlyClass = resolveEarlyCreationClass(s.earlyClass, canChoose('allowEarlyClass'));
+        if (earlyClass) update['system.classId'] = earlyClass;
         await this.actor.update(update);
         await chatNotice(
             this.actor,

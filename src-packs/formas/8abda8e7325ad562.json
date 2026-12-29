@@ -3,7 +3,7 @@
   "_key": "!items!8abda8e7325ad562",
   "name": "6ª Forma - Batida de Martelo Sobre Batida de Martelo",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_metal.webp",
   "system": {
     "breathing": "metal",
     "catalogId": "metal_07",
@@ -23,6 +23,7 @@
     },
     "requiredBreathingLevel": 1,
     "levelsShared": false,
+    "niveisSaoQuantidade": false,
     "note": "",
     "levels": [
       {
@@ -36,6 +37,7 @@
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -122,6 +124,7 @@
         "requires": [],
         "choice": [],
         "unresolved": [],
+        "maneuver": null,
         "source": "Respiração do Metal.md:L255; Respiração do Metal.md:L249; Respiração do Metal.md:L251; Respiração do Metal.md:L253; Respiração do Metal.md:L263; Respiração do Metal.md:L265",
         "note": "Nível 1 - Causa 2d8 + FOR de dano de Concussão. Se o ataque acertar, o alvo realiza um teste de VIT com CD igual a 10 + FOR do usuário. Caso falhe, recebe Desequilibrado. 3 PDR."
       },
@@ -136,6 +139,7 @@
           "pdr": 4,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -222,6 +226,7 @@
         "requires": [],
         "choice": [],
         "unresolved": [],
+        "maneuver": null,
         "source": "Respiração do Metal.md:L257; Respiração do Metal.md:L249; Respiração do Metal.md:L251; Respiração do Metal.md:L253; Respiração do Metal.md:L263; Respiração do Metal.md:L265",
         "note": "Nível 2 - Causa 3d8 + FOR de dano de Concussão. Se o ataque acertar, o alvo realiza um teste de VIT com CD igual a 10 + FOR do usuário. Caso falhe, recebe Derrubado. 4 PDR."
       },
@@ -236,6 +241,7 @@
           "pdr": 5,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -345,6 +351,7 @@
         "requires": [],
         "choice": [],
         "unresolved": [],
+        "maneuver": null,
         "source": "Respiração do Metal.md:L259; Respiração do Metal.md:L249; Respiração do Metal.md:L251; Respiração do Metal.md:L253; Respiração do Metal.md:L263; Respiração do Metal.md:L265",
         "note": "Nível 3 - Causa 4d8 + FOR de dano de Concussão. Se o ataque acertar, o alvo realiza um teste de VIT com CD igual a 10 + FOR do usuário. Caso falhe, recebe Derrubado. Se o alvo já estava Derrubado antes de receber o golpe, o dano aumenta em +1d8 de Concussão. 5 PDR."
       },
@@ -359,6 +366,7 @@
           "pdr": 6,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -470,6 +478,7 @@
         "unresolved": [
           "L261: se já estava Derrubado antes do golpe, a falha no teste também causa Atordoamento por 1 turno: condição não tipada."
         ],
+        "maneuver": null,
         "source": "Respiração do Metal.md:L261; Respiração do Metal.md:L249; Respiração do Metal.md:L251; Respiração do Metal.md:L253; Respiração do Metal.md:L263; Respiração do Metal.md:L265",
         "note": "Nível 4 - Causa 5d8 + FOR de dano de Concussão. Se o ataque acertar, o alvo realiza um teste de VIT com CD igual a 10 + FOR do usuário. Caso falhe, recebe Derrubado. Se já estava Derrubado antes do golpe, o dano aumenta em +2d8 de Concussão e a falha no teste também provoca Atordoamento durante 1 turno. 6 PDR."
       }

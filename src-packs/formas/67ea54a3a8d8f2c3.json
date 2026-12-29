@@ -1,9 +1,9 @@
 {
   "_id": "67ea54a3a8d8f2c3",
   "_key": "!items!67ea54a3a8d8f2c3",
-  "name": "3ª Forma - Dose de Hemorragia",
+  "name": "3º Pacto - Dose de Hemorragia",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_sangue.webp",
   "system": {
     "breathing": "sangue",
     "catalogId": "sangue_03",
@@ -11,7 +11,7 @@
     "groupKey": "",
     "variantLabel": "",
     "order": 3,
-    "name": "3ª Forma - Dose de Hemorragia",
+    "name": "3º Pacto - Dose de Hemorragia",
     "nameJp": "Dai San Kyotei Shukketsu-ryō",
     "sheet": "Respiração do Sangue.md:L193-L214",
     "maneuver": {
@@ -23,6 +23,7 @@
     },
     "requiredBreathingLevel": 1,
     "levelsShared": false,
+    "niveisSaoQuantidade": false,
     "note": "",
     "levels": [
       {
@@ -36,6 +37,7 @@
           "pdr": 2,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -109,6 +111,7 @@
         "unresolved": [
           "L214: amplificação com 2 PDV: Regeneração Suprimida até o fim do próximo turno do alvo: efeito voluntário não tipado."
         ],
+        "maneuver": null,
         "source": "Respiração do Sangue.md:L204; Respiração do Sangue.md:L197; Respiração do Sangue.md:L199; Respiração do Sangue.md:L202; Respiração do Sangue.md:L212; Respiração do Sangue.md:L214",
         "note": "Nível 1 - Causa 1d6 de Sangramento no início de cada turno do alvo durante 2 turnos. Custo: 2 PDR."
       },
@@ -123,6 +126,7 @@
           "pdr": 2,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -196,6 +200,7 @@
         "unresolved": [
           "L214: amplificação com 2 PDV: Regeneração Suprimida até o fim do próximo turno do alvo: efeito voluntário não tipado."
         ],
+        "maneuver": null,
         "source": "Respiração do Sangue.md:L206; Respiração do Sangue.md:L197; Respiração do Sangue.md:L199; Respiração do Sangue.md:L202; Respiração do Sangue.md:L212; Respiração do Sangue.md:L214",
         "note": "Nível 2 - Causa 2d6 de Sangramento no início de cada turno do alvo durante 2 turnos. Custo: 2 PDR."
       },
@@ -210,6 +215,7 @@
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -283,6 +289,7 @@
         "unresolved": [
           "L214: amplificação com 2 PDV: Regeneração Suprimida até o fim do próximo turno do alvo: efeito voluntário não tipado."
         ],
+        "maneuver": null,
         "source": "Respiração do Sangue.md:L208; Respiração do Sangue.md:L197; Respiração do Sangue.md:L199; Respiração do Sangue.md:L202; Respiração do Sangue.md:L212; Respiração do Sangue.md:L214",
         "note": "Nível 3 - Causa 3d6 de Sangramento no início de cada turno do alvo durante 2 turnos. Custo: 3 PDR."
       },
@@ -297,6 +304,7 @@
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -370,6 +378,7 @@
         "unresolved": [
           "L214: amplificação com 2 PDV: Regeneração Suprimida até o fim do próximo turno do alvo: efeito voluntário não tipado."
         ],
+        "maneuver": null,
         "source": "Respiração do Sangue.md:L210; Respiração do Sangue.md:L197; Respiração do Sangue.md:L199; Respiração do Sangue.md:L202; Respiração do Sangue.md:L212; Respiração do Sangue.md:L214",
         "note": "Nível 4 - Causa 3d6 de Sangramento no início de cada turno do alvo durante 3 turnos. Custo: 3 PDR."
       }

@@ -3,7 +3,7 @@
   "_key": "!items!3433b4a137ceac9d",
   "name": "6ª Forma - Sol Queimador de Ossos",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_sol.webp",
   "system": {
     "breathing": "sol",
     "catalogId": "sol_06",
@@ -11,9 +11,9 @@
     "groupKey": "",
     "variantLabel": "",
     "order": 6,
-    "name": "Sol Queimador de Ossos",
-    "nameJp": "",
-    "sheet": "Respiração do Sol.md:186",
+    "name": "6ª Forma - Sol Queimador de Ossos",
+    "nameJp": "Hinokami Kagura - Shakkotsu En'yō",
+    "sheet": "Respiração do Sol.md:L178-L197",
     "maneuver": {
       "label": "Única",
       "mode": "one",
@@ -23,7 +23,8 @@
     },
     "requiredBreathingLevel": 1,
     "levelsShared": false,
-    "note": "Hinokami Kagura - Shakkotsu En'yō Tipo de Manobra: Única Uma rotação de chamas protege o praticante e abre espaço para seu próximo ataque. Mantém a Vantagem ofensiva em todos os níveis. O bônus defensivo dura até o início do próximo turno. O bônus de dano vale apenas para um ataque realizado no turno da ativação.",
+    "niveisSaoQuantidade": false,
+    "note": "",
     "levels": [
       {
         "level": 1,
@@ -31,12 +32,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Sol.md",
+        "mechanic": "utilidade",
         "cost": {
           "pdr": 2,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -57,7 +58,59 @@
         "damage": [],
         "test": null,
         "apply": [],
-        "buff": [],
+        "buff": [
+          {
+            "target": "self",
+            "stat": "esquiva",
+            "value": 1,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": 1,
+            "turnsAttr": "",
+            "stacking": "nao-acumula",
+            "condition": "até o início do próximo turno (L197)",
+            "minBreathingLevel": null,
+            "when": ""
+          },
+          {
+            "target": "self",
+            "stat": "bloqueio",
+            "value": 1,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": 1,
+            "turnsAttr": "",
+            "stacking": "nao-acumula",
+            "condition": "até o início do próximo turno (L197)",
+            "minBreathingLevel": null,
+            "when": ""
+          },
+          {
+            "target": "self",
+            "stat": "vantagem-acerto",
+            "value": 1,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "proximo-ataque",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "nao-acumula",
+            "condition": "próximo Acerto (L186)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
         "resource": [],
         "limits": {
           "perTurn": null,
@@ -70,9 +123,9 @@
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 1: +1 em Esquiva e Bloqueio, Vantagem no próximo Acerto. 2 PDR."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração do Sol.md:L186; Respiração do Sol.md:L180; Respiração do Sol.md:L195; Respiração do Sol.md:L197",
         "note": "Nível 1: +1 em Esquiva e Bloqueio, Vantagem no próximo Acerto. 2 PDR."
       },
       {
@@ -81,12 +134,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Sol.md",
+        "mechanic": "dano-proximo-ataque",
         "cost": {
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -104,10 +157,80 @@
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
+        "damage": [
+          {
+            "dice": "1d4",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "indefinido",
+            "scope": "proximo-ataque",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
         "test": null,
         "apply": [],
-        "buff": [],
+        "buff": [
+          {
+            "target": "self",
+            "stat": "esquiva",
+            "value": 2,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": 1,
+            "turnsAttr": "",
+            "stacking": "nao-acumula",
+            "condition": "até o início do próximo turno (L197)",
+            "minBreathingLevel": null,
+            "when": ""
+          },
+          {
+            "target": "self",
+            "stat": "bloqueio",
+            "value": 2,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": 1,
+            "turnsAttr": "",
+            "stacking": "nao-acumula",
+            "condition": "até o início do próximo turno (L197)",
+            "minBreathingLevel": null,
+            "when": ""
+          },
+          {
+            "target": "self",
+            "stat": "vantagem-acerto",
+            "value": 1,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "proximo-ataque",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "nao-acumula",
+            "condition": "Vantagem ofensiva mantida (L195)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
         "resource": [],
         "limits": {
           "perTurn": null,
@@ -120,9 +243,9 @@
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 2: +2 nas Defesas e +1d4 de dano no próximo acerto. 3 PDR."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração do Sol.md:L188; Respiração do Sol.md:L180; Respiração do Sol.md:L195; Respiração do Sol.md:L197",
         "note": "Nível 2: +2 nas Defesas e +1d4 de dano no próximo acerto. 3 PDR."
       },
       {
@@ -131,12 +254,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Sol.md",
+        "mechanic": "dano-proximo-ataque",
         "cost": {
           "pdr": 4,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -154,10 +277,80 @@
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
+        "damage": [
+          {
+            "dice": "1d6",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "indefinido",
+            "scope": "proximo-ataque",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
         "test": null,
         "apply": [],
-        "buff": [],
+        "buff": [
+          {
+            "target": "self",
+            "stat": "esquiva",
+            "value": 2,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": 1,
+            "turnsAttr": "",
+            "stacking": "nao-acumula",
+            "condition": "até o início do próximo turno (L197)",
+            "minBreathingLevel": null,
+            "when": ""
+          },
+          {
+            "target": "self",
+            "stat": "bloqueio",
+            "value": 2,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": 1,
+            "turnsAttr": "",
+            "stacking": "nao-acumula",
+            "condition": "até o início do próximo turno (L197)",
+            "minBreathingLevel": null,
+            "when": ""
+          },
+          {
+            "target": "self",
+            "stat": "vantagem-acerto",
+            "value": 1,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "proximo-ataque",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "nao-acumula",
+            "condition": "Vantagem ofensiva mantida (L195)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
         "resource": [],
         "limits": {
           "perTurn": null,
@@ -170,9 +363,9 @@
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 3: +2 nas Defesas e +1d6 de dano. 4 PDR."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração do Sol.md:L190; Respiração do Sol.md:L180; Respiração do Sol.md:L195; Respiração do Sol.md:L197",
         "note": "Nível 3: +2 nas Defesas e +1d6 de dano. 4 PDR."
       },
       {
@@ -181,12 +374,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Sol.md",
+        "mechanic": "dano-proximo-ataque",
         "cost": {
           "pdr": 5,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -204,10 +397,80 @@
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
+        "damage": [
+          {
+            "dice": "1d8",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "indefinido",
+            "scope": "proximo-ataque",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
         "test": null,
         "apply": [],
-        "buff": [],
+        "buff": [
+          {
+            "target": "self",
+            "stat": "esquiva",
+            "value": 3,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": 1,
+            "turnsAttr": "",
+            "stacking": "nao-acumula",
+            "condition": "até o início do próximo turno (L197)",
+            "minBreathingLevel": null,
+            "when": ""
+          },
+          {
+            "target": "self",
+            "stat": "bloqueio",
+            "value": 3,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": 1,
+            "turnsAttr": "",
+            "stacking": "nao-acumula",
+            "condition": "até o início do próximo turno (L197)",
+            "minBreathingLevel": null,
+            "when": ""
+          },
+          {
+            "target": "self",
+            "stat": "vantagem-acerto",
+            "value": 1,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "proximo-ataque",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "nao-acumula",
+            "condition": "Vantagem ofensiva mantida (L195)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
         "resource": [],
         "limits": {
           "perTurn": null,
@@ -220,20 +483,22 @@
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 4: +3 nas Defesas e +1d8 de dano. 5 PDR."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração do Sol.md:L192; Respiração do Sol.md:L180; Respiração do Sol.md:L195; Respiração do Sol.md:L197",
         "note": "Nível 4: +3 nas Defesas e +1d8 de dano. 5 PDR."
       }
     ],
     "variants": [],
     "effects": [],
     "uncertain": [],
-    "unresolved": [],
+    "unresolved": [
+      "L197: o bônus de dano vale apenas para um ataque realizado no turno da ativação: escopo de turno não tem campo além do próximo ataque."
+    ],
     "source": "Respiração do Sol.md"
   },
   "folder": "5d1bd541662c52de",
-  "sort": 50,
+  "sort": 70,
   "flags": {},
   "effects": [],
   "_stats": {}

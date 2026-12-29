@@ -3,7 +3,7 @@
   "_key": "!items!662cdb7889519219",
   "name": "2ª Presa - Rasgar",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_besta.webp",
   "system": {
     "breathing": "besta",
     "catalogId": "besta_02",
@@ -11,9 +11,9 @@
     "groupKey": "",
     "variantLabel": "",
     "order": 2,
-    "name": "Rasgar",
-    "nameJp": "",
-    "sheet": "Respiração da Besta.md:44",
+    "name": "2ª Presa - Rasgar",
+    "nameJp": "Ni no Kiba - Kirisaki",
+    "sheet": "Respiração da Besta.md:L44-L62",
     "maneuver": {
       "label": "Ataque",
       "mode": "one",
@@ -23,7 +23,8 @@
     },
     "requiredBreathingLevel": 1,
     "levelsShared": false,
-    "note": "Ni no Kiba - Kirisaki Tipo de Manobra: Ataque O praticante executa dois cortes cruzados em forma de X contra o pescoço do inimigo. A técnica utiliza uma rolagem de Acerto e é considerada um Ataque Padrão para efeitos de contato. O Sangramento causa dano no início do turno do inimigo. O Acerto Crítico automático não dispensa a rolagem necessária para atingir o alvo.",
+    "niveisSaoQuantidade": false,
+    "note": "",
     "levels": [
       {
         "level": 1,
@@ -31,12 +32,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Besta.md",
+        "mechanic": "ataque",
         "cost": {
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -44,17 +45,39 @@
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
+          "roll": "acerto",
           "bonus": 0,
           "advantage": false,
           "count": 1,
           "perAttackRoll": false,
           "vs": "nenhum",
-          "critical": "nenhum",
+          "critical": "automatico",
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
+        "damage": [
+          {
+            "dice": "",
+            "flat": 0,
+            "attrs": [],
+            "weapon": {
+              "mode": "soma",
+              "multiplier": 1,
+              "attrsBefore": []
+            },
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "da-arma",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
         "test": null,
         "apply": [],
         "buff": [],
@@ -70,9 +93,9 @@
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 1 - Caso acerte o inimigo, o ataque será automaticamente considerado um Acerto Crítico. 3 PDR."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração da Besta.md:L54; Respiração da Besta.md:L52; Respiração da Besta.md:L62",
         "note": "Nível 1 - Caso acerte o inimigo, o ataque será automaticamente considerado um Acerto Crítico. 3 PDR."
       },
       {
@@ -81,12 +104,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Besta.md",
+        "mechanic": "ataque",
         "cost": {
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -94,19 +117,58 @@
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
+          "roll": "acerto",
           "bonus": 0,
           "advantage": false,
           "count": 1,
           "perAttackRoll": false,
           "vs": "nenhum",
-          "critical": "nenhum",
+          "critical": "automatico",
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
+        "damage": [
+          {
+            "dice": "",
+            "flat": 0,
+            "attrs": [],
+            "weapon": {
+              "mode": "soma",
+              "multiplier": 1,
+              "attrsBefore": []
+            },
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "da-arma",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
         "test": null,
-        "apply": [],
+        "apply": [
+          {
+            "status": "sangramento",
+            "dice": "",
+            "flat": 0,
+            "amountAttrs": [],
+            "perTurn": false,
+            "duration": {
+              "turns": 2,
+              "until": ""
+            },
+            "stacking": "nenhum",
+            "condition": "acerto",
+            "once": false,
+            "test": null,
+            "recover": ""
+          }
+        ],
         "buff": [],
         "resource": [],
         "limits": {
@@ -120,9 +182,9 @@
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 2 - Igual ao nível anterior, porém aplica Sangramento igual à metade da FOR do praticante, arredondada para cima, durante 2 turnos. 3 PDR."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração da Besta.md:L56; Respiração da Besta.md:L52; Respiração da Besta.md:L62",
         "note": "Nível 2 - Igual ao nível anterior, porém aplica Sangramento igual à metade da FOR do praticante, arredondada para cima, durante 2 turnos. 3 PDR."
       },
       {
@@ -131,12 +193,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Besta.md",
+        "mechanic": "ataque",
         "cost": {
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -144,19 +206,58 @@
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
-          "bonus": 0,
+          "roll": "acerto",
+          "bonus": 1,
           "advantage": false,
           "count": 1,
           "perAttackRoll": false,
           "vs": "nenhum",
-          "critical": "nenhum",
+          "critical": "automatico",
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
+        "damage": [
+          {
+            "dice": "",
+            "flat": 0,
+            "attrs": [],
+            "weapon": {
+              "mode": "soma",
+              "multiplier": 1,
+              "attrsBefore": []
+            },
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "da-arma",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
         "test": null,
-        "apply": [],
+        "apply": [
+          {
+            "status": "sangramento",
+            "dice": "",
+            "flat": 0,
+            "amountAttrs": [],
+            "perTurn": false,
+            "duration": {
+              "turns": 2,
+              "until": ""
+            },
+            "stacking": "nenhum",
+            "condition": "acerto",
+            "once": false,
+            "test": null,
+            "recover": ""
+          }
+        ],
         "buff": [],
         "resource": [],
         "limits": {
@@ -170,9 +271,9 @@
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 3 - Igual ao nível anterior, recebendo +1 na rolagem de Acerto. 3 PDR."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração da Besta.md:L58; Respiração da Besta.md:L52; Respiração da Besta.md:L62",
         "note": "Nível 3 - Igual ao nível anterior, recebendo +1 na rolagem de Acerto. 3 PDR."
       },
       {
@@ -181,12 +282,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Besta.md",
+        "mechanic": "ataque",
         "cost": {
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -194,19 +295,89 @@
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
-          "bonus": 0,
+          "roll": "acerto",
+          "bonus": 1,
           "advantage": false,
           "count": 1,
           "perAttackRoll": false,
           "vs": "nenhum",
-          "critical": "nenhum",
+          "critical": "automatico",
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
-        "test": null,
-        "apply": [],
+        "damage": [
+          {
+            "dice": "",
+            "flat": 0,
+            "attrs": [],
+            "weapon": {
+              "mode": "soma",
+              "multiplier": 1,
+              "attrsBefore": []
+            },
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "da-arma",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": {
+          "attr": "VIT",
+          "cd": {
+            "base": 9,
+            "attrs": [
+              "FOR"
+            ],
+            "levelHalf": false,
+            "fromRoll": "",
+            "perDamage": null
+          },
+          "onSuccess": "nada",
+          "onFail": "status",
+          "once": "nenhum",
+          "who": "alvo"
+        },
+        "apply": [
+          {
+            "status": "sangramento",
+            "dice": "",
+            "flat": 0,
+            "amountAttrs": [],
+            "perTurn": false,
+            "duration": {
+              "turns": 2,
+              "until": ""
+            },
+            "stacking": "nenhum",
+            "condition": "acerto",
+            "once": false,
+            "test": null,
+            "recover": ""
+          },
+          {
+            "status": "atordoado",
+            "dice": "",
+            "flat": 0,
+            "amountAttrs": [],
+            "perTurn": false,
+            "duration": {
+              "turns": 1,
+              "until": ""
+            },
+            "stacking": "nenhum",
+            "condition": "falha-no-teste",
+            "once": false,
+            "test": null,
+            "recover": ""
+          }
+        ],
         "buff": [],
         "resource": [],
         "limits": {
@@ -221,15 +392,21 @@
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 4 - Igual ao nível anterior. Caso acerte, o inimigo deverá realizar um teste de VIT contra CD 9 + FOR do praticante. Em caso de falha, ficará Atordoado por 1 turno. 3 PDR."
+          "L60: o VIT vale só se o ataque acertar: a ordem \"caso acerte\" entre acerto e teste não tem campo; o teste está no nível e o Atordoado depende de falha."
         ],
+        "maneuver": null,
+        "source": "Respiração da Besta.md:L60; Respiração da Besta.md:L52; Respiração da Besta.md:L62",
         "note": "Nível 4 - Igual ao nível anterior. Caso acerte, o inimigo deverá realizar um teste de VIT contra CD 9 + FOR do praticante. Em caso de falha, ficará Atordoado por 1 turno. 3 PDR."
       }
     ],
     "variants": [],
     "effects": [],
     "uncertain": [],
-    "unresolved": [],
+    "unresolved": [
+      "L52: a técnica é Ataque Padrão para efeitos de contato: sem campo de contato.",
+      "L56: Sangramento de \"metade da FOR, arredondada para cima\" por 2 turnos: o valor do Sangramento não é tipado (metade e arredondamento não têm campo em amountAttrs); só a duração e o status estão no nível.",
+      "L62: o Sangramento causa dano no início do turno do inimigo; o Acerto Crítico automático não dispensa a rolagem de Acerto: regras sem campo."
+    ],
     "source": "Respiração da Besta.md"
   },
   "folder": "0eb9f7f8748557ff",

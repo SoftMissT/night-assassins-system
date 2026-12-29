@@ -1,17 +1,23 @@
 /* Night Assassins — ficha de Oni. Escopo estrito em .oni-sheet. */
 .oni-sheet {
-    --ink: #070405;
-    --panel: #120c0d;
-    --panel-2: #1b1011;
-    --bone: #e8ddc9;
-    --bone-dim: #b9aa93;
+    /* Paleta roxa (inspirada em Muzan): ametista e magenta; ouro só em títulos e números.
+       Os pares de texto sobre os painéis passam de 4,5:1 (WCAG AA). */
+    --ame-rgb: 168, 110, 214;
+    --ame-light-rgb: 214, 194, 255;
+    --mag-rgb: 122, 28, 92;
+    --rose-rgb: 255, 107, 157;
+    --ink: #0a0510;
+    --panel: #170d22;
+    --panel-2: #21102f;
+    --bone: #efe7f6;
+    --bone-dim: #bcaecf;
     --gold: #c9a86a;
     --gold-soft: #ecce9b;
-    --blood: #b40d19;
-    --blood-hot: #f03a46;
-    --toxic: #79c98a;
-    --line: rgba(201, 168, 106, 0.26);
-    --line-strong: rgba(232, 221, 201, 0.58);
+    --blood: #7a1c5c;
+    --blood-hot: #ff6b9d;
+    --toxic: #b48cff;
+    --line: rgba(var(--ame-rgb), 0.3);
+    --line-strong: rgba(var(--ame-light-rgb), 0.6);
     --display: 'Cinzel', Georgia, serif;
     --body: 'Signika', 'Trebuchet MS', system-ui, sans-serif;
     /* Ponte para a camada visual única (styles/night-assassins.css). */
@@ -28,31 +34,41 @@
     --na-radius: 8px;
     --na-panel: var(--panel);
     --na-panel-2: var(--panel-2);
+    /* Botões primários, janelas de diálogo, foco e fundo lidos pela casca compartilhada: roxo, só neste escopo. */
+    --na-red: #6d2a8f;
+    --na-focus: var(--toxic);
+    --na-bg: var(--ink);
+    --na-bg-glow: rgba(var(--mag-rgb), 0.3);
+    --ne-action: #6d2a8f;
+    --ne-action-hover: #8a3bb8;
+    --ne-red: #ff6b9d;
+    --ne-select: #22102f;
+    --ne-text: var(--bone);
+    --ne-muted: var(--bone-dim);
+    --ne-line: rgba(var(--ame-rgb), 0.3);
+    --ne-line-strong: rgba(var(--ame-light-rgb), 0.6);
     --na-inner: inset 0 1px 0 rgba(255, 255, 255, 0.035), inset 0 -18px 30px rgba(0, 0, 0, 0.18);
     color: var(--bone);
     font-family: var(--body);
 }
+/* Fundo roxo: brilho magenta no alto à esquerda, ametista no canto inferior direito e veias finas (SVG inline, discreto). */
 .oni-sheet .window-content {
     padding: 0;
     overflow: hidden;
     container-type: inline-size;
     background:
-        radial-gradient(70% 55% at 22% 0%, rgba(180, 13, 25, 0.2), transparent 65%),
-        radial-gradient(52% 46% at 100% 100%, rgba(121, 201, 138, 0.07), transparent 72%),
+        radial-gradient(70% 55% at 22% 0%, rgba(var(--mag-rgb), 0.34), transparent 65%),
+        radial-gradient(52% 46% at 100% 100%, rgba(var(--ame-rgb), 0.2), transparent 72%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260' viewBox='0 0 260 260'%3E%3Cg fill='none' stroke='%23a86ed6' stroke-opacity='0.12' stroke-width='0.8'%3E%3Cpath d='M-10 48 C48 22 84 96 142 66 S214 118 272 84'/%3E%3Cpath d='M-10 190 C40 150 104 214 150 170 S222 120 272 150'/%3E%3Cpath d='M70 -10 C92 44 138 60 176 116 S236 200 214 272'/%3E%3C/g%3E%3C/svg%3E"),
         repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.012) 0 1px, transparent 1px 7px),
         var(--ink);
 }
 .oni-sheet .oni-app {
     position: relative;
-    display: grid;
-    grid-template-columns: 330px minmax(0, 1fr) 206px;
-    gap: 18px;
-    height: 100%;
-    padding: 18px;
     overflow: hidden;
     box-shadow:
         inset 0 0 0 8px #040203,
-        inset 0 0 0 9px rgba(201, 168, 106, 0.12);
+        inset 0 0 0 9px rgba(var(--ame-rgb), 0.12);
 }
 .oni-sheet .oni-app::after {
     content: '鬼';
@@ -63,7 +79,7 @@
     font-family: var(--display);
     font-size: 300px;
     line-height: 1;
-    color: rgba(201, 168, 106, 0.035);
+    color: rgba(var(--ame-rgb), 0.035);
     pointer-events: none;
 }
 .oni-sheet .oni-app > * {
@@ -83,7 +99,7 @@
 .oni-sheet input:focus-visible,
 .oni-sheet select:focus-visible,
 .oni-sheet textarea:focus-visible {
-    outline: 2px solid var(--gold);
+    outline: 2px solid var(--toxic);
     outline-offset: 2px;
 }
 .oni-sheet textarea {
@@ -92,132 +108,35 @@
     padding: 6px 8px;
     line-height: 1.4;
 }
-
-.oni-sheet .identity {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    min-height: 0;
-}
-.oni-sheet .id-head {
-    display: grid;
-    grid-template-columns: 64px 54px minmax(0, 1fr);
-    align-items: stretch;
-    gap: 8px 10px;
-}
-.oni-sheet .level,
-.oni-sheet .rank {
-    display: grid;
-    place-items: center;
-    flex: none;
-    padding: 6px 4px;
-    border: 1px solid var(--line-strong);
-    border-radius: 8px;
-    background: linear-gradient(180deg, #1d1112, #0a0606);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.035);
-    font-family: var(--display);
-    font-size: 12px;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--bone-dim);
-}
-.oni-sheet .level input {
-    width: 100%;
-    border: 0;
-    background: transparent;
-    text-align: center;
-    font-family: var(--display);
-    font-size: 26px;
-    color: var(--bone);
-}
-.oni-sheet .rank strong {
-    font-size: 20px;
-    line-height: 1;
-    color: var(--toxic);
-}
-.oni-sheet .title {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    min-width: 0;
-}
-.oni-sheet .oni-name {
-    width: 100%;
-    padding: 2px 4px;
-    border-color: transparent;
-    background: transparent;
-    font-family: var(--display);
-    font-size: 24px;
-    letter-spacing: 0.03em;
-    text-overflow: ellipsis;
-    color: var(--bone);
-}
-.oni-sheet .oni-name:hover:not(:disabled) {
-    border-color: var(--line);
-}
-.oni-sheet .title p {
-    margin: 2px 0 0;
-    padding: 0 4px;
-    font-size: 12px;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    line-height: 1.3;
-    color: var(--toxic);
-    text-wrap: balance;
-}
-.oni-sheet .portrait {
-    position: relative;
-    flex: 1;
-    min-height: 0;
-    margin: 0;
-    overflow: hidden;
-    border: 1px solid var(--line-strong);
-    border-radius: 8px;
+/* Retrato do Oni: máscara e moldura. Tamanho, Nível e selos vêm da casca compartilhada (night-assassins.css). */
+.oni-sheet .nas-portrait {
     background:
-        radial-gradient(62% 58% at 50% 34%, rgba(180, 13, 25, 0.22), transparent 62%), #080506;
+        radial-gradient(62% 58% at 50% 34%, rgba(var(--mag-rgb), 0.22), transparent 62%), #0a0510;
     box-shadow:
         inset 0 0 80px rgba(0, 0, 0, 0.9),
         0 16px 38px rgba(0, 0, 0, 0.5);
 }
-.oni-sheet .portrait::before {
+.oni-sheet .nas-portrait::before {
     content: '';
     position: absolute;
     inset: 9px;
     z-index: 2;
-    border: 1px solid rgba(232, 221, 201, 0.16);
+    border: 1px solid rgba(239, 231, 246, 0.16);
     border-radius: 4px;
     pointer-events: none;
 }
-.oni-sheet .portrait::after {
+.oni-sheet .nas-portrait::after {
     content: '';
     position: absolute;
     inset: 55% 0 0;
     z-index: 2;
-    background: linear-gradient(180deg, transparent, rgba(5, 3, 4, 0.88));
+    background: linear-gradient(180deg, transparent, rgba(8, 4, 14, 0.88));
     pointer-events: none;
 }
-.oni-sheet .portrait img {
-    width: 100%;
-    height: 100%;
+.oni-sheet .nas-portrait img {
     object-fit: cover;
-    object-position: center 18%;
-    display: block;
+    object-position: center top;
     filter: saturate(0.82) contrast(1.04) brightness(0.86);
-    cursor: pointer;
-}
-.oni-sheet .portrait figcaption {
-    position: absolute;
-    left: 14px;
-    bottom: 14px;
-    z-index: 3;
-    padding: 5px 9px;
-    border: 1px solid var(--line);
-    border-radius: 4px;
-    background: rgba(5, 3, 4, 0.82);
-    font-size: 12px;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--gold-soft);
 }
 .oni-sheet .oni-mark {
     position: absolute;
@@ -230,15 +149,6 @@
     color: var(--blood-hot);
     text-transform: uppercase;
 }
-
-.oni-sheet .workspace {
-    display: grid;
-    grid-template-rows: auto minmax(0, 1fr);
-    gap: 16px;
-    min-width: 0;
-    min-height: 0;
-}
-
 /* A rolagem fica na aba ativa (.nas-tab), como na ficha Slayer; este bloco só dimensiona. */
 .oni-sheet .oni-main {
     display: flex;
@@ -296,10 +206,10 @@
     place-items: center;
     width: 22px;
     height: 22px;
-    border: 1px solid rgba(201, 168, 106, 0.34);
+    border: 1px solid rgba(var(--ame-rgb), 0.34);
     border-radius: 50%;
     font-style: normal;
-    font-size: 10px;
+    font-size: 12px;
     color: var(--gold);
 }
 .oni-sheet .meta {
@@ -339,7 +249,7 @@
 .oni-sheet .fields.corrupted {
     margin-top: 8px;
     padding-top: 8px;
-    border-top: 1px solid rgba(201, 168, 106, 0.14);
+    border-top: 1px solid rgba(var(--ame-rgb), 0.14);
 }
 .oni-sheet .readouts {
     display: grid;
@@ -351,7 +261,7 @@
     grid-template-columns: 126px 1fr;
     gap: 10px;
     padding: 6px 0;
-    border-bottom: 1px solid rgba(201, 168, 106, 0.1);
+    border-bottom: 1px solid rgba(var(--ame-rgb), 0.1);
 }
 .oni-sheet .readouts div:last-child {
     border-bottom: 0;
@@ -366,11 +276,54 @@
     margin: 0;
     font-size: 13px;
 }
+.oni-sheet .pdv-pending {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+.oni-sheet .pdv-pending .add {
+    margin: 0;
+}
+.oni-sheet .nas-stat-split .nas-split-btns {
+    grid-column: 2;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+.oni-sheet .nas-split-btn {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 4px;
+    padding: 2px 8px;
+    border: 1px solid var(--na-line);
+    border-radius: var(--na-radius);
+    background: rgba(0, 0, 0, 0.3);
+    color: var(--na-text);
+    font-family: var(--na-display);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+}
+.oni-sheet .nas-split-btn strong {
+    font-size: 14px;
+    line-height: 1.2;
+    letter-spacing: 0;
+    color: var(--na-gold);
+}
+.oni-sheet .nas-split-btn:hover:not(:disabled) {
+    background: rgba(var(--ame-rgb), 0.12);
+}
+.oni-sheet .nas-split-btn:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
 .oni-sheet .warn {
     margin: 10px 0 0;
     padding: 7px 9px;
     border-left: 2px solid var(--blood);
-    background: rgba(180, 13, 25, 0.1);
+    background: rgba(var(--mag-rgb), 0.1);
     font-size: 12px;
     color: var(--bone);
 }
@@ -378,28 +331,6 @@
     margin: 8px 0 0;
     font-size: 12px;
     color: var(--bone-dim);
-}
-.oni-sheet .rolls {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 5px 10px;
-}
-.oni-sheet .rolls label {
-    display: grid;
-    grid-template-columns: 1fr 64px;
-    align-items: center;
-    gap: 8px;
-    padding: 3px 0;
-    font-size: 12px;
-    color: var(--bone-dim);
-}
-.oni-sheet .rolls label.is-rolled {
-    color: var(--bone);
-}
-.oni-sheet .rolls input {
-    width: 64px;
-    height: 26px;
-    text-align: center;
 }
 .oni-sheet .kek {
     display: grid;
@@ -409,7 +340,7 @@
     display: grid;
     gap: 5px;
     padding: 8px 10px;
-    border: 1px solid rgba(201, 168, 106, 0.18);
+    border: 1px solid rgba(var(--ame-rgb), 0.18);
     border-left: 2px solid var(--blood);
     border-radius: 5px;
     background: rgba(0, 0, 0, 0.22);
@@ -446,7 +377,7 @@
     padding: 7px 11px;
     border: 1px solid var(--line-strong);
     border-radius: 5px;
-    background: rgba(201, 168, 106, 0.08);
+    background: rgba(var(--ame-rgb), 0.08);
     color: var(--gold-soft);
     cursor: pointer;
     font-family: var(--display);
@@ -455,7 +386,7 @@
     text-transform: uppercase;
 }
 .oni-sheet .add:hover {
-    background: rgba(201, 168, 106, 0.16);
+    background: rgba(var(--ame-rgb), 0.16);
 }
 .oni-sheet .kek-actions {
     display: flex;
@@ -467,16 +398,16 @@
     margin-top: 0;
 }
 .oni-sheet .add.create {
-    border-color: rgba(240, 58, 70, 0.5);
-    color: #f6c9cc;
-    background: rgba(180, 13, 25, 0.12);
+    border-color: rgba(var(--rose-rgb), 0.5);
+    color: #f6d3e6;
+    background: rgba(var(--mag-rgb), 0.12);
 }
 .oni-sheet .add.create:hover {
-    background: rgba(180, 13, 25, 0.22);
+    background: rgba(var(--mag-rgb), 0.22);
 }
 .oni-sheet .empty {
     padding: 18px 12px;
-    border: 1px dashed rgba(201, 168, 106, 0.22);
+    border: 1px dashed rgba(var(--ame-rgb), 0.22);
     border-radius: 5px;
     color: var(--bone-dim);
     text-align: center;
@@ -499,52 +430,17 @@
 .oni-sheet .notes {
     min-height: 160px;
 }
-
-/* Janela estreita: a nav vira a faixa compacta de ícones (regras de nav do night-assassins.css, 1240px). */
-@container (max-width: 1240px) {
-    .oni-sheet .oni-app {
-        grid-template-columns: 300px minmax(0, 1fr) 92px;
-    }
-}
-@container (max-width: 1140px) {
-    .oni-sheet .oni-app {
-        grid-template-columns: 270px minmax(0, 1fr) 92px;
-        gap: 12px;
-        padding: 12px;
-    }
-    .oni-sheet .id-head {
-        grid-template-columns: 58px 48px minmax(0, 1fr);
-    }
-    .oni-sheet .oni-name {
-        font-size: 20px;
-    }
-    .oni-sheet .grid-2 {
-        grid-template-columns: 1fr;
-    }
-}
-@container (max-width: 900px) {
-    .oni-sheet .oni-app {
-        grid-template-columns: 220px minmax(0, 1fr) 92px;
-    }
-    .oni-sheet .id-head {
-        grid-template-columns: 1fr 1fr;
-    }
-    .oni-sheet .title {
-        grid-column: 1 / -1;
-    }
-    .oni-sheet .oni-name {
-        font-size: 18px;
-    }
-    .oni-sheet .rolls {
-        grid-template-columns: 1fr;
-    }
-}
 @media (prefers-reduced-motion: reduce) {
     .oni-sheet * {
         scroll-behavior: auto;
     }
 }
-
+/* Faixa estreita (janela padrão): grades de conteúdo do Oni empilham; a coluna central tem ~520px. */
+@container (max-width: 900px) {
+    .oni-sheet .grid-2 {
+        grid-template-columns: 1fr;
+    }
+}
 /* ---------- abas, trava da estrutura, testes e estados (fatia 1) ---------- */
 /* Rótulos da navegação lateral não caem abaixo de 12px, mesmo na janela estreita. */
 .oni-sheet .nas-navigation .nas-nav-label {
@@ -559,7 +455,7 @@
     padding: 6px 10px;
     border: 1px solid var(--line-strong);
     border-radius: 6px;
-    background: rgba(201, 168, 106, 0.08);
+    background: rgba(var(--ame-rgb), 0.08);
     color: var(--gold-soft);
     font-family: var(--display);
     font-size: 12px;
@@ -568,44 +464,12 @@
     cursor: pointer;
 }
 .oni-sheet .oni-lock:hover {
-    background: rgba(201, 168, 106, 0.16);
+    background: rgba(var(--ame-rgb), 0.16);
 }
 .oni-sheet .oni-lock.is-unlocked {
-    border-color: rgba(240, 58, 70, 0.5);
-    background: rgba(180, 13, 25, 0.12);
-    color: #f6c9cc;
-}
-/* Cada atributo ganha um botão de teste ao lado do campo (estrutura travada não trava o teste). */
-.oni-sheet .nas-attr-cell {
-    position: relative;
-    display: grid;
-    min-width: 0;
-}
-.oni-sheet .nas-attr-cell > .nas-attr {
-    box-sizing: border-box;
-    height: 100%;
-    padding-right: 32px;
-}
-.oni-sheet .nas-attr-roll {
-    position: absolute;
-    top: 50%;
-    right: 6px;
-    z-index: 2;
-    display: grid;
-    place-items: center;
-    width: 24px;
-    height: 24px;
-    padding: 0;
-    transform: translateY(-50%);
-    border: 1px solid var(--line-strong);
-    border-radius: 50%;
-    background: rgba(0, 0, 0, 0.45);
-    color: var(--gold-soft);
-    font-size: 12px;
-    cursor: pointer;
-}
-.oni-sheet .nas-attr-roll:hover {
-    background: rgba(201, 168, 106, 0.2);
+    border-color: rgba(var(--rose-rgb), 0.5);
+    background: rgba(var(--mag-rgb), 0.12);
+    color: #f6d3e6;
 }
 .oni-sheet .roll-row {
     display: grid;
@@ -638,7 +502,7 @@
     color: var(--gold-soft);
 }
 .oni-sheet button.roll:hover:not(:disabled) {
-    background: rgba(201, 168, 106, 0.12);
+    background: rgba(var(--ame-rgb), 0.12);
 }
 .oni-sheet button.roll:disabled {
     opacity: 0.5;
@@ -650,7 +514,7 @@
     justify-content: space-between;
     gap: 10px;
     padding: 8px 0;
-    border-bottom: 1px solid rgba(201, 168, 106, 0.1);
+    border-bottom: 1px solid rgba(var(--ame-rgb), 0.1);
 }
 .oni-sheet .dmg-row:last-child {
     border-bottom: 0;
@@ -672,7 +536,7 @@
     align-items: center;
     gap: 8px;
     padding: 6px 8px;
-    border: 1px solid rgba(201, 168, 106, 0.14);
+    border: 1px solid rgba(var(--ame-rgb), 0.14);
     border-radius: 5px;
     background: rgba(0, 0, 0, 0.2);
     font-size: 12px;
@@ -715,7 +579,6 @@
 .oni-sheet .oni-form .add {
     margin-top: 0;
 }
-
 /* ---------- Criador de Kekkijutsu ---------- */
 .nas-kekkijutsu-creator {
     --kek-ink: var(--ne-bg);
@@ -927,19 +790,9 @@
         grid-template-columns: 1fr;
     }
 }
-
-/* Ficha do Oni: rolagem de PDV, passiva/Habilidade 1, graus da Especialização e marcos por nível. */
-.oni-sheet .roll-cell {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-}
-.oni-sheet .roll-cell label {
-    flex: 1;
-    min-width: 0;
-}
+/* Ficha do Oni: passiva/Habilidade 1, graus da Especialização e marcos por nível. */
 .oni-sheet .oni-text {
-    font-size: 0.92em;
+    font-size: 12px;
     line-height: 1.45;
     color: var(--bone);
 }
@@ -987,7 +840,7 @@
 .oni-sheet .grade-level,
 .oni-sheet .milestone-level {
     color: var(--gold);
-    font-size: 0.8em;
+    font-size: 12px;
     text-transform: uppercase;
     letter-spacing: 0.06em;
     white-space: nowrap;
@@ -1016,4 +869,55 @@
 }
 .oni-sheet .kek-use {
     margin-top: 6px;
+}
+/* Ficha do Oni (janela 798×928): cabeçalho compacto igual ao do Caçador. Escopo .oni-sheet. Retrato em miniatura
+   à esquerda, nome e nível no meio, barras à direita e navegação em uma linha; área de trabalho com a largura toda. */
+.oni-sheet .nas-bar {
+    grid-template-columns: 70px minmax(0, 1fr) 100px;
+    gap: 8px;
+}
+/* Barras do Oni: PDV em carmim-rosado e PDK em ametista. As cores de barra vêm da casca compartilhada (fixas em
+   night-assassins.css), então a troca é aqui, com seletor mais específico que o da casca (0,4,0). */
+.oni-sheet .nas-bars > .nas-bar:not(.nas-bar-pdk) {
+    --bar-from: #7a1c5c;
+    --bar-to: #ff6b9d;
+    --bar-ink: #ffb3cc;
+}
+.oni-sheet .nas-bars .nas-bar.nas-bar-pdk {
+    --bar-from: #4a2a7a;
+    --bar-to: #b48cff;
+    --bar-ink: #d6c2ff;
+}
+/* A criação do Oni (.oni-creation) segue a placa carmesim da janela de criação (night-assassins.css): a paleta roxa é
+   só da ficha. Restaura os brilhos e os valores RGB antigos neste escopo. */
+.oni-sheet.oni-creation {
+    --ame-rgb: 201, 168, 106;
+    --ame-light-rgb: 232, 221, 201;
+    --mag-rgb: 180, 13, 25;
+    --rose-rgb: 240, 58, 70;
+}
+.oni-sheet.oni-creation .window-content {
+    background:
+        radial-gradient(70% 55% at 22% 0%, rgba(180, 13, 25, 0.2), transparent 65%),
+        radial-gradient(52% 46% at 100% 100%, rgba(121, 201, 138, 0.07), transparent 72%),
+        repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.012) 0 1px, transparent 1px 7px),
+        var(--ink);
+}
+/* Oni travado (cadeado fechado): criar e remover Kekkijutsu aparecem desabilitados, não só recusam em silêncio. */
+.oni-sheet .kek-actions .add:disabled,
+.oni-sheet .kek-head .icon:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    filter: grayscale(0.6);
+}
+.oni-sheet.oni-creation .oni-creation-passive {
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px solid rgba(var(--ame-rgb), 0.16);
+}
+.oni-sheet.oni-creation .oni-creation-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 10px;
 }

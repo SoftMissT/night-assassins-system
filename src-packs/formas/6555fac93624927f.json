@@ -3,7 +3,7 @@
   "_key": "!items!6555fac93624927f",
   "name": "3ª Forma - Reação em Cadeia",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_metal.webp",
   "system": {
     "breathing": "metal",
     "catalogId": "metal_03",
@@ -23,6 +23,7 @@
     },
     "requiredBreathingLevel": 1,
     "levelsShared": false,
+    "niveisSaoQuantidade": false,
     "note": "",
     "levels": [
       {
@@ -36,6 +37,7 @@
           "pdr": 2,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -88,6 +90,7 @@
         "requires": [],
         "choice": [],
         "unresolved": [],
+        "maneuver": null,
         "source": "Respiração do Metal.md:L137; Respiração do Metal.md:L133; Respiração do Metal.md:L135; Respiração do Metal.md:L145",
         "note": "Nível 1 - Acrescenta +2 ao dano causado em acertos bem-sucedidos. 2 PDR."
       },
@@ -102,6 +105,7 @@
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -154,6 +158,7 @@
         "requires": [],
         "choice": [],
         "unresolved": [],
+        "maneuver": null,
         "source": "Respiração do Metal.md:L139; Respiração do Metal.md:L133; Respiração do Metal.md:L135; Respiração do Metal.md:L145",
         "note": "Nível 2 - Acrescenta +4 ao dano causado em acertos bem-sucedidos. 3 PDR."
       },
@@ -168,6 +173,7 @@
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -220,6 +226,7 @@
         "requires": [],
         "choice": [],
         "unresolved": [],
+        "maneuver": null,
         "source": "Respiração do Metal.md:L141; Respiração do Metal.md:L133; Respiração do Metal.md:L135; Respiração do Metal.md:L145",
         "note": "Nível 3 - Acrescenta +6 ao dano causado em acertos bem-sucedidos. 3 PDR."
       },
@@ -234,6 +241,7 @@
           "pdr": 4,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -286,6 +294,7 @@
         "requires": [],
         "choice": [],
         "unresolved": [],
+        "maneuver": null,
         "source": "Respiração do Metal.md:L143; Respiração do Metal.md:L133; Respiração do Metal.md:L135; Respiração do Metal.md:L145",
         "note": "Nível 4 - Acrescenta +8 ao dano causado em acertos bem-sucedidos. 4 PDR."
       }

@@ -3,7 +3,7 @@
   "_key": "!items!c9aec04e48b6ace9",
   "name": "3ª Forma - Mapa Ilegível",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_estrelas.webp",
   "system": {
     "breathing": "estrelas",
     "catalogId": "",
@@ -11,9 +11,9 @@
     "groupKey": "",
     "variantLabel": "",
     "order": 3,
-    "name": "Mapa Ilegível",
-    "nameJp": "",
-    "sheet": "Respiração das Estrelas.md:135",
+    "name": "3ª Forma - Mapa Ilegível",
+    "nameJp": "San no Kata - Yomenai Chizu",
+    "sheet": "Respiração das Estrelas.md:L135-L161",
     "maneuver": {
       "label": "Ataque",
       "mode": "one",
@@ -23,7 +23,8 @@
     },
     "requiredBreathingLevel": 1,
     "levelsShared": false,
-    "note": "San no Kata - Yomenai Chizu Tipo de Manobra: Ataque Requisito: Estar a pelo menos 4,5m do alvo. O praticante realiza três ataques de trajetórias diferentes, criando a impressão de que os golpes partem de posições impossíveis. Cada golpe exige uma rolagem independente de Acerto, todos contra o mesmo alvo. Se pelo menos um acertar, acrescenta FDV uma única vez ao dano total. Caso dois ou mais ataques acertem, o inimigo realiza FDV contra a CD das Estrelas. Falha: Desorientado por 1 turno. No Nível 4, acertar os três ataques concede 1 Constelação, respeitando o limite por rodada. Efeitos de contato continuam limitados a uma aplicação por ação.",
+    "niveisSaoQuantidade": false,
+    "note": "",
     "levels": [
       {
         "level": 1,
@@ -31,12 +32,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração das Estrelas.md",
+        "mechanic": "ataque-multiplo",
         "cost": {
           "pdr": 4,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -44,19 +45,88 @@
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
+          "roll": "acerto",
           "bonus": 0,
           "advantage": false,
-          "count": 1,
-          "perAttackRoll": false,
+          "count": 3,
+          "perAttackRoll": true,
           "vs": "nenhum",
           "critical": "nenhum",
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
-        "test": null,
-        "apply": [],
+        "damage": [
+          {
+            "dice": "1d8",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Cortante",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          },
+          {
+            "dice": "",
+            "flat": 0,
+            "attrs": [
+              "FDV"
+            ],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Cortante",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": {
+          "attr": "FDV",
+          "cd": {
+            "base": 10,
+            "attrs": [
+              "FDV"
+            ],
+            "levelHalf": true,
+            "fromRoll": "",
+            "perDamage": null
+          },
+          "onSuccess": "nada",
+          "onFail": "status",
+          "once": "nenhum",
+          "who": "alvo"
+        },
+        "apply": [
+          {
+            "status": "desorientado",
+            "dice": "",
+            "flat": 0,
+            "amountAttrs": [],
+            "perTurn": false,
+            "duration": {
+              "turns": 1,
+              "until": ""
+            },
+            "stacking": "nenhum",
+            "condition": "dois-acertos-no-alvo",
+            "once": false,
+            "test": null,
+            "recover": ""
+          }
+        ],
         "buff": [],
         "resource": [],
         "limits": {
@@ -68,11 +138,16 @@
         "area": null,
         "move": null,
         "range": null,
-        "requires": [],
-        "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 1 - Realiza 3 ataques de 1d8 Cortante cada. 4 PDR."
+        "requires": [
+          {
+            "kind": "distancia-minima",
+            "value": "4,5 m do alvo (L141)"
+          }
         ],
+        "choice": [],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração das Estrelas.md:L145; Respiração das Estrelas.md:L153; Respiração das Estrelas.md:L155; Respiração das Estrelas.md:L157; Respiração das Estrelas.md:L159; Respiração das Estrelas.md:L161",
         "note": "Nível 1 - Realiza 3 ataques de 1d8 Cortante cada. 4 PDR."
       },
       {
@@ -81,12 +156,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração das Estrelas.md",
+        "mechanic": "ataque-multiplo",
         "cost": {
           "pdr": 5,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -94,19 +169,88 @@
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
+          "roll": "acerto",
           "bonus": 0,
           "advantage": false,
-          "count": 1,
-          "perAttackRoll": false,
+          "count": 3,
+          "perAttackRoll": true,
           "vs": "nenhum",
           "critical": "nenhum",
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
-        "test": null,
-        "apply": [],
+        "damage": [
+          {
+            "dice": "2d6",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Cortante",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          },
+          {
+            "dice": "",
+            "flat": 0,
+            "attrs": [
+              "FDV"
+            ],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Cortante",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": {
+          "attr": "FDV",
+          "cd": {
+            "base": 10,
+            "attrs": [
+              "FDV"
+            ],
+            "levelHalf": true,
+            "fromRoll": "",
+            "perDamage": null
+          },
+          "onSuccess": "nada",
+          "onFail": "status",
+          "once": "nenhum",
+          "who": "alvo"
+        },
+        "apply": [
+          {
+            "status": "desorientado",
+            "dice": "",
+            "flat": 0,
+            "amountAttrs": [],
+            "perTurn": false,
+            "duration": {
+              "turns": 1,
+              "until": ""
+            },
+            "stacking": "nenhum",
+            "condition": "dois-acertos-no-alvo",
+            "once": false,
+            "test": null,
+            "recover": ""
+          }
+        ],
         "buff": [],
         "resource": [],
         "limits": {
@@ -118,11 +262,16 @@
         "area": null,
         "move": null,
         "range": null,
-        "requires": [],
-        "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 2 - O dano aumenta para 2d6 por ataque. 5 PDR."
+        "requires": [
+          {
+            "kind": "distancia-minima",
+            "value": "4,5 m do alvo (L141)"
+          }
         ],
+        "choice": [],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração das Estrelas.md:L147; Respiração das Estrelas.md:L153; Respiração das Estrelas.md:L155; Respiração das Estrelas.md:L157; Respiração das Estrelas.md:L159; Respiração das Estrelas.md:L161",
         "note": "Nível 2 - O dano aumenta para 2d6 por ataque. 5 PDR."
       },
       {
@@ -131,12 +280,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração das Estrelas.md",
+        "mechanic": "ataque-multiplo",
         "cost": {
           "pdr": 6,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -144,19 +293,88 @@
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
+          "roll": "acerto",
           "bonus": 0,
           "advantage": false,
-          "count": 1,
-          "perAttackRoll": false,
+          "count": 3,
+          "perAttackRoll": true,
           "vs": "nenhum",
           "critical": "nenhum",
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
-        "test": null,
-        "apply": [],
+        "damage": [
+          {
+            "dice": "2d8",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Cortante",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          },
+          {
+            "dice": "",
+            "flat": 0,
+            "attrs": [
+              "FDV"
+            ],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Cortante",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": {
+          "attr": "FDV",
+          "cd": {
+            "base": 10,
+            "attrs": [
+              "FDV"
+            ],
+            "levelHalf": true,
+            "fromRoll": "",
+            "perDamage": null
+          },
+          "onSuccess": "nada",
+          "onFail": "status",
+          "once": "nenhum",
+          "who": "alvo"
+        },
+        "apply": [
+          {
+            "status": "desorientado",
+            "dice": "",
+            "flat": 0,
+            "amountAttrs": [],
+            "perTurn": false,
+            "duration": {
+              "turns": 1,
+              "until": ""
+            },
+            "stacking": "nenhum",
+            "condition": "dois-acertos-no-alvo",
+            "once": false,
+            "test": null,
+            "recover": ""
+          }
+        ],
         "buff": [],
         "resource": [],
         "limits": {
@@ -168,11 +386,16 @@
         "area": null,
         "move": null,
         "range": null,
-        "requires": [],
-        "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 3 - O dano aumenta para 2d8 por ataque. 6 PDR."
+        "requires": [
+          {
+            "kind": "distancia-minima",
+            "value": "4,5 m do alvo (L141)"
+          }
         ],
+        "choice": [],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração das Estrelas.md:L149; Respiração das Estrelas.md:L153; Respiração das Estrelas.md:L155; Respiração das Estrelas.md:L157; Respiração das Estrelas.md:L159; Respiração das Estrelas.md:L161",
         "note": "Nível 3 - O dano aumenta para 2d8 por ataque. 6 PDR."
       },
       {
@@ -181,12 +404,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração das Estrelas.md",
+        "mechanic": "ataque-multiplo",
         "cost": {
           "pdr": 8,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -194,19 +417,88 @@
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
+          "roll": "acerto",
           "bonus": 0,
           "advantage": false,
-          "count": 1,
-          "perAttackRoll": false,
+          "count": 3,
+          "perAttackRoll": true,
           "vs": "nenhum",
           "critical": "nenhum",
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
-        "test": null,
-        "apply": [],
+        "damage": [
+          {
+            "dice": "3d10",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Cortante",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          },
+          {
+            "dice": "",
+            "flat": 0,
+            "attrs": [
+              "FDV"
+            ],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Cortante",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": {
+          "attr": "FDV",
+          "cd": {
+            "base": 10,
+            "attrs": [
+              "FDV"
+            ],
+            "levelHalf": true,
+            "fromRoll": "",
+            "perDamage": null
+          },
+          "onSuccess": "nada",
+          "onFail": "status",
+          "once": "nenhum",
+          "who": "alvo"
+        },
+        "apply": [
+          {
+            "status": "desorientado",
+            "dice": "",
+            "flat": 0,
+            "amountAttrs": [],
+            "perTurn": false,
+            "duration": {
+              "turns": 1,
+              "until": ""
+            },
+            "stacking": "nenhum",
+            "condition": "dois-acertos-no-alvo",
+            "once": false,
+            "test": null,
+            "recover": ""
+          }
+        ],
         "buff": [],
         "resource": [],
         "limits": {
@@ -218,18 +510,27 @@
         "area": null,
         "move": null,
         "range": null,
-        "requires": [],
-        "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 4 - O dano aumenta para 3d10 por ataque. 8 PDR."
+        "requires": [
+          {
+            "kind": "distancia-minima",
+            "value": "4,5 m do alvo (L141)"
+          }
         ],
+        "choice": [],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração das Estrelas.md:L151; Respiração das Estrelas.md:L153; Respiração das Estrelas.md:L155; Respiração das Estrelas.md:L157; Respiração das Estrelas.md:L159; Respiração das Estrelas.md:L161",
         "note": "Nível 4 - O dano aumenta para 3d10 por ataque. 8 PDR."
       }
     ],
     "variants": [],
     "effects": [],
     "uncertain": [],
-    "unresolved": [],
+    "unresolved": [
+      "L161: efeitos de contato limitados a uma aplicação por ação: regra sem campo.",
+      "L155: o FDV é somado uma vez ao total; o tipo do acréscimo segue o dos ataques (Cortante), por leitura da ficha. O executor soma cada entrada de dano uma vez por plano e não multiplica por ataques: se a UI repetir o plano por acerto, o FDV soma em cada acerto (ponto de integração).",
+      "L159: no N4, acertar os três ataques dá +1 Constelação com limite por rodada: ganho condicional sem campo, removido do nível (pendência)."
+    ],
     "source": "Respiração das Estrelas.md"
   },
   "folder": "ed06aa77dd53468d",

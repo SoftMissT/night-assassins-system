@@ -3,7 +3,7 @@
   "_key": "!items!837a63bf66d8167a",
   "name": "4º Estilo - Cortes Ressonantes Incessantes",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_som.webp",
   "system": {
     "breathing": "som",
     "catalogId": "som_04",
@@ -11,9 +11,9 @@
     "groupKey": "",
     "variantLabel": "",
     "order": 4,
-    "name": "Cortes Ressonantes Incessantes",
-    "nameJp": "",
-    "sheet": "Respiração do Som.md:199",
+    "name": "4º Estilo - Cortes Ressonantes Incessantes",
+    "nameJp": "Shi no Kata - Kyōzan Muken",
+    "sheet": "Respiração do Som.md:L199-L224",
     "maneuver": {
       "label": "Reação",
       "mode": "one",
@@ -23,7 +23,8 @@
     },
     "requiredBreathingLevel": 1,
     "levelsShared": false,
-    "note": "Shi no Kata - Kyōzan Muken Tipo de Manobra: Reação O praticante gira suas Nichirin para interceptar um ataque e detonar bombinhas explosivas contra o agressor. Se Bloquear com sucesso, realiza um contra-ataque explosivo contra o agressor a até 3m. A Concussão exige uma rolagem de Acerto. O Dano Sonoro exige resistência de VIT contra CD 10 + DEX + FDV, causando metade em caso de sucesso. Uma execução permite somente uma detonação. Não concede Reações adicionais.",
+    "niveisSaoQuantidade": false,
+    "note": "",
     "levels": [
       {
         "level": 1,
@@ -31,12 +32,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Som.md",
+        "mechanic": "reacao-bloqueio-contra-ataque",
         "cost": {
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -44,7 +45,7 @@
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
+          "roll": "acerto",
           "bonus": 0,
           "advantage": false,
           "count": 1,
@@ -54,10 +55,79 @@
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
-        "test": null,
+        "damage": [
+          {
+            "dice": "1d4",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Concussão",
+            "scope": "contra-ataque",
+            "when": "bloqueio-sucesso",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          },
+          {
+            "dice": "1d4",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Sonoro",
+            "scope": "contra-ataque",
+            "when": "bloqueio-sucesso",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": {
+          "attr": "VIT",
+          "cd": {
+            "base": 10,
+            "attrs": [
+              "DEX",
+              "FDV"
+            ],
+            "levelHalf": false,
+            "fromRoll": "",
+            "perDamage": null
+          },
+          "onSuccess": "metade",
+          "onFail": "nada",
+          "once": "nenhum",
+          "who": "alvo"
+        },
         "apply": [],
-        "buff": [],
+        "buff": [
+          {
+            "target": "self",
+            "stat": "bloqueio",
+            "value": 2,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "reacao",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
         "resource": [],
         "limits": {
           "perTurn": null,
@@ -70,9 +140,9 @@
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 1: +2 Bloqueio; 1d4 Concussão + 1d4 Sonoro. 3 PDR."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração do Som.md:L207; Respiração do Som.md:L203; Respiração do Som.md:L205; Respiração do Som.md:L216; Respiração do Som.md:L218; Respiração do Som.md:L224",
         "note": "Nível 1: +2 Bloqueio; 1d4 Concussão + 1d4 Sonoro. 3 PDR."
       },
       {
@@ -81,12 +151,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Som.md",
+        "mechanic": "reacao-bloqueio-contra-ataque",
         "cost": {
           "pdr": 4,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -94,7 +164,7 @@
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
+          "roll": "acerto",
           "bonus": 0,
           "advantage": false,
           "count": 1,
@@ -104,10 +174,79 @@
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
-        "test": null,
+        "damage": [
+          {
+            "dice": "1d6",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Concussão",
+            "scope": "contra-ataque",
+            "when": "bloqueio-sucesso",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          },
+          {
+            "dice": "1d4",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Sonoro",
+            "scope": "contra-ataque",
+            "when": "bloqueio-sucesso",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": {
+          "attr": "VIT",
+          "cd": {
+            "base": 10,
+            "attrs": [
+              "DEX",
+              "FDV"
+            ],
+            "levelHalf": false,
+            "fromRoll": "",
+            "perDamage": null
+          },
+          "onSuccess": "metade",
+          "onFail": "nada",
+          "once": "nenhum",
+          "who": "alvo"
+        },
         "apply": [],
-        "buff": [],
+        "buff": [
+          {
+            "target": "self",
+            "stat": "bloqueio",
+            "value": 3,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "reacao",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
         "resource": [],
         "limits": {
           "perTurn": null,
@@ -120,9 +259,9 @@
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 2: +3 Bloqueio; 1d6 Concussão + 1d4 Sonoro. 4 PDR."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração do Som.md:L209; Respiração do Som.md:L203; Respiração do Som.md:L205; Respiração do Som.md:L216; Respiração do Som.md:L218; Respiração do Som.md:L224",
         "note": "Nível 2: +3 Bloqueio; 1d6 Concussão + 1d4 Sonoro. 4 PDR."
       },
       {
@@ -131,12 +270,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Som.md",
+        "mechanic": "reacao-bloqueio-contra-ataque",
         "cost": {
           "pdr": 5,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -144,7 +283,7 @@
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
+          "roll": "acerto",
           "bonus": 0,
           "advantage": false,
           "count": 1,
@@ -154,10 +293,79 @@
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
-        "test": null,
+        "damage": [
+          {
+            "dice": "1d8",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Concussão",
+            "scope": "contra-ataque",
+            "when": "bloqueio-sucesso",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          },
+          {
+            "dice": "1d6",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Sonoro",
+            "scope": "contra-ataque",
+            "when": "bloqueio-sucesso",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": {
+          "attr": "VIT",
+          "cd": {
+            "base": 10,
+            "attrs": [
+              "DEX",
+              "FDV"
+            ],
+            "levelHalf": false,
+            "fromRoll": "",
+            "perDamage": null
+          },
+          "onSuccess": "metade",
+          "onFail": "nada",
+          "once": "nenhum",
+          "who": "alvo"
+        },
         "apply": [],
-        "buff": [],
+        "buff": [
+          {
+            "target": "self",
+            "stat": "bloqueio",
+            "value": 4,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "reacao",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
         "resource": [],
         "limits": {
           "perTurn": null,
@@ -170,10 +378,10 @@
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 3: +4 Bloqueio; 1d8 Concussão + 1d6 Sonoro. 5 PDR. Nível 3: Pode utilizar o Bloqueio para proteger um aliado a até 1,5m."
-        ],
-        "note": "Nível 3: +4 Bloqueio; 1d8 Concussão + 1d6 Sonoro. 5 PDR. Nível 3: Pode utilizar o Bloqueio para proteger um aliado a até 1,5m."
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração do Som.md:L211; Respiração do Som.md:L203; Respiração do Som.md:L205; Respiração do Som.md:L216; Respiração do Som.md:L218; Respiração do Som.md:L220; Respiração do Som.md:L224",
+        "note": "Nível 3: +4 Bloqueio; 1d8 Concussão + 1d6 Sonoro. 5 PDR."
       },
       {
         "level": 4,
@@ -181,12 +389,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Som.md",
+        "mechanic": "reacao-bloqueio-contra-ataque",
         "cost": {
           "pdr": 6,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -194,7 +402,7 @@
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
+          "roll": "acerto",
           "bonus": 0,
           "advantage": false,
           "count": 1,
@@ -204,10 +412,96 @@
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
-        "test": null,
-        "apply": [],
-        "buff": [],
+        "damage": [
+          {
+            "dice": "2d6",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Concussão",
+            "scope": "contra-ataque",
+            "when": "bloqueio-sucesso",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          },
+          {
+            "dice": "1d6",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Sonoro",
+            "scope": "contra-ataque",
+            "when": "bloqueio-sucesso",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": {
+          "attr": "VIT",
+          "cd": {
+            "base": 10,
+            "attrs": [
+              "DEX",
+              "FDV"
+            ],
+            "levelHalf": false,
+            "fromRoll": "",
+            "perDamage": null
+          },
+          "onSuccess": "metade",
+          "onFail": "nada",
+          "once": "nenhum",
+          "who": "alvo"
+        },
+        "apply": [
+          {
+            "status": "desorientado",
+            "dice": "",
+            "flat": 0,
+            "amountAttrs": [],
+            "perTurn": false,
+            "duration": {
+              "turns": 1,
+              "until": ""
+            },
+            "stacking": "nenhum",
+            "condition": "falha-vit",
+            "once": false,
+            "test": null,
+            "recover": ""
+          }
+        ],
+        "buff": [
+          {
+            "target": "self",
+            "stat": "bloqueio",
+            "value": 5,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "reacao",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
         "resource": [],
         "limits": {
           "perTurn": null,
@@ -220,18 +514,21 @@
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 4: +5 Bloqueio; 2d6 Concussão + 1d6 Sonoro. 6 PDR. Nível 4: Se o inimigo falhar na resistência sonora, recebe Desorientado por 1 turno."
-        ],
-        "note": "Nível 4: +5 Bloqueio; 2d6 Concussão + 1d6 Sonoro. 6 PDR. Nível 4: Se o inimigo falhar na resistência sonora, recebe Desorientado por 1 turno."
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração do Som.md:L213; Respiração do Som.md:L203; Respiração do Som.md:L205; Respiração do Som.md:L216; Respiração do Som.md:L218; Respiração do Som.md:L222; Respiração do Som.md:L224",
+        "note": "Nível 4: +5 Bloqueio; 2d6 Concussão + 1d6 Sonoro. 6 PDR."
       }
     ],
     "variants": [],
     "effects": [],
-    "uncertain": [
-      "dois conjuntos de níveis na mesma Forma (modos): textos juntos em cada nível; PDR do primeiro conjunto"
+    "uncertain": [],
+    "unresolved": [
+      "L216: se Bloquear com sucesso, realiza um contra-ataque explosivo contra o agressor a até 3 m.",
+      "L218: a Concussão exige uma rolagem de Acerto; o Dano Sonoro exige VIT contra CD 10 + DEX + FDV, metade em sucesso.",
+      "L220: no Nível 3, pode usar o Bloqueio para proteger um aliado a até 1,5 m (sem campo).",
+      "L224: uma execução permite somente uma detonação; não concede Reações adicionais."
     ],
-    "unresolved": [],
     "source": "Respiração do Som.md"
   },
   "folder": "30e9357d6e8fa3ab",

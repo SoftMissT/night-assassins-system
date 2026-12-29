@@ -9,12 +9,12 @@ const catalog = JSON.parse(readFileSync(new URL('module/catalogs/weapons.json', 
 /** IDs do pack armas-cacador antes deste trabalho (desempacotados do pack existente). */
 const snapshot = JSON.parse(readFileSync(new URL('tests/fixtures/weapon-pack-ids.json', root), 'utf8'));
 
-test('compêndio de armas: uma entrada por arma do catálogo, sem perder nenhuma', () => {
+test('compêndio de armas: cada arma do catálogo e sua versão de treino, sem perder nenhuma', () => {
     const documents = buildWeaponDocuments();
     assert.equal(catalog.weapons.length, WEAPONS.length);
-    assert.equal(documents.size, WEAPONS.length);
+    assert.equal(documents.size, WEAPONS.length * 2);
     const names = new Set([...documents.values()].map((d) => d.system.catalogId));
-    assert.deepEqual([...names].sort(), WEAPONS.map((w) => w.id).sort());
+    assert.deepEqual([...names].sort(), WEAPONS.flatMap((w) => [w.id, `${w.id}-treino`]).sort());
 });
 
 test('IDs do compêndio de armas continuam os mesmos do pack já publicado', () => {
@@ -35,4 +35,15 @@ test('build de armas é determinístico e o ID vem só do catálogo', () => {
     const b = [...buildWeaponDocuments().keys()];
     assert.deepEqual(a, b);
     assert.equal(weaponDocumentId('arco_longo'), '5cbadb44e7ff3922');
+});
+
+test('texto das armas sem marcação markdown sobrando ("**", "*(")', () => {
+    const strings = [];
+    const walk = (v) => {
+        if (typeof v === 'string') strings.push(v);
+        else if (v && typeof v === 'object') Object.values(v).forEach(walk);
+    };
+    for (const doc of buildWeaponDocuments().values()) walk(doc);
+    const sobras = strings.filter((s) => s.includes('*') || /\[\[|^#{1,6} /.test(s));
+    assert.deepEqual(sobras, []);
 });

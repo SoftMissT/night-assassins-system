@@ -3,7 +3,7 @@
   "_key": "!items!a2dbcd9ad2f80a08",
   "name": "1º Estilo - Rugido",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_som.webp",
   "system": {
     "breathing": "som",
     "catalogId": "som_01",
@@ -11,9 +11,9 @@
     "groupKey": "",
     "variantLabel": "",
     "order": 1,
-    "name": "Rugido",
-    "nameJp": "",
-    "sheet": "Respiração do Som.md:123",
+    "name": "1º Estilo - Rugido",
+    "nameJp": "Ichi no Kata - Todoroki",
+    "sheet": "Respiração do Som.md:L123-L144",
     "maneuver": {
       "label": "Única",
       "mode": "one",
@@ -23,7 +23,8 @@
     },
     "requiredBreathingLevel": 1,
     "levelsShared": false,
-    "note": "Ichi no Kata - Todoroki Tipo de Manobra: Única O praticante desfere um golpe acompanhado por uma explosão ensurdecedora. O bônus se aplica ao próximo Ataque Padrão realizado no mesmo turno. Se o ataque acertar, o alvo realiza VIT contra CD 10 + DEX ou FOR do praticante. Uma falha aplica Desequilibrado nos Níveis 1 e 2, ou Desorientado nos Níveis 3 e 4. O efeito não causa Atordoamento.",
+    "niveisSaoQuantidade": false,
+    "note": "",
     "levels": [
       {
         "level": 1,
@@ -31,12 +32,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Som.md",
+        "mechanic": "dano-proximo-ataque",
         "cost": {
           "pdr": 2,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -54,9 +55,76 @@
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
-        "test": null,
-        "apply": [],
+        "damage": [
+          {
+            "dice": "1d4",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Concussão",
+            "scope": "proximo-ataque",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          },
+          {
+            "dice": "",
+            "flat": 2,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Trovejante",
+            "scope": "proximo-ataque",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": {
+          "attr": "VIT",
+          "cd": {
+            "base": 10,
+            "attrs": [
+              "DEX"
+            ],
+            "levelHalf": false,
+            "fromRoll": "",
+            "perDamage": null
+          },
+          "onSuccess": "evita",
+          "onFail": "status",
+          "once": "nenhum",
+          "who": "alvo"
+        },
+        "apply": [
+          {
+            "status": "desequilibrado",
+            "dice": "",
+            "flat": 0,
+            "amountAttrs": [],
+            "perTurn": false,
+            "duration": {
+              "turns": null,
+              "until": ""
+            },
+            "stacking": "nenhum",
+            "condition": "falha-vit",
+            "once": false,
+            "test": null,
+            "recover": ""
+          }
+        ],
         "buff": [],
         "resource": [],
         "limits": {
@@ -71,8 +139,11 @@
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 1: +1d4 Concussão e +2 Trovejante. 2 PDR."
+          "L131: o bônus se aplica ao próximo Ataque Padrão realizado no mesmo turno: duração de escopo sem campo.",
+          "L142: falha aplica Desequilibrado nos Níveis 1 e 2; a duração do status não está na ficha (L395 não dá turnos)."
         ],
+        "maneuver": null,
+        "source": "Respiração do Som.md:L131; Respiração do Som.md:L127; Respiração do Som.md:L129; Respiração do Som.md:L140; Respiração do Som.md:L142; Respiração do Som.md:L144",
         "note": "Nível 1: +1d4 Concussão e +2 Trovejante. 2 PDR."
       },
       {
@@ -81,12 +152,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Som.md",
+        "mechanic": "dano-proximo-ataque",
         "cost": {
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -104,9 +175,76 @@
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
-        "test": null,
-        "apply": [],
+        "damage": [
+          {
+            "dice": "1d6",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Concussão",
+            "scope": "proximo-ataque",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          },
+          {
+            "dice": "",
+            "flat": 3,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Trovejante",
+            "scope": "proximo-ataque",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": {
+          "attr": "VIT",
+          "cd": {
+            "base": 10,
+            "attrs": [
+              "DEX"
+            ],
+            "levelHalf": false,
+            "fromRoll": "",
+            "perDamage": null
+          },
+          "onSuccess": "evita",
+          "onFail": "status",
+          "once": "nenhum",
+          "who": "alvo"
+        },
+        "apply": [
+          {
+            "status": "desequilibrado",
+            "dice": "",
+            "flat": 0,
+            "amountAttrs": [],
+            "perTurn": false,
+            "duration": {
+              "turns": null,
+              "until": ""
+            },
+            "stacking": "nenhum",
+            "condition": "falha-vit",
+            "once": false,
+            "test": null,
+            "recover": ""
+          }
+        ],
         "buff": [],
         "resource": [],
         "limits": {
@@ -121,8 +259,11 @@
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 2: +1d6 Concussão e +3 Trovejante. 3 PDR."
+          "L133: o bônus se aplica ao próximo Ataque Padrão do mesmo turno: duração sem campo.",
+          "L140: alternativa FOR na CD sem campo."
         ],
+        "maneuver": null,
+        "source": "Respiração do Som.md:L133; Respiração do Som.md:L127; Respiração do Som.md:L129; Respiração do Som.md:L140; Respiração do Som.md:L142; Respiração do Som.md:L144",
         "note": "Nível 2: +1d6 Concussão e +3 Trovejante. 3 PDR."
       },
       {
@@ -131,12 +272,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Som.md",
+        "mechanic": "dano-proximo-ataque",
         "cost": {
           "pdr": 4,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -154,9 +295,76 @@
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
-        "test": null,
-        "apply": [],
+        "damage": [
+          {
+            "dice": "2d4",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Concussão",
+            "scope": "proximo-ataque",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          },
+          {
+            "dice": "",
+            "flat": 4,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Trovejante",
+            "scope": "proximo-ataque",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": {
+          "attr": "VIT",
+          "cd": {
+            "base": 10,
+            "attrs": [
+              "DEX"
+            ],
+            "levelHalf": false,
+            "fromRoll": "",
+            "perDamage": null
+          },
+          "onSuccess": "evita",
+          "onFail": "status",
+          "once": "nenhum",
+          "who": "alvo"
+        },
+        "apply": [
+          {
+            "status": "desorientado",
+            "dice": "",
+            "flat": 0,
+            "amountAttrs": [],
+            "perTurn": false,
+            "duration": {
+              "turns": 1,
+              "until": ""
+            },
+            "stacking": "nenhum",
+            "condition": "falha-vit",
+            "once": false,
+            "test": null,
+            "recover": ""
+          }
+        ],
         "buff": [],
         "resource": [],
         "limits": {
@@ -171,8 +379,11 @@
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 3: +2d4 Concussão e +4 Trovejante. 4 PDR."
+          "L135: o bônus se aplica ao próximo Ataque Padrão do mesmo turno: duração sem campo.",
+          "L142: falha aplica Desorientado nos Níveis 3 e 4 (1 turno, conforme L393)."
         ],
+        "maneuver": null,
+        "source": "Respiração do Som.md:L135; Respiração do Som.md:L127; Respiração do Som.md:L129; Respiração do Som.md:L140; Respiração do Som.md:L142; Respiração do Som.md:L144",
         "note": "Nível 3: +2d4 Concussão e +4 Trovejante. 4 PDR."
       },
       {
@@ -181,12 +392,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Som.md",
+        "mechanic": "dano-proximo-ataque",
         "cost": {
           "pdr": 5,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -204,9 +415,76 @@
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
-        "test": null,
-        "apply": [],
+        "damage": [
+          {
+            "dice": "2d6",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Concussão",
+            "scope": "proximo-ataque",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          },
+          {
+            "dice": "",
+            "flat": 5,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Trovejante",
+            "scope": "proximo-ataque",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": {
+          "attr": "VIT",
+          "cd": {
+            "base": 10,
+            "attrs": [
+              "DEX"
+            ],
+            "levelHalf": false,
+            "fromRoll": "",
+            "perDamage": null
+          },
+          "onSuccess": "evita",
+          "onFail": "status",
+          "once": "nenhum",
+          "who": "alvo"
+        },
+        "apply": [
+          {
+            "status": "desorientado",
+            "dice": "",
+            "flat": 0,
+            "amountAttrs": [],
+            "perTurn": false,
+            "duration": {
+              "turns": 1,
+              "until": ""
+            },
+            "stacking": "nenhum",
+            "condition": "falha-vit",
+            "once": false,
+            "test": null,
+            "recover": ""
+          }
+        ],
         "buff": [],
         "resource": [],
         "limits": {
@@ -221,15 +499,21 @@
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 4: +2d6 Concussão e +5 Trovejante. 5 PDR."
+          "L137: o bônus se aplica ao próximo Ataque Padrão do mesmo turno: duração sem campo.",
+          "L140: alternativa FOR na CD sem campo."
         ],
+        "maneuver": null,
+        "source": "Respiração do Som.md:L137; Respiração do Som.md:L127; Respiração do Som.md:L129; Respiração do Som.md:L140; Respiração do Som.md:L142; Respiração do Som.md:L144",
         "note": "Nível 4: +2d6 Concussão e +5 Trovejante. 5 PDR."
       }
     ],
     "variants": [],
     "effects": [],
     "uncertain": [],
-    "unresolved": [],
+    "unresolved": [
+      "L140: o alvo realiza VIT contra CD 10 + DEX ou FOR do praticante: a CD tipada usa DEX; a alternativa FOR fica sem campo.",
+      "L144: o efeito não causa Atordoamento."
+    ],
     "source": "Respiração do Som.md"
   },
   "folder": "30e9357d6e8fa3ab",

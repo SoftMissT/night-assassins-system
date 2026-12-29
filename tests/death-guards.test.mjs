@@ -10,12 +10,10 @@ import {
     reset,
     setTargets,
 } from './helpers/foundry-stubs.mjs';
-
 const actions = await import('../module/apps/combat-actions.mjs');
 const { SlayerSheet } = await import('../module/sheets/slayer-sheet.mjs');
 const { DEFAULT_OPTIONS } = SlayerSheet;
 actions.registerCombatAutomation();
-
 const katana = () => ({
     id: 'w1',
     type: 'weapon',
@@ -25,7 +23,11 @@ const katana = () => ({
         key: '',
         heat: 0,
         breakRating: 20,
-        profile: { name: 'Principal', hitAttrs: ['for'], damageTypes: ['cortante'] },
+        profile: {
+            name: 'Principal',
+            hitAttrs: ['for'],
+            damageTypes: ['cortante'],
+        },
         hitAttrs: ['for'],
         damage: '1d8',
         damageTypes: ['cortante'],
@@ -33,12 +35,18 @@ const katana = () => ({
 });
 const sheetCall = (action, actor, dataset = {}) =>
     DEFAULT_OPTIONS.actions[action].call(
-        { document: actor, isEditable: true },
-        { preventDefault() {} },
-        { dataset }
+        {
+            document: actor,
+            isEditable: true,
+        },
+        {
+            preventDefault() {},
+        },
+        {
+            dataset,
+        }
     );
 const pdr = (actor) => actor.system.resources.pdr.value;
-
 /**
  * Every handler that spends an Action, PDR or Fôlego: `run` drives it, `spent` proves the positive control really spent.
  * The same fixture runs awake (must spend), À Beira da Morte (must not) and Morto (must not).
@@ -94,7 +102,9 @@ const HANDLERS = {
         spent: (a) => a.system.abilities.unidadeUsed && pdr(a) < 20,
     },
     'Corte Antecipado': {
-        system: { proficientWeapon: 'Katana' },
+        system: {
+            proficientWeapon: 'Katana',
+        },
         items: () => [katana()],
         run: (a) => {
             answerDialogs(null);
@@ -107,9 +117,17 @@ const HANDLERS = {
         spent: (a) => pdr(a) === 18 && a.system.actions.reacao,
     },
     Congelar: {
-        system: { passives: { freeze: 5 } },
+        system: {
+            passives: {
+                freeze: 5,
+            },
+        },
         run: (a) => {
-            setTargets(makeActor({ name: 'Oni' }));
+            setTargets(
+                makeActor({
+                    name: 'Oni',
+                })
+            );
             answerDialogs(true, true);
             return actions.useFreeze(a);
         },
@@ -120,7 +138,13 @@ const HANDLERS = {
             actions.rollDamageEntries(a, {
                 name: 'Katana',
                 entries: [
-                    { label: 'Katana', formula: '1d8', fixed: 0, attrs: [], types: ['cortante'] },
+                    {
+                        label: 'Katana',
+                        formula: '1d8',
+                        fixed: 0,
+                        attrs: [],
+                        types: ['cortante'],
+                    },
                 ],
                 pdr: 3,
                 reminders: [],
@@ -128,30 +152,57 @@ const HANDLERS = {
         spent: (a) => pdr(a) === 17,
     },
     'Veneno · Estocada': {
-        run: (a) => clickCard('[data-nas-veneno]', { nasVeneno: 'lunge', actor: a.uuid }),
+        run: (a) =>
+            clickCard('[data-nas-veneno]', {
+                nasVeneno: 'lunge',
+                actor: a.uuid,
+            }),
         spent: () => log.rolls.length === 1 && log.cards.length === 1,
     },
     'Veneno · Espinhos': {
-        run: (a) => clickCard('[data-nas-veneno]', { nasVeneno: 'spikes', actor: a.uuid }),
+        run: (a) =>
+            clickCard('[data-nas-veneno]', {
+                nasVeneno: 'spikes',
+                actor: a.uuid,
+            }),
         spent: () => log.rolls.length === 1,
     },
     'Veneno · subida da Bomba de Gás': {
         run: (a) => {
-            nextRolls({ total: 15 });
-            return clickCard('[data-nas-veneno]', { nasVeneno: 'gas-climb', actor: a.uuid });
+            nextRolls({
+                total: 15,
+            });
+            return clickCard('[data-nas-veneno]', {
+                nasVeneno: 'gas-climb',
+                actor: a.uuid,
+            });
         },
         spent: (a) => a.system.actions.especial === true,
     },
     'Veneno · Bomba de Gás': {
-        run: (a) => clickCard('[data-nas-veneno]', { nasVeneno: 'gas', actor: a.uuid, level: '1' }),
+        run: (a) =>
+            clickCard('[data-nas-veneno]', {
+                nasVeneno: 'gas',
+                actor: a.uuid,
+                level: '1',
+            }),
         spent: () => log.rolls.length === 1,
     },
     'Ação de Movimento (ficha)': {
-        run: (a) => sheetCall('toggleAction', a, { key: 'movimento' }),
+        run: (a) =>
+            sheetCall('toggleAction', a, {
+                key: 'movimento',
+            }),
         spent: (a) => a.system.actions.movimento === true,
     },
     'Ação Épica (ficha)': {
-        system: { resources: { pdr: { value: 3 } } },
+        system: {
+            resources: {
+                pdr: {
+                    value: 3,
+                },
+            },
+        },
         run: (a) => {
             answerDialogs(true);
             return sheetCall('toggleEpic', a);
@@ -164,7 +215,11 @@ const HANDLERS = {
                 id: 'g1',
                 type: 'gear',
                 name: 'Bandagens',
-                system: { quantity: 2, heal: '1d4', category: 'consumivel' },
+                system: {
+                    quantity: 2,
+                    heal: '1d4',
+                    category: 'consumivel',
+                },
                 updates: [],
                 async update(d) {
                     this.updates.push(d);
@@ -175,7 +230,6 @@ const HANDLERS = {
         spent: (a) => a.items.get('g1').updates.length > 0,
     },
 };
-
 for (const [name, spec] of Object.entries(HANDLERS)) {
     const fixture = (statuses) =>
         makeActor({
@@ -183,7 +237,6 @@ for (const [name, spec] of Object.entries(HANDLERS)) {
             items: spec.items?.() ?? [],
             statuses,
         });
-
     test(`§1 ${name}: acordado gasta (controle positivo)`, async () => {
         reset();
         const actor = fixture([]);
@@ -193,7 +246,6 @@ for (const [name, spec] of Object.entries(HANDLERS)) {
             `não gastou: ${JSON.stringify({ updates: actor.updates, log })}`
         );
     });
-
     for (const status of ['beira_da_morte', 'morto']) {
         test(`§1 ${name}: bloqueado com ${status}`, async () => {
             reset();
@@ -210,14 +262,22 @@ for (const [name, spec] of Object.entries(HANDLERS)) {
         });
     }
 }
-
 // ---------------------------------------------------------------- Morto (4ª queda deixa beira_da_morte E morto)
-
 const DEAD = ['beira_da_morte', 'morto'];
 const deadActor = (extra = {}) =>
     makeActor({
         statuses: DEAD,
-        system: { resources: { pdv: { value: 0 } }, death: { marks: 3, falls: 4 } },
+        system: {
+            resources: {
+                pdv: {
+                    value: 0,
+                },
+            },
+            death: {
+                marks: 3,
+                falls: 4,
+            },
+        },
         ...extra,
     });
 const assertStillDead = (actor) => {
@@ -225,30 +285,41 @@ const assertStillDead = (actor) => {
     assert.ok(actor.statuses.has('morto'));
     assert.deepEqual(actor.updates, []);
 };
-
 test('Morto: cura do cartão não revive (controle: À Beira da Morte acorda)', async () => {
     reset();
     const dead = deadActor();
     await actions.applyToActor(dead, 12, true);
     assertStillDead(dead);
     assert.match(log.warns[0], /Morto/);
-
     const downed = makeActor({
         statuses: ['beira_da_morte'],
-        system: { resources: { pdv: { value: 0 } }, death: { marks: 2, falls: 1 } },
+        system: {
+            resources: {
+                pdv: {
+                    value: 0,
+                },
+            },
+            death: {
+                marks: 2,
+                falls: 1,
+            },
+        },
     });
     await actions.applyToActor(downed, 12, true);
     assert.equal(downed.system.resources.pdv.value, 12);
     assert.equal(downed.system.death.marks, 0);
     assert.ok(!downed.statuses.has('beira_da_morte'));
 });
-
 test('Morto: item de cura não é gasto num alvo morto (controle: alvo vivo gasta)', async () => {
     const kit = () => ({
         id: 'g1',
         type: 'gear',
         name: 'Bandagens',
-        system: { quantity: 2, heal: '1d4', category: 'consumivel' },
+        system: {
+            quantity: 2,
+            heal: '1d4',
+            category: 'consumivel',
+        },
         updates: [],
         async update(d) {
             this.updates.push(d);
@@ -257,46 +328,78 @@ test('Morto: item de cura não é gasto num alvo morto (controle: alvo vivo gast
     reset();
     const item = kit();
     setTargets(deadActor());
-    await actions.useGear(makeActor({ items: [item] }), item);
+    await actions.useGear(
+        makeActor({
+            items: [item],
+        }),
+        item
+    );
     assert.deepEqual(item.updates, []);
     assert.deepEqual(log.rolls, []);
-
     const used = kit();
     setTargets(makeActor());
-    await actions.useGear(makeActor({ items: [used] }), used);
-    assert.deepEqual(used.updates, [{ 'system.quantity': 1 }]);
+    await actions.useGear(
+        makeActor({
+            items: [used],
+        }),
+        used
+    );
+    assert.deepEqual(used.updates, [
+        {
+            'system.quantity': 1,
+        },
+    ]);
 });
-
 test('Morto: Determinação Final é recusada antes e durante o diálogo (controle: caído acorda com 1 PDV)', async () => {
     reset();
     const dead = deadActor();
     assert.equal(await actions.finalStand(dead), false);
     assertStillDead(dead);
     assert.equal(log.dialogs, 0);
-
     const falling = makeActor({
         statuses: ['beira_da_morte'],
-        system: { resources: { pdv: { value: 0 } } },
+        system: {
+            resources: {
+                pdv: {
+                    value: 0,
+                },
+            },
+        },
     });
     answerDialogs(() => {
         falling.statuses.add('morto');
-        return { cd: 15, bond: false, motive: '' };
+        return {
+            cd: 15,
+            bond: false,
+            motive: '',
+        };
     });
     assert.equal(await actions.finalStand(falling), false);
     assertStillDead(falling);
-
     const saved = makeActor({
         statuses: ['beira_da_morte'],
-        system: { resources: { pdv: { value: 0 } } },
+        system: {
+            resources: {
+                pdv: {
+                    value: 0,
+                },
+            },
+        },
     });
-    answerDialogs({ cd: 15, bond: false, motive: '' });
-    nextRolls({ total: 19, natural: 15 });
+    answerDialogs({
+        cd: 15,
+        bond: false,
+        motive: '',
+    });
+    nextRolls({
+        total: 19,
+        natural: 15,
+    });
     await actions.finalStand(saved);
     assert.equal(saved.system.resources.pdv.value, 1);
     assert.equal(saved.system.death.exhaustion, 2);
     assert.ok(!saved.statuses.has('beira_da_morte'));
 });
-
 test('Morto: o botão da Determinação Final continua ativo quando a rolagem é recusada', async () => {
     reset();
     const btn = await clickCard('[data-nas-final-stand]', {
@@ -305,51 +408,78 @@ test('Morto: o botão da Determinação Final continua ativo quando a rolagem é
     });
     assert.equal(btn.disabled, false);
 });
-
 test('Morto: virar o turno não rola Teste de Morte (controle: caído rola)', async () => {
     const turn = (actor) =>
         fireHook(
             'combatTurnChange',
-            { combatant: { actor } },
-            { round: 1, turn: 0 },
-            { round: 1, turn: 1 }
+            {
+                combatant: {
+                    actor,
+                },
+            },
+            {
+                round: 1,
+                turn: 0,
+            },
+            {
+                round: 1,
+                turn: 1,
+            }
         );
     reset();
     const dead = deadActor();
     await turn(dead);
     assert.deepEqual(log.rolls, []);
     assert.equal(dead.system.death.marks, 3);
-
     reset();
     const downed = makeActor({
         statuses: ['beira_da_morte'],
-        system: { resources: { pdv: { value: 0 } } },
+        system: {
+            resources: {
+                pdv: {
+                    value: 0,
+                },
+            },
+        },
     });
-    nextRolls({ total: 15 });
+    nextRolls({
+        total: 15,
+    });
     await turn(downed);
     assert.equal(log.rolls.length, 1);
     assert.equal(downed.system.death.marks, 1);
-
     reset();
     const stable = makeActor({
         statuses: ['beira_da_morte', 'estabilizado'],
-        system: { resources: { pdv: { value: 0 } } },
+        system: {
+            resources: {
+                pdv: {
+                    value: 0,
+                },
+            },
+        },
     });
     await turn(stable);
     assert.deepEqual(log.rolls, []);
 });
-
 test('Morto: Estabilizar não age sobre um morto, nem gasta a Ação Única (controle: caído estabiliza)', async () => {
     reset();
-    const healer = makeActor({ name: 'Aliado' });
+    const healer = makeActor({
+        name: 'Aliado',
+    });
     setTargets(deadActor());
     await actions.stabilize(healer);
     assert.equal(healer.system.actions.unica, false);
     assert.equal(log.dialogs, 0);
-
     const dying = makeActor({
         statuses: ['beira_da_morte'],
-        system: { resources: { pdv: { value: 0 } } },
+        system: {
+            resources: {
+                pdv: {
+                    value: 0,
+                },
+            },
+        },
     });
     setTargets(dying);
     answerDialogs(() => {
@@ -359,19 +489,26 @@ test('Morto: Estabilizar não age sobre um morto, nem gasta a Ação Única (con
     await actions.stabilize(healer);
     assert.equal(healer.system.actions.unica, false, 'morreu com o diálogo aberto');
     assert.ok(!dying.statuses.has('estabilizado'));
-
     const downed = makeActor({
         statuses: ['beira_da_morte'],
-        system: { resources: { pdv: { value: 0 } } },
+        system: {
+            resources: {
+                pdv: {
+                    value: 0,
+                },
+            },
+        },
     });
     setTargets(downed);
     answerDialogs('int');
-    nextRolls({ total: 15, natural: 14 });
+    nextRolls({
+        total: 15,
+        natural: 14,
+    });
     await actions.stabilize(healer);
     assert.equal(healer.system.actions.unica, true);
     assert.ok(downed.statuses.has('estabilizado'));
 });
-
 test('Morto: descanso é recusado antes e durante o diálogo', async () => {
     for (const type of ['campo', 'completo', 'profunda']) {
         reset();
@@ -383,23 +520,39 @@ test('Morto: descanso é recusado antes e durante o diálogo', async () => {
     reset();
     const dying = makeActor({
         statuses: ['beira_da_morte'],
-        system: { resources: { pdv: { value: 0 } } },
+        system: {
+            resources: {
+                pdv: {
+                    value: 0,
+                },
+            },
+        },
     });
     answerDialogs(() => {
         dying.statuses.add('morto');
-        return { type: 'completo' };
+        return {
+            type: 'completo',
+        };
     });
     await actions.takeRest(dying, 'completo');
     assertStillDead(dying);
 });
-
 // ---------------------------------------------------------------- Estabilizado sai ao acordar
-
 test('Acordar tira Estabilizado: por cura e por descanso; a próxima queda volta a rolar Teste de Morte', async () => {
     const stable = () =>
         makeActor({
             statuses: ['beira_da_morte', 'estabilizado'],
-            system: { resources: { pdv: { value: 0 } }, death: { marks: 2, falls: 1 } },
+            system: {
+                resources: {
+                    pdv: {
+                        value: 0,
+                    },
+                },
+                death: {
+                    marks: 2,
+                    falls: 1,
+                },
+            },
         });
     reset();
     const healed = stable();
@@ -411,10 +564,11 @@ test('Acordar tira Estabilizado: por cura e por descanso; a próxima queda volta
     await actions.applyToActor(healed, 99, false, ['cortante']);
     assert.ok(healed.statuses.has('beira_da_morte'));
     assert.ok(!healed.statuses.has('estabilizado'));
-
     reset();
     const rested = stable();
-    answerDialogs({ type: 'completo' });
+    answerDialogs({
+        type: 'completo',
+    });
     await actions.takeRest(rested, 'completo');
     assert.ok(rested.system.resources.pdv.value > 0);
     assert.equal(rested.system.death.marks, 0);

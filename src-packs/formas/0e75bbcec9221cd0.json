@@ -3,7 +3,7 @@
   "_key": "!items!0e75bbcec9221cd0",
   "name": "10ª Presa - Presas Circulares",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_besta.webp",
   "system": {
     "breathing": "besta",
     "catalogId": "besta_10",
@@ -11,9 +11,9 @@
     "groupKey": "",
     "variantLabel": "",
     "order": 10,
-    "name": "Presas Circulares",
-    "nameJp": "",
-    "sheet": "Respiração da Besta.md:230",
+    "name": "10ª Presa - Presas Circulares",
+    "nameJp": "Jū no Kiba - Enten Senga",
+    "sheet": "Respiração da Besta.md:L232-L250",
     "maneuver": {
       "label": "Especial",
       "mode": "one",
@@ -23,7 +23,8 @@
     },
     "requiredBreathingLevel": 1,
     "levelsShared": false,
-    "note": "Jū no Kiba - Enten Senga Tipo de Manobra: Especial O praticante gira suas espadas em movimentos circulares semelhantes a hélices, utilizando a rotação para ampliar seus ataques e fortalecer sua defesa. Após acertar um Ataque Padrão, poderá ativar esta técnica para acrescentar Dano Perfurante ao golpe e receber um bônus defensivo. O dano adicional será sempre Perfurante, independentemente do tipo de dano da arma utilizada. A técnica exige um Ataque Padrão bem-sucedido antes de sua ativação e não concede outro ataque.",
+    "niveisSaoQuantidade": false,
+    "note": "",
     "levels": [
       {
         "level": 1,
@@ -31,12 +32,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Besta.md",
+        "mechanic": "dano-proximo-ataque",
         "cost": {
           "pdr": 2,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -54,10 +55,46 @@
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
+        "damage": [
+          {
+            "dice": "1d6",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Perfurante",
+            "scope": "proximo-ataque",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
         "test": null,
         "apply": [],
-        "buff": [],
+        "buff": [
+          {
+            "target": "self",
+            "stat": "esquiva",
+            "value": 1,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "até o início do próximo turno; ou Bloqueio no lugar, à escolha (L240)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
         "resource": [],
         "limits": {
           "perTurn": null,
@@ -69,10 +106,13 @@
         "move": null,
         "range": null,
         "requires": [],
-        "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 1 - Acrescenta 1d6 de Dano Perfurante e recebe +1 em Esquiva ou Bloqueio até o início de seu próximo turno. 2 PDR."
+        "choice": [
+          "Esquiva",
+          "Bloqueio"
         ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração da Besta.md:L240; Respiração da Besta.md:L238; Respiração da Besta.md:L248; Respiração da Besta.md:L250",
         "note": "Nível 1 - Acrescenta 1d6 de Dano Perfurante e recebe +1 em Esquiva ou Bloqueio até o início de seu próximo turno. 2 PDR."
       },
       {
@@ -81,12 +121,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Besta.md",
+        "mechanic": "dano-proximo-ataque",
         "cost": {
           "pdr": 2,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -104,10 +144,46 @@
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
+        "damage": [
+          {
+            "dice": "2d6",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Perfurante",
+            "scope": "proximo-ataque",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
         "test": null,
         "apply": [],
-        "buff": [],
+        "buff": [
+          {
+            "target": "self",
+            "stat": "esquiva",
+            "value": 1,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "até o início do próximo turno; ou Bloqueio no lugar, à escolha (L240)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
         "resource": [],
         "limits": {
           "perTurn": null,
@@ -119,10 +195,13 @@
         "move": null,
         "range": null,
         "requires": [],
-        "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 2 - O dano adicional aumenta para 2d6, mantendo o bônus defensivo de +1. 2 PDR."
+        "choice": [
+          "Esquiva",
+          "Bloqueio"
         ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração da Besta.md:L242; Respiração da Besta.md:L238; Respiração da Besta.md:L248; Respiração da Besta.md:L250",
         "note": "Nível 2 - O dano adicional aumenta para 2d6, mantendo o bônus defensivo de +1. 2 PDR."
       },
       {
@@ -131,12 +210,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Besta.md",
+        "mechanic": "dano-proximo-ataque",
         "cost": {
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -154,10 +233,46 @@
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
+        "damage": [
+          {
+            "dice": "3d6",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Perfurante",
+            "scope": "proximo-ataque",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
         "test": null,
         "apply": [],
-        "buff": [],
+        "buff": [
+          {
+            "target": "self",
+            "stat": "esquiva",
+            "value": 2,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "até o início do próximo turno; ou Bloqueio no lugar, à escolha (L240)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
         "resource": [],
         "limits": {
           "perTurn": null,
@@ -169,10 +284,13 @@
         "move": null,
         "range": null,
         "requires": [],
-        "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 3 - O dano adicional aumenta para 3d6, e o bônus defensivo passa a ser +2. 3 PDR."
+        "choice": [
+          "Esquiva",
+          "Bloqueio"
         ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração da Besta.md:L244; Respiração da Besta.md:L238; Respiração da Besta.md:L248; Respiração da Besta.md:L250",
         "note": "Nível 3 - O dano adicional aumenta para 3d6, e o bônus defensivo passa a ser +2. 3 PDR."
       },
       {
@@ -181,12 +299,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Besta.md",
+        "mechanic": "dano-proximo-ataque",
         "cost": {
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -204,10 +322,46 @@
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
+        "damage": [
+          {
+            "dice": "4d6",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Perfurante",
+            "scope": "proximo-ataque",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
         "test": null,
         "apply": [],
-        "buff": [],
+        "buff": [
+          {
+            "target": "self",
+            "stat": "esquiva",
+            "value": 2,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "até o início do próximo turno; ou Bloqueio no lugar, à escolha (L240)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
         "resource": [],
         "limits": {
           "perTurn": null,
@@ -219,21 +373,28 @@
         "move": null,
         "range": null,
         "requires": [],
-        "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 4 - O dano adicional aumenta para 4d6, mantendo o bônus defensivo de +2. 3 PDR."
+        "choice": [
+          "Esquiva",
+          "Bloqueio"
         ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração da Besta.md:L246; Respiração da Besta.md:L238; Respiração da Besta.md:L248; Respiração da Besta.md:L250",
         "note": "Nível 4 - O dano adicional aumenta para 4d6, mantendo o bônus defensivo de +2. 3 PDR."
       }
     ],
     "variants": [],
     "effects": [],
     "uncertain": [],
-    "unresolved": [],
+    "unresolved": [
+      "L238: a técnica é ativada após Ataque Padrão bem-sucedido e não concede outro ataque: pré-requisito e limite sem campo.",
+      "L240: bônus defensivo de +1 em Esquiva ou Bloqueio, à escolha do praticante: escolha entre defesas tipada como Esquiva, com choice.",
+      "L248: o dano adicional é sempre Perfurante, independentemente da arma (tipado como Perfurante)."
+    ],
     "source": "Respiração da Besta.md"
   },
   "folder": "0eb9f7f8748557ff",
-  "sort": 90,
+  "sort": 100,
   "flags": {},
   "effects": [],
   "_stats": {}

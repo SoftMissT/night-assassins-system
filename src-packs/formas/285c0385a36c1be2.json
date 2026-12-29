@@ -1,9 +1,9 @@
 {
   "_id": "285c0385a36c1be2",
   "_key": "!items!285c0385a36c1be2",
-  "name": "4º Estilo Dança do Vagalume",
+  "name": "4º Estilo - Dança do Vagalume",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_vagalume.webp",
   "system": {
     "breathing": "vagalume",
     "catalogId": "vagalume_05",
@@ -11,9 +11,9 @@
     "groupKey": "",
     "variantLabel": "",
     "order": 4,
-    "name": "Estilo Dança do Vagalume",
-    "nameJp": "",
-    "sheet": "Respiração do Vagalume.md:131",
+    "name": "4º Estilo - Dança do Vagalume",
+    "nameJp": "Shi no Kata Hotarubu",
+    "sheet": "Respiração do Vagalume.md:L131-L143",
     "maneuver": {
       "label": "Reação",
       "mode": "one",
@@ -23,7 +23,8 @@
     },
     "requiredBreathingLevel": 1,
     "levelsShared": false,
-    "note": "Shi no Kata Hotarubu Tipo de Manobra: Reação O usuário empunha a arma de maneira invertida e gira a lâmina, protegendo-se de ataques físicos que se aproximam e injetando Centelha caso o oponente chegue muito perto. Nível · Redução de Dano Recebido · Centelhas Aplicadas · Custo",
+    "niveisSaoQuantidade": false,
+    "note": "",
     "levels": [
       {
         "level": 1,
@@ -31,12 +32,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Vagalume.md",
+        "mechanic": "utilidade",
         "cost": {
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -57,8 +58,43 @@
         "damage": [],
         "test": null,
         "apply": [],
-        "buff": [],
-        "resource": [],
+        "buff": [
+          {
+            "target": "self",
+            "stat": "rd",
+            "value": 1,
+            "dice": "",
+            "attr": "DEX",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": true,
+            "duration": "ataque",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "Redução de Dano recebido: 1 + metade de DEX, arredondada para cima (seta da ficha)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
+        "resource": [
+          {
+            "name": "Acúmulos de Centelha",
+            "target": "inimigo",
+            "gain": 1,
+            "spend": 0,
+            "cap": null,
+            "when": "acerto",
+            "per": null,
+            "condition": "",
+            "mode": "",
+            "dice": "",
+            "attrs": [],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
         "limits": {
           "perTurn": null,
           "perCombat": null,
@@ -71,8 +107,10 @@
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 1 · 1 + metade de DEX (↑) · 1 · 3 PDR"
+          "L140: Centelhas por Redução de Dano (tabela L138); a Centelha é acúmulo no alvo (ver passiva)."
         ],
+        "maneuver": null,
+        "source": "Respiração do Vagalume.md:L140; Respiração do Vagalume.md:L134; Respiração do Vagalume.md:L136; Respiração do Vagalume.md:L138",
         "note": "Nível 1 · 1 + metade de DEX (↑) · 1 · 3 PDR"
       },
       {
@@ -81,12 +119,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Vagalume.md",
+        "mechanic": "utilidade",
         "cost": {
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -107,8 +145,43 @@
         "damage": [],
         "test": null,
         "apply": [],
-        "buff": [],
-        "resource": [],
+        "buff": [
+          {
+            "target": "self",
+            "stat": "rd",
+            "value": 1,
+            "dice": "",
+            "attr": "DEX",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": true,
+            "duration": "ataque",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "Redução de Dano recebido: 1 + metade de DEX, arredondada para cima (seta da ficha)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
+        "resource": [
+          {
+            "name": "Acúmulos de Centelha",
+            "target": "inimigo",
+            "gain": 2,
+            "spend": 0,
+            "cap": null,
+            "when": "acerto",
+            "per": null,
+            "condition": "",
+            "mode": "",
+            "dice": "",
+            "attrs": [],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
         "limits": {
           "perTurn": null,
           "perCombat": null,
@@ -121,8 +194,10 @@
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 2 · 1 + metade de DEX (↑) · 2 · 3 PDR"
+          "L141: Centelhas por Redução de Dano (tabela L138); a Centelha é acúmulo no alvo (ver passiva)."
         ],
+        "maneuver": null,
+        "source": "Respiração do Vagalume.md:L141; Respiração do Vagalume.md:L134; Respiração do Vagalume.md:L136; Respiração do Vagalume.md:L138",
         "note": "Nível 2 · 1 + metade de DEX (↑) · 2 · 3 PDR"
       },
       {
@@ -131,12 +206,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Vagalume.md",
+        "mechanic": "utilidade",
         "cost": {
           "pdr": 4,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -157,8 +232,43 @@
         "damage": [],
         "test": null,
         "apply": [],
-        "buff": [],
-        "resource": [],
+        "buff": [
+          {
+            "target": "self",
+            "stat": "rd",
+            "value": 1,
+            "dice": "",
+            "attr": "DEX",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "ataque",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "Redução de Dano recebido: valor fixo + DEX",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
+        "resource": [
+          {
+            "name": "Acúmulos de Centelha",
+            "target": "inimigo",
+            "gain": 3,
+            "spend": 0,
+            "cap": null,
+            "when": "acerto",
+            "per": null,
+            "condition": "",
+            "mode": "",
+            "dice": "",
+            "attrs": [],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
         "limits": {
           "perTurn": null,
           "perCombat": null,
@@ -171,8 +281,10 @@
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 3 · 1 + DEX · 3 · 4 PDR"
+          "L142: Centelhas por Redução de Dano (tabela L138); a Centelha é acúmulo no alvo (ver passiva)."
         ],
+        "maneuver": null,
+        "source": "Respiração do Vagalume.md:L142; Respiração do Vagalume.md:L134; Respiração do Vagalume.md:L136; Respiração do Vagalume.md:L138",
         "note": "Nível 3 · 1 + DEX · 3 · 4 PDR"
       },
       {
@@ -181,12 +293,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Vagalume.md",
+        "mechanic": "utilidade",
         "cost": {
           "pdr": 5,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -207,8 +319,43 @@
         "damage": [],
         "test": null,
         "apply": [],
-        "buff": [],
-        "resource": [],
+        "buff": [
+          {
+            "target": "self",
+            "stat": "rd",
+            "value": 2,
+            "dice": "",
+            "attr": "DEX",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "ataque",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "Redução de Dano recebido: valor fixo + DEX",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
+        "resource": [
+          {
+            "name": "Acúmulos de Centelha",
+            "target": "inimigo",
+            "gain": 4,
+            "spend": 0,
+            "cap": null,
+            "when": "acerto",
+            "per": null,
+            "condition": "",
+            "mode": "",
+            "dice": "",
+            "attrs": [],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
         "limits": {
           "perTurn": null,
           "perCombat": null,
@@ -221,19 +368,23 @@
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 4 · 2 + DEX · 4 · 5 PDR"
+          "L143: Centelhas por Redução de Dano (tabela L138); a Centelha é acúmulo no alvo (ver passiva)."
         ],
+        "maneuver": null,
+        "source": "Respiração do Vagalume.md:L143; Respiração do Vagalume.md:L134; Respiração do Vagalume.md:L136; Respiração do Vagalume.md:L138",
         "note": "Nível 4 · 2 + DEX · 4 · 5 PDR"
       }
     ],
     "variants": [],
     "effects": [],
     "uncertain": [],
-    "unresolved": [],
+    "unresolved": [
+      "L136: o usuário empunha a arma invertida e injeta Centelha no inimigo que chegar perto (efeito de contato sem campo)."
+    ],
     "source": "Respiração do Vagalume.md"
   },
   "folder": "bef6726cec78c634",
-  "sort": 30,
+  "sort": 40,
   "flags": {},
   "effects": [],
   "_stats": {}

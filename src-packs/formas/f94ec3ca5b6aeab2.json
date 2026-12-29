@@ -1,0 +1,39 @@
+{
+  "_id": "f94ec3ca5b6aeab2",
+  "_key": "!items!f94ec3ca5b6aeab2",
+  "name": "Passiva Especial - Troca Equivalente",
+  "type": "breathing-passive",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_sonhos.webp",
+  "system": {
+    "breathing": "sonhos",
+    "order": 2,
+    "name": "Passiva Especial - Troca Equivalente",
+    "nameJp": "",
+    "sheet": "Respiração do Sonhos.md:Respiração do Sonhos.md:L33-L48",
+    "kind": "passiva",
+    "note": "",
+    "effects": [],
+    "uncertain": [],
+    "unresolved": [
+      "L42: ao receber dano letal, sobrevive com 1 PDV: gatilho de dano letal e PDV resultante sem campo.",
+      "L43: recebe 2 níveis de Exaustão ao usar a passiva: Exaustão de 2 níveis sem campo de gatilho por dano letal.",
+      "L44: perde permanentemente uma memória importante, definida em conjunto com o Mestre: perda permanente sem campo.",
+      "L46: a memória sacrificada não pode ser recuperada por descanso ou cura convencional: sem campo.",
+      "L48: a passiva não pode ser usada se a Exaustão recebida causar a morte do praticante: sem campo."
+    ],
+    "source": "Respiração do Sonhos.md:L35;L37;L38;L42;L43;L44;L46;L48",
+    "resources": [],
+    "states": [],
+    "limits": {
+      "perTurn": null,
+      "perCombat": null,
+      "perRound": null,
+      "cooldown": null
+    }
+  },
+  "folder": "6cafa36ed3e82c28",
+  "sort": 100,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

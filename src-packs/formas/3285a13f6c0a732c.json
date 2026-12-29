@@ -3,7 +3,7 @@
   "_key": "!items!3285a13f6c0a732c",
   "name": "8ª Forma - O Brilho do Último Dia",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_dragao.webp",
   "system": {
     "breathing": "dragao",
     "catalogId": "dragao_08",
@@ -11,9 +11,9 @@
     "groupKey": "",
     "variantLabel": "",
     "order": 8,
-    "name": "O Brilho do Último Dia",
-    "nameJp": "",
-    "sheet": "Respiração do Dragão.md:321",
+    "name": "8ª Forma - O Brilho do Último Dia",
+    "nameJp": "Hachi no Kata - Saigo no Hi no Kagayaki",
+    "sheet": "Respiração do Dragão.md:L321-L375",
     "maneuver": {
       "label": "Completa",
       "mode": "one",
@@ -23,7 +23,8 @@
     },
     "requiredBreathingLevel": 3,
     "levelsShared": false,
-    "note": "Hachi no Kata - Saigo no Hi no Kagayaki Tipo de Manobra: Completa Requisito: Nível 3 de Respiração e Ilusão de Voo ativa. O praticante utiliza a altura de seu salto para executar um ataque descendente de enorme intensidade. A manifestação de um dragão acompanha seu movimento, envolvendo a Nichirin em um rastro de calor. O ataque ocorre em dois momentos, cada um exigindo sua própria rolagem de Acerto. Nível 1 - Não é possível utilizar. Nível 2 - Não é possível utilizar.",
+    "niveisSaoQuantidade": false,
+    "note": "",
     "levels": [
       {
         "level": 1,
@@ -36,6 +37,7 @@
           "pdr": null,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -70,8 +72,9 @@
         "requires": [],
         "choice": [],
         "unresolved": [],
-        "source": "Respiração do Dragão.md",
-        "note": "Nível 1 - Não é possível utilizar."
+        "source": "Respiração do Dragão.md:L335",
+        "note": "Nível 1 - Não é possível utilizar.",
+        "maneuver": null
       },
       {
         "level": 2,
@@ -84,6 +87,7 @@
           "pdr": null,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -118,8 +122,9 @@
         "requires": [],
         "choice": [],
         "unresolved": [],
-        "source": "Respiração do Dragão.md",
-        "note": "Nível 2 - Não é possível utilizar."
+        "source": "Respiração do Dragão.md:L337",
+        "note": "Nível 2 - Não é possível utilizar.",
+        "maneuver": null
       },
       {
         "level": 3,
@@ -127,12 +132,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Dragão.md",
+        "mechanic": "ataque-multiplo",
         "cost": {
           "pdr": 8,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -140,35 +145,114 @@
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
+          "roll": "acerto",
           "bonus": 0,
           "advantage": false,
-          "count": 1,
-          "perAttackRoll": false,
+          "count": 2,
+          "perAttackRoll": true,
           "vs": "nenhum",
           "critical": "nenhum",
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
-        "test": null,
-        "apply": [],
+        "damage": [
+          {
+            "dice": "5d8",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "indefinido",
+            "scope": "alvo",
+            "when": "primeiro-golpe",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          },
+          {
+            "dice": "2d6",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Perfurante",
+            "scope": "alvo",
+            "when": "demais-golpes",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": {
+          "attr": "VIT",
+          "cd": {
+            "base": 10,
+            "attrs": [
+              "FDV"
+            ],
+            "levelHalf": false,
+            "fromRoll": "",
+            "perDamage": null
+          },
+          "onSuccess": "nada",
+          "onFail": "status",
+          "once": "nenhum",
+          "who": "alvo"
+        },
+        "apply": [
+          {
+            "status": "sangramento",
+            "dice": "1d4",
+            "flat": 0,
+            "amountAttrs": [],
+            "perTurn": false,
+            "duration": {
+              "turns": 2,
+              "until": ""
+            },
+            "stacking": "nenhum",
+            "condition": "falha-no-teste",
+            "once": false,
+            "test": null,
+            "recover": ""
+          }
+        ],
         "buff": [],
         "resource": [],
         "limits": {
           "perTurn": null,
-          "perCombat": null,
+          "perCombat": 1,
           "perRound": null,
           "cooldown": null
         },
         "area": null,
         "move": null,
         "range": null,
-        "requires": [],
-        "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 3 - Causa 5d8 de Dano Cortante ou Perfurante, à escolha do praticante. Custo total da Forma: 8 PDR."
+        "requires": [
+          {
+            "kind": "nivel-respiracao",
+            "value": "3"
+          },
+          {
+            "kind": "estado-ativo",
+            "value": "Ilusão de Voo (L327)"
+          }
         ],
+        "choice": [
+          "Cortante (L343)",
+          "Perfurante (L343)"
+        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração do Dragão.md:L343; Respiração do Dragão.md:L347; Respiração do Dragão.md:L355; Respiração do Dragão.md:L375",
         "note": "Nível 3 - Causa 5d8 de Dano Cortante ou Perfurante, à escolha do praticante. Custo total da Forma: 8 PDR."
       },
       {
@@ -177,12 +261,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Dragão.md",
+        "mechanic": "ataque-multiplo",
         "cost": {
           "pdr": 10,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -190,59 +274,131 @@
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
+          "roll": "acerto",
           "bonus": 0,
           "advantage": false,
-          "count": 1,
-          "perAttackRoll": false,
+          "count": 2,
+          "perAttackRoll": true,
           "vs": "nenhum",
           "critical": "nenhum",
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
-        "test": null,
-        "apply": [],
+        "damage": [
+          {
+            "dice": "7d8",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "indefinido",
+            "scope": "alvo",
+            "when": "primeiro-golpe",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          },
+          {
+            "dice": "3d6",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Perfurante",
+            "scope": "alvo",
+            "when": "demais-golpes",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": {
+          "attr": "VIT",
+          "cd": {
+            "base": 10,
+            "attrs": [
+              "FDV"
+            ],
+            "levelHalf": false,
+            "fromRoll": "",
+            "perDamage": null
+          },
+          "onSuccess": "nada",
+          "onFail": "status",
+          "once": "nenhum",
+          "who": "alvo"
+        },
+        "apply": [
+          {
+            "status": "sangramento",
+            "dice": "1d6",
+            "flat": 0,
+            "amountAttrs": [],
+            "perTurn": false,
+            "duration": {
+              "turns": 2,
+              "until": ""
+            },
+            "stacking": "nenhum",
+            "condition": "falha-no-teste",
+            "once": false,
+            "test": null,
+            "recover": ""
+          }
+        ],
         "buff": [],
         "resource": [],
         "limits": {
           "perTurn": null,
-          "perCombat": null,
+          "perCombat": 1,
           "perRound": null,
           "cooldown": null
         },
         "area": null,
         "move": null,
         "range": null,
-        "requires": [],
-        "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 4 - O dano aumenta para 7d8. Custo total da Forma: 10 PDR."
+        "requires": [
+          {
+            "kind": "nivel-respiracao",
+            "value": "3"
+          },
+          {
+            "kind": "estado-ativo",
+            "value": "Ilusão de Voo (L327)"
+          }
         ],
+        "choice": [
+          "Cortante (L343)",
+          "Perfurante (L343)"
+        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração do Dragão.md:L345; Respiração do Dragão.md:L347; Respiração do Dragão.md:L357; Respiração do Dragão.md:L375",
         "note": "Nível 4 - O dano aumenta para 7d8. Custo total da Forma: 10 PDR."
       }
     ],
     "variants": [],
-    "effects": [
-      {
-        "name": "Primeiro Momento - Queda do Dragão",
-        "note": "O praticante desce sobre o adversário com um golpe de grande impacto. Realize uma rolagem normal de Acerto contra a Defesa do inimigo."
-      },
-      {
-        "name": "Segundo Momento - Presas do Último Dia",
-        "note": "Imediatamente após o primeiro golpe, o praticante executa outro corte, buscando provocar um ferimento profundo. Esse segundo momento ocorre independentemente de o primeiro ter acertado. Nível 3 - Causa 2d6 de Dano Perfurante. Se acertar, o alvo realiza VIT contra CD 10 + FDV. Falha: Sangramento de 1d4 durante 2 turnos. Nível 4 - O dano aumenta para 3d6 de Dano Perfurante. Falha no teste de VIT: Sangramento de 1d6 durante 2 turnos."
-      },
-      {
-        "name": "Regras da Forma",
-        "note": "Cada momento possui sua própria rolagem de Acerto e Defesa. O custo de PDR indicado é pago uma única vez pela execução completa. O dano de cada momento é calculado separadamente. A técnica consome o estado Ilusão de Voo após sua execução. Não concede novos turnos ou ações. Sangramentos da própria Respiração do Dragão não acumulam seus dados. O alvo não recebe Exaustão automaticamente. Limite: Uma utilização por combate."
-      }
-    ],
+    "effects": [],
     "uncertain": [],
-    "unresolved": [],
+    "unresolved": [
+      "L343: o tipo do golpe inicial é Cortante ou Perfurante à escolha do praticante: tipo \"indefinido\" até a escolha, com choice.",
+      "L355: o VIT do segundo momento só vale se o segundo ataque acertar: condição de acerto do segundo momento sem campo no teste.",
+      "L367: a técnica consome o estado Ilusão de Voo após a execução: consumo de estado sem campo.",
+      "L369: não concede novos turnos ou ações: regra sem campo.",
+      "L371: Sangramentos da própria Respiração não acumulam dados: regra sem campo."
+    ],
     "source": "Respiração do Dragão.md"
   },
   "folder": "307e5b08c0c09fbe",
-  "sort": 60,
+  "sort": 70,
   "flags": {},
   "effects": [],
   "_stats": {}

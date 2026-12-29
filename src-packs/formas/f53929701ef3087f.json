@@ -1,0 +1,39 @@
+{
+  "_id": "f53929701ef3087f",
+  "_key": "!items!f53929701ef3087f",
+  "name": "Passiva Especial - Requiem: O Grande Final",
+  "type": "breathing-passive",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_som.webp",
+  "system": {
+    "breathing": "som",
+    "order": 5,
+    "name": "Passiva Especial - Requiem: O Grande Final",
+    "nameJp": "",
+    "sheet": "Respiração do Som.md:Respiração do Som.md:L95-L106",
+    "kind": "tecnica",
+    "note": "",
+    "effects": [],
+    "uncertain": [],
+    "unresolved": [
+      "L97: Tipo de Manobra: Especial. L98: Custo 35 BPM.",
+      "L100: o próximo ataque contra um único alvo neste turno considera dois de seus dados de dano como resultados máximos (sem campo de dados máximos).",
+      "L102: não funciona com ataques em área nem com Tomorrowland.",
+      "L104 (Bis): se derrotar o alvo com o ataque, recupera 15 BPM.",
+      "L106: uma utilização por combate."
+    ],
+    "source": "Respiração do Som.md:L97;L98;L100;L102;L104;L106",
+    "resources": [],
+    "states": [],
+    "limits": {
+      "perTurn": null,
+      "perCombat": 1,
+      "perRound": null,
+      "cooldown": null
+    }
+  },
+  "folder": "30e9357d6e8fa3ab",
+  "sort": 120,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

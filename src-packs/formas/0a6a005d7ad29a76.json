@@ -3,7 +3,7 @@
   "_key": "!items!0a6a005d7ad29a76",
   "name": "7ª Presa - Percepção Espacial",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_besta.webp",
   "system": {
     "breathing": "besta",
     "catalogId": "besta_07",
@@ -11,9 +11,9 @@
     "groupKey": "",
     "variantLabel": "",
     "order": 7,
-    "name": "Percepção Espacial",
-    "nameJp": "",
-    "sheet": "Respiração da Besta.md:160",
+    "name": "7ª Presa - Percepção Espacial",
+    "nameJp": "Shichi no Kiba - Kūkan Shikikaku",
+    "sheet": "Respiração da Besta.md:L160-L176",
     "maneuver": {
       "label": "Ataque",
       "mode": "one",
@@ -22,8 +22,9 @@
       ]
     },
     "requiredBreathingLevel": 1,
-    "levelsShared": true,
-    "note": "Shichi no Kiba - Kūkan Shikikaku Tipo de Manobra: Ataque Custo Fixo: 5 PDR O praticante utiliza seus sentidos aguçados para perceber pequenas alterações no ar, identificando a presença e a localização de inimigos distantes. Alcance: Raio de 2 quilômetros. Áreas pouco povoadas - Detecta automaticamente os Onis presentes no alcance, sem necessidade de testes de SAB ou INT. Áreas muito povoadas - Realiza normalmente um teste de SAB ou INT para localizar os Onis, recebendo +2 na rolagem. A técnica permite identificar posições, mas não revela automaticamente as habilidades ou características dos inimigos.",
+    "levelsShared": false,
+    "niveisSaoQuantidade": false,
+    "note": "",
     "levels": [
       {
         "level": 1,
@@ -32,11 +33,11 @@
         "push": null,
         "gap": "",
         "mechanic": "texto",
-        "source": "Respiração da Besta.md",
         "cost": {
           "pdr": 5,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -71,9 +72,11 @@
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: (sem texto)"
+          "L172: detecção de Onis (áreas pouco e muito povoadas) não tem campo; texto transcrito, sem mecânica própria."
         ],
-        "note": ""
+        "maneuver": null,
+        "source": "Respiração da Besta.md:L166; Respiração da Besta.md:L170; Respiração da Besta.md:L172; Respiração da Besta.md:L174; Respiração da Besta.md:L176",
+        "note": "Custo Fixo: 5 PDR"
       },
       {
         "level": 2,
@@ -82,11 +85,11 @@
         "push": null,
         "gap": "",
         "mechanic": "texto",
-        "source": "Respiração da Besta.md",
         "cost": {
           "pdr": 5,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -121,9 +124,11 @@
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: (sem texto)"
+          "L172: detecção de Onis (áreas pouco e muito povoadas) não tem campo; texto transcrito, sem mecânica própria."
         ],
-        "note": ""
+        "maneuver": null,
+        "source": "Respiração da Besta.md:L166; Respiração da Besta.md:L170; Respiração da Besta.md:L172; Respiração da Besta.md:L174; Respiração da Besta.md:L176",
+        "note": "Custo Fixo: 5 PDR"
       },
       {
         "level": 3,
@@ -132,11 +137,11 @@
         "push": null,
         "gap": "",
         "mechanic": "texto",
-        "source": "Respiração da Besta.md",
         "cost": {
           "pdr": 5,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -171,9 +176,11 @@
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: (sem texto)"
+          "L172: detecção de Onis (áreas pouco e muito povoadas) não tem campo; texto transcrito, sem mecânica própria."
         ],
-        "note": ""
+        "maneuver": null,
+        "source": "Respiração da Besta.md:L166; Respiração da Besta.md:L170; Respiração da Besta.md:L172; Respiração da Besta.md:L174; Respiração da Besta.md:L176",
+        "note": "Custo Fixo: 5 PDR"
       },
       {
         "level": 4,
@@ -182,11 +189,11 @@
         "push": null,
         "gap": "",
         "mechanic": "texto",
-        "source": "Respiração da Besta.md",
         "cost": {
           "pdr": 5,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -221,15 +228,22 @@
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: (sem texto)"
+          "L172: detecção de Onis (áreas pouco e muito povoadas) não tem campo; texto transcrito, sem mecânica própria."
         ],
-        "note": ""
+        "maneuver": null,
+        "source": "Respiração da Besta.md:L166; Respiração da Besta.md:L170; Respiração da Besta.md:L172; Respiração da Besta.md:L174; Respiração da Besta.md:L176",
+        "note": "Custo Fixo: 5 PDR"
       }
     ],
     "variants": [],
     "effects": [],
     "uncertain": [],
-    "unresolved": [],
+    "unresolved": [
+      "L160-L176: a ficha não tem níveis: os quatro níveis têm o mesmo texto e o mesmo custo fixo de 5 PDR (L166).",
+      "L172: áreas pouco povoadas detectam Onis automaticamente, sem teste de SAB ou INT: detecção não tem campo.",
+      "L174: áreas muito povoadas exigem teste de SAB ou INT com +2: teste e bônus de detecção não têm campo.",
+      "L176: a técnica revela posições, não habilidades: sem campo."
+    ],
     "source": "Respiração da Besta.md"
   },
   "folder": "0eb9f7f8748557ff",

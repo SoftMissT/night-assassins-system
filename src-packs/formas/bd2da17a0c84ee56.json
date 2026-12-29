@@ -3,7 +3,7 @@
   "_key": "!items!bd2da17a0c84ee56",
   "name": "4ª Forma - Clarificação",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_luz.webp",
   "system": {
     "breathing": "luz",
     "catalogId": "luz_05",
@@ -11,9 +11,9 @@
     "groupKey": "",
     "variantLabel": "",
     "order": 4,
-    "name": "Clarificação",
-    "nameJp": "",
-    "sheet": "Respiração da Luz.md:118",
+    "name": "4ª Forma - Clarificação",
+    "nameJp": "Shi no Kata - Bunrui",
+    "sheet": "Respiração da Luz.md:L118-L146",
     "maneuver": {
       "label": "Ataque",
       "mode": "one",
@@ -23,7 +23,8 @@
     },
     "requiredBreathingLevel": 1,
     "levelsShared": false,
-    "note": "Shi no Kata - Bunrui Tipo de Manobra: Ataque O praticante executa uma sequência de golpes rápidos contra um único inimigo, utilizando movimentos quase imperceptíveis. Realiza uma quantidade de ataques igual à DEX + CAR, limitada a seis golpes por utilização. Cada golpe exige uma rolagem de Acerto independente, recebendo +2 de bônus. Cada acerto causa o dano normal da arma, reduzido em 2 pontos, até o mínimo de zero. O efeito adicional depende da quantidade de golpes bem-sucedidos. Total Par: A recuperação acontece somente uma vez, após resolver todos os golpes. Total Ímpar: Os acertos poderão aplicar Efeitos de Contato, respeitando o limite de três aplicações por execução. Os golpes fazem parte de uma única Ação de Ataque e não concedem novas ações.",
+    "niveisSaoQuantidade": false,
+    "note": "",
     "levels": [
       {
         "level": 1,
@@ -31,12 +32,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Luz.md",
+        "mechanic": "ataque",
         "cost": {
           "pdr": 4,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -44,17 +45,39 @@
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
-          "bonus": 0,
+          "roll": "acerto",
+          "bonus": 2,
           "advantage": false,
           "count": 1,
-          "perAttackRoll": false,
+          "perAttackRoll": true,
           "vs": "nenhum",
           "critical": "nenhum",
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
+        "damage": [
+          {
+            "dice": "",
+            "flat": -2,
+            "attrs": [],
+            "weapon": {
+              "mode": "soma",
+              "multiplier": 1,
+              "attrsBefore": []
+            },
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "da-arma",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
         "test": null,
         "apply": [],
         "buff": [],
@@ -71,8 +94,13 @@
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 1 - Se o total de acertos for par e maior que zero, recupera PDV igual ao Nível de Respiração. Se for ímpar, poderá aplicar Efeitos de Contato pelos golpes bem-sucedidos. 4 PDR."
+          "L130: cada acerto causa o dano normal da arma reduzido em 2, até o mínimo de zero: o piso zero não tem campo no contrato.",
+          "L134: total par e maior que zero recupera PDV igual ao Nível de Respiração (escala sem campo); total ímpar permite Efeitos de Contato pelos golpes bem-sucedidos.",
+          "L142: total par: recuperação ocorre uma vez, após resolver todos os golpes.",
+          "L144: total ímpar: Efeitos de Contato respeitando o limite de três aplicações por execução."
         ],
+        "maneuver": null,
+        "source": "Respiração da Luz.md:L134; Respiração da Luz.md:L126; Respiração da Luz.md:L128; Respiração da Luz.md:L130; Respiração da Luz.md:L142; Respiração da Luz.md:L144; Respiração da Luz.md:L146",
         "note": "Nível 1 - Se o total de acertos for par e maior que zero, recupera PDV igual ao Nível de Respiração. Se for ímpar, poderá aplicar Efeitos de Contato pelos golpes bem-sucedidos. 4 PDR."
       },
       {
@@ -81,12 +109,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Luz.md",
+        "mechanic": "ataque",
         "cost": {
           "pdr": 5,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -94,17 +122,39 @@
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
-          "bonus": 0,
+          "roll": "acerto",
+          "bonus": 2,
           "advantage": false,
           "count": 1,
-          "perAttackRoll": false,
+          "perAttackRoll": true,
           "vs": "nenhum",
           "critical": "nenhum",
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
+        "damage": [
+          {
+            "dice": "",
+            "flat": -2,
+            "attrs": [],
+            "weapon": {
+              "mode": "soma",
+              "multiplier": 1,
+              "attrsBefore": []
+            },
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "da-arma",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
         "test": null,
         "apply": [],
         "buff": [],
@@ -121,8 +171,12 @@
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 2 - Em caso de total par, recupera PDV igual ao Nível de Respiração + INT ou SAB, à sua escolha. 5 PDR."
+          "L130: dano da arma reduzido em 2, até zero: piso sem campo.",
+          "L136: total par recupera PDV igual ao Nível de Respiração + INT ou SAB, à escolha: escolha e soma sem campo.",
+          "L142: recuperação única após todos os golpes; L144: Efeitos de Contato com limite de três aplicações."
         ],
+        "maneuver": null,
+        "source": "Respiração da Luz.md:L136; Respiração da Luz.md:L126; Respiração da Luz.md:L128; Respiração da Luz.md:L130; Respiração da Luz.md:L142; Respiração da Luz.md:L144; Respiração da Luz.md:L146",
         "note": "Nível 2 - Em caso de total par, recupera PDV igual ao Nível de Respiração + INT ou SAB, à sua escolha. 5 PDR."
       },
       {
@@ -131,12 +185,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Luz.md",
+        "mechanic": "ataque",
         "cost": {
           "pdr": 6,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -144,17 +198,39 @@
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
-          "bonus": 0,
+          "roll": "acerto",
+          "bonus": 2,
           "advantage": false,
           "count": 1,
-          "perAttackRoll": false,
+          "perAttackRoll": true,
           "vs": "nenhum",
           "critical": "nenhum",
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
+        "damage": [
+          {
+            "dice": "",
+            "flat": -2,
+            "attrs": [],
+            "weapon": {
+              "mode": "soma",
+              "multiplier": 1,
+              "attrsBefore": []
+            },
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "da-arma",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
         "test": null,
         "apply": [],
         "buff": [],
@@ -171,8 +247,12 @@
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 3 - Em caso de total par, recupera PDV igual ao Nível de Respiração + INT + SAB. 6 PDR."
+          "L130: dano da arma reduzido em 2, até zero: piso sem campo.",
+          "L138: total par recupera PDV igual ao Nível de Respiração + INT + SAB: soma de atributos sem campo.",
+          "L142: recuperação única após todos os golpes; L144: Efeitos de Contato com limite de três aplicações."
         ],
+        "maneuver": null,
+        "source": "Respiração da Luz.md:L138; Respiração da Luz.md:L126; Respiração da Luz.md:L128; Respiração da Luz.md:L130; Respiração da Luz.md:L142; Respiração da Luz.md:L144; Respiração da Luz.md:L146",
         "note": "Nível 3 - Em caso de total par, recupera PDV igual ao Nível de Respiração + INT + SAB. 6 PDR."
       },
       {
@@ -181,12 +261,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Luz.md",
+        "mechanic": "ataque",
         "cost": {
           "pdr": 7,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -194,17 +274,39 @@
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
-          "bonus": 0,
+          "roll": "acerto",
+          "bonus": 2,
           "advantage": false,
           "count": 1,
-          "perAttackRoll": false,
+          "perAttackRoll": true,
           "vs": "nenhum",
           "critical": "nenhum",
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
+        "damage": [
+          {
+            "dice": "",
+            "flat": -2,
+            "attrs": [],
+            "weapon": {
+              "mode": "soma",
+              "multiplier": 1,
+              "attrsBefore": []
+            },
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "da-arma",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
         "test": null,
         "apply": [],
         "buff": [],
@@ -221,15 +323,22 @@
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 4 - Em caso de total par, recupera PDV igual ao Nível de Respiração + INT + SAB + CAR. 7 PDR."
+          "L130: dano da arma reduzido em 2, até zero: piso sem campo.",
+          "L140: total par recupera PDV igual ao Nível de Respiração + INT + SAB + CAR: soma de atributos sem campo.",
+          "L142: recuperação única após todos os golpes; L144: Efeitos de Contato com limite de três aplicações."
         ],
+        "maneuver": null,
+        "source": "Respiração da Luz.md:L140; Respiração da Luz.md:L126; Respiração da Luz.md:L128; Respiração da Luz.md:L130; Respiração da Luz.md:L142; Respiração da Luz.md:L144; Respiração da Luz.md:L146",
         "note": "Nível 4 - Em caso de total par, recupera PDV igual ao Nível de Respiração + INT + SAB + CAR. 7 PDR."
       }
     ],
     "variants": [],
     "effects": [],
     "uncertain": [],
-    "unresolved": [],
+    "unresolved": [
+      "L126: quantidade de ataques igual a DEX + CAR, limitada a 6 por utilização: número variável, sem campo de contagem (o nível tipado mantém 1 golpe como referência).",
+      "L146: os golpes fazem parte de uma única Ação de Ataque e não concedem novas ações."
+    ],
     "source": "Respiração da Luz.md"
   },
   "folder": "e63abe30e7a7f1c9",

@@ -1,0 +1,47 @@
+{
+  "_id": "0d204f9034735006",
+  "_key": "!items!0d204f9034735006",
+  "name": "Passiva Especial - Supernova",
+  "type": "breathing-passive",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_estrelas.webp",
+  "system": {
+    "breathing": "estrelas",
+    "order": 3,
+    "name": "Passiva Especial - Supernova",
+    "nameJp": "",
+    "sheet": "Respiração das Estrelas.md:Respiração das Estrelas.md:L53-L83",
+    "kind": "estado",
+    "note": "",
+    "effects": [],
+    "uncertain": [],
+    "unresolved": [
+      "L63: ativação consome 7 Constelações e 6 PDR: gasto de recurso e PDR para estado não tem campo nesta passiva.",
+      "L65: Salto Estelar de até 15 m sem Ataques de Oportunidade: deslocamento de estado não tem campo.",
+      "L67: no turno seguinte, Ação de Ataque libera explosão de 9 m de raio centrada no ponto do salto: área de estado não tem campo.",
+      "L69-L75: Nível 1 causa 4d8 + FDV de Concussão; Nível 2, 6d8 + FDV; Nível 3, 8d8 + FDV; Nível 4, 10d8 + FDV. Estado Supremo não é Forma e passiva não tem níveis de dano: danos transcritos aqui, sem Item tipado.",
+      "L77: uma única rolagem de Acerto comparada às Defesas dos inimigos na área: sem campo de estado.",
+      "L79: se não executar a explosão no próximo turno, a Supernova termina: condição sem campo.",
+      "L81: após a explosão, o praticante recebe Cegueira Parcial até o início do próximo turno (autoaplicação): apply não tem alvo próprio.",
+      "L83: Eco da Supernova: até o fim do próximo turno, a 9ª Forma pode ser usada sem o requisito de Constelações, com as disponíveis para o dano variável: regra sem campo."
+    ],
+    "source": "Respiração das Estrelas.md:L57;L59;L63;L65;L67;L77;L79;L81;L83",
+    "resources": [],
+    "states": [
+      {
+        "name": "Supernova",
+        "effects": []
+      }
+    ],
+    "limits": {
+      "perTurn": null,
+      "perCombat": null,
+      "perRound": null,
+      "cooldown": null
+    }
+  },
+  "folder": "ed06aa77dd53468d",
+  "sort": 120,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

@@ -1,0 +1,157 @@
+{
+  "_id": "4f0ae4aa2405a72b",
+  "_key": "!items!4f0ae4aa2405a72b",
+  "name": "Passiva Especial - Raízes da Resiliência",
+  "type": "breathing-passive",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_ameixeira.webp",
+  "system": {
+    "breathing": "ameixeira",
+    "order": 1,
+    "name": "Passiva Especial - Raízes da Resiliência",
+    "nameJp": "",
+    "sheet": "Respiração da Ameixeira.md:L13-L45;L79-L102",
+    "kind": "recurso",
+    "note": "",
+    "effects": [],
+    "uncertain": [],
+    "unresolved": [
+      "L21: até 2 Raízes por ciclo (do início do turno ao início do próximo): o limite de ganho por ciclo não tem campo em ganho.",
+      "L30: Proteção Efetiva e Domínio de Campo compartilham o limite de 1 Raiz por ciclo: limite compartilhado não tem campo.",
+      "L36: ser empurrado ou derrubado perde 1 Raiz por evento, até 2 por ciclo; um golpe que empurre e derrube provoca uma perda só: sem campo de evento.",
+      "L43: deslocamentos forçados não impedem o ganho de Postura Firme; ganhos e perdas simultâneos resolvem o evento inteiro antes dos estágios: regra de ordem não tipada."
+    ],
+    "source": "Respiração da Ameixeira.md:L17;L19;L21;L23;L25;L27;L30;L34;L36;L38;L40;L43;L45;L81;L83;L85;L87;L89;L91;L93;L95;L97;L99;L101;L103;L105;L107;L109;L111;L113;L115;L117",
+    "resources": [
+      {
+        "name": "Raízes",
+        "unit": "raiz",
+        "cap": 5,
+        "gains": [
+          {
+            "when": "uso",
+            "amount": 1,
+            "faixa": null,
+            "per": null,
+            "damageTypes": [],
+            "condition": "Postura Firme: +1 ao terminar o turno sem se deslocar voluntariamente mais de 1,5 m, desde que participe ativamente do combate (L23)",
+            "bonusIfSwitch": 0
+          },
+          {
+            "when": "uso",
+            "amount": 1,
+            "faixa": null,
+            "per": null,
+            "damageTypes": [],
+            "condition": "Proteção Efetiva: +1 ao impedir ou reduzir o dano que um aliado receberia (L25); limite compartilhado com Domínio de Campo (L30)",
+            "bonusIfSwitch": 0
+          },
+          {
+            "when": "uso",
+            "amount": 1,
+            "faixa": null,
+            "per": null,
+            "damageTypes": [],
+            "condition": "Domínio de Campo: +1 ao reduzir o deslocamento, derrubar ou restringir um inimigo; zonas persistentes contam só na primeira aplicação efetiva por ativação (L27)",
+            "bonusIfSwitch": 0
+          }
+        ],
+        "losses": [
+          {
+            "when": "turno",
+            "amount": 2,
+            "condition": "deslocar-se voluntariamente mais de 1,5 m: perde 2, uma vez por turno (L34)"
+          },
+          {
+            "when": "uso",
+            "amount": 1,
+            "condition": "ser empurrado ou derrubado: perde 1 por evento, até 2 por ciclo (L36)"
+          },
+          {
+            "when": "inconsciente",
+            "amount": null,
+            "condition": "ficar Inconsciente: perde todas (L38)"
+          },
+          {
+            "when": "combate",
+            "amount": null,
+            "condition": "encerrar o combate: todas desaparecem (L40)"
+          }
+        ],
+        "spends": [],
+        "tiers": [
+          {
+            "at": 2,
+            "buff": [
+              {
+                "target": "aliado",
+                "stat": "defesa",
+                "value": 1,
+                "dice": "",
+                "attr": "",
+                "attrNeg": false,
+                "attrOpt": [],
+                "attrHalf": false,
+                "duration": "enquanto-acumulo",
+                "turns": null,
+                "turnsAttr": "",
+                "stacking": "nao-acumula",
+                "condition": "aliados adjacentes: +1 em Esquiva ou Bloqueio, à escolha do praticante (L85); não acumula entre Ameixeiras (L87)",
+                "minBreathingLevel": null,
+                "when": ""
+              }
+            ],
+            "damage": [],
+            "apply": [],
+            "note": "2 Raízes: Enraizamento. Vantagem em FOR para resistir a deslocamentos forçados (L83); Sombra Protetora (L85-L89). Benefícios enquanto houver 2 Raízes (L89)."
+          },
+          {
+            "at": 4,
+            "buff": [
+              {
+                "target": "self",
+                "stat": "rd",
+                "value": 2,
+                "dice": "",
+                "attr": "",
+                "attrNeg": false,
+                "attrOpt": [],
+                "attrHalf": false,
+                "duration": "enquanto-acumulo",
+                "turns": null,
+                "turnsAttr": "",
+                "stacking": "nao-acumula",
+                "condition": "Redução de Dano 2 contra Cortante, Perfurante e Concussão (L93); aplicada por acerto (L95)",
+                "minBreathingLevel": null,
+                "when": ""
+              }
+            ],
+            "damage": [],
+            "apply": [],
+            "note": "4 Raízes: Casca Espiritual, RD 2 (L93) e Compartilhar Vigor (L97-L101)."
+          },
+          {
+            "at": 5,
+            "buff": [],
+            "damage": [],
+            "apply": [],
+            "note": "5 Raízes: Florescer Invernal, Jardim do Inverno (L103-L115) e Sacrifício Supremo, que libera a 12ª Forma com Nível 4 (L117)."
+          }
+        ],
+        "recover": null,
+        "clearsAt": "combate"
+      }
+    ],
+    "states": [],
+    "limits": {
+      "perTurn": null,
+      "perCombat": null,
+      "perRound": null,
+      "cooldown": null
+    }
+  },
+  "folder": "e514ebf8b3c473b7",
+  "sort": 120,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

@@ -3,17 +3,17 @@
   "_key": "!items!656b4367476bdbfe",
   "name": "2ª Forma - Cascata Purificadora",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_tinta.webp",
   "system": {
     "breathing": "tinta",
-    "catalogId": "",
+    "catalogId": "tinta_03",
     "itemKey": "tinta.2",
     "groupKey": "",
     "variantLabel": "",
     "order": 2,
-    "name": "Cascata Purificadora",
-    "nameJp": "",
-    "sheet": "Respiração da Tinta.md:121",
+    "name": "2ª Forma - Cascata Purificadora",
+    "nameJp": "Ni no Kata - Kiyome no Taki",
+    "sheet": "Respiração da Tinta.md:L121-L141",
     "maneuver": {
       "label": "Especial",
       "mode": "one",
@@ -23,7 +23,8 @@
     },
     "requiredBreathingLevel": 1,
     "levelsShared": false,
-    "note": "Ni no Kata - Kiyome no Taki Tipo de Manobra: Especial Alcance: 9m. O praticante manifesta uma cascata de tinta branca que remove impurezas, estabiliza ferimentos e restaura a vitalidade de um aliado. Não remove Exaustão, Dano de Ferida, Morte ou condições permanentes. Sinergia: Se o aliado possuir Kanji Verde, os dados de cura desta Forma serão maximizados. Uma vez por aliado por combate.",
+    "niveisSaoQuantidade": false,
+    "note": "",
     "levels": [
       {
         "level": 1,
@@ -32,11 +33,11 @@
         "push": null,
         "gap": "",
         "mechanic": "texto",
-        "source": "Respiração da Tinta.md",
         "cost": {
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -67,12 +68,24 @@
         },
         "area": null,
         "move": null,
-        "range": null,
+        "range": {
+          "m": 9,
+          "target": "aliado"
+        },
         "requires": [],
-        "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 1 - Remove até duas condições entre Sangramento, Envenenamento, Em Chamas, Derrubado, Desequilibrado e Surdez Parcial. 3 PDR."
+        "choice": [
+          "sangramento",
+          "envenenado",
+          "em_chamas",
+          "derrubado",
+          "desequilibrado",
+          "surdez_parcial"
         ],
+        "unresolved": [
+          "L131: remove até duas condições entre as seis listadas em choice: a escolha de até duas não tem campo."
+        ],
+        "maneuver": null,
+        "source": "Respiração da Tinta.md:L131",
         "note": "Nível 1 - Remove até duas condições entre Sangramento, Envenenamento, Em Chamas, Derrubado, Desequilibrado e Surdez Parcial. 3 PDR."
       },
       {
@@ -82,11 +95,11 @@
         "push": null,
         "gap": "",
         "mechanic": "texto",
-        "source": "Respiração da Tinta.md",
         "cost": {
           "pdr": 5,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -117,12 +130,26 @@
         },
         "area": null,
         "move": null,
-        "range": null,
+        "range": {
+          "m": 9,
+          "target": "aliado"
+        },
         "requires": [],
-        "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 2 - Também poderá remover Desorientado e Atordoamento. 5 PDR."
+        "choice": [
+          "sangramento",
+          "envenenado",
+          "em_chamas",
+          "derrubado",
+          "desequilibrado",
+          "surdez_parcial",
+          "desorientado",
+          "atordoado"
         ],
+        "unresolved": [
+          "L133: a escolha de até duas condições do Nível 1 continua valendo, sem campo de escolha no contrato."
+        ],
+        "maneuver": null,
+        "source": "Respiração da Tinta.md:L133",
         "note": "Nível 2 - Também poderá remover Desorientado e Atordoamento. 5 PDR."
       },
       {
@@ -131,12 +158,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Tinta.md",
+        "mechanic": "recurso",
         "cost": {
           "pdr": 8,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -158,7 +185,26 @@
         "test": null,
         "apply": [],
         "buff": [],
-        "resource": [],
+        "resource": [
+          {
+            "name": "PDV",
+            "target": "aliado",
+            "gain": 0,
+            "spend": 0,
+            "cap": null,
+            "when": "uso",
+            "per": null,
+            "condition": "recupera 3d8 + FDV de PDV (L135)",
+            "mode": "",
+            "dice": "3d8",
+            "attrs": [
+              "FDV"
+            ],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
         "limits": {
           "perTurn": null,
           "perCombat": null,
@@ -167,26 +213,58 @@
         },
         "area": null,
         "move": null,
-        "range": null,
+        "range": {
+          "m": 9,
+          "target": "aliado"
+        },
         "requires": [],
-        "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 3 - Também poderá remover Paralisia. Além disso, recupera 3d8 + FDV de PDV. 8 PDR."
+        "choice": [
+          "sangramento",
+          "envenenado",
+          "em_chamas",
+          "derrubado",
+          "desequilibrado",
+          "surdez_parcial",
+          "desorientado",
+          "atordoado",
+          "paralisado"
         ],
+        "unresolved": [
+          "L135: a escolha de até duas condições do Nível 1 continua valendo, sem campo de escolha no contrato."
+        ],
+        "maneuver": null,
+        "source": "Respiração da Tinta.md:L135",
         "note": "Nível 3 - Também poderá remover Paralisia. Além disso, recupera 3d8 + FDV de PDV. 8 PDR."
       },
       {
         "level": 4,
-        "remove": [],
-        "immunity": [],
+        "remove": [
+          "sangramento",
+          "envenenado",
+          "em_chamas",
+          "derrubado",
+          "desequilibrado",
+          "surdez_parcial",
+          "desorientado",
+          "atordoado",
+          "paralisado"
+        ],
+        "immunity": [
+          "sangramento",
+          "envenenado",
+          "em_chamas",
+          "derrubado",
+          "desequilibrado",
+          "surdez_parcial"
+        ],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Tinta.md",
+        "mechanic": "recurso",
         "cost": {
           "pdr": 12,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -208,7 +286,26 @@
         "test": null,
         "apply": [],
         "buff": [],
-        "resource": [],
+        "resource": [
+          {
+            "name": "PDV",
+            "target": "aliado",
+            "gain": 0,
+            "spend": 0,
+            "cap": null,
+            "when": "uso",
+            "per": null,
+            "condition": "recupera 4d8 + FDV de PDV (L137)",
+            "mode": "",
+            "dice": "4d8",
+            "attrs": [
+              "FDV"
+            ],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
         "limits": {
           "perTurn": null,
           "perCombat": null,
@@ -217,19 +314,27 @@
         },
         "area": null,
         "move": null,
-        "range": null,
+        "range": {
+          "m": 9,
+          "target": "aliado"
+        },
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 4 - Remove todas as condições elegíveis e recupera 4d8 + FDV de PDV. O aliado fica imune às condições listadas no Nível 1 até o início de seu próximo turno. 12 PDR."
+          "L137: a imunidade do aliado vale até o início do próximo turno dele: a duração da imunidade não tem campo."
         ],
+        "maneuver": null,
+        "source": "Respiração da Tinta.md:L137",
         "note": "Nível 4 - Remove todas as condições elegíveis e recupera 4d8 + FDV de PDV. O aliado fica imune às condições listadas no Nível 1 até o início de seu próximo turno. 12 PDR."
       }
     ],
     "variants": [],
     "effects": [],
     "uncertain": [],
-    "unresolved": [],
+    "unresolved": [
+      "L139: não remove Exaustão, Dano de Ferida, Morte ou condições permanentes: limite de remoção sem campo.",
+      "L141: Sinergia com Kanji Verde: os dados de cura são maximizados, uma vez por aliado por combate: sem campo."
+    ],
     "source": "Respiração da Tinta.md"
   },
   "folder": "849df7619d38ed0e",

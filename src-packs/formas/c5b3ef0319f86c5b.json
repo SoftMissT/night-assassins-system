@@ -3,7 +3,7 @@
   "_key": "!items!c5b3ef0319f86c5b",
   "name": "8ª Forma - Ofuscamento",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_nevoa.webp",
   "system": {
     "breathing": "nevoa",
     "catalogId": "nevoa_08",
@@ -23,6 +23,7 @@
     },
     "requiredBreathingLevel": 2,
     "levelsShared": false,
+    "niveisSaoQuantidade": false,
     "note": "",
     "levels": [
       {
@@ -36,6 +37,7 @@
           "pdr": null,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -71,7 +73,8 @@
         "choice": [],
         "unresolved": [],
         "source": "Respiração da Névoa.md:L237",
-        "note": "Nível 1 - Não é possível utilizar esta Forma."
+        "note": "Nível 1 - Não é possível utilizar esta Forma.",
+        "maneuver": null
       },
       {
         "level": 2,
@@ -84,6 +87,7 @@
           "pdr": 5,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -138,6 +142,7 @@
         "unresolved": [
           "L239: Exaustão: o praticante e o aliado não recebem novos níveis de Exaustão durante o efeito: imunidade não tipada."
         ],
+        "maneuver": null,
         "source": "Respiração da Névoa.md:L239; Respiração da Névoa.md:L235; Respiração da Névoa.md:L245; Respiração da Névoa.md:L247; Respiração da Névoa.md:L251",
         "note": "Nível 2 - Um inimigo escolhido recebe -3 em Acerto contra o praticante e um aliado escolhido. Ambos não recebem novos níveis de Exaustão durante o efeito. 5 PDR."
       },
@@ -152,6 +157,7 @@
           "pdr": 5,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -240,6 +246,7 @@
         "unresolved": [
           "L239: Exaustão: o praticante e o aliado não recebem novos níveis de Exaustão durante o efeito: imunidade não tipada."
         ],
+        "maneuver": null,
         "source": "Respiração da Névoa.md:L241; Respiração da Névoa.md:L235; Respiração da Névoa.md:L245; Respiração da Névoa.md:L247; Respiração da Névoa.md:L251",
         "note": "Nível 3 - Mantém os efeitos anteriores. O praticante e o aliado recebem +2 em Acerto contra o inimigo afetado. 5 PDR."
       },
@@ -254,6 +261,7 @@
           "pdr": 6,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -343,6 +351,7 @@
           "L243: Acertos Críticos do inimigo escolhido contra o praticante ou aliado causam dano normal: regra de crítico por alvo não tem campo.",
           "L249: a proteção de Nível 4 vale só contra o inimigo escolhido: escopo de proteção por alvo não tipado."
         ],
+        "maneuver": null,
         "source": "Respiração da Névoa.md:L243; Respiração da Névoa.md:L235; Respiração da Névoa.md:L245; Respiração da Névoa.md:L247; Respiração da Névoa.md:L249; Respiração da Névoa.md:L251",
         "note": "Nível 4 - Mantém os efeitos anteriores. Os Acertos Críticos desse inimigo contra o praticante ou aliado causam dano normal, sem multiplicador de Crítico. 6 PDR."
       }

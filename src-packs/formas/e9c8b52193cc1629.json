@@ -3,7 +3,7 @@
   "_key": "!items!e9c8b52193cc1629",
   "name": "5º Estilo - Baile de Primavera",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_cerejeira.webp",
   "system": {
     "breathing": "cerejeira",
     "catalogId": "cerejeira_05",
@@ -11,9 +11,9 @@
     "groupKey": "",
     "variantLabel": "",
     "order": 5,
-    "name": "Baile de Primavera",
-    "nameJp": "",
-    "sheet": "Respiração da Cerejeira.md:142",
+    "name": "5º Estilo - Baile de Primavera",
+    "nameJp": "Go no Kata - Supuringuburu",
+    "sheet": "Respiração da Cerejeira.md:L142-L160",
     "maneuver": {
       "label": "Reação",
       "mode": "one",
@@ -23,7 +23,8 @@
     },
     "requiredBreathingLevel": 1,
     "levelsShared": false,
-    "note": "Go no Kata - Supuringuburu Tipo de Manobra: Reação O praticante aproveita uma abertura criada por um aliado para realizar um ataque complementar, acompanhando seus movimentos como uma dança sincronizada. Requisito: Um aliado deverá acertar um Ataque Padrão contra um inimigo que esteja dentro do alcance da arma do praticante. A técnica consome uma Reação e somente poderá ser utilizada se o inimigo estiver dentro do alcance da arma do praticante.",
+    "niveisSaoQuantidade": false,
+    "note": "",
     "levels": [
       {
         "level": 1,
@@ -31,12 +32,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Cerejeira.md",
+        "mechanic": "reacao-contra-ataque",
         "cost": {
           "pdr": 1,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -44,7 +45,7 @@
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
+          "roll": "acerto",
           "bonus": 0,
           "advantage": false,
           "count": 1,
@@ -54,7 +55,46 @@
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
+        "damage": [
+          {
+            "dice": "",
+            "flat": 0,
+            "attrs": [],
+            "weapon": {
+              "mode": "soma",
+              "multiplier": 1,
+              "attrsBefore": []
+            },
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "da-arma",
+            "scope": "contra-ataque",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          },
+          {
+            "dice": "1d4",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "indefinido",
+            "scope": "contra-ataque",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
         "test": null,
         "apply": [],
         "buff": [],
@@ -68,11 +108,16 @@
         "area": null,
         "move": null,
         "range": null,
-        "requires": [],
-        "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 1 - Acrescenta 1d4 de dano ao ataque complementar. 1 PDR."
+        "requires": [
+          {
+            "kind": "aliado-proximo",
+            "value": "aliado acertou Ataque Padrão contra inimigo no alcance da arma (L150)"
+          }
         ],
+        "choice": [],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração da Cerejeira.md:L152",
         "note": "Nível 1 - Acrescenta 1d4 de dano ao ataque complementar. 1 PDR."
       },
       {
@@ -81,12 +126,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Cerejeira.md",
+        "mechanic": "reacao-contra-ataque",
         "cost": {
           "pdr": 1,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -94,7 +139,7 @@
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
+          "roll": "acerto",
           "bonus": 0,
           "advantage": false,
           "count": 1,
@@ -104,7 +149,46 @@
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
+        "damage": [
+          {
+            "dice": "",
+            "flat": 0,
+            "attrs": [],
+            "weapon": {
+              "mode": "soma",
+              "multiplier": 1,
+              "attrsBefore": []
+            },
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "da-arma",
+            "scope": "contra-ataque",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          },
+          {
+            "dice": "2d4",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "indefinido",
+            "scope": "contra-ataque",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
         "test": null,
         "apply": [],
         "buff": [],
@@ -118,11 +202,16 @@
         "area": null,
         "move": null,
         "range": null,
-        "requires": [],
-        "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 2 - O dano aumenta para 2d4. 1 PDR."
+        "requires": [
+          {
+            "kind": "aliado-proximo",
+            "value": "aliado acertou Ataque Padrão contra inimigo no alcance da arma (L150)"
+          }
         ],
+        "choice": [],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração da Cerejeira.md:L154",
         "note": "Nível 2 - O dano aumenta para 2d4. 1 PDR."
       },
       {
@@ -131,12 +220,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Cerejeira.md",
+        "mechanic": "reacao-contra-ataque",
         "cost": {
           "pdr": 2,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -144,7 +233,7 @@
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
+          "roll": "acerto",
           "bonus": 0,
           "advantage": false,
           "count": 1,
@@ -154,7 +243,46 @@
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
+        "damage": [
+          {
+            "dice": "",
+            "flat": 0,
+            "attrs": [],
+            "weapon": {
+              "mode": "soma",
+              "multiplier": 1,
+              "attrsBefore": []
+            },
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "da-arma",
+            "scope": "contra-ataque",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          },
+          {
+            "dice": "3d4",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "indefinido",
+            "scope": "contra-ataque",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
         "test": null,
         "apply": [],
         "buff": [],
@@ -168,11 +296,16 @@
         "area": null,
         "move": null,
         "range": null,
-        "requires": [],
-        "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 3 - O dano aumenta para 3d4. Em caso de Acerto Crítico, poderá empurrar o inimigo 2m, encerrando seu engajamento com os aliados. 2 PDR."
+        "requires": [
+          {
+            "kind": "aliado-proximo",
+            "value": "aliado acertou Ataque Padrão contra inimigo no alcance da arma (L150)"
+          }
         ],
+        "choice": [],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração da Cerejeira.md:L156",
         "note": "Nível 3 - O dano aumenta para 3d4. Em caso de Acerto Crítico, poderá empurrar o inimigo 2m, encerrando seu engajamento com os aliados. 2 PDR."
       },
       {
@@ -181,12 +314,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Cerejeira.md",
+        "mechanic": "reacao-contra-ataque",
         "cost": {
           "pdr": 2,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -194,7 +327,7 @@
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
+          "roll": "acerto",
           "bonus": 0,
           "advantage": false,
           "count": 1,
@@ -204,7 +337,46 @@
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
+        "damage": [
+          {
+            "dice": "",
+            "flat": 0,
+            "attrs": [],
+            "weapon": {
+              "mode": "soma",
+              "multiplier": 1,
+              "attrsBefore": []
+            },
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "da-arma",
+            "scope": "contra-ataque",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          },
+          {
+            "dice": "4d4",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "indefinido",
+            "scope": "contra-ataque",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
         "test": null,
         "apply": [],
         "buff": [],
@@ -218,22 +390,31 @@
         "area": null,
         "move": null,
         "range": null,
-        "requires": [],
-        "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 4 - O dano aumenta para 4d4. Mantém o empurrão de 2m em caso de crítico e anula as Resistências do inimigo até o início do próximo turno dele. 2 PDR."
+        "requires": [
+          {
+            "kind": "aliado-proximo",
+            "value": "aliado acertou Ataque Padrão contra inimigo no alcance da arma (L150)"
+          }
         ],
+        "choice": [],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração da Cerejeira.md:L158",
         "note": "Nível 4 - O dano aumenta para 4d4. Mantém o empurrão de 2m em caso de crítico e anula as Resistências do inimigo até o início do próximo turno dele. 2 PDR."
       }
     ],
     "variants": [],
     "effects": [],
     "uncertain": [],
-    "unresolved": [],
+    "unresolved": [
+      "L156: empurrão de 2 m só em Acerto Crítico, encerrando o engajamento com os aliados: o push do contrato é incondicional.",
+      "L158: Resistências do inimigo anuladas até o início do próximo turno dele: duração de anulação sem campo.",
+      "L160: só pode ser usada se o inimigo estiver dentro do alcance da arma do praticante: requisito de alcance sem campo (distancia-minima mede o oposto)."
+    ],
     "source": "Respiração da Cerejeira.md"
   },
   "folder": "b16fd89fdfbfdfe5",
-  "sort": 40,
+  "sort": 50,
   "flags": {},
   "effects": [],
   "_stats": {}

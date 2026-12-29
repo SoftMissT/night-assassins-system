@@ -3,7 +3,7 @@
   "_key": "!items!5c8598d0ea129b11",
   "name": "4º Estilo - Salto da Raiz Profunda",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_ameixeira.webp",
   "system": {
     "breathing": "ameixeira",
     "catalogId": "",
@@ -11,9 +11,9 @@
     "groupKey": "",
     "variantLabel": "",
     "order": 4,
-    "name": "Salto da Raiz Profunda",
-    "nameJp": "",
-    "sheet": "Respiração da Ameixeira.md:195",
+    "name": "4º Estilo - Salto da Raiz Profunda",
+    "nameJp": "Shi no Kata - Shin no Ne",
+    "sheet": "Respiração da Ameixeira.md:L195-L215",
     "maneuver": {
       "label": "Movimento",
       "mode": "one",
@@ -23,7 +23,8 @@
     },
     "requiredBreathingLevel": 1,
     "levelsShared": false,
-    "note": "Shi no Kata - Shin no Ne Tipo de Manobra: Movimento O praticante realiza um salto explosivo e, ao aterrissar, provoca um impacto que desestabiliza os inimigos próximos. Todos os inimigos adjacentes ao ponto de pouso recebem Desvantagem em seu próximo ataque até o início do próximo turno do praticante. O salto ignora Terreno Difícil e não provoca perda de Raízes por deslocamento voluntário. Entretanto, não concede Postura Firme nem permite receber Solo Sagrado nesse turno.",
+    "niveisSaoQuantidade": false,
+    "note": "",
     "levels": [
       {
         "level": 1,
@@ -31,12 +32,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Ameixeira.md",
+        "mechanic": "status-no-alvo",
         "cost": {
           "pdr": 2,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -56,7 +57,24 @@
         },
         "damage": [],
         "test": null,
-        "apply": [],
+        "apply": [
+          {
+            "status": "desvantagem",
+            "dice": "",
+            "flat": 0,
+            "amountAttrs": [],
+            "perTurn": false,
+            "duration": {
+              "turns": null,
+              "until": "proximo-turno"
+            },
+            "stacking": "nenhum",
+            "condition": "sempre",
+            "once": false,
+            "test": null,
+            "recover": ""
+          }
+        ],
         "buff": [],
         "resource": [],
         "limits": {
@@ -66,13 +84,16 @@
           "cooldown": null
         },
         "area": null,
-        "move": null,
+        "move": {
+          "distance": 9,
+          "noOA": false
+        },
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 1 - Salta até 9m. 2 PDR."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração da Ameixeira.md:L203; Respiração da Ameixeira.md:L197; Respiração da Ameixeira.md:L211; Respiração da Ameixeira.md:L213; Respiração da Ameixeira.md:L215",
         "note": "Nível 1 - Salta até 9m. 2 PDR."
       },
       {
@@ -81,12 +102,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Ameixeira.md",
+        "mechanic": "status-no-alvo",
         "cost": {
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -106,7 +127,24 @@
         },
         "damage": [],
         "test": null,
-        "apply": [],
+        "apply": [
+          {
+            "status": "desvantagem",
+            "dice": "",
+            "flat": 0,
+            "amountAttrs": [],
+            "perTurn": false,
+            "duration": {
+              "turns": null,
+              "until": "proximo-turno"
+            },
+            "stacking": "nenhum",
+            "condition": "sempre",
+            "once": false,
+            "test": null,
+            "recover": ""
+          }
+        ],
         "buff": [],
         "resource": [],
         "limits": {
@@ -116,13 +154,16 @@
           "cooldown": null
         },
         "area": null,
-        "move": null,
+        "move": {
+          "distance": 12,
+          "noOA": false
+        },
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 2 - O alcance aumenta para 12m. 3 PDR."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração da Ameixeira.md:L205; Respiração da Ameixeira.md:L197; Respiração da Ameixeira.md:L211; Respiração da Ameixeira.md:L213; Respiração da Ameixeira.md:L215",
         "note": "Nível 2 - O alcance aumenta para 12m. 3 PDR."
       },
       {
@@ -131,12 +172,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Ameixeira.md",
+        "mechanic": "status-no-alvo",
         "cost": {
           "pdr": 4,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -156,7 +197,24 @@
         },
         "damage": [],
         "test": null,
-        "apply": [],
+        "apply": [
+          {
+            "status": "desvantagem",
+            "dice": "",
+            "flat": 0,
+            "amountAttrs": [],
+            "perTurn": false,
+            "duration": {
+              "turns": null,
+              "until": "proximo-turno"
+            },
+            "stacking": "nenhum",
+            "condition": "sempre",
+            "once": false,
+            "test": null,
+            "recover": ""
+          }
+        ],
         "buff": [],
         "resource": [],
         "limits": {
@@ -166,13 +224,16 @@
           "cooldown": null
         },
         "area": null,
-        "move": null,
+        "move": {
+          "distance": 15,
+          "noOA": false
+        },
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 3 - O alcance aumenta para 15m. 4 PDR."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração da Ameixeira.md:L207; Respiração da Ameixeira.md:L197; Respiração da Ameixeira.md:L211; Respiração da Ameixeira.md:L213; Respiração da Ameixeira.md:L215",
         "note": "Nível 3 - O alcance aumenta para 15m. 4 PDR."
       },
       {
@@ -181,12 +242,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Ameixeira.md",
+        "mechanic": "status-no-alvo",
         "cost": {
           "pdr": 5,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -206,7 +267,24 @@
         },
         "damage": [],
         "test": null,
-        "apply": [],
+        "apply": [
+          {
+            "status": "desvantagem",
+            "dice": "",
+            "flat": 0,
+            "amountAttrs": [],
+            "perTurn": false,
+            "duration": {
+              "turns": null,
+              "until": "proximo-turno"
+            },
+            "stacking": "nenhum",
+            "condition": "sempre",
+            "once": false,
+            "test": null,
+            "recover": ""
+          }
+        ],
         "buff": [],
         "resource": [],
         "limits": {
@@ -216,20 +294,26 @@
           "cooldown": null
         },
         "area": null,
-        "move": null,
+        "move": {
+          "distance": 18,
+          "noOA": false
+        },
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 4 - O alcance aumenta para 18m. 5 PDR."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração da Ameixeira.md:L209; Respiração da Ameixeira.md:L197; Respiração da Ameixeira.md:L211; Respiração da Ameixeira.md:L213; Respiração da Ameixeira.md:L215",
         "note": "Nível 4 - O alcance aumenta para 18m. 5 PDR."
       }
     ],
     "variants": [],
     "effects": [],
     "uncertain": [],
-    "unresolved": [],
+    "unresolved": [
+      "L213: o salto ignora Terreno Difícil e não provoca perda de Raízes por deslocamento voluntário: exceção à passiva, sem campo.",
+      "L215: não concede Postura Firme nem permite Solo Sagrado no turno: exclusão de benefícios, sem campo."
+    ],
     "source": "Respiração da Ameixeira.md"
   },
   "folder": "e514ebf8b3c473b7",

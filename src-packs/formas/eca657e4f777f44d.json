@@ -3,7 +3,7 @@
   "_key": "!items!eca657e4f777f44d",
   "name": "15ª Forma - O Dragão Levanta a Cabeça",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_nevasca.webp",
   "system": {
     "breathing": "nevasca",
     "catalogId": "",
@@ -23,6 +23,7 @@
     },
     "requiredBreathingLevel": 1,
     "levelsShared": false,
+    "niveisSaoQuantidade": false,
     "note": "",
     "levels": [
       {
@@ -36,6 +37,7 @@
           "pdr": 10,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -187,6 +189,7 @@
           "L643: 5 Cristais: se acertar, o inimigo não usa Reações até o início do próximo turno: restrição de Reação não tipada.",
           "L651-L659: Dragão Acordado: uma utilização por combate, Flutuando e Fluxo sem custo extra: limite de combate e efeito de condição não tipados."
         ],
+        "maneuver": null,
         "source": "Respiração da Nevasca.md:L625; Respiração da Nevasca.md:L637; Respiração da Nevasca.md:L639; Respiração da Nevasca.md:L641; Respiração da Nevasca.md:L643; Respiração da Nevasca.md:L649",
         "note": "Nível 1 - Causa 5d8 de Dano Congelante. 10 PDR."
       },
@@ -201,6 +204,7 @@
           "pdr": 11,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -352,6 +356,7 @@
           "L643: 5 Cristais: se acertar, o inimigo não usa Reações até o início do próximo turno: restrição de Reação não tipada.",
           "L651-L659: Dragão Acordado: uma utilização por combate, Flutuando e Fluxo sem custo extra: limite de combate e efeito de condição não tipados."
         ],
+        "maneuver": null,
         "source": "Respiração da Nevasca.md:L627; Respiração da Nevasca.md:L637; Respiração da Nevasca.md:L639; Respiração da Nevasca.md:L641; Respiração da Nevasca.md:L643; Respiração da Nevasca.md:L649",
         "note": "Nível 2 - O dano aumenta para 6d10. 11 PDR."
       },
@@ -366,6 +371,7 @@
           "pdr": 12,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -517,6 +523,7 @@
           "L643: 5 Cristais: se acertar, o inimigo não usa Reações até o início do próximo turno: restrição de Reação não tipada.",
           "L651-L659: Dragão Acordado: uma utilização por combate, Flutuando e Fluxo sem custo extra: limite de combate e efeito de condição não tipados."
         ],
+        "maneuver": null,
         "source": "Respiração da Nevasca.md:L629; Respiração da Nevasca.md:L637; Respiração da Nevasca.md:L639; Respiração da Nevasca.md:L641; Respiração da Nevasca.md:L643; Respiração da Nevasca.md:L649",
         "note": "Nível 3 - O dano aumenta para 7d10. 12 PDR."
       },
@@ -531,6 +538,7 @@
           "pdr": 13,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -682,6 +690,7 @@
           "L643: 5 Cristais: se acertar, o inimigo não usa Reações até o início do próximo turno: restrição de Reação não tipada.",
           "L651-L659: Dragão Acordado: uma utilização por combate, Flutuando e Fluxo sem custo extra: limite de combate e efeito de condição não tipados."
         ],
+        "maneuver": null,
         "source": "Respiração da Nevasca.md:L631; Respiração da Nevasca.md:L637; Respiração da Nevasca.md:L639; Respiração da Nevasca.md:L641; Respiração da Nevasca.md:L643; Respiração da Nevasca.md:L649",
         "note": "Nível 4 - O dano aumenta para 8d10. 13 PDR."
       }

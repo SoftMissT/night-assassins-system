@@ -3,17 +3,17 @@
   "_key": "!items!569c1c44157aeecc",
   "name": "6º Estilo - Pata de Gatinha do Amor",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_amor.webp",
   "system": {
     "breathing": "amor",
-    "catalogId": "",
+    "catalogId": "amor_06",
     "itemKey": "amor.6",
     "groupKey": "",
     "variantLabel": "",
     "order": 6,
-    "name": "Pata de Gatinha do Amor",
-    "nameJp": "",
-    "sheet": "Respiração do Amor.md:188",
+    "name": "6º Estilo - Pata de Gatinha do Amor",
+    "nameJp": "Roku no Kata - Neko Ashi Koi Kaze",
+    "sheet": "Respiração do Amor.md:L188-L216",
     "maneuver": {
       "label": "Reação",
       "mode": "one",
@@ -23,7 +23,8 @@
     },
     "requiredBreathingLevel": 1,
     "levelsShared": false,
-    "note": "Roku no Kata - Neko Ashi Koi Kaze Tipo de Manobra: Reação O praticante utiliza movimentos helicoidais da arma para interceptar um ataque, girando e retraindo a lâmina para fortalecer o Bloqueio. A técnica deve ser declarada após o anúncio do ataque inimigo, mas antes de sua rolagem de Acerto. Não funciona contra ataques que impossibilitem Bloqueio ou impeçam Reações.",
+    "niveisSaoQuantidade": false,
+    "note": "",
     "levels": [
       {
         "level": 1,
@@ -31,12 +32,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Amor.md",
+        "mechanic": "reacao-bloqueio",
         "cost": {
           "pdr": 2,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -57,7 +58,25 @@
         "damage": [],
         "test": null,
         "apply": [],
-        "buff": [],
+        "buff": [
+          {
+            "target": "self",
+            "stat": "bloqueio",
+            "value": 2,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "reacao",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "+2 em Bloqueio contra o ataque anunciado (L196)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
         "resource": [],
         "limits": {
           "perTurn": null,
@@ -70,9 +89,9 @@
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 1 - Recebe +2 em Bloqueio contra o ataque. 2 PDR."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração do Amor.md:L196",
         "note": "Nível 1 - Recebe +2 em Bloqueio contra o ataque. 2 PDR."
       },
       {
@@ -81,12 +100,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Amor.md",
+        "mechanic": "reacao-bloqueio",
         "cost": {
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -107,7 +126,25 @@
         "damage": [],
         "test": null,
         "apply": [],
-        "buff": [],
+        "buff": [
+          {
+            "target": "self",
+            "stat": "bloqueio",
+            "value": 3,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "reacao",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "+3 em Bloqueio contra o ataque anunciado (L198)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
         "resource": [],
         "limits": {
           "perTurn": null,
@@ -120,9 +157,9 @@
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 2 - O bônus aumenta para +3. 3 PDR."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração do Amor.md:L198",
         "note": "Nível 2 - O bônus aumenta para +3. 3 PDR."
       },
       {
@@ -131,12 +168,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Amor.md",
+        "mechanic": "reacao-bloqueio",
         "cost": {
           "pdr": 4,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -157,7 +194,25 @@
         "damage": [],
         "test": null,
         "apply": [],
-        "buff": [],
+        "buff": [
+          {
+            "target": "self",
+            "stat": "bloqueio",
+            "value": 4,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "reacao",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "+4 em Bloqueio contra o ataque anunciado (L200)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
         "resource": [],
         "limits": {
           "perTurn": null,
@@ -170,9 +225,9 @@
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 3 - O bônus aumenta para +4. 4 PDR."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração do Amor.md:L200",
         "note": "Nível 3 - O bônus aumenta para +4. 4 PDR."
       },
       {
@@ -181,12 +236,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Amor.md",
+        "mechanic": "reacao-bloqueio",
         "cost": {
           "pdr": 5,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -207,7 +262,25 @@
         "damage": [],
         "test": null,
         "apply": [],
-        "buff": [],
+        "buff": [
+          {
+            "target": "self",
+            "stat": "bloqueio",
+            "value": 5,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "reacao",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "+5 em Bloqueio contra o ataque anunciado (L202)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
         "resource": [],
         "limits": {
           "perTurn": null,
@@ -220,21 +293,22 @@
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 4 - O bônus aumenta para +5. 5 PDR."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração do Amor.md:L202",
         "note": "Nível 4 - O bônus aumenta para +5. 5 PDR."
       }
     ],
     "variants": [],
-    "effects": [
-      {
-        "name": "Juramento de Proteção",
-        "note": "Caso sua Fonte de Amor Eterno esteja a até 3m e seja alvo de um ataque, o praticante poderá gastar 1 PDR adicional para se colocar no lugar dela, recebendo o ataque e utilizando normalmente o bônus de Bloqueio desta técnica. Essa movimentação faz parte da Reação e não provoca Ataques de Oportunidade. Se o Bloqueio for bem-sucedido, recebe 1 Fervor, respeitando o limite de ganho da passiva. Limite: Uma utilização por rodada, respeitando a Reação disponível."
-      }
-    ],
+    "effects": [],
     "uncertain": [],
-    "unresolved": [],
+    "unresolved": [
+      "L204: a técnica é declarada depois do anúncio do ataque e antes da rolagem de Acerto inimiga: ordem de Reação sem campo.",
+      "L206: não funciona contra ataques que impeçam Bloqueio ou Reações: restrição de alvo sem campo.",
+      "L210: Juramento de Proteção: 1 PDR adicional para se colocar no lugar da Fonte (até 3 m) e receber o ataque: custo adicional fora da linha do nível, sem campo.",
+      "L214: se o Bloqueio tiver sucesso, recebe 1 Fervor, respeitando o limite da passiva: ganho do Fervor fora da passiva sem campo.",
+      "L216: uma utilização por rodada, respeitando a Reação disponível: limite de rodada sem campo."
+    ],
     "source": "Respiração do Amor.md"
   },
   "folder": "eb8834add5ea4769",

@@ -1,0 +1,366 @@
+{
+  "_id": "65322acfc328d281",
+  "_key": "!items!65322acfc328d281",
+  "name": "1º Estilo - Sementes Acopladas / Crescimento Desenfreado - Girassol Atordoante",
+  "type": "form",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_flor.webp",
+  "system": {
+    "breathing": "flores",
+    "catalogId": "",
+    "itemKey": "flores.1.3",
+    "groupKey": "flores.1",
+    "variantLabel": "Girassol Atordoante",
+    "order": 1,
+    "name": "1º Estilo - Sementes Acopladas / Crescimento Desenfreado - Girassol Atordoante",
+    "nameJp": "Ichi no Kata - Ketsugō Sareta Shushi",
+    "sheet": "Respiração das Flores.md:L102-L124",
+    "maneuver": {
+      "label": "Especial",
+      "mode": "one",
+      "keys": [
+        "especial"
+      ]
+    },
+    "requiredBreathingLevel": 1,
+    "levelsShared": false,
+    "niveisSaoQuantidade": true,
+    "note": "",
+    "levels": [
+      {
+        "level": 1,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "utilidade",
+        "cost": {
+          "pdr": 1,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "pdrSucesso": null,
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [
+          {
+            "target": "alvo",
+            "stat": "acerto",
+            "value": -2,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": 1,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "1 semente: −2 em Acerto por 1 turno (L106)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração das Flores.md:L106",
+        "note": "1 Semente - O inimigo recebe −2 em Acerto durante 1 turno."
+      },
+      {
+        "level": 2,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "status-no-alvo",
+        "cost": {
+          "pdr": 2,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "pdrSucesso": null,
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [
+          {
+            "status": "desequilibrado",
+            "dice": "",
+            "flat": 0,
+            "amountAttrs": [],
+            "perTurn": false,
+            "duration": {
+              "turns": null,
+              "until": ""
+            },
+            "stacking": "nenhum",
+            "condition": "sempre",
+            "once": false,
+            "test": null,
+            "recover": ""
+          }
+        ],
+        "buff": [
+          {
+            "target": "alvo",
+            "stat": "acerto",
+            "value": -2,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": 1,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "mantém (L106)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração das Flores.md:L108; Respiração das Flores.md:L106",
+        "note": "2 Sementes - Também recebe Desequilibrado."
+      },
+      {
+        "level": 3,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "status-no-alvo",
+        "cost": {
+          "pdr": 3,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "pdrSucesso": null,
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [
+          {
+            "status": "desorientado",
+            "dice": "",
+            "flat": 0,
+            "amountAttrs": [],
+            "perTurn": false,
+            "duration": {
+              "turns": 1,
+              "until": ""
+            },
+            "stacking": "nenhum",
+            "condition": "sempre",
+            "once": false,
+            "test": null,
+            "recover": ""
+          }
+        ],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "L110: a penalidade de Acerto do Nível 1 é substituída por Desorientado; o −2 de Acerto não é removido pelo contrato nesta linha: substituição sem campo."
+        ],
+        "maneuver": null,
+        "source": "Respiração das Flores.md:L110",
+        "note": "3 Sementes - Substitui a penalidade de Acerto por Desorientado durante 1 turno."
+      },
+      {
+        "level": 4,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "status-no-alvo",
+        "cost": {
+          "pdr": 4,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "pdrSucesso": null,
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": {
+          "attr": "VIT",
+          "cd": {
+            "base": 12,
+            "attrs": [
+              "FDV"
+            ],
+            "levelHalf": false,
+            "fromRoll": "",
+            "perDamage": null
+          },
+          "onSuccess": "nada",
+          "onFail": "status",
+          "once": "nenhum",
+          "who": "alvo"
+        },
+        "apply": [
+          {
+            "status": "atordoado",
+            "dice": "",
+            "flat": 0,
+            "amountAttrs": [],
+            "perTurn": false,
+            "duration": {
+              "turns": 1,
+              "until": ""
+            },
+            "stacking": "nenhum",
+            "condition": "falha-no-teste",
+            "once": false,
+            "test": null,
+            "recover": ""
+          },
+          {
+            "status": "desorientado",
+            "dice": "",
+            "flat": 0,
+            "amountAttrs": [],
+            "perTurn": false,
+            "duration": {
+              "turns": 1,
+              "until": ""
+            },
+            "stacking": "nenhum",
+            "condition": "sucesso-no-teste",
+            "once": false,
+            "test": null,
+            "recover": ""
+          }
+        ],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração das Flores.md:L112",
+        "note": "4 Sementes - O inimigo realiza VIT contra CD 12 + FDV do praticante. Falha: recebe Atordoamento por 1 turno. Sucesso: recebe somente Desorientado."
+      }
+    ],
+    "variants": [],
+    "effects": [],
+    "uncertain": [],
+    "unresolved": [
+      "L68: plantar semente custa 1 PDR por acerto, com limite de uma semente por acerto e quatro por inimigo: custo de plantio e limite por inimigo sem campo (o limite não é recurso do personagem).",
+      "L72: desabrochar custa 1 PDR por semente ativada, após o turno do plantio: modelado como cost.pdr igual ao número de sementes do nível (1 a 4 PDR); a ordem de plantio e desabrochar não é automática.",
+      "L74: tipos diferentes podem ser combinados, com quantidades calculadas separadamente para cada tipo: escopo sem campo.",
+      "L114: Regras das Sementes (Restrição de Movimentos, Desequilibrado, Desorientado, Atordoamento): condições descritas nos campos de cada nível."
+    ],
+    "source": "Respiração das Flores.md"
+  },
+  "folder": "ebf54b14668a0ee0",
+  "sort": 20,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

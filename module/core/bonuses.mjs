@@ -5,7 +5,6 @@
  */
 import { ATTRIBUTE_IDS } from './progression.mjs';
 import { MUNDO_TRANSPARENTE_GRADES, mundoTransparenteBonus } from './mundo-transparente.mjs';
-
 export const BONUS_CHANNELS = Object.freeze([
     'acerto',
     'bloqueio',
@@ -30,7 +29,6 @@ export const CHANNEL_LABELS = Object.freeze({
     pdrMaximo: 'PDR máximo',
     teste: 'Testes',
 });
-
 /** Nichirin Metal & Color (legacy metalFallback). Colors without a channel bonus still exist for the narrative. */
 export const METALS = Object.freeze({
     metal_cinza: 'Cinza',
@@ -59,7 +57,6 @@ function metalBonus(metal, channel, breathingLevel) {
     };
     return values[channel] ?? 0;
 }
-
 /** Blood Gift channel bonuses (legacy abilityFallback; level ≥ 6 upgrades). */
 function giftBonus(gift, channel, level) {
     if (gift === 'tato_sensitivo') {
@@ -78,7 +75,6 @@ function giftBonus(gift, channel, level) {
     }
     return 0;
 }
-
 /**
  * Permanent attribute bonuses from the Blood Gift (§4.3): Tsuyoi +1 VIT and +1 FOR;
  * Marca do Destino +2 (+3 from level 6) in the chosen attribute.
@@ -93,7 +89,6 @@ export function giftAttributeBonuses(gift, level, giftAttr = '') {
         out[giftAttr] += level >= 6 ? 3 : 2;
     return out;
 }
-
 /**
  * Resolve every channel with an auditable source list.
  * @returns {Record<string,{total:number,sources:{label:string,value:number}[]}>}
@@ -106,12 +101,23 @@ export function resolveBonuses({
     fixed = {},
     mundoTransparente = null,
 } = {}) {
-    const channels = Object.fromEntries(BONUS_CHANNELS.map((c) => [c, { total: 0, sources: [] }]));
+    const channels = Object.fromEntries(
+        BONUS_CHANNELS.map((c) => [
+            c,
+            {
+                total: 0,
+                sources: [],
+            },
+        ])
+    );
     const add = (channel, value, label) => {
         const v = Number(value) || 0;
         if (!v) return;
         channels[channel].total += v;
-        channels[channel].sources.push({ label, value: v });
+        channels[channel].sources.push({
+            label,
+            value: v,
+        });
     };
     for (const c of BONUS_CHANNELS) {
         add(c, giftBonus(gift, c, level), 'Dom do Sangue');

@@ -1,0 +1,379 @@
+{
+  "_id": "3d995d48c9f67a41",
+  "_key": "!items!3d995d48c9f67a41",
+  "name": "4º Estilo - Manto de Cártamo - À Distância - 1ª Variação",
+  "type": "form",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_flor.webp",
+  "system": {
+    "breathing": "flores",
+    "catalogId": "",
+    "itemKey": "flores.4.3",
+    "groupKey": "flores.4",
+    "variantLabel": "À Distância - 1ª Variação",
+    "order": 4,
+    "name": "4º Estilo - Manto de Cártamo - À Distância - 1ª Variação",
+    "nameJp": "Shi no Kata - Benihana Goromo",
+    "sheet": "Respiração das Flores.md:L182-L202",
+    "maneuver": {
+      "label": "Única",
+      "mode": "one",
+      "keys": [
+        "única"
+      ]
+    },
+    "requiredBreathingLevel": 1,
+    "levelsShared": true,
+    "niveisSaoQuantidade": false,
+    "note": "",
+    "levels": [
+      {
+        "level": 1,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "ataque-teste-alvo",
+        "cost": {
+          "pdr": 1,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "pdrSucesso": null,
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [
+          {
+            "dice": "1d6",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Concussão",
+            "scope": "alvo",
+            "when": "falha-no-teste",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": {
+          "attr": "ESQUIVA",
+          "cd": {
+            "base": 10,
+            "attrs": [
+              "DEX",
+              "SAB"
+            ],
+            "levelHalf": false,
+            "fromRoll": "",
+            "perDamage": null
+          },
+          "onSuccess": "nada",
+          "onFail": "dano",
+          "once": "nenhum",
+          "who": "alvo"
+        },
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração das Flores.md:L198",
+        "note": "1ª Variação - Ao errar um ataque, poderá provocar uma explosão de fertilizante. O alvo realiza Esquiva contra CD 10 + DEX + SAB. Falha: recebe 1d6 de Dano de Concussão. 1 PDR."
+      },
+      {
+        "level": 2,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "ataque-teste-alvo",
+        "cost": {
+          "pdr": 1,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "pdrSucesso": null,
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [
+          {
+            "dice": "1d6",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Concussão",
+            "scope": "alvo",
+            "when": "falha-no-teste",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": {
+          "attr": "ESQUIVA",
+          "cd": {
+            "base": 10,
+            "attrs": [
+              "DEX",
+              "SAB"
+            ],
+            "levelHalf": false,
+            "fromRoll": "",
+            "perDamage": null
+          },
+          "onSuccess": "nada",
+          "onFail": "dano",
+          "once": "nenhum",
+          "who": "alvo"
+        },
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração das Flores.md:L198",
+        "note": "1ª Variação - Ao errar um ataque, poderá provocar uma explosão de fertilizante. O alvo realiza Esquiva contra CD 10 + DEX + SAB. Falha: recebe 1d6 de Dano de Concussão. 1 PDR."
+      },
+      {
+        "level": 3,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "ataque-teste-alvo",
+        "cost": {
+          "pdr": 1,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "pdrSucesso": null,
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [
+          {
+            "dice": "1d6",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Concussão",
+            "scope": "alvo",
+            "when": "falha-no-teste",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": {
+          "attr": "ESQUIVA",
+          "cd": {
+            "base": 10,
+            "attrs": [
+              "DEX",
+              "SAB"
+            ],
+            "levelHalf": false,
+            "fromRoll": "",
+            "perDamage": null
+          },
+          "onSuccess": "nada",
+          "onFail": "dano",
+          "once": "nenhum",
+          "who": "alvo"
+        },
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração das Flores.md:L198",
+        "note": "1ª Variação - Ao errar um ataque, poderá provocar uma explosão de fertilizante. O alvo realiza Esquiva contra CD 10 + DEX + SAB. Falha: recebe 1d6 de Dano de Concussão. 1 PDR."
+      },
+      {
+        "level": 4,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "ataque-teste-alvo",
+        "cost": {
+          "pdr": 1,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "pdrSucesso": null,
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [
+          {
+            "dice": "1d6",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Concussão",
+            "scope": "alvo",
+            "when": "falha-no-teste",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": {
+          "attr": "ESQUIVA",
+          "cd": {
+            "base": 10,
+            "attrs": [
+              "DEX",
+              "SAB"
+            ],
+            "levelHalf": false,
+            "fromRoll": "",
+            "perDamage": null
+          },
+          "onSuccess": "nada",
+          "onFail": "dano",
+          "once": "nenhum",
+          "who": "alvo"
+        },
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração das Flores.md:L198",
+        "note": "1ª Variação - Ao errar um ataque, poderá provocar uma explosão de fertilizante. O alvo realiza Esquiva contra CD 10 + DEX + SAB. Falha: recebe 1d6 de Dano de Concussão. 1 PDR."
+      }
+    ],
+    "variants": [],
+    "effects": [],
+    "uncertain": [],
+    "unresolved": [
+      "L198: a explosão de fertilizante acontece ao errar o ataque: gatilho de erro tratado como falha no teste, sem campo de erro de ataque."
+    ],
+    "source": "Respiração das Flores.md"
+  },
+  "folder": "ebf54b14668a0ee0",
+  "sort": 80,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

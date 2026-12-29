@@ -3,7 +3,7 @@
   "_key": "!items!07aa531171b60f0d",
   "name": "6ª Forma - A Inveja de Rhaegal",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_dragao.webp",
   "system": {
     "breathing": "dragao",
     "catalogId": "dragao_06",
@@ -11,9 +11,9 @@
     "groupKey": "",
     "variantLabel": "",
     "order": 6,
-    "name": "A Inveja de Rhaegal",
-    "nameJp": "",
-    "sheet": "Respiração do Dragão.md:249",
+    "name": "6ª Forma - A Inveja de Rhaegal",
+    "nameJp": "Roku no Kata - Raigaru no Netamochi",
+    "sheet": "Respiração do Dragão.md:L249-L279",
     "maneuver": {
       "label": "Reação",
       "mode": "one",
@@ -23,7 +23,8 @@
     },
     "requiredBreathingLevel": 1,
     "levelsShared": false,
-    "note": "Roku no Kata - Raigaru no Netamochi Tipo de Manobra: Reação Quando um inimigo erra um ataque contra o praticante, ele poderá responder com um movimento rápido da Nichirin, produzindo uma manifestação semelhante ao bafo de um dragão. O inimigo deverá estar a até 6m. Realize uma rolagem normal de Acerto contra a Defesa do adversário.",
+    "niveisSaoQuantidade": false,
+    "note": "",
     "levels": [
       {
         "level": 1,
@@ -31,12 +32,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Dragão.md",
+        "mechanic": "reacao-contra-ataque",
         "cost": {
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -44,7 +45,7 @@
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
+          "roll": "acerto",
           "bonus": 0,
           "advantage": false,
           "count": 1,
@@ -54,7 +55,27 @@
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
+        "damage": [
+          {
+            "dice": "1d4",
+            "flat": 0,
+            "attrs": [
+              "FDV"
+            ],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Fogo",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
         "test": null,
         "apply": [],
         "buff": [],
@@ -62,17 +83,20 @@
         "limits": {
           "perTurn": null,
           "perCombat": null,
-          "perRound": null,
+          "perRound": 1,
           "cooldown": null
         },
         "area": null,
         "move": null,
-        "range": null,
+        "range": {
+          "m": 6,
+          "target": "inimigo"
+        },
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 1 - Causa 1d4 + FDV de Dano de Fogo. 3 PDR."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração do Dragão.md:L261; Respiração do Dragão.md:L259; Respiração do Dragão.md:L271; Respiração do Dragão.md:L273; Respiração do Dragão.md:L275; Respiração do Dragão.md:L277; Respiração do Dragão.md:L279",
         "note": "Nível 1 - Causa 1d4 + FDV de Dano de Fogo. 3 PDR."
       },
       {
@@ -81,12 +105,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Dragão.md",
+        "mechanic": "reacao-contra-ataque",
         "cost": {
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -94,7 +118,7 @@
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
+          "roll": "acerto",
           "bonus": 0,
           "advantage": false,
           "count": 1,
@@ -104,7 +128,27 @@
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
+        "damage": [
+          {
+            "dice": "2d4",
+            "flat": 0,
+            "attrs": [
+              "FDV"
+            ],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Fogo",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
         "test": null,
         "apply": [],
         "buff": [],
@@ -112,17 +156,20 @@
         "limits": {
           "perTurn": null,
           "perCombat": null,
-          "perRound": null,
+          "perRound": 1,
           "cooldown": null
         },
         "area": null,
         "move": null,
-        "range": null,
+        "range": {
+          "m": 6,
+          "target": "inimigo"
+        },
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 2 - O dano aumenta para 2d4 + FDV. 3 PDR."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração do Dragão.md:L263; Respiração do Dragão.md:L259; Respiração do Dragão.md:L271; Respiração do Dragão.md:L273; Respiração do Dragão.md:L275; Respiração do Dragão.md:L277; Respiração do Dragão.md:L279",
         "note": "Nível 2 - O dano aumenta para 2d4 + FDV. 3 PDR."
       },
       {
@@ -131,12 +178,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Dragão.md",
+        "mechanic": "reacao-contra-ataque",
         "cost": {
           "pdr": 4,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -144,7 +191,7 @@
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
+          "roll": "acerto",
           "bonus": 0,
           "advantage": false,
           "count": 1,
@@ -154,25 +201,66 @@
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
+        "damage": [
+          {
+            "dice": "3d4",
+            "flat": 0,
+            "attrs": [
+              "FDV"
+            ],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Fogo",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
         "test": null,
         "apply": [],
-        "buff": [],
+        "buff": [
+          {
+            "target": "self",
+            "stat": "acerto",
+            "value": 1,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "ataque",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "ataque desta Forma",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
         "resource": [],
         "limits": {
           "perTurn": null,
           "perCombat": null,
-          "perRound": null,
+          "perRound": 1,
           "cooldown": null
         },
         "area": null,
         "move": null,
-        "range": null,
+        "range": {
+          "m": 6,
+          "target": "inimigo"
+        },
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 3 - O dano aumenta para 3d4 + FDV e recebe +1 em Acerto. 4 PDR."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração do Dragão.md:L265; Respiração do Dragão.md:L259; Respiração do Dragão.md:L271; Respiração do Dragão.md:L273; Respiração do Dragão.md:L275; Respiração do Dragão.md:L277; Respiração do Dragão.md:L279",
         "note": "Nível 3 - O dano aumenta para 3d4 + FDV e recebe +1 em Acerto. 4 PDR."
       },
       {
@@ -181,12 +269,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Dragão.md",
+        "mechanic": "reacao-contra-ataque",
         "cost": {
           "pdr": 5,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -194,7 +282,7 @@
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
+          "roll": "acerto",
           "bonus": 0,
           "advantage": false,
           "count": 1,
@@ -204,41 +292,81 @@
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
+        "damage": [
+          {
+            "dice": "4d4",
+            "flat": 0,
+            "attrs": [
+              "FDV"
+            ],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Fogo",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
         "test": null,
         "apply": [],
-        "buff": [],
+        "buff": [
+          {
+            "target": "self",
+            "stat": "acerto",
+            "value": 2,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "ataque",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "ataque desta Forma",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
         "resource": [],
         "limits": {
           "perTurn": null,
           "perCombat": null,
-          "perRound": null,
+          "perRound": 1,
           "cooldown": null
         },
         "area": null,
         "move": null,
-        "range": null,
+        "range": {
+          "m": 6,
+          "target": "inimigo"
+        },
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 4 - O dano aumenta para 4d4 + FDV e recebe +2 em Acerto. 5 PDR."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração do Dragão.md:L267; Respiração do Dragão.md:L259; Respiração do Dragão.md:L271; Respiração do Dragão.md:L273; Respiração do Dragão.md:L275; Respiração do Dragão.md:L277; Respiração do Dragão.md:L279",
         "note": "Nível 4 - O dano aumenta para 4d4 + FDV e recebe +2 em Acerto. 5 PDR."
       }
     ],
     "variants": [],
-    "effects": [
-      {
-        "name": "Restrições",
-        "note": "A Reação deve ser declarada após o inimigo errar seu ataque. O contra-ataque exige uma rolagem de Acerto própria. O efeito não pode ser utilizado contra inimigos fora do alcance indicado. O dano é considerado Dano de Fogo, mas não aplica automaticamente Sangramento ou o status Em Chamas. Limite de uma utilização por rodada, respeitando a Reação disponível."
-      }
-    ],
+    "effects": [],
     "uncertain": [],
-    "unresolved": [],
+    "unresolved": [
+      "L271: a Reação deve ser declarada depois do erro do inimigo: gatilho de reação sem campo.",
+      "L279: uma utilização por rodada, respeitando a Reação disponível: limite tipado em limits.perRound.",
+      "L277: Dano de Fogo não aplica Sangramento nem Em Chamas automaticamente: regra sem campo."
+    ],
     "source": "Respiração do Dragão.md"
   },
   "folder": "307e5b08c0c09fbe",
-  "sort": 40,
+  "sort": 50,
   "flags": {},
   "effects": [],
   "_stats": {}

@@ -1,0 +1,42 @@
+{
+  "_id": "96aace9ca294ada3",
+  "_key": "!items!96aace9ca294ada3",
+  "name": "Passiva Especial - Aura de Smaug",
+  "type": "breathing-passive",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_dragao.webp",
+  "system": {
+    "breathing": "dragao",
+    "order": 2,
+    "name": "Passiva Especial - Aura de Smaug",
+    "nameJp": "",
+    "sheet": "Respiração do Dragão.md:Respiração do Dragão.md:L105-L111",
+    "kind": "estado",
+    "note": "",
+    "effects": [],
+    "uncertain": [],
+    "unresolved": [
+      "L107: a aura fica ativa até o fim do próximo turno do praticante, mesmo se o teste de DEX falhar: duração sem campo.",
+      "L109: a primeira rolagem de Acerto de Ataque Padrão com a Nichirin considera 19 ou 20 naturais como Acerto Crítico: margem de crítico por rolagem sem campo (critMin vale por Forma).",
+      "L111: o ampliação de margem termina após essa rolagem: sem campo."
+    ],
+    "source": "Respiração do Dragão.md:L107;L109;L111",
+    "resources": [],
+    "states": [
+      {
+        "name": "Aura de Smaug",
+        "effects": []
+      }
+    ],
+    "limits": {
+      "perTurn": null,
+      "perCombat": null,
+      "perRound": null,
+      "cooldown": null
+    }
+  },
+  "folder": "307e5b08c0c09fbe",
+  "sort": 100,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

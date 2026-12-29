@@ -1,0 +1,48 @@
+{
+  "_id": "bb114498abae536e",
+  "_key": "!items!bb114498abae536e",
+  "name": "Passiva Especial - Instinto de Caça",
+  "type": "breathing-passive",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_lobo.webp",
+  "system": {
+    "breathing": "lobo",
+    "order": 1,
+    "name": "Passiva Especial - Instinto de Caça",
+    "nameJp": "",
+    "sheet": "Respiração do Lobo.md:Respiração do Lobo.md:L54-L66",
+    "kind": "passiva",
+    "note": "",
+    "effects": [
+      {
+        "name": "Faro e audição",
+        "note": "+2 em testes de SAB para rastrear odores, reconhecer indivíduos pelo cheiro e identificar vestígios (L60)"
+      },
+      {
+        "name": "Nível 3",
+        "note": "o bônus de SAB aumenta para +3 (L62)"
+      },
+      {
+        "name": "Comunicação",
+        "note": "o familiar comunica descobertas por rosnados, movimentos e sinais (L64)"
+      }
+    ],
+    "uncertain": [],
+    "unresolved": [
+      "L66: não revela inimigos invisíveis, não atravessa barreiras impermeáveis a odores e não substitui Percepção do Mestre: limites sem campo; o bônus de SAB não é atributo de buff do contrato."
+    ],
+    "source": "Respiração do Lobo.md:L58;L60;L62;L64;L66",
+    "resources": [],
+    "states": [],
+    "limits": {
+      "perTurn": null,
+      "perCombat": null,
+      "perRound": null,
+      "cooldown": null
+    }
+  },
+  "folder": "9ce96fe9e40ac2c5",
+  "sort": 10,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

@@ -3,7 +3,7 @@
   "_key": "!items!d98da5f27326d3aa",
   "name": "9ª Forma - Luz Póstuma",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_estrelas.webp",
   "system": {
     "breathing": "estrelas",
     "catalogId": "",
@@ -11,9 +11,9 @@
     "groupKey": "",
     "variantLabel": "",
     "order": 9,
-    "name": "Luz Póstuma",
-    "nameJp": "",
-    "sheet": "Respiração das Estrelas.md:313",
+    "name": "9ª Forma - Luz Póstuma",
+    "nameJp": "Ku no Kata - Zanshō no Hikari",
+    "sheet": "Respiração das Estrelas.md:L313-L341",
     "maneuver": {
       "label": "Completa",
       "mode": "one",
@@ -23,7 +23,8 @@
     },
     "requiredBreathingLevel": 1,
     "levelsShared": false,
-    "note": "Ku no Kata - Zanshō no Hikari Tipo de Manobra: Completa Requisito: Pelo menos 6 Constelações ou Eco da Supernova. Alcance: 30m. O praticante concentra toda a luminosidade acumulada em um disparo de precisão extrema contra um único adversário. Consome todas as Constelações disponíveis ao declarar a Forma. Recebe +3 de Acerto e não sofre penalidades comuns de longo alcance dentro da distância permitida. Contra inimigos Atordoados, com Cegueira Parcial ou incapazes de identificar sua posição, recebe Vantagem. O inimigo mantém suas Defesas normais. Caso utilize o Eco da Supernova sem Constelações, aplica somente o dano fixo correspondente ao Nível da técnica.",
+    "niveisSaoQuantidade": false,
+    "note": "",
     "levels": [
       {
         "level": 1,
@@ -31,12 +32,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração das Estrelas.md",
+        "mechanic": "ataque",
         "cost": {
           "pdr": 8,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -44,7 +45,7 @@
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
+          "roll": "acerto",
           "bonus": 0,
           "advantage": false,
           "count": 1,
@@ -54,11 +55,103 @@
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
+        "damage": [
+          {
+            "dice": "1d8",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": {
+              "unit": "constelacao",
+              "attr": "",
+              "min": 0,
+              "max": null
+            },
+            "flatPerUnit": 0,
+            "type": "Perfurante",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          },
+          {
+            "dice": "3d8",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Perfurante",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
         "test": null,
         "apply": [],
-        "buff": [],
-        "resource": [],
+        "buff": [
+          {
+            "target": "self",
+            "stat": "acerto",
+            "value": 3,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "ataque",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "+3 em Acerto (L335)",
+            "minBreathingLevel": null,
+            "when": ""
+          },
+          {
+            "target": "self",
+            "stat": "vantagem-acerto",
+            "value": 1,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "ataque",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "alvo Atordoado, com Cegueira Parcial ou incapaz de identificar a posição (L337)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
+        "resource": [
+          {
+            "name": "Constelações",
+            "target": "self",
+            "gain": 0,
+            "spend": 0,
+            "cap": null,
+            "when": "uso",
+            "per": null,
+            "condition": "consome todas ao declarar (L325)",
+            "mode": "",
+            "dice": "",
+            "attrs": [],
+            "spendAll": true,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
         "limits": {
           "perTurn": null,
           "perCombat": null,
@@ -67,12 +160,20 @@
         },
         "area": null,
         "move": null,
-        "range": null,
-        "requires": [],
-        "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 1 - Causa 1d8 por Constelação consumida + 3d8 Perfurante. 8 PDR."
+        "range": {
+          "m": 30,
+          "target": "inimigo"
+        },
+        "requires": [
+          {
+            "kind": "recurso-minimo",
+            "value": "Constelações: 6 ou Eco da Supernova (L319)"
+          }
         ],
+        "choice": [],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração das Estrelas.md:L327; Respiração das Estrelas.md:L335; Respiração das Estrelas.md:L337; Respiração das Estrelas.md:L339; Respiração das Estrelas.md:L341",
         "note": "Nível 1 - Causa 1d8 por Constelação consumida + 3d8 Perfurante. 8 PDR."
       },
       {
@@ -81,12 +182,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração das Estrelas.md",
+        "mechanic": "ataque",
         "cost": {
           "pdr": 9,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -94,7 +195,7 @@
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
+          "roll": "acerto",
           "bonus": 0,
           "advantage": false,
           "count": 1,
@@ -104,11 +205,103 @@
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
+        "damage": [
+          {
+            "dice": "1d10",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": {
+              "unit": "constelacao",
+              "attr": "",
+              "min": 0,
+              "max": null
+            },
+            "flatPerUnit": 0,
+            "type": "Perfurante",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          },
+          {
+            "dice": "4d8",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Perfurante",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
         "test": null,
         "apply": [],
-        "buff": [],
-        "resource": [],
+        "buff": [
+          {
+            "target": "self",
+            "stat": "acerto",
+            "value": 3,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "ataque",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "+3 em Acerto (L335)",
+            "minBreathingLevel": null,
+            "when": ""
+          },
+          {
+            "target": "self",
+            "stat": "vantagem-acerto",
+            "value": 1,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "ataque",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "alvo Atordoado, com Cegueira Parcial ou incapaz de identificar a posição (L337)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
+        "resource": [
+          {
+            "name": "Constelações",
+            "target": "self",
+            "gain": 0,
+            "spend": 0,
+            "cap": null,
+            "when": "uso",
+            "per": null,
+            "condition": "consome todas ao declarar (L325)",
+            "mode": "",
+            "dice": "",
+            "attrs": [],
+            "spendAll": true,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
         "limits": {
           "perTurn": null,
           "perCombat": null,
@@ -117,12 +310,20 @@
         },
         "area": null,
         "move": null,
-        "range": null,
-        "requires": [],
-        "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 2 - O dano aumenta para 1d10 por Constelação + 4d8. 9 PDR."
+        "range": {
+          "m": 30,
+          "target": "inimigo"
+        },
+        "requires": [
+          {
+            "kind": "recurso-minimo",
+            "value": "Constelações: 6 ou Eco da Supernova (L319)"
+          }
         ],
+        "choice": [],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração das Estrelas.md:L329; Respiração das Estrelas.md:L335; Respiração das Estrelas.md:L337; Respiração das Estrelas.md:L339; Respiração das Estrelas.md:L341",
         "note": "Nível 2 - O dano aumenta para 1d10 por Constelação + 4d8. 9 PDR."
       },
       {
@@ -131,12 +332,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração das Estrelas.md",
+        "mechanic": "ataque",
         "cost": {
           "pdr": 10,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -144,7 +345,7 @@
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
+          "roll": "acerto",
           "bonus": 0,
           "advantage": false,
           "count": 1,
@@ -154,11 +355,103 @@
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
+        "damage": [
+          {
+            "dice": "2d8",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": {
+              "unit": "constelacao",
+              "attr": "",
+              "min": 0,
+              "max": null
+            },
+            "flatPerUnit": 0,
+            "type": "Perfurante",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          },
+          {
+            "dice": "5d8",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Perfurante",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
         "test": null,
         "apply": [],
-        "buff": [],
-        "resource": [],
+        "buff": [
+          {
+            "target": "self",
+            "stat": "acerto",
+            "value": 3,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "ataque",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "+3 em Acerto (L335)",
+            "minBreathingLevel": null,
+            "when": ""
+          },
+          {
+            "target": "self",
+            "stat": "vantagem-acerto",
+            "value": 1,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "ataque",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "alvo Atordoado, com Cegueira Parcial ou incapaz de identificar a posição (L337)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
+        "resource": [
+          {
+            "name": "Constelações",
+            "target": "self",
+            "gain": 0,
+            "spend": 0,
+            "cap": null,
+            "when": "uso",
+            "per": null,
+            "condition": "consome todas ao declarar (L325)",
+            "mode": "",
+            "dice": "",
+            "attrs": [],
+            "spendAll": true,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
         "limits": {
           "perTurn": null,
           "perCombat": null,
@@ -167,12 +460,20 @@
         },
         "area": null,
         "move": null,
-        "range": null,
-        "requires": [],
-        "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 3 - O dano aumenta para 2d8 por Constelação + 5d8 e ignora até 5 pontos de RD física. 10 PDR."
+        "range": {
+          "m": 30,
+          "target": "inimigo"
+        },
+        "requires": [
+          {
+            "kind": "recurso-minimo",
+            "value": "Constelações: 6 ou Eco da Supernova (L319)"
+          }
         ],
+        "choice": [],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração das Estrelas.md:L331; Respiração das Estrelas.md:L335; Respiração das Estrelas.md:L337; Respiração das Estrelas.md:L339; Respiração das Estrelas.md:L341",
         "note": "Nível 3 - O dano aumenta para 2d8 por Constelação + 5d8 e ignora até 5 pontos de RD física. 10 PDR."
       },
       {
@@ -181,12 +482,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração das Estrelas.md",
+        "mechanic": "ataque",
         "cost": {
           "pdr": 11,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -194,7 +495,7 @@
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
+          "roll": "acerto",
           "bonus": 0,
           "advantage": false,
           "count": 1,
@@ -204,11 +505,105 @@
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
+        "damage": [
+          {
+            "dice": "1d12",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": {
+              "unit": "constelacao",
+              "attr": "",
+              "min": 0,
+              "max": null
+            },
+            "flatPerUnit": 0,
+            "type": "Perfurante",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          },
+          {
+            "dice": "6d10",
+            "flat": 0,
+            "attrs": [
+              "FDV"
+            ],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Perfurante",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
         "test": null,
         "apply": [],
-        "buff": [],
-        "resource": [],
+        "buff": [
+          {
+            "target": "self",
+            "stat": "acerto",
+            "value": 3,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "ataque",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "+3 em Acerto (L335)",
+            "minBreathingLevel": null,
+            "when": ""
+          },
+          {
+            "target": "self",
+            "stat": "vantagem-acerto",
+            "value": 1,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "ataque",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "alvo Atordoado, com Cegueira Parcial ou incapaz de identificar a posição (L337)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
+        "resource": [
+          {
+            "name": "Constelações",
+            "target": "self",
+            "gain": 0,
+            "spend": 0,
+            "cap": null,
+            "when": "uso",
+            "per": null,
+            "condition": "consome todas ao declarar (L325)",
+            "mode": "",
+            "dice": "",
+            "attrs": [],
+            "spendAll": true,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
         "limits": {
           "perTurn": null,
           "perCombat": null,
@@ -217,19 +612,32 @@
         },
         "area": null,
         "move": null,
-        "range": null,
-        "requires": [],
-        "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 4 - O dano aumenta para 1d12 por Constelação + 6d10 + FDV e ignora até 7 pontos de RD física. 11 PDR."
+        "range": {
+          "m": 30,
+          "target": "inimigo"
+        },
+        "requires": [
+          {
+            "kind": "recurso-minimo",
+            "value": "Constelações: 6 ou Eco da Supernova (L319)"
+          }
         ],
+        "choice": [],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração das Estrelas.md:L333; Respiração das Estrelas.md:L335; Respiração das Estrelas.md:L337; Respiração das Estrelas.md:L339; Respiração das Estrelas.md:L341",
         "note": "Nível 4 - O dano aumenta para 1d12 por Constelação + 6d10 + FDV e ignora até 7 pontos de RD física. 11 PDR."
       }
     ],
     "variants": [],
     "effects": [],
     "uncertain": [],
-    "unresolved": [],
+    "unresolved": [
+      "L329: o tipo Perfurante dos N2 a N4 é herdado do N1 (a linha não repete o tipo).",
+      "L331 e L333: ignora até 5 e até 7 pontos de RD física: ignorar parte da RD não tem campo.",
+      "L335: não sofre penalidades comuns de longo alcance dentro da distância permitida: sem campo.",
+      "L341: usando o Eco da Supernova sem Constelações, aplica só o dano fixo do Nível: dano fixo por nível não tipado."
+    ],
     "source": "Respiração das Estrelas.md"
   },
   "folder": "ed06aa77dd53468d",

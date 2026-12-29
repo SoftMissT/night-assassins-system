@@ -10,7 +10,6 @@
 import CATALOG from '../catalogs/weapons.json' with { type: 'json' };
 export const WEAPONS = Object.freeze(CATALOG.weapons);
 export const findWeapon = (id) => WEAPONS.find((w) => w.id === id) ?? null;
-
 /** Create a native Item from the weapon's combat profiles. Dupla Alma stays in the source catalog. */
 export function weaponItemData({ id, name, img, special, rule, ...system }) {
     if (special) {
@@ -32,7 +31,15 @@ export function weaponItemData({ id, name, img, special, rule, ...system }) {
             system.description = '<p>Lanças gêmeas de obsidiana umbral.</p>';
         }
     }
-    return { name, img, type: 'weapon', system: { ...system, catalogId: id } };
+    return {
+        name,
+        img,
+        type: 'weapon',
+        system: {
+            ...system,
+            catalogId: id,
+        },
+    };
 }
 const RANK_LEVELS = [
     ['SS', 12],
@@ -99,7 +106,9 @@ export function profileLabel(weapon, profile, level) {
     const rank = weaponRank(level);
     const text = profile.text.split(' / ')[0] || String(profile.fixed);
     if (!weapon.rankDice) return text;
-    const die = rank ? `${weaponRankDie(weapon, rank)} (Rank ${rank})` : 'sem dado (Rank D no nível 2)';
+    const die = rank
+        ? `${weaponRankDie(weapon, rank)} (Rank ${rank})`
+        : 'sem dado (Rank D no nível 2)';
     // The catalog text says "dado evolutivo"; show the die the bearer actually rolls.
     return /dado evolutivo/i.test(text) ? text.replace(/dado evolutivo/i, die) : `${text} + ${die}`;
 }
@@ -160,12 +169,34 @@ export function weaponProficient(actorSystem, item) {
     return flag !== false;
 }
 /**
- * Source change for a weapon created on a Slayer with no explicit proficiency (catalog add, compendium drop):
- * it starts not proficient, so new characters do not count every weapon as proficient. Other items: null.
+ * Source change for a weapon created on a Slayer with no explicit proficiency (catalog add, compendium drop).
+ * Rule (Progressão 1-20 v0.4, Aspirante a Exterminador): the character picks a proficient weapon at level 1 and
+ * proficiency is by weapon name. So the first weapon of a Slayer that has no proficient weapon yet starts
+ * proficient; the others start not proficient (no FOR/DEX on the hit, Classes "Arma proficiente").
+ * `hasProficient` = the Slayer already has a proficient weapon. Other items: null.
  */
-export function weaponCreateSource(itemType, parentType, system) {
+export function weaponCreateSource(itemType, parentType, system, { hasProficient = true } = {}) {
     const newSlayerWeapon = itemType === 'weapon' && parentType === 'slayer';
     return newSlayerWeapon && (system?.proficient ?? null) === null
-        ? { 'system.proficient': false }
+        ? {
+              'system.proficient': !hasProficient,
+          }
         : null;
+}
+/**
+ * Alcance da arma para a regra de Paralisia (Tipos de Status, Paralisia: acerto corpo a corpo contra o alvo é crítico).
+ * `reach` do Item ('corpo' ou 'alcance') vence; sem ele, o tipo do catálogo: "Corpo a corpo" é corpo a corpo, o resto é
+ * alcance. Devolve true (corpo a corpo), false (alcance) ou null (sem tipo: a regra não se aplica sozinha).
+ */
+export function weaponIsMelee(system) {
+    const reach = String(system?.reach ?? '');
+    if (reach === 'corpo') return true;
+    if (reach === 'alcance') return false;
+    const tipo = String(system?.type ?? '')
+        .normalize('NFD')
+        .replace(/[̀-ͯ]/g, '')
+        .toLowerCase()
+        .trim();
+    if (!tipo) return null;
+    return /corpo a corpo/.test(tipo);
 }

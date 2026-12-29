@@ -3,7 +3,7 @@
   "_key": "!items!08a84702981490d5",
   "name": "9ª Forma - O Grande Cataclismo Zero",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_tigre.webp",
   "system": {
     "breathing": "tigre",
     "catalogId": "",
@@ -11,9 +11,9 @@
     "groupKey": "",
     "variantLabel": "",
     "order": 9,
-    "name": "O Grande Cataclismo Zero",
-    "nameJp": "",
-    "sheet": "Respiração do Tigre.md:279",
+    "name": "9ª Forma - O Grande Cataclismo Zero",
+    "nameJp": "Ku no Kata - Dai-saigai Zero",
+    "sheet": "Respiração do Tigre.md:L281-L308",
     "maneuver": {
       "label": "Ataque",
       "mode": "one",
@@ -23,7 +23,8 @@
     },
     "requiredBreathingLevel": 1,
     "levelsShared": false,
-    "note": "Ku no Kata - Dai-saigai Zero Tipo de Manobra: Ataque Concentra a força acumulada durante a caça em um único golpe de pressão devastadora. A Forma consome Ferocidade atual, sem gastar Troféus de Caça.",
+    "niveisSaoQuantidade": false,
+    "note": "",
     "levels": [
       {
         "level": 1,
@@ -31,12 +32,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Tigre.md",
+        "mechanic": "ataque",
         "cost": {
           "pdr": 6,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -44,7 +45,7 @@
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
+          "roll": "acerto",
           "bonus": 0,
           "advantage": false,
           "count": 1,
@@ -54,11 +55,68 @@
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
+        "damage": [
+          {
+            "dice": "4d10",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Concussão",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          },
+          {
+            "dice": "1d6",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": {
+              "unit": "ferocidade",
+              "attr": "",
+              "min": 2,
+              "max": 2
+            },
+            "flatPerUnit": 0,
+            "type": "Concussão",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
         "test": null,
         "apply": [],
         "buff": [],
-        "resource": [],
+        "resource": [
+          {
+            "name": "Ferocidade",
+            "target": "self",
+            "gain": 0,
+            "spend": 0,
+            "cap": 4,
+            "when": "uso",
+            "per": null,
+            "condition": "consome até 4 Ferocidade, declarada antes da rolagem de Acerto (L302)",
+            "mode": "",
+            "dice": "",
+            "attrs": [],
+            "spendAll": true,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
         "limits": {
           "perTurn": null,
           "perCombat": null,
@@ -68,11 +126,16 @@
         "area": null,
         "move": null,
         "range": null,
-        "requires": [],
-        "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 1 - Causa 4d10 de Dano de Concussão. Pode consumir até 4 Ferocidade. 6 PDR."
+        "requires": [
+          {
+            "kind": "recurso-minimo",
+            "value": "Ferocidade: 4 (L298)"
+          }
         ],
+        "choice": [],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração do Tigre.md:L288; Respiração do Tigre.md:L298; Respiração do Tigre.md:L300; Respiração do Tigre.md:L302; Respiração do Tigre.md:L304",
         "note": "Nível 1 - Causa 4d10 de Dano de Concussão. Pode consumir até 4 Ferocidade. 6 PDR."
       },
       {
@@ -81,12 +144,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Tigre.md",
+        "mechanic": "ataque",
         "cost": {
           "pdr": 8,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -94,7 +157,7 @@
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
+          "roll": "acerto",
           "bonus": 0,
           "advantage": false,
           "count": 1,
@@ -104,11 +167,68 @@
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
+        "damage": [
+          {
+            "dice": "5d10",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Concussão",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          },
+          {
+            "dice": "1d6",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": {
+              "unit": "ferocidade",
+              "attr": "",
+              "min": 2,
+              "max": 3
+            },
+            "flatPerUnit": 0,
+            "type": "Concussão",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
         "test": null,
         "apply": [],
         "buff": [],
-        "resource": [],
+        "resource": [
+          {
+            "name": "Ferocidade",
+            "target": "self",
+            "gain": 0,
+            "spend": 0,
+            "cap": 6,
+            "when": "uso",
+            "per": null,
+            "condition": "consome até 6 Ferocidade, declarada antes da rolagem de Acerto (L302)",
+            "mode": "",
+            "dice": "",
+            "attrs": [],
+            "spendAll": true,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
         "limits": {
           "perTurn": null,
           "perCombat": null,
@@ -118,11 +238,16 @@
         "area": null,
         "move": null,
         "range": null,
-        "requires": [],
-        "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 2 - Causa 5d10 de Concussão. Pode consumir até 6 Ferocidade. 8 PDR."
+        "requires": [
+          {
+            "kind": "recurso-minimo",
+            "value": "Ferocidade: 4 (L298)"
+          }
         ],
+        "choice": [],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração do Tigre.md:L290; Respiração do Tigre.md:L298; Respiração do Tigre.md:L300; Respiração do Tigre.md:L302; Respiração do Tigre.md:L304",
         "note": "Nível 2 - Causa 5d10 de Concussão. Pode consumir até 6 Ferocidade. 8 PDR."
       },
       {
@@ -131,12 +256,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Tigre.md",
+        "mechanic": "ataque",
         "cost": {
           "pdr": 10,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -144,7 +269,7 @@
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
+          "roll": "acerto",
           "bonus": 0,
           "advantage": false,
           "count": 1,
@@ -154,11 +279,68 @@
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
+        "damage": [
+          {
+            "dice": "6d12",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Concussão",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          },
+          {
+            "dice": "1d6",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": {
+              "unit": "ferocidade",
+              "attr": "",
+              "min": 2,
+              "max": 4
+            },
+            "flatPerUnit": 0,
+            "type": "Concussão",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
         "test": null,
         "apply": [],
         "buff": [],
-        "resource": [],
+        "resource": [
+          {
+            "name": "Ferocidade",
+            "target": "self",
+            "gain": 0,
+            "spend": 0,
+            "cap": 8,
+            "when": "uso",
+            "per": null,
+            "condition": "consome até 8 Ferocidade, declarada antes da rolagem de Acerto (L302)",
+            "mode": "",
+            "dice": "",
+            "attrs": [],
+            "spendAll": true,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
         "limits": {
           "perTurn": null,
           "perCombat": null,
@@ -168,11 +350,16 @@
         "area": null,
         "move": null,
         "range": null,
-        "requires": [],
-        "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 3 - Causa 6d12 de Concussão. Pode consumir até 8 Ferocidade. 10 PDR."
+        "requires": [
+          {
+            "kind": "recurso-minimo",
+            "value": "Ferocidade: 4 (L298)"
+          }
         ],
+        "choice": [],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração do Tigre.md:L292; Respiração do Tigre.md:L298; Respiração do Tigre.md:L300; Respiração do Tigre.md:L302; Respiração do Tigre.md:L304",
         "note": "Nível 3 - Causa 6d12 de Concussão. Pode consumir até 8 Ferocidade. 10 PDR."
       },
       {
@@ -181,12 +368,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Tigre.md",
+        "mechanic": "ataque",
         "cost": {
           "pdr": 12,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -194,7 +381,7 @@
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
+          "roll": "acerto",
           "bonus": 0,
           "advantage": false,
           "count": 1,
@@ -204,11 +391,68 @@
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
+        "damage": [
+          {
+            "dice": "8d12",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Concussão",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          },
+          {
+            "dice": "1d6",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": {
+              "unit": "ferocidade",
+              "attr": "",
+              "min": 2,
+              "max": 5
+            },
+            "flatPerUnit": 0,
+            "type": "Concussão",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
         "test": null,
         "apply": [],
         "buff": [],
-        "resource": [],
+        "resource": [
+          {
+            "name": "Ferocidade",
+            "target": "self",
+            "gain": 0,
+            "spend": 0,
+            "cap": 10,
+            "when": "uso",
+            "per": null,
+            "condition": "consome até 10 Ferocidade, declarada antes da rolagem de Acerto (L302)",
+            "mode": "",
+            "dice": "",
+            "attrs": [],
+            "spendAll": true,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
         "limits": {
           "perTurn": null,
           "perCombat": null,
@@ -218,23 +462,27 @@
         "area": null,
         "move": null,
         "range": null,
-        "requires": [],
-        "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 4 - Causa 8d12 de Concussão. Pode consumir até 10 Ferocidade. 12 PDR."
+        "requires": [
+          {
+            "kind": "recurso-minimo",
+            "value": "Ferocidade: 4 (L298)"
+          }
         ],
+        "choice": [],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração do Tigre.md:L294; Respiração do Tigre.md:L298; Respiração do Tigre.md:L300; Respiração do Tigre.md:L302; Respiração do Tigre.md:L304",
         "note": "Nível 4 - Causa 8d12 de Concussão. Pode consumir até 10 Ferocidade. 12 PDR."
       }
     ],
     "variants": [],
-    "effects": [
-      {
-        "name": "Consumo de Ferocidade",
-        "note": "É necessário possuir e consumir pelo menos 4 pontos para ativar a Forma. Para cada 2 pontos de Ferocidade consumidos, acrescenta 1d6 de Dano de Concussão. O jogador declara a quantidade consumida antes da rolagem de Acerto. A Ferocidade é perdida mesmo se o ataque falhar. Exemplo: No Nível 4, consumir 10 Ferocidade acrescenta 5d6 ao dano base de 8d12. Os benefícios dos estágios de Ferocidade são recalculados imediatamente após o consumo."
-      }
-    ],
+    "effects": [],
     "uncertain": [],
-    "unresolved": [],
+    "unresolved": [
+      "L300: +1d6 de Concussão para cada 2 pontos de Ferocidade consumidos: tipado com perUnit \"ferocidade\" e teto em dados (2/3/4/5); degrau de 2 pontos por dado sem campo dedicado.",
+      "L304: a Ferocidade é perdida mesmo se o ataque falhar: regra sem campo.",
+      "L308: os estágios são recalculados após o consumo: regra sem campo."
+    ],
     "source": "Respiração do Tigre.md"
   },
   "folder": "e9c8155b1cd75688",

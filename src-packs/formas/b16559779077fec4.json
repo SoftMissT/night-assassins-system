@@ -3,7 +3,7 @@
   "_key": "!items!b16559779077fec4",
   "name": "1ª Forma - Céu Suspenso",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_nevoa.webp",
   "system": {
     "breathing": "nevoa",
     "catalogId": "nevoa_01",
@@ -23,6 +23,7 @@
     },
     "requiredBreathingLevel": 1,
     "levelsShared": false,
+    "niveisSaoQuantidade": false,
     "note": "",
     "levels": [
       {
@@ -36,6 +37,7 @@
           "pdr": 1,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -90,6 +92,7 @@
         "requires": [],
         "choice": [],
         "unresolved": [],
+        "maneuver": null,
         "source": "Respiração da Névoa.md:L80; Respiração da Névoa.md:L78; Respiração da Névoa.md:L88; Respiração da Névoa.md:L90",
         "note": "Nível 1 - Acrescenta SAB ao dano do próximo Ataque Padrão ou Forma ofensiva bem-sucedida. 1 PDR."
       },
@@ -104,6 +107,7 @@
           "pdr": 1,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -158,6 +162,7 @@
         "requires": [],
         "choice": [],
         "unresolved": [],
+        "maneuver": null,
         "source": "Respiração da Névoa.md:L82; Respiração da Névoa.md:L78; Respiração da Névoa.md:L88; Respiração da Névoa.md:L90",
         "note": "Nível 2 - O bônus aumenta para SAB + 1 de dano. 1 PDR."
       },
@@ -172,6 +177,7 @@
           "pdr": 2,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -226,6 +232,7 @@
         "requires": [],
         "choice": [],
         "unresolved": [],
+        "maneuver": null,
         "source": "Respiração da Névoa.md:L84; Respiração da Névoa.md:L78; Respiração da Névoa.md:L88; Respiração da Névoa.md:L90",
         "note": "Nível 3 - O bônus aumenta para SAB + 2 de dano. 2 PDR."
       },
@@ -240,6 +247,7 @@
           "pdr": 2,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -294,6 +302,7 @@
         "requires": [],
         "choice": [],
         "unresolved": [],
+        "maneuver": null,
         "source": "Respiração da Névoa.md:L86; Respiração da Névoa.md:L78; Respiração da Névoa.md:L88; Respiração da Névoa.md:L90",
         "note": "Nível 4 - O bônus aumenta para SAB + 3 de dano. 2 PDR."
       }

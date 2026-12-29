@@ -1,0 +1,325 @@
+{
+  "_id": "33b1426534efe9fc",
+  "_key": "!items!33b1426534efe9fc",
+  "name": "1º Estilo - Dança das Borboletas: Gracejar - Variação Usuários de Veneno",
+  "type": "form",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_inseto.webp",
+  "system": {
+    "breathing": "insetos",
+    "catalogId": "insetos_02",
+    "itemKey": "insetos.1.2",
+    "groupKey": "insetos.1",
+    "variantLabel": "Variação Usuários de Veneno",
+    "order": 1,
+    "name": "1º Estilo - Dança das Borboletas: Gracejar - Variação Usuários de Veneno",
+    "nameJp": "Chō no Mai Tawamure",
+    "sheet": "Respiração dos Insetos.md:L34-L48",
+    "maneuver": {
+      "label": "Especial",
+      "mode": "one",
+      "keys": [
+        "especial"
+      ]
+    },
+    "requiredBreathingLevel": 3,
+    "levelsShared": false,
+    "niveisSaoQuantidade": false,
+    "note": "",
+    "levels": [
+      {
+        "level": 1,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "intencional",
+        "mechanic": null,
+        "cost": {
+          "pdr": null,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "pdrSucesso": null,
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [],
+        "source": "",
+        "note": "Sem linha na ficha para este nível.",
+        "maneuver": null
+      },
+      {
+        "level": 2,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "intencional",
+        "mechanic": null,
+        "cost": {
+          "pdr": null,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "pdrSucesso": null,
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [],
+        "source": "",
+        "note": "Sem linha na ficha para este nível.",
+        "maneuver": null
+      },
+      {
+        "level": 3,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "ataque-extra",
+        "cost": {
+          "pdr": 2,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "pdrSucesso": null,
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "acerto",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "defesa",
+          "critical": "nenhum",
+          "extraAttacks": 3,
+          "conditionalBonus": []
+        },
+        "damage": [
+          {
+            "dice": "",
+            "flat": -2,
+            "attrs": [],
+            "weapon": {
+              "mode": "soma",
+              "multiplier": 1,
+              "attrsBefore": []
+            },
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "da-arma",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": null,
+        "apply": [],
+        "buff": [
+          {
+            "target": "self",
+            "stat": "vantagem-acerto",
+            "value": 1,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "ataque",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "nao-acumula",
+            "condition": "primeiro ataque da ação (L44)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "L44: Dano de Veneno aumenta em CAR durante 2 turnos (dano de Veneno com CAR sem campo de tipo e de duração)."
+        ],
+        "maneuver": null,
+        "source": "Respiração dos Insetos.md:L44; Respiração dos Insetos.md:L37; Respiração dos Insetos.md:L39; Respiração dos Insetos.md:L47",
+        "note": "Nível 3 (V2) (Usuário de Veneno) · +3 · −2 por acerto · 1º ataque · Dano de Veneno aumenta em CAR durante 2 turnos · 2 PDR"
+      },
+      {
+        "level": 4,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "ataque-extra",
+        "cost": {
+          "pdr": 3,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "pdrSucesso": null,
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "acerto",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "defesa",
+          "critical": "nenhum",
+          "extraAttacks": 3,
+          "conditionalBonus": []
+        },
+        "damage": [
+          {
+            "dice": "",
+            "flat": -1,
+            "attrs": [],
+            "weapon": {
+              "mode": "soma",
+              "multiplier": 1,
+              "attrsBefore": []
+            },
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "da-arma",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": null,
+        "apply": [],
+        "buff": [
+          {
+            "target": "self",
+            "stat": "vantagem-acerto",
+            "value": 1,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "ataque",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "nao-acumula",
+            "condition": "primeiro ataque da ação (L45)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "L45: Efeitos das variações anteriores (se aplicável): o efeito de veneno do Nível 3 (V2) se aplica ao Nível 4 (sem campo de herança)."
+        ],
+        "maneuver": null,
+        "source": "Respiração dos Insetos.md:L45; Respiração dos Insetos.md:L37; Respiração dos Insetos.md:L39; Respiração dos Insetos.md:L47",
+        "note": "Nível 4 · +3 · −1 por acerto · 1º ataque · Efeitos das variações anteriores (se aplicável) · 3 PDR"
+      }
+    ],
+    "variants": [],
+    "effects": [],
+    "uncertain": [],
+    "unresolved": [],
+    "source": "Respiração dos Insetos.md"
+  },
+  "folder": "b496dc6aa2d8defd",
+  "sort": 10,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

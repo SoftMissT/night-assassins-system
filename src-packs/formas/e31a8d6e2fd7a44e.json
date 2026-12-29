@@ -3,7 +3,7 @@
   "_key": "!items!e31a8d6e2fd7a44e",
   "name": "1ª Presa - Perfurar e Extrair",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_besta.webp",
   "system": {
     "breathing": "besta",
     "catalogId": "besta_01",
@@ -11,9 +11,9 @@
     "groupKey": "",
     "variantLabel": "",
     "order": 1,
-    "name": "Perfurar e Extrair",
-    "nameJp": "",
-    "sheet": "Respiração da Besta.md:24",
+    "name": "1ª Presa - Perfurar e Extrair",
+    "nameJp": "Ichi no Kiba - Ugachi Nuki",
+    "sheet": "Respiração da Besta.md:L24-L40",
     "maneuver": {
       "label": "Especial",
       "mode": "one",
@@ -23,7 +23,8 @@
     },
     "requiredBreathingLevel": 1,
     "levelsShared": false,
-    "note": "Ichi no Kiba - Ugachi Nuki Tipo de Manobra: Especial O praticante prepara uma estocada violenta contra o pescoço do inimigo, acrescentando dano ao próximo Ataque Padrão bem-sucedido realizado neste turno. A recuperação de PDV do Nível 4 somente poderá ocorrer caso o ataque seja bem-sucedido.",
+    "niveisSaoQuantidade": false,
+    "note": "",
     "levels": [
       {
         "level": 1,
@@ -31,12 +32,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Besta.md",
+        "mechanic": "dano-proximo-ataque",
         "cost": {
           "pdr": 1,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -54,7 +55,27 @@
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
+        "damage": [
+          {
+            "dice": "",
+            "flat": 0,
+            "attrs": [
+              "FOR"
+            ],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "da-arma",
+            "scope": "proximo-ataque",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
         "test": null,
         "apply": [],
         "buff": [],
@@ -71,8 +92,10 @@
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 1 - Acrescenta FOR ao dano. 1 PDR."
+          "L32: \"acrescenta FOR ao dano\": o tipo do acréscimo segue o dano da arma (da-arma), por leitura da ficha."
         ],
+        "maneuver": null,
+        "source": "Respiração da Besta.md:L32; Respiração da Besta.md:L30; Respiração da Besta.md:L40",
         "note": "Nível 1 - Acrescenta FOR ao dano. 1 PDR."
       },
       {
@@ -81,12 +104,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Besta.md",
+        "mechanic": "dano-proximo-ataque",
         "cost": {
           "pdr": 2,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -104,7 +127,27 @@
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
+        "damage": [
+          {
+            "dice": "",
+            "flat": 2,
+            "attrs": [
+              "FOR"
+            ],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "da-arma",
+            "scope": "proximo-ataque",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
         "test": null,
         "apply": [],
         "buff": [],
@@ -121,8 +164,10 @@
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 2 - O bônus aumenta para FOR + 2. 2 PDR."
+          "L34: \"FOR + 2\": o +2 é fixo; o tipo do acréscimo segue o dano da arma, por leitura."
         ],
+        "maneuver": null,
+        "source": "Respiração da Besta.md:L34; Respiração da Besta.md:L30; Respiração da Besta.md:L40",
         "note": "Nível 2 - O bônus aumenta para FOR + 2. 2 PDR."
       },
       {
@@ -131,12 +176,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Besta.md",
+        "mechanic": "dano-proximo-ataque",
         "cost": {
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -154,7 +199,28 @@
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
+        "damage": [
+          {
+            "dice": "",
+            "flat": 2,
+            "attrs": [
+              "FOR",
+              "FDV"
+            ],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "da-arma",
+            "scope": "proximo-ataque",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
         "test": null,
         "apply": [],
         "buff": [],
@@ -170,9 +236,9 @@
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 3 - O bônus aumenta para FOR + FDV + 2. 3 PDR."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração da Besta.md:L36; Respiração da Besta.md:L30; Respiração da Besta.md:L40",
         "note": "Nível 3 - O bônus aumenta para FOR + FDV + 2. 3 PDR."
       },
       {
@@ -181,12 +247,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Besta.md",
+        "mechanic": "dano-proximo-ataque",
         "cost": {
           "pdr": 4,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -204,7 +270,28 @@
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
+        "damage": [
+          {
+            "dice": "",
+            "flat": 2,
+            "attrs": [
+              "FOR",
+              "FDV"
+            ],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "da-arma",
+            "scope": "proximo-ataque",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
         "test": null,
         "apply": [],
         "buff": [],
@@ -220,16 +307,20 @@
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 4 - Igual ao nível anterior. Caso acerte, poderá gastar 1 PDR adicional para recuperar 3 PDV. 4 PDR."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração da Besta.md:L38; Respiração da Besta.md:L30; Respiração da Besta.md:L40",
         "note": "Nível 4 - Igual ao nível anterior. Caso acerte, poderá gastar 1 PDR adicional para recuperar 3 PDV. 4 PDR."
       }
     ],
     "variants": [],
     "effects": [],
     "uncertain": [],
-    "unresolved": [],
+    "unresolved": [
+      "L30: o bônus vale para o próximo Ataque Padrão bem-sucedido do turno: duração e consumo do bônus não têm campo.",
+      "L38: no N4, gastar 1 PDR adicional é opcional: custo opcional sem campo (não tipado como custo fixo).",
+      "L40: no N4, recupera 3 PDV só se o ataque for bem-sucedido: ganho condicional ao acerto e ao PDR opcional, sem campo de condição; removido do nível (pendência)."
+    ],
     "source": "Respiração da Besta.md"
   },
   "folder": "0eb9f7f8748557ff",

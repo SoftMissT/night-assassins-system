@@ -3,7 +3,7 @@
   "_key": "!items!87104842810cc6e1",
   "name": "2ª Forma - Esmeraldas Cintilantes",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_cristal.webp",
   "system": {
     "breathing": "cristal",
     "catalogId": "cristal_02",
@@ -11,9 +11,9 @@
     "groupKey": "",
     "variantLabel": "",
     "order": 2,
-    "name": "Esmeraldas Cintilantes",
-    "nameJp": "",
-    "sheet": "Respiração do Cristal.md:113",
+    "name": "2ª Forma - Esmeraldas Cintilantes",
+    "nameJp": "Ni no Kata - Kagayaku Emerarudo",
+    "sheet": "Respiração do Cristal.md:L113-L145",
     "maneuver": {
       "label": "Especial",
       "mode": "one",
@@ -23,7 +23,8 @@
     },
     "requiredBreathingLevel": 1,
     "levelsShared": false,
-    "note": "Ni no Kata - Kagayaku Emerarudo Tipo de Manobra: Especial O praticante envolve sua Nichirin em um brilho verde-esmeralda, projetando pequenos fragmentos cristalinos que ampliam seu alcance ofensivo e estimulam sua recuperação. Duração: 2 turnos, incluindo o da ativação.",
+    "niveisSaoQuantidade": false,
+    "note": "",
     "levels": [
       {
         "level": 1,
@@ -31,12 +32,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Cristal.md",
+        "mechanic": "recurso",
         "cost": {
           "pdr": 2,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -58,7 +59,24 @@
         "test": null,
         "apply": [],
         "buff": [],
-        "resource": [],
+        "resource": [
+          {
+            "name": "PDV",
+            "target": "self",
+            "gain": 0,
+            "spend": 0,
+            "cap": null,
+            "when": "uso",
+            "per": null,
+            "condition": "ao ativar a técnica: 1d4 + 0 PDV (L121)",
+            "mode": "",
+            "dice": "1d4",
+            "attrs": [],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
         "limits": {
           "perTurn": null,
           "perCombat": null,
@@ -67,12 +85,15 @@
         },
         "area": null,
         "move": null,
-        "range": null,
+        "range": {
+          "m": 3,
+          "target": "inimigo"
+        },
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 1 - Poderá realizar ataques com sua arma a até 3m e recupera 1d4 PDV ao ativar a técnica. 2 PDR."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração do Cristal.md:L121; Respiração do Cristal.md:L137; Respiração do Cristal.md:L139; Respiração do Cristal.md:L141; Respiração do Cristal.md:L143",
         "note": "Nível 1 - Poderá realizar ataques com sua arma a até 3m e recupera 1d4 PDV ao ativar a técnica. 2 PDR."
       },
       {
@@ -81,12 +102,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Cristal.md",
+        "mechanic": "recurso",
         "cost": {
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -108,7 +129,24 @@
         "test": null,
         "apply": [],
         "buff": [],
-        "resource": [],
+        "resource": [
+          {
+            "name": "PDV",
+            "target": "self",
+            "gain": 1,
+            "spend": 0,
+            "cap": null,
+            "when": "uso",
+            "per": null,
+            "condition": "ao ativar a técnica: 1d4 + 1 PDV (L123)",
+            "mode": "",
+            "dice": "1d4",
+            "attrs": [],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
         "limits": {
           "perTurn": null,
           "perCombat": null,
@@ -117,12 +155,15 @@
         },
         "area": null,
         "move": null,
-        "range": null,
+        "range": {
+          "m": 6,
+          "target": "inimigo"
+        },
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 2 - O alcance aumenta para 6m e a recuperação passa a ser de 1d4 + 1 PDV. 3 PDR."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração do Cristal.md:L123; Respiração do Cristal.md:L137; Respiração do Cristal.md:L139; Respiração do Cristal.md:L141; Respiração do Cristal.md:L143",
         "note": "Nível 2 - O alcance aumenta para 6m e a recuperação passa a ser de 1d4 + 1 PDV. 3 PDR."
       },
       {
@@ -131,12 +172,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Cristal.md",
+        "mechanic": "recurso",
         "cost": {
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -158,7 +199,24 @@
         "test": null,
         "apply": [],
         "buff": [],
-        "resource": [],
+        "resource": [
+          {
+            "name": "PDV",
+            "target": "self",
+            "gain": 1,
+            "spend": 0,
+            "cap": null,
+            "when": "uso",
+            "per": null,
+            "condition": "ao ativar a técnica: 1d6 + 1 PDV (L125)",
+            "mode": "",
+            "dice": "1d6",
+            "attrs": [],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
         "limits": {
           "perTurn": null,
           "perCombat": null,
@@ -167,12 +225,15 @@
         },
         "area": null,
         "move": null,
-        "range": null,
+        "range": {
+          "m": 6,
+          "target": "inimigo"
+        },
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 3 - Mantém o alcance anterior e recupera 1d6 + 1 PDV. 3 PDR."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração do Cristal.md:L125; Respiração do Cristal.md:L137; Respiração do Cristal.md:L139; Respiração do Cristal.md:L141; Respiração do Cristal.md:L143",
         "note": "Nível 3 - Mantém o alcance anterior e recupera 1d6 + 1 PDV. 3 PDR."
       },
       {
@@ -181,12 +242,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Cristal.md",
+        "mechanic": "recurso",
         "cost": {
           "pdr": 4,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -208,7 +269,24 @@
         "test": null,
         "apply": [],
         "buff": [],
-        "resource": [],
+        "resource": [
+          {
+            "name": "PDV",
+            "target": "self",
+            "gain": 2,
+            "spend": 0,
+            "cap": null,
+            "when": "uso",
+            "per": null,
+            "condition": "ao ativar a técnica: 1d6 + 2 PDV (L127)",
+            "mode": "",
+            "dice": "1d6",
+            "attrs": [],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
         "limits": {
           "perTurn": null,
           "perCombat": null,
@@ -217,28 +295,28 @@
         },
         "area": null,
         "move": null,
-        "range": null,
+        "range": {
+          "m": 9,
+          "target": "inimigo"
+        },
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 4 - O alcance aumenta para 9m e a recuperação passa a ser de 1d6 + 2 PDV. 4 PDR."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração do Cristal.md:L127; Respiração do Cristal.md:L137; Respiração do Cristal.md:L139; Respiração do Cristal.md:L141; Respiração do Cristal.md:L143",
         "note": "Nível 4 - O alcance aumenta para 9m e a recuperação passa a ser de 1d6 + 2 PDV. 4 PDR."
       }
     ],
     "variants": [],
-    "effects": [
-      {
-        "name": "Afinidade com Florestas",
-        "note": "Quando estiver combatendo em uma área predominantemente florestal, o primeiro ataque bem-sucedido de cada turno recebe +1 de dano."
-      },
-      {
-        "name": "Restrições",
-        "note": "A recuperação de PDV poderá ocorrer apenas uma vez por combate, mesmo que a Forma seja ativada novamente. O ataque à distância utiliza a rolagem normal de Acerto e causa o dano normal da arma. A técnica não concede ataques adicionais. Os fragmentos não atravessam obstáculos sólidos. Ativar outra gema encerra imediatamente esta Forma."
-      }
-    ],
+    "effects": [],
     "uncertain": [],
-    "unresolved": [],
+    "unresolved": [
+      "L129: duração de 2 turnos incluindo o da ativação: duração sem campo.",
+      "L133: Afinidade com Florestas (+1 de dano no primeiro ataque bem-sucedido em terreno florestal): condição de terreno sem campo.",
+      "L137: a recuperação de PDV vale só uma vez por combate, mesmo se a Forma for ativada de novo: limite da recuperação, não da Forma, sem campo (removido do nível).",
+      "L139-L141: o ataque à distância é o ataque normal da arma (alcance em range), não um ataque da Forma; a técnica não concede ataques adicionais: sem attack nem dano próprios.",
+      "L145: ativar outra gema encerra esta Forma: exclusão sem campo."
+    ],
     "source": "Respiração do Cristal.md"
   },
   "folder": "1a24346554931729",

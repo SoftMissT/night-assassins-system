@@ -3,7 +3,7 @@
   "_key": "!items!1c937b0c0ed30787",
   "name": "1º Estilo - Areia Movediça",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_areia.webp",
   "system": {
     "breathing": "areia",
     "catalogId": "areia_01",
@@ -11,9 +11,9 @@
     "groupKey": "",
     "variantLabel": "",
     "order": 1,
-    "name": "Areia Movediça",
-    "nameJp": "",
-    "sheet": "Respiração da Areia.md:26",
+    "name": "1º Estilo - Areia Movediça",
+    "nameJp": "Ichi no Kata - Ryūsa",
+    "sheet": "Respiração da Areia.md:L26-L46",
     "maneuver": {
       "label": "Ataque",
       "mode": "one",
@@ -23,7 +23,8 @@
     },
     "requiredBreathingLevel": 1,
     "levelsShared": false,
-    "note": "Ichi no Kata - Ryūsa Tipo de Manobra: Ataque O praticante transforma o solo sob um inimigo em areia movediça, prendendo-o e tornando-o mais vulnerável aos ataques. Realize uma rolagem de Acerto Padrão contra a Esquiva do alvo. Bloqueio não poderá ser utilizado contra esta técnica. Os efeitos duram até o início do próximo turno do praticante. O aumento percentual é calculado sobre o dano do ataque que acertou o alvo, arredondado para cima. A Vulnerabilidade não impede as Defesas que o inimigo ainda puder realizar.",
+    "niveisSaoQuantidade": false,
+    "note": "",
     "levels": [
       {
         "level": 1,
@@ -31,12 +32,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Areia.md",
+        "mechanic": "ataque",
         "cost": {
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -44,19 +45,36 @@
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
+          "roll": "acerto",
           "bonus": 0,
           "advantage": false,
           "count": 1,
           "perAttackRoll": false,
-          "vs": "nenhum",
+          "vs": "esquiva",
           "critical": "nenhum",
           "extraAttacks": 0,
           "conditionalBonus": []
         },
         "damage": [],
         "test": null,
-        "apply": [],
+        "apply": [
+          {
+            "status": "restricao",
+            "dice": "",
+            "flat": 0,
+            "amountAttrs": [],
+            "perTurn": false,
+            "duration": {
+              "turns": null,
+              "until": "proximo-turno"
+            },
+            "stacking": "nenhum",
+            "condition": "acerto",
+            "once": false,
+            "test": null,
+            "recover": ""
+          }
+        ],
         "buff": [],
         "resource": [],
         "limits": {
@@ -71,8 +89,10 @@
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 1 - Aplica Restrição de Movimentos e aumenta em 30% o dano dos ataques que acertarem o inimigo. 3 PDR."
+          "Aumenta em 30% o dano dos ataques que acertarem (L36). Percentual ou dobro sobre o dano do ataque, arredondado para cima (L46): sem campo de multiplicador no contrato."
         ],
+        "maneuver": null,
+        "source": "Respiração da Areia.md:L36; Respiração da Areia.md:L34; Respiração da Areia.md:L44; Respiração da Areia.md:L46",
         "note": "Nível 1 - Aplica Restrição de Movimentos e aumenta em 30% o dano dos ataques que acertarem o inimigo. 3 PDR."
       },
       {
@@ -81,12 +101,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Areia.md",
+        "mechanic": "ataque",
         "cost": {
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -94,19 +114,36 @@
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
+          "roll": "acerto",
           "bonus": 0,
           "advantage": false,
           "count": 1,
           "perAttackRoll": false,
-          "vs": "nenhum",
+          "vs": "esquiva",
           "critical": "nenhum",
           "extraAttacks": 0,
           "conditionalBonus": []
         },
         "damage": [],
         "test": null,
-        "apply": [],
+        "apply": [
+          {
+            "status": "restricao",
+            "dice": "",
+            "flat": 0,
+            "amountAttrs": [],
+            "perTurn": false,
+            "duration": {
+              "turns": null,
+              "until": "proximo-turno"
+            },
+            "stacking": "nenhum",
+            "condition": "acerto",
+            "once": false,
+            "test": null,
+            "recover": ""
+          }
+        ],
         "buff": [],
         "resource": [],
         "limits": {
@@ -121,8 +158,10 @@
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 2 - O dano adicional aumenta para 50%. 3 PDR."
+          "O dano adicional aumenta para 50% (L38). Percentual ou dobro sobre o dano do ataque, arredondado para cima (L46): sem campo de multiplicador no contrato."
         ],
+        "maneuver": null,
+        "source": "Respiração da Areia.md:L38; Respiração da Areia.md:L34; Respiração da Areia.md:L44; Respiração da Areia.md:L46",
         "note": "Nível 2 - O dano adicional aumenta para 50%. 3 PDR."
       },
       {
@@ -131,12 +170,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Areia.md",
+        "mechanic": "ataque",
         "cost": {
           "pdr": 4,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -144,19 +183,36 @@
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
+          "roll": "acerto",
           "bonus": 0,
           "advantage": false,
           "count": 1,
           "perAttackRoll": false,
-          "vs": "nenhum",
+          "vs": "esquiva",
           "critical": "nenhum",
           "extraAttacks": 0,
           "conditionalBonus": []
         },
         "damage": [],
         "test": null,
-        "apply": [],
+        "apply": [
+          {
+            "status": "restricao",
+            "dice": "",
+            "flat": 0,
+            "amountAttrs": [],
+            "perTurn": false,
+            "duration": {
+              "turns": null,
+              "until": "proximo-turno"
+            },
+            "stacking": "nenhum",
+            "condition": "acerto",
+            "once": false,
+            "test": null,
+            "recover": ""
+          }
+        ],
         "buff": [],
         "resource": [],
         "limits": {
@@ -171,8 +227,10 @@
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 3 - O dano adicional aumenta para 70%. 4 PDR."
+          "O dano adicional aumenta para 70% (L40). Percentual ou dobro sobre o dano do ataque, arredondado para cima (L46): sem campo de multiplicador no contrato."
         ],
+        "maneuver": null,
+        "source": "Respiração da Areia.md:L40; Respiração da Areia.md:L34; Respiração da Areia.md:L44; Respiração da Areia.md:L46",
         "note": "Nível 3 - O dano adicional aumenta para 70%. 4 PDR."
       },
       {
@@ -181,12 +239,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Areia.md",
+        "mechanic": "ataque",
         "cost": {
           "pdr": 4,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -194,19 +252,52 @@
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
+          "roll": "acerto",
           "bonus": 0,
           "advantage": false,
           "count": 1,
           "perAttackRoll": false,
-          "vs": "nenhum",
+          "vs": "esquiva",
           "critical": "nenhum",
           "extraAttacks": 0,
           "conditionalBonus": []
         },
         "damage": [],
         "test": null,
-        "apply": [],
+        "apply": [
+          {
+            "status": "restricao",
+            "dice": "",
+            "flat": 0,
+            "amountAttrs": [],
+            "perTurn": false,
+            "duration": {
+              "turns": null,
+              "until": "proximo-turno"
+            },
+            "stacking": "nenhum",
+            "condition": "acerto",
+            "once": false,
+            "test": null,
+            "recover": ""
+          },
+          {
+            "status": "vulneravel",
+            "dice": "",
+            "flat": 0,
+            "amountAttrs": [],
+            "perTurn": false,
+            "duration": {
+              "turns": null,
+              "until": "proximo-turno"
+            },
+            "stacking": "nenhum",
+            "condition": "acerto",
+            "once": false,
+            "test": null,
+            "recover": ""
+          }
+        ],
         "buff": [],
         "resource": [],
         "limits": {
@@ -221,15 +312,21 @@
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 4 - Aplica Restrição de Movimentos e Vulnerável, fazendo os ataques bem-sucedidos causarem o dobro do dano. 4 PDR."
+          "Restrição de Movimentos e Vulnerável; ataques bem-sucedidos causam o dobro do dano (L42). Percentual ou dobro sobre o dano do ataque, arredondado para cima (L46): sem campo de multiplicador no contrato."
         ],
+        "maneuver": null,
+        "source": "Respiração da Areia.md:L42; Respiração da Areia.md:L34; Respiração da Areia.md:L44; Respiração da Areia.md:L46",
         "note": "Nível 4 - Aplica Restrição de Movimentos e Vulnerável, fazendo os ataques bem-sucedidos causarem o dobro do dano. 4 PDR."
       }
     ],
     "variants": [],
     "effects": [],
     "uncertain": [],
-    "unresolved": [],
+    "unresolved": [
+      "L34: Bloqueio não pode ser usado contra esta técnica: a restrição de Defesa não tem campo; o Acerto só testa Esquiva.",
+      "L44: os efeitos duram até o início do próximo turno do praticante (duração por turno do usuário, sem campo de \"turno do praticante\").",
+      "L46: a Vulnerabilidade não impede as Defesas que o inimigo ainda puder realizar (regra de Defesa sem campo)."
+    ],
     "source": "Respiração da Areia.md"
   },
   "folder": "2c285404b10519f9",

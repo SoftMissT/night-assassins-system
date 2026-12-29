@@ -3,7 +3,7 @@
   "_key": "!items!5de683f186cf2186",
   "name": "1ª Forma - Cauda da Primavera",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_raposa.webp",
   "system": {
     "breathing": "raposa",
     "catalogId": "raposa_02",
@@ -11,9 +11,9 @@
     "groupKey": "",
     "variantLabel": "",
     "order": 1,
-    "name": "Cauda da Primavera",
-    "nameJp": "",
-    "sheet": "Respiração da Raposa.md:155",
+    "name": "1ª Forma - Cauda da Primavera",
+    "nameJp": "Ichi no Kata - Tobimushi",
+    "sheet": "Respiração da Raposa.md:L155-L177",
     "maneuver": {
       "label": "Ataque",
       "mode": "one",
@@ -23,7 +23,8 @@
     },
     "requiredBreathingLevel": 1,
     "levelsShared": false,
-    "note": "Ichi no Kata - Tobimushi Tipo de Manobra: Ataque O praticante executa um movimento horizontal, liberando uma onda espiritual em formato de cone. A energia provoca esgotamento nos inimigos e restaura o equilíbrio físico dos aliados atingidos.",
+    "niveisSaoQuantidade": false,
+    "note": "",
     "levels": [
       {
         "level": 1,
@@ -31,12 +32,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Raposa.md",
+        "mechanic": "status-no-alvo",
         "cost": {
           "pdr": 1,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -56,7 +57,24 @@
         },
         "damage": [],
         "test": null,
-        "apply": [],
+        "apply": [
+          {
+            "status": "exaustao",
+            "dice": "",
+            "flat": 1,
+            "amountAttrs": [],
+            "perTurn": false,
+            "duration": {
+              "turns": 3,
+              "until": ""
+            },
+            "stacking": "soma",
+            "condition": "sempre",
+            "once": false,
+            "test": null,
+            "recover": ""
+          }
+        ],
         "buff": [],
         "resource": [],
         "limits": {
@@ -65,14 +83,23 @@
           "perRound": null,
           "cooldown": null
         },
-        "area": null,
+        "area": {
+          "shape": "cone",
+          "radius": null,
+          "length": null,
+          "maxTargets": 2,
+          "includesAllies": true,
+          "turns": null
+        },
         "move": null,
         "range": null,
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 1 - Aplica 1 Ponto de Exaustão em até 2 inimigos durante 3 turnos. 1 PDR."
+          "L163: Exaustão 1 em até 2 inimigos (L163). Remoção nos aliados sem campo de alvo; cone sem dimensões na ficha."
         ],
+        "maneuver": null,
+        "source": "Respiração da Raposa.md:L163; Respiração da Raposa.md:L161; Respiração da Raposa.md:L171; Respiração da Raposa.md:L177",
         "note": "Nível 1 - Aplica 1 Ponto de Exaustão em até 2 inimigos durante 3 turnos. 1 PDR."
       },
       {
@@ -81,12 +108,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Raposa.md",
+        "mechanic": "status-no-alvo",
         "cost": {
           "pdr": 2,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -106,7 +133,24 @@
         },
         "damage": [],
         "test": null,
-        "apply": [],
+        "apply": [
+          {
+            "status": "exaustao",
+            "dice": "",
+            "flat": 1,
+            "amountAttrs": [],
+            "perTurn": false,
+            "duration": {
+              "turns": 3,
+              "until": ""
+            },
+            "stacking": "soma",
+            "condition": "sempre",
+            "once": false,
+            "test": null,
+            "recover": ""
+          }
+        ],
         "buff": [],
         "resource": [],
         "limits": {
@@ -115,14 +159,23 @@
           "perRound": null,
           "cooldown": null
         },
-        "area": null,
+        "area": {
+          "shape": "cone",
+          "radius": null,
+          "length": null,
+          "maxTargets": 2,
+          "includesAllies": true,
+          "turns": null
+        },
         "move": null,
         "range": null,
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 2 - Igual ao nível anterior. Também remove 1 Ponto de Exaustão dos aliados alcançados. 2 PDR."
+          "L165: Exaustão 1 em até 2 inimigos e remove 1 Exaustão dos aliados alcançados (L165). Remoção nos aliados sem campo de alvo; cone sem dimensões na ficha."
         ],
+        "maneuver": null,
+        "source": "Respiração da Raposa.md:L165; Respiração da Raposa.md:L161; Respiração da Raposa.md:L171; Respiração da Raposa.md:L177",
         "note": "Nível 2 - Igual ao nível anterior. Também remove 1 Ponto de Exaustão dos aliados alcançados. 2 PDR."
       },
       {
@@ -131,12 +184,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Raposa.md",
+        "mechanic": "status-no-alvo",
         "cost": {
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -156,7 +209,24 @@
         },
         "damage": [],
         "test": null,
-        "apply": [],
+        "apply": [
+          {
+            "status": "exaustao",
+            "dice": "",
+            "flat": 2,
+            "amountAttrs": [],
+            "perTurn": false,
+            "duration": {
+              "turns": 3,
+              "until": ""
+            },
+            "stacking": "soma",
+            "condition": "sempre",
+            "once": false,
+            "test": null,
+            "recover": ""
+          }
+        ],
         "buff": [],
         "resource": [],
         "limits": {
@@ -165,14 +235,23 @@
           "perRound": null,
           "cooldown": null
         },
-        "area": null,
+        "area": {
+          "shape": "cone",
+          "radius": null,
+          "length": null,
+          "maxTargets": 2,
+          "includesAllies": true,
+          "turns": null
+        },
         "move": null,
         "range": null,
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 3 - Aplica 2 Pontos de Exaustão em até 2 inimigos durante 3 turnos. Remove 1 Ponto de Exaustão dos aliados e encerra seus efeitos de Sangramento e Envenenamento. 3 PDR."
+          "L167: Exaustão 2 em até 2 inimigos; remove 1 Exaustão dos aliados e encerra Sangramento e Envenenamento deles (L167). Remoção nos aliados sem campo de alvo; cone sem dimensões na ficha."
         ],
+        "maneuver": null,
+        "source": "Respiração da Raposa.md:L167; Respiração da Raposa.md:L161; Respiração da Raposa.md:L171; Respiração da Raposa.md:L177",
         "note": "Nível 3 - Aplica 2 Pontos de Exaustão em até 2 inimigos durante 3 turnos. Remove 1 Ponto de Exaustão dos aliados e encerra seus efeitos de Sangramento e Envenenamento. 3 PDR."
       },
       {
@@ -181,12 +260,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Raposa.md",
+        "mechanic": "status-no-alvo",
         "cost": {
           "pdr": 4,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -206,7 +285,24 @@
         },
         "damage": [],
         "test": null,
-        "apply": [],
+        "apply": [
+          {
+            "status": "exaustao",
+            "dice": "",
+            "flat": 2,
+            "amountAttrs": [],
+            "perTurn": false,
+            "duration": {
+              "turns": 3,
+              "until": ""
+            },
+            "stacking": "soma",
+            "condition": "sempre",
+            "once": false,
+            "test": null,
+            "recover": ""
+          }
+        ],
         "buff": [],
         "resource": [],
         "limits": {
@@ -215,26 +311,33 @@
           "perRound": null,
           "cooldown": null
         },
-        "area": null,
+        "area": {
+          "shape": "cone",
+          "radius": null,
+          "length": null,
+          "maxTargets": 3,
+          "includesAllies": true,
+          "turns": null
+        },
         "move": null,
         "range": null,
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 4 - Aplica 2 Pontos de Exaustão em até 3 inimigos durante 3 turnos. Remove 2 Pontos de Exaustão dos aliados e encerra seus efeitos de Sangramento e Envenenamento. 4 PDR."
+          "L169: Exaustão 2 em até 3 inimigos; remove 2 Exaustão dos aliados e encerra Sangramento e Envenenamento deles (L169). Remoção nos aliados sem campo de alvo; cone sem dimensões na ficha."
         ],
+        "maneuver": null,
+        "source": "Respiração da Raposa.md:L169; Respiração da Raposa.md:L161; Respiração da Raposa.md:L171; Respiração da Raposa.md:L177",
         "note": "Nível 4 - Aplica 2 Pontos de Exaustão em até 3 inimigos durante 3 turnos. Remove 2 Pontos de Exaustão dos aliados e encerra seus efeitos de Sangramento e Envenenamento. 4 PDR."
       }
     ],
     "variants": [],
-    "effects": [
-      {
-        "name": "Manifestação Gumiho - Rosto de Mil Faces",
-        "note": "Após atingir pelo menos um inimigo com a técnica, o praticante poderá consumir 1 Véu para aplicar Distraído a um dos alvos atingidos. O efeito segue as regras normais do status. Exaustão Temporária: Os Pontos de Exaustão aplicados por esta Forma desaparecem após 3 turnos. Essa duração é uma exceção às regras gerais de Exaustão."
-      }
-    ],
+    "effects": [],
     "uncertain": [],
-    "unresolved": [],
+    "unresolved": [
+      "L173: Manifestação Gumiho: consome 1 Véu para aplicar Distraído a um dos alvos atingidos: custo em Véus sem campo.",
+      "L177: Exaustão aplicada por esta Forma desaparece após 3 turnos (exceção à regra geral): tipado em duration."
+    ],
     "source": "Respiração da Raposa.md"
   },
   "folder": "7821d3e6a2596827",

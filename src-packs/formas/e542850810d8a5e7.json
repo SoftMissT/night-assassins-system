@@ -3,7 +3,7 @@
   "_key": "!items!e542850810d8a5e7",
   "name": "7º Estilo - A Pedra que Não Deixa Passar",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_tartaruga.webp",
   "system": {
     "breathing": "tartaruga",
     "catalogId": "",
@@ -11,9 +11,9 @@
     "groupKey": "",
     "variantLabel": "",
     "order": 7,
-    "name": "A Pedra que Não Deixa Passar",
-    "nameJp": "",
-    "sheet": "Respiração da Tartaruga.md:218",
+    "name": "7º Estilo - A Pedra que Não Deixa Passar",
+    "nameJp": "Shichi no Kata - Tōsanai Ishi",
+    "sheet": "Respiração da Tartaruga.md:L218-L236",
     "maneuver": {
       "label": "Reação",
       "mode": "one",
@@ -23,20 +23,23 @@
     },
     "requiredBreathingLevel": 1,
     "levelsShared": false,
-    "note": "Shichi no Kata - Tōsanai Ishi Tipo de Manobra: Reação O praticante manifesta uma âncora espiritual que impede um aliado de ser deslocado ou incapacitado por uma técnica inimiga. A técnica impede a condição selecionada, mas não anula automaticamente o dano do ataque. Impedir efetivamente uma condição aplicada a um aliado concede 1 Anel.",
+    "niveisSaoQuantidade": false,
+    "note": "",
     "levels": [
       {
         "level": 1,
         "remove": [],
-        "immunity": [],
+        "immunity": [
+          "derrubado"
+        ],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Tartaruga.md",
+        "mechanic": "utilidade",
         "cost": {
           "pdr": 2,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -58,7 +61,24 @@
         "test": null,
         "apply": [],
         "buff": [],
-        "resource": [],
+        "resource": [
+          {
+            "name": "Anéis",
+            "target": "self",
+            "gain": 1,
+            "spend": 0,
+            "cap": null,
+            "when": "uso",
+            "per": null,
+            "condition": "impede efetivamente uma condição de aliado (L236)",
+            "mode": "",
+            "dice": "",
+            "attrs": [],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
         "limits": {
           "perTurn": null,
           "perCombat": null,
@@ -67,26 +87,34 @@
         },
         "area": null,
         "move": null,
-        "range": null,
+        "range": {
+          "m": 3,
+          "target": "aliado"
+        },
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 1 - Impede Derrubado ou Empurrado de um aliado a até 3m. 2 PDR."
+          "L226: o impedimento de Empurrado (movimento forçado) não tem status no contrato."
         ],
+        "maneuver": null,
+        "source": "Respiração da Tartaruga.md:L226; Respiração da Tartaruga.md:L222; Respiração da Tartaruga.md:L224; Respiração da Tartaruga.md:L234; Respiração da Tartaruga.md:L236",
         "note": "Nível 1 - Impede Derrubado ou Empurrado de um aliado a até 3m. 2 PDR."
       },
       {
         "level": 2,
         "remove": [],
-        "immunity": [],
+        "immunity": [
+          "derrubado",
+          "restricao"
+        ],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Tartaruga.md",
+        "mechanic": "utilidade",
         "cost": {
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -108,7 +136,24 @@
         "test": null,
         "apply": [],
         "buff": [],
-        "resource": [],
+        "resource": [
+          {
+            "name": "Anéis",
+            "target": "self",
+            "gain": 1,
+            "spend": 0,
+            "cap": null,
+            "when": "uso",
+            "per": null,
+            "condition": "impede efetivamente uma condição de aliado (L236)",
+            "mode": "",
+            "dice": "",
+            "attrs": [],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
         "limits": {
           "perTurn": null,
           "perCombat": null,
@@ -117,26 +162,36 @@
         },
         "area": null,
         "move": null,
-        "range": null,
+        "range": {
+          "m": 3,
+          "target": "aliado"
+        },
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 2 - Também poderá impedir Restrição de Movimentos. 3 PDR."
+          "L228: o impedimento de Empurrado (movimento forçado) não tem status no contrato."
         ],
+        "maneuver": null,
+        "source": "Respiração da Tartaruga.md:L228; Respiração da Tartaruga.md:L222; Respiração da Tartaruga.md:L224; Respiração da Tartaruga.md:L234; Respiração da Tartaruga.md:L236",
         "note": "Nível 2 - Também poderá impedir Restrição de Movimentos. 3 PDR."
       },
       {
         "level": 3,
         "remove": [],
-        "immunity": [],
+        "immunity": [
+          "derrubado",
+          "restricao",
+          "atordoado",
+          "paralisado"
+        ],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Tartaruga.md",
+        "mechanic": "utilidade",
         "cost": {
           "pdr": 4,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -158,7 +213,24 @@
         "test": null,
         "apply": [],
         "buff": [],
-        "resource": [],
+        "resource": [
+          {
+            "name": "Anéis",
+            "target": "self",
+            "gain": 1,
+            "spend": 0,
+            "cap": null,
+            "when": "uso",
+            "per": null,
+            "condition": "impede efetivamente uma condição de aliado (L236)",
+            "mode": "",
+            "dice": "",
+            "attrs": [],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
         "limits": {
           "perTurn": null,
           "perCombat": null,
@@ -167,26 +239,36 @@
         },
         "area": null,
         "move": null,
-        "range": null,
+        "range": {
+          "m": 3,
+          "target": "aliado"
+        },
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 3 - Também poderá impedir Atordoamento ou Paralisia. 4 PDR."
+          "L230: o impedimento de Empurrado (movimento forçado) não tem status no contrato."
         ],
+        "maneuver": null,
+        "source": "Respiração da Tartaruga.md:L230; Respiração da Tartaruga.md:L222; Respiração da Tartaruga.md:L224; Respiração da Tartaruga.md:L234; Respiração da Tartaruga.md:L236",
         "note": "Nível 3 - Também poderá impedir Atordoamento ou Paralisia. 4 PDR."
       },
       {
         "level": 4,
         "remove": [],
-        "immunity": [],
+        "immunity": [
+          "derrubado",
+          "restricao",
+          "atordoado",
+          "paralisado"
+        ],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Tartaruga.md",
+        "mechanic": "utilidade",
         "cost": {
           "pdr": 5,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -208,7 +290,24 @@
         "test": null,
         "apply": [],
         "buff": [],
-        "resource": [],
+        "resource": [
+          {
+            "name": "Anéis",
+            "target": "self",
+            "gain": 1,
+            "spend": 0,
+            "cap": null,
+            "when": "uso",
+            "per": null,
+            "condition": "impede efetivamente uma condição de aliado (L236)",
+            "mode": "",
+            "dice": "",
+            "attrs": [],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
         "limits": {
           "perTurn": null,
           "perCombat": null,
@@ -217,19 +316,26 @@
         },
         "area": null,
         "move": null,
-        "range": null,
+        "range": {
+          "m": 3,
+          "target": "aliado"
+        },
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 4 - Mantém os efeitos anteriores. Se o mesmo ataque também afetar o praticante, poderá realizar FOR ou VIT contra a CD original para evitar a condição em si mesmo. 5 PDR."
+          "L232: no N4, se o mesmo ataque também afetar o praticante, ele faz FOR ou VIT contra a CD original para evitar a condição em si mesmo (CD original sem campo)."
         ],
+        "maneuver": null,
+        "source": "Respiração da Tartaruga.md:L232; Respiração da Tartaruga.md:L222; Respiração da Tartaruga.md:L224; Respiração da Tartaruga.md:L234; Respiração da Tartaruga.md:L236",
         "note": "Nível 4 - Mantém os efeitos anteriores. Se o mesmo ataque também afetar o praticante, poderá realizar FOR ou VIT contra a CD original para evitar a condição em si mesmo. 5 PDR."
       }
     ],
     "variants": [],
     "effects": [],
     "uncertain": [],
-    "unresolved": [],
+    "unresolved": [
+      "L234: a técnica impede a condição selecionada, mas não anula o dano do ataque."
+    ],
     "source": "Respiração da Tartaruga.md"
   },
   "folder": "6accd8354b9d2da1",

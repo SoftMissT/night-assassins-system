@@ -1,9 +1,9 @@
 {
   "_id": "136f2a5b9e83329e",
   "_key": "!items!136f2a5b9e83329e",
-  "name": "4ª Forma - Riólito, Subjugação Rápida / Ravina",
+  "name": "4º Estilo - Riólito, Subjugação Rápida / Ravina",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_pedra.webp",
   "system": {
     "breathing": "pedra",
     "catalogId": "pedra_04",
@@ -11,7 +11,7 @@
     "groupKey": "",
     "variantLabel": "",
     "order": 4,
-    "name": "4ª Forma - Riólito, Subjugação Rápida / Ravina",
+    "name": "4º Estilo - Riólito, Subjugação Rápida / Ravina",
     "nameJp": "Shi no Kata - Ryūmongan, Sokusei / Keikoku",
     "sheet": "Respiração da Pedra.md:L166-L188",
     "maneuver": {
@@ -24,6 +24,7 @@
     },
     "requiredBreathingLevel": 3,
     "levelsShared": false,
+    "niveisSaoQuantidade": false,
     "note": "",
     "levels": [
       {
@@ -37,6 +38,7 @@
           "pdr": null,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -72,7 +74,8 @@
         "choice": [],
         "unresolved": [],
         "source": "Respiração da Pedra.md:L176",
-        "note": "Nível 1 - Não é possível utilizar esta técnica."
+        "note": "Nível 1 - Não é possível utilizar esta técnica.",
+        "maneuver": null
       },
       {
         "level": 2,
@@ -85,6 +88,7 @@
           "pdr": null,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -120,7 +124,8 @@
         "choice": [],
         "unresolved": [],
         "source": "Respiração da Pedra.md:L178",
-        "note": "Nível 2 - Não é possível utilizar esta técnica."
+        "note": "Nível 2 - Não é possível utilizar esta técnica.",
+        "maneuver": null
       },
       {
         "level": 3,
@@ -133,6 +138,7 @@
           "pdr": 6,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -202,6 +208,7 @@
         "requires": [],
         "choice": [],
         "unresolved": [],
+        "maneuver": null,
         "source": "Respiração da Pedra.md:L180; Respiração da Pedra.md:L172; Respiração da Pedra.md:L174; Respiração da Pedra.md:L184; Respiração da Pedra.md:L186; Respiração da Pedra.md:L188",
         "note": "Nível 3 - Realiza 2 ataques, causando 6d6 de Dano de Concussão por acerto. 6 PDR."
       },
@@ -216,6 +223,7 @@
           "pdr": 6,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -285,6 +293,7 @@
         "requires": [],
         "choice": [],
         "unresolved": [],
+        "maneuver": null,
         "source": "Respiração da Pedra.md:L182; Respiração da Pedra.md:L172; Respiração da Pedra.md:L174; Respiração da Pedra.md:L184; Respiração da Pedra.md:L186; Respiração da Pedra.md:L188",
         "note": "Nível 4 - O dano aumenta para 8d6 de Concussão por acerto. 6 PDR."
       }

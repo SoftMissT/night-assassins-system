@@ -3,17 +3,17 @@
   "_key": "!items!2ae310333a198ad0",
   "name": "1º Estilo - Arrepios do Primeiro Amor",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_amor.webp",
   "system": {
     "breathing": "amor",
-    "catalogId": "",
+    "catalogId": "amor_01",
     "itemKey": "amor.1",
     "groupKey": "",
     "variantLabel": "",
     "order": 1,
-    "name": "Arrepios do Primeiro Amor",
-    "nameJp": "",
-    "sheet": "Respiração do Amor.md:60",
+    "name": "1º Estilo - Arrepios do Primeiro Amor",
+    "nameJp": "Ichi no Kata - Hatsukoi no Wananaki",
+    "sheet": "Respiração do Amor.md:L60-L80",
     "maneuver": {
       "label": "Especial",
       "mode": "one",
@@ -23,7 +23,8 @@
     },
     "requiredBreathingLevel": 1,
     "levelsShared": false,
-    "note": "Ichi no Kata - Hatsukoi no Wananaki Tipo de Manobra: Especial O praticante executa uma sequência de cortes sinuosos, atingindo o adversário repetidamente com movimentos rápidos e imprevisíveis. Cada ataque exige sua própria rolagem de Acerto e causa o dano normal da arma. O Fervor é recebido uma única vez pela execução da técnica, mesmo que vários ataques acertem. Efeitos de contato são aplicados somente uma vez por ação, salvo exceção expressa.",
+    "niveisSaoQuantidade": false,
+    "note": "",
     "levels": [
       {
         "level": 1,
@@ -31,12 +32,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Amor.md",
+        "mechanic": "ataque-extra",
         "cost": {
           "pdr": 2,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -44,17 +45,39 @@
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
+          "roll": "acerto",
           "bonus": 0,
           "advantage": false,
           "count": 1,
-          "perAttackRoll": false,
+          "perAttackRoll": true,
           "vs": "nenhum",
           "critical": "nenhum",
-          "extraAttacks": 0,
+          "extraAttacks": 1,
           "conditionalBonus": []
         },
-        "damage": [],
+        "damage": [
+          {
+            "dice": "",
+            "flat": 0,
+            "attrs": [],
+            "weapon": {
+              "mode": "soma",
+              "multiplier": 1,
+              "attrsBefore": []
+            },
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "da-arma",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
         "test": null,
         "apply": [],
         "buff": [],
@@ -70,9 +93,9 @@
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 1 - Poderá realizar 1 Ataque Padrão adicional durante sua Ação de Ataque neste turno. 2 PDR."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração do Amor.md:L68",
         "note": "Nível 1 - Poderá realizar 1 Ataque Padrão adicional durante sua Ação de Ataque neste turno. 2 PDR."
       },
       {
@@ -81,12 +104,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Amor.md",
+        "mechanic": "ataque-extra",
         "cost": {
           "pdr": 4,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -94,17 +117,39 @@
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
+          "roll": "acerto",
           "bonus": 0,
           "advantage": false,
           "count": 1,
-          "perAttackRoll": false,
+          "perAttackRoll": true,
           "vs": "nenhum",
           "critical": "nenhum",
-          "extraAttacks": 0,
+          "extraAttacks": 2,
           "conditionalBonus": []
         },
-        "damage": [],
+        "damage": [
+          {
+            "dice": "",
+            "flat": 0,
+            "attrs": [],
+            "weapon": {
+              "mode": "soma",
+              "multiplier": 1,
+              "attrsBefore": []
+            },
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "da-arma",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
         "test": null,
         "apply": [],
         "buff": [],
@@ -120,9 +165,9 @@
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 2 - Poderá realizar até 2 Ataques Padrão adicionais. 4 PDR."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração do Amor.md:L70",
         "note": "Nível 2 - Poderá realizar até 2 Ataques Padrão adicionais. 4 PDR."
       },
       {
@@ -131,12 +176,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Amor.md",
+        "mechanic": "ataque-extra",
         "cost": {
           "pdr": 4,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -144,17 +189,39 @@
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
-          "bonus": 0,
+          "roll": "acerto",
+          "bonus": 1,
           "advantage": false,
           "count": 1,
-          "perAttackRoll": false,
+          "perAttackRoll": true,
           "vs": "nenhum",
           "critical": "nenhum",
-          "extraAttacks": 0,
+          "extraAttacks": 2,
           "conditionalBonus": []
         },
-        "damage": [],
+        "damage": [
+          {
+            "dice": "",
+            "flat": 0,
+            "attrs": [],
+            "weapon": {
+              "mode": "soma",
+              "multiplier": 1,
+              "attrsBefore": []
+            },
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "da-arma",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
         "test": null,
         "apply": [],
         "buff": [],
@@ -171,8 +238,10 @@
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 3 - Igual ao nível anterior, recebendo +1 em Acerto no primeiro ataque da sequência. 4 PDR."
+          "L72: +1 em Acerto apenas no primeiro ataque da sequência (L72), sem campo de escopo por ataque."
         ],
+        "maneuver": null,
+        "source": "Respiração do Amor.md:L72",
         "note": "Nível 3 - Igual ao nível anterior, recebendo +1 em Acerto no primeiro ataque da sequência. 4 PDR."
       },
       {
@@ -181,12 +250,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Amor.md",
+        "mechanic": "ataque-extra",
         "cost": {
           "pdr": 6,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -194,17 +263,39 @@
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
-          "bonus": 0,
+          "roll": "acerto",
+          "bonus": 1,
           "advantage": false,
           "count": 1,
-          "perAttackRoll": false,
+          "perAttackRoll": true,
           "vs": "nenhum",
           "critical": "nenhum",
-          "extraAttacks": 0,
+          "extraAttacks": 3,
           "conditionalBonus": []
         },
-        "damage": [],
+        "damage": [
+          {
+            "dice": "",
+            "flat": 0,
+            "attrs": [],
+            "weapon": {
+              "mode": "soma",
+              "multiplier": 1,
+              "attrsBefore": []
+            },
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "da-arma",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
         "test": null,
         "apply": [],
         "buff": [],
@@ -221,15 +312,19 @@
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 4 - Poderá realizar até 3 Ataques Padrão adicionais, mantendo o bônus de Acerto. 6 PDR."
+          "L74: +1 em Acerto apenas no primeiro ataque da sequência (L72), sem campo de escopo por ataque."
         ],
+        "maneuver": null,
+        "source": "Respiração do Amor.md:L74",
         "note": "Nível 4 - Poderá realizar até 3 Ataques Padrão adicionais, mantendo o bônus de Acerto. 6 PDR."
       }
     ],
     "variants": [],
     "effects": [],
     "uncertain": [],
-    "unresolved": [],
+    "unresolved": [
+      "L78: o Fervor é recebido uma única vez pela execução, mesmo com vários acertos: a regra fica na passiva (limits.perRound), sem campo de ganho por execução."
+    ],
     "source": "Respiração do Amor.md"
   },
   "folder": "eb8834add5ea4769",

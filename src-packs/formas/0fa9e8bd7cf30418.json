@@ -3,17 +3,17 @@
   "_key": "!items!0fa9e8bd7cf30418",
   "name": "11ª Forma - Clarão do Cerco Lunar",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_lua.webp",
   "system": {
     "breathing": "lua",
-    "catalogId": "",
+    "catalogId": "lua_11",
     "itemKey": "lua.11",
     "groupKey": "",
     "variantLabel": "",
     "order": 11,
-    "name": "Clarão do Cerco Lunar",
-    "nameJp": "",
-    "sheet": "Respiração da Lua.md:352",
+    "name": "11ª Forma - Clarão do Cerco Lunar",
+    "nameJp": "Jū Ichi no Kata - Gekkō no Hōi",
+    "sheet": "Respiração da Lua.md:L352-L374",
     "maneuver": {
       "label": "Única",
       "mode": "one",
@@ -23,7 +23,8 @@
     },
     "requiredBreathingLevel": 2,
     "levelsShared": false,
-    "note": "Jū Ichi no Kata - Gekkō no Hōi Tipo de Manobra: Única O praticante analisa os movimentos dos inimigos próximos, identificando aberturas para realizar um ataque extremamente preciso. Ao ativar a técnica, conta quantos inimigos estão visíveis em um raio de 9m. Recebe um bônus de Acerto correspondente à quantidade de inimigos identificados, respeitando o limite do Nível de Respiração. O bônus será aplicado exclusivamente ao próximo Ataque Padrão ou Técnica de Ataque utilizado neste turno. A técnica não concede PDR adicional e não acumula seus bônus com novas ativações.",
+    "niveisSaoQuantidade": false,
+    "note": "",
     "levels": [
       {
         "level": 1,
@@ -36,6 +37,7 @@
           "pdr": null,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -70,8 +72,9 @@
         "requires": [],
         "choice": [],
         "unresolved": [],
-        "source": "Respiração da Lua.md",
-        "note": "Nível 1 - Não é possível utilizar esta técnica."
+        "source": "Respiração da Lua.md:L364",
+        "note": "Nível 1 - Não é possível utilizar esta técnica.",
+        "maneuver": null
       },
       {
         "level": 2,
@@ -79,12 +82,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Lua.md",
+        "mechanic": "utilidade",
         "cost": {
           "pdr": 2,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -105,7 +108,25 @@
         "damage": [],
         "test": null,
         "apply": [],
-        "buff": [],
+        "buff": [
+          {
+            "target": "self",
+            "stat": "acerto",
+            "value": 1,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "proximo-ataque",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "nao-acumula",
+            "condition": "por inimigo visível em 9 m, até +2 (L366); aplicado ao próximo Ataque Padrão ou Técnica de Ataque (L372)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
         "resource": [],
         "limits": {
           "perTurn": null,
@@ -119,8 +140,10 @@
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 2 - Recebe +1 no Acerto por inimigo identificado, até +2. 2 PDR."
+          "L366: +1 em Acerto por inimigo visível em 9 m, até +2 (Nível 2): a contagem não tem campo; o nível é texto."
         ],
+        "maneuver": null,
+        "source": "Respiração da Lua.md:L366; Respiração da Lua.md:L360; Respiração da Lua.md:L362; Respiração da Lua.md:L372; Respiração da Lua.md:L374",
         "note": "Nível 2 - Recebe +1 no Acerto por inimigo identificado, até +2. 2 PDR."
       },
       {
@@ -129,12 +152,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Lua.md",
+        "mechanic": "utilidade",
         "cost": {
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -155,7 +178,25 @@
         "damage": [],
         "test": null,
         "apply": [],
-        "buff": [],
+        "buff": [
+          {
+            "target": "self",
+            "stat": "acerto",
+            "value": 1,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "proximo-ataque",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "nao-acumula",
+            "condition": "por inimigo visível em 9 m, até +3 (L368)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
         "resource": [],
         "limits": {
           "perTurn": null,
@@ -169,8 +210,10 @@
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 3 - O limite aumenta para +3. 3 PDR."
+          "L368: limite sobe para +3 (Nível 3): a contagem de inimigos visíveis não tem campo; o nível é texto."
         ],
+        "maneuver": null,
+        "source": "Respiração da Lua.md:L368; Respiração da Lua.md:L360; Respiração da Lua.md:L362; Respiração da Lua.md:L372; Respiração da Lua.md:L374",
         "note": "Nível 3 - O limite aumenta para +3. 3 PDR."
       },
       {
@@ -179,12 +222,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Lua.md",
+        "mechanic": "utilidade",
         "cost": {
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -205,7 +248,25 @@
         "damage": [],
         "test": null,
         "apply": [],
-        "buff": [],
+        "buff": [
+          {
+            "target": "self",
+            "stat": "acerto",
+            "value": 1,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "proximo-ataque",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "nao-acumula",
+            "condition": "por inimigo visível em 9 m, até +4 (L370)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
         "resource": [],
         "limits": {
           "perTurn": null,
@@ -219,15 +280,19 @@
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 4 - O limite aumenta para +4. 3 PDR."
+          "L370: limite sobe para +4 (Nível 4): a contagem de inimigos visíveis não tem campo; o nível é texto."
         ],
+        "maneuver": null,
+        "source": "Respiração da Lua.md:L370; Respiração da Lua.md:L360; Respiração da Lua.md:L362; Respiração da Lua.md:L372; Respiração da Lua.md:L374",
         "note": "Nível 4 - O limite aumenta para +4. 3 PDR."
       }
     ],
     "variants": [],
     "effects": [],
     "uncertain": [],
-    "unresolved": [],
+    "unresolved": [
+      "L360: conta os inimigos visíveis em 9 m: +1 em Acerto por inimigo, até +2 (N2), +3 (N3) e +4 (N4): a contagem não tem campo; o nível é texto."
+    ],
     "source": "Respiração da Lua.md"
   },
   "folder": "48fba345606960c8",

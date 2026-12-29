@@ -3,7 +3,7 @@
   "_key": "!items!13521e70d757c0a9",
   "name": "3º Estilo - Estrela Cadente",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_sonhos.webp",
   "system": {
     "breathing": "sonhos",
     "catalogId": "sonhos_04",
@@ -11,9 +11,9 @@
     "groupKey": "",
     "variantLabel": "",
     "order": 3,
-    "name": "Estrela Cadente",
-    "nameJp": "",
-    "sheet": "Respiração do Sonhos.md:124",
+    "name": "3º Estilo - Estrela Cadente",
+    "nameJp": "San no Kata - Shūtingusutā",
+    "sheet": "Respiração do Sonhos.md:L124-L160",
     "maneuver": {
       "label": "Única",
       "mode": "one",
@@ -23,7 +23,8 @@
     },
     "requiredBreathingLevel": 1,
     "levelsShared": false,
-    "note": "San no Kata - Shūtingusutā Tipo de Manobra: Única O praticante salta e desce rapidamente sobre o adversário, executando um golpe vertical com sua Nichirin. Para utilizar a técnica, precisa estar no ar. Caso esteja no chão, pode gastar sua Ação Especial e realizar DEX contra CD 12 para saltar. Se falhar no salto, a Forma não é ativada nem consome PDR. O ataque exige uma rolagem de Acerto normal.",
+    "niveisSaoQuantidade": false,
+    "note": "",
     "levels": [
       {
         "level": 1,
@@ -31,12 +32,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Sonhos.md",
+        "mechanic": "ataque",
         "cost": {
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -44,7 +45,7 @@
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
+          "roll": "acerto",
           "bonus": 0,
           "advantage": false,
           "count": 1,
@@ -54,7 +55,27 @@
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
+        "damage": [
+          {
+            "dice": "2d6",
+            "flat": 0,
+            "attrs": [
+              "DEX"
+            ],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Cortante",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
         "test": null,
         "apply": [],
         "buff": [],
@@ -68,11 +89,16 @@
         "area": null,
         "move": null,
         "range": null,
-        "requires": [],
-        "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 1: 2d6 + DEX de dano Cortante. 3 PDR."
+        "requires": [
+          {
+            "kind": "posicao-acima",
+            "value": "no ar; no chão, Ação Especial e salto DEX CD 12 (L132)"
+          }
         ],
+        "choice": [],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração do Sonhos.md:L136",
         "note": "Nível 1: 2d6 + DEX de dano Cortante. 3 PDR."
       },
       {
@@ -81,12 +107,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Sonhos.md",
+        "mechanic": "ataque",
         "cost": {
           "pdr": 4,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -94,7 +120,7 @@
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
+          "roll": "acerto",
           "bonus": 0,
           "advantage": false,
           "count": 1,
@@ -104,7 +130,27 @@
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
+        "damage": [
+          {
+            "dice": "3d6",
+            "flat": 0,
+            "attrs": [
+              "DEX"
+            ],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Cortante",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
         "test": null,
         "apply": [],
         "buff": [],
@@ -118,11 +164,16 @@
         "area": null,
         "move": null,
         "range": null,
-        "requires": [],
-        "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 2: 3d6 + DEX de dano Cortante. 4 PDR."
+        "requires": [
+          {
+            "kind": "posicao-acima",
+            "value": "no ar; no chão, Ação Especial e salto DEX CD 12 (L132)"
+          }
         ],
+        "choice": [],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração do Sonhos.md:L138",
         "note": "Nível 2: 3d6 + DEX de dano Cortante. 4 PDR."
       },
       {
@@ -131,12 +182,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Sonhos.md",
+        "mechanic": "ataque",
         "cost": {
           "pdr": 5,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -144,7 +195,7 @@
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
+          "roll": "acerto",
           "bonus": 0,
           "advantage": false,
           "count": 1,
@@ -154,7 +205,27 @@
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
+        "damage": [
+          {
+            "dice": "4d6",
+            "flat": 0,
+            "attrs": [
+              "DEX"
+            ],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Cortante",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
         "test": null,
         "apply": [],
         "buff": [],
@@ -168,11 +239,16 @@
         "area": null,
         "move": null,
         "range": null,
-        "requires": [],
-        "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 3: 4d6 + DEX de dano Cortante. 5 PDR."
+        "requires": [
+          {
+            "kind": "posicao-acima",
+            "value": "no ar; no chão, Ação Especial e salto DEX CD 12 (L132)"
+          }
         ],
+        "choice": [],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração do Sonhos.md:L140",
         "note": "Nível 3: 4d6 + DEX de dano Cortante. 5 PDR."
       },
       {
@@ -181,12 +257,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Sonhos.md",
+        "mechanic": "ataque",
         "cost": {
           "pdr": 6,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -194,7 +270,7 @@
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
+          "roll": "acerto",
           "bonus": 0,
           "advantage": false,
           "count": 1,
@@ -204,7 +280,27 @@
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
+        "damage": [
+          {
+            "dice": "5d6",
+            "flat": 0,
+            "attrs": [
+              "DEX"
+            ],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Cortante",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
         "test": null,
         "apply": [],
         "buff": [],
@@ -218,23 +314,30 @@
         "area": null,
         "move": null,
         "range": null,
-        "requires": [],
-        "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 4: 5d6 + DEX de dano Cortante. 6 PDR."
+        "requires": [
+          {
+            "kind": "posicao-acima",
+            "value": "no ar; no chão, Ação Especial e salto DEX CD 12 (L132)"
+          }
         ],
+        "choice": [],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração do Sonhos.md:L142",
         "note": "Nível 4: 5d6 + DEX de dano Cortante. 6 PDR."
       }
     ],
     "variants": [],
-    "effects": [
-      {
-        "name": "Sinergia: Escolha dos Aliados",
-        "note": "Ao acertar com Estrela Cadente, pode escolher um aliado que utilize as Respirações das Sombras, Luz ou Lua. Esse aliado poderá aceitar 1 nível de Exaustão para recuperar PDR: Níveis 1 e 2: 2 PDR. Nível 3: 3 PDR. Nível 4: 4 PDR. Limite: Uma ativação dessa sinergia por combate. Não pode elevar o PDR acima do máximo do aliado."
-      }
-    ],
+    "effects": [],
     "uncertain": [],
-    "unresolved": [],
+    "unresolved": [
+      "L151: sinergia: o aliado de Sombras, Luz ou Lua aceita 1 nível de Exaustão (custo pago pelo aliado) para recuperar PDR: efeito em outro personagem sem campo.",
+      "L153: Níveis 1 e 2 da sinergia recuperam 2 PDR do aliado: recuperação sem campo de origem em Exaustão.",
+      "L155: Nível 3 da sinergia recupera 3 PDR do aliado: recuperação sem campo de origem em Exaustão.",
+      "L157: Nível 4 da sinergia recupera 4 PDR do aliado: recuperação sem campo de origem em Exaustão.",
+      "L160: uma ativação da sinergia por combate; não eleva o PDR do aliado acima do máximo: limite fora de LIMITS.",
+      "L132: salto com DEX CD 12 e Ação Especial quando no chão; falha no salto não ativa a Forma nem gasta PDR: custo de ativação sem campo."
+    ],
     "source": "Respiração do Sonhos.md"
   },
   "folder": "6cafa36ed3e82c28",

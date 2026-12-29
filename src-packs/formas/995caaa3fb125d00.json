@@ -1,9 +1,9 @@
 {
   "_id": "995caaa3fb125d00",
   "_key": "!items!995caaa3fb125d00",
-  "name": "1ª Forma - Estrondo do Trovão - Hekireki Issen - Variação Padrão",
+  "name": "1º Estilo - Estrondo do Trovão - Hekireki Issen - Variação Padrão",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_trovao.webp",
   "system": {
     "breathing": "trovao",
     "catalogId": "trovao_01",
@@ -11,7 +11,7 @@
     "groupKey": "trovao.1",
     "variantLabel": "Hekireki Issen - Variação Padrão",
     "order": 1,
-    "name": "1ª Forma - Estrondo do Trovão - Hekireki Issen - Variação Padrão",
+    "name": "1º Estilo - Estrondo do Trovão - Hekireki Issen - Variação Padrão",
     "nameJp": "Ichi no Kata - Hekireki Issen",
     "sheet": "Respiração do Trovão.md:L26-L64",
     "maneuver": {
@@ -23,6 +23,7 @@
     },
     "requiredBreathingLevel": 1,
     "levelsShared": false,
+    "niveisSaoQuantidade": false,
     "note": "",
     "levels": [
       {
@@ -36,6 +37,7 @@
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -145,6 +147,7 @@
         "requires": [],
         "choice": [],
         "unresolved": [],
+        "maneuver": null,
         "source": "Respiração do Trovão.md:L54; Respiração do Trovão.md:L52; Respiração do Trovão.md:L62; Respiração do Trovão.md:L64",
         "note": "Nível 1 - Realiza um ataque que causa 1d6 de Dano Cortante, acrescentando +1d6 para cada ponto positivo de DEX, limitado a 3 dados adicionais. 3 PDR."
       },
@@ -159,6 +162,7 @@
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -268,6 +272,7 @@
         "requires": [],
         "choice": [],
         "unresolved": [],
+        "maneuver": null,
         "source": "Respiração do Trovão.md:L56; Respiração do Trovão.md:L52; Respiração do Trovão.md:L62; Respiração do Trovão.md:L64",
         "note": "Nível 2 - O dano aumenta para 2d6 Cortante, acrescentando +1d6 para cada ponto positivo de DEX, limitado a 4 dados adicionais. 3 PDR."
       },
@@ -282,6 +287,7 @@
           "pdr": 4,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -413,6 +419,7 @@
         "requires": [],
         "choice": [],
         "unresolved": [],
+        "maneuver": null,
         "source": "Respiração do Trovão.md:L58; Respiração do Trovão.md:L52; Respiração do Trovão.md:L62; Respiração do Trovão.md:L64",
         "note": "Nível 3 - O dano aumenta para 3d6 Cortante, acrescentando +1d6 para cada ponto positivo de DEX, limitado a 5 dados adicionais. Além disso, recebe +1d6 para cada 5 pontos de Energia acumulados, limitado a 4d6 adicionais dessa fonte. 4 PDR."
       },
@@ -427,6 +434,7 @@
           "pdr": 4,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -560,6 +568,7 @@
         "unresolved": [
           "L60: Eletrocutado ao acertar com pelo menos 20 pontos de Energia: a condição de Energia não tem campo em apply; o status não é aplicado por esta linha."
         ],
+        "maneuver": null,
         "source": "Respiração do Trovão.md:L60; Respiração do Trovão.md:L52; Respiração do Trovão.md:L62; Respiração do Trovão.md:L64",
         "note": "Nível 4 - O dano aumenta para 4d6 Cortante, acrescentando +1d6 para cada ponto positivo de DEX, limitado a 6 dados adicionais. Também recebe +1d6 para cada 5 pontos de Energia acumulados, limitado a 6d6 adicionais dessa fonte. Caso possua pelo menos 20 pontos de Energia ao acertar, aplica Eletrocutado ao inimigo. 4 PDR."
       }

@@ -3,7 +3,7 @@
   "_key": "!items!0996e9644f89e95a",
   "name": "1ª Forma - Fluxo de Neve",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_neve.webp",
   "system": {
     "breathing": "neve",
     "catalogId": "neve_01",
@@ -23,6 +23,7 @@
     },
     "requiredBreathingLevel": 1,
     "levelsShared": false,
+    "niveisSaoQuantidade": false,
     "note": "",
     "levels": [
       {
@@ -36,6 +37,7 @@
           "pdr": 1,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -108,6 +110,7 @@
         "requires": [],
         "choice": [],
         "unresolved": [],
+        "maneuver": null,
         "source": "Respiração da Neve.md:L38; Respiração da Neve.md:L34; Respiração da Neve.md:L36",
         "note": "Nível 1 - Causa 2d4 de dano. 1 PDR."
       },
@@ -122,6 +125,7 @@
           "pdr": 1,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -194,6 +198,7 @@
         "requires": [],
         "choice": [],
         "unresolved": [],
+        "maneuver": null,
         "source": "Respiração da Neve.md:L40; Respiração da Neve.md:L34; Respiração da Neve.md:L36",
         "note": "Nível 2 - Causa 2d6 de dano. 1 PDR."
       },
@@ -208,6 +213,7 @@
           "pdr": 2,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -280,6 +286,7 @@
         "requires": [],
         "choice": [],
         "unresolved": [],
+        "maneuver": null,
         "source": "Respiração da Neve.md:L42; Respiração da Neve.md:L34; Respiração da Neve.md:L36",
         "note": "Nível 3 - Causa 2d8 de dano. 2 PDR."
       },
@@ -294,6 +301,7 @@
           "pdr": 2,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -366,6 +374,7 @@
         "requires": [],
         "choice": [],
         "unresolved": [],
+        "maneuver": null,
         "source": "Respiração da Neve.md:L44; Respiração da Neve.md:L34; Respiração da Neve.md:L36",
         "note": "Nível 4 - Causa 2d10 de dano. 2 PDR."
       }

@@ -1,0 +1,109 @@
+{
+  "_id": "337d0fe831a88889",
+  "_key": "!items!337d0fe831a88889",
+  "name": "Passiva Especial - Solo Sagrado",
+  "type": "breathing-passive",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_ameixeira.webp",
+  "system": {
+    "breathing": "ameixeira",
+    "order": 2,
+    "name": "Passiva Especial - Solo Sagrado",
+    "nameJp": "",
+    "sheet": "Respiração da Ameixeira.md:L49-L63",
+    "kind": "passiva",
+    "note": "",
+    "effects": [],
+    "uncertain": [],
+    "unresolved": [
+      "L63: defender a si mesmo com esse bônus não gera Raízes por Proteção Efetiva: exclusão de ganho não tem campo."
+    ],
+    "source": "Respiração da Ameixeira.md:L51;L53;L55;L57;L59;L61;L63",
+    "resources": [],
+    "states": [
+      {
+        "name": "Solo Sagrado",
+        "effects": [
+          {
+            "target": "self",
+            "stat": "defesa",
+            "value": 1,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": 1,
+            "turnsAttr": "",
+            "stacking": "substitui",
+            "condition": "ao terminar o turno sem Ação de Movimento, +1 em Esquiva ou Bloqueio à escolha, até o início do próximo turno (L53, L55)",
+            "minBreathingLevel": 1,
+            "when": ""
+          },
+          {
+            "target": "self",
+            "stat": "defesa",
+            "value": 2,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": 1,
+            "turnsAttr": "",
+            "stacking": "substitui",
+            "condition": "Nível 2 (L57)",
+            "minBreathingLevel": 2,
+            "when": ""
+          },
+          {
+            "target": "self",
+            "stat": "defesa",
+            "value": 2,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": 1,
+            "turnsAttr": "",
+            "stacking": "substitui",
+            "condition": "Nível 3 (L59)",
+            "minBreathingLevel": 3,
+            "when": ""
+          },
+          {
+            "target": "self",
+            "stat": "defesa",
+            "value": 3,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": 1,
+            "turnsAttr": "",
+            "stacking": "substitui",
+            "condition": "Nível 4 (L61)",
+            "minBreathingLevel": 4,
+            "when": ""
+          }
+        ]
+      }
+    ],
+    "limits": {
+      "perTurn": null,
+      "perCombat": null,
+      "perRound": null,
+      "cooldown": null
+    }
+  },
+  "folder": "e514ebf8b3c473b7",
+  "sort": 130,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

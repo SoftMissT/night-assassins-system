@@ -3,7 +3,7 @@
   "_key": "!items!3a2c38ac757cff6d",
   "name": "3ª Forma - Lua Repugnante de Correntes",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_lua.webp",
   "system": {
     "breathing": "lua",
     "catalogId": "lua_03",
@@ -11,9 +11,9 @@
     "groupKey": "",
     "variantLabel": "",
     "order": 3,
-    "name": "Lua Repugnante de Correntes",
-    "nameJp": "",
-    "sheet": "Respiração da Lua.md:142",
+    "name": "3ª Forma - Lua Repugnante de Correntes",
+    "nameJp": "San no Kata - Enkizuki, Tsugari",
+    "sheet": "Respiração da Lua.md:L142-L166",
     "maneuver": {
       "label": "Ataque",
       "mode": "one",
@@ -23,7 +23,8 @@
     },
     "requiredBreathingLevel": 1,
     "levelsShared": false,
-    "note": "San no Kata - Enkizuki, Tsugari Tipo de Manobra: Ataque O praticante executa quatro cortes horizontais alternados, liberando crescentes que atingem os adversários à sua frente. Poderá atingir até dois inimigos em um arco frontal de 5m. Cada alvo exige uma rolagem de Acerto separada, ambas recebendo +2. Os inimigos somente poderão utilizar Bloqueio contra esta Forma. O praticante escolhe entre CAR e SAB no momento da execução. Os quatro movimentos compõem uma única técnica e não concedem quatro ataques independentes.",
+    "niveisSaoQuantidade": false,
+    "note": "",
     "levels": [
       {
         "level": 1,
@@ -31,12 +32,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Lua.md",
+        "mechanic": "ataque-area",
         "cost": {
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -44,17 +45,35 @@
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
-          "bonus": 0,
+          "roll": "acerto",
+          "bonus": 2,
           "advantage": false,
           "count": 1,
-          "perAttackRoll": false,
-          "vs": "nenhum",
+          "perAttackRoll": true,
+          "vs": "defesa",
           "critical": "nenhum",
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
+        "damage": [
+          {
+            "dice": "3d10",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Cortante",
+            "scope": "area",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
         "test": null,
         "apply": [],
         "buff": [],
@@ -65,14 +84,21 @@
           "perRound": null,
           "cooldown": null
         },
-        "area": null,
+        "area": {
+          "shape": "cone",
+          "radius": null,
+          "length": 5,
+          "maxTargets": 2,
+          "includesAllies": false,
+          "turns": null
+        },
         "move": null,
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 1 - Causa 3d10 + CAR ou SAB de Dano Cortante. 3 PDR."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração da Lua.md:L156; Respiração da Lua.md:L148; Respiração da Lua.md:L150; Respiração da Lua.md:L152; Respiração da Lua.md:L164; Respiração da Lua.md:L166",
         "note": "Nível 1 - Causa 3d10 + CAR ou SAB de Dano Cortante. 3 PDR."
       },
       {
@@ -81,12 +107,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Lua.md",
+        "mechanic": "ataque-area",
         "cost": {
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -94,17 +120,35 @@
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
-          "bonus": 0,
+          "roll": "acerto",
+          "bonus": 2,
           "advantage": false,
           "count": 1,
-          "perAttackRoll": false,
-          "vs": "nenhum",
+          "perAttackRoll": true,
+          "vs": "defesa",
           "critical": "nenhum",
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
+        "damage": [
+          {
+            "dice": "4d10",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Cortante",
+            "scope": "area",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
         "test": null,
         "apply": [],
         "buff": [],
@@ -115,14 +159,21 @@
           "perRound": null,
           "cooldown": null
         },
-        "area": null,
+        "area": {
+          "shape": "cone",
+          "radius": null,
+          "length": 5,
+          "maxTargets": 2,
+          "includesAllies": false,
+          "turns": null
+        },
         "move": null,
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 2 - O dano aumenta para 4d10 + CAR ou SAB. 3 PDR."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração da Lua.md:L158; Respiração da Lua.md:L148; Respiração da Lua.md:L150; Respiração da Lua.md:L152; Respiração da Lua.md:L164; Respiração da Lua.md:L166",
         "note": "Nível 2 - O dano aumenta para 4d10 + CAR ou SAB. 3 PDR."
       },
       {
@@ -131,12 +182,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Lua.md",
+        "mechanic": "ataque-area",
         "cost": {
           "pdr": 4,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -144,17 +195,35 @@
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
-          "bonus": 0,
+          "roll": "acerto",
+          "bonus": 2,
           "advantage": false,
           "count": 1,
-          "perAttackRoll": false,
-          "vs": "nenhum",
+          "perAttackRoll": true,
+          "vs": "defesa",
           "critical": "nenhum",
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
+        "damage": [
+          {
+            "dice": "5d10",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Cortante",
+            "scope": "area",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
         "test": null,
         "apply": [],
         "buff": [],
@@ -165,14 +234,21 @@
           "perRound": null,
           "cooldown": null
         },
-        "area": null,
+        "area": {
+          "shape": "cone",
+          "radius": null,
+          "length": 5,
+          "maxTargets": 2,
+          "includesAllies": false,
+          "turns": null
+        },
         "move": null,
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 3 - O dano aumenta para 5d10 + CAR ou SAB. 4 PDR."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração da Lua.md:L160; Respiração da Lua.md:L148; Respiração da Lua.md:L150; Respiração da Lua.md:L152; Respiração da Lua.md:L164; Respiração da Lua.md:L166",
         "note": "Nível 3 - O dano aumenta para 5d10 + CAR ou SAB. 4 PDR."
       },
       {
@@ -181,12 +257,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Lua.md",
+        "mechanic": "ataque-area",
         "cost": {
           "pdr": 4,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -194,17 +270,35 @@
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
-          "bonus": 0,
+          "roll": "acerto",
+          "bonus": 2,
           "advantage": false,
           "count": 1,
-          "perAttackRoll": false,
-          "vs": "nenhum",
+          "perAttackRoll": true,
+          "vs": "defesa",
           "critical": "nenhum",
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
+        "damage": [
+          {
+            "dice": "6d10",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Cortante",
+            "scope": "area",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
         "test": null,
         "apply": [],
         "buff": [],
@@ -215,21 +309,32 @@
           "perRound": null,
           "cooldown": null
         },
-        "area": null,
+        "area": {
+          "shape": "cone",
+          "radius": null,
+          "length": 5,
+          "maxTargets": 2,
+          "includesAllies": false,
+          "turns": null
+        },
         "move": null,
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 4 - O dano aumenta para 6d10 + CAR ou SAB. 4 PDR."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração da Lua.md:L162; Respiração da Lua.md:L148; Respiração da Lua.md:L150; Respiração da Lua.md:L152; Respiração da Lua.md:L164; Respiração da Lua.md:L166",
         "note": "Nível 4 - O dano aumenta para 6d10 + CAR ou SAB. 4 PDR."
       }
     ],
     "variants": [],
     "effects": [],
     "uncertain": [],
-    "unresolved": [],
+    "unresolved": [
+      "L154: os inimigos só podem usar Bloqueio contra esta Forma: a defesa permitida não tem campo (vs fica defesa).",
+      "L164: o praticante escolhe CAR ou SAB no momento da execução: escolha de atributo no dano não tem campo; o dano fica sem atributo.",
+      "L166: os quatro movimentos compõem uma única técnica, não quatro ataques independentes: sem campo de contagem de ataque."
+    ],
     "source": "Respiração da Lua.md"
   },
   "folder": "48fba345606960c8",

@@ -1,0 +1,551 @@
+{
+  "_id": "5e31ab40fb0750d0",
+  "_key": "!items!5e31ab40fb0750d0",
+  "name": "1ª Forma - A Gula de Falcor",
+  "type": "form",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_dragao.webp",
+  "system": {
+    "breathing": "dragao",
+    "catalogId": "dragao_01",
+    "itemKey": "dragao.1",
+    "groupKey": "",
+    "variantLabel": "",
+    "order": 1,
+    "name": "1ª Forma - A Gula de Falcor",
+    "nameJp": "Ichi no Kata - Farukōru no Ōkui",
+    "sheet": "Respiração do Dragão.md:L30-L80",
+    "maneuver": {
+      "label": "Passiva e Especial",
+      "mode": "and",
+      "keys": [
+        "passiva",
+        "especial"
+      ]
+    },
+    "requiredBreathingLevel": 1,
+    "levelsShared": false,
+    "niveisSaoQuantidade": false,
+    "note": "",
+    "levels": [
+      {
+        "level": 1,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "recurso",
+        "cost": {
+          "pdr": 2,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "pdrSucesso": null,
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [
+          {
+            "dice": "1d4",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": {
+              "unit": "marca",
+              "attr": "",
+              "min": 1,
+              "max": 3
+            },
+            "flatPerUnit": 0,
+            "type": "Concussão",
+            "scope": "alvo",
+            "when": "sempre",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": {
+          "attr": "VIT",
+          "cd": {
+            "base": 10,
+            "attrs": [
+              "FDV"
+            ],
+            "levelHalf": false,
+            "fromRoll": "",
+            "perDamage": null
+          },
+          "onSuccess": "metade",
+          "onFail": "nada",
+          "once": "nenhum",
+          "who": "alvo"
+        },
+        "apply": [],
+        "buff": [
+          {
+            "target": "self",
+            "stat": "deslocamento",
+            "value": 3,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "ao consumir pelo menos 3 Marcas de uma vez (L66)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
+        "resource": [
+          {
+            "name": "Marcas do Dragão",
+            "target": "inimigo",
+            "gain": 0,
+            "spend": 0,
+            "cap": null,
+            "when": "uso",
+            "per": null,
+            "condition": "consome até 3 Marcas do alvo (máximo; L50); gasto do alvo não é executado (pendência)",
+            "mode": "",
+            "dice": "",
+            "attrs": [],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": {
+          "m": 9,
+          "target": "inimigo"
+        },
+        "requires": [],
+        "choice": [],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração do Dragão.md:L50; Respiração do Dragão.md:L58; Respiração do Dragão.md:L60; Respiração do Dragão.md:L62; Respiração do Dragão.md:L66",
+        "note": "Nível 1 - Consome até 3 Marcas, causando 1d4 de Dano de Concussão por Marca consumida. 2 PDR."
+      },
+      {
+        "level": 2,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "recurso",
+        "cost": {
+          "pdr": 3,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "pdrSucesso": null,
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [
+          {
+            "dice": "1d4",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": {
+              "unit": "marca",
+              "attr": "",
+              "min": 1,
+              "max": 4
+            },
+            "flatPerUnit": 0,
+            "type": "Concussão",
+            "scope": "alvo",
+            "when": "sempre",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": {
+          "attr": "VIT",
+          "cd": {
+            "base": 10,
+            "attrs": [
+              "FDV"
+            ],
+            "levelHalf": false,
+            "fromRoll": "",
+            "perDamage": null
+          },
+          "onSuccess": "metade",
+          "onFail": "nada",
+          "once": "nenhum",
+          "who": "alvo"
+        },
+        "apply": [],
+        "buff": [
+          {
+            "target": "self",
+            "stat": "deslocamento",
+            "value": 3,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "ao consumir pelo menos 3 Marcas de uma vez (L66)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
+        "resource": [
+          {
+            "name": "Marcas do Dragão",
+            "target": "inimigo",
+            "gain": 0,
+            "spend": 0,
+            "cap": null,
+            "when": "uso",
+            "per": null,
+            "condition": "consome até 4 Marcas do alvo (máximo; L52); gasto do alvo não é executado (pendência)",
+            "mode": "",
+            "dice": "",
+            "attrs": [],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": {
+          "m": 9,
+          "target": "inimigo"
+        },
+        "requires": [],
+        "choice": [],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração do Dragão.md:L52; Respiração do Dragão.md:L58; Respiração do Dragão.md:L60; Respiração do Dragão.md:L62; Respiração do Dragão.md:L66",
+        "note": "Nível 2 - Consome até 4 Marcas, mantendo 1d4 de dano por Marca. 3 PDR."
+      },
+      {
+        "level": 3,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "recurso",
+        "cost": {
+          "pdr": 4,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "pdrSucesso": null,
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [
+          {
+            "dice": "1d6",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": {
+              "unit": "marca",
+              "attr": "",
+              "min": 1,
+              "max": 5
+            },
+            "flatPerUnit": 0,
+            "type": "Concussão",
+            "scope": "alvo",
+            "when": "sempre",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": {
+          "attr": "VIT",
+          "cd": {
+            "base": 10,
+            "attrs": [
+              "FDV"
+            ],
+            "levelHalf": false,
+            "fromRoll": "",
+            "perDamage": null
+          },
+          "onSuccess": "metade",
+          "onFail": "nada",
+          "once": "nenhum",
+          "who": "alvo"
+        },
+        "apply": [],
+        "buff": [
+          {
+            "target": "self",
+            "stat": "deslocamento",
+            "value": 3,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "ao consumir pelo menos 3 Marcas de uma vez (L66)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
+        "resource": [
+          {
+            "name": "Marcas do Dragão",
+            "target": "inimigo",
+            "gain": 0,
+            "spend": 0,
+            "cap": null,
+            "when": "uso",
+            "per": null,
+            "condition": "consome até 5 Marcas do alvo (máximo; L54); gasto do alvo não é executado (pendência)",
+            "mode": "",
+            "dice": "",
+            "attrs": [],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": {
+          "m": 9,
+          "target": "inimigo"
+        },
+        "requires": [],
+        "choice": [],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração do Dragão.md:L54; Respiração do Dragão.md:L58; Respiração do Dragão.md:L60; Respiração do Dragão.md:L62; Respiração do Dragão.md:L66",
+        "note": "Nível 3 - Consome até 5 Marcas, causando 1d6 de Dano de Concussão por Marca. 4 PDR."
+      },
+      {
+        "level": 4,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "recurso",
+        "cost": {
+          "pdr": 5,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "pdrSucesso": null,
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [
+          {
+            "dice": "1d6",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": {
+              "unit": "marca",
+              "attr": "",
+              "min": 1,
+              "max": 6
+            },
+            "flatPerUnit": 0,
+            "type": "Concussão",
+            "scope": "alvo",
+            "when": "sempre",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": {
+          "attr": "VIT",
+          "cd": {
+            "base": 10,
+            "attrs": [
+              "FDV"
+            ],
+            "levelHalf": false,
+            "fromRoll": "",
+            "perDamage": null
+          },
+          "onSuccess": "metade",
+          "onFail": "nada",
+          "once": "nenhum",
+          "who": "alvo"
+        },
+        "apply": [],
+        "buff": [
+          {
+            "target": "self",
+            "stat": "deslocamento",
+            "value": 3,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "ao consumir pelo menos 3 Marcas de uma vez (L66)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
+        "resource": [
+          {
+            "name": "Marcas do Dragão",
+            "target": "inimigo",
+            "gain": 0,
+            "spend": 0,
+            "cap": null,
+            "when": "uso",
+            "per": null,
+            "condition": "consome até 6 Marcas do alvo (máximo; L56); gasto do alvo não é executado (pendência)",
+            "mode": "",
+            "dice": "",
+            "attrs": [],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": {
+          "m": 9,
+          "target": "inimigo"
+        },
+        "requires": [],
+        "choice": [],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração do Dragão.md:L56; Respiração do Dragão.md:L58; Respiração do Dragão.md:L60; Respiração do Dragão.md:L62; Respiração do Dragão.md:L66",
+        "note": "Nível 4 - Consome até 6 Marcas, causando 1d6 por Marca. Se consumir pelo menos 4 Marcas, acrescenta FDV ao dano total. 5 PDR."
+      }
+    ],
+    "variants": [],
+    "effects": [],
+    "uncertain": [],
+    "unresolved": [
+      "L50-L56: \"consome até N Marcas\" do alvo: o executor gasta só recursos do próprio usuário (gasto de recurso do alvo não é executado), e spend é fixo: spend fica 0 e o consumo vai para pendência de integração.",
+      "L56: se consumir pelo menos 4 Marcas, acrescenta FDV ao dano total: condição de quantidade sem campo (sem o FDV tipado, para não somar sem a condição).",
+      "L58: o alvo deve estar a até 9 m: alcance tipado em range.",
+      "L66: consumir pelo menos 3 Marcas de uma vez concede +3 m de Deslocamento até o fim do turno: condição de quantidade sem campo; tipado como buff."
+    ],
+    "source": "Respiração do Dragão.md"
+  },
+  "folder": "307e5b08c0c09fbe",
+  "sort": 0,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

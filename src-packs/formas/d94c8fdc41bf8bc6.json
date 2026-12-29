@@ -3,7 +3,7 @@
   "_key": "!items!d94c8fdc41bf8bc6",
   "name": "7º Estilo - Terra Devastada",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_grama.webp",
   "system": {
     "breathing": "grama",
     "catalogId": "grama_07",
@@ -11,9 +11,9 @@
     "groupKey": "",
     "variantLabel": "",
     "order": 7,
-    "name": "Terra Devastada",
-    "nameJp": "",
-    "sheet": "Respiração da Grama.md:178",
+    "name": "7º Estilo - Terra Devastada",
+    "nameJp": "Shichi no Kata - Arechi",
+    "sheet": "Respiração da Grama.md:L178-L200",
     "maneuver": {
       "label": "Especial, Única ou combinação de ambas",
       "mode": "or",
@@ -24,7 +24,8 @@
     },
     "requiredBreathingLevel": 2,
     "levelsShared": false,
-    "note": "Shichi no Kata - Arechi Tipo de Manobra: Especial, Única ou combinação de ambas O praticante golpeia o solo com sua Nichirin, provocando violentos tremores que se espalham pelo campo de batalha e atingem os inimigos repetidamente. A técnica poderá ser ativada com uma Ação Especial, uma Ação Única ou ambas simultaneamente. Combinação de Ações: Caso utilize uma Ação Especial e uma Ação Única na mesma ativação, o praticante também receberá +2 no Acerto e +2 em Esquiva ou Bloqueio durante os próximos 3 turnos. Esses bônus não são acumulativos. O efeito ofensivo atinge inimigos no campo de batalha independentemente de sua posição, conforme a descrição original. Não há alcance máximo ou teste defensivo específico indicado no material.",
+    "niveisSaoQuantidade": false,
+    "note": "",
     "levels": [
       {
         "level": 1,
@@ -37,6 +38,7 @@
           "pdr": null,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -71,8 +73,9 @@
         "requires": [],
         "choice": [],
         "unresolved": [],
-        "source": "Respiração da Grama.md",
-        "note": "Nível 1 - Não é possível utilizar esta técnica."
+        "source": "Respiração da Grama.md:L188",
+        "note": "Nível 1 - Não é possível utilizar esta técnica.",
+        "maneuver": null
       },
       {
         "level": 2,
@@ -80,12 +83,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Grama.md",
+        "mechanic": "ataque-area",
         "cost": {
           "pdr": 5,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -103,10 +106,63 @@
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
+        "damage": [
+          {
+            "dice": "8d4",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "indefinido",
+            "scope": "area",
+            "when": "inicio-do-turno",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
         "test": null,
         "apply": [],
-        "buff": [],
+        "buff": [
+          {
+            "target": "self",
+            "stat": "acerto",
+            "value": 2,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": 3,
+            "turnsAttr": "",
+            "stacking": "nao-acumula",
+            "condition": "Combinação de Ações: Especial e Única na mesma ativação (L196)",
+            "minBreathingLevel": null,
+            "when": ""
+          },
+          {
+            "target": "self",
+            "stat": "bloqueio",
+            "value": 2,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": 3,
+            "turnsAttr": "",
+            "stacking": "nao-acumula",
+            "condition": "Combinação de Ações: +2 em Esquiva ou Bloqueio (L196); a escolha da Esquiva fica pendente",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
         "resource": [],
         "limits": {
           "perTurn": null,
@@ -114,14 +170,21 @@
           "perRound": null,
           "cooldown": null
         },
-        "area": null,
+        "area": {
+          "shape": "circulo",
+          "radius": null,
+          "length": null,
+          "maxTargets": null,
+          "includesAllies": false,
+          "turns": 2
+        },
         "move": null,
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 2 - Causa 8d4 de dano por turno contra os inimigos presentes no campo de batalha, durante 2 turnos. 5 PDR."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração da Grama.md:L190",
         "note": "Nível 2 - Causa 8d4 de dano por turno contra os inimigos presentes no campo de batalha, durante 2 turnos. 5 PDR."
       },
       {
@@ -130,12 +193,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Grama.md",
+        "mechanic": "ataque-area",
         "cost": {
           "pdr": 6,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -153,10 +216,63 @@
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
+        "damage": [
+          {
+            "dice": "8d6",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "indefinido",
+            "scope": "area",
+            "when": "inicio-do-turno",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
         "test": null,
         "apply": [],
-        "buff": [],
+        "buff": [
+          {
+            "target": "self",
+            "stat": "acerto",
+            "value": 2,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": 3,
+            "turnsAttr": "",
+            "stacking": "nao-acumula",
+            "condition": "Combinação de Ações: Especial e Única na mesma ativação (L196)",
+            "minBreathingLevel": null,
+            "when": ""
+          },
+          {
+            "target": "self",
+            "stat": "bloqueio",
+            "value": 2,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": 3,
+            "turnsAttr": "",
+            "stacking": "nao-acumula",
+            "condition": "Combinação de Ações: +2 em Esquiva ou Bloqueio (L196); a escolha da Esquiva fica pendente",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
         "resource": [],
         "limits": {
           "perTurn": null,
@@ -164,14 +280,21 @@
           "perRound": null,
           "cooldown": null
         },
-        "area": null,
+        "area": {
+          "shape": "circulo",
+          "radius": null,
+          "length": null,
+          "maxTargets": null,
+          "includesAllies": false,
+          "turns": 3
+        },
         "move": null,
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 3 - O dano aumenta para 8d6 por turno, durante 3 turnos. 6 PDR."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração da Grama.md:L192",
         "note": "Nível 3 - O dano aumenta para 8d6 por turno, durante 3 turnos. 6 PDR."
       },
       {
@@ -180,12 +303,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Grama.md",
+        "mechanic": "ataque-area",
         "cost": {
           "pdr": 7,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -203,10 +326,63 @@
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
+        "damage": [
+          {
+            "dice": "8d8",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "indefinido",
+            "scope": "area",
+            "when": "inicio-do-turno",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
         "test": null,
         "apply": [],
-        "buff": [],
+        "buff": [
+          {
+            "target": "self",
+            "stat": "acerto",
+            "value": 2,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": 3,
+            "turnsAttr": "",
+            "stacking": "nao-acumula",
+            "condition": "Combinação de Ações: Especial e Única na mesma ativação (L196)",
+            "minBreathingLevel": null,
+            "when": ""
+          },
+          {
+            "target": "self",
+            "stat": "bloqueio",
+            "value": 2,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": 3,
+            "turnsAttr": "",
+            "stacking": "nao-acumula",
+            "condition": "Combinação de Ações: +2 em Esquiva ou Bloqueio (L196); a escolha da Esquiva fica pendente",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
         "resource": [],
         "limits": {
           "perTurn": null,
@@ -214,21 +390,30 @@
           "perRound": null,
           "cooldown": null
         },
-        "area": null,
+        "area": {
+          "shape": "circulo",
+          "radius": null,
+          "length": null,
+          "maxTargets": null,
+          "includesAllies": false,
+          "turns": 4
+        },
         "move": null,
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 4 - O dano aumenta para 8d8 por turno, durante 4 turnos. 7 PDR."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração da Grama.md:L194",
         "note": "Nível 4 - O dano aumenta para 8d8 por turno, durante 4 turnos. 7 PDR."
       }
     ],
     "variants": [],
     "effects": [],
     "uncertain": [],
-    "unresolved": [],
+    "unresolved": [
+      "L200: área é o campo de batalha inteiro, sem alcance máximo nem teste defensivo: raio e teste não tipados (area.radius fica nulo)."
+    ],
     "source": "Respiração da Grama.md"
   },
   "folder": "b8f22d415cdbe802",

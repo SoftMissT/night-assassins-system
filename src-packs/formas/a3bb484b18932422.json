@@ -1,0 +1,538 @@
+{
+  "_id": "a3bb484b18932422",
+  "_key": "!items!a3bb484b18932422",
+  "name": "Técnica Final da Partitura - Tomorrowland",
+  "type": "form-combo",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_som.webp",
+  "system": {
+    "breathing": "som",
+    "order": 1,
+    "name": "Técnica Final da Partitura - Tomorrowland",
+    "sheet": "Respiração do Som.md:L331-L377",
+    "steps": [],
+    "levels": [
+      {
+        "level": 1,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "ataque-multiplo",
+        "cost": {
+          "pdr": null,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "pdrSucesso": null,
+          "extras": [
+            {
+              "kind": "recurso",
+              "amount": 200,
+              "when": "uso",
+              "resource": "BPM",
+              "all": true,
+              "max": null
+            },
+            {
+              "kind": "exaustao",
+              "amount": 2,
+              "when": "apos-execucao",
+              "resource": "",
+              "all": false,
+              "max": null
+            }
+          ],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "acerto",
+          "bonus": 0,
+          "advantage": false,
+          "count": 6,
+          "perAttackRoll": true,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [
+          {
+            "dice": "1d4",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Cortante",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          },
+          {
+            "dice": "2d8",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Sonoro",
+            "scope": "alvo",
+            "when": "sempre",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": {
+          "attr": "VIT",
+          "cd": {
+            "base": 10,
+            "attrs": [
+              "DEX",
+              "FDV"
+            ],
+            "levelHalf": false,
+            "fromRoll": "",
+            "perDamage": null
+          },
+          "onSuccess": "metade",
+          "onFail": "nada",
+          "once": "nenhum",
+          "who": "alvo"
+        },
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [],
+        "maneuver": {
+          "label": "Completa",
+          "mode": "one",
+          "keys": [
+            "completa"
+          ]
+        },
+        "source": "Respiração do Som.md:L345; Respiração do Som.md:L339; Respiração do Som.md:L341; Respiração do Som.md:L343; Respiração do Som.md:L354; Respiração do Som.md:L356; Respiração do Som.md:L358; Respiração do Som.md:L360; Respiração do Som.md:L369; Respiração do Som.md:L371; Respiração do Som.md:L373; Respiração do Som.md:L375",
+        "note": "Nível 1: 1d4 Cortante por golpe."
+      },
+      {
+        "level": 2,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "ataque-multiplo",
+        "cost": {
+          "pdr": null,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "pdrSucesso": null,
+          "extras": [
+            {
+              "kind": "recurso",
+              "amount": 200,
+              "when": "uso",
+              "resource": "BPM",
+              "all": true,
+              "max": null
+            },
+            {
+              "kind": "exaustao",
+              "amount": 2,
+              "when": "apos-execucao",
+              "resource": "",
+              "all": false,
+              "max": null
+            }
+          ],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "acerto",
+          "bonus": 0,
+          "advantage": false,
+          "count": 6,
+          "perAttackRoll": true,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [
+          {
+            "dice": "1d6",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Cortante",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          },
+          {
+            "dice": "3d8",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Sonoro",
+            "scope": "alvo",
+            "when": "sempre",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": {
+          "attr": "VIT",
+          "cd": {
+            "base": 10,
+            "attrs": [
+              "DEX",
+              "FDV"
+            ],
+            "levelHalf": false,
+            "fromRoll": "",
+            "perDamage": null
+          },
+          "onSuccess": "metade",
+          "onFail": "nada",
+          "once": "nenhum",
+          "who": "alvo"
+        },
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [],
+        "maneuver": {
+          "label": "Completa",
+          "mode": "one",
+          "keys": [
+            "completa"
+          ]
+        },
+        "source": "Respiração do Som.md:L347; Respiração do Som.md:L339; Respiração do Som.md:L341; Respiração do Som.md:L343; Respiração do Som.md:L354; Respiração do Som.md:L356; Respiração do Som.md:L358; Respiração do Som.md:L362; Respiração do Som.md:L369; Respiração do Som.md:L371; Respiração do Som.md:L373; Respiração do Som.md:L375",
+        "note": "Nível 2: 1d6 Cortante por golpe."
+      },
+      {
+        "level": 3,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "ataque-multiplo",
+        "cost": {
+          "pdr": null,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "pdrSucesso": null,
+          "extras": [
+            {
+              "kind": "recurso",
+              "amount": 200,
+              "when": "uso",
+              "resource": "BPM",
+              "all": true,
+              "max": null
+            },
+            {
+              "kind": "exaustao",
+              "amount": 2,
+              "when": "apos-execucao",
+              "resource": "",
+              "all": false,
+              "max": null
+            }
+          ],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "acerto",
+          "bonus": 0,
+          "advantage": false,
+          "count": 6,
+          "perAttackRoll": true,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [
+          {
+            "dice": "1d8",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Cortante",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          },
+          {
+            "dice": "4d8",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Sonoro",
+            "scope": "alvo",
+            "when": "sempre",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": {
+          "attr": "VIT",
+          "cd": {
+            "base": 10,
+            "attrs": [
+              "DEX",
+              "FDV"
+            ],
+            "levelHalf": false,
+            "fromRoll": "",
+            "perDamage": null
+          },
+          "onSuccess": "metade",
+          "onFail": "nada",
+          "once": "nenhum",
+          "who": "alvo"
+        },
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [],
+        "maneuver": {
+          "label": "Completa",
+          "mode": "one",
+          "keys": [
+            "completa"
+          ]
+        },
+        "source": "Respiração do Som.md:L349; Respiração do Som.md:L339; Respiração do Som.md:L341; Respiração do Som.md:L343; Respiração do Som.md:L354; Respiração do Som.md:L356; Respiração do Som.md:L358; Respiração do Som.md:L364; Respiração do Som.md:L369; Respiração do Som.md:L371; Respiração do Som.md:L373; Respiração do Som.md:L375",
+        "note": "Nível 3: 1d8 Cortante por golpe."
+      },
+      {
+        "level": 4,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "ataque-multiplo",
+        "cost": {
+          "pdr": null,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "pdrSucesso": null,
+          "extras": [
+            {
+              "kind": "recurso",
+              "amount": 200,
+              "when": "uso",
+              "resource": "BPM",
+              "all": true,
+              "max": null
+            },
+            {
+              "kind": "exaustao",
+              "amount": 2,
+              "when": "apos-execucao",
+              "resource": "",
+              "all": false,
+              "max": null
+            }
+          ],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "acerto",
+          "bonus": 0,
+          "advantage": false,
+          "count": 6,
+          "perAttackRoll": true,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [
+          {
+            "dice": "1d8",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Cortante",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          },
+          {
+            "dice": "4d10",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Sonoro",
+            "scope": "alvo",
+            "when": "sempre",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": {
+          "attr": "VIT",
+          "cd": {
+            "base": 10,
+            "attrs": [
+              "DEX",
+              "FDV"
+            ],
+            "levelHalf": false,
+            "fromRoll": "",
+            "perDamage": null
+          },
+          "onSuccess": "metade",
+          "onFail": "nada",
+          "once": "nenhum",
+          "who": "alvo"
+        },
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [],
+        "maneuver": {
+          "label": "Completa",
+          "mode": "one",
+          "keys": [
+            "completa"
+          ]
+        },
+        "source": "Respiração do Som.md:L351; Respiração do Som.md:L339; Respiração do Som.md:L341; Respiração do Som.md:L343; Respiração do Som.md:L354; Respiração do Som.md:L356; Respiração do Som.md:L358; Respiração do Som.md:L366; Respiração do Som.md:L369; Respiração do Som.md:L371; Respiração do Som.md:L373; Respiração do Som.md:L375",
+        "note": "Nível 4: 1d8 Cortante por golpe."
+      }
+    ],
+    "fixedCost": null,
+    "costUnit": "BPM (todos os 200 acumulados)",
+    "limit": "uma utilização por combate",
+    "limits": {
+      "perTurn": null,
+      "perCombat": 1,
+      "perRound": null,
+      "cooldown": null
+    },
+    "requires": "Alcançar 200 BPM",
+    "finisher": "Tomorrowland",
+    "note": "",
+    "uncertain": [],
+    "unresolved": [
+      "L333: Tipo de Manobra: Completa; L335: requisito de 200 BPM; L337: custo de todos os 200 BPM acumulados.",
+      "L343: cada golpe exige uma rolagem de Acerto independente contra um único inimigo; não existem críticos automáticos (L354).",
+      "L371: a explosão ocorre mesmo que alguns golpes anteriores errem (modelado com `when` sempre).",
+      "L373: após a execução, BPM zerado e 2 níveis de Exaustão (o custo em BPM está em `extras`; a Exaustão de 2 níveis não tem campo de quantidade no pós-execução).",
+      "L377: os benefícios da Partitura permanecem válidos durante a resolução e encerram ao final da técnica (sem campo)."
+    ],
+    "source": "Respiração do Som.md"
+  },
+  "folder": "30e9357d6e8fa3ab",
+  "sort": 160,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

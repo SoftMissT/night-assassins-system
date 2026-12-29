@@ -1,0 +1,37 @@
+{
+  "_id": "a57fbf3ee6a0ab9b",
+  "_key": "!items!a57fbf3ee6a0ab9b",
+  "name": "Passiva Especial - Terreno Natural",
+  "type": "breathing-passive",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_grama.webp",
+  "system": {
+    "breathing": "grama",
+    "order": 1,
+    "name": "Passiva Especial - Terreno Natural",
+    "nameJp": "",
+    "sheet": "Respiração da Grama.md:Respiração da Grama.md:L204-L216",
+    "kind": "passiva",
+    "note": "",
+    "effects": [],
+    "uncertain": [],
+    "unresolved": [
+      "L208: o ambiente de vegetação (florestas, campos, terrenos gramados) é condição de cena, não tipada.",
+      "L212: +2 nas rolagens de Iniciativa: \"Iniciativa\" não está em BUFF_STATS (sem campo).",
+      "L214: +2 no PDR Máximo: bônus de PDR Máximo sem campo no contrato."
+    ],
+    "source": "Respiração da Grama.md:L208;L210;L212;L214;L216",
+    "resources": [],
+    "states": [],
+    "limits": {
+      "perTurn": null,
+      "perCombat": null,
+      "perRound": null,
+      "cooldown": null
+    }
+  },
+  "folder": "b8f22d415cdbe802",
+  "sort": 70,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

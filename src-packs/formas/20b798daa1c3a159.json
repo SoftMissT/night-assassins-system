@@ -3,7 +3,7 @@
   "_key": "!items!20b798daa1c3a159",
   "name": "2ª Forma - Luminescência dos Justos",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_luz.webp",
   "system": {
     "breathing": "luz",
     "catalogId": "luz_03",
@@ -11,9 +11,9 @@
     "groupKey": "",
     "variantLabel": "",
     "order": 2,
-    "name": "Luminescência dos Justos",
-    "nameJp": "",
-    "sheet": "Respiração da Luz.md:70",
+    "name": "2ª Forma - Luminescência dos Justos",
+    "nameJp": "Ni no Kata - Seigi no Kagayaki",
+    "sheet": "Respiração da Luz.md:L70-L88",
     "maneuver": {
       "label": "Reação",
       "mode": "one",
@@ -23,7 +23,8 @@
     },
     "requiredBreathingLevel": 1,
     "levelsShared": false,
-    "note": "Ni no Kata - Seigi no Kagayaki Tipo de Manobra: Reação Após um aliado receber dano de um ataque inimigo, o praticante envolve seu corpo em uma luz restauradora, recuperando parte de sua energia. Proteção Adicional: Caso o aliado esteja com menos de 50% de seu PDV Máximo após receber o dano, também receberá um bônus na próxima rolagem de Esquiva ou Bloqueio igual ao Nível de Respiração do praticante. A técnica não poderá ser utilizada no próprio praticante.",
+    "niveisSaoQuantidade": false,
+    "note": "",
     "levels": [
       {
         "level": 1,
@@ -31,12 +32,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Luz.md",
+        "mechanic": "recurso",
         "cost": {
           "pdr": 1,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -58,7 +59,24 @@
         "test": null,
         "apply": [],
         "buff": [],
-        "resource": [],
+        "resource": [
+          {
+            "name": "PDR",
+            "target": "aliado",
+            "gain": 1,
+            "spend": 0,
+            "cap": null,
+            "when": "dano-sofrido",
+            "per": null,
+            "condition": "aliado que recebeu dano de um ataque inimigo (L76)",
+            "mode": "",
+            "dice": "",
+            "attrs": [],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
         "limits": {
           "perTurn": null,
           "perCombat": null,
@@ -71,8 +89,11 @@
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 1 - O aliado recupera 1 PDR. 1 PDR."
+          "L86: Proteção Adicional: aliado abaixo de 50% do PDV Máximo recebe bônus na próxima Esquiva ou Bloqueio igual ao Nível de Respiração do praticante: escala por nível sem campo.",
+          "L88: a técnica não pode ser usada no próprio praticante: restrição de alvo sem campo."
         ],
+        "maneuver": null,
+        "source": "Respiração da Luz.md:L78; Respiração da Luz.md:L74; Respiração da Luz.md:L76; Respiração da Luz.md:L86; Respiração da Luz.md:L88",
         "note": "Nível 1 - O aliado recupera 1 PDR. 1 PDR."
       },
       {
@@ -81,12 +102,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Luz.md",
+        "mechanic": "recurso",
         "cost": {
           "pdr": 1,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -108,7 +129,24 @@
         "test": null,
         "apply": [],
         "buff": [],
-        "resource": [],
+        "resource": [
+          {
+            "name": "PDR",
+            "target": "aliado",
+            "gain": 2,
+            "spend": 0,
+            "cap": null,
+            "when": "dano-sofrido",
+            "per": null,
+            "condition": "aliado que recebeu dano de um ataque inimigo (L76)",
+            "mode": "",
+            "dice": "",
+            "attrs": [],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
         "limits": {
           "perTurn": null,
           "perCombat": null,
@@ -121,8 +159,11 @@
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 2 - A recuperação aumenta para 2 PDR. 1 PDR."
+          "L86: Proteção Adicional: aliado abaixo de 50% do PDV Máximo recebe bônus na próxima Esquiva ou Bloqueio igual ao Nível de Respiração do praticante: escala por nível sem campo.",
+          "L88: a técnica não pode ser usada no próprio praticante: restrição de alvo sem campo."
         ],
+        "maneuver": null,
+        "source": "Respiração da Luz.md:L80; Respiração da Luz.md:L74; Respiração da Luz.md:L76; Respiração da Luz.md:L86; Respiração da Luz.md:L88",
         "note": "Nível 2 - A recuperação aumenta para 2 PDR. 1 PDR."
       },
       {
@@ -131,12 +172,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Luz.md",
+        "mechanic": "recurso",
         "cost": {
           "pdr": 2,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -158,7 +199,40 @@
         "test": null,
         "apply": [],
         "buff": [],
-        "resource": [],
+        "resource": [
+          {
+            "name": "PDR",
+            "target": "aliado",
+            "gain": 2,
+            "spend": 0,
+            "cap": null,
+            "when": "dano-sofrido",
+            "per": null,
+            "condition": "aliado que recebeu dano de um ataque inimigo (L76)",
+            "mode": "",
+            "dice": "",
+            "attrs": [],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          },
+          {
+            "name": "PDV",
+            "target": "aliado",
+            "gain": 2,
+            "spend": 0,
+            "cap": null,
+            "when": "dano-sofrido",
+            "per": null,
+            "condition": "aliado que recebeu dano de um ataque inimigo (L76)",
+            "mode": "",
+            "dice": "",
+            "attrs": [],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
         "limits": {
           "perTurn": null,
           "perCombat": null,
@@ -171,8 +245,11 @@
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 3 - O aliado recupera 2 PDR e 2 PDV. 2 PDR."
+          "L86: Proteção Adicional: aliado abaixo de 50% do PDV Máximo recebe bônus na próxima Esquiva ou Bloqueio igual ao Nível de Respiração do praticante: escala por nível sem campo.",
+          "L88: a técnica não pode ser usada no próprio praticante: restrição de alvo sem campo."
         ],
+        "maneuver": null,
+        "source": "Respiração da Luz.md:L82; Respiração da Luz.md:L74; Respiração da Luz.md:L76; Respiração da Luz.md:L86; Respiração da Luz.md:L88",
         "note": "Nível 3 - O aliado recupera 2 PDR e 2 PDV. 2 PDR."
       },
       {
@@ -181,12 +258,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Luz.md",
+        "mechanic": "recurso",
         "cost": {
           "pdr": 2,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -208,7 +285,40 @@
         "test": null,
         "apply": [],
         "buff": [],
-        "resource": [],
+        "resource": [
+          {
+            "name": "PDR",
+            "target": "aliado",
+            "gain": 2,
+            "spend": 0,
+            "cap": null,
+            "when": "dano-sofrido",
+            "per": null,
+            "condition": "aliado que recebeu dano de um ataque inimigo (L76)",
+            "mode": "",
+            "dice": "",
+            "attrs": [],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          },
+          {
+            "name": "PDV",
+            "target": "aliado",
+            "gain": 2,
+            "spend": 0,
+            "cap": null,
+            "when": "dano-sofrido",
+            "per": null,
+            "condition": "aliado que recebeu dano de um ataque inimigo (L76)",
+            "mode": "",
+            "dice": "",
+            "attrs": [],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
         "limits": {
           "perTurn": null,
           "perCombat": null,
@@ -221,8 +331,12 @@
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 4 - Igual ao nível anterior, removendo também 1 Ponto de Exaustão do aliado. 2 PDR."
+          "L84: remove 1 Ponto de Exaustão do aliado (o campo `remove` tira o status inteiro, não um ponto): sem campo de quantidade.",
+          "L86: Proteção Adicional: aliado abaixo de 50% do PDV Máximo recebe bônus na próxima Esquiva ou Bloqueio igual ao Nível de Respiração do praticante: escala por nível sem campo.",
+          "L88: a técnica não pode ser usada no próprio praticante: restrição de alvo sem campo."
         ],
+        "maneuver": null,
+        "source": "Respiração da Luz.md:L84; Respiração da Luz.md:L74; Respiração da Luz.md:L76; Respiração da Luz.md:L86; Respiração da Luz.md:L88",
         "note": "Nível 4 - Igual ao nível anterior, removendo também 1 Ponto de Exaustão do aliado. 2 PDR."
       }
     ],

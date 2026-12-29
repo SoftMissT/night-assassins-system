@@ -1,9 +1,9 @@
 {
   "_id": "bd2aa827cfbb09c0",
   "_key": "!items!bd2aa827cfbb09c0",
-  "name": "6ª Forma - Névoa da Montanha do Vento Negro",
+  "name": "6º Estilo - Névoa da Montanha do Vento Negro",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_vento.webp",
   "system": {
     "breathing": "vento",
     "catalogId": "vento_07",
@@ -11,7 +11,7 @@
     "groupKey": "",
     "variantLabel": "",
     "order": 6,
-    "name": "6ª Forma - Névoa da Montanha do Vento Negro",
+    "name": "6º Estilo - Névoa da Montanha do Vento Negro",
     "nameJp": "Roku no Kata - Kokufū Enran",
     "sheet": "Respiração do Vento.md:L376-L408",
     "maneuver": {
@@ -23,6 +23,7 @@
     },
     "requiredBreathingLevel": 2,
     "levelsShared": false,
+    "niveisSaoQuantidade": false,
     "note": "",
     "levels": [
       {
@@ -36,6 +37,7 @@
           "pdr": null,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -71,7 +73,8 @@
         "choice": [],
         "unresolved": [],
         "source": "Respiração do Vento.md:L388",
-        "note": "Nível 1 - Não é possível utilizar esta técnica."
+        "note": "Nível 1 - Não é possível utilizar esta técnica.",
+        "maneuver": null
       },
       {
         "level": 2,
@@ -84,6 +87,7 @@
           "pdr": 5,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -156,6 +160,7 @@
         "unresolved": [
           "L402-L406: Interrupção de Regeneração (1 turno, Acerto Crítico) é mais severa que regeneracao_suprimida e não tem status próprio em statuses.mjs; não tipada."
         ],
+        "maneuver": null,
         "source": "Respiração do Vento.md:L382; Respiração do Vento.md:L384; Respiração do Vento.md:L386; Respiração do Vento.md:L390",
         "note": "O praticante gira violentamente o corpo e executa um corte ascendente, produzindo um tornado que dilacera o inimigo de baixo para cima."
       },
@@ -170,6 +175,7 @@
           "pdr": 5,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -294,6 +300,7 @@
           "L400: a duração de Desequilibrado é a normal do status (\"respeitando a duração normal desse status\"); não especificada nesta ficha.",
           "L402-L406: Interrupção de Regeneração (1 turno, Acerto Crítico) é mais severa que regeneracao_suprimida e não tem status próprio em statuses.mjs; não tipada."
         ],
+        "maneuver": null,
         "source": "Respiração do Vento.md:L382; Respiração do Vento.md:L384; Respiração do Vento.md:L386; Respiração do Vento.md:L392; Respiração do Vento.md:L396; Respiração do Vento.md:L398; Respiração do Vento.md:L400",
         "note": "O praticante gira violentamente o corpo e executa um corte ascendente, produzindo um tornado que dilacera o inimigo de baixo para cima."
       },
@@ -308,6 +315,7 @@
           "pdr": 5,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -432,6 +440,7 @@
           "L400: a duração de Desequilibrado é a normal do status (\"respeitando a duração normal desse status\"); não especificada nesta ficha.",
           "L402-L406: Interrupção de Regeneração (1 turno, Acerto Crítico) é mais severa que regeneracao_suprimida e não tem status próprio em statuses.mjs; não tipada."
         ],
+        "maneuver": null,
         "source": "Respiração do Vento.md:L382; Respiração do Vento.md:L384; Respiração do Vento.md:L386; Respiração do Vento.md:L394; Respiração do Vento.md:L396; Respiração do Vento.md:L398; Respiração do Vento.md:L400",
         "note": "O praticante gira violentamente o corpo e executa um corte ascendente, produzindo um tornado que dilacera o inimigo de baixo para cima."
       }

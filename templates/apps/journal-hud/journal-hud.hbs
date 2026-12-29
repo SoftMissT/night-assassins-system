@@ -1,8 +1,9 @@
 {{!--
   Diário J — Night Assassins. Visual: POWER. Contrato: docs/superpowers/specs/2026-12-24-diario-j-contrato.md
   Um único elemento raiz (exigência do HandlebarsApplicationMixin). Parciais inline ({{#*inline}}) para não
-  depender de registro de parciais no código. Todo texto vem escapado. Única exceção: o html da Ascensão
-  Nefilim (catálogo já renderizado, ainda filtrado por foundry.utils.cleanHTML no carregamento).
+  depender de registro de parciais no código. Todo texto vem escapado. Exceções com HTML cru, sempre já
+  sanitizado: o html da Ascensão Nefilim (catálogo, filtrado por foundry.utils.cleanHTML no carregamento) e o
+  texto rico da Crônica/Lore (registro gravado pelo diálogo novo: html só do registro aberto, de journal-rich.mjs).
   Helpers usados (já presentes no template anterior): eq, or, ifThen, timeSince.
 --}}
 {{#*inline "najVisibility"}}
@@ -26,8 +27,9 @@
     <span class="naj-empty-mark" aria-hidden="true"><i class="fa-solid {{icon}}"></i></span>
     <p class="naj-empty-title">{{title}}</p>
     {{#if hint}}<p class="naj-empty-hint">{{hint}}</p>{{/if}}
-    {{!-- botão de criar via hash (addKind/addLabel): @partial-block dentro de #if some no Handlebars --}}
+    {{!-- botões via hash: addKind (só Mestre, abre o registro) e addAction (ação direta, para todos). Sem partial-block: o bloco não é renderizado por este parcial. --}}
     {{#if @root.isGM}}{{#if addKind}}<div class="naj-empty-actions"><button type="button" class="naj-add" data-action="create" data-kind="{{addKind}}"><i class="fa-solid fa-plus" aria-hidden="true"></i> {{addLabel}}</button></div>{{/if}}{{/if}}
+    {{#if addAction}}<div class="naj-empty-actions"><button type="button" class="naj-add" data-action="{{addAction}}"><i class="fa-solid fa-plus" aria-hidden="true"></i> {{addLabel}}</button></div>{{/if}}
   </div>
 {{/inline}}
 
@@ -104,7 +106,11 @@
               {{#if @root.isGM}}{{#unless visible}}<p class="naj-sheet-flag"><i class="fa-solid fa-eye-slash" aria-hidden="true"></i> Só o Mestre vê este registro</p>{{/unless}}{{/if}}
             </header>
             {{#if image}}<figure class="naj-sheet-figure"><img src="{{image}}" alt="{{title}}" loading="lazy"></figure>{{/if}}
-            <div class="naj-sheet-body">{{> najParagraphs paragraphs=paragraphs fallback=text}}</div>
+            {{#if html}}
+              <div class="naj-sheet-body naj-rich">{{{html}}}</div>
+            {{else}}
+              <div class="naj-sheet-body">{{> najParagraphs paragraphs=paragraphs fallback=text}}</div>
+            {{/if}}
           </div>
           {{> najGmBar kind=../kind record=this}}
           {{/if}}
@@ -499,10 +505,189 @@
       {{/if}}
 
       {{!-- ================= ANOTAÇÕES ================= --}}
+      {{#if (eq activeTab "personagem")}}
+        <section class="naj-personagem" aria-label="Personagem">
+          {{#if isGM}}
+            <div class="naj-personagem-pick">
+              <label>Caçador
+                <select name="personagemActor" {{#unless personagem.actors.length}}disabled{{/unless}}>
+                  {{#each personagem.actors}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{name}}</option>{{/each}}
+                </select>
+              </label>
+            </div>
+          {{/if}}
+          {{#unless personagem.view.created}}
+            <p class="naj-muted">{{#if isGM}}Nenhum Caçador criado no mundo, ou o escolhido ainda está no nível 0.{{else}}Você ainda não tem um personagem atribuído. Peça ao Mestre para vincular um Caçador ao seu usuário.{{/if}}</p>
+          {{else}}
+            {{#if personagem.view.isOni}}
+              {{#with personagem.view}}
+                <header class="naj-personagem-head">
+                  <h3>{{name}}</h3>
+                  <p class="naj-muted">Oni · nível {{level}} de 20{{#if origem}} · {{origem}}{{/if}}{{#if specialization}} · {{specialization.name}}{{/if}}</p>
+                </header>
+
+                <section class="naj-personagem-sec">
+                  <h4>Marcos da progressão</h4>
+                  {{#each milestones}}
+                    <article class="naj-personagem-item {{#unless reached}}is-locked{{/unless}}">
+                      <strong>Nível {{level}} · {{title}}</strong>
+                      {{#if current}}<small class="naj-muted">nível atual</small>{{/if}}
+                      {{#each gains}}<p class="naj-muted">+ {{this}}</p>{{/each}}
+                      {{#each features}}<div class="naj-personagem-text"><strong>{{name}}</strong> {{{html}}}</div>{{/each}}
+                    </article>
+                  {{/each}}
+                  {{#if marcosConcedidos.length}}
+                    <p class="naj-muted">Marcos concedidos pelo Mestre</p>
+                    <ul class="naj-personagem-list">
+                      {{#each marcosConcedidos}}
+                        <li><i class="fa-solid fa-award" aria-hidden="true"></i> <strong>{{titulo}}</strong>{{#if nivel}} <small class="naj-muted">(nível {{nivel}})</small>{{/if}}{{#if html}}<div class="naj-personagem-text">{{{html}}}</div>{{/if}}</li>
+                      {{/each}}
+                    </ul>
+                  {{/if}}
+                </section>
+
+                <section class="naj-personagem-sec">
+                  <h4>Origem{{#if origem}}: {{origem}}{{/if}}</h4>
+                  {{#if origin}}
+                    <article class="naj-personagem-item">
+                      <strong>{{origin.passiveName}}</strong> <small class="naj-muted">Passiva</small>
+                      <div class="naj-personagem-text">{{{origin.passiveHtml}}}</div>
+                    </article>
+                    <article class="naj-personagem-item">
+                      <strong>{{origin.abilityName}}</strong> <small class="naj-muted">Habilidade 1{{#if origin.abilityAction}} · {{origin.abilityAction}}{{/if}}{{#if origin.abilityCost}} · {{origin.abilityCost}} PDK{{/if}}</small>
+                      <div class="naj-personagem-text">{{{origin.abilityHtml}}}</div>
+                    </article>
+                  {{else}}
+                    <p class="naj-muted">Origem não definida.</p>
+                  {{/if}}
+                </section>
+
+                {{#if specialization}}
+                  <section class="naj-personagem-sec">
+                    <h4>Especialização: {{specialization.name}}</h4>
+                    <p class="naj-muted">{{specialization.function}}</p>
+                    {{#each specialization.grades}}
+                      <article class="naj-personagem-item {{#unless unlocked}}is-locked{{/unless}}">
+                        <strong>Grau {{level}} · {{rank}} · {{name}}</strong>
+                        <div class="naj-personagem-text">{{{html}}}</div>
+                      </article>
+                    {{/each}}
+                  </section>
+                {{/if}}
+
+                <section class="naj-personagem-sec">
+                  <h4>Kekkijutsu</h4>
+                  {{#each kekkijutsu}}
+                    <article class="naj-personagem-item"><strong>{{name}}</strong><div class="naj-personagem-text">{{{html}}}</div></article>
+                  {{else}}
+                    <p class="naj-muted">Nenhum Kekkijutsu no personagem.</p>
+                  {{/each}}
+                </section>
+
+                <section class="naj-personagem-sec">
+                  <h4>Metamorfose: texto da fonte</h4>
+                  {{#each metamorphosis.sections}}
+                    <article class="naj-personagem-item"><strong>Seção {{number}} · {{title}}</strong><div class="naj-personagem-text">{{{html}}}</div></article>
+                  {{/each}}
+                </section>
+              {{/with}}
+            {{else}}
+            {{#with personagem.view}}
+              <header class="naj-personagem-head">
+                <h3>{{name}}</h3>
+                <p class="naj-muted">Nível {{level}}{{#if patente}} · {{#if stage}}Estágio {{/if}}{{patente}}{{/if}}{{#if origem}} · {{origem}}{{/if}}{{#if classe}} · {{classe}}{{/if}}{{#if rank}} · Rank {{rank}}{{/if}}</p>
+              </header>
+
+              <section class="naj-personagem-sec">
+                <h4>Marcos do nível</h4>
+                {{#if marcos.current.length}}
+                  <p class="naj-muted">Alcançados (nível {{level}})</p>
+                  <ul class="naj-personagem-list">{{#each marcos.current}}<li><i class="fa-solid fa-check" aria-hidden="true"></i> {{{html}}}</li>{{/each}}</ul>
+                {{/if}}
+                {{#if marcos.next}}
+                  <p class="naj-muted">Próximo nível · {{marcos.next.patente}}</p>
+                  <ul class="naj-personagem-list">{{#each marcos.next.events}}<li><i class="fa-solid fa-lock" aria-hidden="true"></i> {{{html}}}</li>{{/each}}</ul>
+                {{/if}}
+                {{#if marcos.concedidos.length}}
+                  <p class="naj-muted">Marcos concedidos pelo Mestre</p>
+                  <ul class="naj-personagem-list">
+                    {{#each marcos.concedidos}}
+                      <li><i class="fa-solid fa-award" aria-hidden="true"></i> <strong>{{titulo}}</strong>{{#if nivel}} <small class="naj-muted">(nível {{nivel}})</small>{{/if}}{{#if html}}<div class="naj-personagem-text">{{{html}}}</div>{{/if}}</li>
+                    {{/each}}
+                  </ul>
+                {{/if}}
+              </section>
+
+              <section class="naj-personagem-sec">
+                <h4>Origem{{#if origem}}: {{origem}}{{/if}}</h4>
+                {{#if origem}}
+                  {{#each origemHabilidades}}
+                    <article class="naj-personagem-item {{#unless unlocked}}is-locked{{/unless}}">
+                      <strong>{{#if name}}{{name}}{{else}}Habilidade de nível {{level}}{{/if}}</strong>
+                      <small class="naj-muted">nível {{level}}{{#if subtitle}} · {{subtitle}}{{/if}}{{#unless unlocked}} · bloqueada{{/unless}}</small>
+                      {{#if html}}<div class="naj-personagem-text">{{{html}}}</div>{{/if}}
+                    </article>
+                  {{/each}}
+                {{else}}
+                  <p class="naj-muted">Origem não definida.</p>
+                {{/if}}
+              </section>
+
+              <section class="naj-personagem-sec">
+                <h4>Habilidade Especial{{#if dom}}: {{dom}}{{/if}}</h4>
+                {{#each domHabilidades}}
+                  <article class="naj-personagem-item {{#unless unlocked}}is-locked{{/unless}}">
+                    <strong>{{name}}</strong> <small class="naj-muted">nível {{level}}{{#unless unlocked}} · bloqueada{{/unless}}</small>
+                    <div class="naj-personagem-text">{{{html}}}</div>
+                  </article>
+                {{else}}
+                  <p class="naj-muted">Sem Habilidade Especial definida.</p>
+                {{/each}}
+              </section>
+
+              {{#if classe}}
+                <section class="naj-personagem-sec">
+                  <h4>Classe: {{classe}}{{#if rank}} · Rank {{rank}}{{/if}}</h4>
+                  {{#each classeBeneficios}}
+                    <article class="naj-personagem-item {{#unless unlocked}}is-locked{{/unless}}">
+                      <strong>{{name}}</strong> <small class="naj-muted">rank {{rank}} · nível {{level}}{{#if replaces}} · substitui o benefício de rank anterior{{/if}}{{#unless unlocked}} · bloqueado{{/unless}}</small>
+                      <div class="naj-personagem-text">{{{html}}}</div>
+                    </article>
+                  {{/each}}
+                </section>
+              {{/if}}
+
+              <section class="naj-personagem-sec">
+                <h4>Respiração{{#if respiracao}}: {{respiracao.name}} · nível {{respiracao.level}}{{/if}}</h4>
+                {{#if respiracao}}
+                  {{#if respiracao.html}}<div class="naj-personagem-text">{{{respiracao.html}}}</div>{{else}}<p class="naj-muted">Sem descrição no catálogo.</p>{{/if}}
+                {{else}}
+                  <p class="naj-muted">Sem Respiração definida.</p>
+                {{/if}}
+              </section>
+
+              <section class="naj-personagem-sec">
+                <h4>Formas</h4>
+                {{#each formas}}
+                  <article class="naj-personagem-item {{#unless unlocked}}is-locked{{/unless}}">
+                    <strong>{{name}}</strong>
+                    <small class="naj-muted">{{#if action}}{{action}}{{/if}}{{#if cost}} · PDR {{cost}}{{/if}}{{#if damage}} · {{damage}}{{/if}}{{#unless unlocked}} · bloqueada{{/unless}}</small>
+                    {{#if html}}<div class="naj-personagem-text">{{{html}}}</div>{{/if}}
+                  </article>
+                {{else}}
+                  <p class="naj-muted">Nenhuma Forma nas Respirações deste Caçador.</p>
+                {{/each}}
+              </section>
+            {{/with}}
+            {{/if}}
+          {{/unless}}
+          <p class="naj-muted naj-personagem-foot">Leitura do personagem: nada aqui é gravado. Suas anotações ficam na aba Anotações.</p>
+        </section>
+      {{/if}}
       {{#if (eq activeTab "notes")}}
         {{#unless notes.entries.length}}
           <div class="naj-page-empty">
-            {{#> najEmpty icon="fa-feather" title="Caderno em branco" hint="Só você vê o que escrever aqui."}}<button type="button" class="naj-add" data-action="noteCreate"><i class="fa-solid fa-plus" aria-hidden="true"></i> Nova anotação</button>{{/najEmpty}}
+            {{> najEmpty icon="fa-feather" title="Caderno em branco" hint="Só você vê o que escrever aqui." addAction="noteCreate" addLabel="Nova anotação"}}
           </div>
         {{else}}
         <div class="naj-split">
@@ -558,6 +743,68 @@
       {{!-- ================= SISTEMA ================= --}}
       {{#if (eq activeTab "system")}}
         <div class="naj-system">
+          <section class="naj-livro" aria-label="Livro do Sistema">
+            <aside class="naj-livro-index" aria-label="Índice do Livro do Sistema">
+              <header class="naj-livro-head">
+                <h2 class="naj-list-title"><i class="fa-solid fa-book" aria-hidden="true"></i> Livro do Sistema</h2>
+                <label class="naj-livro-busca">
+                  <span class="naj-sr">Buscar no índice</span>
+                  <input type="search" class="naj-livro-input" data-livro-busca placeholder="Buscar no índice" autocomplete="off">
+                </label>
+              </header>
+              {{#if system.livro.mestreIndisponivel}}<p class="naj-livro-aviso"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> Livro do Mestre indisponível neste mundo (pack livro-mestre não montado).</p>{{/if}}
+              <nav class="naj-livro-nav" data-livro-nav aria-label="Capítulos">
+                {{#each system.livro.capitulos}}
+                  <div class="naj-livro-cap{{#if ativo}} is-ativo{{/if}}" data-livro-cap data-key="{{key}}" data-aberto="{{#if aberto}}true{{else}}false{{/if}}">
+                    <div class="naj-livro-cap-head">
+                      <button type="button" class="naj-livro-cap-toggle" data-action="toggleLivroCapitulo" data-key="{{key}}" aria-expanded="{{#if aberto}}true{{else}}false{{/if}}" aria-controls="naj-livro-lista-{{id}}">
+                        {{#if numero}}<span class="naj-livro-num">{{numero}}</span>{{/if}}
+                        <span class="naj-livro-cap-titulo">{{titulo}}</span>
+                        <i class="fa-solid fa-chevron-right naj-livro-chev" aria-hidden="true"></i>
+                      </button>
+                      {{#if @root.isGM}}
+                        {{#if (eq key "grupo:mestre")}}
+                          <button type="button" class="naj-livro-eye" data-action="livroCapitulo" data-key="{{key}}" data-to="visivel" title="Liberar todas as páginas do Mestre" aria-label="Liberar todas as páginas do Mestre"><i class="fa-solid fa-lock-open" aria-hidden="true"></i></button>
+                          <button type="button" class="naj-livro-eye" data-action="livroCapitulo" data-key="{{key}}" data-to="oculto" title="Desliberar todas as páginas do Mestre" aria-label="Desliberar todas as páginas do Mestre"><i class="fa-solid fa-lock" aria-hidden="true"></i></button>
+                        {{else}}
+                          <button type="button" class="naj-livro-eye" data-action="livroCapitulo" data-key="{{key}}" data-to="{{#if (eq estado "visivel")}}oculto{{else}}visivel{{/if}}" title="{{#if (eq estado "visivel")}}Ocultar capítulo inteiro{{else}}Mostrar capítulo inteiro{{/if}}" aria-label="{{#if (eq estado "visivel")}}Ocultar capítulo {{titulo}}{{else}}Mostrar capítulo {{titulo}}{{/if}}"><i class="fa-solid {{#if (eq estado "visivel")}}fa-eye{{else}}fa-eye-slash{{/if}}" aria-hidden="true"></i></button>
+                        {{/if}}
+                      {{/if}}
+                    </div>
+                    <ul class="naj-livro-pages" id="naj-livro-lista-{{id}}" data-livro-lista{{#unless aberto}} hidden{{/unless}}>
+                      {{#each paginas}}
+                        <li class="naj-livro-row" data-livro-page data-title="{{titulo}}">
+                          <button type="button" class="naj-livro-page{{#if ativa}} is-ativa{{/if}}" data-action="selectLivroPage" data-key="{{key}}"{{#if ativa}} aria-current="page"{{/if}}>{{titulo}}</button>
+                          {{#if @root.isGM}}
+                            <span class="naj-livro-state is-{{estado}}">{{rotulo}}</span>
+                            <button type="button" class="naj-livro-eye" data-action="livroPagina" data-key="{{key}}" data-to="{{#if (eq estado "visivel")}}oculto{{else}}visivel{{/if}}" title="{{#if (eq estado "so-mestre")}}Liberar aos jogadores{{else if (eq estado "visivel")}}Ocultar dos jogadores{{else}}Mostrar aos jogadores{{/if}}" aria-label="{{#if (eq estado "so-mestre")}}Liberar {{titulo}} aos jogadores{{else if (eq estado "visivel")}}Ocultar {{titulo}} dos jogadores{{else}}Mostrar {{titulo}} aos jogadores{{/if}}"><i class="fa-solid {{#if (eq estado "visivel")}}fa-eye{{else}}fa-eye-slash{{/if}}" aria-hidden="true"></i></button>
+                          {{/if}}
+                        </li>
+                      {{/each}}
+                    </ul>
+                  </div>
+                {{/each}}
+              </nav>
+            </aside>
+            <article class="naj-livro-leitura" data-livro-leitura aria-live="polite">
+              {{#if system.livro.selecionada}}
+                <header class="naj-livro-cabecalho">
+                  <p class="naj-livro-crumb">{{system.livro.selecionada.capitulo}}</p>
+                  <h2 class="naj-livro-titulo">{{system.livro.selecionada.titulo}}</h2>
+                  {{#if isGM}}<p class="naj-livro-estado is-{{system.livro.selecionada.estado}}">{{system.livro.selecionada.rotulo}}</p>{{/if}}
+                </header>
+                <div class="naj-livro-body naj-reference-body" data-livro-body></div>
+                <footer class="naj-livro-passos">
+                  <button type="button" class="naj-add" data-action="selectLivroPage" data-key="{{system.livro.anterior}}"{{#unless system.livro.anterior}} disabled{{/unless}}><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Anterior</button>
+                  <span class="naj-livro-posicao">{{system.livro.total}} páginas</span>
+                  <button type="button" class="naj-add" data-action="selectLivroPage" data-key="{{system.livro.proxima}}"{{#unless system.livro.proxima}} disabled{{/unless}}>Próxima <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+                </footer>
+              {{else}}
+                <p class="naj-side-empty">Nenhuma página visível.{{#if isGM}} Mostre uma página ou capítulo no índice para os jogadores.{{/if}}</p>
+              {{/if}}
+            </article>
+          </section>
+
           <section class="naj-sys-card">
             <h2 class="naj-list-title"><i class="fa-solid fa-keyboard" aria-hidden="true"></i> Atalhos</h2>
             {{#if system.shortcuts.length}}
@@ -580,9 +827,20 @@
             </table>
 
             <h3 class="naj-group-title">Moedas de Honra</h3>
-            <p class="naj-sys-text">Total do grupo: <strong>{{system.reference.honor.total}}</strong></p>
+            <div class="naj-coin-row">
+              <p class="naj-sys-text">Total do grupo: <strong>{{system.reference.honor.total}}</strong></p>
+              <p class="naj-sys-text">{{system.reference.honor.currency.name}} do grupo: <strong>{{system.reference.honor.currency.symbol}} {{system.reference.honor.moneyTotal}}</strong></p>
+            </div>
             {{#if system.reference.honor.byActor.length}}
-              <ul class="naj-honor-list">{{#each system.reference.honor.byActor}}<li><span>{{name}}</span> <strong>{{coins}}</strong></li>{{/each}}</ul>
+              <ul class="naj-honor-list">{{#each system.reference.honor.byActor}}<li><span>{{name}}</span> <strong>{{coins}}</strong> <small>{{symbol}} {{money}}</small></li>{{/each}}</ul>
+            {{/if}}
+
+            <h3 class="naj-group-title">Trocas entre fichas</h3>
+            <p class="naj-sys-text">{{#if isGM}}Registro do grupo, últimas 20.{{else}}Só as trocas em que você enviou ou em que uma das suas fichas participou.{{/if}}</p>
+            {{#if system.reference.honor.trades.length}}
+              <ul class="naj-honor-list naj-trade-list">{{#each system.reference.honor.trades}}<li><small>{{when}}</small> <span>{{text}}</span></li>{{/each}}</ul>
+            {{else}}
+              <p class="naj-sys-text">Nenhuma troca registrada.</p>
             {{/if}}
 
             <h3 class="naj-group-title">Patentes por nível</h3>

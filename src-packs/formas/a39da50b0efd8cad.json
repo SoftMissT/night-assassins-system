@@ -1,0 +1,265 @@
+{
+  "_id": "a39da50b0efd8cad",
+  "_key": "!items!a39da50b0efd8cad",
+  "name": "9ª Presa - Flexibilidade da Fera - Variação Defensiva",
+  "type": "form",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_besta.webp",
+  "system": {
+    "breathing": "besta",
+    "catalogId": "",
+    "itemKey": "besta.9.2",
+    "groupKey": "besta.9",
+    "variantLabel": "Variação Defensiva",
+    "order": 9,
+    "name": "9ª Presa - Flexibilidade da Fera - Variação Defensiva",
+    "nameJp": "Ku no Kiba - Shin Unerizaki",
+    "sheet": "Respiração da Besta.md:L218-L226",
+    "maneuver": {
+      "label": "Reação",
+      "mode": "one",
+      "keys": [
+        "reação"
+      ]
+    },
+    "requiredBreathingLevel": 1,
+    "levelsShared": false,
+    "niveisSaoQuantidade": false,
+    "note": "",
+    "levels": [
+      {
+        "level": 1,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "utilidade",
+        "cost": {
+          "pdr": 2,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "pdrSucesso": null,
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [
+          {
+            "kind": "ataque-recebido",
+            "value": "Acerto Crítico recebido e anulado (L220); demais críticos fora do campo (L222)"
+          }
+        ],
+        "choice": [],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração da Besta.md:L222; Respiração da Besta.md:L220; Respiração da Besta.md:L224; Respiração da Besta.md:L226",
+        "note": "Após a ativação, poderá aplicar o mesmo efeito a outros Acertos Críticos recebidos até o início de seu próximo turno, pagando 2 PDR por crítico anulado."
+      },
+      {
+        "level": 2,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "utilidade",
+        "cost": {
+          "pdr": 2,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "pdrSucesso": null,
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [
+          {
+            "kind": "ataque-recebido",
+            "value": "Acerto Crítico recebido e anulado (L220); demais críticos fora do campo (L222)"
+          }
+        ],
+        "choice": [],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração da Besta.md:L222; Respiração da Besta.md:L220; Respiração da Besta.md:L224; Respiração da Besta.md:L226",
+        "note": "Após a ativação, poderá aplicar o mesmo efeito a outros Acertos Críticos recebidos até o início de seu próximo turno, pagando 2 PDR por crítico anulado."
+      },
+      {
+        "level": 3,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "utilidade",
+        "cost": {
+          "pdr": 2,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "pdrSucesso": null,
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [
+          {
+            "kind": "ataque-recebido",
+            "value": "Acerto Crítico recebido e anulado (L220); demais críticos fora do campo (L222)"
+          }
+        ],
+        "choice": [],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração da Besta.md:L222; Respiração da Besta.md:L220; Respiração da Besta.md:L224; Respiração da Besta.md:L226",
+        "note": "Após a ativação, poderá aplicar o mesmo efeito a outros Acertos Críticos recebidos até o início de seu próximo turno, pagando 2 PDR por crítico anulado."
+      },
+      {
+        "level": 4,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "utilidade",
+        "cost": {
+          "pdr": 2,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "pdrSucesso": null,
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [
+          {
+            "kind": "ataque-recebido",
+            "value": "Acerto Crítico recebido e anulado (L220); demais críticos fora do campo (L222)"
+          }
+        ],
+        "choice": [],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração da Besta.md:L222; Respiração da Besta.md:L220; Respiração da Besta.md:L224; Respiração da Besta.md:L226",
+        "note": "Após a ativação, poderá aplicar o mesmo efeito a outros Acertos Críticos recebidos até o início de seu próximo turno, pagando 2 PDR por crítico anulado."
+      }
+    ],
+    "variants": [],
+    "effects": [],
+    "uncertain": [],
+    "unresolved": [
+      "L218-L226: a variação defensiva não tem níveis na ficha: os quatro níveis têm o mesmo texto e o custo de 2 PDR por crítico anulado.",
+      "L224: remove só o aumento de dano do crítico, sem anular o ataque: efeito parcial sem campo.",
+      "L226: a ativação defensiva consome uma Reação: custo de ação sem campo."
+    ],
+    "source": "Respiração da Besta.md"
+  },
+  "folder": "0eb9f7f8748557ff",
+  "sort": 90,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

@@ -1,0 +1,237 @@
+{
+  "_id": "57bb9e5d291fcb17",
+  "_key": "!items!57bb9e5d291fcb17",
+  "name": "Passiva Especial - Rugido da Fera",
+  "type": "breathing-passive",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_tigre.webp",
+  "system": {
+    "breathing": "tigre",
+    "order": 2,
+    "name": "Passiva Especial - Rugido da Fera",
+    "nameJp": "",
+    "sheet": "Respiração do Tigre.md:Respiração do Tigre.md:L51-L88",
+    "kind": "passiva",
+    "note": "",
+    "effects": [],
+    "uncertain": [],
+    "unresolved": [
+      "L68: máximo de 22 pontos de Ferocidade: teto tipado em cap.",
+      "L74, L80, L82, L84: 1d4 de PDV por rodada (L74), RD ignorada (L80), testes de resistência contra estados (L82) e Amedrontado no Acerto Crítico (L84): sem campo; ficam como nota no patamar.",
+      "L86: gastar Ferocidade reduz os estágios: o gasto pela 9ª Forma tem campo de recurso; o reajuste automático dos estágios não tem campo."
+    ],
+    "source": "Respiração do Tigre.md:L53;L57;L59;L61;L63;L65;L68;L72;L74;L76;L78;L80;L82;L84;L86;L88",
+    "resources": [
+      {
+        "name": "Ferocidade",
+        "unit": "Ferocidade",
+        "cap": 22,
+        "gains": [
+          {
+            "when": "acerto",
+            "amount": 1,
+            "faixa": null,
+            "per": null,
+            "damageTypes": [],
+            "condition": "primeiro ataque bem-sucedido de cada turno (L57)",
+            "bonusIfSwitch": 0
+          },
+          {
+            "when": "acerto",
+            "amount": 1,
+            "faixa": null,
+            "per": null,
+            "damageTypes": [],
+            "condition": "primeiro ataque bem-sucedido contra inimigo com Sangramento em cada turno: adicional (L59)",
+            "bonusIfSwitch": 0
+          },
+          {
+            "when": "uso",
+            "amount": 2,
+            "faixa": null,
+            "per": null,
+            "damageTypes": [],
+            "condition": "eliminar um inimigo (L61)",
+            "bonusIfSwitch": 0
+          },
+          {
+            "when": "dano-sofrido",
+            "amount": 1,
+            "faixa": null,
+            "per": null,
+            "damageTypes": [],
+            "condition": "sofrer um Acerto Crítico (L63)",
+            "bonusIfSwitch": 0
+          },
+          {
+            "when": "movimento",
+            "amount": 1,
+            "faixa": null,
+            "per": null,
+            "damageTypes": [],
+            "condition": "aproximação furtiva bem-sucedida pela primeira vez no combate (L65)",
+            "bonusIfSwitch": 0
+          }
+        ],
+        "losses": [
+          {
+            "when": "uso",
+            "amount": null,
+            "condition": "gastar Ferocidade reduz imediatamente os estágios disponíveis (L86)"
+          },
+          {
+            "when": "combate",
+            "amount": null,
+            "condition": "fim do combate: toda Ferocidade restante desaparece (L88)"
+          }
+        ],
+        "spends": [],
+        "tiers": [
+          {
+            "at": 4,
+            "buff": [],
+            "damage": [],
+            "apply": [],
+            "note": "Sede de Sangue: uma vez por rodada, ao acertar um inimigo sob Sangramento, recupera 1d4 PDV (L74)"
+          },
+          {
+            "at": 8,
+            "buff": [
+              {
+                "target": "self",
+                "stat": "deslocamento",
+                "value": 2,
+                "dice": "",
+                "attr": "",
+                "attrNeg": false,
+                "attrOpt": [],
+                "attrHalf": false,
+                "duration": "combate",
+                "turns": null,
+                "turnsAttr": "",
+                "stacking": "soma",
+                "condition": "ao se aproximar de um inimigo (L76)",
+                "minBreathingLevel": null,
+                "when": ""
+              }
+            ],
+            "damage": [],
+            "apply": [],
+            "note": ""
+          },
+          {
+            "at": 12,
+            "buff": [
+              {
+                "target": "self",
+                "stat": "acerto",
+                "value": 2,
+                "dice": "",
+                "attr": "",
+                "attrNeg": false,
+                "attrOpt": [],
+                "attrHalf": false,
+                "duration": "turno",
+                "turns": 2,
+                "turnsAttr": "",
+                "stacking": "soma",
+                "condition": "se um aliado fizer teste de morte ou usar habilidade para evitá-lo; uma vez por combate (L78)",
+                "minBreathingLevel": null,
+                "when": ""
+              },
+              {
+                "target": "self",
+                "stat": "dano-arma",
+                "value": 2,
+                "dice": "",
+                "attr": "",
+                "attrNeg": false,
+                "attrOpt": [],
+                "attrHalf": false,
+                "duration": "turno",
+                "turns": 2,
+                "turnsAttr": "",
+                "stacking": "soma",
+                "condition": "mesmo caso (L78)",
+                "minBreathingLevel": null,
+                "when": ""
+              }
+            ],
+            "damage": [],
+            "apply": [],
+            "note": ""
+          },
+          {
+            "at": 16,
+            "buff": [
+              {
+                "target": "self",
+                "stat": "esquiva",
+                "value": -1,
+                "dice": "",
+                "attr": "",
+                "attrNeg": false,
+                "attrOpt": [],
+                "attrHalf": false,
+                "duration": "combate",
+                "turns": null,
+                "turnsAttr": "",
+                "stacking": "soma",
+                "condition": "Desnecessário?! (L80)",
+                "minBreathingLevel": null,
+                "when": ""
+              },
+              {
+                "target": "self",
+                "stat": "bloqueio",
+                "value": -1,
+                "dice": "",
+                "attr": "",
+                "attrNeg": false,
+                "attrOpt": [],
+                "attrHalf": false,
+                "duration": "combate",
+                "turns": null,
+                "turnsAttr": "",
+                "stacking": "soma",
+                "condition": "Desnecessário?! (L80)",
+                "minBreathingLevel": null,
+                "when": ""
+              }
+            ],
+            "damage": [],
+            "apply": [],
+            "note": "Ataques ignoram até 2 pontos de RD (L80): RD ignorada sem campo"
+          },
+          {
+            "at": 18,
+            "buff": [],
+            "damage": [],
+            "apply": [],
+            "note": "Gatos Sempre Caem de Pé!: +2 em testes para resistir a Derrubado, Empurrado e Atordoamento (L82)"
+          },
+          {
+            "at": 22,
+            "buff": [],
+            "damage": [],
+            "apply": [],
+            "note": "Selvageria: ao Acerto Crítico, inimigo testa FDV contra CD 10 + FOR; falha: Amedrontado por 1 turno; uma aplicação por alvo por combate (L84)"
+          }
+        ],
+        "recover": null,
+        "clearsAt": "combate"
+      }
+    ],
+    "states": [],
+    "limits": {
+      "perTurn": null,
+      "perCombat": null,
+      "perRound": null,
+      "cooldown": null
+    }
+  },
+  "folder": "e9c8155b1cd75688",
+  "sort": 110,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

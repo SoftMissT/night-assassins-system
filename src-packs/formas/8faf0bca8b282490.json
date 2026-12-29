@@ -1,19 +1,28 @@
 {
   "_id": "8faf0bca8b282490",
   "_key": "!items!8faf0bca8b282490",
-  "name": "Contagem das 11 Horas para Sentença de Cronos",
+  "name": "Passiva Especial - Contagem das 11 Horas para Sentença de Cronos",
   "type": "breathing-passive",
-  "img": "icons/svg/book.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_tempo.webp",
   "system": {
     "breathing": "tempo",
-    "order": 3,
-    "name": "Contagem das 11 Horas para Sentença de Cronos",
+    "order": 1,
+    "name": "Passiva Especial - Contagem das 11 Horas para Sentença de Cronos",
     "nameJp": "",
-    "sheet": "Respiração do Tempo.md:329",
+    "sheet": "Respiração do Tempo.md:Respiração do Tempo.md:L329-L343",
     "kind": "regra",
-    "note": "As Horas utilizadas devem ser registradas separadamente durante o combate. 1ª Hora - Tik Tak: Conta como utilizada após o primeiro ataque bem-sucedido do praticante. Não é necessário completar os quatro acertos da passiva. 8ª Hora - Vício do Relógio: Conta como utilizada ao iniciar o combate, desde que a mania permanente já tenha sido escolhida. Demais Horas: Contam após sua primeira ativação válida, independentemente de acertarem o inimigo ou produzirem seu efeito máximo. 4ª Hora: A ativação sem recuperação adicional também conta. 5ª Hora: A defesa temporal contra um ataque comum também conta, mesmo sem aprisionar um Kekkijutsu. A contagem é reiniciada a cada combate.",
+    "note": "",
     "effects": [],
     "uncertain": [],
+    "unresolved": [
+      "L333: 1ª Hora (Tik Tak) conta como utilizada após o primeiro ataque bem-sucedido do praticante; não é preciso completar os quatro acertos da passiva.",
+      "L335: 8ª Hora (Vício do Relógio) conta como utilizada ao iniciar o combate, desde que a mania permanente já esteja escolhida.",
+      "L337: as demais Horas contam após a primeira ativação válida, independentemente de acertar o inimigo ou produzir o efeito máximo.",
+      "L339: 4ª Hora: a ativação sem recuperação adicional também conta.",
+      "L341: 5ª Hora: a defesa temporal contra um ataque comum também conta, mesmo sem aprisionar um Kekkijutsu.",
+      "L343: a contagem reinicia a cada combate. Sentença de Cronos exige as 11 Horas anteriores no mesmo combate (L361), sem exceção de quantidade."
+    ],
+    "source": "Respiração do Tempo.md:L331;L333;L335;L337;L339;L341;L343",
     "resources": [],
     "states": [],
     "limits": {
@@ -21,9 +30,7 @@
       "perCombat": null,
       "perRound": null,
       "cooldown": null
-    },
-    "unresolved": [],
-    "source": "Respiração do Tempo.md"
+    }
   },
   "folder": "6af11245b33e6ef3",
   "sort": 120,

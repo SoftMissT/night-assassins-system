@@ -3,7 +3,7 @@
   "_key": "!items!685e3a09b02b572b",
   "name": "4º Estilo - Isso É Meu!",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_corvo.webp",
   "system": {
     "breathing": "corvo",
     "catalogId": "corvo_07",
@@ -11,9 +11,9 @@
     "groupKey": "",
     "variantLabel": "",
     "order": 4,
-    "name": "Isso É Meu!",
-    "nameJp": "",
-    "sheet": "Respiração do Corvo.md:203",
+    "name": "4º Estilo - Isso É Meu!",
+    "nameJp": "Shi no Kata - Kore wa Watashi no Mono Desu!",
+    "sheet": "Respiração do Corvo.md:L203-L235",
     "maneuver": {
       "label": "Reação",
       "mode": "one",
@@ -23,7 +23,8 @@
     },
     "requiredBreathingLevel": 1,
     "levelsShared": false,
-    "note": "Shi no Kata - Kore wa Watashi no Mono Desu! Tipo de Manobra: Reação O praticante coordena um movimento rápido do Kasugai para atingir a arma de um inimigo e tentar arrancá-la de suas mãos. A técnica poderá ser utilizada após a resolução de um ataque realizado contra o praticante por um inimigo armado a até 3m. Em caso de sucesso, o inimigo deixa cair a arma em um espaço desocupado a até 1,5m de sua posição. O inimigo poderá recuperá-la utilizando sua Ação de Movimento, desde que consiga alcançá-la. Restrições: A arma precisa estar empunhada e ser fisicamente possível de arrancar. Não funciona contra garras, membros naturais, armas fixadas ao corpo ou objetos grandes demais para o corvo movimentar. O ataque que ativou a Reação é resolvido normalmente antes da tentativa de Desarme. Cada inimigo poderá sofrer apenas uma tentativa desta Forma por combate. A técnica utiliza a Reação disponível do praticante.",
+    "niveisSaoQuantidade": false,
+    "note": "",
     "levels": [
       {
         "level": 1,
@@ -31,12 +32,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Corvo.md",
+        "mechanic": "ataque-teste-alvo",
         "cost": {
           "pdr": 2,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -44,7 +45,7 @@
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
+          "roll": "teste-alvo",
           "bonus": 0,
           "advantage": false,
           "count": 1,
@@ -55,7 +56,20 @@
           "conditionalBonus": []
         },
         "damage": [],
-        "test": null,
+        "test": {
+          "attr": "CAR",
+          "cd": {
+            "base": null,
+            "attrs": [],
+            "levelHalf": false,
+            "fromRoll": "",
+            "perDamage": null
+          },
+          "onSuccess": "nada",
+          "onFail": "nada",
+          "once": "por-ativacao",
+          "who": "alvo"
+        },
         "apply": [],
         "buff": [],
         "resource": [],
@@ -71,8 +85,10 @@
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 1 - Realize 1d20 + CAR contra um teste de FOR ou DEX do inimigo, utilizando o maior atributo. 2 PDR."
+          "L213: teste oposto ao FOR ou DEX do inimigo (o maior): oposição sem campo; Desarme sem campo de efeito."
         ],
+        "maneuver": null,
+        "source": "Respiração do Corvo.md:L213; Respiração do Corvo.md:L209; Respiração do Corvo.md:L221; Respiração do Corvo.md:L225",
         "note": "Nível 1 - Realize 1d20 + CAR contra um teste de FOR ou DEX do inimigo, utilizando o maior atributo. 2 PDR."
       },
       {
@@ -81,12 +97,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Corvo.md",
+        "mechanic": "ataque-teste-alvo",
         "cost": {
           "pdr": 2,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -94,8 +110,8 @@
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
-          "bonus": 0,
+          "roll": "teste-alvo",
+          "bonus": 1,
           "advantage": false,
           "count": 1,
           "perAttackRoll": false,
@@ -105,7 +121,20 @@
           "conditionalBonus": []
         },
         "damage": [],
-        "test": null,
+        "test": {
+          "attr": "CAR",
+          "cd": {
+            "base": null,
+            "attrs": [],
+            "levelHalf": false,
+            "fromRoll": "",
+            "perDamage": null
+          },
+          "onSuccess": "nada",
+          "onFail": "nada",
+          "once": "por-ativacao",
+          "who": "alvo"
+        },
         "apply": [],
         "buff": [],
         "resource": [],
@@ -121,8 +150,10 @@
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 2 - Recebe +1 no teste de Desarme. 2 PDR."
+          "L215: teste oposto ao FOR ou DEX do inimigo (o maior): oposição sem campo; Desarme sem campo de efeito."
         ],
+        "maneuver": null,
+        "source": "Respiração do Corvo.md:L215; Respiração do Corvo.md:L209; Respiração do Corvo.md:L221; Respiração do Corvo.md:L225",
         "note": "Nível 2 - Recebe +1 no teste de Desarme. 2 PDR."
       },
       {
@@ -131,12 +162,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Corvo.md",
+        "mechanic": "ataque-teste-alvo",
         "cost": {
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -144,8 +175,8 @@
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
-          "bonus": 0,
+          "roll": "teste-alvo",
+          "bonus": 2,
           "advantage": false,
           "count": 1,
           "perAttackRoll": false,
@@ -155,7 +186,20 @@
           "conditionalBonus": []
         },
         "damage": [],
-        "test": null,
+        "test": {
+          "attr": "CAR",
+          "cd": {
+            "base": null,
+            "attrs": [],
+            "levelHalf": false,
+            "fromRoll": "",
+            "perDamage": null
+          },
+          "onSuccess": "nada",
+          "onFail": "nada",
+          "once": "por-ativacao",
+          "who": "alvo"
+        },
         "apply": [],
         "buff": [],
         "resource": [],
@@ -171,8 +215,10 @@
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 3 - O bônus aumenta para +2. 3 PDR."
+          "L217: teste oposto ao FOR ou DEX do inimigo (o maior): oposição sem campo; Desarme sem campo de efeito."
         ],
+        "maneuver": null,
+        "source": "Respiração do Corvo.md:L217; Respiração do Corvo.md:L209; Respiração do Corvo.md:L221; Respiração do Corvo.md:L225",
         "note": "Nível 3 - O bônus aumenta para +2. 3 PDR."
       },
       {
@@ -181,12 +227,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Corvo.md",
+        "mechanic": "ataque-teste-alvo",
         "cost": {
           "pdr": 4,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -194,8 +240,8 @@
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
-          "bonus": 0,
+          "roll": "teste-alvo",
+          "bonus": 3,
           "advantage": false,
           "count": 1,
           "perAttackRoll": false,
@@ -205,7 +251,20 @@
           "conditionalBonus": []
         },
         "damage": [],
-        "test": null,
+        "test": {
+          "attr": "CAR",
+          "cd": {
+            "base": null,
+            "attrs": [],
+            "levelHalf": false,
+            "fromRoll": "",
+            "perDamage": null
+          },
+          "onSuccess": "nada",
+          "onFail": "nada",
+          "once": "por-ativacao",
+          "who": "alvo"
+        },
         "apply": [],
         "buff": [],
         "resource": [],
@@ -221,15 +280,19 @@
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 4 - O bônus aumenta para +3. 4 PDR."
+          "L219: teste oposto ao FOR ou DEX do inimigo (o maior): oposição sem campo; Desarme sem campo de efeito."
         ],
+        "maneuver": null,
+        "source": "Respiração do Corvo.md:L219; Respiração do Corvo.md:L209; Respiração do Corvo.md:L221; Respiração do Corvo.md:L225",
         "note": "Nível 4 - O bônus aumenta para +3. 4 PDR."
       }
     ],
     "variants": [],
     "effects": [],
     "uncertain": [],
-    "unresolved": [],
+    "unresolved": [
+      "L221: a arma cai em espaço a até 1,5 m e o inimigo a recupera com Ação de Movimento; restrições de L225-L233: sem campo."
+    ],
     "source": "Respiração do Corvo.md"
   },
   "folder": "1608c7ad3238366b",

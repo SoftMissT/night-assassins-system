@@ -3,7 +3,7 @@
   "_key": "!items!b365e8c0951067b4",
   "name": "6ª Forma - Demônio Interior",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_sombras.webp",
   "system": {
     "breathing": "sombras",
     "catalogId": "sombras_06",
@@ -11,9 +11,9 @@
     "groupKey": "",
     "variantLabel": "",
     "order": 6,
-    "name": "Demônio Interior",
-    "nameJp": "",
-    "sheet": "Respiração das Sombras.md:158",
+    "name": "6ª Forma - Demônio Interior",
+    "nameJp": "Roku no Kata - Uchinaru Akuma",
+    "sheet": "Respiração das Sombras.md:L158-L182",
     "maneuver": {
       "label": "Especial",
       "mode": "one",
@@ -23,7 +23,8 @@
     },
     "requiredBreathingLevel": 2,
     "levelsShared": false,
-    "note": "Roku no Kata - Uchinaru Akuma Tipo de Manobra: Especial O praticante assume uma postura extremamente agressiva, permitindo que sua sombra amplifique seus golpes enquanto sacrifica parte de sua defesa. Duração: 2 turnos, incluindo o da ativação. A penalidade defensiva permanece durante toda a duração da técnica. O bônus de dano é aplicado apenas uma vez por turno e não se multiplica pela quantidade de ataques realizados. Limite: Uma ativação por combate. Não acumula seus benefícios com a 3ª ou a 5ª Forma.",
+    "niveisSaoQuantidade": false,
+    "note": "",
     "levels": [
       {
         "level": 1,
@@ -36,6 +37,7 @@
           "pdr": null,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -70,8 +72,9 @@
         "requires": [],
         "choice": [],
         "unresolved": [],
-        "source": "Respiração das Sombras.md",
-        "note": "Nível 1 - Não é possível utilizar."
+        "source": "Respiração das Sombras.md:L166",
+        "note": "Nível 1 - Não é possível utilizar.",
+        "maneuver": null
       },
       {
         "level": 2,
@@ -79,12 +82,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração das Sombras.md",
+        "mechanic": "dano-proximo-ataque",
         "cost": {
           "pdr": 4,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -102,14 +105,69 @@
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
+        "damage": [
+          {
+            "dice": "",
+            "flat": 0,
+            "attrs": [
+              "CAR"
+            ],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "indefinido",
+            "scope": "proximo-ataque",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
         "test": null,
         "apply": [],
-        "buff": [],
+        "buff": [
+          {
+            "target": "self",
+            "stat": "esquiva",
+            "value": -2,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": 2,
+            "turnsAttr": "",
+            "stacking": "nao-acumula",
+            "condition": "penalidade defensiva durante toda a duração (L176)",
+            "minBreathingLevel": null,
+            "when": ""
+          },
+          {
+            "target": "self",
+            "stat": "bloqueio",
+            "value": -2,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": 2,
+            "turnsAttr": "",
+            "stacking": "nao-acumula",
+            "condition": "penalidade defensiva durante toda a duração (L176)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
         "resource": [],
         "limits": {
           "perTurn": null,
-          "perCombat": null,
+          "perCombat": 1,
           "perRound": null,
           "cooldown": null
         },
@@ -119,8 +177,10 @@
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 2 - Acrescenta CAR ao dano do primeiro ataque bem-sucedido de cada turno, até o máximo de +3. Sofre −2 em Esquiva e Bloqueio. 4 PDR."
+          "L168: o bônus de CAR no dano tem teto de +3: DAMAGE não tem campo de teto."
         ],
+        "maneuver": null,
+        "source": "Respiração das Sombras.md:L168; Respiração das Sombras.md:L164; Respiração das Sombras.md:L174; Respiração das Sombras.md:L176; Respiração das Sombras.md:L178; Respiração das Sombras.md:L180; Respiração das Sombras.md:L182",
         "note": "Nível 2 - Acrescenta CAR ao dano do primeiro ataque bem-sucedido de cada turno, até o máximo de +3. Sofre −2 em Esquiva e Bloqueio. 4 PDR."
       },
       {
@@ -129,12 +189,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração das Sombras.md",
+        "mechanic": "dano-proximo-ataque",
         "cost": {
           "pdr": 5,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -152,14 +212,86 @@
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
+        "damage": [
+          {
+            "dice": "",
+            "flat": 0,
+            "attrs": [
+              "CAR"
+            ],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "indefinido",
+            "scope": "proximo-ataque",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
         "test": null,
         "apply": [],
-        "buff": [],
+        "buff": [
+          {
+            "target": "self",
+            "stat": "acerto",
+            "value": 1,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": 2,
+            "turnsAttr": "",
+            "stacking": "nao-acumula",
+            "condition": "",
+            "minBreathingLevel": null,
+            "when": ""
+          },
+          {
+            "target": "self",
+            "stat": "esquiva",
+            "value": -2,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": 2,
+            "turnsAttr": "",
+            "stacking": "nao-acumula",
+            "condition": "penalidade defensiva durante toda a duração (L176)",
+            "minBreathingLevel": null,
+            "when": ""
+          },
+          {
+            "target": "self",
+            "stat": "bloqueio",
+            "value": -2,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": 2,
+            "turnsAttr": "",
+            "stacking": "nao-acumula",
+            "condition": "penalidade defensiva durante toda a duração (L176)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
         "resource": [],
         "limits": {
           "perTurn": null,
-          "perCombat": null,
+          "perCombat": 1,
           "perRound": null,
           "cooldown": null
         },
@@ -169,8 +301,10 @@
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 3 - O bônus de dano aumenta até o máximo de +4 e recebe +1 em Acerto. Mantém a penalidade defensiva. 5 PDR."
+          "L170: o bônus de CAR no dano tem teto de +4: DAMAGE não tem campo de teto."
         ],
+        "maneuver": null,
+        "source": "Respiração das Sombras.md:L170; Respiração das Sombras.md:L164; Respiração das Sombras.md:L174; Respiração das Sombras.md:L176; Respiração das Sombras.md:L178; Respiração das Sombras.md:L180; Respiração das Sombras.md:L182",
         "note": "Nível 3 - O bônus de dano aumenta até o máximo de +4 e recebe +1 em Acerto. Mantém a penalidade defensiva. 5 PDR."
       },
       {
@@ -179,12 +313,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração das Sombras.md",
+        "mechanic": "dano-proximo-ataque",
         "cost": {
           "pdr": 5,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -202,14 +336,86 @@
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
+        "damage": [
+          {
+            "dice": "",
+            "flat": 0,
+            "attrs": [
+              "CAR"
+            ],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "indefinido",
+            "scope": "proximo-ataque",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
         "test": null,
         "apply": [],
-        "buff": [],
+        "buff": [
+          {
+            "target": "self",
+            "stat": "acerto",
+            "value": 2,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": 2,
+            "turnsAttr": "",
+            "stacking": "nao-acumula",
+            "condition": "",
+            "minBreathingLevel": null,
+            "when": ""
+          },
+          {
+            "target": "self",
+            "stat": "esquiva",
+            "value": -2,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": 2,
+            "turnsAttr": "",
+            "stacking": "nao-acumula",
+            "condition": "penalidade defensiva durante toda a duração (L176)",
+            "minBreathingLevel": null,
+            "when": ""
+          },
+          {
+            "target": "self",
+            "stat": "bloqueio",
+            "value": -2,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": 2,
+            "turnsAttr": "",
+            "stacking": "nao-acumula",
+            "condition": "penalidade defensiva durante toda a duração (L176)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
         "resource": [],
         "limits": {
           "perTurn": null,
-          "perCombat": null,
+          "perCombat": 1,
           "perRound": null,
           "cooldown": null
         },
@@ -219,15 +425,20 @@
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 4 - O bônus de dano aumenta até o máximo de +5 e recebe +2 em Acerto. Mantém a penalidade defensiva. 5 PDR."
+          "L172: o bônus de CAR no dano tem teto de +5: DAMAGE não tem campo de teto."
         ],
+        "maneuver": null,
+        "source": "Respiração das Sombras.md:L172; Respiração das Sombras.md:L164; Respiração das Sombras.md:L174; Respiração das Sombras.md:L176; Respiração das Sombras.md:L178; Respiração das Sombras.md:L180; Respiração das Sombras.md:L182",
         "note": "Nível 4 - O bônus de dano aumenta até o máximo de +5 e recebe +2 em Acerto. Mantém a penalidade defensiva. 5 PDR."
       }
     ],
     "variants": [],
     "effects": [],
     "uncertain": [],
-    "unresolved": [],
+    "unresolved": [
+      "L178: o bônus de dano vale uma vez por turno e não se multiplica pela quantidade de ataques: sem campo de limite por turno.",
+      "L182 e L277: não acumula com a 3ª ou a 5ª Forma (apenas uma fortalecimento ofensivo fica ativa): exclusão mútua não tipada."
+    ],
     "source": "Respiração das Sombras.md"
   },
   "folder": "ef3ea93fa6890ce6",

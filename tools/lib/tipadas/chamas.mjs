@@ -192,7 +192,7 @@ export const FORMAS = [
                 unresolved: ['L39: "+2d4 de dano cada" ao ataque principal e ao adicional; a ficha não diz se substitui o +1d4 do Nível 3. Tipado como 2d4 por ataque (incerto).'],
             }),
         ],
-        unresolved: ['L45-L47: combinação com Rengoku é exceção às regras de ação; tipada no combo "Combinação 1ª + 9ª".'],
+        unresolved: ['L45-L47: combinação com Rengoku é exceção às regras de ação; tipada no combo "Combinação 1º + 9º Estilo".'],
     }),
 
     /* 2º Estilo: Ataque, um golpe; Acerto Crítico automático. */

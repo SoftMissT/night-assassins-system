@@ -1,0 +1,37 @@
+{
+  "_id": "2ace81df7de3c110",
+  "_key": "!items!2ace81df7de3c110",
+  "name": "Passiva Especial - Defesa Sonora: Estrondo",
+  "type": "breathing-passive",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_som.webp",
+  "system": {
+    "breathing": "som",
+    "order": 4,
+    "name": "Passiva Especial - Defesa Sonora: Estrondo",
+    "nameJp": "",
+    "sheet": "Respiração do Som.md:Respiração do Som.md:L86-L93",
+    "kind": "tecnica",
+    "note": "",
+    "effects": [],
+    "uncertain": [],
+    "unresolved": [
+      "L88: Tipo de Manobra: Reação. L89: Custo 15 BPM.",
+      "L91: recebe +3 em Esquiva ou Bloqueio contra um ataque.",
+      "L93: se a defesa for bem-sucedida, o atacante a até 3 m sofre 1d6 de Dano Sonoro, resistível normalmente, e o praticante recupera 20 BPM após resolver o custo e a defesa."
+    ],
+    "source": "Respiração do Som.md:L88;L89;L91;L93",
+    "resources": [],
+    "states": [],
+    "limits": {
+      "perTurn": null,
+      "perCombat": null,
+      "perRound": null,
+      "cooldown": null
+    }
+  },
+  "folder": "30e9357d6e8fa3ab",
+  "sort": 110,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

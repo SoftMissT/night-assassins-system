@@ -1,9 +1,9 @@
 {
   "_id": "d1aaa5cb8a2aac88",
   "_key": "!items!d1aaa5cb8a2aac88",
-  "name": "6º Estilo Serenidade dos Vagalumes Brilhantes",
+  "name": "6º Estilo - Serenidade dos Vagalumes Brilhantes",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_vagalume.webp",
   "system": {
     "breathing": "vagalume",
     "catalogId": "vagalume_07",
@@ -11,9 +11,9 @@
     "groupKey": "",
     "variantLabel": "",
     "order": 6,
-    "name": "Estilo Serenidade dos Vagalumes Brilhantes",
-    "nameJp": "",
-    "sheet": "Respiração do Vagalume.md:166",
+    "name": "6º Estilo - Serenidade dos Vagalumes Brilhantes",
+    "nameJp": "Roku no Kata Kagayaku Hotaru no Shizukesa",
+    "sheet": "Respiração do Vagalume.md:L166-L178",
     "maneuver": {
       "label": "Ataque",
       "mode": "one",
@@ -23,7 +23,8 @@
     },
     "requiredBreathingLevel": 2,
     "levelsShared": false,
-    "note": "Roku no Kata Kagayaku Hotaru no Shizukesa Tipo de Manobra: Ataque O usuário muda a empunhadura e perfura o oponente com um golpe de fluxo único que causa pouca ou nenhuma dor um \"Golpe de Gentileza\", normalmente usado contra inimigos que se rendem voluntariamente ou estão fora de combate. A Centelha cria uma ilusão de conforto na mente do alvo. Nível · C.D. do Teste de VIT · Efeito Fora de Combate · Efeito Em Combate · Custo",
+    "niveisSaoQuantidade": false,
+    "note": "",
     "levels": [
       {
         "level": 1,
@@ -36,6 +37,7 @@
           "pdr": null,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -70,8 +72,9 @@
         "requires": [],
         "choice": [],
         "unresolved": [],
-        "source": "Respiração do Vagalume.md",
-        "note": "Nível 1 · Não é possível usar!"
+        "source": "Respiração do Vagalume.md:L175",
+        "note": "Nível 1 · Não é possível usar!",
+        "maneuver": null
       },
       {
         "level": 2,
@@ -79,12 +82,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Vagalume.md",
+        "mechanic": "ataque-teste-alvo",
         "cost": {
           "pdr": 5,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -103,8 +106,56 @@
           "conditionalBonus": []
         },
         "damage": [],
-        "test": null,
-        "apply": [],
+        "test": {
+          "attr": "VIT",
+          "cd": {
+            "base": 10,
+            "attrs": [
+              "CAR"
+            ],
+            "levelHalf": false,
+            "fromRoll": "",
+            "perDamage": null
+          },
+          "onSuccess": "nada",
+          "onFail": "status",
+          "once": "nenhum",
+          "who": "alvo"
+        },
+        "apply": [
+          {
+            "status": "atordoado",
+            "dice": "",
+            "flat": 0,
+            "amountAttrs": [],
+            "perTurn": false,
+            "duration": {
+              "turns": null,
+              "until": ""
+            },
+            "stacking": "nenhum",
+            "condition": "falha-no-teste",
+            "once": false,
+            "test": null,
+            "recover": ""
+          },
+          {
+            "status": "paralisado",
+            "dice": "",
+            "flat": 0,
+            "amountAttrs": [],
+            "perTurn": false,
+            "duration": {
+              "turns": null,
+              "until": ""
+            },
+            "stacking": "nenhum",
+            "condition": "falha-no-teste",
+            "once": false,
+            "test": null,
+            "recover": ""
+          }
+        ],
         "buff": [],
         "resource": [],
         "limits": {
@@ -119,8 +170,10 @@
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 2 · 10 + CAR · Atordoado por 10 min · Paralisia por número de turnos = Nível de Respiração · 5 PDR"
+          "L176: fora de combate, Atordoado por 10 minutos; em combate, Paralisia por número de turnos igual ao Nível de Respiração (contexto de combate sem campo; as duas condições estão listadas e o contexto decide)."
         ],
+        "maneuver": null,
+        "source": "Respiração do Vagalume.md:L176; Respiração do Vagalume.md:L169; Respiração do Vagalume.md:L171; Respiração do Vagalume.md:L173",
         "note": "Nível 2 · 10 + CAR · Atordoado por 10 min · Paralisia por número de turnos = Nível de Respiração · 5 PDR"
       },
       {
@@ -129,12 +182,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Vagalume.md",
+        "mechanic": "ataque-teste-alvo",
         "cost": {
           "pdr": 6,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -153,8 +206,56 @@
           "conditionalBonus": []
         },
         "damage": [],
-        "test": null,
-        "apply": [],
+        "test": {
+          "attr": "VIT",
+          "cd": {
+            "base": 12,
+            "attrs": [
+              "CAR"
+            ],
+            "levelHalf": false,
+            "fromRoll": "",
+            "perDamage": null
+          },
+          "onSuccess": "nada",
+          "onFail": "status",
+          "once": "nenhum",
+          "who": "alvo"
+        },
+        "apply": [
+          {
+            "status": "atordoado",
+            "dice": "",
+            "flat": 0,
+            "amountAttrs": [],
+            "perTurn": false,
+            "duration": {
+              "turns": null,
+              "until": ""
+            },
+            "stacking": "nenhum",
+            "condition": "falha-no-teste",
+            "once": false,
+            "test": null,
+            "recover": ""
+          },
+          {
+            "status": "paralisado",
+            "dice": "",
+            "flat": 0,
+            "amountAttrs": [],
+            "perTurn": false,
+            "duration": {
+              "turns": null,
+              "until": ""
+            },
+            "stacking": "nenhum",
+            "condition": "falha-no-teste",
+            "once": false,
+            "test": null,
+            "recover": ""
+          }
+        ],
         "buff": [],
         "resource": [],
         "limits": {
@@ -169,8 +270,10 @@
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 3 · 12 + CAR · Atordoado por 10 min · Paralisia por número de turnos = Nível de Respiração · 6 PDR"
+          "L177: fora de combate, Atordoado por 10 minutos; em combate, Paralisia por número de turnos igual ao Nível de Respiração (contexto de combate sem campo; as duas condições estão listadas e o contexto decide)."
         ],
+        "maneuver": null,
+        "source": "Respiração do Vagalume.md:L177; Respiração do Vagalume.md:L169; Respiração do Vagalume.md:L171; Respiração do Vagalume.md:L173",
         "note": "Nível 3 · 12 + CAR · Atordoado por 10 min · Paralisia por número de turnos = Nível de Respiração · 6 PDR"
       },
       {
@@ -179,12 +282,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Vagalume.md",
+        "mechanic": "ataque-teste-alvo",
         "cost": {
           "pdr": 7,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -203,8 +306,56 @@
           "conditionalBonus": []
         },
         "damage": [],
-        "test": null,
-        "apply": [],
+        "test": {
+          "attr": "VIT",
+          "cd": {
+            "base": 14,
+            "attrs": [
+              "CAR"
+            ],
+            "levelHalf": false,
+            "fromRoll": "",
+            "perDamage": null
+          },
+          "onSuccess": "nada",
+          "onFail": "status",
+          "once": "nenhum",
+          "who": "alvo"
+        },
+        "apply": [
+          {
+            "status": "atordoado",
+            "dice": "",
+            "flat": 0,
+            "amountAttrs": [],
+            "perTurn": false,
+            "duration": {
+              "turns": null,
+              "until": ""
+            },
+            "stacking": "nenhum",
+            "condition": "falha-no-teste",
+            "once": false,
+            "test": null,
+            "recover": ""
+          },
+          {
+            "status": "paralisado",
+            "dice": "",
+            "flat": 0,
+            "amountAttrs": [],
+            "perTurn": false,
+            "duration": {
+              "turns": null,
+              "until": ""
+            },
+            "stacking": "nenhum",
+            "condition": "falha-no-teste",
+            "once": false,
+            "test": null,
+            "recover": ""
+          }
+        ],
         "buff": [],
         "resource": [],
         "limits": {
@@ -219,8 +370,11 @@
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 4 · 14 + CAR · Atordoado por 10 min · Paralisia por número de turnos = Nível de Respiração; se o alvo tiver 30+ Acúmulos → desvantagem no teste · 7 PDR"
+          "L178: fora de combate, Atordoado por 10 minutos; em combate, Paralisia por número de turnos igual ao Nível de Respiração (contexto de combate sem campo; as duas condições estão listadas e o contexto decide).",
+          "L178: se o alvo tiver 30 ou mais Acúmulos, o teste sai com Desvantagem (sem campo de desvantagem no teste do alvo)."
         ],
+        "maneuver": null,
+        "source": "Respiração do Vagalume.md:L178; Respiração do Vagalume.md:L169; Respiração do Vagalume.md:L171; Respiração do Vagalume.md:L173",
         "note": "Nível 4 · 14 + CAR · Atordoado por 10 min · Paralisia por número de turnos = Nível de Respiração; se o alvo tiver 30+ Acúmulos → desvantagem no teste · 7 PDR"
       }
     ],
@@ -231,7 +385,7 @@
     "source": "Respiração do Vagalume.md"
   },
   "folder": "bef6726cec78c634",
-  "sort": 50,
+  "sort": 60,
   "flags": {},
   "effects": [],
   "_stats": {}

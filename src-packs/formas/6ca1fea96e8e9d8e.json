@@ -3,7 +3,7 @@
   "_key": "!items!6ca1fea96e8e9d8e",
   "name": "8º Estilo - Palma do Trovão Silencioso",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_tartaruga.webp",
   "system": {
     "breathing": "tartaruga",
     "catalogId": "",
@@ -11,9 +11,9 @@
     "groupKey": "",
     "variantLabel": "",
     "order": 8,
-    "name": "Palma do Trovão Silencioso",
-    "nameJp": "",
-    "sheet": "Respiração da Tartaruga.md:240",
+    "name": "8º Estilo - Palma do Trovão Silencioso",
+    "nameJp": "Hachi no Kata - Shizuka na Kaminari no Te",
+    "sheet": "Respiração da Tartaruga.md:L240-L268",
     "maneuver": {
       "label": "Completa",
       "mode": "one",
@@ -23,7 +23,8 @@
     },
     "requiredBreathingLevel": 2,
     "levelsShared": false,
-    "note": "Hachi no Kata - Shizuka na Kaminari no Te Tipo de Manobra: Completa Requisito: Pelo menos 3 Anéis. O praticante concentra a força dos impactos absorvidos em um golpe de palma, liberando uma descarga de pressão contra o inimigo. O praticante escolhe quantos Anéis consumirá antes do ataque, gastando pelo menos 1. Após um Acerto, o alvo realiza VIT contra CD 10 + FDV do praticante. Falha - Recebe Derrubado. Falha por 5 ou mais - Nos Níveis 3 e 4, também recebe Atordoamento por 1 turno. Os Anéis são consumidos mesmo que o ataque erre. Tipo de Dano: Concussão. Apesar do nome da técnica, não causa Dano Trovejante.",
+    "niveisSaoQuantidade": false,
+    "note": "",
     "levels": [
       {
         "level": 1,
@@ -36,6 +37,7 @@
           "pdr": null,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -70,8 +72,9 @@
         "requires": [],
         "choice": [],
         "unresolved": [],
-        "source": "Respiração da Tartaruga.md",
-        "note": "Nível 1 - Não é possível utilizar."
+        "source": "Respiração da Tartaruga.md:L250",
+        "note": "Nível 1 - Não é possível utilizar.",
+        "maneuver": null
       },
       {
         "level": 2,
@@ -79,32 +82,113 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Tartaruga.md",
+        "mechanic": "ataque",
         "cost": {
           "pdr": 5,
           "pdrVariable": null,
           "pdrCondition": "sempre",
-          "extras": [],
+          "pdrSucesso": null,
+          "extras": [
+            {
+              "kind": "recurso",
+              "amount": 1,
+              "when": "uso",
+              "resource": "Anéis",
+              "all": false,
+              "max": 3
+            }
+          ],
           "upkeep": null,
           "pdv": null
         },
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
+          "roll": "acerto",
           "bonus": 0,
           "advantage": false,
           "count": 1,
           "perAttackRoll": false,
-          "vs": "nenhum",
+          "vs": "defesa",
           "critical": "nenhum",
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
+        "damage": [
+          {
+            "dice": "3d8",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Concussão",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          },
+          {
+            "dice": "1d8",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": {
+              "unit": "anel",
+              "attr": "",
+              "min": 1,
+              "max": 3
+            },
+            "flatPerUnit": 0,
+            "type": "Concussão",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
         "test": null,
-        "apply": [],
+        "apply": [
+          {
+            "status": "derrubado",
+            "dice": "",
+            "flat": 0,
+            "amountAttrs": [],
+            "perTurn": false,
+            "duration": {
+              "turns": null,
+              "until": ""
+            },
+            "stacking": "nenhum",
+            "condition": "falha-no-teste",
+            "once": false,
+            "test": {
+              "attr": "VIT",
+              "cd": {
+                "base": 10,
+                "attrs": [
+                  "FDV"
+                ],
+                "levelHalf": false,
+                "fromRoll": "",
+                "perDamage": null
+              },
+              "onSuccess": "nada",
+              "onFail": "status",
+              "once": "nenhum",
+              "who": "alvo"
+            },
+            "recover": ""
+          }
+        ],
         "buff": [],
         "resource": [],
         "limits": {
@@ -116,11 +200,18 @@
         "area": null,
         "move": null,
         "range": null,
-        "requires": [],
+        "requires": [
+          {
+            "kind": "recurso-minimo",
+            "value": "Anéis:3"
+          }
+        ],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 2 - Causa 3d8 + 1d8 por Anel consumido, até 3 Anéis. Ignora 2 pontos de RD física. 5 PDR."
+          "L252: ignora 2 ponto(s) de RD física (ignorar parte da RD sem campo no dano)."
         ],
+        "maneuver": null,
+        "source": "Respiração da Tartaruga.md:L252; Respiração da Tartaruga.md:L244; Respiração da Tartaruga.md:L246; Respiração da Tartaruga.md:L248; Respiração da Tartaruga.md:L258; Respiração da Tartaruga.md:L260; Respiração da Tartaruga.md:L262; Respiração da Tartaruga.md:L264; Respiração da Tartaruga.md:L266; Respiração da Tartaruga.md:L268",
         "note": "Nível 2 - Causa 3d8 + 1d8 por Anel consumido, até 3 Anéis. Ignora 2 pontos de RD física. 5 PDR."
       },
       {
@@ -129,32 +220,113 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Tartaruga.md",
+        "mechanic": "ataque",
         "cost": {
           "pdr": 7,
           "pdrVariable": null,
           "pdrCondition": "sempre",
-          "extras": [],
+          "pdrSucesso": null,
+          "extras": [
+            {
+              "kind": "recurso",
+              "amount": 1,
+              "when": "uso",
+              "resource": "Anéis",
+              "all": false,
+              "max": 4
+            }
+          ],
           "upkeep": null,
           "pdv": null
         },
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
+          "roll": "acerto",
           "bonus": 0,
           "advantage": false,
           "count": 1,
           "perAttackRoll": false,
-          "vs": "nenhum",
+          "vs": "defesa",
           "critical": "nenhum",
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
+        "damage": [
+          {
+            "dice": "4d8",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Concussão",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          },
+          {
+            "dice": "1d10",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": {
+              "unit": "anel",
+              "attr": "",
+              "min": 1,
+              "max": 4
+            },
+            "flatPerUnit": 0,
+            "type": "Concussão",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
         "test": null,
-        "apply": [],
+        "apply": [
+          {
+            "status": "derrubado",
+            "dice": "",
+            "flat": 0,
+            "amountAttrs": [],
+            "perTurn": false,
+            "duration": {
+              "turns": null,
+              "until": ""
+            },
+            "stacking": "nenhum",
+            "condition": "falha-no-teste",
+            "once": false,
+            "test": {
+              "attr": "VIT",
+              "cd": {
+                "base": 10,
+                "attrs": [
+                  "FDV"
+                ],
+                "levelHalf": false,
+                "fromRoll": "",
+                "perDamage": null
+              },
+              "onSuccess": "nada",
+              "onFail": "status",
+              "once": "nenhum",
+              "who": "alvo"
+            },
+            "recover": ""
+          }
+        ],
         "buff": [],
         "resource": [],
         "limits": {
@@ -166,11 +338,18 @@
         "area": null,
         "move": null,
         "range": null,
-        "requires": [],
+        "requires": [
+          {
+            "kind": "recurso-minimo",
+            "value": "Anéis:3"
+          }
+        ],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 3 - Causa 4d8 + 1d10 por Anel consumido, até 4 Anéis. Ignora 3 pontos de RD física. 7 PDR."
+          "L254: ignora 3 ponto(s) de RD física (ignorar parte da RD sem campo no dano)."
         ],
+        "maneuver": null,
+        "source": "Respiração da Tartaruga.md:L254; Respiração da Tartaruga.md:L244; Respiração da Tartaruga.md:L246; Respiração da Tartaruga.md:L248; Respiração da Tartaruga.md:L258; Respiração da Tartaruga.md:L260; Respiração da Tartaruga.md:L262; Respiração da Tartaruga.md:L264; Respiração da Tartaruga.md:L266; Respiração da Tartaruga.md:L268",
         "note": "Nível 3 - Causa 4d8 + 1d10 por Anel consumido, até 4 Anéis. Ignora 3 pontos de RD física. 7 PDR."
       },
       {
@@ -179,32 +358,113 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Tartaruga.md",
+        "mechanic": "ataque",
         "cost": {
           "pdr": 9,
           "pdrVariable": null,
           "pdrCondition": "sempre",
-          "extras": [],
+          "pdrSucesso": null,
+          "extras": [
+            {
+              "kind": "recurso",
+              "amount": 1,
+              "when": "uso",
+              "resource": "Anéis",
+              "all": false,
+              "max": 5
+            }
+          ],
           "upkeep": null,
           "pdv": null
         },
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
+          "roll": "acerto",
           "bonus": 0,
           "advantage": false,
           "count": 1,
           "perAttackRoll": false,
-          "vs": "nenhum",
+          "vs": "defesa",
           "critical": "nenhum",
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
+        "damage": [
+          {
+            "dice": "5d10",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Concussão",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          },
+          {
+            "dice": "1d10",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": {
+              "unit": "anel",
+              "attr": "",
+              "min": 1,
+              "max": 5
+            },
+            "flatPerUnit": 0,
+            "type": "Concussão",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
         "test": null,
-        "apply": [],
+        "apply": [
+          {
+            "status": "derrubado",
+            "dice": "",
+            "flat": 0,
+            "amountAttrs": [],
+            "perTurn": false,
+            "duration": {
+              "turns": null,
+              "until": ""
+            },
+            "stacking": "nenhum",
+            "condition": "falha-no-teste",
+            "once": false,
+            "test": {
+              "attr": "VIT",
+              "cd": {
+                "base": 10,
+                "attrs": [
+                  "FDV"
+                ],
+                "levelHalf": false,
+                "fromRoll": "",
+                "perDamage": null
+              },
+              "onSuccess": "nada",
+              "onFail": "status",
+              "once": "nenhum",
+              "who": "alvo"
+            },
+            "recover": ""
+          }
+        ],
         "buff": [],
         "resource": [],
         "limits": {
@@ -216,18 +476,29 @@
         "area": null,
         "move": null,
         "range": null,
-        "requires": [],
+        "requires": [
+          {
+            "kind": "recurso-minimo",
+            "value": "Anéis:3"
+          }
+        ],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 4 - Causa 5d10 + 1d10 por Anel consumido, até 5 Anéis. Ignora 4 pontos de RD física. 9 PDR."
+          "L256: ignora 4 ponto(s) de RD física (ignorar parte da RD sem campo no dano)."
         ],
+        "maneuver": null,
+        "source": "Respiração da Tartaruga.md:L256; Respiração da Tartaruga.md:L244; Respiração da Tartaruga.md:L246; Respiração da Tartaruga.md:L248; Respiração da Tartaruga.md:L258; Respiração da Tartaruga.md:L260; Respiração da Tartaruga.md:L262; Respiração da Tartaruga.md:L264; Respiração da Tartaruga.md:L266; Respiração da Tartaruga.md:L268",
         "note": "Nível 4 - Causa 5d10 + 1d10 por Anel consumido, até 5 Anéis. Ignora 4 pontos de RD física. 9 PDR."
       }
     ],
     "variants": [],
     "effects": [],
     "uncertain": [],
-    "unresolved": [],
+    "unresolved": [
+      "L260: após o Acerto, o alvo faz VIT contra CD 10 + FDV do praticante; falha: Derrubado (L262).",
+      "L264: falha por 5 ou mais, nos Níveis 3 e 4, também causa Atordoamento por 1 turno (a falha de 5 ou mais é condição sem campo; aplicada aqui como falha no teste).",
+      "L268: o tipo é Concussão; apesar do nome, não causa Dano Trovejante."
+    ],
     "source": "Respiração da Tartaruga.md"
   },
   "folder": "6accd8354b9d2da1",

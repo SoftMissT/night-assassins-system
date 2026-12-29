@@ -3,7 +3,7 @@
   "_key": "!items!8e9fcb56f2b5045a",
   "name": "9ª Forma - O Canto Final da Raposa",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_raposa.webp",
   "system": {
     "breathing": "raposa",
     "catalogId": "raposa_10",
@@ -11,9 +11,9 @@
     "groupKey": "",
     "variantLabel": "",
     "order": 9,
-    "name": "O Canto Final da Raposa",
-    "nameJp": "",
-    "sheet": "Respiração da Raposa.md:491",
+    "name": "9ª Forma - O Canto Final da Raposa",
+    "nameJp": "Ku no Kata - Kitsune no Saigo no Uta",
+    "sheet": "Respiração da Raposa.md:L491-L537",
     "maneuver": {
       "label": "Completa",
       "mode": "one",
@@ -23,7 +23,8 @@
     },
     "requiredBreathingLevel": 4,
     "levelsShared": false,
-    "note": "Ku no Kata - Kitsune no Saigo no Uta Tipo de Manobra: Completa Requisito: Nível 4 de Respiração. Custo Fixo: 5 PDR. Considerada uma das técnicas mais nobres entre os Caçadores de Demônios, esta Forma foi criada pela primeira praticante da Respiração da Raposa, que sacrificou sua própria vida para devolver a existência a um companheiro morto em batalha. A técnica representa o ápice da natureza protetora da Kitsune.",
+    "niveisSaoQuantidade": false,
+    "note": "",
     "levels": [
       {
         "level": 1,
@@ -36,6 +37,7 @@
           "pdr": null,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -70,8 +72,9 @@
         "requires": [],
         "choice": [],
         "unresolved": [],
-        "source": "Respiração da Raposa.md",
-        "note": "Nível 1 - Não é possível utilizar esta técnica."
+        "source": "Respiração da Raposa.md:L520",
+        "note": "Nível 1 - Não é possível utilizar esta técnica.",
+        "maneuver": null
       },
       {
         "level": 2,
@@ -84,6 +87,7 @@
           "pdr": null,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -118,8 +122,9 @@
         "requires": [],
         "choice": [],
         "unresolved": [],
-        "source": "Respiração da Raposa.md",
-        "note": "Nível 2 - Não é possível utilizar esta técnica."
+        "source": "Respiração da Raposa.md:L521",
+        "note": "Nível 2 - Não é possível utilizar esta técnica.",
+        "maneuver": null
       },
       {
         "level": 3,
@@ -132,6 +137,7 @@
           "pdr": null,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -166,8 +172,9 @@
         "requires": [],
         "choice": [],
         "unresolved": [],
-        "source": "Respiração da Raposa.md",
-        "note": "Nível 3 - Não é possível utilizar esta técnica."
+        "source": "Respiração da Raposa.md:L522",
+        "note": "Nível 3 - Não é possível utilizar esta técnica.",
+        "maneuver": null
       },
       {
         "level": 4,
@@ -176,11 +183,11 @@
         "push": null,
         "gap": "",
         "mechanic": "texto",
-        "source": "Respiração da Raposa.md",
         "cost": {
           "pdr": 5,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -212,35 +219,37 @@
         "area": null,
         "move": null,
         "range": null,
-        "requires": [],
+        "requires": [
+          {
+            "kind": "nivel-respiracao",
+            "value": "Nível 4 de Respiração (L497)"
+          },
+          {
+            "kind": "estado-ativo",
+            "value": "aliado caído com 0 PDV ou morto, que recebeu a 4ª ou 5ª Forma no Nível 4 (L505-L511)"
+          }
+        ],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 4 - O praticante sacrifica a própria vida para ressuscitar o aliado escolhido. 5 PDR."
+          "L523: o praticante sacrifica a própria vida para ressuscitar o aliado escolhido: efeito de morte e ressurreição sem campo."
         ],
+        "maneuver": null,
+        "source": "Respiração da Raposa.md:L523; Respiração da Raposa.md:L497; Respiração da Raposa.md:L499; Respiração da Raposa.md:L535; Respiração da Raposa.md:L537",
         "note": "Nível 4 - O praticante sacrifica a própria vida para ressuscitar o aliado escolhido. 5 PDR."
       }
     ],
     "variants": [],
-    "effects": [
-      {
-        "name": "Condições de Utilização",
-        "note": "A técnica somente poderá ser utilizada caso: O praticante tenha alcançado o Nível 4 de Respiração. O aliado escolhido tenha recebido anteriormente, durante o mesmo combate, a 4ª ou a 5ª Forma em seu Nível 4. O aliado esteja caído com 0 ou menos PDV, ou tenha morrido durante o combate. O praticante esteja ao lado do aliado para executar a técnica."
-      },
-      {
-        "name": "Sacrifício Final",
-        "note": "O praticante ajoelha-se ao lado do companheiro e oferece sua própria alma à Kyuubi, a Raposa Guardiã. Em troca, o aliado retorna à vida, recebendo uma restauração completa de seus recursos de combate."
-      },
-      {
-        "name": "Efeitos da Ressurreição",
-        "note": "O aliado ressuscitado recebe: PDV atual restaurado até seu PDV Máximo. PDR atual restaurado até seu PDR Máximo. +3 em todas as rolagens realizadas até o final do combate. Consequência Irreversível: O praticante morre imediatamente após concluir a técnica. Sua alma é entregue à Kyuubi, sem direito a testes de morte ou efeitos que impeçam o sacrifício. Importante: A 9ª Forma não exige Véus nem a ativação do Estado Supremo Nona Cauda."
-      }
-    ],
+    "effects": [],
     "uncertain": [],
-    "unresolved": [],
+    "unresolved": [
+      "L505: condições de uso: aliado com a 4ª ou 5ª Forma no Nível 4 no mesmo combate, caído com 0 PDV ou morto, e praticante ao lado: condições sem campo de requisito.",
+      "L527: o aliado recebe PDV e PDR até o máximo e +3 em todas as rolagens até o fim do combate: efeito de restauração sem campo.",
+      "L533: consequência irreversível: o praticante morre imediatamente após concluir a técnica; sem testes de morte."
+    ],
     "source": "Respiração da Raposa.md"
   },
   "folder": "7821d3e6a2596827",
-  "sort": 70,
+  "sort": 110,
   "flags": {},
   "effects": [],
   "_stats": {}

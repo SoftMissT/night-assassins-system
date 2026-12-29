@@ -3,7 +3,7 @@
   "_key": "!items!897fb947aacf555e",
   "name": "10º Estilo - Chuva de Néctar Curativo",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_ameixeira.webp",
   "system": {
     "breathing": "ameixeira",
     "catalogId": "",
@@ -11,9 +11,9 @@
     "groupKey": "",
     "variantLabel": "",
     "order": 10,
-    "name": "Chuva de Néctar Curativo",
-    "nameJp": "",
-    "sheet": "Respiração da Ameixeira.md:333",
+    "name": "10º Estilo - Chuva de Néctar Curativo",
+    "nameJp": "Jū no Kata - Kanro no Ame",
+    "sheet": "Respiração da Ameixeira.md:L333-L353",
     "maneuver": {
       "label": "Especial",
       "mode": "one",
@@ -23,7 +23,8 @@
     },
     "requiredBreathingLevel": 1,
     "levelsShared": false,
-    "note": "Jū no Kata - Kanro no Ame Tipo de Manobra: Especial O praticante envolve um aliado adjacente em uma chuva de energia espiritual, restaurando seus ferimentos. Além da recuperação, remove uma condição de Sangramento ou Envenenamento tratável por cura comum. Néctar Fortalecido: Poderá gastar 1 Raiz para acrescentar FDV ao valor total da cura. A técnica não exige rolagem de Acerto.",
+    "niveisSaoQuantidade": false,
+    "note": "",
     "levels": [
       {
         "level": 1,
@@ -31,12 +32,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Ameixeira.md",
+        "mechanic": "recurso",
         "cost": {
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -58,7 +59,26 @@
         "test": null,
         "apply": [],
         "buff": [],
-        "resource": [],
+        "resource": [
+          {
+            "name": "PDV",
+            "target": "aliado",
+            "gain": 0,
+            "spend": 0,
+            "cap": null,
+            "when": "uso",
+            "per": null,
+            "condition": "aliado adjacente (L339)",
+            "mode": "",
+            "dice": "1d6",
+            "attrs": [
+              "SAB"
+            ],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
         "limits": {
           "perTurn": null,
           "perCombat": null,
@@ -69,10 +89,13 @@
         "move": null,
         "range": null,
         "requires": [],
-        "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 1 - Recupera 1d6 + SAB de PDV. 3 PDR."
+        "choice": [
+          "sangramento",
+          "envenenado"
         ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração da Ameixeira.md:L341; Respiração da Ameixeira.md:L335; Respiração da Ameixeira.md:L339; Respiração da Ameixeira.md:L349; Respiração da Ameixeira.md:L351; Respiração da Ameixeira.md:L353",
         "note": "Nível 1 - Recupera 1d6 + SAB de PDV. 3 PDR."
       },
       {
@@ -81,12 +104,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Ameixeira.md",
+        "mechanic": "recurso",
         "cost": {
           "pdr": 4,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -108,7 +131,26 @@
         "test": null,
         "apply": [],
         "buff": [],
-        "resource": [],
+        "resource": [
+          {
+            "name": "PDV",
+            "target": "aliado",
+            "gain": 0,
+            "spend": 0,
+            "cap": null,
+            "when": "uso",
+            "per": null,
+            "condition": "aliado adjacente (L339)",
+            "mode": "",
+            "dice": "2d6",
+            "attrs": [
+              "SAB"
+            ],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
         "limits": {
           "perTurn": null,
           "perCombat": null,
@@ -119,10 +161,13 @@
         "move": null,
         "range": null,
         "requires": [],
-        "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 2 - A cura aumenta para 2d6 + SAB. 4 PDR."
+        "choice": [
+          "sangramento",
+          "envenenado"
         ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração da Ameixeira.md:L343; Respiração da Ameixeira.md:L335; Respiração da Ameixeira.md:L339; Respiração da Ameixeira.md:L349; Respiração da Ameixeira.md:L351; Respiração da Ameixeira.md:L353",
         "note": "Nível 2 - A cura aumenta para 2d6 + SAB. 4 PDR."
       },
       {
@@ -131,12 +176,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Ameixeira.md",
+        "mechanic": "recurso",
         "cost": {
           "pdr": 5,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -158,7 +203,26 @@
         "test": null,
         "apply": [],
         "buff": [],
-        "resource": [],
+        "resource": [
+          {
+            "name": "PDV",
+            "target": "aliado",
+            "gain": 0,
+            "spend": 0,
+            "cap": null,
+            "when": "uso",
+            "per": null,
+            "condition": "aliado adjacente (L339)",
+            "mode": "",
+            "dice": "3d6",
+            "attrs": [
+              "SAB"
+            ],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
         "limits": {
           "perTurn": null,
           "perCombat": null,
@@ -169,10 +233,13 @@
         "move": null,
         "range": null,
         "requires": [],
-        "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 3 - A cura aumenta para 3d6 + SAB. 5 PDR."
+        "choice": [
+          "sangramento",
+          "envenenado"
         ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração da Ameixeira.md:L345; Respiração da Ameixeira.md:L335; Respiração da Ameixeira.md:L339; Respiração da Ameixeira.md:L349; Respiração da Ameixeira.md:L351; Respiração da Ameixeira.md:L353",
         "note": "Nível 3 - A cura aumenta para 3d6 + SAB. 5 PDR."
       },
       {
@@ -181,12 +248,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Ameixeira.md",
+        "mechanic": "recurso",
         "cost": {
           "pdr": 6,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -208,7 +275,26 @@
         "test": null,
         "apply": [],
         "buff": [],
-        "resource": [],
+        "resource": [
+          {
+            "name": "PDV",
+            "target": "aliado",
+            "gain": 0,
+            "spend": 0,
+            "cap": null,
+            "when": "uso",
+            "per": null,
+            "condition": "aliado adjacente (L339)",
+            "mode": "",
+            "dice": "4d6",
+            "attrs": [
+              "SAB"
+            ],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
         "limits": {
           "perTurn": null,
           "perCombat": null,
@@ -219,17 +305,24 @@
         "move": null,
         "range": null,
         "requires": [],
-        "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 4 - A cura aumenta para 4d6 + SAB. 6 PDR."
+        "choice": [
+          "sangramento",
+          "envenenado"
         ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração da Ameixeira.md:L347; Respiração da Ameixeira.md:L335; Respiração da Ameixeira.md:L339; Respiração da Ameixeira.md:L349; Respiração da Ameixeira.md:L351; Respiração da Ameixeira.md:L353",
         "note": "Nível 4 - A cura aumenta para 4d6 + SAB. 6 PDR."
       }
     ],
     "variants": [],
     "effects": [],
     "uncertain": [],
-    "unresolved": [],
+    "unresolved": [
+      "L349: remove uma condição (Sangramento ou Envenenamento tratável), à escolha: a escolha fica em choice, sem remoção dupla.",
+      "L351: Néctar Fortalecido: gastar 1 Raiz para somar FDV ao total da cura: gasto opcional de recurso não tem campo.",
+      "L353: a técnica não exige rolagem de Acerto: negação, sem efeito tipado."
+    ],
     "source": "Respiração da Ameixeira.md"
   },
   "folder": "e514ebf8b3c473b7",

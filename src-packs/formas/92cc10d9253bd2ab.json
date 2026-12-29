@@ -1,9 +1,9 @@
 {
   "_id": "92cc10d9253bd2ab",
   "_key": "!items!92cc10d9253bd2ab",
-  "name": "5ª Forma - Tigre Ardente",
+  "name": "5º Estilo - Tigre Ardente",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_chamas.webp",
   "system": {
     "breathing": "chamas",
     "catalogId": "chamas_05",
@@ -11,7 +11,7 @@
     "groupKey": "",
     "variantLabel": "",
     "order": 5,
-    "name": "5ª Forma - Tigre Ardente",
+    "name": "5º Estilo - Tigre Ardente",
     "nameJp": "Go no Kata - Enko",
     "sheet": "Respiração da Chamas.md:L179-L202",
     "maneuver": {
@@ -23,6 +23,7 @@
     },
     "requiredBreathingLevel": 1,
     "levelsShared": false,
+    "niveisSaoQuantidade": false,
     "note": "",
     "levels": [
       {
@@ -36,6 +37,7 @@
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -141,6 +143,7 @@
         "unresolved": [
           "L185: \"sequência de 3 golpes\" é uma única execução com uma rolagem de Acerto (L187, L200); o número de golpes não entra no plano."
         ],
+        "maneuver": null,
         "source": "Respiração da Chamas.md:L185; Respiração da Chamas.md:L187; Respiração da Chamas.md:L189; Respiração da Chamas.md:L191; Respiração da Chamas.md:L193; Respiração da Chamas.md:L195; Respiração da Chamas.md:L200; Respiração da Chamas.md:L202",
         "note": "O praticante executa uma sequência feroz de cortes, envolvendo sua arma em chamas que assumem a aparência de um gigantesco tigre."
       },
@@ -155,6 +158,7 @@
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -258,6 +262,7 @@
         "requires": [],
         "choice": [],
         "unresolved": [],
+        "maneuver": null,
         "source": "Respiração da Chamas.md:L185; Respiração da Chamas.md:L187; Respiração da Chamas.md:L193; Respiração da Chamas.md:L196; Respiração da Chamas.md:L200; Respiração da Chamas.md:L202",
         "note": "O praticante executa uma sequência feroz de cortes, envolvendo sua arma em chamas que assumem a aparência de um gigantesco tigre."
       },
@@ -272,6 +277,7 @@
           "pdr": 4,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -375,6 +381,7 @@
         "requires": [],
         "choice": [],
         "unresolved": [],
+        "maneuver": null,
         "source": "Respiração da Chamas.md:L185; Respiração da Chamas.md:L187; Respiração da Chamas.md:L193; Respiração da Chamas.md:L197; Respiração da Chamas.md:L200; Respiração da Chamas.md:L202",
         "note": "O praticante executa uma sequência feroz de cortes, envolvendo sua arma em chamas que assumem a aparência de um gigantesco tigre."
       },
@@ -389,6 +396,7 @@
           "pdr": 5,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -509,6 +517,7 @@
         "requires": [],
         "choice": [],
         "unresolved": [],
+        "maneuver": null,
         "source": "Respiração da Chamas.md:L185; Respiração da Chamas.md:L187; Respiração da Chamas.md:L193; Respiração da Chamas.md:L198; Respiração da Chamas.md:L200; Respiração da Chamas.md:L202",
         "note": "O praticante executa uma sequência feroz de cortes, envolvendo sua arma em chamas que assumem a aparência de um gigantesco tigre."
       }

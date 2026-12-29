@@ -3,7 +3,7 @@
   "_key": "!items!82ce7d965d3ab1b3",
   "name": "6ª Forma - Diamante Aquarela",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_cristal.webp",
   "system": {
     "breathing": "cristal",
     "catalogId": "cristal_06",
@@ -11,9 +11,9 @@
     "groupKey": "",
     "variantLabel": "",
     "order": 6,
-    "name": "Diamante Aquarela",
-    "nameJp": "",
-    "sheet": "Respiração do Cristal.md:269",
+    "name": "6ª Forma - Diamante Aquarela",
+    "nameJp": "Roku no Kata - Suisai Daiyamondo",
+    "sheet": "Respiração do Cristal.md:L269-L301",
     "maneuver": {
       "label": "Completa",
       "mode": "one",
@@ -23,7 +23,8 @@
     },
     "requiredBreathingLevel": 1,
     "levelsShared": false,
-    "note": "Roku no Kata - Suisai Daiyamondo Tipo de Manobra: Completa O praticante concentra sua respiração e envolve o próprio corpo em reflexos semelhantes às facetas de um diamante. Os reflexos distorcem sua posição aos olhos dos adversários, enquanto a estrutura cristalina reforça seus movimentos defensivos. Duração: 2 turnos, incluindo o da ativação. A Vantagem e os dados adicionais poderão ser utilizados somente no primeiro ataque do turno seguinte à ativação.",
+    "niveisSaoQuantidade": false,
+    "note": "",
     "levels": [
       {
         "level": 1,
@@ -31,12 +32,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Cristal.md",
+        "mechanic": "utilidade",
         "cost": {
           "pdr": 5,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -57,11 +58,63 @@
         "damage": [],
         "test": null,
         "apply": [],
-        "buff": [],
+        "buff": [
+          {
+            "target": "self",
+            "stat": "esquiva",
+            "value": 1,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": 2,
+            "turnsAttr": "",
+            "stacking": "substitui",
+            "condition": "enquanto a Forma estiver ativa",
+            "minBreathingLevel": null,
+            "when": ""
+          },
+          {
+            "target": "self",
+            "stat": "bloqueio",
+            "value": 1,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": 2,
+            "turnsAttr": "",
+            "stacking": "substitui",
+            "condition": "enquanto a Forma estiver ativa",
+            "minBreathingLevel": null,
+            "when": ""
+          },
+          {
+            "target": "self",
+            "stat": "vantagem-acerto",
+            "value": 1,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "proximo-ataque",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "primeiro ataque do próximo turno (L289)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
         "resource": [],
         "limits": {
           "perTurn": null,
-          "perCombat": null,
+          "perCombat": 1,
           "perRound": null,
           "cooldown": null
         },
@@ -70,9 +123,9 @@
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 1 - Recebe +1 em Esquiva e Bloqueio. O primeiro ataque realizado em seu próximo turno terá Vantagem. 5 PDR."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração do Cristal.md:L279; Respiração do Cristal.md:L289; Respiração do Cristal.md:L293; Respiração do Cristal.md:L299; Respiração do Cristal.md:L301",
         "note": "Nível 1 - Recebe +1 em Esquiva e Bloqueio. O primeiro ataque realizado em seu próximo turno terá Vantagem. 5 PDR."
       },
       {
@@ -81,12 +134,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Cristal.md",
+        "mechanic": "utilidade",
         "cost": {
           "pdr": 6,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -107,11 +160,63 @@
         "damage": [],
         "test": null,
         "apply": [],
-        "buff": [],
+        "buff": [
+          {
+            "target": "self",
+            "stat": "esquiva",
+            "value": 2,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": 2,
+            "turnsAttr": "",
+            "stacking": "substitui",
+            "condition": "enquanto a Forma estiver ativa",
+            "minBreathingLevel": null,
+            "when": ""
+          },
+          {
+            "target": "self",
+            "stat": "bloqueio",
+            "value": 2,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": 2,
+            "turnsAttr": "",
+            "stacking": "substitui",
+            "condition": "enquanto a Forma estiver ativa",
+            "minBreathingLevel": null,
+            "when": ""
+          },
+          {
+            "target": "self",
+            "stat": "vantagem-acerto",
+            "value": 1,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "proximo-ataque",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "primeiro ataque do próximo turno (L289)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
         "resource": [],
         "limits": {
           "perTurn": null,
-          "perCombat": null,
+          "perCombat": 1,
           "perRound": null,
           "cooldown": null
         },
@@ -120,9 +225,9 @@
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 2 - O bônus defensivo aumenta para +2, mantendo a Vantagem no próximo ataque. 6 PDR."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração do Cristal.md:L281; Respiração do Cristal.md:L289; Respiração do Cristal.md:L293; Respiração do Cristal.md:L299; Respiração do Cristal.md:L301",
         "note": "Nível 2 - O bônus defensivo aumenta para +2, mantendo a Vantagem no próximo ataque. 6 PDR."
       },
       {
@@ -131,12 +236,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Cristal.md",
+        "mechanic": "dano-proximo-ataque",
         "cost": {
           "pdr": 7,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -154,14 +259,84 @@
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
+        "damage": [
+          {
+            "dice": "1d6",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Perfurante",
+            "scope": "proximo-ataque",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
         "test": null,
         "apply": [],
-        "buff": [],
+        "buff": [
+          {
+            "target": "self",
+            "stat": "esquiva",
+            "value": 2,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": 2,
+            "turnsAttr": "",
+            "stacking": "substitui",
+            "condition": "enquanto a Forma estiver ativa",
+            "minBreathingLevel": null,
+            "when": ""
+          },
+          {
+            "target": "self",
+            "stat": "bloqueio",
+            "value": 2,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": 2,
+            "turnsAttr": "",
+            "stacking": "substitui",
+            "condition": "enquanto a Forma estiver ativa",
+            "minBreathingLevel": null,
+            "when": ""
+          },
+          {
+            "target": "self",
+            "stat": "vantagem-acerto",
+            "value": 1,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "proximo-ataque",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "primeiro ataque do próximo turno (L289)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
         "resource": [],
         "limits": {
           "perTurn": null,
-          "perCombat": null,
+          "perCombat": 1,
           "perRound": null,
           "cooldown": null
         },
@@ -170,9 +345,9 @@
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 3 - Mantém os benefícios anteriores e acrescenta 1d6 de Dano Perfurante ao primeiro ataque bem-sucedido de seu próximo turno. 7 PDR."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração do Cristal.md:L283; Respiração do Cristal.md:L289; Respiração do Cristal.md:L293; Respiração do Cristal.md:L299; Respiração do Cristal.md:L301",
         "note": "Nível 3 - Mantém os benefícios anteriores e acrescenta 1d6 de Dano Perfurante ao primeiro ataque bem-sucedido de seu próximo turno. 7 PDR."
       },
       {
@@ -181,12 +356,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Cristal.md",
+        "mechanic": "dano-proximo-ataque",
         "cost": {
           "pdr": 8,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -204,14 +379,84 @@
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
+        "damage": [
+          {
+            "dice": "2d6",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Perfurante",
+            "scope": "proximo-ataque",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
         "test": null,
         "apply": [],
-        "buff": [],
+        "buff": [
+          {
+            "target": "self",
+            "stat": "esquiva",
+            "value": 2,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": 2,
+            "turnsAttr": "",
+            "stacking": "substitui",
+            "condition": "enquanto a Forma estiver ativa",
+            "minBreathingLevel": null,
+            "when": ""
+          },
+          {
+            "target": "self",
+            "stat": "bloqueio",
+            "value": 2,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": 2,
+            "turnsAttr": "",
+            "stacking": "substitui",
+            "condition": "enquanto a Forma estiver ativa",
+            "minBreathingLevel": null,
+            "when": ""
+          },
+          {
+            "target": "self",
+            "stat": "vantagem-acerto",
+            "value": 1,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "proximo-ataque",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "primeiro ataque do próximo turno (L289)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
         "resource": [],
         "limits": {
           "perTurn": null,
-          "perCombat": null,
+          "perCombat": 1,
           "perRound": null,
           "cooldown": null
         },
@@ -220,21 +465,21 @@
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 4 - O dano adicional aumenta para 2d6. Mantém os demais benefícios. 8 PDR."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração do Cristal.md:L285; Respiração do Cristal.md:L289; Respiração do Cristal.md:L293; Respiração do Cristal.md:L299; Respiração do Cristal.md:L301",
         "note": "Nível 4 - O dano adicional aumenta para 2d6. Mantém os demais benefícios. 8 PDR."
       }
     ],
     "variants": [],
-    "effects": [
-      {
-        "name": "Restrições",
-        "note": "O praticante permanece visível e pode ser normalmente escolhido como alvo. A Forma não concede Invisibilidade nem imunidade a ataques. Os bônus defensivos não se acumulam com outras gemas. Os dados adicionais são aplicados somente uma vez. Somente uma utilização desta Forma poderá ocorrer por combate."
-      }
-    ],
+    "effects": [],
     "uncertain": [],
-    "unresolved": [],
+    "unresolved": [
+      "L287: duração de 2 turnos incluindo o da ativação: sem campo.",
+      "L293: o praticante permanece visível e pode ser escolhido como alvo: sem Invisibilidade nem imunidade (regra sem campo).",
+      "L297: bônus defensivos não se acumulam com outras gemas: regra de exclusão sem campo.",
+      "L299: os dados adicionais valem uma só vez: limite sem campo."
+    ],
     "source": "Respiração do Cristal.md"
   },
   "folder": "1a24346554931729",

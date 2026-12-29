@@ -3,7 +3,7 @@
   "_key": "!items!94b584530e4f6bed",
   "name": "2ª Forma - Cedro da Alvorada",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_madeira.webp",
   "system": {
     "breathing": "madeira",
     "catalogId": "madeira_02",
@@ -11,9 +11,9 @@
     "groupKey": "",
     "variantLabel": "",
     "order": 2,
-    "name": "Cedro da Alvorada",
-    "nameJp": "",
-    "sheet": "Respiração da Madeira.md:44",
+    "name": "2ª Forma - Cedro da Alvorada",
+    "nameJp": "Ni no Kata - Donshida",
+    "sheet": "Respiração da Madeira.md:L44-L64",
     "maneuver": {
       "label": "Ataque",
       "mode": "one",
@@ -22,8 +22,9 @@
       ]
     },
     "requiredBreathingLevel": 1,
-    "levelsShared": false,
-    "note": "Ni no Kata - Donshida Tipo de Manobra: Ataque Custo Fixo: 3 PDR. O praticante prepara uma defesa espiritual de madeira. Quando receber o próximo ataque bem-sucedido de um inimigo, raízes surgirão ao redor do agressor, tentando aprisioná-lo. O inimigo que acertou o praticante deverá realizar um teste de DEX contra a seguinte dificuldade: CD = 8 + SAB + FOR do praticante. Enraizamento Especial: O inimigo fica incapaz de se deslocar e não poderá utilizar Esquiva ou Bloqueio enquanto estiver preso. A restrição termina imediatamente quando o inimigo recebe um ataque ou quando seu próximo turno começa, o que ocorrer primeiro. A técnica não impede o dano do golpe que provocou sua ativação.",
+    "levelsShared": true,
+    "niveisSaoQuantidade": false,
+    "note": "",
     "levels": [
       {
         "level": 1,
@@ -31,12 +32,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Madeira.md",
+        "mechanic": "status-no-alvo",
         "cost": {
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -56,7 +57,40 @@
         },
         "damage": [],
         "test": null,
-        "apply": [],
+        "apply": [
+          {
+            "status": "restricao",
+            "dice": "",
+            "flat": 0,
+            "amountAttrs": [],
+            "perTurn": false,
+            "duration": {
+              "turns": null,
+              "until": "proximo-turno"
+            },
+            "stacking": "nenhum",
+            "condition": "falha-no-teste",
+            "once": false,
+            "test": {
+              "attr": "DEX",
+              "cd": {
+                "base": 8,
+                "attrs": [
+                  "SAB",
+                  "FOR"
+                ],
+                "levelHalf": false,
+                "fromRoll": "",
+                "perDamage": null
+              },
+              "onSuccess": "nada",
+              "onFail": "status",
+              "once": "nenhum",
+              "who": "alvo"
+            },
+            "recover": ""
+          }
+        ],
         "buff": [],
         "resource": [],
         "limits": {
@@ -71,8 +105,11 @@
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 1 a 4 - Caso o inimigo falhe no teste, receberá o Enraizamento Especial da Madeira. 3 PDR."
+          "L60: Enraizamento Especial não é um status do contrato: mapeado como Restrição de Movimentos (incapaz de se deslocar); a proibição de Esquiva e Bloqueio enquanto preso não tem campo.",
+          "L62: a restrição termina ao receber um ataque ou no próximo turno do inimigo, o que ocorrer primeiro: término por evento não tipado."
         ],
+        "maneuver": null,
+        "source": "Respiração da Madeira.md:L58; Respiração da Madeira.md:L50; Respiração da Madeira.md:L52; Respiração da Madeira.md:L54; Respiração da Madeira.md:L56; Respiração da Madeira.md:L60; Respiração da Madeira.md:L62; Respiração da Madeira.md:L64",
         "note": "Nível 1 a 4 - Caso o inimigo falhe no teste, receberá o Enraizamento Especial da Madeira. 3 PDR."
       },
       {
@@ -81,12 +118,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Madeira.md",
+        "mechanic": "status-no-alvo",
         "cost": {
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -106,7 +143,40 @@
         },
         "damage": [],
         "test": null,
-        "apply": [],
+        "apply": [
+          {
+            "status": "restricao",
+            "dice": "",
+            "flat": 0,
+            "amountAttrs": [],
+            "perTurn": false,
+            "duration": {
+              "turns": null,
+              "until": "proximo-turno"
+            },
+            "stacking": "nenhum",
+            "condition": "falha-no-teste",
+            "once": false,
+            "test": {
+              "attr": "DEX",
+              "cd": {
+                "base": 8,
+                "attrs": [
+                  "SAB",
+                  "FOR"
+                ],
+                "levelHalf": false,
+                "fromRoll": "",
+                "perDamage": null
+              },
+              "onSuccess": "nada",
+              "onFail": "status",
+              "once": "nenhum",
+              "who": "alvo"
+            },
+            "recover": ""
+          }
+        ],
         "buff": [],
         "resource": [],
         "limits": {
@@ -121,8 +191,11 @@
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 1 a 4 - Caso o inimigo falhe no teste, receberá o Enraizamento Especial da Madeira. 3 PDR."
+          "L60: Enraizamento Especial não é um status do contrato: mapeado como Restrição de Movimentos (incapaz de se deslocar); a proibição de Esquiva e Bloqueio enquanto preso não tem campo.",
+          "L62: a restrição termina ao receber um ataque ou no próximo turno do inimigo, o que ocorrer primeiro: término por evento não tipado."
         ],
+        "maneuver": null,
+        "source": "Respiração da Madeira.md:L58; Respiração da Madeira.md:L50; Respiração da Madeira.md:L52; Respiração da Madeira.md:L54; Respiração da Madeira.md:L56; Respiração da Madeira.md:L60; Respiração da Madeira.md:L62; Respiração da Madeira.md:L64",
         "note": "Nível 1 a 4 - Caso o inimigo falhe no teste, receberá o Enraizamento Especial da Madeira. 3 PDR."
       },
       {
@@ -131,12 +204,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Madeira.md",
+        "mechanic": "status-no-alvo",
         "cost": {
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -156,7 +229,40 @@
         },
         "damage": [],
         "test": null,
-        "apply": [],
+        "apply": [
+          {
+            "status": "restricao",
+            "dice": "",
+            "flat": 0,
+            "amountAttrs": [],
+            "perTurn": false,
+            "duration": {
+              "turns": null,
+              "until": "proximo-turno"
+            },
+            "stacking": "nenhum",
+            "condition": "falha-no-teste",
+            "once": false,
+            "test": {
+              "attr": "DEX",
+              "cd": {
+                "base": 8,
+                "attrs": [
+                  "SAB",
+                  "FOR"
+                ],
+                "levelHalf": false,
+                "fromRoll": "",
+                "perDamage": null
+              },
+              "onSuccess": "nada",
+              "onFail": "status",
+              "once": "nenhum",
+              "who": "alvo"
+            },
+            "recover": ""
+          }
+        ],
         "buff": [],
         "resource": [],
         "limits": {
@@ -171,8 +277,11 @@
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 1 a 4 - Caso o inimigo falhe no teste, receberá o Enraizamento Especial da Madeira. 3 PDR."
+          "L60: Enraizamento Especial não é um status do contrato: mapeado como Restrição de Movimentos (incapaz de se deslocar); a proibição de Esquiva e Bloqueio enquanto preso não tem campo.",
+          "L62: a restrição termina ao receber um ataque ou no próximo turno do inimigo, o que ocorrer primeiro: término por evento não tipado."
         ],
+        "maneuver": null,
+        "source": "Respiração da Madeira.md:L58; Respiração da Madeira.md:L50; Respiração da Madeira.md:L52; Respiração da Madeira.md:L54; Respiração da Madeira.md:L56; Respiração da Madeira.md:L60; Respiração da Madeira.md:L62; Respiração da Madeira.md:L64",
         "note": "Nível 1 a 4 - Caso o inimigo falhe no teste, receberá o Enraizamento Especial da Madeira. 3 PDR."
       },
       {
@@ -181,12 +290,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Madeira.md",
+        "mechanic": "status-no-alvo",
         "cost": {
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -206,7 +315,40 @@
         },
         "damage": [],
         "test": null,
-        "apply": [],
+        "apply": [
+          {
+            "status": "restricao",
+            "dice": "",
+            "flat": 0,
+            "amountAttrs": [],
+            "perTurn": false,
+            "duration": {
+              "turns": null,
+              "until": "proximo-turno"
+            },
+            "stacking": "nenhum",
+            "condition": "falha-no-teste",
+            "once": false,
+            "test": {
+              "attr": "DEX",
+              "cd": {
+                "base": 8,
+                "attrs": [
+                  "SAB",
+                  "FOR"
+                ],
+                "levelHalf": false,
+                "fromRoll": "",
+                "perDamage": null
+              },
+              "onSuccess": "nada",
+              "onFail": "status",
+              "once": "nenhum",
+              "who": "alvo"
+            },
+            "recover": ""
+          }
+        ],
         "buff": [],
         "resource": [],
         "limits": {
@@ -221,15 +363,20 @@
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 1 a 4 - Caso o inimigo falhe no teste, receberá o Enraizamento Especial da Madeira. 3 PDR."
+          "L60: Enraizamento Especial não é um status do contrato: mapeado como Restrição de Movimentos (incapaz de se deslocar); a proibição de Esquiva e Bloqueio enquanto preso não tem campo.",
+          "L62: a restrição termina ao receber um ataque ou no próximo turno do inimigo, o que ocorrer primeiro: término por evento não tipado."
         ],
+        "maneuver": null,
+        "source": "Respiração da Madeira.md:L58; Respiração da Madeira.md:L50; Respiração da Madeira.md:L52; Respiração da Madeira.md:L54; Respiração da Madeira.md:L56; Respiração da Madeira.md:L60; Respiração da Madeira.md:L62; Respiração da Madeira.md:L64",
         "note": "Nível 1 a 4 - Caso o inimigo falhe no teste, receberá o Enraizamento Especial da Madeira. 3 PDR."
       }
     ],
     "variants": [],
     "effects": [],
     "uncertain": [],
-    "unresolved": [],
+    "unresolved": [
+      "L64: a técnica não impede o dano do golpe que provocou sua ativação (regra de ordem, sem campo)."
+    ],
     "source": "Respiração da Madeira.md"
   },
   "folder": "64d756ef3528f773",

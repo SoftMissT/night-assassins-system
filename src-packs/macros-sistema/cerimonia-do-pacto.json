@@ -1,0 +1,15 @@
+{
+  "_id": "77f63b482ed3c450",
+  "_key": "!macros!77f63b482ed3c450",
+  "name": "Cerimônia do Pacto (Mestre)",
+  "type": "script",
+  "scope": "global",
+  "img": "icons/svg/aura.svg",
+  "command": "if (!game.user.isGM) return ui.notifications.warn('Somente o Mestre.');\nconst { pickActor } = await import('/systems/night-assassins/module/apps/gm-macros.mjs');\nconst { PactoCeremonyApp } = await import('/systems/night-assassins/module/apps/pacto-ceremony.mjs');\nconst actor = await pickActor({ types: ['slayer'], title: 'Cerimônia do Pacto' });\nif (!actor) return;\nconst app = foundry.applications.instances.get('nas-pacto-ceremony-' + actor.id) ?? new PactoCeremonyApp(actor);\nawait app.render({ force: true });\n",
+  "folder": null,
+  "sort": 200,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

@@ -1,17 +1,17 @@
 {
   "_id": "730f9f2618c6b574",
   "_key": "!items!730f9f2618c6b574",
-  "name": "8ª Forma - O Último Sacrifício - Modo I Última Transfusão",
+  "name": "8º Pacto - O Último Sacrifício - Modo I Última Transfusão",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_sangue.webp",
   "system": {
     "breathing": "sangue",
-    "catalogId": "sangue_09",
+    "catalogId": "sangue_10",
     "itemKey": "sangue.8.1",
     "groupKey": "sangue.8",
     "variantLabel": "Modo I Última Transfusão",
     "order": 8,
-    "name": "8ª Forma - O Último Sacrifício - Modo I Última Transfusão",
+    "name": "8º Pacto - O Último Sacrifício - Modo I Última Transfusão",
     "nameJp": "Dai Hachi Kyotei Saigo no Gisei",
     "sheet": "Respiração do Sangue.md:L348-L376",
     "maneuver": {
@@ -23,6 +23,7 @@
     },
     "requiredBreathingLevel": 2,
     "levelsShared": false,
+    "niveisSaoQuantidade": false,
     "note": "",
     "levels": [
       {
@@ -36,6 +37,7 @@
           "pdr": null,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -71,7 +73,8 @@
         "choice": [],
         "unresolved": [],
         "source": "Respiração do Sangue.md:L364",
-        "note": "Nível 1 - Não é possível utilizar esta técnica neste nível."
+        "note": "Nível 1 - Não é possível utilizar esta técnica neste nível.",
+        "maneuver": null
       },
       {
         "level": 2,
@@ -84,6 +87,7 @@
           "pdr": 6,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -144,6 +148,7 @@
         "requires": [],
         "choice": [],
         "unresolved": [],
+        "maneuver": null,
         "source": "Respiração do Sangue.md:L366; Respiração do Sangue.md:L353; Respiração do Sangue.md:L362; Respiração do Sangue.md:L372; Respiração do Sangue.md:L376",
         "note": "Nível 2 - Cada alvo recupera 3d8 + VIT de PDV. Custo: 6 PDR."
       },
@@ -158,6 +163,7 @@
           "pdr": 6,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -218,6 +224,7 @@
         "requires": [],
         "choice": [],
         "unresolved": [],
+        "maneuver": null,
         "source": "Respiração do Sangue.md:L368; Respiração do Sangue.md:L353; Respiração do Sangue.md:L362; Respiração do Sangue.md:L372; Respiração do Sangue.md:L376",
         "note": "Nível 3 - Cada alvo recupera 4d8 + VIT de PDV. Custo: 6 PDR."
       },
@@ -232,6 +239,7 @@
           "pdr": 6,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -292,6 +300,7 @@
         "requires": [],
         "choice": [],
         "unresolved": [],
+        "maneuver": null,
         "source": "Respiração do Sangue.md:L370; Respiração do Sangue.md:L353; Respiração do Sangue.md:L362; Respiração do Sangue.md:L372; Respiração do Sangue.md:L376",
         "note": "Nível 4 - Cada alvo recupera 5d8 + VIT de PDV. Custo: 6 PDR."
       }

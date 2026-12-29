@@ -3,7 +3,7 @@
   "_key": "!items!e03f410e7b64bf5e",
   "name": "7ª Forma - A Canção de um Dia Frio",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_neve.webp",
   "system": {
     "breathing": "neve",
     "catalogId": "neve_07",
@@ -23,6 +23,7 @@
     },
     "requiredBreathingLevel": 1,
     "levelsShared": false,
+    "niveisSaoQuantidade": false,
     "note": "",
     "levels": [
       {
@@ -36,6 +37,7 @@
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -93,6 +95,7 @@
         ],
         "choice": [],
         "unresolved": [],
+        "maneuver": null,
         "source": "Respiração da Neve.md:L246; Respiração da Neve.md:L242; Respiração da Neve.md:L244",
         "note": "Nível 1 - Anula os efeitos negativos do Kekkijutsu contra o usuário, exceto os efeitos de dano. 3 PDR."
       },
@@ -107,6 +110,7 @@
           "pdr": 5,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -181,6 +185,7 @@
         ],
         "choice": [],
         "unresolved": [],
+        "maneuver": null,
         "source": "Respiração da Neve.md:L248; Respiração da Neve.md:L242; Respiração da Neve.md:L244",
         "note": "Nível 2 - Efeitos anteriores + Reduz em 50% o dano que o Kekkijutsu causaria ao usuário. 5 PDR."
       },
@@ -195,6 +200,7 @@
           "pdr": 5,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -277,6 +283,7 @@
         "unresolved": [
           "L254: Sinergia com Água, Vento ou Cristal: Ataque Padrão de oportunidade no responsável pelo Kekkijutsu; não tipada."
         ],
+        "maneuver": null,
         "source": "Respiração da Neve.md:L250; Respiração da Neve.md:L242; Respiração da Neve.md:L244",
         "note": "Nível 3 - Efeitos anteriores + Pode escolher proteger um aliado a até 5 metros em vez de proteger a si mesmo, inclusive contra um Kekkijutsu em área. 5 PDR."
       },
@@ -291,6 +298,7 @@
           "pdr": 6,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -390,6 +398,7 @@
         "unresolved": [
           "L254: Sinergia com Água, Vento ou Cristal: Ataque Padrão de oportunidade no responsável pelo Kekkijutsu; não tipada."
         ],
+        "maneuver": null,
         "source": "Respiração da Neve.md:L252; Respiração da Neve.md:L242; Respiração da Neve.md:L244",
         "note": "Nível 4 - Efeitos anteriores + Após resolver a proteção, aplica 1 Congelar ao inimigo que utilizou o Kekkijutsu, desde que esteja a até 5 metros do usuário. 6 PDR."
       }

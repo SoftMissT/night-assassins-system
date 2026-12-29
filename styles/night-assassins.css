@@ -1,6 +1,5 @@
 /* Night Assassins — ficha Slayer. Escopo estrito em .nas-sheet.
    Tokens amostrados dos mockups aprovados em assets/references/ (03 e 07). */
-
 /* Cinzel (SIL OFL 1.1, assets/fonts/Cinzel-OFL.txt); subset latin cobre o português. */
 @font-face {
     font-family: 'Cinzel';
@@ -9,8 +8,8 @@
     font-display: swap;
     src: url('../assets/fonts/cinzel-latin.woff2') format('woff2');
 }
-
-.nas-sheet {
+.nas-sheet,
+.oni-sheet {
     --na-bg: #0b0708;
     --na-bg-glow: rgba(199, 15, 26, 0.16);
     --na-panel: #120c0d;
@@ -29,12 +28,14 @@
     --na-radius: 6px;
     --na-display: 'Cinzel', Georgia, 'Times New Roman', serif;
     --na-body: 'Signika', 'Trebuchet MS', system-ui, sans-serif;
+}
+/* Tamanho mínimo e tipografia da ficha Slayer: o Oni não herda (a janela do Oni encolhe até 798px). */
+.nas-sheet {
     color: var(--na-text);
     font-family: var(--na-body);
     min-width: 960px;
     min-height: 640px;
 }
-
 .nas-sheet .window-content {
     padding: 0;
     overflow: hidden;
@@ -44,7 +45,6 @@
         radial-gradient(60% 50% at 100% 100%, rgba(215, 149, 75, 0.06), transparent 70%),
         var(--na-bg);
 }
-
 /* ---------- reset local de controles ----------
    Só dentro do conteúdo: os botões do cabeçalho da janela desenham o ícone pela fonte Font Awesome
    na própria classe, e `font: inherit` os transformava em quadrados. :where() mantém a especificidade. */
@@ -83,107 +83,7 @@
 .nas-sheet .nas-muted {
     color: var(--na-muted);
 }
-
 /* identidade */
-.nas-sheet .nas-identity {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    min-height: 0;
-}
-.nas-sheet .nas-identity-head {
-    display: flex;
-    gap: 12px;
-    align-items: stretch;
-}
-.nas-sheet .nas-level {
-    display: grid;
-    place-items: center;
-    width: 64px;
-    flex: none;
-    padding: 6px 4px;
-    border: 1px solid var(--na-line-strong);
-    border-radius: var(--na-radius);
-    background: linear-gradient(180deg, #1c1213, #0e0909);
-    font-family: var(--na-display);
-    font-size: 11px;
-    letter-spacing: 0.08em;
-    color: var(--na-muted);
-}
-.nas-sheet .nas-level input {
-    width: 100%;
-    height: auto;
-    border: 0;
-    background: transparent;
-    text-align: center;
-    font-family: var(--na-display);
-    font-size: 28px;
-    color: var(--na-text);
-}
-.nas-sheet .nas-name {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    min-width: 0;
-}
-.nas-sheet .nas-name-input {
-    height: auto;
-    padding: 2px 4px;
-    border-color: transparent;
-    background: transparent;
-    font-family: var(--na-display);
-    font-size: 24px;
-    letter-spacing: 0.03em;
-}
-.nas-sheet .nas-name-input:hover:not(:disabled) {
-    border-color: var(--na-line);
-}
-.nas-sheet .nas-name-sub {
-    padding: 0 4px;
-    font-size: 13px;
-    color: var(--na-gold-soft);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-}
-.nas-sheet .nas-portrait {
-    position: relative;
-    flex: 1;
-    min-height: 0;
-    margin: 0;
-    border: 1px solid var(--na-line-strong);
-    border-radius: var(--na-radius);
-    overflow: hidden;
-    background: #060404;
-    box-shadow:
-        inset 0 0 40px rgba(0, 0, 0, 0.8),
-        0 0 18px rgba(199, 15, 26, 0.12);
-}
-.nas-sheet .nas-portrait img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    border: 0;
-    display: block;
-}
-.nas-sheet .nas-portrait img[data-edit] {
-    cursor: pointer;
-}
-.nas-sheet .nas-portrait-label {
-    position: absolute;
-    left: 10px;
-    bottom: 10px;
-    padding: 6px 10px;
-    border: 1px solid var(--na-line);
-    border-radius: 4px;
-    background: rgba(8, 5, 5, 0.78);
-    font-size: 11px;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--na-muted);
-    pointer-events: none;
-}
-
 /* ---------- grades ---------- */
 .nas-sheet .nas-grid {
     display: grid;
@@ -199,7 +99,6 @@
     margin: 10px 0 0;
     font-size: 12px;
 }
-
 /* estado vazio */
 .nas-sheet .nas-empty {
     display: grid;
@@ -235,7 +134,6 @@
 .nas-sheet .nas-empty-large > i {
     font-size: 40px;
 }
-
 /* ---------- persona / respiração ---------- */
 .nas-sheet .nas-fields {
     display: grid;
@@ -245,7 +143,7 @@
 .nas-sheet .nas-fields label {
     display: grid;
     gap: 4px;
-    font-size: 11px;
+    font-size: 12px;
     letter-spacing: 0.12em;
     text-transform: uppercase;
     color: var(--na-muted);
@@ -278,17 +176,16 @@
 .nas-sheet .nas-breath span {
     font-size: 13px;
 }
-
 /* ---------- combate / estados ---------- */
-.nas-sheet .nas-stat-row {
+:is(.nas-sheet, .oni-sheet) .nas-stat-row {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
     gap: 10px;
 }
-.nas-sheet .nas-stat-row-2 {
+:is(.nas-sheet, .oni-sheet) .nas-stat-row-2 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
 }
-.nas-sheet .nas-stat {
+:is(.nas-sheet, .oni-sheet) .nas-stat {
     display: grid;
     grid-template-columns: auto 1fr;
     grid-template-rows: auto auto;
@@ -299,18 +196,18 @@
     border-radius: var(--na-radius);
     background: var(--na-panel);
 }
-.nas-sheet .nas-stat > i {
+:is(.nas-sheet, .oni-sheet) .nas-stat > i {
     grid-row: 1 / -1;
     font-size: 24px;
     color: var(--na-gold);
 }
-.nas-sheet .nas-stat span {
-    font-size: 11px;
+:is(.nas-sheet, .oni-sheet) .nas-stat span {
+    font-size: 12px;
     letter-spacing: 0.12em;
     text-transform: uppercase;
     color: var(--na-muted);
 }
-.nas-sheet .nas-stat strong {
+:is(.nas-sheet, .oni-sheet) .nas-stat strong {
     font-family: var(--na-display);
     font-size: 24px;
     line-height: 1.1;
@@ -351,14 +248,13 @@
 .nas-sheet .nas-readouts dd {
     margin: 0;
 }
-
 /* ---------- perícias ---------- */
-.nas-sheet .nas-skill-grid {
+:is(.nas-sheet, .oni-sheet) .nas-skill-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 8px;
 }
-.nas-sheet .nas-skill {
+:is(.nas-sheet, .oni-sheet) .nas-skill {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -366,16 +262,15 @@
     padding: 7px 10px;
     text-align: left;
 }
-.nas-sheet .nas-skill em {
+:is(.nas-sheet, .oni-sheet) .nas-skill em {
     padding: 1px 6px;
     border: 1px solid color-mix(in srgb, var(--nas-accent) 55%, transparent);
     border-radius: 3px;
-    font-size: 11px;
+    font-size: 12px;
     font-style: normal;
     letter-spacing: 0.06em;
     color: var(--nas-accent);
 }
-
 /* ---------- diário ---------- */
 .nas-sheet .nas-journal {
     flex: 1;
@@ -384,10 +279,9 @@
     border-color: rgba(233, 192, 138, 0.35);
     background: linear-gradient(180deg, rgba(233, 192, 138, 0.07), transparent 40%), #15100d;
 }
-
 /* ---------- janelas estreitas ---------- */
 @container (max-width: 1240px) {
-    .nas-sheet .nas-skill-grid {
+    :is(.nas-sheet, .oni-sheet) .nas-skill-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
@@ -397,7 +291,6 @@
         grid-template-columns: minmax(0, 1fr);
     }
 }
-
 /* ---------- mecânica (fatia 1 + rolagens) ---------- */
 .nas-sheet .nas-field-wide {
     grid-column: 1 / -1;
@@ -410,12 +303,12 @@
     padding: 5px 2px;
     font-size: 13px;
 }
-.nas-sheet button.nas-stat {
+:is(.nas-sheet, .oni-sheet) button.nas-stat {
     height: auto;
     text-align: left;
     font: inherit;
 }
-.nas-sheet .nas-stat-roll:hover > i {
+:is(.nas-sheet, .oni-sheet) .nas-stat-roll:hover > i {
     color: var(--na-gold-soft);
 }
 .nas-sheet .nas-slot.is-used {
@@ -440,6 +333,13 @@
 .nas-sheet .nas-inline-btn.is-used {
     border-color: var(--na-red-hot);
     color: var(--na-red-hot);
+}
+.nas-sheet .nas-inline-btn.is-spent:disabled {
+    border-color: var(--na-line);
+    background: none;
+    color: var(--na-muted);
+    cursor: not-allowed;
+    opacity: 0.5;
 }
 .nas-sheet .nas-death {
     display: grid;
@@ -483,9 +383,8 @@
     font-family: var(--na-display);
     font-size: 18px;
 }
-
 /* ---------- criação (nível 0 → 1) e subir de nível ---------- */
-.nas-sheet .nas-levelup-btn {
+:is(.nas-sheet, .oni-sheet) .nas-levelup-btn {
     align-self: flex-start;
     height: auto;
     margin: 6px 4px 0;
@@ -534,9 +433,13 @@
 }
 .nas-sheet .nas-steps li {
     display: flex;
-    flex: 1;
+    flex: 1 1 0;
+    min-width: 0;
+    margin: 0;
+    height: auto;
     align-items: center;
     gap: 6px;
+    white-space: nowrap;
     padding: 6px 8px;
     border: 1px solid var(--na-line);
     border-radius: 2px;
@@ -550,7 +453,7 @@
     height: 20px;
     border-radius: 2px;
     background: rgba(255, 255, 255, 0.06);
-    font-size: 11px;
+    font-size: 12px;
 }
 .nas-sheet .nas-steps li.is-active {
     border-color: var(--ne-line-strong);
@@ -578,7 +481,7 @@
 }
 .nas-sheet .nas-method-row button small {
     color: var(--na-muted);
-    font-size: 11px;
+    font-size: 12px;
 }
 .nas-sheet :is(.nas-method-row, .nas-roll-or-choose) button.is-active {
     border-color: var(--ne-text);
@@ -607,7 +510,7 @@
     padding: 4px 10px;
 }
 .nas-sheet .nas-attempt.is-chosen {
-    border-color: var(--ne-ok);
+    border-color: #d7954b;
     background: var(--ne-field);
 }
 .nas-sheet .nas-discord {
@@ -627,7 +530,7 @@
     color: var(--ne-muted);
 }
 .nas-sheet .nas-discord-counter[data-ok='true'] {
-    color: var(--ne-ok);
+    color: #d7954b;
 }
 .nas-sheet .nas-distribution {
     display: grid;
@@ -698,7 +601,6 @@
 .nas-sheet .nas-levelup-body p {
     margin: 0;
 }
-
 /* ---------- selects legíveis (opções escuras) ---------- */
 .nas-sheet select option {
     background: #140d0e;
@@ -711,11 +613,10 @@
     width: 100%;
     height: 26px;
 }
-
 /* ---------- marcos do nível ---------- */
 .nas-sheet .nas-subhead {
     margin: 8px 0 4px;
-    font-size: 11px;
+    font-size: 12px;
     letter-spacing: 0.12em;
     text-transform: uppercase;
     color: var(--na-gold-soft);
@@ -763,7 +664,6 @@
 .nas-sheet .nas-events li.is-locked .nas-eff-h {
     color: var(--na-muted);
 }
-
 /* ---------- tabela de Formas ---------- */
 .nas-sheet .nas-table-wrap {
     overflow-x: auto;
@@ -776,7 +676,7 @@
 .nas-sheet .nas-table th {
     padding: 6px 8px;
     border-bottom: 1px solid var(--na-line);
-    font-size: 11px;
+    font-size: 12px;
     letter-spacing: 0.1em;
     text-align: left;
     text-transform: uppercase;
@@ -789,7 +689,7 @@
 }
 .nas-sheet .nas-table td small {
     display: block;
-    font-size: 11px;
+    font-size: 12px;
     color: var(--na-muted);
 }
 .nas-sheet .nas-table .nas-num {
@@ -819,7 +719,7 @@
     margin: 4px 0;
     border-collapse: collapse;
     width: 100%;
-    font-size: 11px;
+    font-size: 12px;
 }
 .nas-eff-table th,
 .nas-eff-table td {
@@ -859,7 +759,6 @@
     padding: 5px 12px;
     border-color: var(--na-blue);
 }
-
 /* ---------- ações (chips) ---------- */
 .nas-sheet .nas-slot-row {
     display: flex;
@@ -879,7 +778,6 @@
     opacity: 0.4;
     text-decoration: line-through;
 }
-
 /* ---------- status ---------- */
 .nas-sheet .nas-status-groups {
     display: grid;
@@ -917,7 +815,6 @@
 .nas-sheet .nas-status.is-on img {
     opacity: 1;
 }
-
 /* ---------- configurações ---------- */
 .nas-sheet .nas-bonus-grid {
     display: grid;
@@ -930,7 +827,7 @@
 .nas-sheet .nas-bonus-grid label {
     display: grid;
     gap: 4px;
-    font-size: 11px;
+    font-size: 12px;
     letter-spacing: 0.06em;
     text-transform: uppercase;
     color: var(--na-muted);
@@ -957,212 +854,265 @@
     height: 26px;
     text-align: center;
 }
-
-/* ---------- placa esmaltada: tokens das janelas do sistema e dos cartões de chat ----------
-   Vermelho só para dano e erro, azul só para PDR, âmbar só para Fôlego. A ficha não usa estes tokens. */
+/* ---------- janelas do sistema: diálogos (DialogV2 com nas-dialog) e assistentes ----------
+   Paleta da ficha: vermelho e dourado. Os nomes --ne-* ficam nas regras das janelas; os valores são os da ficha.
+   --na-* é definido aqui porque a janela não é .nas-sheet. */
 :is(
-    .application.dialog:has(.nas-dialog),
-    .chat-message.nas-chat,
-    .nas-sheet:is(.nas-wizard, .nas-levelup, .nas-breathing-creator, .nas-kekkijutsu-creator, .oni-creation)
+    .application.dialog:is(.nas-dialog, :has(.nas-dialog)),
+    .nas-sheet:is(
+        .nas-wizard,
+        .nas-levelup,
+        .nas-breathing-creator,
+        .nas-kekkijutsu-creator,
+        .oni-creation
+    )
 ) {
-    --ne-bg: #0b1f17;
-    --ne-panel: #102a20;
-    --ne-field: #081812;
-    --ne-line: #3c6a55;
-    --ne-line-strong: #6fa88b;
-    --ne-text: #eaf5ee;
-    --ne-muted: #a9c4b5;
-    --ne-action: #1f7a52;
-    --ne-action-hover: #1a6845;
-    --ne-select: #17402f;
-    --ne-ok: #6fd3a0;
-    --ne-red: #ff7a7a;
-    --ne-blue: #6cb8ff;
-    --ne-amber: #f0b44a;
+    --na-bg: #0b0708;
+    --na-bg-glow: rgba(199, 15, 26, 0.16);
+    --na-panel: #120c0d;
+    --na-panel-2: #1a1112;
+    --na-line: rgba(215, 149, 75, 0.32);
+    --na-line-strong: rgba(215, 149, 75, 0.62);
+    --na-gold: #d7954b;
+    --na-gold-soft: #e9c08a;
+    --na-red: #c70f1a;
+    --na-red-hot: #e8323e;
+    --na-blue: #0498eb;
+    --na-folego: #e0a84a;
+    --na-calm: #2bb8a3;
+    --na-text: #f4efe8;
+    --na-muted: #a39489;
+    --na-radius: 6px;
+    --na-display: 'Cinzel', Georgia, 'Times New Roman', serif;
+    --na-body: 'Signika', 'Trebuchet MS', system-ui, sans-serif;
+    --ne-bg: #0b0708;
+    --ne-panel: #120c0d;
+    --ne-field: #0a0607;
+    --ne-line: rgba(215, 149, 75, 0.32);
+    --ne-line-strong: rgba(215, 149, 75, 0.62);
+    --ne-text: #f4efe8;
+    --ne-muted: #a39489;
+    --ne-action: #c70f1a;
+    --ne-action-hover: #a50d16;
+    --ne-select: #2a1416;
+    --ne-ok: #2bb8a3;
+    --ne-red: #e8323e;
+    --ne-blue: #0498eb;
+    --ne-amber: #e0a84a;
     --ne-font: 'Signika', 'Trebuchet MS', system-ui, sans-serif;
     color-scheme: dark;
 }
-
 /* ---------- cartões de chat ---------- */
+/* Tokens da placa carmesim/dourada das mensagens: .nas-cd, .nas-reminders e .nas-hit-confirm usam --ne-* dentro do cartão. */
+.chat-message.nas-chat {
+    --ne-bg: #1a0d0d;
+    --ne-panel: #120c0d;
+    --ne-field: #0e0909;
+    --ne-line: #4a2a26;
+    --ne-line-strong: rgba(201, 161, 74, 0.35);
+    --ne-text: #d8cfc5;
+    --ne-muted: #9a8a76;
+    --ne-action: #7a1118;
+    --ne-action-hover: #c70f1a;
+    --ne-select: #2a1416;
+    --ne-ok: #c9a14a;
+    --ne-red: #e8323e;
+    --ne-blue: #6cb8ff;
+    --ne-amber: #c9a14a;
+    --ne-font: 'Signika', 'Trebuchet MS', system-ui, sans-serif;
+}
 .nas-chat-card h3 {
     margin: 0 0 4px;
-    font-weight: 600;
+    font-family: 'Cinzel', Georgia, serif;
 }
 .nas-chat-buttons {
     display: flex;
+    flex-wrap: wrap;
     gap: 6px;
     margin-top: 6px;
 }
+/* Fase 4: rótulo em uma linha ("Aplicar dano" quebrava em duas); a linha inteira passa para a próxima se faltar espaço. */
 .nas-chat-buttons button {
-    flex: 1;
-    min-height: 32px;
-    line-height: 1.2;
+    flex: 1 1 max-content;
+    white-space: nowrap;
+    line-height: 24px;
 }
-.nas-chat-card .nas-crit {
-    margin: 4px 0;
-    font-weight: 700;
-    color: var(--ne-red, #c22630);
-}
+/* Tema dark/carmesim/dourado das mensagens do sistema (flag night-assassins.styled). */
 .chat-message.nas-chat {
-    border: 1px solid var(--ne-line);
-    border-radius: 2px;
-    background: var(--ne-bg);
-    box-shadow: none;
-    color: var(--ne-text);
-    font-family: var(--ne-font);
+    background: linear-gradient(160deg, #1a0d0d, #0e0909 45%);
+    border: 1px solid #4a2a26;
+    border-left: 3px solid var(--na-red-hot, #e8323e);
+    color: #d8cfc5;
     text-shadow: none;
 }
 .chat-message.nas-chat .message-header {
-    color: var(--ne-text);
+    background: rgba(199, 15, 26, 0.1);
+    border-bottom: 1px solid rgba(201, 161, 74, 0.25);
 }
 .chat-message.nas-chat .message-sender {
-    color: var(--ne-text);
-    font-weight: 600;
+    color: var(--na-gold, #c9a14a);
+    font-family: 'Cinzel', Georgia, serif;
+    letter-spacing: 0.04em;
 }
 .chat-message.nas-chat .message-metadata,
 .chat-message.nas-chat .message-metadata time {
-    color: var(--ne-muted);
+    color: #8a7a66;
 }
 .chat-message.nas-chat .flavor-text {
-    color: var(--ne-muted);
+    font-family: 'Cinzel', Georgia, serif;
     font-size: 13px;
-    font-weight: 600;
+    line-height: 1.35;
+    letter-spacing: 0.03em;
+    color: #d8cfc5;
+    margin: 0 0 6px;
 }
 .chat-message.nas-chat .dice-roll {
     margin: 6px 0;
     padding: 8px 10px;
-    border: 1px solid var(--ne-line);
-    border-radius: 2px;
-    background: var(--ne-field);
+    background: rgba(0, 0, 0, 0.28);
+    border: 1px solid rgba(201, 161, 74, 0.28);
+    border-radius: 4px;
 }
 .chat-message.nas-chat .dice-formula {
     display: inline-block;
-    padding: 0;
-    border: 0;
-    border-radius: 0;
-    background: none;
-    box-shadow: none;
-    color: var(--ne-muted);
-    font-size: 13px;
+    margin-bottom: 4px;
+    padding: 1px 7px;
+    border: 1px solid rgba(201, 161, 74, 0.35);
+    border-radius: 10px;
+    background: rgba(201, 161, 74, 0.08);
+    color: #cbb9a4;
+    font-family: 'Courier New', monospace;
+    font-size: 11px;
+    letter-spacing: 0;
 }
 .chat-message.nas-chat .dice-total {
+    margin: 0;
     border: 0;
     background: none;
     box-shadow: none;
-    color: var(--ne-text);
-    font-family: var(--ne-font);
-    font-size: 36px;
-    font-weight: 600;
+    font-family: 'Cinzel', Georgia, serif;
+    font-size: 26px;
     line-height: 1.1;
-    text-shadow: none;
+    color: #c9a14a;
+    text-shadow: 0 0 8px rgba(201, 161, 74, 0.35);
 }
 .chat-message.nas-chat .dice-tooltip {
     display: none;
-    background: none;
-    color: var(--ne-text);
 }
 .chat-message.nas-chat .dice-roll:hover .dice-tooltip {
     display: block;
+    margin-top: 4px;
+    background: rgba(0, 0, 0, 0.5);
+    border: 1px solid #4a2a26;
 }
 .chat-message.nas-chat .dice-tooltip .part-header {
-    color: var(--ne-muted);
+    color: #c9a14a;
 }
 .chat-message.nas-chat .nas-chat-card h3 {
-    padding-bottom: 4px;
-    border-bottom: 1px solid var(--ne-line);
-    color: var(--ne-text);
-    font-family: var(--ne-font);
-    font-size: 16px;
-    font-weight: 600;
+    font-size: 14px;
+    letter-spacing: 0.05em;
+    color: #c9a14a;
+    border-bottom: 1px solid rgba(199, 15, 26, 0.35);
+    padding-bottom: 3px;
 }
 .chat-message.nas-chat .nas-chat-card h3 small {
-    color: var(--ne-muted);
-    font-weight: 400;
+    color: #8a7a66;
+    font-family: var(--na-body, inherit);
+    font-size: 11px;
+    letter-spacing: 0;
 }
 .chat-message.nas-chat .nas-chat-card p {
     margin: 4px 0;
 }
 .chat-message.nas-chat .nas-muted {
-    color: var(--ne-muted);
+    color: #9a8a76;
 }
 .chat-message.nas-chat .nas-crit {
-    color: var(--ne-red);
-}
-.chat-message.nas-chat .nas-hit {
-    color: var(--ne-text);
+    color: #e8323e;
 }
 .chat-message.nas-chat .nas-cd {
-    font-weight: 600;
-}
-.chat-message.nas-chat .nas-eff-quote {
-    border-color: var(--ne-line);
-    background: var(--ne-field);
-    color: var(--ne-text);
-}
-.chat-message.nas-chat .nas-eff-table th {
-    background: var(--ne-panel);
-    color: var(--ne-text);
+    color: #c9a14a;
 }
 .chat-message.nas-chat button {
-    border: 1px solid var(--ne-line-strong);
-    border-radius: 2px;
-    background: var(--ne-panel);
-    box-shadow: none;
-    color: var(--ne-text);
-    font-family: var(--ne-font);
-    font-weight: 600;
-    text-shadow: none;
+    color: #d8cfc5;
+}
+.chat-message.nas-chat .nas-eff-quote {
+    border-color: rgba(201, 161, 74, 0.28);
+    background: rgba(0, 0, 0, 0.28);
+    color: #d8cfc5;
+}
+.chat-message.nas-chat .nas-eff-table th {
+    background: rgba(199, 15, 26, 0.12);
+    color: #c9a14a;
 }
 .chat-message.nas-chat button:hover {
-    background: var(--ne-action);
+    background: #7a1118;
     color: #fff;
 }
 .chat-message.nas-chat button:focus-visible {
-    outline: 2px solid var(--ne-text);
+    outline: 2px solid #c9a14a;
     outline-offset: 2px;
 }
 .chat-message.nas-chat button:disabled {
     background: transparent;
-    color: var(--ne-muted);
+    color: #8a7a66;
     cursor: not-allowed;
 }
-
+/* cartão de ataque no chat */
+.nas-attack-card.is-crit {
+    border-left: 3px solid #e8323e;
+    padding-left: 6px;
+}
+.nas-chat-card .nas-crit {
+    margin: 4px 0;
+    font-weight: 700;
+    color: #e8323e;
+}
 .nas-sheet .nas-chances {
     font-size: 13px;
     color: var(--na-gold-soft);
 }
-
 /* ---------- diálogos de rolagem e nível de Forma (fora da ficha: pintam a própria janela) ---------- */
-.application.dialog:has(.nas-dialog) {
+.application.dialog:is(.nas-dialog, :has(.nas-dialog)) {
     border: 1px solid var(--ne-line-strong);
     border-radius: 2px;
     background: var(--ne-bg);
     color: var(--ne-text);
     font-family: var(--ne-font);
 }
-.application.dialog:has(.nas-dialog) .window-header {
+.application.dialog:is(.nas-dialog, :has(.nas-dialog)) .window-header {
     border-bottom: 1px solid var(--ne-line);
     background: var(--ne-panel);
     color: var(--ne-text);
     text-shadow: none;
 }
-.application.dialog:has(.nas-dialog) .window-content {
+/* Título das janelas do sistema em Cinzel, como o cabeçalho da ficha. */
+.application.dialog:is(.nas-dialog, :has(.nas-dialog)) .window-title {
+    font-family: var(--na-display);
+    letter-spacing: 0.04em;
+    color: var(--na-gold-soft);
+}
+.application.dialog:is(.nas-dialog, :has(.nas-dialog)) .window-content {
     background: var(--ne-bg);
     color: var(--ne-text);
 }
-.application.dialog:has(.nas-dialog) .window-content :is(label, legend, p, small, strong, code) {
+.application.dialog:is(.nas-dialog, :has(.nas-dialog))
+    .window-content
+    :is(label, legend, p, small, strong, code) {
     text-shadow: none;
 }
-.application.dialog:has(.nas-dialog) .window-content :is(label, legend) {
+.application.dialog:is(.nas-dialog, :has(.nas-dialog)) .window-content :is(label, legend) {
     color: var(--ne-text);
 }
-.application.dialog:has(.nas-dialog) .window-content code {
+.application.dialog:is(.nas-dialog, :has(.nas-dialog)) .window-content code {
     padding: 0;
     border: 0;
     background: none;
     color: var(--ne-text);
 }
-.application.dialog:has(.nas-dialog) .window-content :is(input:not([type='checkbox'], [type='radio']), select, textarea) {
+.application.dialog:is(.nas-dialog, :has(.nas-dialog))
+    .window-content
+    :is(input:not([type='checkbox'], [type='radio']), select, textarea) {
     min-height: 32px;
     border: 1px solid var(--ne-line-strong);
     border-radius: 2px;
@@ -1170,18 +1120,20 @@
     box-shadow: none;
     color: var(--ne-text);
 }
-.application.dialog:has(.nas-dialog) .window-content :is([type='checkbox'], [type='radio']) {
+.application.dialog:is(.nas-dialog, :has(.nas-dialog))
+    .window-content
+    :is([type='checkbox'], [type='radio']) {
     accent-color: var(--ne-ok);
 }
-.application.dialog:has(.nas-dialog) .window-content :is(option, optgroup) {
+.application.dialog:is(.nas-dialog, :has(.nas-dialog)) .window-content :is(option, optgroup) {
     background: var(--ne-field);
     color: var(--ne-text);
 }
-.application.dialog:has(.nas-dialog) .window-content ::placeholder {
+.application.dialog:is(.nas-dialog, :has(.nas-dialog)) .window-content ::placeholder {
     color: var(--ne-muted);
     opacity: 1;
 }
-.application.dialog:has(.nas-dialog) .window-content button {
+.application.dialog:is(.nas-dialog, :has(.nas-dialog)) .window-content button {
     min-height: 36px;
     border: 1px solid var(--ne-line-strong);
     border-radius: 2px;
@@ -1192,24 +1144,28 @@
     font-weight: 600;
     text-shadow: none;
 }
-.application.dialog:has(.nas-dialog) .window-content button:is(.default, [autofocus]) {
+.application.dialog:is(.nas-dialog, :has(.nas-dialog))
+    .window-content
+    button:is(.default, [autofocus]) {
     background: var(--ne-action);
     color: #fff;
 }
-.application.dialog:has(.nas-dialog) .window-content button:hover {
+.application.dialog:is(.nas-dialog, :has(.nas-dialog)) .window-content button:hover {
     background: var(--ne-action-hover);
     color: #fff;
 }
-.application.dialog:has(.nas-dialog) .window-content button:disabled {
+.application.dialog:is(.nas-dialog, :has(.nas-dialog)) .window-content button:disabled {
     background: transparent;
     color: var(--ne-muted);
     cursor: not-allowed;
 }
-.application.dialog:has(.nas-dialog) .window-content :is(button, input, select, textarea):focus-visible {
+.application.dialog:is(.nas-dialog, :has(.nas-dialog))
+    .window-content
+    :is(button, input, select, textarea):focus-visible {
     outline: 2px solid var(--ne-text);
     outline-offset: 2px;
 }
-.nas-dialog {
+.nas-dialog:not(.application) {
     display: grid;
     gap: 10px;
 }
@@ -1231,6 +1187,10 @@
 .nas-level-list {
     display: grid;
     gap: 4px;
+    /* Diálogo de nível da Forma: lista com rolagem, sem estourar a janela. */
+    max-height: 52vh;
+    overflow-y: auto;
+    padding-right: 2px;
 }
 .nas-level-option {
     display: grid;
@@ -1271,7 +1231,6 @@
 .nas-level-list--row .nas-level-option {
     grid-template-columns: auto auto 1fr;
 }
-
 .nas-sheet :where(.window-content) button:disabled {
     opacity: 0.45;
     cursor: not-allowed;
@@ -1296,7 +1255,6 @@
     text-transform: none;
     font-family: var(--na-body);
 }
-
 /* ======================================================================
    Inventário (mockup 05)
    ====================================================================== */
@@ -1348,7 +1306,7 @@
     line-height: 1.15;
 }
 .nas-sheet .nas-inv-weight span {
-    font-size: 11px;
+    font-size: 12px;
     color: var(--na-muted);
 }
 /* Cinzel só tem maiúsculas: números com unidade ("2,7 kg") ficam na fonte de texto. */
@@ -1356,6 +1314,51 @@
     font-family: var(--na-body);
     font-size: 17px;
     font-weight: 600;
+}
+/* Moedas de Honra e moeda do mundo: duas colunas, rótulo e valor numa linha só. */
+.nas-sheet .nas-coin-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: 10px;
+}
+.nas-sheet .nas-coin {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    padding: 4px 10px;
+    border: 1px solid var(--na-line);
+    border-radius: var(--na-radius);
+    background: rgba(0, 0, 0, 0.3);
+}
+.nas-sheet .nas-coin > i {
+    font-size: 16px;
+    color: var(--na-gold);
+}
+.nas-sheet .nas-coin-label {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    font-size: 12px;
+    color: var(--na-muted);
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+.nas-sheet .nas-coin input {
+    width: 84px;
+    height: 28px;
+    padding: 0 6px;
+    font-size: 14px;
+}
+.nas-sheet .nas-coin strong {
+    font-family: var(--na-body);
+    font-size: 16px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+.nas-sheet .nas-coin-send {
+    flex: 0 0 auto;
 }
 .nas-sheet .nas-inv-filters {
     display: flex;
@@ -1472,7 +1475,6 @@
 .nas-sheet .nas-rarity-lendario {
     color: #f2b84b;
 }
-
 .nas-sheet .nas-inv-details {
     position: sticky;
     top: 0;
@@ -1555,14 +1557,13 @@
     font-size: 16px;
     letter-spacing: 0.05em;
 }
-.nas-sheet button.nas-danger {
+:is(.nas-sheet, .oni-sheet) button.nas-danger {
     border-color: rgba(232, 50, 62, 0.6);
     background: linear-gradient(180deg, #4a0c11, #26080a);
 }
-.nas-sheet button.nas-danger:hover {
+:is(.nas-sheet, .oni-sheet) button.nas-danger:hover {
     box-shadow: 0 0 12px rgba(232, 50, 62, 0.4);
 }
-
 /* arma equipada (Combate) */
 .nas-sheet .nas-weapon {
     display: grid;
@@ -1601,6 +1602,23 @@
     flex-wrap: wrap;
     gap: 6px;
 }
+/* Proficiência da arma: chip no painel "Arma equipada" e estado na linha do inventário. */
+.nas-sheet .nas-prof-chip {
+    margin-top: 4px;
+}
+.nas-sheet .nas-prof-state {
+    display: inline-block;
+    margin-left: 6px;
+    padding: 0 6px;
+    border: 1px solid var(--na-line);
+    border-radius: 999px;
+    font-size: 11px;
+    color: var(--na-muted);
+}
+.nas-sheet .nas-prof-state.is-active {
+    color: var(--na-gold-soft);
+    border-color: var(--na-gold);
+}
 .nas-sheet .nas-chip {
     height: 26px;
     padding: 0 10px;
@@ -1619,7 +1637,6 @@
     font-family: var(--na-display);
     font-size: 16px;
 }
-
 @container (max-width: 820px) {
     .nas-sheet .nas-inv-layout {
         grid-template-columns: minmax(0, 1fr);
@@ -1628,7 +1645,6 @@
         position: static;
     }
 }
-
 /* ======================================================================
    Ficha de Item (arma / item de inventário)
    ====================================================================== */
@@ -1702,7 +1718,7 @@
 .nas-item-sheet .nas-item-grid label {
     display: grid;
     gap: 4px;
-    font-size: 11px;
+    font-size: 12px;
     letter-spacing: 0.06em;
     text-transform: uppercase;
     color: var(--na-muted);
@@ -1749,7 +1765,6 @@
     margin-top: 8px;
     font-size: 12px;
 }
-
 /* ======================================================================
    Lembretes de bônus (ficha) e diálogos de rolagem/dano (fora da ficha)
    ====================================================================== */
@@ -1807,7 +1822,6 @@
 .nas-sheet .nas-reminder-chip.nas-reminder-desvantagem {
     border-color: var(--na-red-hot);
 }
-
 /* Resistências / Vulnerabilidades por tipo de dano (aba Estados) */
 .nas-sheet .nas-resv-grid {
     display: grid;
@@ -1862,7 +1876,6 @@
         grid-template-columns: 1fr;
     }
 }
-
 .nas-dialog-row {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
@@ -1933,7 +1946,6 @@
 .nas-hit-confirm .nas-crit {
     color: var(--ne-red, #e8323e);
 }
-
 .nas-damage-dialog .nas-dmg-head {
     display: flex;
     align-items: center;
@@ -2000,7 +2012,6 @@
 .nas-damage-dialog .nas-dmg-preview code.is-invalid {
     color: var(--ne-red, #e8505a);
 }
-
 /* passivas da Respiração */
 .nas-sheet .nas-passives {
     display: grid;
@@ -2035,7 +2046,7 @@
     padding: 1px 8px;
     border: 1px solid var(--na-line);
     border-radius: 2px;
-    font-size: 11px;
+    font-size: 12px;
     color: var(--na-muted);
 }
 .nas-sheet .nas-passive.is-auto .nas-passive-tag {
@@ -2056,13 +2067,13 @@
     max-height: 280px;
     overflow-y: auto;
 }
-
 /* ==========================================================================
    Laca Escarlate — acabamento da ficha (2026-12-02)
    Mantém a estrutura e a paleta aprovada; adiciona hierarquia, moldura,
    textura, foco e densidade sem trocar a marca do projeto.
    ========================================================================== */
-.nas-sheet {
+.nas-sheet,
+.oni-sheet {
     --na-bg: #070405;
     --na-panel: #100a0b;
     --na-panel-2: #1a0f10;
@@ -2141,7 +2152,7 @@
     background: linear-gradient(180deg, #1b1011, #0a0606);
     box-shadow: var(--na-inner);
     font-family: var(--na-display);
-    font-size: 9px;
+    font-size: 12px;
     letter-spacing: 0.14em;
     text-transform: uppercase;
     color: var(--na-muted);
@@ -2157,7 +2168,7 @@
     letter-spacing: 0.02em;
 }
 .nas-sheet .nas-name-sub {
-    font-size: 10px;
+    font-size: 12px;
     letter-spacing: 0.08em;
     line-height: 1.3;
     text-transform: uppercase;
@@ -2190,7 +2201,7 @@
     pointer-events: none;
 }
 .nas-sheet .nas-portrait img {
-    object-position: center 18%;
+    object-position: center top;
     filter: saturate(0.8) contrast(1.05) brightness(0.84);
 }
 .nas-sheet .nas-portrait-label {
@@ -2201,7 +2212,7 @@
     color: var(--na-gold-soft);
     background: rgba(7, 4, 5, 0.82);
 }
-.nas-sheet .nas-stat {
+:is(.nas-sheet, .oni-sheet) .nas-stat {
     min-height: 58px;
     padding: 8px 12px;
     border-radius: 6px;
@@ -2210,11 +2221,11 @@
         border-color 140ms ease,
         background 140ms ease;
 }
-.nas-sheet .nas-stat:hover {
+:is(.nas-sheet, .oni-sheet) .nas-stat:hover {
     border-color: var(--na-line-strong);
     background: #150d0e;
 }
-.nas-sheet .nas-stat strong {
+:is(.nas-sheet, .oni-sheet) .nas-stat strong {
     font-family: var(--na-display);
     font-size: 22px;
     color: var(--na-gold-soft);
@@ -2224,7 +2235,7 @@
     top: 0;
     z-index: 1;
     background: #160d0e;
-    font-size: 10.5px;
+    font-size: 12px;
     letter-spacing: 0.1em;
     text-transform: uppercase;
     color: var(--na-gold-soft);
@@ -2293,30 +2304,10 @@
 .nas-sheet .nas-panel::-webkit-scrollbar-thumb:hover {
     background: rgba(216, 166, 96, 0.5);
 }
-
-@container (max-width: 1240px) {
-    .nas-sheet .nas-rank {
-        display: none;
-    }
-    .nas-sheet .nas-name-input {
-        font-size: 18px;
-    }
-}
 @container (max-width: 980px) {
-    .nas-sheet .nas-portrait {
-        min-height: 240px;
-    }
-    .nas-sheet .nas-name-input {
-        padding-inline: 0;
-        font-size: 15px;
-        letter-spacing: 0;
-    }
     .nas-sheet .nas-table th,
     .nas-sheet .nas-table td {
         padding-inline: 7px;
-    }
-    .nas-sheet .nas-name-sub {
-        font-size: 9px;
     }
 }
 .nas-sheet .nas-journal .nas-panel {
@@ -2329,16 +2320,18 @@
     align-content: center;
     justify-content: center;
 }
-
 /* ==========================================================================
    SISTEMA VISUAL DAS FICHAS — camada única: casca, cabeçalho, trilho, abas,
    painéis e lembretes. Barras, faixa de atributos e tokens de movimento
    valem também para a ficha de Oni (que define os mesmos --na-*).
    ========================================================================== */
 :is(.nas-sheet, .oni-sheet) {
-    --nas-dur-fast: 120ms; /* saída e pressão */
-    --nas-dur: 200ms; /* entrada */
-    --nas-dur-bar: 320ms; /* barras de recurso */
+    --nas-dur-fast: 120ms;
+    /* saída e pressão */
+    --nas-dur: 200ms;
+    /* entrada */
+    --nas-dur-bar: 320ms;
+    /* barras de recurso */
     --nas-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
     --nas-bar-h: 22px;
 }
@@ -2354,96 +2347,403 @@
     min-width: 720px;
     min-height: 520px;
 }
-
-/* ---------- casca ---------- */
-.nas-sheet .nas-app {
+/* Minimizar/restaurar: o mínimo da janela sai de cena enquanto a animação roda (core usa camada CSS; esta regra é sem camada). */
+.nas-sheet:is(.minimizing, .minimized, .maximizing) {
+    min-width: 0;
+    min-height: 0;
+}
+/* ---------- casca: Caçador e Oni (janela padrão 798×928) ----------
+   Linha 1: navegação em largura total, ícone acima do rótulo completo (sem reticências).
+   Linha 2: identidade à esquerda (nome, retrato com Nível em selo, selos de combate, barras) e
+   área de trabalho à direita (faixa de atributos no topo, aba com rolagem).
+   Mesma grade nas duas fichas e sem @container: a coluna esquerda vai de 244 a 320px conforme a
+   largura da janela. Os seletores usam :is(.nas-sheet, .oni-sheet) para valer nas duas fichas. */
+:is(.nas-sheet, .oni-sheet) :is(.nas-app, .oni-app) {
     display: grid;
-    grid-template-columns: minmax(260px, 23%) minmax(0, 1fr) 206px;
-    gap: 18px;
+    grid-template-columns: 244px minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    gap: 10px 12px;
     flex: 1;
     height: 100%;
     min-height: 0;
-    padding: 18px;
+    padding: 10px;
     box-sizing: border-box;
-}
-.nas-sheet .nas-workspace {
-    position: relative;
-    display: grid;
-    grid-template-rows: auto minmax(0, 1fr);
-    gap: 16px;
-    min-width: 0;
-    min-height: 0;
 }
 :is(.nas-sheet, .oni-sheet) .nas-main {
     min-width: 0;
     min-height: 0;
     overflow: hidden;
 }
-
-/* ---------- cabeçalho: barras de recurso ---------- */
-:is(.nas-sheet, .oni-sheet) .nas-topbar {
+:is(.nas-sheet, .oni-sheet) .nas-workspace {
+    position: relative;
+    grid-column: 2;
+    grid-row: 2;
     display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 12px;
+    grid-template-rows: auto minmax(0, 1fr);
+    gap: 10px;
+    min-width: 0;
+    min-height: 0;
+}
+/* ---------- navegação: uma linha, ícone sobre o rótulo ---------- */
+:is(.nas-sheet, .oni-sheet) .nas-navigation {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    min-width: 0;
+    min-height: 0;
+    padding: 0;
+    border: 1px solid var(--na-line);
+    border-radius: var(--na-radius);
+    background: linear-gradient(180deg, rgba(26, 17, 18, 0.92), rgba(11, 7, 8, 0.92));
+}
+:is(.nas-sheet, .oni-sheet) .nas-navigation .nas-tabs-list {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    gap: 0;
+    height: auto;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    overflow: visible;
+}
+:is(.nas-sheet, .oni-sheet) .nas-navigation .nas-nav-item {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    min-width: 0;
+    height: 54px;
+    margin: 0;
+    padding: 4px 4px 6px;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: var(--na-muted);
+    text-align: center;
+    box-shadow: none;
+}
+:is(.nas-sheet, .oni-sheet) .nas-navigation .nas-nav-item::before {
+    content: '';
+    position: absolute;
+    left: 14px;
+    right: 14px;
+    bottom: 0;
+    height: 3px;
+    border-radius: 2px 2px 0 0;
+    background: var(--na-red-hot);
+    box-shadow: 0 0 10px rgba(240, 58, 70, 0.6);
+    opacity: 0;
+}
+:is(.nas-sheet, .oni-sheet) .nas-navigation .nas-nav-item:hover {
+    background: rgba(215, 149, 75, 0.08);
+}
+:is(.nas-sheet, .oni-sheet) .nas-navigation .nas-nav-item.is-active {
+    color: var(--na-text);
+    background: linear-gradient(180deg, rgba(199, 15, 26, 0.26), transparent);
+}
+:is(.nas-sheet, .oni-sheet) .nas-navigation .nas-nav-item.is-active::before {
+    opacity: 1;
+}
+:is(.nas-sheet, .oni-sheet) .nas-navigation .nas-nav-icon {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: auto;
+    height: auto;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    color: inherit;
+    font-size: 17px;
+    line-height: 1;
+    transition:
+        transform var(--nas-dur-fast) var(--nas-ease),
+        color var(--nas-dur-fast) var(--nas-ease);
+}
+:is(.nas-sheet, .oni-sheet) .nas-navigation .nas-nav-item:is(.is-active, :hover) .nas-nav-icon {
+    color: var(--na-gold-soft);
+}
+:is(.nas-sheet, .oni-sheet) .nas-navigation .nas-nav-item:active .nas-nav-icon {
+    transform: scale(0.92);
+}
+:is(.nas-sheet, .oni-sheet) .nas-navigation .nas-nav-text {
+    display: block;
     min-width: 0;
 }
+:is(.nas-sheet, .oni-sheet) .nas-navigation .nas-nav-label {
+    display: block;
+    overflow: visible;
+    white-space: nowrap;
+    font-family: var(--na-body);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0;
+    line-height: 1.2;
+    text-transform: none;
+    color: inherit;
+}
+:is(.nas-sheet, .oni-sheet) .nas-navigation .nas-nav-subtitle {
+    display: none;
+}
+/* O core desenha moldura em todo botão .active: aqui o ativo é a faixa vermelha; o foco de teclado volta abaixo. */
+:is(.nas-sheet, .oni-sheet) .nas-navigation .nas-nav-item:is(.active, :focus, :hover) {
+    outline: none;
+}
+:is(.nas-sheet, .oni-sheet) .nas-navigation .nas-nav-item:focus-visible {
+    outline: 2px solid var(--na-gold);
+    outline-offset: -2px;
+}
+/* ---------- identidade: coluna esquerda ---------- */
+:is(.nas-sheet, .oni-sheet) .nas-identity {
+    grid-column: 1;
+    grid-row: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden auto;
+}
+:is(.nas-sheet, .oni-sheet) .nas-identity-head {
+    min-width: 0;
+}
+:is(.nas-sheet, .oni-sheet) .nas-name {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+:is(.nas-sheet, .oni-sheet) .nas-name-input {
+    width: 100%;
+    height: auto;
+    padding: 2px 4px;
+    border-color: transparent;
+    background: transparent;
+    font-family: var(--na-display);
+    font-size: 22px;
+    line-height: 1.15;
+    letter-spacing: 0.03em;
+    color: var(--na-text);
+}
+:is(.nas-sheet, .oni-sheet) .nas-name-input:hover:not(:disabled) {
+    border-color: var(--na-line);
+}
+:is(.nas-sheet, .oni-sheet) .nas-name-sub {
+    margin: 0;
+    padding: 0 4px;
+    font-size: 13px;
+    line-height: 1.3;
+    color: var(--na-gold-soft);
+    overflow-wrap: anywhere;
+}
+:is(.nas-sheet, .oni-sheet) .nas-portrait-wrap {
+    position: relative;
+    flex: none;
+    margin-bottom: 20px;
+}
+:is(.nas-sheet, .oni-sheet) .nas-portrait {
+    position: relative;
+    width: 100%;
+    margin: 0;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    border: 1px solid var(--na-line-strong);
+    border-radius: var(--na-radius);
+    background: #060404;
+    box-shadow:
+        inset 0 0 40px rgba(0, 0, 0, 0.8),
+        0 0 18px rgba(199, 15, 26, 0.12);
+}
+:is(.nas-sheet, .oni-sheet) .nas-portrait img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border: 0;
+    display: block;
+}
+:is(.nas-sheet, .oni-sheet) .nas-portrait img[data-edit] {
+    cursor: pointer;
+}
+:is(.nas-sheet, .oni-sheet) .nas-level {
+    position: absolute;
+    left: 50%;
+    bottom: -20px;
+    z-index: 2;
+    transform: translateX(-50%);
+    display: grid;
+    justify-items: center;
+    width: 88px;
+    padding: 4px 6px 8px;
+    box-sizing: border-box;
+    border: 2px solid var(--na-gold);
+    border-radius: 10px 10px 26px 26px;
+    background: linear-gradient(180deg, #2a1416, #0b0708);
+    box-shadow:
+        0 8px 18px rgba(0, 0, 0, 0.7),
+        0 0 14px rgba(199, 15, 26, 0.35);
+    font-family: var(--na-display);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    color: var(--na-gold-soft);
+}
+:is(.nas-sheet, .oni-sheet) .nas-level :is(input, .nas-level-value) {
+    width: 100%;
+    height: auto;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    text-align: center;
+    font-family: var(--na-display);
+    font-size: 28px;
+    line-height: 1.1;
+    color: var(--na-text);
+}
+/* ---------- selos de combate: Acerto, Bloqueio, Esquiva, Iniciativa e Deslocamento ---------- */
+:is(.nas-sheet, .oni-sheet) .nas-seals {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 6px;
+    margin-top: 4px;
+    min-width: 0;
+}
+:is(.nas-sheet, .oni-sheet) .nas-seals .nas-seal {
+    grid-column: span 2;
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    gap: 3px;
+    min-width: 0;
+    min-height: 56px;
+    margin: 0;
+    padding: 5px 3px;
+    border: 1px solid color-mix(in srgb, var(--na-gold) 48%, transparent);
+    border-radius: var(--na-radius);
+    background:
+        linear-gradient(180deg, rgba(215, 149, 75, 0.14), transparent 70%), rgba(9, 6, 7, 0.86);
+    color: var(--na-text);
+    text-align: center;
+    line-height: 1;
+    box-shadow: none;
+}
+:is(.nas-sheet, .oni-sheet) .nas-seals .nas-seal:nth-child(n + 4) {
+    grid-column: span 3;
+}
+:is(.nas-sheet, .oni-sheet) .nas-seals.is-two-by-two .nas-seal-split {
+    grid-column: 1 / -1;
+}
+:is(.nas-sheet, .oni-sheet) .nas-seals.is-two-by-two .nas-seal:not(.nas-seal-split) {
+    grid-column: span 2;
+}
+:is(.nas-sheet, .oni-sheet) button.nas-seal:hover {
+    border-color: var(--na-gold-soft);
+    background:
+        linear-gradient(180deg, rgba(215, 149, 75, 0.22), transparent 70%), rgba(9, 6, 7, 0.86);
+}
+:is(.nas-sheet, .oni-sheet) .nas-seal-static {
+    cursor: default;
+}
+:is(.nas-sheet, .oni-sheet) .nas-seal-label {
+    font-family: var(--na-body);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: var(--na-muted);
+    white-space: nowrap;
+}
+:is(.nas-sheet, .oni-sheet) .nas-seal strong {
+    font-family: var(--na-body);
+    font-size: 22px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: var(--na-text);
+}
+:is(.nas-sheet, .oni-sheet) .nas-seal-split {
+    align-content: center;
+    gap: 5px;
+}
+:is(.nas-sheet, .oni-sheet) .nas-seal-split .nas-split-btns {
+    display: flex;
+    gap: 6px;
+    width: 100%;
+    justify-content: center;
+}
+/* Acerto dividido (FOR/DEX) cabe no selo de 118px: botões com a mesma largura. */
+:is(.nas-sheet, .oni-sheet) .nas-seal-split .nas-split-btn {
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 3px 4px;
+    font-size: 12px;
+    white-space: nowrap;
+}
+/* ---------- barras de recurso: rótulo e valor acima, trilho de 28px ---------- */
 :is(.nas-sheet, .oni-sheet) .nas-bars {
     display: grid;
     gap: 8px;
+    margin-top: 14px;
     min-width: 0;
 }
-:is(.nas-sheet, .oni-sheet) .nas-bar {
+:is(.nas-sheet, .oni-sheet) .nas-bars .nas-bar {
     --bar-from: #7e0812;
     --bar-to: #f03a46;
     --bar-ink: #ff8a90;
     display: grid;
-    grid-template-columns: 96px minmax(0, 1fr) 140px;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+        'label values'
+        'track track';
     align-items: center;
-    gap: 12px;
+    gap: 4px 8px;
     min-width: 0;
 }
-:is(.nas-sheet, .oni-sheet) .nas-bar-pdr {
+:is(.nas-sheet, .oni-sheet) .nas-bars .nas-bar-pdr {
     --bar-from: #07406b;
     --bar-to: #159fe8;
     --bar-ink: #7cc9f5;
 }
-:is(.nas-sheet, .oni-sheet) .nas-bar-folego {
+:is(.nas-sheet, .oni-sheet) .nas-bars .nas-bar-folego {
     --bar-from: #7a4d12;
     --bar-to: #e0a84a;
     --bar-ink: #f2d39e;
 }
-:is(.nas-sheet, .oni-sheet) .nas-bar-pdk {
+:is(.nas-sheet, .oni-sheet) .nas-bars .nas-bar-pdk {
     --bar-from: #2b6b4a;
     --bar-to: #79c98a;
     --bar-ink: #a5dfb1;
 }
-:is(.nas-sheet, .oni-sheet) .nas-bar-label {
+:is(.nas-sheet, .oni-sheet) .nas-bars .nas-bar-label {
+    grid-area: label;
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 6px;
+    min-width: 0;
     font-family: var(--na-display);
     font-size: 13px;
     font-weight: 600;
     letter-spacing: 0.08em;
     text-transform: uppercase;
     white-space: nowrap;
-    color: var(--na-text);
+    color: var(--bar-ink);
 }
-:is(.nas-sheet, .oni-sheet) .nas-bar-label i {
+:is(.nas-sheet, .oni-sheet) .nas-bars .nas-bar-label i {
     width: 16px;
     text-align: center;
     color: var(--bar-ink);
 }
-:is(.nas-sheet, .oni-sheet) .nas-bar-track {
-    height: var(--nas-bar-h);
+:is(.nas-sheet, .oni-sheet) .nas-bars .nas-bar-track {
+    grid-area: track;
+    height: 28px;
     overflow: hidden;
     border: 1px solid var(--na-line);
     border-radius: 6px;
-    background: rgba(0, 0, 0, 0.5);
+    background: rgba(0, 0, 0, 0.55);
     box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.7);
 }
 /* O preenchimento desliza por transform: --nas-bar vem do template e do animateBars (sheet-ui.mjs). */
-:is(.nas-sheet, .oni-sheet) .nas-bar-fill {
+:is(.nas-sheet, .oni-sheet) .nas-bars .nas-bar-fill {
     width: 100%;
     height: 100%;
     background:
@@ -2452,284 +2752,233 @@
     transform: translateX(calc(var(--nas-bar, 0%) - 100%));
     transition: transform var(--nas-dur-bar) var(--nas-ease);
 }
-:is(.nas-sheet, .oni-sheet) .nas-bar-values {
-    display: grid;
-    grid-template-columns: 64px 8px minmax(0, 1fr);
+:is(.nas-sheet, .oni-sheet) .nas-bars .nas-bar-values {
+    grid-area: values;
+    display: flex;
     align-items: center;
-    gap: 6px;
-    font-size: 20px;
+    gap: 4px;
+    font-size: 16px;
     font-weight: 600;
     line-height: 1;
     font-variant-numeric: tabular-nums;
+    white-space: nowrap;
     color: var(--na-text);
 }
-:is(.nas-sheet, .oni-sheet) .nas-bar-values > span {
+:is(.nas-sheet, .oni-sheet) .nas-bars .nas-bar-values > span {
     color: var(--na-muted);
 }
-:is(.nas-sheet, .oni-sheet) .nas-bar-values strong {
+:is(.nas-sheet, .oni-sheet) .nas-bars .nas-bar-values strong {
     font-weight: 600;
     color: var(--bar-ink);
 }
-:is(.nas-sheet, .oni-sheet) .nas-bar-values input {
-    width: 64px;
-    height: 30px;
-    padding: 0 6px;
+:is(.nas-sheet, .oni-sheet) .nas-bars .nas-bar-values input {
+    width: 58px;
+    height: 26px;
+    padding: 0 4px;
     border: 1px solid transparent;
     border-radius: 4px;
     background: transparent;
     color: var(--na-text);
     font: inherit;
+    font-size: 17px;
     text-align: right;
     opacity: 1;
     appearance: textfield;
     -moz-appearance: textfield;
     transition: border-color var(--nas-dur-fast) var(--nas-ease);
 }
-:is(.nas-sheet, .oni-sheet)
-    :is(.nas-bar-values input, input.nas-attr-value)::-webkit-inner-spin-button,
-:is(.nas-sheet, .oni-sheet)
-    :is(.nas-bar-values input, input.nas-attr-value)::-webkit-outer-spin-button {
+:is(.nas-sheet, .oni-sheet) .nas-bars .nas-bar-values input::-webkit-inner-spin-button,
+:is(.nas-sheet, .oni-sheet) .nas-bars .nas-bar-values input::-webkit-outer-spin-button {
     appearance: none;
     margin: 0;
 }
-:is(.nas-sheet, .oni-sheet) .nas-bar-values input:is(:hover:not(:disabled), :focus) {
+:is(.nas-sheet, .oni-sheet) .nas-bars .nas-bar-values input:is(:hover:not(:disabled), :focus) {
     border-color: var(--na-line-strong);
     background: rgba(0, 0, 0, 0.4);
 }
-
-/* ---------- cabeçalho: faixa de atributos ---------- */
+/* Aba Personagem: Persona e Marcos lado a lado na coluna de 520px (o @container de 1060px não vale aqui). */
+.nas-sheet .nas-grid.nas-personagem-cols {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    align-items: start;
+}
+/* Coluna direita da Personagem (228px): Respiração com imagem menor e título que quebra linha. */
+.nas-sheet .nas-personagem-cols .nas-breath {
+    display: grid;
+    grid-template-columns: 64px minmax(0, 1fr);
+    gap: 10px;
+}
+.nas-sheet .nas-personagem-cols .nas-breath img {
+    width: 64px;
+    height: 64px;
+}
+.nas-sheet .nas-personagem-cols .nas-breath strong {
+    font-size: 15px;
+    overflow-wrap: anywhere;
+}
+.nas-sheet .nas-personagem-cols .nas-breath span {
+    overflow-wrap: anywhere;
+}
+.nas-sheet .nas-personagem-cols > .nas-pcol {
+    display: grid;
+    align-content: start;
+    gap: 14px;
+    min-width: 0;
+}
+:is(.nas-sheet, .oni-sheet) .nas-tab[data-tab='combate'] .nas-stat-row {
+    grid-template-columns: minmax(0, 1.35fr) repeat(3, minmax(0, 1fr));
+}
+:is(.nas-sheet, .oni-sheet) .nas-tab[data-tab='combate'] .nas-stat-row .nas-stat > span {
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+}
+.nas-sheet .nas-personagem-cols .nas-readouts > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1px;
+}
+/* ---------- área de trabalho: faixa de atributos no topo ---------- */
+:is(.nas-sheet, .oni-sheet) .nas-topbar {
+    min-width: 0;
+}
 :is(.nas-sheet, .oni-sheet) .nas-quickroll {
-    display: flex;
-    align-items: stretch;
-    gap: 8px;
+    display: block;
     min-width: 0;
 }
 :is(.nas-sheet, .oni-sheet) .nas-attrs {
-    flex: 1;
     display: grid;
     grid-template-columns: repeat(7, minmax(0, 1fr));
-    gap: 8px;
+    gap: 6px;
     min-width: 0;
 }
-:is(.nas-sheet, .oni-sheet) .nas-attr {
+:is(.nas-sheet, .oni-sheet) .nas-attr-cell {
     position: relative;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    grid-template-rows: auto 1fr;
+    min-width: 0;
+}
+:is(.nas-sheet, .oni-sheet) .nas-attrs .nas-attr {
+    position: relative;
+    display: flex;
+    flex-direction: column;
     align-items: center;
-    column-gap: 6px;
+    justify-content: center;
+    gap: 6px;
     width: 100%;
     min-width: 0;
     height: auto;
-    min-height: 52px;
+    min-height: 64px;
     margin: 0;
-    padding: 6px 10px;
+    padding: 6px 8px;
     box-sizing: border-box;
-    border: 1px solid color-mix(in srgb, var(--nas-accent) 42%, transparent);
+    border: 1px solid color-mix(in srgb, var(--nas-accent) 48%, transparent);
     border-radius: 6px;
     background:
         linear-gradient(
             180deg,
-            color-mix(in srgb, var(--nas-accent) 12%, transparent),
+            color-mix(in srgb, var(--nas-accent) 14%, transparent),
             transparent 70%
         ),
-        rgba(9, 6, 7, 0.72);
+        rgba(9, 6, 7, 0.78);
     color: var(--na-text);
-    text-align: left;
+    text-align: center;
     line-height: 1;
     transition:
         transform var(--nas-dur-fast) var(--nas-ease),
         border-color var(--nas-dur-fast) var(--nas-ease),
         opacity var(--nas-dur-fast) var(--nas-ease);
 }
-:is(.nas-sheet, .oni-sheet) .nas-attr-name {
-    grid-column: 1 / -1;
+:is(.nas-sheet, .oni-sheet) .nas-attrs .nas-attr-name {
+    max-width: 100%;
     overflow: hidden;
-    font-family: var(--na-display);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-family: var(--na-body);
     font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 0.08em;
+    font-weight: 700;
+    letter-spacing: 0.06em;
     color: var(--na-muted);
 }
-:is(.nas-sheet, .oni-sheet) .nas-attr-value {
-    min-width: 0;
-    font-family: var(--na-body);
-    font-size: 22px;
-    font-weight: 700;
-    line-height: 1.1;
-    font-variant-numeric: tabular-nums;
+/* Nome do campo editável (Oni destravado): o próprio nome é o botão de teste. */
+:is(.nas-sheet, .oni-sheet) .nas-attrs button.nas-attr-name {
+    margin: 0;
+    padding: 0 4px;
+    border: 0;
+    border-radius: 4px;
+    background: none;
+    cursor: pointer;
+    line-height: 1;
+}
+:is(.nas-sheet, .oni-sheet) .nas-attrs button.nas-attr-name:hover {
     color: color-mix(in srgb, var(--nas-accent) 72%, #fff);
 }
-:is(.nas-sheet, .oni-sheet) .nas-attr-die {
-    font-size: 14px;
-    color: var(--na-muted);
-    transition: color var(--nas-dur-fast) var(--nas-ease);
+:is(.nas-sheet, .oni-sheet) .nas-attrs .nas-attr-value {
+    min-width: 0;
+    font-family: var(--na-body);
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1.05;
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+    color: color-mix(in srgb, var(--nas-accent) 72%, #fff);
 }
-:is(.nas-sheet, .oni-sheet) button.nas-attr:hover {
+/* Hover e foco realçam a caixa inteira na cor do atributo (--nas-accent). */
+:is(.nas-sheet, .oni-sheet) .nas-attrs button.nas-attr:is(:hover, :focus-visible) {
     border-color: color-mix(in srgb, var(--nas-accent) 85%, #fff);
+    background:
+        linear-gradient(
+            180deg,
+            color-mix(in srgb, var(--nas-accent) 26%, transparent),
+            transparent 80%
+        ),
+        rgba(9, 6, 7, 0.78);
     box-shadow: none;
     transform: translateY(-1px);
     transition-duration: var(--nas-dur);
 }
-:is(.nas-sheet, .oni-sheet) button.nas-attr:hover .nas-attr-die {
-    color: color-mix(in srgb, var(--nas-accent) 72%, #fff);
-}
-:is(.nas-sheet, .oni-sheet) button.nas-attr:active {
+:is(.nas-sheet, .oni-sheet) .nas-attrs button.nas-attr:active {
     transform: scale(0.97);
     transition-duration: var(--nas-dur-fast);
 }
-:is(.nas-sheet, .oni-sheet) label.nas-attr {
-    grid-template-columns: minmax(0, 1fr);
+/* Editável (Oni destravado): a caixa é um campo com o nome-botão e o número, do mesmo tamanho da caixa travada. */
+:is(.nas-sheet, .oni-sheet) .nas-attrs .nas-attr-field {
+    height: 64px;
+    gap: 2px;
+    padding: 4px 8px;
 }
-:is(.nas-sheet, .oni-sheet) input.nas-attr-value {
+:is(.nas-sheet, .oni-sheet) .nas-attrs .nas-attr-field:is(:hover, :focus-within) {
+    border-color: color-mix(in srgb, var(--nas-accent) 85%, #fff);
+    background:
+        linear-gradient(
+            180deg,
+            color-mix(in srgb, var(--nas-accent) 26%, transparent),
+            transparent 80%
+        ),
+        rgba(9, 6, 7, 0.78);
+}
+:is(.nas-sheet, .oni-sheet) .nas-attrs input.nas-attr-value {
     width: 100%;
-    height: 28px;
+    height: 30px;
     padding: 0;
     border: 0;
     border-radius: 4px;
     background: transparent;
-    text-align: left;
+    text-align: center;
     opacity: 1;
     appearance: textfield;
     -moz-appearance: textfield;
 }
-:is(.nas-sheet, .oni-sheet) label.nas-attr:is(:hover, :focus-within) {
-    border-color: color-mix(in srgb, var(--nas-accent) 85%, #fff);
+:is(.nas-sheet, .oni-sheet) .nas-attrs input.nas-attr-value::-webkit-inner-spin-button,
+:is(.nas-sheet, .oni-sheet) .nas-attrs input.nas-attr-value::-webkit-outer-spin-button {
+    appearance: none;
+    margin: 0;
 }
-
 :is(.nas-sheet, .oni-sheet)
     :is(
         button.nas-attr,
+        button.nas-attr-name,
         .nas-bar-values input,
         input.nas-attr-value
     ):focus-visible {
-    outline: 2px solid var(--na-gold);
+    outline: 2px solid var(--na-focus, var(--na-gold));
     outline-offset: 2px;
 }
-
-/* ---------- trilho de navegação ---------- */
-:is(.nas-sheet, .oni-sheet) .nas-navigation {
-    display: flex;
-    flex-direction: column;
-    min-width: 0;
-    min-height: 0;
-    padding: 10px 6px;
-    border-left: 1px solid rgba(216, 166, 96, 0.2);
-}
-:is(.nas-sheet, .oni-sheet) .nas-tabs-list {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 8px;
-    height: 100%;
-    min-height: 0;
-    margin: 0;
-    border: 0;
-    overflow: hidden auto;
-}
-:is(.nas-sheet, .oni-sheet) .nas-nav-item {
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: flex-start;
-    gap: 10px;
-    flex: 0 0 auto;
-    width: 100%;
-    height: auto;
-    margin: 0;
-    padding: 4px 8px;
-    border: 0;
-    border-radius: 8px;
-    background: transparent;
-    color: var(--na-muted);
-    text-align: left;
-}
-/* O core desenha outline e sombra em todo botão .active; aqui o estado ativo é a faixa vermelha. */
-:is(.nas-sheet, .oni-sheet) .nas-nav-item:is(.active, :focus, :hover) {
-    outline: none;
-    box-shadow: none;
-}
-:is(.nas-sheet, .oni-sheet) .nas-nav-item::before {
-    content: '';
-    position: absolute;
-    inset: 12px auto 12px 0;
-    width: 2px;
-    border-radius: 2px;
-    background: var(--na-red-hot);
-    box-shadow: 0 0 12px rgba(240, 58, 70, 0.7);
-    opacity: 0;
-    transform: scaleY(0.3);
-    transition:
-        opacity var(--nas-dur-fast) var(--nas-ease),
-        transform var(--nas-dur-fast) var(--nas-ease);
-}
-:is(.nas-sheet, .oni-sheet) .nas-nav-icon {
-    display: grid;
-    place-items: center;
-    flex: 0 0 54px;
-    width: 54px;
-    height: 54px;
-    box-sizing: border-box;
-    border: 2px solid rgba(216, 166, 96, 0.36);
-    border-radius: 50%;
-    background: radial-gradient(circle at 50% 35%, #2a1d1b, #0d0909);
-    box-shadow: inset 0 0 14px rgba(0, 0, 0, 0.85);
-    color: #d9cfc4;
-    font-size: 22px;
-    transition:
-        transform var(--nas-dur-fast) var(--nas-ease),
-        border-color var(--nas-dur-fast) var(--nas-ease);
-}
-:is(.nas-sheet, .oni-sheet) .nas-nav-text {
-    display: grid;
-    gap: 3px;
-    min-width: 0;
-}
-:is(.nas-sheet, .oni-sheet) .nas-nav-label {
-    font-family: var(--na-display);
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 0.06em;
-    line-height: 1.2;
-    text-transform: uppercase;
-    color: var(--na-text);
-}
-:is(.nas-sheet, .oni-sheet) .nas-nav-subtitle {
-    font-size: 12px;
-    line-height: 1.2;
-    color: var(--na-muted);
-}
-:is(.nas-sheet, .oni-sheet) .nas-nav-item:hover {
-    background: rgba(215, 149, 75, 0.08);
-}
-:is(.nas-sheet, .oni-sheet) .nas-nav-item:hover .nas-nav-icon {
-    border-color: rgba(216, 166, 96, 0.75);
-    transition-duration: var(--nas-dur);
-}
-:is(.nas-sheet, .oni-sheet) .nas-nav-item:active .nas-nav-icon {
-    transform: scale(0.95);
-}
-:is(.nas-sheet, .oni-sheet) .nas-nav-item.is-active {
-    background: linear-gradient(90deg, rgba(199, 15, 26, 0.28), transparent);
-}
-:is(.nas-sheet, .oni-sheet) .nas-nav-item.is-active::before {
-    opacity: 1;
-    transform: none;
-    transition-duration: var(--nas-dur);
-}
-:is(.nas-sheet, .oni-sheet) .nas-nav-item.is-active .nas-nav-icon {
-    border-color: var(--na-gold);
-    background: radial-gradient(circle at 50% 35%, #5a0d13, #1a0709);
-    box-shadow:
-        0 0 16px rgba(240, 58, 70, 0.4),
-        inset 0 0 12px rgba(0, 0, 0, 0.65);
-    color: #fff;
-}
-:is(.nas-sheet, .oni-sheet) .nas-nav-item:focus-visible {
-    outline: 2px solid var(--na-gold);
-    outline-offset: -2px;
-}
-
 /* ---------- abas ----------
    A entrada anima só na troca de aba (.is-entering, posto por _onNav): a ficha re-renderiza a
    cada campo salvo e a animação direto em .tab.active piscaria a aba inteira. */
@@ -2771,7 +3020,6 @@
 :is(.nas-sheet, .oni-sheet) :is(.nas-tab, .nas-tabs-list)::-webkit-scrollbar-thumb:hover {
     background: rgba(216, 166, 96, 0.5);
 }
-
 /* ---------- painéis ---------- */
 .nas-sheet .nas-panel {
     position: relative;
@@ -2840,7 +3088,7 @@
     height: 22px;
     border: 1px solid rgba(216, 166, 96, 0.34);
     border-radius: 50%;
-    font-size: 10px;
+    font-size: 12px;
     color: var(--na-gold);
 }
 /* O título nunca quebra; o texto auxiliar desce para a linha de baixo quando não cabe, nunca é cortado. */
@@ -2861,7 +3109,6 @@
     width: 24px;
     height: 24px;
 }
-
 /* ---------- formulário de lembretes (aba Estados) ---------- */
 .nas-sheet .nas-reminder-form {
     display: grid;
@@ -2893,92 +3140,6 @@
     height: 32px;
     white-space: nowrap;
 }
-
-/* ---------- janela estreita (mede a janela da ficha, não a tela) ---------- */
-@container (max-width: 1240px) {
-    .nas-sheet .nas-app {
-        grid-template-columns: 240px minmax(0, 1fr) 92px;
-        gap: 12px;
-        padding: 14px;
-    }
-    :is(.nas-sheet, .oni-sheet) .nas-navigation {
-        padding: 6px 0 6px 6px;
-    }
-    :is(.nas-sheet, .oni-sheet) .nas-nav-item {
-        flex-direction: column;
-        justify-content: center;
-        gap: 4px;
-        padding: 4px 2px;
-        text-align: center;
-    }
-    :is(.nas-sheet, .oni-sheet) .nas-nav-icon {
-        flex-basis: 40px;
-        width: 40px;
-        height: 40px;
-        font-size: 17px;
-    }
-    :is(.nas-sheet, .oni-sheet) .nas-nav-label {
-        font-family: var(--na-body);
-        font-size: 11px;
-        letter-spacing: 0;
-        text-transform: none;
-    }
-    :is(.nas-sheet, .oni-sheet) .nas-nav-subtitle {
-        display: none;
-    }
-    :is(.nas-sheet, .oni-sheet) .nas-attr-die {
-        display: none;
-    }
-    :is(.nas-sheet, .oni-sheet) .nas-attr {
-        padding: 6px 8px;
-    }
-}
-@container (max-width: 980px) {
-    .nas-sheet .nas-app {
-        grid-template-columns: 200px minmax(0, 1fr) 86px;
-        gap: 10px;
-        padding: 10px;
-    }
-    .nas-sheet .nas-workspace {
-        gap: 10px;
-    }
-    :is(.nas-sheet, .oni-sheet) .nas-topbar {
-        gap: 8px;
-    }
-    :is(.nas-sheet, .oni-sheet) .nas-bars {
-        gap: 4px;
-    }
-    :is(.nas-sheet, .oni-sheet) .nas-bar {
-        grid-template-columns: 84px minmax(0, 1fr) 124px;
-        gap: 8px;
-    }
-    :is(.nas-sheet, .oni-sheet) .nas-bar-values {
-        grid-template-columns: 56px 8px minmax(0, 1fr);
-        gap: 4px;
-    }
-    :is(.nas-sheet, .oni-sheet) .nas-bar-values input {
-        width: 56px;
-        height: 26px;
-    }
-    :is(.nas-sheet, .oni-sheet) .nas-quickroll {
-        flex-wrap: wrap;
-    }
-    :is(.nas-sheet, .oni-sheet) .nas-attrs {
-        flex-basis: 100%;
-        gap: 4px;
-    }
-    :is(.nas-sheet, .oni-sheet) .nas-attr {
-        min-height: 44px;
-        padding: 4px 6px;
-    }
-    :is(.nas-sheet, .oni-sheet) .nas-attr-name {
-        letter-spacing: 0.02em;
-    }
-    :is(.nas-sheet, .oni-sheet) .nas-attr-value {
-        font-size: 18px;
-    }
-}
-
 /* ---------- movimento reduzido ---------- */
 @media (prefers-reduced-motion: reduce) {
     :is(.nas-sheet, .oni-sheet) .window-content *,
@@ -2992,7 +3153,6 @@
         transform: none;
     }
 }
-
 /* ---------- Marcos e Formas: resumo em uma linha, texto completo recolhido ---------- */
 .nas-milestone-text {
     margin-top: 4px;
@@ -3000,7 +3160,7 @@
 .nas-milestone-text > summary {
     cursor: pointer;
     color: var(--na-muted);
-    font-size: 0.85em;
+    font-size: 12px;
     letter-spacing: 0.02em;
 }
 .nas-milestone-text > summary:hover {
@@ -3010,10 +3170,15 @@
     margin: 6px 0;
     color: var(--na-gold-soft);
 }
-
 /* ---------- Janelas de criação e nível: placa esmaltada ----------
    Compartilham a classe .nas-sheet com a ficha; o escopo duplo troca só estas janelas. */
-.nas-sheet:is(.nas-wizard, .nas-levelup, .nas-breathing-creator, .nas-kekkijutsu-creator, .oni-creation) {
+.nas-sheet:is(
+    .nas-wizard,
+    .nas-levelup,
+    .nas-breathing-creator,
+    .nas-kekkijutsu-creator,
+    .oni-creation
+) {
     --na-bg: var(--ne-bg);
     --na-bg-glow: transparent;
     --na-panel: var(--ne-panel);
@@ -3026,7 +3191,8 @@
     --na-red-hot: var(--ne-red);
     --na-blue: var(--ne-blue);
     --na-folego: var(--ne-amber);
-    --na-calm: var(--ne-ok);
+    /* Janelas de criação: destaque dourado da ficha (não o verde-azulado de --ne-ok). */
+    --na-calm: #d7954b;
     --na-text: var(--ne-text);
     --na-muted: var(--ne-muted);
     --na-radius: 2px;
@@ -3060,7 +3226,13 @@
 .nas-sheet.oni-creation .window-content {
     padding: 12px;
 }
-.nas-sheet:is(.nas-wizard, .nas-levelup, .nas-breathing-creator, .nas-kekkijutsu-creator, .oni-creation) {
+.nas-sheet:is(
+    .nas-wizard,
+    .nas-levelup,
+    .nas-breathing-creator,
+    .nas-kekkijutsu-creator,
+    .oni-creation
+) {
     .window-header {
         border-bottom: 1px solid var(--ne-line);
         background: var(--ne-panel);
@@ -3123,7 +3295,8 @@
         color: #fff;
         letter-spacing: 0;
     }
-    .window-content button:is(.nas-primary, .breath-save, .kek-create, .default, [autofocus]):hover {
+    .window-content
+        button:is(.nas-primary, .breath-save, .kek-create, .default, [autofocus]):hover {
         background: var(--ne-action-hover);
     }
     .window-content button:is(.is-active, .nas-primary) small {
@@ -3143,7 +3316,6 @@
         color: var(--ne-red);
     }
 }
-
 /* ---------- Criador de Respiração (homebrew) ---------- */
 .nas-breathing-creator {
     --bc-ink: var(--ne-bg);
@@ -3355,7 +3527,6 @@
         grid-template-columns: 1fr 1fr;
     }
 }
-
 /* Usuário de Duas Respirações: painel da Secundária e diálogo de Variação */
 .nas-sheet .nas-dual-wide {
     grid-column: 1 / -1;
@@ -3469,4 +3640,175 @@
 .nas-sheet .nas-dual-traits legend {
     padding: 0 4px;
     color: var(--na-gold);
+}
+/* ---------- marcos: uma linha por marco (nome, nível e números da regra) ---------- */
+.nas-sheet .nas-ms-line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 8px;
+}
+.nas-sheet .nas-ms-name {
+    min-width: 0;
+    font-weight: 600;
+}
+.nas-sheet .nas-ms-num {
+    padding: 0 6px;
+    border: 1px solid var(--na-line);
+    border-radius: 4px;
+    color: var(--na-gold-soft);
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+}
+.nas-sheet .nas-breath-desc > summary {
+    margin-top: 6px;
+}
+/* ---------- tabela de Formas: efeito em uma linha, texto completo recolhido com rolagem própria ---------- */
+/* Largura fixa: o efeito em uma linha (nowrap) não pode empurrar a tabela para fora do painel. */
+.nas-sheet .nas-forms-table {
+    table-layout: fixed;
+    width: 100%;
+}
+.nas-sheet .nas-forms-table th:nth-child(1) {
+    width: 30%;
+}
+.nas-sheet .nas-forms-table th:nth-child(2) {
+    width: 12%;
+}
+.nas-sheet .nas-forms-table th:nth-child(3) {
+    width: 14%;
+}
+.nas-sheet .nas-forms-table th:nth-child(4) {
+    width: 10%;
+}
+.nas-sheet .nas-forms-table th:nth-child(5) {
+    width: 16%;
+}
+.nas-sheet .nas-forms-table th:nth-child(6) {
+    width: 18%;
+}
+.nas-sheet .nas-forms-table .nas-form-effect-row td {
+    padding-top: 0;
+    overflow: hidden;
+}
+.nas-sheet .nas-form-effect {
+    min-width: 0;
+    color: var(--na-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.nas-sheet .nas-form-effect p {
+    margin: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.nas-sheet .nas-form-detail > .nas-ability-text {
+    max-height: 180px;
+    overflow: auto;
+}
+.nas-sheet .nas-ability-text table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+}
+/* Texto mínimo de 12px: <small> do navegador reduz para ~10,8px; as fichas usam small para hints e rótulos curtos. */
+:is(.nas-sheet, .oni-sheet) small {
+    font-size: 12px;
+}
+/* Fase 4 (ficha enxuta): Pacto em uma linha de estado + grade de 2 colunas; Liberação recolhida em <details>. */
+.nas-sheet .nas-pacto-state {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 0 0 8px;
+}
+.nas-sheet .nas-pacto-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+}
+.nas-sheet .nas-pacto-grid > .nas-inline-btn {
+    width: 100%;
+    justify-content: center;
+    text-align: center;
+}
+.nas-sheet .nas-pacto-details {
+    margin-top: 8px;
+}
+.nas-sheet .nas-pacto-details > summary {
+    cursor: pointer;
+    color: var(--na-gold-soft);
+    font-family: var(--na-display);
+}
+/* Origem e Classe (Combate): cada habilidade numa linha, com o rótulo da fonte e o botão Usar quando há regra. */
+.nas-sheet .nas-origin-abilities .nas-events li {
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 6px;
+}
+/* Fase 4 · Diálogos (nasDialog): altura pelo conteúdo. O .nas-sheet tem min-height 640px e min-width 960px, e o
+   Descer de nível usa a classe nas-sheet; a área preta vinha daí. */
+.nas-sheet.nas-levelup {
+    min-width: 0;
+    min-height: 0;
+}
+/* Cancelar discreto (secundário) e ação principal em destaque. DialogV2 põe data-action em cada botão, inclusive no
+   rodapé, então o seletor vale para confirm (yes/no) e para wait com buttons. Vem depois das regras de .default. */
+.application.dialog:is(.nas-dialog, :has(.nas-dialog))
+    :is(.window-content, .window-footer, footer)
+    button:is([data-action='no'], [data-action='cancel']) {
+    background: transparent;
+    border-color: var(--ne-line);
+    box-shadow: none;
+    color: var(--ne-muted);
+    font-weight: 500;
+}
+.application.dialog:is(.nas-dialog, :has(.nas-dialog))
+    :is(.window-content, .window-footer, footer)
+    button:is([data-action='no'], [data-action='cancel']):hover {
+    background: var(--ne-panel);
+    border-color: var(--ne-line-strong);
+    color: var(--ne-text);
+}
+.application.dialog:is(.nas-dialog, :has(.nas-dialog))
+    :is(.window-content, .window-footer, footer)
+    button:is([data-action='yes'], [data-action='confirm']) {
+    background: var(--ne-action);
+    border-color: var(--ne-action);
+    color: #fff;
+    font-weight: 700;
+}
+/* Fase 4 (diálogos): janelas com a classe nas-sheet (Descer, Subir, Resetar) herdam min-width 960px e min-height 640px
+   da ficha. Em diálogo a altura e a largura vêm do conteúdo; o corpo não tem largura mínima fixa. */
+.application.dialog.nas-sheet {
+    min-width: 0;
+    min-height: 0;
+}
+.nas-sheet .nas-levelup-body {
+    min-width: 0;
+}
+/* ---------- popup dos selects (todas as janelas do sistema) ----------
+   O popup nativo do Chromium pinta o fundo com o do próprio <select>. O fundo translúcido (rgba) das regras
+   acima saía cinza claro com texto claro por cima: ilegível. Aqui o select é opaco e escuro, e as opções também.
+   `.application` + :is() dá (0,2,1): vence as regras translúcidas de .nas-sheet e .oni-sheet, que são (0,1,1).
+   O destaque dourado da opção selecionada e do hover só aparece se o navegador honrar o estilo da opção. */
+.application:is(.nas-sheet, .oni-sheet, .nas-dialog, .naj-dialog, .naj-window) select {
+    background-color: #120c0d;
+    color: #f4efe8;
+    color-scheme: dark;
+}
+.application:is(.nas-sheet, .oni-sheet, .nas-dialog, .naj-dialog, .naj-window)
+    :is(option, optgroup) {
+    background-color: #120c0d;
+    color: #f4efe8;
+}
+.application:is(.nas-sheet, .oni-sheet, .nas-dialog, .naj-dialog, .naj-window)
+    option:is(:checked, :hover) {
+    background-color: #2a1416;
+    color: #e9c08a;
+}
+.application:is(.nas-sheet, .oni-sheet, .nas-dialog, .naj-dialog, .naj-window) option:disabled {
+    color: #6d625a;
 }

@@ -3,17 +3,17 @@
   "_key": "!items!e7f34c15ed9bc7f5",
   "name": "7º Estilo - Dança da Afeição",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_amor.webp",
   "system": {
     "breathing": "amor",
-    "catalogId": "",
+    "catalogId": "amor_07",
     "itemKey": "amor.7",
     "groupKey": "",
     "variantLabel": "",
     "order": 7,
-    "name": "Dança da Afeição",
-    "nameJp": "",
-    "sheet": "Respiração do Amor.md:220",
+    "name": "7º Estilo - Dança da Afeição",
+    "nameJp": "Shichi no Kata - Ai no Enbu",
+    "sheet": "Respiração do Amor.md:L220-L238",
     "maneuver": {
       "label": "Completa",
       "mode": "one",
@@ -23,7 +23,8 @@
     },
     "requiredBreathingLevel": 2,
     "levelsShared": false,
-    "note": "Shichi no Kata - Ai no Enbu Tipo de Manobra: Completa O praticante executa uma dança de cortes circulares que protege sua posição e pressiona o adversário, aproximando-o com o movimento final da arma. Os movimentos da dança são resolvidos por uma única rolagem de Acerto e não concedem ataques adicionais. O deslocamento forçado não poderá atravessar obstáculos nem transportar o inimigo para um espaço ocupado.",
+    "niveisSaoQuantidade": false,
+    "note": "",
     "levels": [
       {
         "level": 1,
@@ -36,6 +37,7 @@
           "pdr": null,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -70,8 +72,9 @@
         "requires": [],
         "choice": [],
         "unresolved": [],
-        "source": "Respiração do Amor.md",
-        "note": "Nível 1 - Não é possível utilizar."
+        "source": "Respiração do Amor.md:L228",
+        "note": "Nível 1 - Não é possível utilizar.",
+        "maneuver": null
       },
       {
         "level": 2,
@@ -79,12 +82,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Amor.md",
+        "mechanic": "ataque",
         "cost": {
           "pdr": 5,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -92,7 +95,7 @@
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
+          "roll": "acerto",
           "bonus": 0,
           "advantage": false,
           "count": 1,
@@ -102,10 +105,48 @@
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
+        "damage": [
+          {
+            "dice": "3d6",
+            "flat": 0,
+            "attrs": [
+              "DEX"
+            ],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Cortante",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
         "test": null,
         "apply": [],
-        "buff": [],
+        "buff": [
+          {
+            "target": "self",
+            "stat": "esquiva",
+            "value": 1,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": 1,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "+1 na próxima Esquiva até o início do próximo turno (L230)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
         "resource": [],
         "limits": {
           "perTurn": null,
@@ -118,9 +159,9 @@
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 2 - Realiza um ataque que causa 3d6 + DEX de Dano Cortante. Recebe +1 na próxima Esquiva até o início de seu próximo turno. 5 PDR."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração do Amor.md:L230",
         "note": "Nível 2 - Realiza um ataque que causa 3d6 + DEX de Dano Cortante. Recebe +1 na próxima Esquiva até o início de seu próximo turno. 5 PDR."
       },
       {
@@ -129,12 +170,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Amor.md",
+        "mechanic": "ataque",
         "cost": {
           "pdr": 6,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -142,7 +183,7 @@
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
+          "roll": "acerto",
           "bonus": 0,
           "advantage": false,
           "count": 1,
@@ -152,8 +193,43 @@
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
-        "test": null,
+        "damage": [
+          {
+            "dice": "4d6",
+            "flat": 0,
+            "attrs": [
+              "DEX"
+            ],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Cortante",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": {
+          "attr": "FOR",
+          "cd": {
+            "base": 10,
+            "attrs": [
+              "CAR"
+            ],
+            "levelHalf": false,
+            "fromRoll": "",
+            "perDamage": null
+          },
+          "onSuccess": "nada",
+          "onFail": "nada",
+          "once": "nenhum",
+          "who": "alvo"
+        },
         "apply": [],
         "buff": [],
         "resource": [],
@@ -168,9 +244,9 @@
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 3 - O dano aumenta para 4d6 + DEX. Se acertar, poderá tentar atrair o alvo 1,5m para perto, exigindo FOR contra CD 10 + CAR do praticante. 6 PDR."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração do Amor.md:L232",
         "note": "Nível 3 - O dano aumenta para 4d6 + DEX. Se acertar, poderá tentar atrair o alvo 1,5m para perto, exigindo FOR contra CD 10 + CAR do praticante. 6 PDR."
       },
       {
@@ -179,12 +255,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Amor.md",
+        "mechanic": "ataque",
         "cost": {
           "pdr": 7,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -192,7 +268,7 @@
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
+          "roll": "acerto",
           "bonus": 0,
           "advantage": false,
           "count": 1,
@@ -202,9 +278,61 @@
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
-        "test": null,
-        "apply": [],
+        "damage": [
+          {
+            "dice": "5d6",
+            "flat": 0,
+            "attrs": [
+              "DEX"
+            ],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Cortante",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": {
+          "attr": "FOR",
+          "cd": {
+            "base": 10,
+            "attrs": [
+              "CAR"
+            ],
+            "levelHalf": false,
+            "fromRoll": "",
+            "perDamage": null
+          },
+          "onSuccess": "nada",
+          "onFail": "status",
+          "once": "nenhum",
+          "who": "alvo"
+        },
+        "apply": [
+          {
+            "status": "desequilibrado",
+            "dice": "",
+            "flat": 0,
+            "amountAttrs": [],
+            "perTurn": false,
+            "duration": {
+              "turns": null,
+              "until": ""
+            },
+            "stacking": "nenhum",
+            "condition": "falha-no-teste",
+            "once": false,
+            "test": null,
+            "recover": ""
+          }
+        ],
         "buff": [],
         "resource": [],
         "limits": {
@@ -218,16 +346,20 @@
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 4 - O dano aumenta para 5d6 + DEX. Caso o inimigo falhe no teste de FOR, também recebe Desequilibrado. 7 PDR."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração do Amor.md:L234",
         "note": "Nível 4 - O dano aumenta para 5d6 + DEX. Caso o inimigo falhe no teste de FOR, também recebe Desequilibrado. 7 PDR."
       }
     ],
     "variants": [],
     "effects": [],
     "uncertain": [],
-    "unresolved": [],
+    "unresolved": [
+      "L232: a atração de 1,5 m para perto depende do teste de FOR do alvo (CD 10 + CAR): o deslocamento forçado sem condição não tem campo; só o teste é tipado.",
+      "L236: os movimentos da dança são uma rolagem e não concedem ataques adicionais: escopo sem campo.",
+      "L238: o deslocamento forçado não atravessa obstáculos nem transporta o inimigo para espaço ocupado: sem campo."
+    ],
     "source": "Respiração do Amor.md"
   },
   "folder": "eb8834add5ea4769",

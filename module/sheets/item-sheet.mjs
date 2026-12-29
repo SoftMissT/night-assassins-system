@@ -56,6 +56,7 @@ export class NasItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
             isWeapon: item.type === 'weapon',
             isForm: item.type === 'form',
             isFormData: FORM_ITEM_LABELS[item.type] !== undefined,
+            isKekkijutsu: item.type === 'kekkijutsu',
             formTypeLabel: FORM_ITEM_LABELS[item.type] ?? '',
             isSpecial: item.type === 'weapon' && sys.category === 'especial',
             showProficiency: onSlayer,
@@ -66,6 +67,24 @@ export class NasItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
                 label: c.label,
                 selected: id === sys.category,
             })),
+            // Alcance para a regra de Paralisia (Tipos de Status:209-221): '' segue o tipo da arma (weaponIsMelee).
+            reachOptions: [
+                {
+                    id: '',
+                    label: 'Automático (pelo tipo)',
+                    selected: !sys.reach,
+                },
+                {
+                    id: 'corpo',
+                    label: 'Corpo a corpo',
+                    selected: sys.reach === 'corpo',
+                },
+                {
+                    id: 'alcance',
+                    label: 'Alcance',
+                    selected: sys.reach === 'alcance',
+                },
+            ],
             rarities: Object.entries(RARITIES).map(([id, label]) => ({
                 id,
                 label,

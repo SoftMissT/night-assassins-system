@@ -3,7 +3,7 @@
   "_key": "!items!94d330ffbcc1fb04",
   "name": "4ª Presa - Triture em Pedaços",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_besta.webp",
   "system": {
     "breathing": "besta",
     "catalogId": "besta_04",
@@ -11,9 +11,9 @@
     "groupKey": "",
     "variantLabel": "",
     "order": 4,
-    "name": "Triture em Pedaços",
-    "nameJp": "",
-    "sheet": "Respiração da Besta.md:86",
+    "name": "4ª Presa - Triture em Pedaços",
+    "nameJp": "Shi no Kiba - Kiri Komazaki",
+    "sheet": "Respiração da Besta.md:L90-L104",
     "maneuver": {
       "label": "Única",
       "mode": "one",
@@ -23,7 +23,8 @@
     },
     "requiredBreathingLevel": 1,
     "levelsShared": false,
-    "note": "Shi no Kiba - Kiri Komazaki Tipo de Manobra: Única O praticante executa cortes diagonais consecutivos, aumentando a quantidade de ataques realizados durante sua Ação de Ataque. Os ataques adicionais exigem rolagens de Acerto próprias e não concedem novas Ações de Ataque. Combinação com a 5ª Presa: Quando utilizada com Executor Maluco, os ataques adicionais poderão reproduzir o ciclone ofensivo daquela técnica, aplicando seu dano e sua área de efeito.",
+    "niveisSaoQuantidade": false,
+    "note": "",
     "levels": [
       {
         "level": 1,
@@ -31,12 +32,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Besta.md",
+        "mechanic": "ataque-extra",
         "cost": {
           "pdr": 2,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -44,17 +45,39 @@
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
+          "roll": "acerto",
           "bonus": 0,
           "advantage": false,
           "count": 1,
           "perAttackRoll": false,
           "vs": "nenhum",
           "critical": "nenhum",
-          "extraAttacks": 0,
+          "extraAttacks": 1,
           "conditionalBonus": []
         },
-        "damage": [],
+        "damage": [
+          {
+            "dice": "",
+            "flat": 0,
+            "attrs": [],
+            "weapon": {
+              "mode": "soma",
+              "multiplier": 1,
+              "attrsBefore": []
+            },
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "da-arma",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
         "test": null,
         "apply": [],
         "buff": [],
@@ -70,9 +93,9 @@
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 1 - Realiza 1 Ataque Padrão adicional quando utilizar sua Ação de Ataque para executar um Ataque Padrão. 2 PDR."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração da Besta.md:L94; Respiração da Besta.md:L102; Respiração da Besta.md:L104",
         "note": "Nível 1 - Realiza 1 Ataque Padrão adicional quando utilizar sua Ação de Ataque para executar um Ataque Padrão. 2 PDR."
       },
       {
@@ -81,12 +104,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Besta.md",
+        "mechanic": "ataque-extra",
         "cost": {
           "pdr": 2,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -94,17 +117,39 @@
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
+          "roll": "acerto",
           "bonus": 0,
           "advantage": false,
           "count": 1,
           "perAttackRoll": false,
           "vs": "nenhum",
           "critical": "nenhum",
-          "extraAttacks": 0,
+          "extraAttacks": 1,
           "conditionalBonus": []
         },
-        "damage": [],
+        "damage": [
+          {
+            "dice": "",
+            "flat": 0,
+            "attrs": [],
+            "weapon": {
+              "mode": "soma",
+              "multiplier": 1,
+              "attrsBefore": []
+            },
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "da-arma",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
         "test": null,
         "apply": [],
         "buff": [],
@@ -120,9 +165,9 @@
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 2 - Poderá realizar 1 Ataque Padrão adicional após executar um Ataque Padrão ou uma Técnica de Ataque. 2 PDR."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração da Besta.md:L96; Respiração da Besta.md:L102; Respiração da Besta.md:L104",
         "note": "Nível 2 - Poderá realizar 1 Ataque Padrão adicional após executar um Ataque Padrão ou uma Técnica de Ataque. 2 PDR."
       },
       {
@@ -131,12 +176,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Besta.md",
+        "mechanic": "ataque-extra",
         "cost": {
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -144,17 +189,39 @@
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
+          "roll": "acerto",
           "bonus": 0,
           "advantage": false,
           "count": 1,
           "perAttackRoll": false,
           "vs": "nenhum",
           "critical": "nenhum",
-          "extraAttacks": 0,
+          "extraAttacks": 2,
           "conditionalBonus": []
         },
-        "damage": [],
+        "damage": [
+          {
+            "dice": "",
+            "flat": 0,
+            "attrs": [],
+            "weapon": {
+              "mode": "soma",
+              "multiplier": 1,
+              "attrsBefore": []
+            },
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "da-arma",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
         "test": null,
         "apply": [],
         "buff": [],
@@ -170,9 +237,9 @@
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 3 - A quantidade aumenta para 2 Ataques Padrão adicionais. 3 PDR."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração da Besta.md:L98; Respiração da Besta.md:L102; Respiração da Besta.md:L104",
         "note": "Nível 3 - A quantidade aumenta para 2 Ataques Padrão adicionais. 3 PDR."
       },
       {
@@ -181,12 +248,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Besta.md",
+        "mechanic": "ataque-extra",
         "cost": {
           "pdr": 4,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -194,20 +261,60 @@
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
+          "roll": "acerto",
           "bonus": 0,
           "advantage": false,
           "count": 1,
           "perAttackRoll": false,
           "vs": "nenhum",
           "critical": "nenhum",
-          "extraAttacks": 0,
+          "extraAttacks": 2,
           "conditionalBonus": []
         },
-        "damage": [],
+        "damage": [
+          {
+            "dice": "",
+            "flat": 0,
+            "attrs": [],
+            "weapon": {
+              "mode": "soma",
+              "multiplier": 1,
+              "attrsBefore": []
+            },
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "da-arma",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
         "test": null,
         "apply": [],
-        "buff": [],
+        "buff": [
+          {
+            "target": "self",
+            "stat": "acerto",
+            "value": 2,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "ataque",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "ataques adicionais desta Forma (L100)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
         "resource": [],
         "limits": {
           "perTurn": null,
@@ -220,16 +327,20 @@
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 4 - Igual ao nível anterior, porém os ataques adicionais recebem +2 nas rolagens de Acerto. 4 PDR."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração da Besta.md:L100; Respiração da Besta.md:L102; Respiração da Besta.md:L104",
         "note": "Nível 4 - Igual ao nível anterior, porém os ataques adicionais recebem +2 nas rolagens de Acerto. 4 PDR."
       }
     ],
     "variants": [],
     "effects": [],
     "uncertain": [],
-    "unresolved": [],
+    "unresolved": [
+      "L102: os ataques adicionais exigem rolagens próprias e não concedem novas Ações de Ataque: sem campo.",
+      "L104: combinação com a 5ª Presa (ciclone por ataque adicional): sem campo de combinação entre Formas.",
+      "L96: o ataque adicional do N2 vale após Ataque Padrão ou Técnica de Ataque, sem exigir a Ação de Ataque: gatilho sem campo."
+    ],
     "source": "Respiração da Besta.md"
   },
   "folder": "0eb9f7f8748557ff",

@@ -1,0 +1,15 @@
+{
+  "_id": "0f83daa7f7fbf07f",
+  "_key": "!macros!0f83daa7f7fbf07f",
+  "name": "Liberar Trocas a Jogadores (Mestre)",
+  "type": "script",
+  "scope": "global",
+  "img": "icons/svg/coins.svg",
+  "command": "if (!game.user.isGM) return ui.notifications.warn('Somente o Mestre.');\nconst { pickActor } = await import('/systems/night-assassins/module/apps/gm-macros.mjs');\nconst { setTradeOpen } = await import('/systems/night-assassins/module/apps/trade.mjs');\nconst actor = await pickActor({ types: ['slayer'], title: 'Liberar Trocas a Jogadores' });\nif (!actor) return;\nconst open = actor.getFlag('night-assassins', 'tradeOpen') !== true;\nawait setTradeOpen(actor, open);\nui.notifications.info(actor.name + ': trocas ' + (open ? 'liberadas' : 'fechadas') + ' para jogadores.');\n",
+  "folder": null,
+  "sort": 700,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

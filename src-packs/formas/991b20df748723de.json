@@ -1,0 +1,46 @@
+{
+  "_id": "991b20df748723de",
+  "_key": "!items!991b20df748723de",
+  "name": "Passiva Especial - Imitação",
+  "type": "breathing-passive",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_corvo.webp",
+  "system": {
+    "breathing": "corvo",
+    "order": 2,
+    "name": "Passiva Especial - Imitação",
+    "nameJp": "",
+    "sheet": "Respiração do Corvo.md:Respiração do Corvo.md:L75-L89",
+    "kind": "passiva",
+    "note": "",
+    "effects": [
+      {
+        "name": "Imitação de voz",
+        "note": "com o traço Audição Aguçada, reproduz vozes ouvidas claramente (L77)"
+      },
+      {
+        "name": "Desvantagem na percepção",
+        "note": "o observador tem Desvantagem quando não vê quem fala (L85)"
+      }
+    ],
+    "uncertain": [],
+    "unresolved": [
+      "L79: a voz precisa ter sido ouvida por 1 minuto fora de combate ou 3 rodadas em combate: condição de tempo sem campo.",
+      "L83: suspeita resolvida por teste de CAR contra Percepção baseada em SAB do observador: teste sem campo.",
+      "L89: a imitação não revela idiomas ou informações desconhecidas: limite sem campo."
+    ],
+    "source": "Respiração do Corvo.md:L77;L79;L83;L85;L87;L89",
+    "resources": [],
+    "states": [],
+    "limits": {
+      "perTurn": null,
+      "perCombat": null,
+      "perRound": null,
+      "cooldown": null
+    }
+  },
+  "folder": "1608c7ad3238366b",
+  "sort": 70,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

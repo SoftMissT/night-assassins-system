@@ -3,17 +3,17 @@
   "_key": "!items!f15f0ad9ef8097fe",
   "name": "10ª Forma - Tsunami da Criação Primordial",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_tinta.webp",
   "system": {
     "breathing": "tinta",
-    "catalogId": "",
+    "catalogId": "tinta_11",
     "itemKey": "tinta.10",
     "groupKey": "",
     "variantLabel": "",
     "order": 10,
-    "name": "Tsunami da Criação Primordial",
-    "nameJp": "",
-    "sheet": "Respiração da Tinta.md:307",
+    "name": "10ª Forma - Tsunami da Criação Primordial",
+    "nameJp": "Jū no Kata - Banbutsu Sōzō no Tsunami",
+    "sheet": "Respiração da Tinta.md:L309-L339",
     "maneuver": {
       "label": "Completa",
       "mode": "one",
@@ -23,7 +23,8 @@
     },
     "requiredBreathingLevel": 1,
     "levelsShared": false,
-    "note": "Jū no Kata - Banbutsu Sōzō no Tsunami Tipo de Manobra: Completa O praticante transforma o campo de batalha em uma enorme pintura espiritual, criando um Domínio que fortalece aliados e dificulta a movimentação inimiga.",
+    "niveisSaoQuantidade": false,
+    "note": "",
     "levels": [
       {
         "level": 1,
@@ -31,12 +32,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Tinta.md",
+        "mechanic": "utilidade",
         "cost": {
           "pdr": 9,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -57,22 +58,115 @@
         "damage": [],
         "test": null,
         "apply": [],
-        "buff": [],
-        "resource": [],
+        "buff": [
+          {
+            "target": "aliado",
+            "stat": "acerto",
+            "value": 1,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": 3,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "Azul: +1 no primeiro ataque de cada turno dentro do Domínio (L329)",
+            "minBreathingLevel": null,
+            "when": ""
+          },
+          {
+            "target": "aliado",
+            "stat": "defesa",
+            "value": 1,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": 1,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "Amarelo: +1 na primeira Defesa de cada turno (L327)",
+            "minBreathingLevel": null,
+            "when": ""
+          },
+          {
+            "target": "aliado",
+            "stat": "rd",
+            "value": 2,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": 3,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "Branco: Redução de Dano física 2 (L331)",
+            "minBreathingLevel": null,
+            "when": ""
+          },
+          {
+            "target": "aliado",
+            "stat": "dano-final",
+            "value": 2,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": 1,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "Vermelho: +2 de Concussão no primeiro ataque bem-sucedido de cada turno do aliado (L335)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
+        "resource": [
+          {
+            "name": "PDV",
+            "target": "aliado",
+            "gain": 0,
+            "spend": 0,
+            "cap": null,
+            "when": "turno",
+            "per": null,
+            "condition": "Verde: recupera 1d4 de PDV no início do turno (L333)",
+            "mode": "",
+            "dice": "1d4",
+            "attrs": [],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
         "limits": {
           "perTurn": null,
           "perCombat": null,
           "perRound": null,
           "cooldown": null
         },
-        "area": null,
+        "area": {
+          "shape": "circulo",
+          "radius": 9,
+          "length": null,
+          "maxTargets": null,
+          "includesAllies": true,
+          "turns": 3
+        },
         "move": null,
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 1 - Cria um Domínio de 9m de raio durante 3 turnos, concedendo os benefícios reduzidos dos Kanjis de suporte. 9 PDR."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração da Tinta.md:L315; Respiração da Tinta.md:L333; Respiração da Tinta.md:L331; Respiração da Tinta.md:L335",
         "note": "Nível 1 - Cria um Domínio de 9m de raio durante 3 turnos, concedendo os benefícios reduzidos dos Kanjis de suporte. 9 PDR."
       },
       {
@@ -81,12 +175,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Tinta.md",
+        "mechanic": "utilidade",
         "cost": {
           "pdr": 11,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -107,22 +201,117 @@
         "damage": [],
         "test": null,
         "apply": [],
-        "buff": [],
-        "resource": [],
+        "buff": [
+          {
+            "target": "aliado",
+            "stat": "acerto",
+            "value": 1,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": 3,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "Azul: +1 no primeiro ataque de cada turno dentro do Domínio (L329)",
+            "minBreathingLevel": null,
+            "when": ""
+          },
+          {
+            "target": "aliado",
+            "stat": "defesa",
+            "value": 1,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": 1,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "Amarelo: +1 na primeira Defesa de cada turno (L327)",
+            "minBreathingLevel": null,
+            "when": ""
+          },
+          {
+            "target": "aliado",
+            "stat": "rd",
+            "value": 2,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": 3,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "Branco: Redução de Dano física 2 (L331)",
+            "minBreathingLevel": null,
+            "when": ""
+          },
+          {
+            "target": "aliado",
+            "stat": "dano-final",
+            "value": 2,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": 1,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "Vermelho: +2 de Concussão no primeiro ataque bem-sucedido de cada turno do aliado (L335)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
+        "resource": [
+          {
+            "name": "PDV",
+            "target": "aliado",
+            "gain": 0,
+            "spend": 0,
+            "cap": null,
+            "when": "turno",
+            "per": null,
+            "condition": "Verde: recupera 1d4 de PDV no início do turno (L333)",
+            "mode": "",
+            "dice": "1d4",
+            "attrs": [],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
         "limits": {
           "perTurn": null,
           "perCombat": null,
           "perRound": null,
           "cooldown": null
         },
-        "area": null,
+        "area": {
+          "shape": "circulo",
+          "radius": 9,
+          "length": null,
+          "maxTargets": null,
+          "includesAllies": true,
+          "turns": 3
+        },
         "move": null,
         "range": null,
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 2 - Inimigos dentro da área sofrem Terreno Difícil e −2 em testes de resistência contra Formas da Tinta. 11 PDR."
+          "L317: inimigos na área sofrem Terreno Difícil e −2 em testes de resistência contra Formas da Tinta: efeito de área sem campo (exceção nominal)."
         ],
+        "maneuver": null,
+        "source": "Respiração da Tinta.md:L317; Respiração da Tinta.md:L333; Respiração da Tinta.md:L331; Respiração da Tinta.md:L335",
         "note": "Nível 2 - Inimigos dentro da área sofrem Terreno Difícil e −2 em testes de resistência contra Formas da Tinta. 11 PDR."
       },
       {
@@ -131,12 +320,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Tinta.md",
+        "mechanic": "utilidade",
         "cost": {
           "pdr": 13,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -157,22 +346,117 @@
         "damage": [],
         "test": null,
         "apply": [],
-        "buff": [],
-        "resource": [],
+        "buff": [
+          {
+            "target": "aliado",
+            "stat": "acerto",
+            "value": 1,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": 3,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "Azul: +1 no primeiro ataque de cada turno dentro do Domínio (L329)",
+            "minBreathingLevel": null,
+            "when": ""
+          },
+          {
+            "target": "aliado",
+            "stat": "defesa",
+            "value": 1,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": 1,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "Amarelo: +1 na primeira Defesa de cada turno (L327)",
+            "minBreathingLevel": null,
+            "when": ""
+          },
+          {
+            "target": "aliado",
+            "stat": "rd",
+            "value": 2,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": 3,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "Branco: Redução de Dano física 2 (L331)",
+            "minBreathingLevel": null,
+            "when": ""
+          },
+          {
+            "target": "aliado",
+            "stat": "dano-final",
+            "value": 2,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": 1,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "Vermelho: +2 de Concussão no primeiro ataque bem-sucedido de cada turno do aliado (L335)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
+        "resource": [
+          {
+            "name": "PDV",
+            "target": "aliado",
+            "gain": 0,
+            "spend": 0,
+            "cap": null,
+            "when": "turno",
+            "per": null,
+            "condition": "Verde: recupera 1d4 de PDV no início do turno (L333)",
+            "mode": "",
+            "dice": "1d4",
+            "attrs": [],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
         "limits": {
           "perTurn": null,
           "perCombat": null,
           "perRound": null,
           "cooldown": null
         },
-        "area": null,
+        "area": {
+          "shape": "circulo",
+          "radius": 9,
+          "length": null,
+          "maxTargets": null,
+          "includesAllies": true,
+          "turns": 3
+        },
         "move": null,
         "range": null,
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 3 - Uma vez por rodada, poderá utilizar sua Reação para reposicionar um aliado voluntário até outro ponto desocupado dentro da área, sem provocar Ataques de Oportunidade. 13 PDR."
+          "L319: uma vez por rodada, a Reação reposiciona um aliado voluntário dentro da área, sem Ataques de Oportunidade: reposicionamento sem campo (exceção nominal)."
         ],
+        "maneuver": null,
+        "source": "Respiração da Tinta.md:L319; Respiração da Tinta.md:L333; Respiração da Tinta.md:L331; Respiração da Tinta.md:L335",
         "note": "Nível 3 - Uma vez por rodada, poderá utilizar sua Reação para reposicionar um aliado voluntário até outro ponto desocupado dentro da área, sem provocar Ataques de Oportunidade. 13 PDR."
       },
       {
@@ -181,13 +465,22 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Tinta.md",
+        "mechanic": "utilidade",
         "cost": {
           "pdr": 16,
           "pdrVariable": null,
           "pdrCondition": "sempre",
-          "extras": [],
+          "pdrSucesso": null,
+          "extras": [
+            {
+              "kind": "exaustao",
+              "amount": 2,
+              "when": "apos-execucao",
+              "resource": "",
+              "all": false,
+              "max": null
+            }
+          ],
           "upkeep": null,
           "pdv": null
         },
@@ -207,34 +500,127 @@
         "damage": [],
         "test": null,
         "apply": [],
-        "buff": [],
-        "resource": [],
+        "buff": [
+          {
+            "target": "aliado",
+            "stat": "acerto",
+            "value": 1,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": 3,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "Azul: +1 no primeiro ataque de cada turno dentro do Domínio (L329)",
+            "minBreathingLevel": null,
+            "when": ""
+          },
+          {
+            "target": "aliado",
+            "stat": "defesa",
+            "value": 1,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": 1,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "Amarelo: +1 na primeira Defesa de cada turno (L327)",
+            "minBreathingLevel": null,
+            "when": ""
+          },
+          {
+            "target": "aliado",
+            "stat": "rd",
+            "value": 2,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": 3,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "Branco: Redução de Dano física 2 (L331)",
+            "minBreathingLevel": null,
+            "when": ""
+          },
+          {
+            "target": "aliado",
+            "stat": "dano-final",
+            "value": 2,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": 1,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "Vermelho: +2 de Concussão no primeiro ataque bem-sucedido de cada turno do aliado (L335)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
+        "resource": [
+          {
+            "name": "PDV",
+            "target": "aliado",
+            "gain": 0,
+            "spend": 0,
+            "cap": null,
+            "when": "turno",
+            "per": null,
+            "condition": "Verde: recupera 1d4 de PDV no início do turno (L333)",
+            "mode": "",
+            "dice": "1d4",
+            "attrs": [],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
         "limits": {
           "perTurn": null,
           "perCombat": null,
           "perRound": null,
           "cooldown": null
         },
-        "area": null,
+        "area": {
+          "shape": "circulo",
+          "radius": 12,
+          "length": null,
+          "maxTargets": null,
+          "includesAllies": true,
+          "turns": 3
+        },
         "move": null,
         "range": null,
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 4 - A área aumenta para 12m. Cada aliado protegido poderá evitar uma única vez ser reduzido a 0 PDV por um ataque, permanecendo com 1 PDV. 16 PDR e 2 Exaustões."
+          "L321: cada aliado protegido evita uma vez ser reduzido a 0 PDV, ficando com 1 PDV: sem campo (exceção nominal)."
         ],
+        "maneuver": null,
+        "source": "Respiração da Tinta.md:L321; Respiração da Tinta.md:L333; Respiração da Tinta.md:L331; Respiração da Tinta.md:L335",
         "note": "Nível 4 - A área aumenta para 12m. Cada aliado protegido poderá evitar uma única vez ser reduzido a 0 PDV por um ataque, permanecendo com 1 PDV. 16 PDR e 2 Exaustões."
       }
     ],
     "variants": [],
-    "effects": [
-      {
-        "name": "Benefícios do Domínio",
-        "note": "Enquanto estiverem dentro da área, os aliados recebem: Amarelo: +1 em testes de Percepção visual e na primeira Defesa de cada turno. Azul: +1 no Acerto do primeiro ataque de cada turno. Branco: Redução de Dano físico 2. Verde: Recupera 1d4 de PDV no início de seu turno. Vermelho: +2 de Concussão no primeiro ataque bem-sucedido de cada turno. Esses benefícios não ocupam espaços de manutenção e não se acumulam com Kanjis comuns da mesma cor. O Domínio termina após 3 turnos ou imediatamente se o praticante ficar Atordoado ou Inconsciente."
-      }
-    ],
+    "effects": [],
     "uncertain": [],
-    "unresolved": [],
+    "unresolved": [
+      "L337: os benefícios do Domínio não ocupam espaços de manutenção e não se acumulam com Kanjis comuns da mesma cor: sem campo.",
+      "L339: o Domínio termina após 3 turnos ou se o praticante ficar Atordoado ou Inconsciente: encerramento sem campo."
+    ],
     "source": "Respiração da Tinta.md"
   },
   "folder": "849df7619d38ed0e",

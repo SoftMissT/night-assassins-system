@@ -3,7 +3,7 @@
   "_key": "!items!d579f11f758016f0",
   "name": "5ª Forma - Espírito da Lua, A Curva da Calamidade",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_lua.webp",
   "system": {
     "breathing": "lua",
     "catalogId": "lua_05",
@@ -11,9 +11,9 @@
     "groupKey": "",
     "variantLabel": "",
     "order": 5,
-    "name": "Espírito da Lua, A Curva da Calamidade",
-    "nameJp": "",
-    "sheet": "Respiração da Lua.md:198",
+    "name": "5ª Forma - Espírito da Lua, A Curva da Calamidade",
+    "nameJp": "Go no Kata - Geppaku Saika",
+    "sheet": "Respiração da Lua.md:L198-L220",
     "maneuver": {
       "label": "Ataque",
       "mode": "one",
@@ -23,7 +23,8 @@
     },
     "requiredBreathingLevel": 1,
     "levelsShared": false,
-    "note": "Go no Kata - Geppaku Saika Tipo de Manobra: Ataque O praticante cria um vórtice de cortes crescentes sobrepostos, atingindo inimigos próximos com movimentos de trajetória irregular. Poderá atingir até três inimigos em um raio de 3m. Cada alvo realiza sua própria Defesa contra uma rolagem de Acerto do praticante com +3. Somente Bloqueio poderá ser utilizado contra esta Forma. Cada inimigo poderá ser atingido somente uma vez por execução.",
+    "niveisSaoQuantidade": false,
+    "note": "",
     "levels": [
       {
         "level": 1,
@@ -31,12 +32,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Lua.md",
+        "mechanic": "ataque-area",
         "cost": {
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -44,17 +45,38 @@
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
-          "bonus": 0,
+          "roll": "acerto",
+          "bonus": 3,
           "advantage": false,
           "count": 1,
-          "perAttackRoll": false,
-          "vs": "nenhum",
+          "perAttackRoll": true,
+          "vs": "defesa",
           "critical": "nenhum",
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
+        "damage": [
+          {
+            "dice": "",
+            "flat": 0,
+            "attrs": [
+              "FDV",
+              "DEX"
+            ],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Cortante",
+            "scope": "area",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
         "test": null,
         "apply": [],
         "buff": [],
@@ -65,14 +87,21 @@
           "perRound": null,
           "cooldown": null
         },
-        "area": null,
+        "area": {
+          "shape": "circulo",
+          "radius": 3,
+          "length": null,
+          "maxTargets": 3,
+          "includesAllies": false,
+          "turns": null
+        },
         "move": null,
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 1 - Causa FDV + DEX de Dano Cortante por inimigo atingido. 3 PDR."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração da Lua.md:L212; Respiração da Lua.md:L204; Respiração da Lua.md:L206; Respiração da Lua.md:L208; Respiração da Lua.md:L210; Respiração da Lua.md:L220",
         "note": "Nível 1 - Causa FDV + DEX de Dano Cortante por inimigo atingido. 3 PDR."
       },
       {
@@ -81,12 +110,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Lua.md",
+        "mechanic": "ataque-area",
         "cost": {
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -94,17 +123,55 @@
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
-          "bonus": 0,
+          "roll": "acerto",
+          "bonus": 3,
           "advantage": false,
           "count": 1,
-          "perAttackRoll": false,
-          "vs": "nenhum",
+          "perAttackRoll": true,
+          "vs": "defesa",
           "critical": "nenhum",
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
+        "damage": [
+          {
+            "dice": "",
+            "flat": 0,
+            "attrs": [
+              "FDV",
+              "DEX"
+            ],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Cortante",
+            "scope": "area",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          },
+          {
+            "dice": "1d8",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Cortante",
+            "scope": "area",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
         "test": null,
         "apply": [],
         "buff": [],
@@ -115,14 +182,21 @@
           "perRound": null,
           "cooldown": null
         },
-        "area": null,
+        "area": {
+          "shape": "circulo",
+          "radius": 3,
+          "length": null,
+          "maxTargets": 3,
+          "includesAllies": false,
+          "turns": null
+        },
         "move": null,
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 2 - O dano aumenta para FDV + DEX + 1d8. 3 PDR."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração da Lua.md:L214; Respiração da Lua.md:L204; Respiração da Lua.md:L206; Respiração da Lua.md:L208; Respiração da Lua.md:L210; Respiração da Lua.md:L220",
         "note": "Nível 2 - O dano aumenta para FDV + DEX + 1d8. 3 PDR."
       },
       {
@@ -131,12 +205,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Lua.md",
+        "mechanic": "ataque-area",
         "cost": {
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -144,17 +218,55 @@
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
-          "bonus": 0,
+          "roll": "acerto",
+          "bonus": 3,
           "advantage": false,
           "count": 1,
-          "perAttackRoll": false,
-          "vs": "nenhum",
+          "perAttackRoll": true,
+          "vs": "defesa",
           "critical": "nenhum",
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
+        "damage": [
+          {
+            "dice": "",
+            "flat": 0,
+            "attrs": [
+              "FDV",
+              "DEX"
+            ],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Cortante",
+            "scope": "area",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          },
+          {
+            "dice": "3d8",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Cortante",
+            "scope": "area",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
         "test": null,
         "apply": [],
         "buff": [],
@@ -165,14 +277,21 @@
           "perRound": null,
           "cooldown": null
         },
-        "area": null,
+        "area": {
+          "shape": "circulo",
+          "radius": 3,
+          "length": null,
+          "maxTargets": 3,
+          "includesAllies": false,
+          "turns": null
+        },
         "move": null,
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 3 - O dano aumenta para FDV + DEX + 3d8. 3 PDR."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração da Lua.md:L216; Respiração da Lua.md:L204; Respiração da Lua.md:L206; Respiração da Lua.md:L208; Respiração da Lua.md:L210; Respiração da Lua.md:L220",
         "note": "Nível 3 - O dano aumenta para FDV + DEX + 3d8. 3 PDR."
       },
       {
@@ -181,12 +300,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Lua.md",
+        "mechanic": "ataque-area",
         "cost": {
           "pdr": 4,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -194,17 +313,55 @@
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
-          "bonus": 0,
+          "roll": "acerto",
+          "bonus": 3,
           "advantage": false,
           "count": 1,
-          "perAttackRoll": false,
-          "vs": "nenhum",
+          "perAttackRoll": true,
+          "vs": "defesa",
           "critical": "nenhum",
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
+        "damage": [
+          {
+            "dice": "",
+            "flat": 0,
+            "attrs": [
+              "FDV",
+              "DEX"
+            ],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Cortante",
+            "scope": "area",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          },
+          {
+            "dice": "5d8",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Cortante",
+            "scope": "area",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
         "test": null,
         "apply": [],
         "buff": [],
@@ -215,21 +372,31 @@
           "perRound": null,
           "cooldown": null
         },
-        "area": null,
+        "area": {
+          "shape": "circulo",
+          "radius": 3,
+          "length": null,
+          "maxTargets": 3,
+          "includesAllies": false,
+          "turns": null
+        },
         "move": null,
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 4 - O dano aumenta para FDV + DEX + 5d8. 4 PDR."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração da Lua.md:L218; Respiração da Lua.md:L204; Respiração da Lua.md:L206; Respiração da Lua.md:L208; Respiração da Lua.md:L210; Respiração da Lua.md:L220",
         "note": "Nível 4 - O dano aumenta para FDV + DEX + 5d8. 4 PDR."
       }
     ],
     "variants": [],
     "effects": [],
     "uncertain": [],
-    "unresolved": [],
+    "unresolved": [
+      "L210: somente Bloqueio pode ser usado contra esta Forma: a defesa permitida não tem campo (vs fica defesa).",
+      "L220: cada inimigo só pode ser atingido uma vez por execução: sem campo de limite por alvo."
+    ],
     "source": "Respiração da Lua.md"
   },
   "folder": "48fba345606960c8",

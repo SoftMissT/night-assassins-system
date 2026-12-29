@@ -7,7 +7,6 @@ import {
     kekkijutsuCost,
     kekkijutsuDamageCost,
 } from '../module/core/kekkijutsu.mjs';
-
 test('Kekkijutsu: damage cost follows the guide table plus +1 per extra die', () => {
     assert.equal(kekkijutsuDamageCost('cortante', 'd8', 1), 3);
     assert.equal(kekkijutsuDamageCost('cortante', 'd8', 2), 4);
@@ -16,10 +15,24 @@ test('Kekkijutsu: damage cost follows the guide table plus +1 per extra die', ()
     assert.equal(kekkijutsuDamageCost('ferida', 'd4', 1), 3);
     assert.equal(kekkijutsuDamageCost('cortante', 'd20', 1), 0, 'unknown die has no cost');
 });
-
 test('Kekkijutsu: limitations reduce the cost but never below 1 PDK', () => {
-    assert.equal(kekkijutsuCost({ damageType: 'cortante', die: 'd8', dice: 1 }), 3);
-    assert.equal(kekkijutsuCost({ damageType: 'cortante', die: 'd8', dice: 1, extras: 2 }), 5);
+    assert.equal(
+        kekkijutsuCost({
+            damageType: 'cortante',
+            die: 'd8',
+            dice: 1,
+        }),
+        3
+    );
+    assert.equal(
+        kekkijutsuCost({
+            damageType: 'cortante',
+            die: 'd8',
+            dice: 1,
+            extras: 2,
+        }),
+        5
+    );
     assert.equal(
         kekkijutsuCost({
             damageType: 'cortante',
@@ -29,17 +42,20 @@ test('Kekkijutsu: limitations reduce the cost but never below 1 PDK', () => {
         }),
         1
     );
-    assert.equal(kekkijutsuCost({ limitations: ['uma_vez_cena', 'dano_ao_oni'] }), 1);
+    assert.equal(
+        kekkijutsuCost({
+            limitations: ['uma_vez_cena', 'dano_ao_oni'],
+        }),
+        1
+    );
     assert.equal(KEKKIJUTSU_LIMITATIONS.find((l) => l.id === 'uma_vez_cena').reduction, 3);
 });
-
 test('Kekkijutsu: CD is 10 + attribute + scale bonus', () => {
     assert.equal(kekkijutsuCd(5, 'boss_campanha'), 18);
     assert.equal(kekkijutsuCd(5, 'rei_oni'), 20);
     assert.equal(kekkijutsuCd(3, 'oni_comum'), 13);
     assert.equal(kekkijutsuCd(3, 'desconhecida'), 13);
 });
-
 test('Kekkijutsu: template keeps every guide field and marks empty ones', () => {
     const text = formatKekkijutsuTemplate({
         scaleName: 'Lua Superior',

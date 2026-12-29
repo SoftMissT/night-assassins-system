@@ -3,7 +3,7 @@
   "_key": "!items!f591215a02a35206",
   "name": "11ª Forma - Coração de Gelo",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_nevasca.webp",
   "system": {
     "breathing": "nevasca",
     "catalogId": "",
@@ -23,11 +23,19 @@
     },
     "requiredBreathingLevel": 1,
     "levelsShared": false,
+    "niveisSaoQuantidade": false,
     "note": "",
     "levels": [
       {
         "level": 1,
-        "remove": [],
+        "remove": [
+          "sangramento",
+          "hemorragia",
+          "envenenado",
+          "em_chamas",
+          "confuso",
+          "amedrontado"
+        ],
         "immunity": [],
         "push": null,
         "gap": "",
@@ -36,6 +44,7 @@
           "pdr": 5,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [
             {
               "kind": "recurso",
@@ -103,16 +112,22 @@
         ],
         "choice": [],
         "unresolved": [
-          "L481: Imunidade Biológica: remove Sangramento, Hemorragia, Envenenamento e Em Chamas: remoção de status não tipada.",
-          "L483: Clareza Invernal: remove Confuso e Amedrontado: remoção de status não tipada.",
           "L487: não remove Exaustão, Dano de Ferida ou consequências permanentes."
         ],
+        "maneuver": null,
         "source": "Respiração da Nevasca.md:L473; Respiração da Nevasca.md:L471; Respiração da Nevasca.md:L481; Respiração da Nevasca.md:L483; Respiração da Nevasca.md:L485; Respiração da Nevasca.md:L487",
         "note": "Nível 1 - Recupera 1d6 + FDV de PDV. 5 PDR + 3 Cristais."
       },
       {
         "level": 2,
-        "remove": [],
+        "remove": [
+          "sangramento",
+          "hemorragia",
+          "envenenado",
+          "em_chamas",
+          "confuso",
+          "amedrontado"
+        ],
         "immunity": [],
         "push": null,
         "gap": "",
@@ -121,6 +136,7 @@
           "pdr": 6,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [
             {
               "kind": "recurso",
@@ -188,16 +204,22 @@
         ],
         "choice": [],
         "unresolved": [
-          "L481: Imunidade Biológica: remove Sangramento, Hemorragia, Envenenamento e Em Chamas: remoção de status não tipada.",
-          "L483: Clareza Invernal: remove Confuso e Amedrontado: remoção de status não tipada.",
           "L487: não remove Exaustão, Dano de Ferida ou consequências permanentes."
         ],
+        "maneuver": null,
         "source": "Respiração da Nevasca.md:L475; Respiração da Nevasca.md:L471; Respiração da Nevasca.md:L481; Respiração da Nevasca.md:L483; Respiração da Nevasca.md:L485; Respiração da Nevasca.md:L487",
         "note": "Nível 2 - A recuperação aumenta para 2d6 + FDV. 6 PDR + 3 Cristais."
       },
       {
         "level": 3,
-        "remove": [],
+        "remove": [
+          "sangramento",
+          "hemorragia",
+          "envenenado",
+          "em_chamas",
+          "confuso",
+          "amedrontado"
+        ],
         "immunity": [],
         "push": null,
         "gap": "",
@@ -206,6 +228,7 @@
           "pdr": 7,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [
             {
               "kind": "recurso",
@@ -273,16 +296,22 @@
         ],
         "choice": [],
         "unresolved": [
-          "L481: Imunidade Biológica: remove Sangramento, Hemorragia, Envenenamento e Em Chamas: remoção de status não tipada.",
-          "L483: Clareza Invernal: remove Confuso e Amedrontado: remoção de status não tipada.",
           "L487: não remove Exaustão, Dano de Ferida ou consequências permanentes."
         ],
+        "maneuver": null,
         "source": "Respiração da Nevasca.md:L477; Respiração da Nevasca.md:L471; Respiração da Nevasca.md:L481; Respiração da Nevasca.md:L483; Respiração da Nevasca.md:L485; Respiração da Nevasca.md:L487",
         "note": "Nível 3 - A recuperação aumenta para 3d6 + FDV. 7 PDR + 3 Cristais."
       },
       {
         "level": 4,
-        "remove": [],
+        "remove": [
+          "sangramento",
+          "hemorragia",
+          "envenenado",
+          "em_chamas",
+          "confuso",
+          "amedrontado"
+        ],
         "immunity": [],
         "push": null,
         "gap": "",
@@ -291,6 +320,7 @@
           "pdr": 8,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [
             {
               "kind": "recurso",
@@ -358,10 +388,9 @@
         ],
         "choice": [],
         "unresolved": [
-          "L481: Imunidade Biológica: remove Sangramento, Hemorragia, Envenenamento e Em Chamas: remoção de status não tipada.",
-          "L483: Clareza Invernal: remove Confuso e Amedrontado: remoção de status não tipada.",
           "L487: não remove Exaustão, Dano de Ferida ou consequências permanentes."
         ],
+        "maneuver": null,
         "source": "Respiração da Nevasca.md:L479; Respiração da Nevasca.md:L471; Respiração da Nevasca.md:L481; Respiração da Nevasca.md:L483; Respiração da Nevasca.md:L485; Respiração da Nevasca.md:L487",
         "note": "Nível 4 - A recuperação aumenta para 4d6 + FDV. 8 PDR + 3 Cristais."
       }

@@ -1,9 +1,9 @@
 {
   "_id": "e3f57b094e29d1fa",
   "_key": "!items!e3f57b094e29d1fa",
-  "name": "5ª Forma - Coração da Montanha",
+  "name": "5º Estilo - Coração da Montanha",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_pedra.webp",
   "system": {
     "breathing": "pedra",
     "catalogId": "pedra_05",
@@ -11,7 +11,7 @@
     "groupKey": "",
     "variantLabel": "",
     "order": 5,
-    "name": "5ª Forma - Coração da Montanha",
+    "name": "5º Estilo - Coração da Montanha",
     "nameJp": "Go no Kata - Kaifuku-ryoku",
     "sheet": "Respiração da Pedra.md:L192-L270",
     "maneuver": {
@@ -23,6 +23,7 @@
     },
     "requiredBreathingLevel": 1,
     "levelsShared": false,
+    "niveisSaoQuantidade": false,
     "note": "",
     "levels": [
       {
@@ -36,6 +37,7 @@
           "pdr": 5,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -90,6 +92,7 @@
         "unresolved": [
           "L212: Vantagem em testes para resistir a Derrubado e Empurrado, apoiado no solo: sem campo de vantagem em resistência."
         ],
+        "maneuver": null,
         "source": "Respiração da Pedra.md:L212; Respiração da Pedra.md:L198; Respiração da Pedra.md:L200; Respiração da Pedra.md:L202; Respiração da Pedra.md:L208; Respiração da Pedra.md:L210",
         "note": "Enquanto estiver apoiado no solo, também recebe Vantagem nos testes para resistir a Derrubado e Empurrado. 5 PDR."
       },
@@ -104,6 +107,7 @@
           "pdr": 5,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -160,6 +164,7 @@
           "L218: a percepção não funciona contra voadores nem sem contato com o solo: condição não tipada.",
           "L212: Vantagem em testes para resistir a Derrubado e Empurrado, apoiado no solo (benefício do N1, mantido): sem campo de vantagem em resistência."
         ],
+        "maneuver": null,
         "source": "Respiração da Pedra.md:L218; Respiração da Pedra.md:L198; Respiração da Pedra.md:L200; Respiração da Pedra.md:L202; Respiração da Pedra.md:L214; Respiração da Pedra.md:L216",
         "note": "A percepção não funciona contra criaturas voadoras ou sem contato adequado com o solo. 5 PDR."
       },
@@ -174,6 +179,7 @@
           "pdr": 5,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -281,6 +287,7 @@
           "L218: a percepção não funciona contra voadores nem sem contato com o solo: condição não tipada.",
           "L228: falha no Contra-Impacto também empurra o inimigo 1,5 m: deslocamento forçado não tem campo no contrato."
         ],
+        "maneuver": null,
         "source": "Respiração da Pedra.md:L232; Respiração da Pedra.md:L220; Respiração da Pedra.md:L222; Respiração da Pedra.md:L224; Respiração da Pedra.md:L226; Respiração da Pedra.md:L228; Respiração da Pedra.md:L230",
         "note": "O Contra-Impacto não exige uma nova Reação. 5 PDR na ativação + 1 PDR por Contra-Impacto."
       },
@@ -295,6 +302,7 @@
           "pdr": 5,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -406,6 +414,7 @@
           "L228: falha no Contra-Impacto também empurra o inimigo 1,5 m (benefício do N3, mantido): deslocamento forçado não tem campo no contrato.",
           "L246: o impacto torna em Terreno Difícil o solo em 1,5 m ao redor do alvo até o início do próximo turno do praticante: sem campo de terreno."
         ],
+        "maneuver": null,
         "source": "Respiração da Pedra.md:L248; Respiração da Pedra.md:L236; Respiração da Pedra.md:L238; Respiração da Pedra.md:L240; Respiração da Pedra.md:L242; Respiração da Pedra.md:L244; Respiração da Pedra.md:L246",
         "note": "5 PDR na ativação + 1 PDR por Contra-Impacto."
       }

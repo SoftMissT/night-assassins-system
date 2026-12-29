@@ -3,7 +3,7 @@
   "_key": "!items!a040c4d3865db238",
   "name": "8º Estilo - O Que Sōken Fez no Final",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_tormenta.webp",
   "system": {
     "breathing": "tormenta",
     "catalogId": "",
@@ -11,9 +11,9 @@
     "groupKey": "",
     "variantLabel": "",
     "order": 8,
-    "name": "O Que Sōken Fez no Final",
-    "nameJp": "",
-    "sheet": "Respiração da Tormenta.md:260",
+    "name": "8º Estilo - O Que Sōken Fez no Final",
+    "nameJp": "Hachi no Kata - Sōken no Saigo",
+    "sheet": "Respiração da Tormenta.md:L262-L296",
     "maneuver": {
       "label": "Completa",
       "mode": "one",
@@ -23,7 +23,8 @@
     },
     "requiredBreathingLevel": 3,
     "levelsShared": false,
-    "note": "Hachi no Kata - Sōken no Saigo Tipo de Manobra: Completa Requisito: Nível 3 de Respiração. O praticante comprime toda a pressão atmosférica ao seu redor e a libera em uma explosão devastadora. Área: Raio de 6m, com núcleo de 3m. Uma única rolagem de Acerto é comparada à Defesa de cada inimigo na área. Os inimigos atingidos realizam VIT contra a CD da Tormenta. Fora do núcleo: Falha: Derrubado. Dentro do núcleo, Nível 3: Falha: Derrubado e Atordoamento por 1 turno. Dentro do núcleo, Nível 4: Falha: Colapso, substituindo Derrubado e Atordoamento. No núcleo de 3m, o Dano de Impacto é substituído por Dano de Colapso, mantendo os mesmos dados. O componente Trovejante permanece. O Dano Trovejante não pode ser reduzido parcialmente. Após executar esta Forma, o praticante recebe 1 Ponto de Exaustão, mesmo que nenhum inimigo seja atingido. Limite: Uma utilização por combate.",
+    "niveisSaoQuantidade": false,
+    "note": "",
     "levels": [
       {
         "level": 1,
@@ -36,6 +37,7 @@
           "pdr": null,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -70,8 +72,9 @@
         "requires": [],
         "choice": [],
         "unresolved": [],
-        "source": "Respiração da Tormenta.md",
-        "note": "Nível 1 - Não é possível utilizar."
+        "source": "Respiração da Tormenta.md:L272",
+        "note": "Nível 1 - Não é possível utilizar.",
+        "maneuver": null
       },
       {
         "level": 2,
@@ -84,6 +87,7 @@
           "pdr": null,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -118,8 +122,9 @@
         "requires": [],
         "choice": [],
         "unresolved": [],
-        "source": "Respiração da Tormenta.md",
-        "note": "Nível 2 - Não é possível utilizar."
+        "source": "Respiração da Tormenta.md:L274",
+        "note": "Nível 2 - Não é possível utilizar.",
+        "maneuver": null
       },
       {
         "level": 3,
@@ -127,20 +132,29 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Tormenta.md",
+        "mechanic": "ataque-area",
         "cost": {
           "pdr": 10,
           "pdrVariable": null,
           "pdrCondition": "sempre",
-          "extras": [],
+          "pdrSucesso": null,
+          "extras": [
+            {
+              "kind": "exaustao",
+              "amount": 1,
+              "when": "apos-execucao",
+              "resource": "",
+              "all": false,
+              "max": null
+            }
+          ],
           "upkeep": null,
           "pdv": null
         },
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
+          "roll": "acerto",
           "bonus": 0,
           "advantage": false,
           "count": 1,
@@ -150,25 +164,106 @@
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
-        "test": null,
-        "apply": [],
+        "damage": [
+          {
+            "dice": "5d10",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Impacto",
+            "scope": "area",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          },
+          {
+            "dice": "2d8",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Trovejante",
+            "scope": "area",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": {
+          "attr": "VIT",
+          "cd": {
+            "base": 8,
+            "attrs": [
+              "FOR"
+            ],
+            "levelHalf": true,
+            "fromRoll": "",
+            "perDamage": null
+          },
+          "onSuccess": "nada",
+          "onFail": "status",
+          "once": "nenhum",
+          "who": "alvo"
+        },
+        "apply": [
+          {
+            "status": "derrubado",
+            "dice": "",
+            "flat": 0,
+            "amountAttrs": [],
+            "perTurn": false,
+            "duration": {
+              "turns": null,
+              "until": ""
+            },
+            "stacking": "nenhum",
+            "condition": "falha-no-teste",
+            "once": false,
+            "test": null,
+            "recover": ""
+          }
+        ],
         "buff": [],
         "resource": [],
         "limits": {
           "perTurn": null,
-          "perCombat": null,
+          "perCombat": 1,
           "perRound": null,
           "cooldown": null
         },
-        "area": null,
+        "area": {
+          "shape": "circulo",
+          "radius": 6,
+          "length": null,
+          "maxTargets": null,
+          "includesAllies": false,
+          "turns": null
+        },
         "move": null,
         "range": null,
-        "requires": [],
+        "requires": [
+          {
+            "kind": "nivel-respiracao",
+            "value": "3"
+          }
+        ],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 3 - Causa 5d10 de Impacto + 2d8 Trovejante. 10 PDR."
+          "L286: Atordoamento de 1 turno só no núcleo de 3 m: sem campo de área aninhada; não aplicado (subaplica dentro do núcleo)."
         ],
+        "maneuver": null,
+        "source": "Respiração da Tormenta.md:L276; Respiração da Tormenta.md:L266; Respiração da Tormenta.md:L280; Respiração da Tormenta.md:L282; Respiração da Tormenta.md:L294; Respiração da Tormenta.md:L296",
         "note": "Nível 3 - Causa 5d10 de Impacto + 2d8 Trovejante. 10 PDR."
       },
       {
@@ -177,20 +272,29 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Tormenta.md",
+        "mechanic": "ataque-area",
         "cost": {
           "pdr": 12,
           "pdrVariable": null,
           "pdrCondition": "sempre",
-          "extras": [],
+          "pdrSucesso": null,
+          "extras": [
+            {
+              "kind": "exaustao",
+              "amount": 1,
+              "when": "apos-execucao",
+              "resource": "",
+              "all": false,
+              "max": null
+            }
+          ],
           "upkeep": null,
           "pdv": null
         },
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
+          "roll": "acerto",
           "bonus": 0,
           "advantage": false,
           "count": 1,
@@ -200,32 +304,117 @@
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
-        "test": null,
-        "apply": [],
+        "damage": [
+          {
+            "dice": "6d10",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Impacto",
+            "scope": "area",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          },
+          {
+            "dice": "3d8",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Trovejante",
+            "scope": "area",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": {
+          "attr": "VIT",
+          "cd": {
+            "base": 8,
+            "attrs": [
+              "FOR"
+            ],
+            "levelHalf": true,
+            "fromRoll": "",
+            "perDamage": null
+          },
+          "onSuccess": "nada",
+          "onFail": "status",
+          "once": "nenhum",
+          "who": "alvo"
+        },
+        "apply": [
+          {
+            "status": "derrubado",
+            "dice": "",
+            "flat": 0,
+            "amountAttrs": [],
+            "perTurn": false,
+            "duration": {
+              "turns": null,
+              "until": ""
+            },
+            "stacking": "nenhum",
+            "condition": "falha-no-teste",
+            "once": false,
+            "test": null,
+            "recover": ""
+          }
+        ],
         "buff": [],
         "resource": [],
         "limits": {
           "perTurn": null,
-          "perCombat": null,
+          "perCombat": 1,
           "perRound": null,
           "cooldown": null
         },
-        "area": null,
+        "area": {
+          "shape": "circulo",
+          "radius": 6,
+          "length": null,
+          "maxTargets": null,
+          "includesAllies": false,
+          "turns": null
+        },
         "move": null,
         "range": null,
-        "requires": [],
+        "requires": [
+          {
+            "kind": "nivel-respiracao",
+            "value": "3"
+          }
+        ],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 4 - O dano aumenta para 6d10 de Impacto + 3d8 Trovejante. 12 PDR."
+          "L288: no núcleo de 3 m, Colapso substitui Derrubado e Atordoamento: sem campo de área aninhada; aplicado Derrubado a toda a área (subaplica dentro do núcleo)."
         ],
+        "maneuver": null,
+        "source": "Respiração da Tormenta.md:L278; Respiração da Tormenta.md:L266; Respiração da Tormenta.md:L280; Respiração da Tormenta.md:L282; Respiração da Tormenta.md:L294; Respiração da Tormenta.md:L296",
         "note": "Nível 4 - O dano aumenta para 6d10 de Impacto + 3d8 Trovejante. 12 PDR."
       }
     ],
     "variants": [],
     "effects": [],
     "uncertain": [],
-    "unresolved": [],
+    "unresolved": [
+      "L270: núcleo de 3 m não é tipado: sem campo de área aninhada; só o raio de 6 m entra.",
+      "L290: no núcleo de 3 m o Impacto vira Colapso (sem campo de área aninhada); o Trovejante permanece.",
+      "L292: o Dano Trovejante não pode ser reduzido parcialmente: regra de redução não tem campo."
+    ],
     "source": "Respiração da Tormenta.md"
   },
   "folder": "5124018bf4f94378",

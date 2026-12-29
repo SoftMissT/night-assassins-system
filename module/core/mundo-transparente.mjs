@@ -3,12 +3,10 @@
  * Source: plans/docs-sistema/08 - Progressão/Mundo Transparente v3.1.md
  */
 import { normalizeDamageType } from './damage.mjs';
-
 export const MUNDO_TRANSPARENTE_EVOLVE_CD = 20;
 export const CORTE_ANTECIPADO_COST = 2;
 export const DEFESA_PERFEITA_MARGIN = 3;
 export const ELIGIBLE_PHYSICAL_TYPES = Object.freeze(['cortante', 'perfurante', 'concussao']);
-
 export const MUNDO_TRANSPARENTE_GRADES = Object.freeze({
     1: Object.freeze({
         grade: 1,
@@ -50,12 +48,10 @@ export const MUNDO_TRANSPARENTE_GRADES = Object.freeze({
         corteAntecipado: true,
     }),
 });
-
 /** Minimum Slayer level to awaken/evolve to `grade` (0 for 0). */
 export function mundoTransparenteMinLevel(grade) {
     return MUNDO_TRANSPARENTE_GRADES[Number(grade)]?.minLevel ?? 0;
 }
-
 /**
  * Despertar (Grau I): level >= 7, at least 5 permanent points in INT, SAB or FDV,
  * and GM acknowledgement of a decisive moment.
@@ -76,7 +72,6 @@ export function canAwakenMundoTransparente({
     );
     return best >= 5;
 }
-
 /**
  * Evolve from Grau I -> II (level 12) or II -> III (level 17).
  * Requires prior grade mastered, level requirement, and GM acknowledgement (followed by FDV CD 20 check).
@@ -92,7 +87,6 @@ export function canEvolveMundoTransparente({
     const next = cur + 1;
     return Boolean(gmAcknowledged) && Number(level) >= mundoTransparenteMinLevel(next);
 }
-
 /**
  * Passive bonus to Acerto, Esquiva and Bloqueio against perceptible creatures (+1 / +2 / +3).
  * Never added to generic attribute tests. Drops to 0 when unconscious or unable to perceive.
@@ -102,7 +96,6 @@ export function mundoTransparenteBonus({ awakened = false, grade = 0, perceptibl
     const g = Math.trunc(Number(grade) || 0);
     return MUNDO_TRANSPARENTE_GRADES[g]?.combatBonus ?? 0;
 }
-
 /**
  * Situational +2 (Grau I+) or Vantagem (Grau III: Antecipação Instintiva / Domínio Corporal).
  * Rule: if the +2 situational bonus would also apply to the same test, use ONLY Vantagem (never stack +2).
@@ -114,11 +107,21 @@ export function mundoTransparenteSituational({
     advantageApplies = false,
 } = {}) {
     const g = Math.trunc(Number(grade) || 0);
-    if (!awakened || !perceptible || g < 1) return { bonus: 0, advantage: false };
-    if (g >= 3 && advantageApplies) return { bonus: 0, advantage: true };
-    return { bonus: 2, advantage: false };
+    if (!awakened || !perceptible || g < 1)
+        return {
+            bonus: 0,
+            advantage: false,
+        };
+    if (g >= 3 && advantageApplies)
+        return {
+            bonus: 0,
+            advantage: true,
+        };
+    return {
+        bonus: 2,
+        advantage: false,
+    };
 }
-
 /**
  * Crítico Anatômico (Grau II+): direct physical attacks crit on 19-20 natural.
  * Uses the best margin between sources (never stacks reductions) and never applies to defenses.
@@ -133,7 +136,6 @@ export function mundoTransparenteCritThreshold(
     const mt = MUNDO_TRANSPARENTE_GRADES[g]?.critThreshold;
     return mt ? Math.min(base, mt) : base;
 }
-
 /** Filter damage types to eligible direct physical types (cortante, perfurante, concussao). */
 export function eligiblePhysicalTypes(types = []) {
     const out = [];
@@ -143,7 +145,6 @@ export function eligiblePhysicalTypes(types = []) {
     }
     return out;
 }
-
 /**
  * Ponto Vital (Grau II+): once per own turn, on a hit from an Attack Action with an eligible
  * direct physical damage type, adds +1d6 of that type (before crit multiplier).
@@ -160,7 +161,6 @@ export function canUsePontoVital({
     if (Math.trunc(Number(grade) || 0) < 2) return false;
     return eligiblePhysicalTypes(types).length > 0;
 }
-
 /**
  * Defesa Perfeita (Grau III): Esquiva or Bloqueio beats the attacker's total by at least 3 points.
  */
@@ -174,7 +174,6 @@ export function isDefesaPerfeita({
     if (!awakened || !perceptible || Math.trunc(Number(grade) || 0) < 3) return false;
     return Number(defenseTotal) - Number(attackTotal) >= DEFESA_PERFEITA_MARGIN;
 }
-
 /**
  * Corte Antecipado (Grau III): after a Defesa Perfeita, once per combat, spend 2 PDR + Reaction
  * for a Standard Attack (+1d6 eligible physical on hit).

@@ -1,9 +1,9 @@
 {
   "_id": "24fa016cb48b5a85",
   "_key": "!items!24fa016cb48b5a85",
-  "name": "3ª Forma - Enxame de Relâmpagos",
+  "name": "3º Estilo - Enxame de Relâmpagos",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_trovao.webp",
   "system": {
     "breathing": "trovao",
     "catalogId": "trovao_03",
@@ -11,7 +11,7 @@
     "groupKey": "",
     "variantLabel": "",
     "order": 3,
-    "name": "3ª Forma - Enxame de Relâmpagos",
+    "name": "3º Estilo - Enxame de Relâmpagos",
     "nameJp": "San no Kata - Shūbun Seirai",
     "sheet": "Respiração do Trovão.md:L254-L280",
     "maneuver": {
@@ -23,6 +23,7 @@
     },
     "requiredBreathingLevel": 2,
     "levelsShared": false,
+    "niveisSaoQuantidade": false,
     "note": "",
     "levels": [
       {
@@ -36,6 +37,7 @@
           "pdr": null,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -71,7 +73,8 @@
         "choice": [],
         "unresolved": [],
         "source": "Respiração do Trovão.md:L272",
-        "note": "Nível 1 - Não é possível utilizar esta técnica."
+        "note": "Nível 1 - Não é possível utilizar esta técnica.",
+        "maneuver": null
       },
       {
         "level": 2,
@@ -84,6 +87,7 @@
           "pdr": 5,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -212,6 +216,7 @@
         ],
         "choice": [],
         "unresolved": [],
+        "maneuver": null,
         "source": "Respiração do Trovão.md:L260; Respiração do Trovão.md:L262; Respiração do Trovão.md:L264; Respiração do Trovão.md:L266; Respiração do Trovão.md:L268; Respiração do Trovão.md:L270; Respiração do Trovão.md:L274; Respiração do Trovão.md:L280",
         "note": "Requisito: DEX 3 ou superior."
       },
@@ -226,6 +231,7 @@
           "pdr": 5,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -354,6 +360,7 @@
         ],
         "choice": [],
         "unresolved": [],
+        "maneuver": null,
         "source": "Respiração do Trovão.md:L260; Respiração do Trovão.md:L262; Respiração do Trovão.md:L264; Respiração do Trovão.md:L266; Respiração do Trovão.md:L268; Respiração do Trovão.md:L270; Respiração do Trovão.md:L276; Respiração do Trovão.md:L280",
         "note": "Requisito: DEX 3 ou superior."
       },
@@ -368,6 +375,7 @@
           "pdr": 5,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -496,6 +504,7 @@
         ],
         "choice": [],
         "unresolved": [],
+        "maneuver": null,
         "source": "Respiração do Trovão.md:L260; Respiração do Trovão.md:L262; Respiração do Trovão.md:L264; Respiração do Trovão.md:L266; Respiração do Trovão.md:L268; Respiração do Trovão.md:L270; Respiração do Trovão.md:L278; Respiração do Trovão.md:L280",
         "note": "Requisito: DEX 3 ou superior."
       }

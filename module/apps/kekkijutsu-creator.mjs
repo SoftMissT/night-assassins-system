@@ -13,18 +13,22 @@ import {
     kekkijutsuCost,
 } from '../core/kekkijutsu.mjs';
 import { oniKekkijutsuRank } from '../core/oni.mjs';
+import { KEKKIJUTSU_IMG } from '../core/forms-items-sync.mjs';
 import { guardActions } from './error-log.mjs';
-
 const { HandlebarsApplicationMixin, ApplicationV2 } = foundry.applications.api;
-
-const option = (value, label, selected) => ({ value, label, selected });
-
+const option = (value, label, selected) => ({
+    value,
+    label,
+    selected,
+});
 export class KekkijutsuCreator extends HandlebarsApplicationMixin(ApplicationV2) {
     constructor(actor, options = {}) {
-        super({ id: `nas-kekkijutsu-${actor.id}`, ...options });
+        super({
+            id: `nas-kekkijutsu-${actor.id}`,
+            ...options,
+        });
         this.actor = actor;
     }
-
     static DEFAULT_OPTIONS = {
         classes: ['nas-sheet', 'nas-kekkijutsu-creator'],
         window: {
@@ -32,17 +36,23 @@ export class KekkijutsuCreator extends HandlebarsApplicationMixin(ApplicationV2)
             icon: 'fa-solid fa-droplet',
             resizable: true,
         },
-        position: { width: 880, height: 'auto' },
-        actions: guardActions({
-            create: this.#onCreate,
-            cancel: this.#onCancel,
-        }, 'KekkijutsuCreator'),
+        position: {
+            width: 880,
+            height: 'auto',
+        },
+        actions: guardActions(
+            {
+                create: this.#onCreate,
+                cancel: this.#onCancel,
+            },
+            'KekkijutsuCreator'
+        ),
     };
-
     static PARTS = {
-        body: { template: 'systems/night-assassins/templates/apps/kekkijutsu-creator.hbs' },
+        body: {
+            template: 'systems/night-assassins/templates/apps/kekkijutsu-creator.hbs',
+        },
     };
-
     async _prepareContext(options) {
         const context = await super._prepareContext(options);
         const attrs = this.actor.system.attributes ?? {};
@@ -74,7 +84,6 @@ export class KekkijutsuCreator extends HandlebarsApplicationMixin(ApplicationV2)
             defaultAttributeValue: attributeValues.INT,
         };
     }
-
     _onRender(context, options) {
         super._onRender(context, options);
         const form = this.element.querySelector('form');
@@ -96,7 +105,6 @@ export class KekkijutsuCreator extends HandlebarsApplicationMixin(ApplicationV2)
         });
         this.#preview();
     }
-
     #read() {
         const form = this.element.querySelector('form');
         const fd = new FormData(form);
@@ -106,7 +114,13 @@ export class KekkijutsuCreator extends HandlebarsApplicationMixin(ApplicationV2)
         const damageType = text('damageType');
         const die = text('die') || 'd4';
         const dice = Math.max(1, num('dice'));
-        const cost = kekkijutsuCost({ damageType, die, dice, extras: num('extras'), limitations });
+        const cost = kekkijutsuCost({
+            damageType,
+            die,
+            dice,
+            extras: num('extras'),
+            limitations,
+        });
         const scale = KEKKIJUTSU_SCALES.find((s) => s.id === text('scale')) ?? KEKKIJUTSU_SCALES[1];
         const damage = damageType ? `${dice}${die} ${KEKKIJUTSU_DAMAGE[damageType].name}` : '';
         const cd = kekkijutsuCd(num('attributeValue'), scale.id);
@@ -137,7 +151,6 @@ export class KekkijutsuCreator extends HandlebarsApplicationMixin(ApplicationV2)
             limitations,
         };
     }
-
     #preview() {
         const form = this.element.querySelector('form');
         if (!form) return;
@@ -164,15 +177,12 @@ export class KekkijutsuCreator extends HandlebarsApplicationMixin(ApplicationV2)
         set('cd', String(cd));
         set('damage', damage);
     }
-
     static async #onCancel() {
         await this.close();
     }
-
     static async #onCreate() {
         await this.#create();
     }
-
     async #create() {
         const data = this.#read();
         if (!data.name) return ui.notifications.warn('Dê um nome ao Kekkijutsu.');
@@ -183,16 +193,24 @@ export class KekkijutsuCreator extends HandlebarsApplicationMixin(ApplicationV2)
             ...data,
             scaleName: data.scale.name,
         });
-        const list = [...(this.actor.system.kekkijutsu ?? [])];
-        list.push({
-            name: data.name,
-            rank: oniKekkijutsuRank(this.actor.system.level) ?? '',
-            cost: data.cost,
-            action: data.action,
-            damage: data.damage,
-            effect: formatted,
-        });
-        await this.actor.update({ 'system.kekkijutsu': list });
+        await this.actor.createEmbeddedDocuments('Item', [
+            {
+                name: data.name,
+                type: 'kekkijutsu',
+                img: KEKKIJUTSU_IMG,
+                system: {
+                    rank: oniKekkijutsuRank(this.actor.system.level) ?? '',
+                    cost: data.cost,
+                    action: data.action,
+                    damage: data.damage,
+                    range: data.range,
+                    test: data.test,
+                    description: '',
+                    effect: data.effect,
+                    detail: formatted,
+                },
+            },
+        ]);
         ui.notifications.info(
             `Kekkijutsu "${data.name}" criado (${data.cost} PDK, CD ${data.cd}).`
         );

@@ -3,17 +3,17 @@
   "_key": "!items!21fa8df814b2569a",
   "name": "8º Estilo - Corte do Elo Carmesim",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_amor.webp",
   "system": {
     "breathing": "amor",
-    "catalogId": "",
+    "catalogId": "amor_08",
     "itemKey": "amor.8",
     "groupKey": "",
     "variantLabel": "",
     "order": 8,
-    "name": "Corte do Elo Carmesim",
-    "nameJp": "",
-    "sheet": "Respiração do Amor.md:242",
+    "name": "8º Estilo - Corte do Elo Carmesim",
+    "nameJp": "Hachi no Kata - Ketsuen no Ittō",
+    "sheet": "Respiração do Amor.md:L242-L274",
     "maneuver": {
       "label": "Completa",
       "mode": "one",
@@ -23,7 +23,8 @@
     },
     "requiredBreathingLevel": 3,
     "levelsShared": false,
-    "note": "Hachi no Kata - Ketsuen no Ittō Tipo de Manobra: Completa Requisito: Possuir 6 Fervor. O praticante concentra sua determinação em um único corte sinuoso e preciso, estabelecendo um vínculo temporário com o adversário atingido.",
+    "niveisSaoQuantidade": false,
+    "note": "",
     "levels": [
       {
         "level": 1,
@@ -36,6 +37,7 @@
           "pdr": null,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -70,8 +72,9 @@
         "requires": [],
         "choice": [],
         "unresolved": [],
-        "source": "Respiração do Amor.md",
-        "note": "Nível 1 - Não é possível utilizar."
+        "source": "Respiração do Amor.md:L252",
+        "note": "Nível 1 - Não é possível utilizar.",
+        "maneuver": null
       },
       {
         "level": 2,
@@ -84,6 +87,7 @@
           "pdr": null,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -118,8 +122,9 @@
         "requires": [],
         "choice": [],
         "unresolved": [],
-        "source": "Respiração do Amor.md",
-        "note": "Nível 2 - Não é possível utilizar."
+        "source": "Respiração do Amor.md:L254",
+        "note": "Nível 2 - Não é possível utilizar.",
+        "maneuver": null
       },
       {
         "level": 3,
@@ -127,20 +132,29 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Amor.md",
+        "mechanic": "ataque",
         "cost": {
           "pdr": 7,
           "pdrVariable": null,
           "pdrCondition": "sempre",
-          "extras": [],
+          "pdrSucesso": null,
+          "extras": [
+            {
+              "kind": "recurso",
+              "amount": 6,
+              "when": "uso",
+              "resource": "Fervor",
+              "all": true,
+              "max": null
+            }
+          ],
           "upkeep": null,
           "pdv": null
         },
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
+          "roll": "acerto",
           "bonus": 0,
           "advantage": false,
           "count": 1,
@@ -150,25 +164,82 @@
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
-        "test": null,
-        "apply": [],
+        "damage": [
+          {
+            "dice": "4d8",
+            "flat": 0,
+            "attrs": [
+              "DEX"
+            ],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Cortante",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": {
+          "attr": "VIT",
+          "cd": {
+            "base": 10,
+            "attrs": [
+              "CAR"
+            ],
+            "levelHalf": false,
+            "fromRoll": "",
+            "perDamage": null
+          },
+          "onSuccess": "nada",
+          "onFail": "status",
+          "once": "nenhum",
+          "who": "alvo"
+        },
+        "apply": [
+          {
+            "status": "sangramento",
+            "dice": "1d4",
+            "flat": 0,
+            "amountAttrs": [],
+            "perTurn": true,
+            "duration": {
+              "turns": 2,
+              "until": ""
+            },
+            "stacking": "nenhum",
+            "condition": "falha-no-teste",
+            "once": false,
+            "test": null,
+            "recover": ""
+          }
+        ],
         "buff": [],
         "resource": [],
         "limits": {
           "perTurn": null,
-          "perCombat": null,
+          "perCombat": 1,
           "perRound": null,
           "cooldown": null
         },
         "area": null,
         "move": null,
         "range": null,
-        "requires": [],
-        "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 3 - Realiza um ataque que causa 4d8 + DEX de Dano Cortante. Se acertar, o alvo realiza VIT contra CD 10 + CAR. Falha: Sangramento de 1d4 por 2 turnos. 7 PDR."
+        "requires": [
+          {
+            "kind": "recurso-minimo",
+            "value": "6 Fervor (L248)"
+          }
         ],
+        "choice": [],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração do Amor.md:L256; Respiração do Amor.md:L266",
         "note": "Nível 3 - Realiza um ataque que causa 4d8 + DEX de Dano Cortante. Se acertar, o alvo realiza VIT contra CD 10 + CAR. Falha: Sangramento de 1d4 por 2 turnos. 7 PDR."
       },
       {
@@ -177,20 +248,29 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Amor.md",
+        "mechanic": "ataque",
         "cost": {
           "pdr": 8,
           "pdrVariable": null,
           "pdrCondition": "sempre",
-          "extras": [],
+          "pdrSucesso": null,
+          "extras": [
+            {
+              "kind": "recurso",
+              "amount": 6,
+              "when": "uso",
+              "resource": "Fervor",
+              "all": true,
+              "max": null
+            }
+          ],
           "upkeep": null,
           "pdv": null
         },
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
+          "roll": "acerto",
           "bonus": 0,
           "advantage": false,
           "count": 1,
@@ -200,37 +280,111 @@
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
-        "test": null,
-        "apply": [],
+        "damage": [
+          {
+            "dice": "5d8",
+            "flat": 0,
+            "attrs": [
+              "DEX"
+            ],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Cortante",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": {
+          "attr": "VIT",
+          "cd": {
+            "base": 10,
+            "attrs": [
+              "CAR"
+            ],
+            "levelHalf": false,
+            "fromRoll": "",
+            "perDamage": null
+          },
+          "onSuccess": "nada",
+          "onFail": "status",
+          "once": "nenhum",
+          "who": "alvo"
+        },
+        "apply": [
+          {
+            "status": "sangramento",
+            "dice": "1d4",
+            "flat": 0,
+            "amountAttrs": [],
+            "perTurn": true,
+            "duration": {
+              "turns": 2,
+              "until": ""
+            },
+            "stacking": "nenhum",
+            "condition": "falha-no-teste",
+            "once": false,
+            "test": null,
+            "recover": ""
+          },
+          {
+            "status": "desequilibrado",
+            "dice": "",
+            "flat": 0,
+            "amountAttrs": [],
+            "perTurn": false,
+            "duration": {
+              "turns": null,
+              "until": ""
+            },
+            "stacking": "nenhum",
+            "condition": "falha-no-teste",
+            "once": false,
+            "test": null,
+            "recover": ""
+          }
+        ],
         "buff": [],
         "resource": [],
         "limits": {
           "perTurn": null,
-          "perCombat": null,
+          "perCombat": 1,
           "perRound": null,
           "cooldown": null
         },
         "area": null,
         "move": null,
         "range": null,
-        "requires": [],
+        "requires": [
+          {
+            "kind": "recurso-minimo",
+            "value": "6 Fervor (L248)"
+          }
+        ],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 4 - O dano aumenta para 5d8 + DEX. Se o inimigo falhar no teste de VIT, também recebe Desequilibrado. 8 PDR."
+          "L258: \"também\" mantém o Sangramento do Nível 3: o dado 1d4 vem de L256, citado aqui (exceção nominal no teste: 4d8 de L256 não é dado deste nível)."
         ],
+        "maneuver": null,
+        "source": "Respiração do Amor.md:L258; Respiração do Amor.md:L266; Respiração do Amor.md:L256",
         "note": "Nível 4 - O dano aumenta para 5d8 + DEX. Se o inimigo falhar no teste de VIT, também recebe Desequilibrado. 8 PDR."
       }
     ],
     "variants": [],
-    "effects": [
-      {
-        "name": "Elo Carmesim",
-        "note": "Enquanto o Sangramento causado por esta técnica estiver ativo, o praticante recupera PDV equivalente ao dano efetivamente causado por esse Sangramento. A recuperação ocorre quando o inimigo sofre o dano contínuo. Limite: Máximo de 2d4 PDV recuperados por utilização. O Sangramento não acumula dados com reaplicações da mesma técnica, e a recuperação nunca ultrapassa o dano efetivamente sofrido pelo alvo. Custo Especial: Consome todos os 6 pontos de Fervor ao declarar a técnica, independentemente de acertar ou errar. Limite: Uma utilização por combate. A técnica não ignora Resistências, não causa Dano Verdadeiro e não impede a Defesa do inimigo."
-      }
-    ],
+    "effects": [],
     "uncertain": [],
-    "unresolved": [],
+    "unresolved": [
+      "L262: o praticante recupera PDV igual ao dano efetivo do Sangramento desta Forma, enquanto o Sangramento durar: recuperação vinculada a status sem campo.",
+      "L268: o Sangramento não acumula dados com reaplicações, e a recuperação nunca passa do dano efetivo: sem campo.",
+      "L274: não ignora Resistências, não causa Dano Verdadeiro e não impede a Defesa do inimigo: sem campo."
+    ],
     "source": "Respiração do Amor.md"
   },
   "folder": "eb8834add5ea4769",

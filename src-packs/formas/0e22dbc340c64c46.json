@@ -3,7 +3,7 @@
   "_key": "!items!0e22dbc340c64c46",
   "name": "11ª Hora - Translocação de Kairós",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_tempo.webp",
   "system": {
     "breathing": "tempo",
     "catalogId": "tempo_11",
@@ -11,9 +11,9 @@
     "groupKey": "",
     "variantLabel": "",
     "order": 11,
-    "name": "Translocação de Kairós",
-    "nameJp": "",
-    "sheet": "Respiração do Tempo.md:272",
+    "name": "11ª Hora - Translocação de Kairós",
+    "nameJp": "Jū Ichi no Jikan - Kairosu Ten-za",
+    "sheet": "Respiração do Tempo.md:L272-L288",
     "maneuver": {
       "label": "Movimento",
       "mode": "one",
@@ -23,7 +23,8 @@
     },
     "requiredBreathingLevel": 2,
     "levelsShared": false,
-    "note": "Jū Ichi no Jikan - Kairosu Ten-za Tipo de Manobra: Movimento Com uma aceleração repentina, o praticante realiza uma movimentação que parece fragmentar sua posição no espaço. A técnica não atravessa obstáculos sólidos, não concede teletransporte verdadeiro e não cria ações adicionais.",
+    "niveisSaoQuantidade": false,
+    "note": "",
     "levels": [
       {
         "level": 1,
@@ -36,6 +37,7 @@
           "pdr": null,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -70,8 +72,9 @@
         "requires": [],
         "choice": [],
         "unresolved": [],
-        "source": "Respiração do Tempo.md",
-        "note": "Nível 1: Indisponível."
+        "source": "Respiração do Tempo.md:L279; Respiração do Tempo.md:L275; Respiração do Tempo.md:L277",
+        "note": "Nível 1: Indisponível.",
+        "maneuver": null
       },
       {
         "level": 2,
@@ -80,11 +83,11 @@
         "push": null,
         "gap": "",
         "mechanic": "texto",
-        "source": "Respiração do Tempo.md",
         "cost": {
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -114,13 +117,18 @@
           "cooldown": null
         },
         "area": null,
-        "move": null,
+        "move": {
+          "distance": 5,
+          "noOA": true
+        },
         "range": null,
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 2: +5m de deslocamento; evita um Ataque de Oportunidade provocado pelo movimento. 3 PDR."
+          "L281: +5 m de deslocamento e sem Ataque de Oportunidade provocado pelo movimento (o deslocamento está em `move`; a utilidade não tem buff nem recurso)."
         ],
+        "maneuver": null,
+        "source": "Respiração do Tempo.md:L281; Respiração do Tempo.md:L275; Respiração do Tempo.md:L277; Respiração do Tempo.md:L288",
         "note": "Nível 2: +5m de deslocamento; evita um Ataque de Oportunidade provocado pelo movimento. 3 PDR."
       },
       {
@@ -129,12 +137,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Tempo.md",
+        "mechanic": "utilidade",
         "cost": {
           "pdr": 4,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -155,7 +163,25 @@
         "damage": [],
         "test": null,
         "apply": [],
-        "buff": [],
+        "buff": [
+          {
+            "target": "self",
+            "stat": "esquiva",
+            "value": 1,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": 1,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
         "resource": [],
         "limits": {
           "perTurn": null,
@@ -164,13 +190,16 @@
           "cooldown": null
         },
         "area": null,
-        "move": null,
+        "move": {
+          "distance": 10,
+          "noOA": true
+        },
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 3: +10m de deslocamento; evita Ataques de Oportunidade desse movimento; +1 Esquiva até seu próximo turno. 4 PDR."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração do Tempo.md:L283; Respiração do Tempo.md:L275; Respiração do Tempo.md:L277; Respiração do Tempo.md:L288",
         "note": "Nível 3: +10m de deslocamento; evita Ataques de Oportunidade desse movimento; +1 Esquiva até seu próximo turno. 4 PDR."
       },
       {
@@ -179,12 +208,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Tempo.md",
+        "mechanic": "utilidade",
         "cost": {
           "pdr": 5,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -205,7 +234,25 @@
         "damage": [],
         "test": null,
         "apply": [],
-        "buff": [],
+        "buff": [
+          {
+            "target": "self",
+            "stat": "esquiva",
+            "value": 2,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": 1,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
         "resource": [],
         "limits": {
           "perTurn": null,
@@ -214,24 +261,29 @@
           "cooldown": null
         },
         "area": null,
-        "move": null,
+        "move": {
+          "distance": 15,
+          "noOA": true
+        },
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 4: +15m de deslocamento; evita Ataques de Oportunidade desse movimento; +2 Esquiva até seu próximo turno. 5 PDR."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração do Tempo.md:L285; Respiração do Tempo.md:L275; Respiração do Tempo.md:L277; Respiração do Tempo.md:L288",
         "note": "Nível 4: +15m de deslocamento; evita Ataques de Oportunidade desse movimento; +2 Esquiva até seu próximo turno. 5 PDR."
       }
     ],
     "variants": [],
     "effects": [],
     "uncertain": [],
-    "unresolved": [],
+    "unresolved": [
+      "L288: a técnica não atravessa obstáculos sólidos, não concede teletransporte verdadeiro e não cria ações adicionais."
+    ],
     "source": "Respiração do Tempo.md"
   },
   "folder": "6af11245b33e6ef3",
-  "sort": 80,
+  "sort": 100,
   "flags": {},
   "effects": [],
   "_stats": {}

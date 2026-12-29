@@ -3,7 +3,7 @@
   "_key": "!items!8c5e46f52e1f631f",
   "name": "3ª Forma - A Luxúria de Draco",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_dragao.webp",
   "system": {
     "breathing": "dragao",
     "catalogId": "dragao_03",
@@ -11,9 +11,9 @@
     "groupKey": "",
     "variantLabel": "",
     "order": 3,
-    "name": "A Luxúria de Draco",
-    "nameJp": "",
-    "sheet": "Respiração do Dragão.md:132",
+    "name": "3ª Forma - A Luxúria de Draco",
+    "nameJp": "San no Kata - Dorakozurasuto",
+    "sheet": "Respiração do Dragão.md:L132-L160",
     "maneuver": {
       "label": "Única",
       "mode": "one",
@@ -23,7 +23,8 @@
     },
     "requiredBreathingLevel": 1,
     "levelsShared": false,
-    "note": "San no Kata - Dorakozurasuto Tipo de Manobra: Única O praticante assume uma postura dracônica, concentrando sua respiração nos músculos para executar movimentos de grande força. Duração: 2 turnos, incluindo o da ativação. A técnica representa fortalecimento físico temporário, não aumentando diretamente o valor da característica FOR. Limites: O bônus de dano é aplicado uma vez por turno. Não se multiplica pelo número de ataques realizados. Novas ativações não acumulam os benefícios. O fortalecimento não permite ultrapassar os limites normais de características.",
+    "niveisSaoQuantidade": false,
+    "note": "",
     "levels": [
       {
         "level": 1,
@@ -31,12 +32,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Dragão.md",
+        "mechanic": "utilidade",
         "cost": {
           "pdr": 2,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -57,7 +58,42 @@
         "damage": [],
         "test": null,
         "apply": [],
-        "buff": [],
+        "buff": [
+          {
+            "target": "self",
+            "stat": "FOR",
+            "value": 1,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": 2,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "testes de FOR (L140, L142, L144, L146)",
+            "minBreathingLevel": null,
+            "when": ""
+          },
+          {
+            "target": "self",
+            "stat": "dano-arma",
+            "value": 1,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": 2,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "primeiro ataque corpo a corpo bem-sucedido de cada turno (L140)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
         "resource": [],
         "limits": {
           "perTurn": null,
@@ -70,9 +106,9 @@
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 1 - Recebe +1 em testes de FOR e +1 de dano no primeiro ataque corpo a corpo bem-sucedido de cada turno. 2 PDR."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração do Dragão.md:L140; Respiração do Dragão.md:L148; Respiração do Dragão.md:L150; Respiração do Dragão.md:L154; Respiração do Dragão.md:L156; Respiração do Dragão.md:L158",
         "note": "Nível 1 - Recebe +1 em testes de FOR e +1 de dano no primeiro ataque corpo a corpo bem-sucedido de cada turno. 2 PDR."
       },
       {
@@ -81,12 +117,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Dragão.md",
+        "mechanic": "utilidade",
         "cost": {
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -107,7 +143,42 @@
         "damage": [],
         "test": null,
         "apply": [],
-        "buff": [],
+        "buff": [
+          {
+            "target": "self",
+            "stat": "FOR",
+            "value": 2,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": 2,
+            "turnsAttr": "",
+            "stacking": "substitui",
+            "condition": "testes de FOR (L140, L142, L144, L146)",
+            "minBreathingLevel": null,
+            "when": ""
+          },
+          {
+            "target": "self",
+            "stat": "dano-arma",
+            "value": 2,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": 2,
+            "turnsAttr": "",
+            "stacking": "substitui",
+            "condition": "primeiro ataque corpo a corpo bem-sucedido de cada turno (L140)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
         "resource": [],
         "limits": {
           "perTurn": null,
@@ -120,9 +191,9 @@
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 2 - Ambos os bônus aumentam para +2. 3 PDR."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração do Dragão.md:L142; Respiração do Dragão.md:L148; Respiração do Dragão.md:L150; Respiração do Dragão.md:L154; Respiração do Dragão.md:L156; Respiração do Dragão.md:L158",
         "note": "Nível 2 - Ambos os bônus aumentam para +2. 3 PDR."
       },
       {
@@ -131,12 +202,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Dragão.md",
+        "mechanic": "utilidade",
         "cost": {
           "pdr": 4,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -157,7 +228,42 @@
         "damage": [],
         "test": null,
         "apply": [],
-        "buff": [],
+        "buff": [
+          {
+            "target": "self",
+            "stat": "FOR",
+            "value": 3,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": 2,
+            "turnsAttr": "",
+            "stacking": "substitui",
+            "condition": "testes de FOR (L140, L142, L144, L146)",
+            "minBreathingLevel": null,
+            "when": ""
+          },
+          {
+            "target": "self",
+            "stat": "dano-arma",
+            "value": 3,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": 2,
+            "turnsAttr": "",
+            "stacking": "substitui",
+            "condition": "primeiro ataque corpo a corpo bem-sucedido de cada turno (L140)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
         "resource": [],
         "limits": {
           "perTurn": null,
@@ -170,9 +276,9 @@
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 3 - Ambos os bônus aumentam para +3. 4 PDR."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração do Dragão.md:L144; Respiração do Dragão.md:L148; Respiração do Dragão.md:L150; Respiração do Dragão.md:L154; Respiração do Dragão.md:L156; Respiração do Dragão.md:L158",
         "note": "Nível 3 - Ambos os bônus aumentam para +3. 4 PDR."
       },
       {
@@ -181,12 +287,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Dragão.md",
+        "mechanic": "utilidade",
         "cost": {
           "pdr": 5,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -207,7 +313,42 @@
         "damage": [],
         "test": null,
         "apply": [],
-        "buff": [],
+        "buff": [
+          {
+            "target": "self",
+            "stat": "FOR",
+            "value": 3,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": 2,
+            "turnsAttr": "",
+            "stacking": "substitui",
+            "condition": "testes de FOR (L140, L142, L144, L146)",
+            "minBreathingLevel": null,
+            "when": ""
+          },
+          {
+            "target": "self",
+            "stat": "dano-arma",
+            "value": 4,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": 2,
+            "turnsAttr": "",
+            "stacking": "substitui",
+            "condition": "primeiro ataque corpo a corpo bem-sucedido de cada turno (L140)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
         "resource": [],
         "limits": {
           "perTurn": null,
@@ -220,20 +361,23 @@
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 4 - Mantém +3 em testes de FOR e aumenta o bônus de dano para +4. 5 PDR."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração do Dragão.md:L146; Respiração do Dragão.md:L148; Respiração do Dragão.md:L150; Respiração do Dragão.md:L154; Respiração do Dragão.md:L156; Respiração do Dragão.md:L158",
         "note": "Nível 4 - Mantém +3 em testes de FOR e aumenta o bônus de dano para +4. 5 PDR."
       }
     ],
     "variants": [],
     "effects": [],
     "uncertain": [],
-    "unresolved": [],
+    "unresolved": [
+      "L154: o bônus de dano vale uma vez por turno e não se multiplica pelo número de ataques: limite por turno sem campo.",
+      "L160: o fortalecimento não passa dos limites normais de atributos: regra sem campo."
+    ],
     "source": "Respiração do Dragão.md"
   },
   "folder": "307e5b08c0c09fbe",
-  "sort": 10,
+  "sort": 20,
   "flags": {},
   "effects": [],
   "_stats": {}

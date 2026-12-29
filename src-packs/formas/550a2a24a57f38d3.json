@@ -3,7 +3,7 @@
   "_key": "!items!550a2a24a57f38d3",
   "name": "5º Estilo - Grito da Tormenta",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_tormenta.webp",
   "system": {
     "breathing": "tormenta",
     "catalogId": "",
@@ -11,9 +11,9 @@
     "groupKey": "",
     "variantLabel": "",
     "order": 5,
-    "name": "Grito da Tormenta",
-    "nameJp": "",
-    "sheet": "Respiração da Tormenta.md:180",
+    "name": "5º Estilo - Grito da Tormenta",
+    "nameJp": "Go no Kata - Arashi no Sakebi",
+    "sheet": "Respiração da Tormenta.md:L180-L204",
     "maneuver": {
       "label": "Especial",
       "mode": "one",
@@ -23,20 +23,21 @@
     },
     "requiredBreathingLevel": 1,
     "levelsShared": false,
-    "note": "Go no Kata - Arashi no Sakebi Tipo de Manobra: Especial O praticante libera uma explosão de pressão atmosférica, criando uma onda de choque que afasta os inimigos próximos. Área: Raio de 6m. A técnica não exige rolagem de Acerto. Nos Níveis 1 e 2, o inimigo utiliza VIT contra a CD da Tormenta. Sucesso: sofre metade do dano e evita as condições. Nos Níveis 3 e 4, o dano passa a ser inteiramente Sonoro, utilizando VIT contra CD 10 + DEX + FDV. Sucesso: recebe metade do dano e evita as condições. O Dano Sonoro não pode ser Esquivado ou Bloqueado.",
+    "niveisSaoQuantidade": false,
+    "note": "",
     "levels": [
       {
         "level": 1,
         "remove": [],
         "immunity": [],
-        "push": null,
+        "push": 3,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Tormenta.md",
+        "mechanic": "ataque-area",
         "cost": {
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -54,9 +55,59 @@
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
-        "test": null,
-        "apply": [],
+        "damage": [
+          {
+            "dice": "1d8",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Impacto",
+            "scope": "area",
+            "when": "sempre",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": {
+          "attr": "VIT",
+          "cd": {
+            "base": 8,
+            "attrs": [
+              "FOR"
+            ],
+            "levelHalf": true,
+            "fromRoll": "",
+            "perDamage": null
+          },
+          "onSuccess": "metade",
+          "onFail": "status",
+          "once": "nenhum",
+          "who": "alvo"
+        },
+        "apply": [
+          {
+            "status": "desequilibrado",
+            "dice": "",
+            "flat": 0,
+            "amountAttrs": [],
+            "perTurn": false,
+            "duration": {
+              "turns": null,
+              "until": ""
+            },
+            "stacking": "nenhum",
+            "condition": "falha-no-teste",
+            "once": false,
+            "test": null,
+            "recover": ""
+          }
+        ],
         "buff": [],
         "resource": [],
         "limits": {
@@ -65,28 +116,37 @@
           "perRound": null,
           "cooldown": null
         },
-        "area": null,
+        "area": {
+          "shape": "circulo",
+          "radius": 6,
+          "length": null,
+          "maxTargets": null,
+          "includesAllies": false,
+          "turns": null
+        },
         "move": null,
         "range": null,
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 1 - Causa 1d8 de Impacto. Falha em VIT: Empurrado 3m e Desequilibrado. 3 PDR."
+          "L190: o Empurrão de 3 m só ocorre na falha de VIT (condição não tem campo em push)."
         ],
+        "maneuver": null,
+        "source": "Respiração da Tormenta.md:L190; Respiração da Tormenta.md:L198; Respiração da Tormenta.md:L200",
         "note": "Nível 1 - Causa 1d8 de Impacto. Falha em VIT: Empurrado 3m e Desequilibrado. 3 PDR."
       },
       {
         "level": 2,
         "remove": [],
         "immunity": [],
-        "push": null,
+        "push": 3,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Tormenta.md",
+        "mechanic": "ataque-area",
         "cost": {
           "pdr": 4,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -104,9 +164,59 @@
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
-        "test": null,
-        "apply": [],
+        "damage": [
+          {
+            "dice": "1d10",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Impacto",
+            "scope": "area",
+            "when": "sempre",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": {
+          "attr": "VIT",
+          "cd": {
+            "base": 8,
+            "attrs": [
+              "FOR"
+            ],
+            "levelHalf": true,
+            "fromRoll": "",
+            "perDamage": null
+          },
+          "onSuccess": "metade",
+          "onFail": "status",
+          "once": "nenhum",
+          "who": "alvo"
+        },
+        "apply": [
+          {
+            "status": "desequilibrado",
+            "dice": "",
+            "flat": 0,
+            "amountAttrs": [],
+            "perTurn": false,
+            "duration": {
+              "turns": null,
+              "until": ""
+            },
+            "stacking": "nenhum",
+            "condition": "falha-no-teste",
+            "once": false,
+            "test": null,
+            "recover": ""
+          }
+        ],
         "buff": [],
         "resource": [],
         "limits": {
@@ -115,28 +225,37 @@
           "perRound": null,
           "cooldown": null
         },
-        "area": null,
+        "area": {
+          "shape": "circulo",
+          "radius": 6,
+          "length": null,
+          "maxTargets": null,
+          "includesAllies": false,
+          "turns": null
+        },
         "move": null,
         "range": null,
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 2 - O dano aumenta para 1d10 de Impacto, mantendo os efeitos anteriores. 4 PDR."
+          "L192: \"mantendo os efeitos anteriores\" (explícito): Empurrão de 3 m e Desequilibrado mantidos."
         ],
+        "maneuver": null,
+        "source": "Respiração da Tormenta.md:L192; Respiração da Tormenta.md:L198; Respiração da Tormenta.md:L200",
         "note": "Nível 2 - O dano aumenta para 1d10 de Impacto, mantendo os efeitos anteriores. 4 PDR."
       },
       {
         "level": 3,
         "remove": [],
         "immunity": [],
-        "push": null,
+        "push": 4.5,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Tormenta.md",
+        "mechanic": "ataque-area",
         "cost": {
           "pdr": 5,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -154,9 +273,77 @@
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
-        "test": null,
-        "apply": [],
+        "damage": [
+          {
+            "dice": "1d12",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Sonoro",
+            "scope": "area",
+            "when": "sempre",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          },
+          {
+            "dice": "1d4",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Sonoro",
+            "scope": "area",
+            "when": "sempre",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": {
+          "attr": "VIT",
+          "cd": {
+            "base": 10,
+            "attrs": [
+              "DEX",
+              "FDV"
+            ],
+            "levelHalf": false,
+            "fromRoll": "",
+            "perDamage": null
+          },
+          "onSuccess": "metade",
+          "onFail": "status",
+          "once": "nenhum",
+          "who": "alvo"
+        },
+        "apply": [
+          {
+            "status": "desorientado",
+            "dice": "",
+            "flat": 0,
+            "amountAttrs": [],
+            "perTurn": false,
+            "duration": {
+              "turns": 1,
+              "until": ""
+            },
+            "stacking": "nenhum",
+            "condition": "falha-no-teste",
+            "once": false,
+            "test": null,
+            "recover": ""
+          }
+        ],
         "buff": [],
         "resource": [],
         "limits": {
@@ -165,28 +352,37 @@
           "perRound": null,
           "cooldown": null
         },
-        "area": null,
+        "area": {
+          "shape": "circulo",
+          "radius": 6,
+          "length": null,
+          "maxTargets": null,
+          "includesAllies": false,
+          "turns": null
+        },
         "move": null,
         "range": null,
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 3 - Causa 1d12 + 1d4 de Dano Sonoro. Falha em VIT: Empurrado 4,5m e Desorientado. 5 PDR."
+          "L194: a lista de falha (Empurrado 4,5 m e Desorientado) substitui o Desequilibrado dos níveis anteriores (leitura literal, a confirmar)."
         ],
+        "maneuver": null,
+        "source": "Respiração da Tormenta.md:L194; Respiração da Tormenta.md:L198; Respiração da Tormenta.md:L200; Respiração da Tormenta.md:L202",
         "note": "Nível 3 - Causa 1d12 + 1d4 de Dano Sonoro. Falha em VIT: Empurrado 4,5m e Desorientado. 5 PDR."
       },
       {
         "level": 4,
         "remove": [],
         "immunity": [],
-        "push": null,
+        "push": 4.5,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Tormenta.md",
+        "mechanic": "ataque-area",
         "cost": {
           "pdr": 6,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -204,9 +400,77 @@
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
-        "test": null,
-        "apply": [],
+        "damage": [
+          {
+            "dice": "2d6",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Sonoro",
+            "scope": "area",
+            "when": "sempre",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          },
+          {
+            "dice": "1d4",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Sonoro",
+            "scope": "area",
+            "when": "sempre",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": {
+          "attr": "VIT",
+          "cd": {
+            "base": 10,
+            "attrs": [
+              "DEX",
+              "FDV"
+            ],
+            "levelHalf": false,
+            "fromRoll": "",
+            "perDamage": null
+          },
+          "onSuccess": "metade",
+          "onFail": "status",
+          "once": "nenhum",
+          "who": "alvo"
+        },
+        "apply": [
+          {
+            "status": "desorientado",
+            "dice": "",
+            "flat": 0,
+            "amountAttrs": [],
+            "perTurn": false,
+            "duration": {
+              "turns": 1,
+              "until": ""
+            },
+            "stacking": "nenhum",
+            "condition": "falha-no-teste",
+            "once": false,
+            "test": null,
+            "recover": ""
+          }
+        ],
         "buff": [],
         "resource": [],
         "limits": {
@@ -215,21 +479,33 @@
           "perRound": null,
           "cooldown": null
         },
-        "area": null,
+        "area": {
+          "shape": "circulo",
+          "radius": 6,
+          "length": null,
+          "maxTargets": null,
+          "includesAllies": false,
+          "turns": null
+        },
         "move": null,
         "range": null,
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 4 - O dano aumenta para 2d6 + 1d4 de Dano Sonoro, mantendo os efeitos anteriores. 6 PDR."
+          "L196: \"mantendo os efeitos anteriores\" (explícito): Empurrão de 4,5 m e Desorientado mantidos."
         ],
+        "maneuver": null,
+        "source": "Respiração da Tormenta.md:L196; Respiração da Tormenta.md:L198; Respiração da Tormenta.md:L200; Respiração da Tormenta.md:L202",
         "note": "Nível 4 - O dano aumenta para 2d6 + 1d4 de Dano Sonoro, mantendo os efeitos anteriores. 6 PDR."
       }
     ],
     "variants": [],
     "effects": [],
     "uncertain": [],
-    "unresolved": [],
+    "unresolved": [
+      "L200: no sucesso o inimigo sofre metade do dano e evita as condições: o teste tipa a metade do dano; evitar as condições não tem campo próprio.",
+      "L204: Dano Sonoro não pode ser Esquivado nem Bloqueado: regra de defesa não tem campo."
+    ],
     "source": "Respiração da Tormenta.md"
   },
   "folder": "5124018bf4f94378",

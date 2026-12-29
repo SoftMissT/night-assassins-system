@@ -3,7 +3,7 @@
   "_key": "!items!497740e7acd9ef46",
   "name": "9º Estilo - Fantasia Final",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_sonhos.webp",
   "system": {
     "breathing": "sonhos",
     "catalogId": "sonhos_10",
@@ -11,9 +11,9 @@
     "groupKey": "",
     "variantLabel": "",
     "order": 9,
-    "name": "Fantasia Final",
-    "nameJp": "",
-    "sheet": "Respiração do Sonhos.md:298",
+    "name": "9º Estilo - Fantasia Final",
+    "nameJp": "Ku no Kata - Fainarufantaji",
+    "sheet": "Respiração do Sonhos.md:L298-L317",
     "maneuver": {
       "label": "Completa",
       "mode": "one",
@@ -23,7 +23,8 @@
     },
     "requiredBreathingLevel": 2,
     "levelsShared": false,
-    "note": "Ku no Kata - Fainarufantaji Tipo de Manobra: Completa O praticante realiza uma investida contra o inimigo, desferindo sucessivos golpes com sua Nichirin. A técnica permite atacar quantas vezes desejar. Cada golpe exige uma rolagem normal de Acerto. A execução é interrompida ao errar três vezes. O custo de PDR é pago uma única vez na ativação. Esta Forma mantém integralmente sua mecânica original de ataques consecutivos até três erros, sem limite fixo de ataques.",
+    "niveisSaoQuantidade": false,
+    "note": "",
     "levels": [
       {
         "level": 1,
@@ -36,6 +37,7 @@
           "pdr": null,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -70,8 +72,9 @@
         "requires": [],
         "choice": [],
         "unresolved": [],
-        "source": "Respiração do Sonhos.md",
-        "note": "Nível 1: Não é possível utilizar."
+        "source": "Respiração do Sonhos.md:L310",
+        "note": "Nível 1: Não é possível utilizar.",
+        "maneuver": null
       },
       {
         "level": 2,
@@ -79,12 +82,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Sonhos.md",
+        "mechanic": "ataque",
         "cost": {
           "pdr": 7,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -92,17 +95,35 @@
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
+          "roll": "acerto",
           "bonus": 0,
           "advantage": false,
           "count": 1,
-          "perAttackRoll": false,
+          "perAttackRoll": true,
           "vs": "nenhum",
           "critical": "nenhum",
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
+        "damage": [
+          {
+            "dice": "4d4",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "indefinido",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
         "test": null,
         "apply": [],
         "buff": [],
@@ -118,9 +139,9 @@
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 2: Cada acerto causa 4d4 de dano. 7 PDR."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração do Sonhos.md:L311",
         "note": "Nível 2: Cada acerto causa 4d4 de dano. 7 PDR."
       },
       {
@@ -129,12 +150,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Sonhos.md",
+        "mechanic": "ataque",
         "cost": {
           "pdr": 9,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -142,17 +163,35 @@
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
+          "roll": "acerto",
           "bonus": 0,
           "advantage": false,
           "count": 1,
-          "perAttackRoll": false,
+          "perAttackRoll": true,
           "vs": "nenhum",
           "critical": "nenhum",
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
+        "damage": [
+          {
+            "dice": "6d4",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "indefinido",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
         "test": null,
         "apply": [],
         "buff": [],
@@ -168,9 +207,9 @@
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 3: Cada acerto causa 6d4 de dano. 9 PDR."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração do Sonhos.md:L312",
         "note": "Nível 3: Cada acerto causa 6d4 de dano. 9 PDR."
       },
       {
@@ -179,12 +218,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Sonhos.md",
+        "mechanic": "ataque",
         "cost": {
           "pdr": 10,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -192,17 +231,35 @@
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
+          "roll": "acerto",
           "bonus": 0,
           "advantage": false,
           "count": 1,
-          "perAttackRoll": false,
+          "perAttackRoll": true,
           "vs": "nenhum",
           "critical": "nenhum",
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
+        "damage": [
+          {
+            "dice": "7d4",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "indefinido",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
         "test": null,
         "apply": [],
         "buff": [],
@@ -218,16 +275,19 @@
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 4: Cada acerto causa 7d4 de dano. 10 PDR."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração do Sonhos.md:L313",
         "note": "Nível 4: Cada acerto causa 7d4 de dano. 10 PDR."
       }
     ],
     "variants": [],
     "effects": [],
     "uncertain": [],
-    "unresolved": [],
+    "unresolved": [
+      "L308: a execução é interrompida ao errar três vezes: contador de erros sem campo no contrato (ataque com perAttackRoll, sem número fixo).",
+      "L306: o tipo de dano não é dito na ficha: tipo indefinido."
+    ],
     "source": "Respiração do Sonhos.md"
   },
   "folder": "6cafa36ed3e82c28",

@@ -3,7 +3,7 @@
   "_key": "!items!71d69cb10f192796",
   "name": "3º Estilo - Redemoinho de Raízes Duplas",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_ameixeira.webp",
   "system": {
     "breathing": "ameixeira",
     "catalogId": "",
@@ -11,9 +11,9 @@
     "groupKey": "",
     "variantLabel": "",
     "order": 3,
-    "name": "Redemoinho de Raízes Duplas",
-    "nameJp": "",
-    "sheet": "Respiração da Ameixeira.md:171",
+    "name": "3º Estilo - Redemoinho de Raízes Duplas",
+    "nameJp": "San no Kata - Futae Ne no Uzumaki",
+    "sheet": "Respiração da Ameixeira.md:L171-L191",
     "maneuver": {
       "label": "Ataque",
       "mode": "one",
@@ -23,7 +23,8 @@
     },
     "requiredBreathingLevel": 1,
     "levelsShared": false,
-    "note": "San no Kata - Futae Ne no Uzumaki Tipo de Manobra: Ataque O praticante realiza cortes circulares próximos ao solo, atingindo as pernas dos inimigos em um raio de 3m. Realize uma rolagem de Acerto contra cada inimigo na área. Os alvos atingidos deverão realizar um teste de FOR contra a CD da Ameixeira. Em caso de falha, ficam Derrubados. Aliados não são atingidos. Derrubar um inimigo poderá gerar 1 Raiz.",
+    "niveisSaoQuantidade": false,
+    "note": "",
     "levels": [
       {
         "level": 1,
@@ -31,12 +32,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Ameixeira.md",
+        "mechanic": "ataque-area",
         "cost": {
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -44,19 +45,67 @@
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
+          "roll": "acerto",
           "bonus": 0,
           "advantage": false,
           "count": 1,
-          "perAttackRoll": false,
-          "vs": "nenhum",
+          "perAttackRoll": true,
+          "vs": "defesa",
           "critical": "nenhum",
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
-        "test": null,
-        "apply": [],
+        "damage": [
+          {
+            "dice": "2d4",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Cortante",
+            "scope": "area",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": {
+          "attr": "FOR",
+          "cd": {
+            "base": null,
+            "attrs": [],
+            "levelHalf": false,
+            "fromRoll": "",
+            "perDamage": null
+          },
+          "onSuccess": "nada",
+          "onFail": "status",
+          "once": "por-ativacao",
+          "who": "alvo"
+        },
+        "apply": [
+          {
+            "status": "derrubado",
+            "dice": "",
+            "flat": 0,
+            "amountAttrs": [],
+            "perTurn": false,
+            "duration": {
+              "turns": null,
+              "until": ""
+            },
+            "stacking": "nenhum",
+            "condition": "falha-no-teste",
+            "once": false,
+            "test": null,
+            "recover": ""
+          }
+        ],
         "buff": [],
         "resource": [],
         "limits": {
@@ -65,14 +114,21 @@
           "perRound": null,
           "cooldown": null
         },
-        "area": null,
+        "area": {
+          "shape": "circulo",
+          "radius": 3,
+          "length": null,
+          "maxTargets": null,
+          "includesAllies": false,
+          "turns": null
+        },
         "move": null,
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 1 - Causa 2d4 de Dano Cortante por inimigo atingido. 3 PDR."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração da Ameixeira.md:L179; Respiração da Ameixeira.md:L173; Respiração da Ameixeira.md:L177; Respiração da Ameixeira.md:L187; Respiração da Ameixeira.md:L189; Respiração da Ameixeira.md:L191",
         "note": "Nível 1 - Causa 2d4 de Dano Cortante por inimigo atingido. 3 PDR."
       },
       {
@@ -81,12 +137,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Ameixeira.md",
+        "mechanic": "ataque-area",
         "cost": {
           "pdr": 4,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -94,19 +150,67 @@
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
+          "roll": "acerto",
           "bonus": 0,
           "advantage": false,
           "count": 1,
-          "perAttackRoll": false,
-          "vs": "nenhum",
+          "perAttackRoll": true,
+          "vs": "defesa",
           "critical": "nenhum",
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
-        "test": null,
-        "apply": [],
+        "damage": [
+          {
+            "dice": "2d6",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Cortante",
+            "scope": "area",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": {
+          "attr": "FOR",
+          "cd": {
+            "base": null,
+            "attrs": [],
+            "levelHalf": false,
+            "fromRoll": "",
+            "perDamage": null
+          },
+          "onSuccess": "nada",
+          "onFail": "status",
+          "once": "por-ativacao",
+          "who": "alvo"
+        },
+        "apply": [
+          {
+            "status": "derrubado",
+            "dice": "",
+            "flat": 0,
+            "amountAttrs": [],
+            "perTurn": false,
+            "duration": {
+              "turns": null,
+              "until": ""
+            },
+            "stacking": "nenhum",
+            "condition": "falha-no-teste",
+            "once": false,
+            "test": null,
+            "recover": ""
+          }
+        ],
         "buff": [],
         "resource": [],
         "limits": {
@@ -115,14 +219,21 @@
           "perRound": null,
           "cooldown": null
         },
-        "area": null,
+        "area": {
+          "shape": "circulo",
+          "radius": 3,
+          "length": null,
+          "maxTargets": null,
+          "includesAllies": false,
+          "turns": null
+        },
         "move": null,
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 2 - O dano aumenta para 2d6. 4 PDR."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração da Ameixeira.md:L181; Respiração da Ameixeira.md:L173; Respiração da Ameixeira.md:L177; Respiração da Ameixeira.md:L187; Respiração da Ameixeira.md:L189; Respiração da Ameixeira.md:L191",
         "note": "Nível 2 - O dano aumenta para 2d6. 4 PDR."
       },
       {
@@ -131,12 +242,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Ameixeira.md",
+        "mechanic": "ataque-area",
         "cost": {
           "pdr": 5,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -144,19 +255,67 @@
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
+          "roll": "acerto",
           "bonus": 0,
           "advantage": false,
           "count": 1,
-          "perAttackRoll": false,
-          "vs": "nenhum",
+          "perAttackRoll": true,
+          "vs": "defesa",
           "critical": "nenhum",
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
-        "test": null,
-        "apply": [],
+        "damage": [
+          {
+            "dice": "3d6",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Cortante",
+            "scope": "area",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": {
+          "attr": "FOR",
+          "cd": {
+            "base": null,
+            "attrs": [],
+            "levelHalf": false,
+            "fromRoll": "",
+            "perDamage": null
+          },
+          "onSuccess": "nada",
+          "onFail": "status",
+          "once": "por-ativacao",
+          "who": "alvo"
+        },
+        "apply": [
+          {
+            "status": "derrubado",
+            "dice": "",
+            "flat": 0,
+            "amountAttrs": [],
+            "perTurn": false,
+            "duration": {
+              "turns": null,
+              "until": ""
+            },
+            "stacking": "nenhum",
+            "condition": "falha-no-teste",
+            "once": false,
+            "test": null,
+            "recover": ""
+          }
+        ],
         "buff": [],
         "resource": [],
         "limits": {
@@ -165,14 +324,21 @@
           "perRound": null,
           "cooldown": null
         },
-        "area": null,
+        "area": {
+          "shape": "circulo",
+          "radius": 3,
+          "length": null,
+          "maxTargets": null,
+          "includesAllies": false,
+          "turns": null
+        },
         "move": null,
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 3 - O dano aumenta para 3d6. 5 PDR."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração da Ameixeira.md:L183; Respiração da Ameixeira.md:L173; Respiração da Ameixeira.md:L177; Respiração da Ameixeira.md:L187; Respiração da Ameixeira.md:L189; Respiração da Ameixeira.md:L191",
         "note": "Nível 3 - O dano aumenta para 3d6. 5 PDR."
       },
       {
@@ -181,12 +347,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Ameixeira.md",
+        "mechanic": "ataque-area",
         "cost": {
           "pdr": 6,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -194,19 +360,67 @@
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
+          "roll": "acerto",
           "bonus": 0,
           "advantage": false,
           "count": 1,
-          "perAttackRoll": false,
-          "vs": "nenhum",
+          "perAttackRoll": true,
+          "vs": "defesa",
           "critical": "nenhum",
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
-        "test": null,
-        "apply": [],
+        "damage": [
+          {
+            "dice": "4d6",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Cortante",
+            "scope": "area",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": {
+          "attr": "FOR",
+          "cd": {
+            "base": null,
+            "attrs": [],
+            "levelHalf": false,
+            "fromRoll": "",
+            "perDamage": null
+          },
+          "onSuccess": "nada",
+          "onFail": "status",
+          "once": "por-ativacao",
+          "who": "alvo"
+        },
+        "apply": [
+          {
+            "status": "derrubado",
+            "dice": "",
+            "flat": 0,
+            "amountAttrs": [],
+            "perTurn": false,
+            "duration": {
+              "turns": null,
+              "until": ""
+            },
+            "stacking": "nenhum",
+            "condition": "falha-no-teste",
+            "once": false,
+            "test": null,
+            "recover": ""
+          }
+        ],
         "buff": [],
         "resource": [],
         "limits": {
@@ -215,21 +429,31 @@
           "perRound": null,
           "cooldown": null
         },
-        "area": null,
+        "area": {
+          "shape": "circulo",
+          "radius": 3,
+          "length": null,
+          "maxTargets": null,
+          "includesAllies": false,
+          "turns": null
+        },
         "move": null,
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 4 - O dano aumenta para 4d6. 6 PDR."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração da Ameixeira.md:L185; Respiração da Ameixeira.md:L173; Respiração da Ameixeira.md:L177; Respiração da Ameixeira.md:L187; Respiração da Ameixeira.md:L189; Respiração da Ameixeira.md:L191",
         "note": "Nível 4 - O dano aumenta para 4d6. 6 PDR."
       }
     ],
     "variants": [],
     "effects": [],
     "uncertain": [],
-    "unresolved": [],
+    "unresolved": [
+      "L187 e L189: CD da Ameixeira não está na ficha: o teste de FOR fica com base null, até o valor da CD por Nível de Respiração ser tipado.",
+      "L191: derrubar um inimigo pode gerar 1 Raiz: ganho ligado à passiva Raízes."
+    ],
     "source": "Respiração da Ameixeira.md"
   },
   "folder": "e514ebf8b3c473b7",

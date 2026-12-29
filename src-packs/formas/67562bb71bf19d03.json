@@ -3,17 +3,17 @@
   "_key": "!items!67562bb71bf19d03",
   "name": "3ª Forma - Procissão das Bestas de Tinta",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_tinta.webp",
   "system": {
     "breathing": "tinta",
-    "catalogId": "",
+    "catalogId": "tinta_04",
     "itemKey": "tinta.3",
     "groupKey": "",
     "variantLabel": "",
     "order": 3,
-    "name": "Procissão das Bestas de Tinta",
-    "nameJp": "",
-    "sheet": "Respiração da Tinta.md:145",
+    "name": "3ª Forma - Procissão das Bestas de Tinta",
+    "nameJp": "San no Kata - Sumi Giga Hyakki Yagyō",
+    "sheet": "Respiração da Tinta.md:L145-L163",
     "maneuver": {
       "label": "Especial",
       "mode": "one",
@@ -23,7 +23,8 @@
     },
     "requiredBreathingLevel": 1,
     "levelsShared": false,
-    "note": "San no Kata - Sumi Giga Hyakki Yagyō Tipo de Manobra: Especial O praticante desenha criaturas de tinta que ganham movimento e avançam contra os inimigos, distraindo-os ou interceptando ataques. As bestas defensivas duram até o início do segundo turno do praticante após a ativação ou até interceptarem um ataque. Sinergia: Com Kanji Roxo ativo, a primeira besta a atingir ou ser destruída por um inimigo poderá ativar a Roleta do Caos contra ele.",
+    "niveisSaoQuantidade": false,
+    "note": "",
     "levels": [
       {
         "level": 1,
@@ -31,12 +32,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Tinta.md",
+        "mechanic": "utilidade",
         "cost": {
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -57,7 +58,25 @@
         "damage": [],
         "test": null,
         "apply": [],
-        "buff": [],
+        "buff": [
+          {
+            "target": "self",
+            "stat": "vantagem-acerto",
+            "value": 1,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "proximo-ataque",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "Vantagem no próximo ataque contra o inimigo distraído pela besta (L153)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
         "resource": [],
         "limits": {
           "perTurn": null,
@@ -67,12 +86,15 @@
         },
         "area": null,
         "move": null,
-        "range": null,
+        "range": {
+          "m": 9,
+          "target": "inimigo"
+        },
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 1 - Cria uma besta que distrai um inimigo a até 9m, concedendo Vantagem ao próximo ataque contra ele. 3 PDR."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração da Tinta.md:L153",
         "note": "Nível 1 - Cria uma besta que distrai um inimigo a até 9m, concedendo Vantagem ao próximo ataque contra ele. 3 PDR."
       },
       {
@@ -81,12 +103,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Tinta.md",
+        "mechanic": "status-no-alvo",
         "cost": {
           "pdr": 5,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -105,8 +127,40 @@
           "conditionalBonus": []
         },
         "damage": [],
-        "test": null,
-        "apply": [],
+        "test": {
+          "attr": "SAB",
+          "cd": {
+            "base": 10,
+            "attrs": [
+              "INT"
+            ],
+            "levelHalf": true,
+            "fromRoll": "",
+            "perDamage": null
+          },
+          "onSuccess": "nada",
+          "onFail": "status",
+          "once": "nenhum",
+          "who": "alvo"
+        },
+        "apply": [
+          {
+            "status": "distraido",
+            "dice": "",
+            "flat": 0,
+            "amountAttrs": [],
+            "perTurn": false,
+            "duration": {
+              "turns": null,
+              "until": ""
+            },
+            "stacking": "nenhum",
+            "condition": "falha-no-teste",
+            "once": false,
+            "test": null,
+            "recover": ""
+          }
+        ],
         "buff": [],
         "resource": [],
         "limits": {
@@ -117,12 +171,15 @@
         },
         "area": null,
         "move": null,
-        "range": null,
+        "range": {
+          "m": 9,
+          "target": "inimigo"
+        },
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 2 - O inimigo realiza SAB contra a CD da Tinta. Em caso de falha, recebe Distraído. 5 PDR."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração da Tinta.md:L155",
         "note": "Nível 2 - O inimigo realiza SAB contra a CD da Tinta. Em caso de falha, recebe Distraído. 5 PDR."
       },
       {
@@ -131,12 +188,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Tinta.md",
+        "mechanic": "status-no-alvo",
         "cost": {
           "pdr": 8,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -155,8 +212,40 @@
           "conditionalBonus": []
         },
         "damage": [],
-        "test": null,
-        "apply": [],
+        "test": {
+          "attr": "SAB",
+          "cd": {
+            "base": 10,
+            "attrs": [
+              "INT"
+            ],
+            "levelHalf": true,
+            "fromRoll": "",
+            "perDamage": null
+          },
+          "onSuccess": "nada",
+          "onFail": "status",
+          "once": "nenhum",
+          "who": "alvo"
+        },
+        "apply": [
+          {
+            "status": "desorientado",
+            "dice": "",
+            "flat": 0,
+            "amountAttrs": [],
+            "perTurn": false,
+            "duration": {
+              "turns": null,
+              "until": ""
+            },
+            "stacking": "nenhum",
+            "condition": "falha-no-teste",
+            "once": false,
+            "test": null,
+            "recover": ""
+          }
+        ],
         "buff": [],
         "resource": [],
         "limits": {
@@ -167,12 +256,17 @@
         },
         "area": null,
         "move": null,
-        "range": null,
+        "range": {
+          "m": 9,
+          "target": "inimigo"
+        },
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 3 - Em caso de falha no teste, recebe Desorientado em vez de Distraído. 8 PDR."
+          "L157: em falha recebe Desorientado em vez de Distraído: substituição com a mesma condição de falha, sem campo de troca."
         ],
+        "maneuver": null,
+        "source": "Respiração da Tinta.md:L157",
         "note": "Nível 3 - Em caso de falha no teste, recebe Desorientado em vez de Distraído. 8 PDR."
       },
       {
@@ -181,12 +275,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Tinta.md",
+        "mechanic": "utilidade",
         "cost": {
           "pdr": 12,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -207,7 +301,25 @@
         "damage": [],
         "test": null,
         "apply": [],
-        "buff": [],
+        "buff": [
+          {
+            "target": "aliado",
+            "stat": "anulacao-ataque",
+            "value": 1,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "execucao",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "até três bestas defensivas, cada uma anula o primeiro ataque físico de um aliado protegido (L159)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
         "resource": [],
         "limits": {
           "perTurn": null,
@@ -217,19 +329,27 @@
         },
         "area": null,
         "move": null,
-        "range": null,
+        "range": {
+          "m": 9,
+          "target": "aliado"
+        },
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 4 - Poderá criar até três bestas defensivas para proteger três aliados a até 9m. Cada besta anula o primeiro ataque físico recebido por seu protegido e desaparece. 12 PDR."
+          "L159: até três bestas para três aliados: a quantidade por aliado não cabe em um buff por alvo."
         ],
+        "maneuver": null,
+        "source": "Respiração da Tinta.md:L159",
         "note": "Nível 4 - Poderá criar até três bestas defensivas para proteger três aliados a até 9m. Cada besta anula o primeiro ataque físico recebido por seu protegido e desaparece. 12 PDR."
       }
     ],
     "variants": [],
     "effects": [],
     "uncertain": [],
-    "unresolved": [],
+    "unresolved": [
+      "L161: as bestas defensivas duram até o início do segundo turno do praticante após a ativação, ou até interceptarem um ataque: duração sem campo.",
+      "L163: Sinergia com Kanji Roxo: a primeira besta a atingir ou ser destruída por um inimigo pode ativar a Roleta do Caos contra ele: sem campo."
+    ],
     "source": "Respiração da Tinta.md"
   },
   "folder": "849df7619d38ed0e",

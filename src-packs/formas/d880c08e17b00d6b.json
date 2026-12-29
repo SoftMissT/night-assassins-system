@@ -1,0 +1,49 @@
+{
+  "_id": "d880c08e17b00d6b",
+  "_key": "!items!d880c08e17b00d6b",
+  "name": "Passiva Especial - Kasugai de Batalha",
+  "type": "breathing-passive",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_corvo.webp",
+  "system": {
+    "breathing": "corvo",
+    "order": 1,
+    "name": "Passiva Especial - Kasugai de Batalha",
+    "nameJp": "",
+    "sheet": "Respiração do Corvo.md:Respiração do Corvo.md:L28-L70",
+    "kind": "passiva",
+    "note": "",
+    "effects": [
+      {
+        "name": "Chamar Atenção",
+        "note": "teste de 1d20 + SAB contra CD 10 + SAB do inimigo a até 9 m; sucesso: −1 na próxima rolagem de Acerto contra o praticante ou um aliado a até 9 m (L36-L42)"
+      },
+      {
+        "name": "Vigília",
+        "note": "o praticante ou um aliado a até 9 m recebe +1 na primeira Defesa contra um ataque de inimigo Furtivo, até o início do próximo turno do praticante (L46-L50)"
+      },
+      {
+        "name": "Levar Mensagem",
+        "note": "uma frase a uma equipe, Exterminador, Kakushi ou integrante conhecido do Esquadrão, a até 10 km; o corvo fica ausente do combate (L54-L58)"
+      }
+    ],
+    "uncertain": [],
+    "unresolved": [
+      "L62: uma ação do corvo por turno, sem ataques ou turnos extras ao praticante: limite sem campo.",
+      "L68: efeitos repetidos de Chamar Atenção ou Vigília não se acumulam: limite sem campo."
+    ],
+    "source": "Respiração do Corvo.md:L30;L32;L36;L38;L46;L54;L62;L68",
+    "resources": [],
+    "states": [],
+    "limits": {
+      "perTurn": null,
+      "perCombat": null,
+      "perRound": null,
+      "cooldown": null
+    }
+  },
+  "folder": "1608c7ad3238366b",
+  "sort": 60,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

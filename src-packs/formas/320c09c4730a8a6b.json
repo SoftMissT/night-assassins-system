@@ -3,7 +3,7 @@
   "_key": "!items!320c09c4730a8a6b",
   "name": "2ª Forma - Explosão Vulcânica",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_magma.webp",
   "system": {
     "breathing": "magma",
     "catalogId": "magma_02",
@@ -23,6 +23,7 @@
     },
     "requiredBreathingLevel": 1,
     "levelsShared": false,
+    "niveisSaoQuantidade": false,
     "note": "Ni no Kata - Kazan Bakuhatsu Tipo de Manobra: Especial Golpeia o solo com a espada, provocando uma erupção sob um inimigo a até 9m sobre uma superfície material. O alvo deve passar em Esquiva (C.D. 10 + FDV do usuário) para escapar. Não pode utilizar Bloqueio. Se passar, evita o dano direto e as Camadas. A erupção cria uma Zona de Fusão de 1,5m de raio no ponto atingido, mesmo se o inimigo escapar do ataque direto.",
     "levels": [
       {
@@ -37,6 +38,7 @@
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -73,7 +75,8 @@
         "unresolved": [
           "texto da fase 2, ainda não tipado: Nível 1 - Causa 2d6 + FDV de Dano de Concussão e aplica 1 Camada de Magma, caso cause dano. 3 PDR."
         ],
-        "note": "Nível 1 - Causa 2d6 + FDV de Dano de Concussão e aplica 1 Camada de Magma, caso cause dano. 3 PDR."
+        "note": "Nível 1 - Causa 2d6 + FDV de Dano de Concussão e aplica 1 Camada de Magma, caso cause dano. 3 PDR.",
+        "maneuver": null
       },
       {
         "level": 2,
@@ -87,6 +90,7 @@
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -123,7 +127,8 @@
         "unresolved": [
           "texto da fase 2, ainda não tipado: Nível 2 - Causa 3d8 + FDV de Dano de Concussão e aplica 2 Camadas de Magma, caso cause dano. 3 PDR."
         ],
-        "note": "Nível 2 - Causa 3d8 + FDV de Dano de Concussão e aplica 2 Camadas de Magma, caso cause dano. 3 PDR."
+        "note": "Nível 2 - Causa 3d8 + FDV de Dano de Concussão e aplica 2 Camadas de Magma, caso cause dano. 3 PDR.",
+        "maneuver": null
       },
       {
         "level": 3,
@@ -137,6 +142,7 @@
           "pdr": 4,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -173,7 +179,8 @@
         "unresolved": [
           "texto da fase 2, ainda não tipado: Nível 3 - Causa 4d10 + FDV de Dano de Concussão e aplica 2 Camadas de Magma, caso cause dano. 4 PDR."
         ],
-        "note": "Nível 3 - Causa 4d10 + FDV de Dano de Concussão e aplica 2 Camadas de Magma, caso cause dano. 4 PDR."
+        "note": "Nível 3 - Causa 4d10 + FDV de Dano de Concussão e aplica 2 Camadas de Magma, caso cause dano. 4 PDR.",
+        "maneuver": null
       },
       {
         "level": 4,
@@ -187,6 +194,7 @@
           "pdr": 5,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -223,7 +231,8 @@
         "unresolved": [
           "texto da fase 2, ainda não tipado: Nível 4 - Causa 5d12 + FDV de Dano de Concussão e aplica 2 Camadas de Magma, caso cause dano. 5 PDR."
         ],
-        "note": "Nível 4 - Causa 5d12 + FDV de Dano de Concussão e aplica 2 Camadas de Magma, caso cause dano. 5 PDR."
+        "note": "Nível 4 - Causa 5d12 + FDV de Dano de Concussão e aplica 2 Camadas de Magma, caso cause dano. 5 PDR.",
+        "maneuver": null
       }
     ],
     "variants": [],

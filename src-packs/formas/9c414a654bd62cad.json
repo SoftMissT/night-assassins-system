@@ -3,7 +3,7 @@
   "_key": "!items!9c414a654bd62cad",
   "name": "5ª Forma - Troca Mortal",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_sombras.webp",
   "system": {
     "breathing": "sombras",
     "catalogId": "sombras_05",
@@ -11,9 +11,9 @@
     "groupKey": "",
     "variantLabel": "",
     "order": 5,
-    "name": "Troca Mortal",
-    "nameJp": "",
-    "sheet": "Respiração das Sombras.md:130",
+    "name": "5ª Forma - Troca Mortal",
+    "nameJp": "Go no Kata - Chimeiteki Kōkan",
+    "sheet": "Respiração das Sombras.md:L130-L154",
     "maneuver": {
       "label": "Especial",
       "mode": "one",
@@ -23,7 +23,8 @@
     },
     "requiredBreathingLevel": 1,
     "levelsShared": false,
-    "note": "Go no Kata - Chimeiteki Kōkan Tipo de Manobra: Especial O praticante sacrifica parte do próprio sangue para envolver sua arma em energia sombria, fortalecendo seus ataques. Duração: 2 turnos, incluindo o da ativação. O dano adicional acompanha o tipo físico de dano da arma utilizada. A perda de PDV é aplicada diretamente ao praticante, sem possibilidade de redução, mas não constitui Dano de Ferida. Limite: Uma ativação por combate. Seus benefícios não se acumulam com os da 3ª ou da 6ª Forma.",
+    "niveisSaoQuantidade": false,
+    "note": "",
     "levels": [
       {
         "level": 1,
@@ -31,12 +32,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração das Sombras.md",
+        "mechanic": "dano-proximo-ataque",
         "cost": {
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -54,14 +55,49 @@
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
+        "damage": [
+          {
+            "dice": "1d4",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "da-arma",
+            "scope": "proximo-ataque",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          },
+          {
+            "dice": "1d4",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "indefinido",
+            "scope": "self",
+            "when": "sempre",
+            "perTarget": false,
+            "ignoresResistance": true,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
         "test": null,
         "apply": [],
         "buff": [],
         "resource": [],
         "limits": {
           "perTurn": null,
-          "perCombat": null,
+          "perCombat": 1,
           "perRound": null,
           "cooldown": null
         },
@@ -70,9 +106,9 @@
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 1 - Acrescenta 1d4 de dano ao primeiro Ataque Padrão bem-sucedido de cada turno. 3 PDR + 1d4 PDV."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração das Sombras.md:L138; Respiração das Sombras.md:L136; Respiração das Sombras.md:L146; Respiração das Sombras.md:L148; Respiração das Sombras.md:L150; Respiração das Sombras.md:L152; Respiração das Sombras.md:L154",
         "note": "Nível 1 - Acrescenta 1d4 de dano ao primeiro Ataque Padrão bem-sucedido de cada turno. 3 PDR + 1d4 PDV."
       },
       {
@@ -81,12 +117,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração das Sombras.md",
+        "mechanic": "dano-proximo-ataque",
         "cost": {
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -104,14 +140,49 @@
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
+        "damage": [
+          {
+            "dice": "1d6",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "da-arma",
+            "scope": "proximo-ataque",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          },
+          {
+            "dice": "1d4",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "indefinido",
+            "scope": "self",
+            "when": "sempre",
+            "perTarget": false,
+            "ignoresResistance": true,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
         "test": null,
         "apply": [],
         "buff": [],
         "resource": [],
         "limits": {
           "perTurn": null,
-          "perCombat": null,
+          "perCombat": 1,
           "perRound": null,
           "cooldown": null
         },
@@ -120,9 +191,9 @@
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 2 - O dano adicional aumenta para 1d6. 3 PDR + 1d4 PDV."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração das Sombras.md:L140; Respiração das Sombras.md:L136; Respiração das Sombras.md:L146; Respiração das Sombras.md:L148; Respiração das Sombras.md:L150; Respiração das Sombras.md:L152; Respiração das Sombras.md:L154",
         "note": "Nível 2 - O dano adicional aumenta para 1d6. 3 PDR + 1d4 PDV."
       },
       {
@@ -131,12 +202,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração das Sombras.md",
+        "mechanic": "dano-proximo-ataque",
         "cost": {
           "pdr": 4,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -154,14 +225,49 @@
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
+        "damage": [
+          {
+            "dice": "2d4",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "da-arma",
+            "scope": "proximo-ataque",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          },
+          {
+            "dice": "1d6",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "indefinido",
+            "scope": "self",
+            "when": "sempre",
+            "perTarget": false,
+            "ignoresResistance": true,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
         "test": null,
         "apply": [],
         "buff": [],
         "resource": [],
         "limits": {
           "perTurn": null,
-          "perCombat": null,
+          "perCombat": 1,
           "perRound": null,
           "cooldown": null
         },
@@ -170,9 +276,9 @@
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 3 - O dano adicional aumenta para 2d4. 4 PDR + 1d6 PDV."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração das Sombras.md:L142; Respiração das Sombras.md:L136; Respiração das Sombras.md:L146; Respiração das Sombras.md:L148; Respiração das Sombras.md:L150; Respiração das Sombras.md:L152; Respiração das Sombras.md:L154",
         "note": "Nível 3 - O dano adicional aumenta para 2d4. 4 PDR + 1d6 PDV."
       },
       {
@@ -181,12 +287,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração das Sombras.md",
+        "mechanic": "dano-proximo-ataque",
         "cost": {
           "pdr": 5,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -204,14 +310,49 @@
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
+        "damage": [
+          {
+            "dice": "2d6",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "da-arma",
+            "scope": "proximo-ataque",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          },
+          {
+            "dice": "1d6",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "indefinido",
+            "scope": "self",
+            "when": "sempre",
+            "perTarget": false,
+            "ignoresResistance": true,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
         "test": null,
         "apply": [],
         "buff": [],
         "resource": [],
         "limits": {
           "perTurn": null,
-          "perCombat": null,
+          "perCombat": 1,
           "perRound": null,
           "cooldown": null
         },
@@ -220,16 +361,20 @@
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 4 - O dano adicional aumenta para 2d6. 5 PDR + 1d6 PDV."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração das Sombras.md:L144; Respiração das Sombras.md:L136; Respiração das Sombras.md:L146; Respiração das Sombras.md:L148; Respiração das Sombras.md:L150; Respiração das Sombras.md:L152; Respiração das Sombras.md:L154",
         "note": "Nível 4 - O dano adicional aumenta para 2d6. 5 PDR + 1d6 PDV."
       }
     ],
     "variants": [],
     "effects": [],
     "uncertain": [],
-    "unresolved": [],
+    "unresolved": [
+      "L146: duração de 2 turnos (incluindo a ativação): o dano de próximo ataque não tem campo de duração.",
+      "L150: a perda de PDV não sofre redução e não constitui Dano de Ferida: tipada como dano a si mesmo sem redução; a exclusão de Dano de Ferida não tem campo.",
+      "L154 e L277: não acumula com a 3ª ou a 6ª Forma (apenas uma fortalecimento ofensivo fica ativa): exclusão mútua não tipada."
+    ],
     "source": "Respiração das Sombras.md"
   },
   "folder": "ef3ea93fa6890ce6",

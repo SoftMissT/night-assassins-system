@@ -3,7 +3,7 @@
   "_key": "!items!c45e48eb3886ef3a",
   "name": "2ª Forma - Presas Dente-de-Sabre",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_tigre.webp",
   "system": {
     "breathing": "tigre",
     "catalogId": "",
@@ -11,9 +11,9 @@
     "groupKey": "",
     "variantLabel": "",
     "order": 2,
-    "name": "Presas Dente-de-Sabre",
-    "nameJp": "",
-    "sheet": "Respiração do Tigre.md:115",
+    "name": "2ª Forma - Presas Dente-de-Sabre",
+    "nameJp": "Ni no Kata - Kenshi no Kiba",
+    "sheet": "Respiração do Tigre.md:L115-L134",
     "maneuver": {
       "label": "Ataque",
       "mode": "one",
@@ -23,7 +23,8 @@
     },
     "requiredBreathingLevel": 1,
     "levelsShared": false,
-    "note": "Ni no Kata - Kenshi no Kiba Tipo de Manobra: Ataque Executa duas estocadas sucessivas contra um único inimigo, buscando provocar hemorragia. Cada estocada exige sua própria rolagem de Acerto. O Sangramento é aplicado quando pelo menos uma estocada acerta. Acertar ambas não duplica o Sangramento. O dano contínuo ocorre no início dos turnos do alvo.",
+    "niveisSaoQuantidade": false,
+    "note": "",
     "levels": [
       {
         "level": 1,
@@ -31,12 +32,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Tigre.md",
+        "mechanic": "ataque-multiplo",
         "cost": {
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -44,19 +45,54 @@
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
+          "roll": "acerto",
           "bonus": 0,
           "advantage": false,
-          "count": 1,
-          "perAttackRoll": false,
+          "count": 2,
+          "perAttackRoll": true,
           "vs": "nenhum",
           "critical": "nenhum",
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
+        "damage": [
+          {
+            "dice": "1d6",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Perfurante",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
         "test": null,
-        "apply": [],
+        "apply": [
+          {
+            "status": "sangramento",
+            "dice": "1d4",
+            "flat": 0,
+            "amountAttrs": [],
+            "perTurn": false,
+            "duration": {
+              "turns": 1,
+              "until": ""
+            },
+            "stacking": "nenhum",
+            "condition": "acerto",
+            "once": true,
+            "test": null,
+            "recover": ""
+          }
+        ],
         "buff": [],
         "resource": [],
         "limits": {
@@ -70,9 +106,9 @@
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 1 - Dois ataques de 1d6 de Dano Perfurante. Sangramento de 1d4 por 1 turno. 3 PDR."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração do Tigre.md:L124; Respiração do Tigre.md:L122; Respiração do Tigre.md:L132",
         "note": "Nível 1 - Dois ataques de 1d6 de Dano Perfurante. Sangramento de 1d4 por 1 turno. 3 PDR."
       },
       {
@@ -81,12 +117,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Tigre.md",
+        "mechanic": "ataque-multiplo",
         "cost": {
           "pdr": 4,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -94,19 +130,54 @@
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
+          "roll": "acerto",
           "bonus": 0,
           "advantage": false,
-          "count": 1,
-          "perAttackRoll": false,
+          "count": 2,
+          "perAttackRoll": true,
           "vs": "nenhum",
           "critical": "nenhum",
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
+        "damage": [
+          {
+            "dice": "1d8",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Perfurante",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
         "test": null,
-        "apply": [],
+        "apply": [
+          {
+            "status": "sangramento",
+            "dice": "1d4",
+            "flat": 0,
+            "amountAttrs": [],
+            "perTurn": false,
+            "duration": {
+              "turns": 2,
+              "until": ""
+            },
+            "stacking": "nenhum",
+            "condition": "acerto",
+            "once": true,
+            "test": null,
+            "recover": ""
+          }
+        ],
         "buff": [],
         "resource": [],
         "limits": {
@@ -120,9 +191,9 @@
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 2 - Dois ataques de 1d8 Perfurante. Sangramento de 1d4 por 2 turnos. 4 PDR."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração do Tigre.md:L126; Respiração do Tigre.md:L122; Respiração do Tigre.md:L132",
         "note": "Nível 2 - Dois ataques de 1d8 Perfurante. Sangramento de 1d4 por 2 turnos. 4 PDR."
       },
       {
@@ -131,12 +202,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Tigre.md",
+        "mechanic": "ataque-multiplo",
         "cost": {
           "pdr": 5,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -144,19 +215,54 @@
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
+          "roll": "acerto",
           "bonus": 0,
           "advantage": false,
-          "count": 1,
-          "perAttackRoll": false,
+          "count": 2,
+          "perAttackRoll": true,
           "vs": "nenhum",
           "critical": "nenhum",
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
+        "damage": [
+          {
+            "dice": "2d6",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Perfurante",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
         "test": null,
-        "apply": [],
+        "apply": [
+          {
+            "status": "sangramento",
+            "dice": "1d6",
+            "flat": 0,
+            "amountAttrs": [],
+            "perTurn": false,
+            "duration": {
+              "turns": 2,
+              "until": ""
+            },
+            "stacking": "nenhum",
+            "condition": "acerto",
+            "once": true,
+            "test": null,
+            "recover": ""
+          }
+        ],
         "buff": [],
         "resource": [],
         "limits": {
@@ -170,9 +276,9 @@
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 3 - Dois ataques de 2d6 Perfurante. Sangramento de 1d6 por 2 turnos. 5 PDR."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração do Tigre.md:L128; Respiração do Tigre.md:L122; Respiração do Tigre.md:L132",
         "note": "Nível 3 - Dois ataques de 2d6 Perfurante. Sangramento de 1d6 por 2 turnos. 5 PDR."
       },
       {
@@ -181,12 +287,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Tigre.md",
+        "mechanic": "ataque-multiplo",
         "cost": {
           "pdr": 6,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -194,19 +300,54 @@
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
+          "roll": "acerto",
           "bonus": 0,
           "advantage": false,
-          "count": 1,
-          "perAttackRoll": false,
+          "count": 2,
+          "perAttackRoll": true,
           "vs": "nenhum",
           "critical": "nenhum",
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
+        "damage": [
+          {
+            "dice": "2d8",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Perfurante",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
         "test": null,
-        "apply": [],
+        "apply": [
+          {
+            "status": "sangramento",
+            "dice": "1d8",
+            "flat": 0,
+            "amountAttrs": [],
+            "perTurn": false,
+            "duration": {
+              "turns": 2,
+              "until": ""
+            },
+            "stacking": "nenhum",
+            "condition": "acerto",
+            "once": true,
+            "test": null,
+            "recover": ""
+          }
+        ],
         "buff": [],
         "resource": [],
         "limits": {
@@ -220,16 +361,18 @@
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 4 - Dois ataques de 2d8 Perfurante. Sangramento de 1d8 por 2 turnos. 6 PDR."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração do Tigre.md:L130; Respiração do Tigre.md:L122; Respiração do Tigre.md:L132",
         "note": "Nível 4 - Dois ataques de 2d8 Perfurante. Sangramento de 1d8 por 2 turnos. 6 PDR."
       }
     ],
     "variants": [],
     "effects": [],
     "uncertain": [],
-    "unresolved": [],
+    "unresolved": [
+      "L134: o dano contínuo ocorre no início dos turnos do alvo: duração do Sangramento tipada em turns."
+    ],
     "source": "Respiração do Tigre.md"
   },
   "folder": "e9c8155b1cd75688",

@@ -1,0 +1,79 @@
+{
+  "_id": "87051a2de83ccb1a",
+  "_key": "!items!87051a2de83ccb1a",
+  "name": "Passiva Especial - Artista do Venefício",
+  "type": "breathing-passive",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_veneno.webp",
+  "system": {
+    "breathing": "veneno",
+    "order": 3,
+    "name": "Passiva Especial - Artista do Venefício",
+    "nameJp": "",
+    "sheet": "Respiração do Veneno.md:L109-L163",
+    "kind": "passiva",
+    "note": "",
+    "effects": [],
+    "uncertain": [],
+    "unresolved": [
+      "L129-L132: máximo de Doses por inimigo conforme o Nível de Respiração do praticante (6, 8, 10 e 12): teto sem campo por nível no recurso.",
+      "L138-L145: Toxina da Respiração é uma fonte recorrente por praticante em cada alvo; o dano é rolado uma vez no início do turno do alvo e não gera Doses.",
+      "L119-L121 (Manipulação Venefícia): escolha no início do turno entre Inoculação Concentrada (+1 Dose), Arrasto Tóxico (move nuvem da 3ª ou 8ª Forma em até 3 m) e Condensação Afiada (+1d8 Perfurante no N1 e N2, +2d8 no N3 e N4).",
+      "L123: Arrasto Tóxico não se aplica a nuvem da 10ª Forma; a manipulação não atravessa paredes.",
+      "L149 (Presas Oportunistas): +1d8 de Dano de Envenenamento por cada 3 Doses que o alvo possuía antes do ataque, até 4d8, uma vez por turno.",
+      "L153 (Intuição Maliciosa): crítico direto aplica +2 Doses e 1d8 + CAR de Dano de Envenenamento imediato, uma vez por ação.",
+      "L157 (Imunidade Alta): 50% menos Dano de Envenenamento, 75% a partir do Nível 3; não sofre as próprias nuvens.",
+      "L161 (Tratamento): remoção por VIT (CD 10 + CAR): sucesso remove até 4 Doses; falha remove 2.",
+      "L163: Doses não são instâncias do Veneno do Usuário (especialização de Exterminador); o limite de três instâncias do Rank S continua."
+    ],
+    "source": "Respiração do Veneno.md:L117;L119;L120;L121;L123;L127;L129;L130;L131;L132;L134;L138;L140;L141;L142;L143;L145;L149;L153;L157;L161;L163",
+    "resources": [
+      {
+        "name": "Doses de Contaminação",
+        "unit": "Dose",
+        "cap": null,
+        "gains": [
+          {
+            "when": "acerto",
+            "amount": 1,
+            "faixa": null,
+            "per": null,
+            "damageTypes": [],
+            "condition": "1 Dose por ataque direto com a arma conectada que acerta e causa dano; Formas indicam Doses adicionais (L127)",
+            "bonusIfSwitch": 0
+          }
+        ],
+        "losses": [
+          {
+            "when": "turno",
+            "amount": null,
+            "condition": "as Doses expiram após 3 turnos do alvo sem novas aplicações (L134, L357)"
+          }
+        ],
+        "spends": [],
+        "tiers": [
+          {
+            "at": 1,
+            "buff": [],
+            "damage": [],
+            "apply": [],
+            "note": "Toxina da Respiração: 1d6 + CAR + 1d4 por Dose no N1 (L140); 2d6 no N2; 2d8 no N3; 2d10 no N4 (L140-L143)"
+          }
+        ],
+        "recover": null,
+        "clearsAt": ""
+      }
+    ],
+    "states": [],
+    "limits": {
+      "perTurn": null,
+      "perCombat": null,
+      "perRound": null,
+      "cooldown": null
+    }
+  },
+  "folder": "cd7175f098105ef6",
+  "sort": 120,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

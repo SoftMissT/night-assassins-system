@@ -6,6 +6,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 
 import {
+    answerDialogs,
     clickCard,
     log,
     makeActor,
@@ -183,7 +184,7 @@ test('formDamage: metade, atributo do componente, dados próprios ou nada', () =
         woundFormula: '',
     });
     assert.deepEqual(formDamage({ damage: '1d8 + @for', wound: '@for' }, {}), {
-        formula: '1d8 + 0',
+        formula: '1d8',
         wound: 0,
         woundFormula: '',
     });
@@ -229,9 +230,15 @@ function cardButton(kind) {
 function formDamageButton() {
     return cardTag('data-nas-form-damage', 'data-nas-form-damage="');
 }
+// O clique do Mestre ativo aplica pelo livro do relay (H2): o teste roda como Mestre local.
 const apply = async (target, dataset) => {
     setTargets(target);
-    await clickCard('[data-nas-apply]', dataset);
+    game.user.isGM = true;
+    try {
+        await clickCard('[data-nas-apply]', dataset);
+    } finally {
+        game.user.isGM = false;
+    }
 };
 const state = (a) => ({
     pdv: a.system.resources.pdv.value,
@@ -363,17 +370,15 @@ test('§9: "Metade" que zera a Ferida soma Marca em quem já caiu, sem morte imi
     assert.doesNotMatch(JSON.stringify(log.cards), /iminente/i);
 });
 
-test('cartão antigo (tipos planos): só Ferida reduz o máximo; Ferida + outro tipo entra comum e avisa', async () => {
+test('cartão sem flag do card (antigo, só botão): nada é aplicado e pede para rolar de novo (H3: o valor vem da flag)', async () => {
     reset();
-    const pure = makeActor();
-    await apply(pure, { nasApply: 'damage', amount: '6', types: 'ferida', crit: '0' });
-    assert.deepEqual(state(pure), { pdv: 44, wounds: 6, falls: 0 });
-    assert.deepEqual(log.warns, []);
-    const flat = makeActor();
-    await apply(flat, { nasApply: 'damage', amount: '12', types: 'cortante,ferida', crit: '0' });
-    assert.deepEqual(state(flat), { pdv: 38, wounds: 0, falls: 0 });
-    assert.equal(log.warns.length, 1);
-    assert.match(log.warns[0], /Separe a Ferida/);
+    const legacy = makeActor();
+    await apply(legacy, { nasApply: 'damage', amount: '6', types: 'ferida', crit: '0' });
+    assert.deepEqual(state(legacy), { pdv: 50, wounds: 0, falls: 0 });
+    assert.match(log.warns.at(-1) ?? '', /role o dano de novo/);
+    // Cura de um card com flag (como o card novo grava): é a única ação que sai do relay sem dano.
+    const { buildDamageCard } = await import('../module/core/damage-relay.mjs');
+    log.cardFlags.push({ 'night-assassins': { damageCard: buildDamageCard({ total: 7, parts: [] }) } });
     const healed = makeActor({ system: { resources: { pdv: { value: 10 } } } });
     await apply(healed, { nasApply: 'heal', amount: '7' });
     assert.equal(healed.system.resources.pdv.value, 17);
@@ -418,8 +423,15 @@ test('sol_05 N2 e sol_07 N1: sem Ferida pelos docs, o dano inteiro é comum', as
     ]) {
         reset();
         const actor = makeActor({
+            flags: {
+                'night-assassins': {
+                    pergaminhos: { [id]: { fragmentos: 3, compreendidos: 3, aprendida: true } },
+                },
+            },
             system: { derived: { breathingLevel: 5, breathing: { key: 'sol' } } },
         });
+        // sol_07 é "Ataque ou Reação" (Sol 7): o diálogo de qual ação gastar é respondido com Ataque; o teste é do dano.
+        if (id === 'sol_07') answerDialogs(['ataque']);
         nextRolls({ total: 15 }, { total });
         await actions.useForm(actor, formOf(id), level);
         await clickCard('[data-nas-form-damage]', formDamageButton().dataset);

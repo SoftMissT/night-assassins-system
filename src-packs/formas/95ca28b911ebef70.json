@@ -3,7 +3,7 @@
   "_key": "!items!95ca28b911ebef70",
   "name": "6º Estilo - Barreira da Tormenta",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_tormenta.webp",
   "system": {
     "breathing": "tormenta",
     "catalogId": "",
@@ -11,9 +11,9 @@
     "groupKey": "",
     "variantLabel": "",
     "order": 6,
-    "name": "Barreira da Tormenta",
-    "nameJp": "",
-    "sheet": "Respiração da Tormenta.md:208",
+    "name": "6º Estilo - Barreira da Tormenta",
+    "nameJp": "Roku no Kata - Arashi no Kekkai",
+    "sheet": "Respiração da Tormenta.md:L208-L230",
     "maneuver": {
       "label": "Reação",
       "mode": "one",
@@ -23,20 +23,21 @@
     },
     "requiredBreathingLevel": 1,
     "levelsShared": false,
-    "note": "Roku no Kata - Arashi no Kekkai Tipo de Manobra: Reação O praticante comprime o ar ao redor do corpo, formando uma barreira que dissipa parte da força de um ataque recebido. A redução funciona contra danos Cortantes, Perfurantes, de Concussão e de Impacto. Não reduz Dano Trovejante nem outros tipos incompatíveis. O atacante realiza FOR contra a CD da Tormenta para resistir ao Empurrão. Se a Forma impedir pelo menos 8 pontos de dano de um ataque, o praticante recebe 1 Pétala, respeitando o limite da passiva.",
+    "niveisSaoQuantidade": false,
+    "note": "",
     "levels": [
       {
         "level": 1,
         "remove": [],
         "immunity": [],
-        "push": null,
+        "push": 1.5,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Tormenta.md",
+        "mechanic": "utilidade",
         "cost": {
           "pdr": 2,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -55,9 +56,42 @@
           "conditionalBonus": []
         },
         "damage": [],
-        "test": null,
+        "test": {
+          "attr": "FOR",
+          "cd": {
+            "base": 8,
+            "attrs": [
+              "FOR"
+            ],
+            "levelHalf": true,
+            "fromRoll": "",
+            "perDamage": null
+          },
+          "onSuccess": "evita",
+          "onFail": "nada",
+          "once": "nenhum",
+          "who": "alvo"
+        },
         "apply": [],
-        "buff": [],
+        "buff": [
+          {
+            "target": "self",
+            "stat": "rd",
+            "value": 4,
+            "dice": "",
+            "attr": "FOR",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "reacao",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "redução de dano compatível (Cortante, Perfurante, Concussão e Impacto); não reduz Trovejante (L224, L226)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
         "resource": [],
         "limits": {
           "perTurn": null,
@@ -71,22 +105,24 @@
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 1 - Reduz o dano em 4 + FOR. Se anular todo o dano compatível, poderá Empurrar o atacante 1,5m. 2 PDR."
+          "L216: o Empurrão de 1,5 m ao atacante só ocorre se a redução anular todo o dano compatível: condição não tem campo em push."
         ],
+        "maneuver": null,
+        "source": "Respiração da Tormenta.md:L216; Respiração da Tormenta.md:L224; Respiração da Tormenta.md:L226; Respiração da Tormenta.md:L228; Respiração da Tormenta.md:L230",
         "note": "Nível 1 - Reduz o dano em 4 + FOR. Se anular todo o dano compatível, poderá Empurrar o atacante 1,5m. 2 PDR."
       },
       {
         "level": 2,
         "remove": [],
         "immunity": [],
-        "push": null,
+        "push": 1.5,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Tormenta.md",
+        "mechanic": "utilidade",
         "cost": {
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -105,9 +141,42 @@
           "conditionalBonus": []
         },
         "damage": [],
-        "test": null,
+        "test": {
+          "attr": "FOR",
+          "cd": {
+            "base": 8,
+            "attrs": [
+              "FOR"
+            ],
+            "levelHalf": true,
+            "fromRoll": "",
+            "perDamage": null
+          },
+          "onSuccess": "evita",
+          "onFail": "nada",
+          "once": "nenhum",
+          "who": "alvo"
+        },
         "apply": [],
-        "buff": [],
+        "buff": [
+          {
+            "target": "self",
+            "stat": "rd",
+            "value": 6,
+            "dice": "",
+            "attr": "FOR",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "reacao",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "redução de dano compatível (Cortante, Perfurante, Concussão e Impacto); não reduz Trovejante (L224, L226)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
         "resource": [],
         "limits": {
           "perTurn": null,
@@ -121,22 +190,24 @@
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 2 - A redução aumenta para 6 + FOR. Poderá Empurrar o atacante 1,5m sempre que absorver dano. 3 PDR."
+          "L218: o Empurrão de 1,5 m vale sempre que absorver dano (não só na anulação total): condição de absorção parcial não tem campo."
         ],
+        "maneuver": null,
+        "source": "Respiração da Tormenta.md:L218; Respiração da Tormenta.md:L224; Respiração da Tormenta.md:L226; Respiração da Tormenta.md:L228; Respiração da Tormenta.md:L230",
         "note": "Nível 2 - A redução aumenta para 6 + FOR. Poderá Empurrar o atacante 1,5m sempre que absorver dano. 3 PDR."
       },
       {
         "level": 3,
         "remove": [],
         "immunity": [],
-        "push": null,
+        "push": 3,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Tormenta.md",
+        "mechanic": "utilidade",
         "cost": {
           "pdr": 4,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -155,9 +226,42 @@
           "conditionalBonus": []
         },
         "damage": [],
-        "test": null,
+        "test": {
+          "attr": "FOR",
+          "cd": {
+            "base": 8,
+            "attrs": [
+              "FOR"
+            ],
+            "levelHalf": true,
+            "fromRoll": "",
+            "perDamage": null
+          },
+          "onSuccess": "evita",
+          "onFail": "nada",
+          "once": "nenhum",
+          "who": "alvo"
+        },
         "apply": [],
-        "buff": [],
+        "buff": [
+          {
+            "target": "self",
+            "stat": "rd",
+            "value": 8,
+            "dice": "",
+            "attr": "FOR",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "reacao",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "redução de dano compatível (Cortante, Perfurante, Concussão e Impacto); não reduz Trovejante (L224, L226)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
         "resource": [],
         "limits": {
           "perTurn": null,
@@ -171,22 +275,24 @@
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 3 - A redução aumenta para 8 + FOR. O Empurrão aumenta para 3m. 4 PDR."
+          "L220: Empurrão de 3 m; a condição \"sempre que absorver dano\" é herdada do N2 (L218) por leitura de variação."
         ],
+        "maneuver": null,
+        "source": "Respiração da Tormenta.md:L220; Respiração da Tormenta.md:L224; Respiração da Tormenta.md:L226; Respiração da Tormenta.md:L228; Respiração da Tormenta.md:L230",
         "note": "Nível 3 - A redução aumenta para 8 + FOR. O Empurrão aumenta para 3m. 4 PDR."
       },
       {
         "level": 4,
         "remove": [],
         "immunity": [],
-        "push": null,
+        "push": 3,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Tormenta.md",
+        "mechanic": "utilidade",
         "cost": {
           "pdr": 5,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -205,9 +311,42 @@
           "conditionalBonus": []
         },
         "damage": [],
-        "test": null,
+        "test": {
+          "attr": "FOR",
+          "cd": {
+            "base": 8,
+            "attrs": [
+              "FOR"
+            ],
+            "levelHalf": true,
+            "fromRoll": "",
+            "perDamage": null
+          },
+          "onSuccess": "evita",
+          "onFail": "nada",
+          "once": "nenhum",
+          "who": "alvo"
+        },
         "apply": [],
-        "buff": [],
+        "buff": [
+          {
+            "target": "self",
+            "stat": "rd",
+            "value": 10,
+            "dice": "",
+            "attr": "FOR",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "reacao",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "redução de dano compatível (Cortante, Perfurante, Concussão e Impacto); não reduz Trovejante (L224, L226)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
         "resource": [],
         "limits": {
           "perTurn": null,
@@ -221,15 +360,21 @@
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 4 - A redução aumenta para 10 + FOR, mantendo o Empurrão de 3m. 5 PDR."
+          "L222: \"mantendo o Empurrão de 3 m\" (explícito)."
         ],
+        "maneuver": null,
+        "source": "Respiração da Tormenta.md:L222; Respiração da Tormenta.md:L224; Respiração da Tormenta.md:L226; Respiração da Tormenta.md:L228; Respiração da Tormenta.md:L230",
         "note": "Nível 4 - A redução aumenta para 10 + FOR, mantendo o Empurrão de 3m. 5 PDR."
       }
     ],
     "variants": [],
     "effects": [],
     "uncertain": [],
-    "unresolved": [],
+    "unresolved": [
+      "L224: tipos compatíveis (Cortante, Perfurante, Concussão e Impacto): a compatibilidade de tipo na redução não tem campo.",
+      "L226: não reduz Dano Trovejante nem tipos incompatíveis: a exceção de tipo na redução não tem campo.",
+      "L230: +1 Pétala se a Forma impedir pelo menos 8 pontos de dano: ganho condicional ao dano absorvido, sem campo de condição (o ganho fica na passiva Pétalas, não aqui)."
+    ],
     "source": "Respiração da Tormenta.md"
   },
   "folder": "5124018bf4f94378",

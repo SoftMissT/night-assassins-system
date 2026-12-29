@@ -3,7 +3,7 @@
   "_key": "!items!fb7b6ecefd6006a6",
   "name": "1ª Forma - Erupção de Ódio",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_magma.webp",
   "system": {
     "breathing": "magma",
     "catalogId": "magma_01",
@@ -23,6 +23,7 @@
     },
     "requiredBreathingLevel": 1,
     "levelsShared": false,
+    "niveisSaoQuantidade": false,
     "note": "Ichi no Kata - Funka ga Kirai Tipo de Manobra: Reação Quando o usuário estiver prestes a receber Amedrontado, Desequilibrado, Desorientado ou Distraído, pode liberar uma descarga de magma e testar FDV contra a C.D. do efeito para anulá-lo antes de sua aplicação. A técnica exige que sua Reação ainda esteja disponível. Não remove condições já aplicadas nem anula Atordoamento ou Paralisia.",
     "levels": [
       {
@@ -37,6 +38,7 @@
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -73,7 +75,8 @@
         "unresolved": [
           "texto da fase 2, ainda não tipado: Nível 1 - Anula a condição se passar no teste de FDV. 3 PDR."
         ],
-        "note": "Nível 1 - Anula a condição se passar no teste de FDV. 3 PDR."
+        "note": "Nível 1 - Anula a condição se passar no teste de FDV. 3 PDR.",
+        "maneuver": null
       },
       {
         "level": 2,
@@ -87,6 +90,7 @@
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -123,7 +127,8 @@
         "unresolved": [
           "texto da fase 2, ainda não tipado: Nível 2 - Mesmo efeito do Nível 1. 3 PDR."
         ],
-        "note": "Nível 2 - Mesmo efeito do Nível 1. 3 PDR."
+        "note": "Nível 2 - Mesmo efeito do Nível 1. 3 PDR.",
+        "maneuver": null
       },
       {
         "level": 3,
@@ -137,6 +142,7 @@
           "pdr": 4,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -173,7 +179,8 @@
         "unresolved": [
           "texto da fase 2, ainda não tipado: Nível 3 - Mesmo efeito do Nível 2. O inimigo que causou a condição testa FDV (C.D. 10 + FDV do usuário) ou recebe Desequilibrado. 4 PDR."
         ],
-        "note": "Nível 3 - Mesmo efeito do Nível 2. O inimigo que causou a condição testa FDV (C.D. 10 + FDV do usuário) ou recebe Desequilibrado. 4 PDR."
+        "note": "Nível 3 - Mesmo efeito do Nível 2. O inimigo que causou a condição testa FDV (C.D. 10 + FDV do usuário) ou recebe Desequilibrado. 4 PDR.",
+        "maneuver": null
       },
       {
         "level": 4,
@@ -187,6 +194,7 @@
           "pdr": 4,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -223,7 +231,8 @@
         "unresolved": [
           "texto da fase 2, ainda não tipado: Nível 4 - Mesmo efeito do Nível 3. O usuário também ignora outra aplicação da mesma condição pela mesma fonte até o início do próximo turno. 4 PDR."
         ],
-        "note": "Nível 4 - Mesmo efeito do Nível 3. O usuário também ignora outra aplicação da mesma condição pela mesma fonte até o início do próximo turno. 4 PDR."
+        "note": "Nível 4 - Mesmo efeito do Nível 3. O usuário também ignora outra aplicação da mesma condição pela mesma fonte até o início do próximo turno. 4 PDR.",
+        "maneuver": null
       }
     ],
     "variants": [],

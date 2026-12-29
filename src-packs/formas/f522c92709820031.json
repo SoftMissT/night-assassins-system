@@ -1,0 +1,43 @@
+{
+  "_id": "f522c92709820031",
+  "_key": "!items!f522c92709820031",
+  "name": "Passiva Especial - Regras Gerais da Respiração do Som",
+  "type": "breathing-passive",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_som.webp",
+  "system": {
+    "breathing": "som",
+    "order": 8,
+    "name": "Passiva Especial - Regras Gerais da Respiração do Som",
+    "nameJp": "",
+    "sheet": "Respiração do Som.md:Respiração do Som.md:L381-L401",
+    "kind": "regra",
+    "note": "",
+    "effects": [],
+    "uncertain": [],
+    "unresolved": [
+      "L385: bônus repetidos da mesma técnica não se acumulam.",
+      "L387: Dano Trovejante não pode ser reduzido, mas pode ser anulado por técnicas que anulem o ataque.",
+      "L389: Dano Sonoro não pode ser Esquivado ou Bloqueado; VIT contra CD 10 + DEX + FDV reduz à metade.",
+      "L391: Concussão é dano físico comum.",
+      "L393: Desorientado: −2 em Ataques e impossibilidade de usar Reações por 1 turno.",
+      "L395: Desequilibrado: −2 na próxima Defesa.",
+      "L397: Surdez Parcial aplica as penalidades auditivas do sistema, com a duração específica da 6ª Forma.",
+      "L399: nenhuma técnica permite Ações Únicas adicionais.",
+      "L401: as bombinhas da 4ª Forma estão no custo; o sistema de Cargas de Makimoto de `Som.md` não foi incorporado."
+    ],
+    "source": "Respiração do Som.md:L383;L385;L387;L389;L391;L393;L395;L397;L399;L401",
+    "resources": [],
+    "states": [],
+    "limits": {
+      "perTurn": null,
+      "perCombat": null,
+      "perRound": null,
+      "cooldown": null
+    }
+  },
+  "folder": "30e9357d6e8fa3ab",
+  "sort": 150,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

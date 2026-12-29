@@ -3,7 +3,7 @@
   "_key": "!items!99c0cb2feb2cbcb3",
   "name": "4ª Forma - Coração de Gelo",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_neve.webp",
   "system": {
     "breathing": "neve",
     "catalogId": "neve_04",
@@ -23,6 +23,7 @@
     },
     "requiredBreathingLevel": 1,
     "levelsShared": false,
+    "niveisSaoQuantidade": false,
     "note": "",
     "levels": [
       {
@@ -36,6 +37,7 @@
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -105,6 +107,7 @@
         "requires": [],
         "choice": [],
         "unresolved": [],
+        "maneuver": null,
         "source": "Respiração da Neve.md:L126; Respiração da Neve.md:L122; Respiração da Neve.md:L124",
         "note": "Nível 1 - Recebe +1 em testes de Esquiva e Bloqueio durante 2 turnos. 3 PDR."
       },
@@ -119,6 +122,7 @@
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -188,6 +192,7 @@
         "requires": [],
         "choice": [],
         "unresolved": [],
+        "maneuver": null,
         "source": "Respiração da Neve.md:L128; Respiração da Neve.md:L122; Respiração da Neve.md:L124",
         "note": "Nível 2 - O bônus em Esquiva e Bloqueio aumenta para +2 durante 2 turnos. 3 PDR."
       },
@@ -202,6 +207,7 @@
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -288,6 +294,7 @@
         "requires": [],
         "choice": [],
         "unresolved": [],
+        "maneuver": null,
         "source": "Respiração da Neve.md:L130; Respiração da Neve.md:L122; Respiração da Neve.md:L124",
         "note": "Nível 3 - Efeitos anteriores + Recebe +1 em testes de Acerto durante 2 turnos. Desbloqueia o Estado de Frio Extremo. 3 PDR."
       },
@@ -302,6 +309,7 @@
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -388,6 +396,7 @@
         "requires": [],
         "choice": [],
         "unresolved": [],
+        "maneuver": null,
         "source": "Respiração da Neve.md:L132; Respiração da Neve.md:L122; Respiração da Neve.md:L124",
         "note": "Nível 4 - Recebe +2 em testes de Esquiva, Bloqueio e Acerto durante 2 turnos. Pode utilizar a intensificação aprimorada do Estado de Frio Extremo. 3 PDR."
       }

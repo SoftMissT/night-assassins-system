@@ -4,6 +4,32 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
 ## [Não publicado]
 
+## [1.0.0] - 2026-12-29
+
+### Adicionado
+
+- **43 Respirações no patch (`PATCH_BREATHINGS`) e Itens tipados:** todas as 43 Respirações do catálogo (`530` Itens em `src-packs/formas/`: `394` Formas, `122` passivas, `14` combos; `42` builders tipados em `tools/lib/tipadas/` + `magma` legado).
+- **Custos, recuperações e recursos especiais:** `BREATHING_RESOURCE_DEFS` expandido para os novos recursos do praticante (com teto por rodada/ciclo, limpeza no fim do combate e `almas-ceifadas` permanente), roteamento de recuperações de PDR/PDV para o pool do ator, hook de início de turno (Nostalgia / Tinta 7ª) e manutenção (`cost.upkeep`, Névoa Espectral), `Vício do Relógio` (`flags.night-assassins.maniaRelogio`) e `trovao-hachiren.mjs`.
+- **Pergaminhos (Lua, Sol, Sombras, Tempo):** 3 Fragmentos por Forma, estudo (INT/SAB), domínio (FOR/DEX/VIT), bloqueio na ficha com selo `"Pergaminho x/3"`, penalidades das Formas Humanas e Proibidas da Lua, e macro GM `"Pergaminhos: conceder Fragmento (Mestre)"`.
+- **Respirações de Suporte:** Recuperação, Última Chance, Concentração Total (Estágios 2 e 3), Ofegante e macro `"Treino da Mansão Borboleta (Mestre)"`.
+- **Kekkijutsus (44 Itens no compêndio):** 4 canônicos da fonte (`origem: 'fonte'`) + 40 criados pelo Guia (`origem: 'sistema'`, 4 por escala de Minion a Rei Oni).
+- **Armas de treino e Rito de Batalha de Patente:** 98 armas no compêndio (`49` originais + `49` `<Nome> (Treino)` sem dano), placar `0..3` (`Marca Técnica` / `Zerar Rito (Mestre)` sem alterar PDV/PDR) e regras puras do Rito (`module/core/rito-regras.mjs`: §5.1–§5.8, Desarmar/Derrubar/Fintar/Guarda, Brecha, crítico extra e limites/juiz).
+- **Diário J como Livro com visibilidade do Mestre:** aba `SISTEMA` convertida em livro navegável (`8` capítulos do Livro Base + grupo `Mestre` com `livro-mestre` e `"Segredos e Notas do Mestre"`), incluindo Metais e Cores da Nichirin, Rito da Patente e Regras do Sistema; controle por página/capítulo via `systemBookState` (`Visível aos jogadores` / `Oculto` / `Só Mestre`); privacidade do `livro-base` filtrada por `visibilidade.mjs` (Cerimônia de Vínculo, Qualidade do Batismo e d12 da Cor movidos para o `livro-mestre`); aba `PERSONAGEM` exibindo Nichirin privada e Marcos concedidos (`flags.night-assassins.marcos`).
+- **Oni:** janela de Criação com descrição da passiva da Origem, prévia de PDV/PDK iniciais, botão Cancelar, seletor opcional de Kekkijutsu inicial, modo Minion (níveis 1–6, 6 pacotes) e Exterminador Corrompido; subida de nível mantém o dano recebido no PDV (`oni-pdv-auto.mjs` + ficha), respeita o teto e a curva do Minion e reaproveita a janela de Criação aberta.
+- **Moeda, trocas e relay:** moeda do mundo configurável (`worldCurrency()`), registro de trocas e relay/registro do Mestre (`damage-relay.mjs`) para dano/cura sem permissão direta.
+- **Macros do Mestre (15 macros no compêndio):** adicionadas `"Abrir Diário J (Mestre)"` (`abrirDiarioJ(aba, { personagemId })`), `"Conceder Marco (Mestre)"` e `"PDV/PDK em lote (Mestre)"`.
+
+### Alterado
+
+- **Combate e Formas:** Ação Completa consome Movimento + Ataque juntos; testes de VIT por tipo de dano; correções de `maneuver` em `nivel()`, dano condicional por `active` e estacas da Madeira.
+- **Ferramentas:** `tools/check-packs.mjs` com retry automático (até 2×) para falhas transitórias do `npx` e diretório temporário isolado por execução (`mkdtempSync`).
+
+### Limites conhecidos
+
+- **Privacidade no cliente:** registros ocultos de Crônica são filtrados para jogadores na construção do contexto, mas um jogador técnico ainda pode inspecionar `game.settings` no console; catálogos estáticos do Mestre ficam acessíveis por URL direta (apenas o pack `livro-mestre` possui `ownership` `NONE` para jogadores).
+- **Motor de Formas:** campos `condition` em `requires` permanecem não avaliados automaticamente; `choice`, `remove` e `immunity` são copiados no plano sem aplicação automática; 5 recursos no alvo (`Doses de Contaminação`, `Acúmulos de Centelha`, `Acúmulos de Mumificação`, `Marcas do Dragão`, `Anéis de Cerco`) seguem para controle manual na cena.
+- **Validação ao vivo:** parte das entregas recentes foi validada em suíte Node com stubs; a recompilação dos packs LevelDB (`pack:livros`, `build:macro-pack`, `pack:formas`, `build:weapon-pack`, `build:kekkijutsu-pack`) e o QA final ao vivo na instância `30001` ficam para o fechamento da release.
+
 ## [0.2.5] - 2026-12-26
 
 ### Adicionado

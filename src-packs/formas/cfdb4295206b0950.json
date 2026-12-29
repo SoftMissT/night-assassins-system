@@ -3,7 +3,7 @@
   "_key": "!items!cfdb4295206b0950",
   "name": "6º Estilo - Rajada de Espinhos",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_grama.webp",
   "system": {
     "breathing": "grama",
     "catalogId": "grama_06",
@@ -11,9 +11,9 @@
     "groupKey": "",
     "variantLabel": "",
     "order": 6,
-    "name": "Rajada de Espinhos",
-    "nameJp": "",
-    "sheet": "Respiração da Grama.md:146",
+    "name": "6º Estilo - Rajada de Espinhos",
+    "nameJp": "Roku no Kata - Toge no Bakufū",
+    "sheet": "Respiração da Grama.md:L146-L174",
     "maneuver": {
       "label": "Ataque",
       "mode": "one",
@@ -23,7 +23,8 @@
     },
     "requiredBreathingLevel": 1,
     "levelsShared": false,
-    "note": "Roku no Kata - Toge no Bakufū Tipo de Manobra: Ataque O praticante dispara cinco espinhos cortantes de sua Nichirin, lançando-os em trajetórias diferentes contra o mesmo inimigo. Cada espinho exige uma rolagem de Acerto independente. Acertos Críticos: Cada espinho que obtiver um Acerto Crítico causará 150% de seu dano, em vez de 200%, arredondando para cima. Bloqueio: O inimigo recebe -2 nas rolagens de Bloqueio contra os espinhos. Efeitos de Contato: Caso apenas 1 ou 2 espinhos acertem, o efeito de contato será aplicado uma única vez. Caso 3 ou mais acertem, até 3 acertos poderão aplicar o efeito.",
+    "niveisSaoQuantidade": false,
+    "note": "",
     "levels": [
       {
         "level": 1,
@@ -31,12 +32,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Grama.md",
+        "mechanic": "ataque-multiplo",
         "cost": {
           "pdr": 2,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -44,20 +45,56 @@
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
+          "roll": "acerto",
           "bonus": 0,
           "advantage": false,
-          "count": 1,
-          "perAttackRoll": false,
+          "count": 5,
+          "perAttackRoll": true,
           "vs": "nenhum",
           "critical": "nenhum",
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
+        "damage": [
+          {
+            "dice": "1d6",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Cortante",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
         "test": null,
         "apply": [],
-        "buff": [],
+        "buff": [
+          {
+            "target": "alvo",
+            "stat": "bloqueio",
+            "value": -2,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "ataque",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "Bloqueio contra os espinhos: -2 (L166)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
         "resource": [],
         "limits": {
           "perTurn": null,
@@ -70,9 +107,9 @@
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 1 - Dispara 5 espinhos, causando 1d6 de dano por acerto. 2 PDR."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração da Grama.md:L156; Respiração da Grama.md:L152; Respiração da Grama.md:L166",
         "note": "Nível 1 - Dispara 5 espinhos, causando 1d6 de dano por acerto. 2 PDR."
       },
       {
@@ -81,12 +118,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Grama.md",
+        "mechanic": "ataque-multiplo",
         "cost": {
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -94,20 +131,58 @@
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
+          "roll": "acerto",
           "bonus": 0,
           "advantage": false,
-          "count": 1,
-          "perAttackRoll": false,
+          "count": 5,
+          "perAttackRoll": true,
           "vs": "nenhum",
           "critical": "nenhum",
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
+        "damage": [
+          {
+            "dice": "1d6",
+            "flat": 0,
+            "attrs": [
+              "DEX"
+            ],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Cortante",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
         "test": null,
         "apply": [],
-        "buff": [],
+        "buff": [
+          {
+            "target": "alvo",
+            "stat": "bloqueio",
+            "value": -2,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "ataque",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "Bloqueio contra os espinhos: -2 (L166)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
         "resource": [],
         "limits": {
           "perTurn": null,
@@ -120,9 +195,9 @@
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 2 - O dano aumenta para 1d6 + DEX por espinho. 3 PDR."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração da Grama.md:L158; Respiração da Grama.md:L152; Respiração da Grama.md:L166",
         "note": "Nível 2 - O dano aumenta para 1d6 + DEX por espinho. 3 PDR."
       },
       {
@@ -131,12 +206,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Grama.md",
+        "mechanic": "ataque-multiplo",
         "cost": {
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -144,20 +219,58 @@
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
+          "roll": "acerto",
           "bonus": 0,
           "advantage": false,
-          "count": 1,
-          "perAttackRoll": false,
+          "count": 5,
+          "perAttackRoll": true,
           "vs": "nenhum",
           "critical": "nenhum",
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
+        "damage": [
+          {
+            "dice": "2d4",
+            "flat": 0,
+            "attrs": [
+              "DEX"
+            ],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Cortante",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
         "test": null,
         "apply": [],
-        "buff": [],
+        "buff": [
+          {
+            "target": "alvo",
+            "stat": "bloqueio",
+            "value": -2,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "ataque",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "Bloqueio contra os espinhos: -2 (L166)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
         "resource": [],
         "limits": {
           "perTurn": null,
@@ -170,9 +283,9 @@
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 3 - O dano aumenta para 2d4 + DEX por espinho. 3 PDR."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração da Grama.md:L160; Respiração da Grama.md:L152; Respiração da Grama.md:L166",
         "note": "Nível 3 - O dano aumenta para 2d4 + DEX por espinho. 3 PDR."
       },
       {
@@ -181,12 +294,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Grama.md",
+        "mechanic": "ataque-multiplo",
         "cost": {
           "pdr": 4,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -194,20 +307,58 @@
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
+          "roll": "acerto",
           "bonus": 0,
           "advantage": false,
-          "count": 1,
-          "perAttackRoll": false,
+          "count": 5,
+          "perAttackRoll": true,
           "vs": "nenhum",
           "critical": "nenhum",
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
+        "damage": [
+          {
+            "dice": "2d6",
+            "flat": 0,
+            "attrs": [
+              "DEX"
+            ],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Cortante",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
         "test": null,
         "apply": [],
-        "buff": [],
+        "buff": [
+          {
+            "target": "alvo",
+            "stat": "bloqueio",
+            "value": -2,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "ataque",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "Bloqueio contra os espinhos: -2 (L166)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
         "resource": [],
         "limits": {
           "perTurn": null,
@@ -220,21 +371,21 @@
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 4 - O dano aumenta para 2d6 + DEX por espinho. 4 PDR."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração da Grama.md:L162; Respiração da Grama.md:L152; Respiração da Grama.md:L166",
         "note": "Nível 4 - O dano aumenta para 2d6 + DEX por espinho. 4 PDR."
       }
     ],
     "variants": [],
-    "effects": [
-      {
-        "name": "Sinergia com Aliados",
-        "note": "Para cada espinho bem-sucedido, um aliado de Respiração compatível que já tenha utilizado sua Respiração da Recuperação durante o combate poderá recuperar um uso dessa habilidade. Respirações de Sinergia: Flores, Insetos, Madeira e Luz."
-      }
-    ],
+    "effects": [],
     "uncertain": [],
-    "unresolved": [],
+    "unresolved": [
+      "L164: Acerto Crítico de cada espinho causa 150% do dano, arredondado para cima, em vez de 200%: multiplicador de crítico sem campo.",
+      "L168: Efeito de Contato: com 1 ou 2 espinhos acertando, aplica uma vez; com 3 ou mais, até 3 acertos: contagem de Efeito de Contato sem campo.",
+      "L172: Sinergia com Aliados: cada espinho bem-sucedido permite que um aliado de Respiração compatível, que já usou a Respiração da Recuperação, recupere um uso: efeito em outro personagem sem campo.",
+      "L174: Respirações de Sinergia (Flores, Insetos, Madeira e Luz): sem campo."
+    ],
     "source": "Respiração da Grama.md"
   },
   "folder": "b8f22d415cdbe802",

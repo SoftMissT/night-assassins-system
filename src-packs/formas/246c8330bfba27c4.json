@@ -3,7 +3,7 @@
   "_key": "!items!246c8330bfba27c4",
   "name": "7º Estilo - Portal de Anúbis",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_areia.webp",
   "system": {
     "breathing": "areia",
     "catalogId": "areia_07",
@@ -11,9 +11,9 @@
     "groupKey": "",
     "variantLabel": "",
     "order": 7,
-    "name": "Portal de Anúbis",
-    "nameJp": "",
-    "sheet": "Respiração da Areia.md:158",
+    "name": "7º Estilo - Portal de Anúbis",
+    "nameJp": "Shichi no Kata - Anubisu no Pōtaru",
+    "sheet": "Respiração da Areia.md:L158-L171",
     "maneuver": {
       "label": "Reação",
       "mode": "one",
@@ -23,7 +23,8 @@
     },
     "requiredBreathingLevel": 2,
     "levelsShared": false,
-    "note": "Shichi no Kata - Anubisu no Pōtaru Tipo de Manobra: Reação Ao ser alvo de um Kekkijutsu inimigo, o praticante ergue uma parede de areia espiritual capaz de interceptar e anular seus efeitos contra si mesmo. A técnica protege exclusivamente seu usuário. Caso o Kekkijutsu também afete outros personagens, seus efeitos sobre eles permanecem. Cada utilização consome uma Reação e protege contra um Kekkijutsu declarado.",
+    "niveisSaoQuantidade": false,
+    "note": "",
     "levels": [
       {
         "level": 1,
@@ -36,6 +37,7 @@
           "pdr": null,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -70,8 +72,9 @@
         "requires": [],
         "choice": [],
         "unresolved": [],
-        "source": "Respiração da Areia.md",
-        "note": "Nível 1 - Não é possível utilizar esta técnica."
+        "source": "Respiração da Areia.md:L166",
+        "note": "Nível 1 - Não é possível utilizar esta técnica.",
+        "maneuver": null
       },
       {
         "level": 2,
@@ -80,11 +83,11 @@
         "push": null,
         "gap": "",
         "mechanic": "texto",
-        "source": "Respiração da Areia.md",
         "cost": {
           "pdr": 2,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -119,8 +122,11 @@
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 2 - Anula um Kekkijutsu inimigo direcionado ao praticante. 2 PDR."
+          "L167: anula um Kekkijutsu inimigo direcionado ao praticante: anulação de Kekkijutsu sem campo no contrato.",
+          "L171: protege somente o usuário (efeitos sobre outros personagens permanecem); cada uso consome uma Reação e protege contra um Kekkijutsu declarado."
         ],
+        "maneuver": null,
+        "source": "Respiração da Areia.md:L167; Respiração da Areia.md:L164; Respiração da Areia.md:L171",
         "note": "Nível 2 - Anula um Kekkijutsu inimigo direcionado ao praticante. 2 PDR."
       },
       {
@@ -130,11 +136,11 @@
         "push": null,
         "gap": "",
         "mechanic": "texto",
-        "source": "Respiração da Areia.md",
         "cost": {
           "pdr": 1,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -169,8 +175,11 @@
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 3 - Igual ao nível anterior. 1 PDR."
+          "L168: igual ao Nível 2 (anulação de Kekkijutsu direcionado ao praticante, sem campo no contrato).",
+          "L171: protege somente o usuário e consome uma Reação por Kekkijutsu declarado (regra de Reação sem campo)."
         ],
+        "maneuver": null,
+        "source": "Respiração da Areia.md:L168; Respiração da Areia.md:L164; Respiração da Areia.md:L171",
         "note": "Nível 3 - Igual ao nível anterior. 1 PDR."
       },
       {
@@ -179,12 +188,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Areia.md",
+        "mechanic": "recurso",
         "cost": {
           "pdr": 1,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -206,7 +215,24 @@
         "test": null,
         "apply": [],
         "buff": [],
-        "resource": [],
+        "resource": [
+          {
+            "name": "PDR",
+            "target": "self",
+            "gain": 1,
+            "spend": 0,
+            "cap": null,
+            "when": "sucesso-no-teste",
+            "per": null,
+            "condition": "após anular o Kekkijutsu com sucesso (L169)",
+            "mode": "",
+            "dice": "",
+            "attrs": [],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
         "limits": {
           "perTurn": null,
           "perCombat": null,
@@ -219,8 +245,11 @@
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 4 - Igual ao nível anterior, porém recupera 1 PDR após anular o Kekkijutsu com sucesso. 1 PDR."
+          "L169: a anulação de Kekkijutsu em si não tem campo no contrato; só o ganho de 1 PDR é tipado.",
+          "L171: protege somente o usuário e consome uma Reação por Kekkijutsu declarado (regra de Reação sem campo)."
         ],
+        "maneuver": null,
+        "source": "Respiração da Areia.md:L169; Respiração da Areia.md:L164; Respiração da Areia.md:L171",
         "note": "Nível 4 - Igual ao nível anterior, porém recupera 1 PDR após anular o Kekkijutsu com sucesso. 1 PDR."
       }
     ],

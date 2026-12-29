@@ -3,7 +3,7 @@
   "_key": "!items!6bd321bfd5f7702a",
   "name": "4º Estilo - Corrente da Pedra que Ancora",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_tartaruga.webp",
   "system": {
     "breathing": "tartaruga",
     "catalogId": "",
@@ -11,9 +11,9 @@
     "groupKey": "",
     "variantLabel": "",
     "order": 4,
-    "name": "Corrente da Pedra que Ancora",
-    "nameJp": "",
-    "sheet": "Respiração da Tartaruga.md:132",
+    "name": "4º Estilo - Corrente da Pedra que Ancora",
+    "nameJp": "Shi no Kata - Kakeru Ishi no Nagare",
+    "sheet": "Respiração da Tartaruga.md:L132-L162",
     "maneuver": {
       "label": "Ataque",
       "mode": "one",
@@ -23,7 +23,8 @@
     },
     "requiredBreathingLevel": 1,
     "levelsShared": false,
-    "note": "Shi no Kata - Kakeru Ishi no Nagare Tipo de Manobra: Ataque O praticante golpeia o chão, liberando uma onda circular de Concussão que desestabiliza inimigos e firma a posição dos aliados. Limite do Dano Adicional: Até 3 Anéis são considerados para calcular o dano, sem consumi-los. O praticante realiza uma rolagem de Acerto contra cada inimigo na área. Os atingidos realizam FOR contra CD 10 + FDV do praticante. Aliados na área ficam protegidos contra Derrubado e Empurrado até o início do próximo turno do praticante. Se pelo menos dois inimigos forem atingidos e falharem no teste, o praticante recebe 1 Anel. Tipo de Dano: Concussão.",
+    "niveisSaoQuantidade": false,
+    "note": "",
     "levels": [
       {
         "level": 1,
@@ -31,12 +32,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Tartaruga.md",
+        "mechanic": "ataque-area",
         "cost": {
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -44,36 +45,150 @@
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
+          "roll": "acerto",
           "bonus": 0,
           "advantage": false,
           "count": 1,
-          "perAttackRoll": false,
-          "vs": "nenhum",
+          "perAttackRoll": true,
+          "vs": "defesa",
           "critical": "nenhum",
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
+        "damage": [
+          {
+            "dice": "2d6",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Concussão",
+            "scope": "area",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          },
+          {
+            "dice": "1d6",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": {
+              "unit": "anel",
+              "attr": "",
+              "min": 0,
+              "max": 3
+            },
+            "flatPerUnit": 0,
+            "type": "Concussão",
+            "scope": "area",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
         "test": null,
-        "apply": [],
-        "buff": [],
-        "resource": [],
+        "apply": [
+          {
+            "status": "desequilibrado",
+            "dice": "",
+            "flat": 0,
+            "amountAttrs": [],
+            "perTurn": false,
+            "duration": {
+              "turns": null,
+              "until": "proximo-turno"
+            },
+            "stacking": "nenhum",
+            "condition": "falha-no-teste",
+            "once": false,
+            "test": {
+              "attr": "FOR",
+              "cd": {
+                "base": 10,
+                "attrs": [
+                  "FDV"
+                ],
+                "levelHalf": false,
+                "fromRoll": "",
+                "perDamage": null
+              },
+              "onSuccess": "nada",
+              "onFail": "status",
+              "once": "nenhum",
+              "who": "alvo"
+            },
+            "recover": ""
+          }
+        ],
+        "buff": [
+          {
+            "target": "alvo",
+            "stat": "deslocamento",
+            "value": -3,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "Deslocamento reduzido em 3 m na falha (L154)",
+            "minBreathingLevel": null,
+            "when": "falha-no-teste"
+          }
+        ],
+        "resource": [
+          {
+            "name": "Anéis",
+            "target": "self",
+            "gain": 1,
+            "spend": 0,
+            "cap": null,
+            "when": "falha-no-teste",
+            "per": null,
+            "condition": "dois ou mais inimigos atingidos e falhando no teste (L160)",
+            "mode": "",
+            "dice": "",
+            "attrs": [],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
         "limits": {
           "perTurn": null,
           "perCombat": null,
           "perRound": null,
           "cooldown": null
         },
-        "area": null,
+        "area": {
+          "shape": "circulo",
+          "radius": 3,
+          "length": null,
+          "maxTargets": null,
+          "includesAllies": false,
+          "turns": null
+        },
         "move": null,
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 1 - Causa 2d6 + 1d6 por Anel acumulado, em um raio de 3m. 3 PDR. Níveis 1 e 2 - Falha: Deslocamento reduzido em 3m e Desequilibrado até o início do próximo turno do praticante."
-        ],
-        "note": "Nível 1 - Causa 2d6 + 1d6 por Anel acumulado, em um raio de 3m. 3 PDR. Níveis 1 e 2 - Falha: Deslocamento reduzido em 3m e Desequilibrado até o início do próximo turno do praticante."
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração da Tartaruga.md:L140; Respiração da Tartaruga.md:L136; Respiração da Tartaruga.md:L138; Respiração da Tartaruga.md:L148; Respiração da Tartaruga.md:L150; Respiração da Tartaruga.md:L152; Respiração da Tartaruga.md:L154; Respiração da Tartaruga.md:L158; Respiração da Tartaruga.md:L160; Respiração da Tartaruga.md:L162",
+        "note": "Nível 1 - Causa 2d6 + 1d6 por Anel acumulado, em um raio de 3m. 3 PDR."
       },
       {
         "level": 2,
@@ -81,12 +196,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Tartaruga.md",
+        "mechanic": "ataque-area",
         "cost": {
           "pdr": 4,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -94,36 +209,150 @@
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
+          "roll": "acerto",
           "bonus": 0,
           "advantage": false,
           "count": 1,
-          "perAttackRoll": false,
-          "vs": "nenhum",
+          "perAttackRoll": true,
+          "vs": "defesa",
           "critical": "nenhum",
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
+        "damage": [
+          {
+            "dice": "2d8",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Concussão",
+            "scope": "area",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          },
+          {
+            "dice": "1d8",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": {
+              "unit": "anel",
+              "attr": "",
+              "min": 0,
+              "max": 3
+            },
+            "flatPerUnit": 0,
+            "type": "Concussão",
+            "scope": "area",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
         "test": null,
-        "apply": [],
-        "buff": [],
-        "resource": [],
+        "apply": [
+          {
+            "status": "desequilibrado",
+            "dice": "",
+            "flat": 0,
+            "amountAttrs": [],
+            "perTurn": false,
+            "duration": {
+              "turns": null,
+              "until": "proximo-turno"
+            },
+            "stacking": "nenhum",
+            "condition": "falha-no-teste",
+            "once": false,
+            "test": {
+              "attr": "FOR",
+              "cd": {
+                "base": 10,
+                "attrs": [
+                  "FDV"
+                ],
+                "levelHalf": false,
+                "fromRoll": "",
+                "perDamage": null
+              },
+              "onSuccess": "nada",
+              "onFail": "status",
+              "once": "nenhum",
+              "who": "alvo"
+            },
+            "recover": ""
+          }
+        ],
+        "buff": [
+          {
+            "target": "alvo",
+            "stat": "deslocamento",
+            "value": -3,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "Deslocamento reduzido em 3 m na falha (L154)",
+            "minBreathingLevel": null,
+            "when": "falha-no-teste"
+          }
+        ],
+        "resource": [
+          {
+            "name": "Anéis",
+            "target": "self",
+            "gain": 1,
+            "spend": 0,
+            "cap": null,
+            "when": "falha-no-teste",
+            "per": null,
+            "condition": "dois ou mais inimigos atingidos e falhando no teste (L160)",
+            "mode": "",
+            "dice": "",
+            "attrs": [],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
         "limits": {
           "perTurn": null,
           "perCombat": null,
           "perRound": null,
           "cooldown": null
         },
-        "area": null,
+        "area": {
+          "shape": "circulo",
+          "radius": 3,
+          "length": null,
+          "maxTargets": null,
+          "includesAllies": false,
+          "turns": null
+        },
         "move": null,
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 2 - O dano aumenta para 2d8 + 1d8 por Anel, em um raio de 3m. 4 PDR. Níveis 1 e 2 - Falha: Deslocamento reduzido em 3m e Desequilibrado até o início do próximo turno do praticante."
-        ],
-        "note": "Nível 2 - O dano aumenta para 2d8 + 1d8 por Anel, em um raio de 3m. 4 PDR. Níveis 1 e 2 - Falha: Deslocamento reduzido em 3m e Desequilibrado até o início do próximo turno do praticante."
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração da Tartaruga.md:L142; Respiração da Tartaruga.md:L136; Respiração da Tartaruga.md:L138; Respiração da Tartaruga.md:L148; Respiração da Tartaruga.md:L150; Respiração da Tartaruga.md:L152; Respiração da Tartaruga.md:L154; Respiração da Tartaruga.md:L158; Respiração da Tartaruga.md:L160; Respiração da Tartaruga.md:L162",
+        "note": "Nível 2 - O dano aumenta para 2d8 + 1d8 por Anel, em um raio de 3m. 4 PDR."
       },
       {
         "level": 3,
@@ -131,12 +360,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Tartaruga.md",
+        "mechanic": "ataque-area",
         "cost": {
           "pdr": 5,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -144,36 +373,132 @@
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
+          "roll": "acerto",
           "bonus": 0,
           "advantage": false,
           "count": 1,
-          "perAttackRoll": false,
-          "vs": "nenhum",
+          "perAttackRoll": true,
+          "vs": "defesa",
           "critical": "nenhum",
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
+        "damage": [
+          {
+            "dice": "3d8",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Concussão",
+            "scope": "area",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          },
+          {
+            "dice": "1d8",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": {
+              "unit": "anel",
+              "attr": "",
+              "min": 0,
+              "max": 3
+            },
+            "flatPerUnit": 0,
+            "type": "Concussão",
+            "scope": "area",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
         "test": null,
-        "apply": [],
+        "apply": [
+          {
+            "status": "restricao",
+            "dice": "",
+            "flat": 0,
+            "amountAttrs": [],
+            "perTurn": false,
+            "duration": {
+              "turns": null,
+              "until": "proximo-turno"
+            },
+            "stacking": "nenhum",
+            "condition": "falha-no-teste",
+            "once": false,
+            "test": {
+              "attr": "FOR",
+              "cd": {
+                "base": 10,
+                "attrs": [
+                  "FDV"
+                ],
+                "levelHalf": false,
+                "fromRoll": "",
+                "perDamage": null
+              },
+              "onSuccess": "nada",
+              "onFail": "status",
+              "once": "nenhum",
+              "who": "alvo"
+            },
+            "recover": ""
+          }
+        ],
         "buff": [],
-        "resource": [],
+        "resource": [
+          {
+            "name": "Anéis",
+            "target": "self",
+            "gain": 1,
+            "spend": 0,
+            "cap": null,
+            "when": "falha-no-teste",
+            "per": null,
+            "condition": "dois ou mais inimigos atingidos e falhando no teste (L160)",
+            "mode": "",
+            "dice": "",
+            "attrs": [],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
         "limits": {
           "perTurn": null,
           "perCombat": null,
           "perRound": null,
           "cooldown": null
         },
-        "area": null,
+        "area": {
+          "shape": "circulo",
+          "radius": 4.5,
+          "length": null,
+          "maxTargets": null,
+          "includesAllies": false,
+          "turns": null
+        },
         "move": null,
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 3 - O dano aumenta para 3d8 + 1d8 por Anel, em um raio de 4,5m. 5 PDR. Níveis 3 e 4 - Falha: Restrição de Movimentos até o início do próximo turno do alvo."
-        ],
-        "note": "Nível 3 - O dano aumenta para 3d8 + 1d8 por Anel, em um raio de 4,5m. 5 PDR. Níveis 3 e 4 - Falha: Restrição de Movimentos até o início do próximo turno do alvo."
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração da Tartaruga.md:L144; Respiração da Tartaruga.md:L136; Respiração da Tartaruga.md:L138; Respiração da Tartaruga.md:L148; Respiração da Tartaruga.md:L150; Respiração da Tartaruga.md:L152; Respiração da Tartaruga.md:L156; Respiração da Tartaruga.md:L158; Respiração da Tartaruga.md:L160; Respiração da Tartaruga.md:L162",
+        "note": "Nível 3 - O dano aumenta para 3d8 + 1d8 por Anel, em um raio de 4,5m. 5 PDR."
       },
       {
         "level": 4,
@@ -181,12 +506,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Tartaruga.md",
+        "mechanic": "ataque-area",
         "cost": {
           "pdr": 7,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -194,44 +519,141 @@
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
+          "roll": "acerto",
           "bonus": 0,
           "advantage": false,
           "count": 1,
-          "perAttackRoll": false,
-          "vs": "nenhum",
+          "perAttackRoll": true,
+          "vs": "defesa",
           "critical": "nenhum",
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
+        "damage": [
+          {
+            "dice": "3d10",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Concussão",
+            "scope": "area",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          },
+          {
+            "dice": "1d10",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": {
+              "unit": "anel",
+              "attr": "",
+              "min": 0,
+              "max": 3
+            },
+            "flatPerUnit": 0,
+            "type": "Concussão",
+            "scope": "area",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
         "test": null,
-        "apply": [],
+        "apply": [
+          {
+            "status": "restricao",
+            "dice": "",
+            "flat": 0,
+            "amountAttrs": [],
+            "perTurn": false,
+            "duration": {
+              "turns": null,
+              "until": "proximo-turno"
+            },
+            "stacking": "nenhum",
+            "condition": "falha-no-teste",
+            "once": false,
+            "test": {
+              "attr": "FOR",
+              "cd": {
+                "base": 10,
+                "attrs": [
+                  "FDV"
+                ],
+                "levelHalf": false,
+                "fromRoll": "",
+                "perDamage": null
+              },
+              "onSuccess": "nada",
+              "onFail": "status",
+              "once": "nenhum",
+              "who": "alvo"
+            },
+            "recover": ""
+          }
+        ],
         "buff": [],
-        "resource": [],
+        "resource": [
+          {
+            "name": "Anéis",
+            "target": "self",
+            "gain": 1,
+            "spend": 0,
+            "cap": null,
+            "when": "falha-no-teste",
+            "per": null,
+            "condition": "dois ou mais inimigos atingidos e falhando no teste (L160)",
+            "mode": "",
+            "dice": "",
+            "attrs": [],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
         "limits": {
           "perTurn": null,
           "perCombat": null,
           "perRound": null,
           "cooldown": null
         },
-        "area": null,
+        "area": {
+          "shape": "circulo",
+          "radius": 4.5,
+          "length": null,
+          "maxTargets": null,
+          "includesAllies": false,
+          "turns": null
+        },
         "move": null,
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 4 - O dano aumenta para 3d10 + 1d10 por Anel, em um raio de 4,5m. 7 PDR. Níveis 3 e 4 - Falha: Restrição de Movimentos até o início do próximo turno do alvo."
-        ],
-        "note": "Nível 4 - O dano aumenta para 3d10 + 1d10 por Anel, em um raio de 4,5m. 7 PDR. Níveis 3 e 4 - Falha: Restrição de Movimentos até o início do próximo turno do alvo."
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração da Tartaruga.md:L146; Respiração da Tartaruga.md:L136; Respiração da Tartaruga.md:L138; Respiração da Tartaruga.md:L148; Respiração da Tartaruga.md:L150; Respiração da Tartaruga.md:L152; Respiração da Tartaruga.md:L156; Respiração da Tartaruga.md:L158; Respiração da Tartaruga.md:L160; Respiração da Tartaruga.md:L162",
+        "note": "Nível 4 - O dano aumenta para 3d10 + 1d10 por Anel, em um raio de 4,5m. 7 PDR."
       }
     ],
     "variants": [],
     "effects": [],
-    "uncertain": [
-      "dois conjuntos de níveis na mesma Forma (modos): textos juntos em cada nível; PDR do primeiro conjunto"
+    "uncertain": [],
+    "unresolved": [
+      "L150: o praticante faz uma rolagem de Acerto contra cada inimigo na área (Defesa presumida: a ficha não diz contra qual Defesa).",
+      "L158: aliados na área ficam protegidos de Derrubado e Empurrado até o início do próximo turno do praticante (proteção sem campo)."
     ],
-    "unresolved": [],
     "source": "Respiração da Tartaruga.md"
   },
   "folder": "6accd8354b9d2da1",

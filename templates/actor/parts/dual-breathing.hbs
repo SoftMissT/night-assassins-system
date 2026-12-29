@@ -10,8 +10,8 @@
       </select>
     </label>
   </div>
-  {{#if canChoose}}<button type="button" class="nas-inline-btn" data-action="createSecondaryBreathing"><i class="fa-solid fa-wind" aria-hidden="true"></i> {{#if hasOwn}}{{localize "NA.Dual.EditOwn"}}{{else}}{{localize "NA.Dual.CreateOwn"}}{{/if}}</button>{{/if}}
   {{#if nextLevel}}<p class="nas-muted nas-note">{{localize "NA.Dual.NextLevel"}} {{nextLevel.secondaryLevel}}: {{localize "NA.Dual.AtLevel"}} {{nextLevel.level}}.</p>{{/if}}
+  {{#if secondaryOutOfPatch}}<p class="nas-dual-alert"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> {{localize "NA.Dual.OutOfPatch"}}</p>{{/if}}
   {{#each errors}}<p class="nas-dual-alert is-error"><i class="fa-solid fa-circle-xmark" aria-hidden="true"></i> {{localize this}}</p>{{/each}}
   {{#each warnings}}<p class="nas-dual-alert"><i class="fa-solid fa-hourglass-half" aria-hidden="true"></i> {{localize this}}</p>{{/each}}
 

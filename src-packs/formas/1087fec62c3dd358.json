@@ -3,7 +3,7 @@
   "_key": "!items!1087fec62c3dd358",
   "name": "3º Estilo - Descarga Atmosférica",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_tormenta.webp",
   "system": {
     "breathing": "tormenta",
     "catalogId": "",
@@ -11,9 +11,9 @@
     "groupKey": "",
     "variantLabel": "",
     "order": 3,
-    "name": "Descarga Atmosférica",
-    "nameJp": "",
-    "sheet": "Respiração da Tormenta.md:126",
+    "name": "3º Estilo - Descarga Atmosférica",
+    "nameJp": "San no Kata - Taiki Hōden",
+    "sheet": "Respiração da Tormenta.md:L128-L152",
     "maneuver": {
       "label": "Ataque",
       "mode": "one",
@@ -23,7 +23,8 @@
     },
     "requiredBreathingLevel": 1,
     "levelsShared": false,
-    "note": "San no Kata - Taiki Hōden Tipo de Manobra: Ataque O praticante concentra pressão e eletricidade na lâmina, liberando uma descarga em linha reta. Alcance: Linha de 12m. Antes do ataque, o praticante escolhe uma manifestação: Descarga Elétrica: Os inimigos atingidos testam VIT contra a CD da Tormenta. Em caso de falha, não poderão utilizar Reações até o início de seus próximos turnos. Armaduras ou armas metálicas impõem Desvantagem nesse teste. Descarga Trovejante: O dano Trovejante não pode ser reduzido parcialmente. Inimigos atingidos testam VIT contra a CD da Tormenta; falha: Surdez Parcial. Uma única rolagem de Acerto é comparada à Defesa dos inimigos na linha. As duas manifestações são alternativas e não se acumulam.",
+    "niveisSaoQuantidade": false,
+    "note": "",
     "levels": [
       {
         "level": 1,
@@ -31,12 +32,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Tormenta.md",
+        "mechanic": "ataque-area",
         "cost": {
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -44,7 +45,7 @@
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
+          "roll": "acerto",
           "bonus": 0,
           "advantage": false,
           "count": 1,
@@ -54,8 +55,58 @@
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
-        "test": null,
+        "damage": [
+          {
+            "dice": "1d8",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Impacto",
+            "scope": "area",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          },
+          {
+            "dice": "1d4",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Elétrico",
+            "scope": "area",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": {
+          "attr": "VIT",
+          "cd": {
+            "base": 8,
+            "attrs": [
+              "FOR"
+            ],
+            "levelHalf": true,
+            "fromRoll": "",
+            "perDamage": null
+          },
+          "onSuccess": "nada",
+          "onFail": "nada",
+          "once": "nenhum",
+          "who": "alvo"
+        },
         "apply": [],
         "buff": [],
         "resource": [],
@@ -65,14 +116,29 @@
           "perRound": null,
           "cooldown": null
         },
-        "area": null,
+        "area": {
+          "shape": "linha",
+          "radius": null,
+          "length": 12,
+          "maxTargets": null,
+          "includesAllies": false,
+          "turns": null
+        },
         "move": null,
-        "range": null,
+        "range": {
+          "m": 12,
+          "target": "area"
+        },
         "requires": [],
-        "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 1 - Causa 1d8 Impacto + 1d4 Elétrico ou Trovejante. 3 PDR."
+        "choice": [
+          "Descarga Elétrica (L146)",
+          "Descarga Trovejante (L148)"
         ],
+        "unresolved": [
+          "L136: o dado de 1d4 é Elétrico (padrão tipado) ou Trovejante conforme a manifestação escolhida antes do ataque."
+        ],
+        "maneuver": null,
+        "source": "Respiração da Tormenta.md:L136; Respiração da Tormenta.md:L146; Respiração da Tormenta.md:L148; Respiração da Tormenta.md:L150",
         "note": "Nível 1 - Causa 1d8 Impacto + 1d4 Elétrico ou Trovejante. 3 PDR."
       },
       {
@@ -81,12 +147,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Tormenta.md",
+        "mechanic": "ataque-area",
         "cost": {
           "pdr": 4,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -94,7 +160,7 @@
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
+          "roll": "acerto",
           "bonus": 0,
           "advantage": false,
           "count": 1,
@@ -104,8 +170,58 @@
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
-        "test": null,
+        "damage": [
+          {
+            "dice": "1d10",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Impacto",
+            "scope": "area",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          },
+          {
+            "dice": "1d6",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Elétrico",
+            "scope": "area",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": {
+          "attr": "VIT",
+          "cd": {
+            "base": 8,
+            "attrs": [
+              "FOR"
+            ],
+            "levelHalf": true,
+            "fromRoll": "",
+            "perDamage": null
+          },
+          "onSuccess": "nada",
+          "onFail": "nada",
+          "once": "nenhum",
+          "who": "alvo"
+        },
         "apply": [],
         "buff": [],
         "resource": [],
@@ -115,14 +231,29 @@
           "perRound": null,
           "cooldown": null
         },
-        "area": null,
+        "area": {
+          "shape": "linha",
+          "radius": null,
+          "length": 12,
+          "maxTargets": null,
+          "includesAllies": false,
+          "turns": null
+        },
         "move": null,
-        "range": null,
+        "range": {
+          "m": 12,
+          "target": "area"
+        },
         "requires": [],
-        "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 2 - O dano aumenta para 1d10 Impacto + 1d6 Elétrico ou Trovejante. 4 PDR."
+        "choice": [
+          "Descarga Elétrica (L146)",
+          "Descarga Trovejante (L148)"
         ],
+        "unresolved": [
+          "L138: o dado de 1d6 é Elétrico (padrão tipado) ou Trovejante conforme a manifestação escolhida antes do ataque."
+        ],
+        "maneuver": null,
+        "source": "Respiração da Tormenta.md:L138; Respiração da Tormenta.md:L146; Respiração da Tormenta.md:L148; Respiração da Tormenta.md:L150",
         "note": "Nível 2 - O dano aumenta para 1d10 Impacto + 1d6 Elétrico ou Trovejante. 4 PDR."
       },
       {
@@ -131,12 +262,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Tormenta.md",
+        "mechanic": "ataque-area",
         "cost": {
           "pdr": 5,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -144,7 +275,7 @@
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
+          "roll": "acerto",
           "bonus": 0,
           "advantage": false,
           "count": 1,
@@ -154,8 +285,58 @@
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
-        "test": null,
+        "damage": [
+          {
+            "dice": "1d12",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Impacto",
+            "scope": "area",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          },
+          {
+            "dice": "1d8",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Elétrico",
+            "scope": "area",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": {
+          "attr": "VIT",
+          "cd": {
+            "base": 8,
+            "attrs": [
+              "FOR"
+            ],
+            "levelHalf": true,
+            "fromRoll": "",
+            "perDamage": null
+          },
+          "onSuccess": "nada",
+          "onFail": "nada",
+          "once": "nenhum",
+          "who": "alvo"
+        },
         "apply": [],
         "buff": [],
         "resource": [],
@@ -165,14 +346,29 @@
           "perRound": null,
           "cooldown": null
         },
-        "area": null,
+        "area": {
+          "shape": "linha",
+          "radius": null,
+          "length": 12,
+          "maxTargets": null,
+          "includesAllies": false,
+          "turns": null
+        },
         "move": null,
-        "range": null,
+        "range": {
+          "m": 12,
+          "target": "area"
+        },
         "requires": [],
-        "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 3 - O dano aumenta para 1d12 Impacto + 1d8 Elétrico ou Trovejante. 5 PDR."
+        "choice": [
+          "Descarga Elétrica (L146)",
+          "Descarga Trovejante (L148)"
         ],
+        "unresolved": [
+          "L140: o dado de 1d8 é Elétrico (padrão tipado) ou Trovejante conforme a manifestação escolhida antes do ataque."
+        ],
+        "maneuver": null,
+        "source": "Respiração da Tormenta.md:L140; Respiração da Tormenta.md:L146; Respiração da Tormenta.md:L148; Respiração da Tormenta.md:L150",
         "note": "Nível 3 - O dano aumenta para 1d12 Impacto + 1d8 Elétrico ou Trovejante. 5 PDR."
       },
       {
@@ -181,12 +377,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Tormenta.md",
+        "mechanic": "ataque-area",
         "cost": {
           "pdr": 5,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -194,7 +390,7 @@
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
+          "roll": "acerto",
           "bonus": 0,
           "advantage": false,
           "count": 1,
@@ -204,8 +400,58 @@
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
-        "test": null,
+        "damage": [
+          {
+            "dice": "2d6",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Impacto",
+            "scope": "area",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          },
+          {
+            "dice": "1d8",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Elétrico",
+            "scope": "area",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": {
+          "attr": "VIT",
+          "cd": {
+            "base": 8,
+            "attrs": [
+              "FOR"
+            ],
+            "levelHalf": true,
+            "fromRoll": "",
+            "perDamage": null
+          },
+          "onSuccess": "nada",
+          "onFail": "nada",
+          "once": "nenhum",
+          "who": "alvo"
+        },
         "apply": [],
         "buff": [],
         "resource": [],
@@ -215,21 +461,40 @@
           "perRound": null,
           "cooldown": null
         },
-        "area": null,
+        "area": {
+          "shape": "linha",
+          "radius": null,
+          "length": 12,
+          "maxTargets": null,
+          "includesAllies": false,
+          "turns": null
+        },
         "move": null,
-        "range": null,
+        "range": {
+          "m": 12,
+          "target": "area"
+        },
         "requires": [],
-        "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 4 - O dano aumenta para 2d6 Impacto + 1d8 Elétrico ou Trovejante. 5 PDR."
+        "choice": [
+          "Descarga Elétrica (L146)",
+          "Descarga Trovejante (L148)"
         ],
+        "unresolved": [
+          "L142: o dado de 1d8 é Elétrico (padrão tipado) ou Trovejante conforme a manifestação escolhida antes do ataque."
+        ],
+        "maneuver": null,
+        "source": "Respiração da Tormenta.md:L142; Respiração da Tormenta.md:L146; Respiração da Tormenta.md:L148; Respiração da Tormenta.md:L150",
         "note": "Nível 4 - O dano aumenta para 2d6 Impacto + 1d8 Elétrico ou Trovejante. 5 PDR."
       }
     ],
     "variants": [],
     "effects": [],
     "uncertain": [],
-    "unresolved": [],
+    "unresolved": [
+      "L146: Descarga Elétrica: falha em VIT impede Reações até o início dos próximos turnos (status Sem Reação, sem campo de duração próprio); Desvantagem no teste para armadura ou arma metálica: não tipado.",
+      "L148: Descarga Trovejante: falha em VIT aplica Surdez Parcial; o dano Trovejante não pode ser reduzido parcialmente: não tipado.",
+      "L152: as duas manifestações são alternativas e não se acumulam: sem campo de manifestação."
+    ],
     "source": "Respiração da Tormenta.md"
   },
   "folder": "5124018bf4f94378",

@@ -1,0 +1,252 @@
+{
+  "_id": "c81f6b9e1675fdb4",
+  "_key": "!items!c81f6b9e1675fdb4",
+  "name": "6º Estilo - A Imparável Linha do Destino - 1ª Variação - Fio do Destino",
+  "type": "form",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_aranha.webp",
+  "system": {
+    "breathing": "aranha",
+    "catalogId": "aranha_06",
+    "itemKey": "aranha.6.1",
+    "groupKey": "aranha.6",
+    "variantLabel": "1ª Variação - Fio do Destino",
+    "order": 6,
+    "name": "6º Estilo - A Imparável Linha do Destino - 1ª Variação - Fio do Destino",
+    "nameJp": "Roku no Kata - Tomaranai Unmei-sen",
+    "sheet": "Respiração da Aranha.md:L176-L206",
+    "maneuver": {
+      "label": "Movimento + Especial",
+      "mode": "and",
+      "keys": [
+        "movimento",
+        "especial"
+      ]
+    },
+    "requiredBreathingLevel": 1,
+    "levelsShared": false,
+    "niveisSaoQuantidade": false,
+    "note": "",
+    "levels": [
+      {
+        "level": 1,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "cost": {
+          "pdr": 2,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "pdrSucesso": null,
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "L196: Perfurante de 1 por metro afastado (L196). Dano automático por metro afastado: unidade \"metro\" fora de PER_UNITS."
+        ],
+        "maneuver": null,
+        "source": "Respiração da Aranha.md:L196; Respiração da Aranha.md:L192; Respiração da Aranha.md:L194; Respiração da Aranha.md:L204; Respiração da Aranha.md:L206",
+        "note": "Nível 1 - Causa 1 de Dano Perfurante por metro de afastamento. 2 PDR."
+      },
+      {
+        "level": 2,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "cost": {
+          "pdr": 3,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "pdrSucesso": null,
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "L198: Perfurante de 2 por metro afastado (L198). Dano automático por metro afastado: unidade \"metro\" fora de PER_UNITS."
+        ],
+        "maneuver": null,
+        "source": "Respiração da Aranha.md:L198; Respiração da Aranha.md:L192; Respiração da Aranha.md:L194; Respiração da Aranha.md:L204; Respiração da Aranha.md:L206",
+        "note": "Nível 2 - O dano aumenta para 2 por metro. 3 PDR."
+      },
+      {
+        "level": 3,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "cost": {
+          "pdr": 4,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "pdrSucesso": null,
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "L200: Perfurante de 2 por metro e Veneno de 1 por turno do inimigo (L200). Dano automático por metro afastado: unidade \"metro\" fora de PER_UNITS."
+        ],
+        "maneuver": null,
+        "source": "Respiração da Aranha.md:L200; Respiração da Aranha.md:L192; Respiração da Aranha.md:L194; Respiração da Aranha.md:L204; Respiração da Aranha.md:L206",
+        "note": "Nível 3 - Igual ao nível anterior. Enquanto o fio permanecer conectado, o inimigo também sofre 1 de Dano Venenoso no início de seu turno. 4 PDR."
+      },
+      {
+        "level": 4,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "cost": {
+          "pdr": 5,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "pdrSucesso": null,
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "L202: Perfurante de 2 por metro e Veneno de 2 por turno (L202). Dano automático por metro afastado: unidade \"metro\" fora de PER_UNITS."
+        ],
+        "maneuver": null,
+        "source": "Respiração da Aranha.md:L202; Respiração da Aranha.md:L192; Respiração da Aranha.md:L194; Respiração da Aranha.md:L204; Respiração da Aranha.md:L206",
+        "note": "Nível 4 - Mantém o Dano Perfurante e aumenta o Veneno para 2 por turno. 5 PDR."
+      }
+    ],
+    "variants": [],
+    "effects": [],
+    "uncertain": [],
+    "unresolved": [
+      "L190: requisito \"acertar um ataque à distância\": sem campo de requisito; não bloqueado."
+    ],
+    "source": "Respiração da Aranha.md"
+  },
+  "folder": "ac0d25f3cf9e59c9",
+  "sort": 70,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

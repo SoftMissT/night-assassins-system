@@ -3,7 +3,7 @@
   "_key": "!items!6e74f57a4daf47ce",
   "name": "1ª Forma - Espelhos Reversos",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_cristal.webp",
   "system": {
     "breathing": "cristal",
     "catalogId": "cristal_01",
@@ -11,9 +11,9 @@
     "groupKey": "",
     "variantLabel": "",
     "order": 1,
-    "name": "Espelhos Reversos",
-    "nameJp": "",
-    "sheet": "Respiração do Cristal.md:71",
+    "name": "1ª Forma - Espelhos Reversos",
+    "nameJp": "Ichi no Kata - Ribasumira",
+    "sheet": "Respiração do Cristal.md:L71-L109",
     "maneuver": {
       "label": "Especial",
       "mode": "one",
@@ -23,7 +23,8 @@
     },
     "requiredBreathingLevel": 1,
     "levelsShared": false,
-    "note": "Ichi no Kata - Ribasumira Tipo de Manobra: Especial O praticante cria espelhos cristalinos ao seu redor, capazes de refletir imagens de inimigos e revelar ângulos alternativos de ataque.",
+    "niveisSaoQuantidade": false,
+    "note": "",
     "levels": [
       {
         "level": 1,
@@ -31,12 +32,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Cristal.md",
+        "mechanic": "utilidade",
         "cost": {
           "pdr": 2,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -60,19 +61,22 @@
         "buff": [],
         "resource": [],
         "limits": {
-          "perTurn": null,
+          "perTurn": 1,
           "perCombat": null,
           "perRound": null,
           "cooldown": null
         },
         "area": null,
         "move": null,
-        "range": null,
+        "range": {
+          "m": 9,
+          "target": "inimigo"
+        },
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 1 - Poderá manter 1 espelho ativo. 2 PDR por espelho."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração do Cristal.md:L79; Respiração do Cristal.md:L89; Respiração do Cristal.md:L93; Respiração do Cristal.md:L95; Respiração do Cristal.md:L101; Respiração do Cristal.md:L109",
         "note": "Nível 1 - Poderá manter 1 espelho ativo. 2 PDR por espelho."
       },
       {
@@ -81,12 +85,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Cristal.md",
+        "mechanic": "utilidade",
         "cost": {
           "pdr": 2,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -110,19 +114,22 @@
         "buff": [],
         "resource": [],
         "limits": {
-          "perTurn": null,
+          "perTurn": 1,
           "perCombat": null,
           "perRound": null,
           "cooldown": null
         },
         "area": null,
         "move": null,
-        "range": null,
+        "range": {
+          "m": 9,
+          "target": "inimigo"
+        },
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 2 - Poderá manter até 2 espelhos ativos. 2 PDR por espelho."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração do Cristal.md:L81; Respiração do Cristal.md:L89; Respiração do Cristal.md:L93; Respiração do Cristal.md:L95; Respiração do Cristal.md:L101; Respiração do Cristal.md:L109",
         "note": "Nível 2 - Poderá manter até 2 espelhos ativos. 2 PDR por espelho."
       },
       {
@@ -131,12 +138,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Cristal.md",
+        "mechanic": "utilidade",
         "cost": {
           "pdr": 2,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -160,19 +167,22 @@
         "buff": [],
         "resource": [],
         "limits": {
-          "perTurn": null,
+          "perTurn": 1,
           "perCombat": null,
           "perRound": null,
           "cooldown": null
         },
         "area": null,
         "move": null,
-        "range": null,
+        "range": {
+          "m": 9,
+          "target": "inimigo"
+        },
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 3 - Poderá manter até 3 espelhos ativos. 2 PDR por espelho."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração do Cristal.md:L83; Respiração do Cristal.md:L89; Respiração do Cristal.md:L93; Respiração do Cristal.md:L95; Respiração do Cristal.md:L101; Respiração do Cristal.md:L109",
         "note": "Nível 3 - Poderá manter até 3 espelhos ativos. 2 PDR por espelho."
       },
       {
@@ -181,12 +191,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Cristal.md",
+        "mechanic": "utilidade",
         "cost": {
           "pdr": 2,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -207,38 +217,56 @@
         "damage": [],
         "test": null,
         "apply": [],
-        "buff": [],
+        "buff": [
+          {
+            "target": "self",
+            "stat": "acerto",
+            "value": 1,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "ataque",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "ataque com sucesso através de reflexão (L85)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
         "resource": [],
         "limits": {
-          "perTurn": null,
+          "perTurn": 1,
           "perCombat": null,
           "perRound": null,
           "cooldown": null
         },
         "area": null,
         "move": null,
-        "range": null,
+        "range": {
+          "m": 9,
+          "target": "inimigo"
+        },
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 4 - Mantém até 3 espelhos. Ataques realizados com sucesso através de uma reflexão recebem +1 em Acerto. 2 PDR por espelho."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração do Cristal.md:L85; Respiração do Cristal.md:L89; Respiração do Cristal.md:L93; Respiração do Cristal.md:L95; Respiração do Cristal.md:L101; Respiração do Cristal.md:L109; Respiração do Cristal.md:L85",
         "note": "Nível 4 - Mantém até 3 espelhos. Ataques realizados com sucesso através de uma reflexão recebem +1 em Acerto. 2 PDR por espelho."
       }
     ],
     "variants": [],
-    "effects": [
-      {
-        "name": "Reflexão Cristalina",
-        "note": "Ao realizar um Ataque Padrão, o praticante poderá tentar atingir um inimigo através de sua imagem refletida em um espelho ativo. Para determinar se existe uma reflexão favorável, role 1d6. Se o resultado for igual ou inferior à quantidade de espelhos ativos, o praticante poderá realizar o ataque através da reflexão. O ataque ainda exige sua rolagem normal de Acerto contra a Defesa do inimigo. Se falhar no teste de Reflexão, o praticante não poderá utilizar o espelho naquele ataque, mas ainda poderá atacar normalmente um alvo que esteja ao alcance de sua arma."
-      },
-      {
-        "name": "Limites",
-        "note": "Alcance: O inimigo precisa estar a até 9m do praticante e ser visível pelo espelho. Duração: Cada espelho permanece por até 3 turnos do praticante, incluindo o da criação. Somente um espelho poderá ser criado por ativação e apenas uma reflexão poderá ser utilizada por turno. Sempre que o praticante sofrer pelo menos 1 PDV de dano, um espelho ativo será destruído. Os espelhos não atravessam paredes, não concedem Acertos automáticos e não possuem ataques próprios."
-      }
-    ],
+    "effects": [],
     "uncertain": [],
-    "unresolved": [],
+    "unresolved": [
+      "L79-L85: \"2 PDR por espelho\": o custo é por espelho ativo; a multiplicação pelo número de espelhos não tem campo (cost.pdr é o valor por espelho).",
+      "L91: rolagem de Reflexão de 1d6 (igual ou inferior aos espelhos ativos): rolagem própria, sem campo; fora do src para não confundir com dado de Forma.",
+      "L103: cada espelho dura até 3 turnos do praticante, incluindo o da criação: duração de área sem campo.",
+      "L105: um espelho por ativação e uma reflexão por turno: a limitação de criação não tem campo; a de reflexão é limits.perTurn.",
+      "L107: sofrer 1 PDV de dano destrói um espelho ativo: gatilho de destruição sem campo."
+    ],
     "source": "Respiração do Cristal.md"
   },
   "folder": "1a24346554931729",

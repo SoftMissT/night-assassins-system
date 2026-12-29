@@ -3,7 +3,7 @@
   "_key": "!items!fe0c3e964dad7f46",
   "name": "7ª Forma - Presas do Sofrimento",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_veneno.webp",
   "system": {
     "breathing": "veneno",
     "catalogId": "veneno_08",
@@ -11,9 +11,9 @@
     "groupKey": "",
     "variantLabel": "",
     "order": 7,
-    "name": "Presas do Sofrimento",
-    "nameJp": "",
-    "sheet": "Respiração do Veneno.md:270",
+    "name": "7ª Forma - Presas do Sofrimento",
+    "nameJp": "Shichi no Kata - Kurushimi no Kiba",
+    "sheet": "Respiração do Veneno.md:L270-L289",
     "maneuver": {
       "label": "Completa",
       "mode": "one",
@@ -23,7 +23,8 @@
     },
     "requiredBreathingLevel": 2,
     "levelsShared": false,
-    "note": "Shichi no Kata - Kurushimi no Kiba Tipo de Manobra: Completa Requisito: ter acertado um ataque direto ou técnica ofensiva no inimigo no turno anterior. O praticante dispara ou corta com duas presas de veneno concentrado. O alvo realiza Esquiva (C.D. 13 + DEX do usuário). Em falha, recebe dano direto, 3 Doses no total, e Infecção Profunda por três turnos. Em sucesso, evita todos os efeitos da Forma. Se o alvo possuía 6 ou mais Doses antes da execução, recebe +1d10 de Dano Perfurante por cada 2 Doses que possuía, até o máximo de +6d10 no Nível 4. Esses dados são parte do dano direto da Forma, sem consumir as Doses. A Infecção Profunda substitui a Infecção comum da 4ª Forma deste mesmo praticante e não cria uma segunda Infecção. Pode coexistir com a Toxina da Respiração.",
+    "niveisSaoQuantidade": false,
+    "note": "",
     "levels": [
       {
         "level": 1,
@@ -36,6 +37,7 @@
           "pdr": null,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -70,8 +72,9 @@
         "requires": [],
         "choice": [],
         "unresolved": [],
-        "source": "Respiração do Veneno.md",
-        "note": "Nível 1 - Não é possível utilizar esta técnica."
+        "source": "Respiração do Veneno.md:L280",
+        "note": "Nível 1 - Não é possível utilizar esta técnica.",
+        "maneuver": null
       },
       {
         "level": 2,
@@ -79,12 +82,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Veneno.md",
+        "mechanic": "ataque",
         "cost": {
           "pdr": 6,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -102,11 +105,82 @@
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
-        "test": null,
-        "apply": [],
+        "damage": [
+          {
+            "dice": "6d10",
+            "flat": 0,
+            "attrs": [
+              "CAR"
+            ],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Perfurante",
+            "scope": "alvo",
+            "when": "falha-no-teste",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": {
+          "attr": "ESQUIVA",
+          "cd": {
+            "base": 13,
+            "attrs": [
+              "DEX"
+            ],
+            "levelHalf": false,
+            "fromRoll": "",
+            "perDamage": null
+          },
+          "onSuccess": "evita",
+          "onFail": "dano-e-status",
+          "once": "nenhum",
+          "who": "alvo"
+        },
+        "apply": [
+          {
+            "status": "envenenado",
+            "dice": "3d8",
+            "flat": 0,
+            "amountAttrs": [
+              "CAR"
+            ],
+            "perTurn": true,
+            "duration": {
+              "turns": 3,
+              "until": ""
+            },
+            "stacking": "nenhum",
+            "condition": "falha-no-teste",
+            "once": false,
+            "test": null,
+            "recover": ""
+          }
+        ],
         "buff": [],
-        "resource": [],
+        "resource": [
+          {
+            "name": "Doses de Contaminação",
+            "target": "inimigo",
+            "gain": 3,
+            "spend": 0,
+            "cap": null,
+            "when": "falha-no-teste",
+            "per": null,
+            "condition": "",
+            "mode": "",
+            "dice": "",
+            "attrs": [],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
         "limits": {
           "perTurn": null,
           "perCombat": null,
@@ -116,11 +190,18 @@
         "area": null,
         "move": null,
         "range": null,
-        "requires": [],
+        "requires": [
+          {
+            "kind": "forma-anterior",
+            "value": "ataque direto ou técnica ofensiva no inimigo no turno anterior (L276)"
+          }
+        ],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 2 - Causa 6d10 + CAR de Dano Perfurante. A Infecção Profunda causa 3d8 + CAR de Envenenamento por turno. 6 PDR."
+          "L281: Infecção Profunda substitui a Infecção comum da 4ª Forma deste praticante (L285, L278); as 3 Doses estão no recurso acima."
         ],
+        "maneuver": null,
+        "source": "Respiração do Veneno.md:L281; Respiração do Veneno.md:L274; Respiração do Veneno.md:L276; Respiração do Veneno.md:L278",
         "note": "Nível 2 - Causa 6d10 + CAR de Dano Perfurante. A Infecção Profunda causa 3d8 + CAR de Envenenamento por turno. 6 PDR."
       },
       {
@@ -129,12 +210,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Veneno.md",
+        "mechanic": "ataque",
         "cost": {
           "pdr": 7,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -152,11 +233,82 @@
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
-        "test": null,
-        "apply": [],
+        "damage": [
+          {
+            "dice": "8d10",
+            "flat": 0,
+            "attrs": [
+              "CAR"
+            ],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Perfurante",
+            "scope": "alvo",
+            "when": "falha-no-teste",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": {
+          "attr": "ESQUIVA",
+          "cd": {
+            "base": 13,
+            "attrs": [
+              "DEX"
+            ],
+            "levelHalf": false,
+            "fromRoll": "",
+            "perDamage": null
+          },
+          "onSuccess": "evita",
+          "onFail": "dano-e-status",
+          "once": "nenhum",
+          "who": "alvo"
+        },
+        "apply": [
+          {
+            "status": "envenenado",
+            "dice": "6d6",
+            "flat": 0,
+            "amountAttrs": [
+              "CAR"
+            ],
+            "perTurn": true,
+            "duration": {
+              "turns": 3,
+              "until": ""
+            },
+            "stacking": "nenhum",
+            "condition": "falha-no-teste",
+            "once": false,
+            "test": null,
+            "recover": ""
+          }
+        ],
         "buff": [],
-        "resource": [],
+        "resource": [
+          {
+            "name": "Doses de Contaminação",
+            "target": "inimigo",
+            "gain": 3,
+            "spend": 0,
+            "cap": null,
+            "when": "falha-no-teste",
+            "per": null,
+            "condition": "",
+            "mode": "",
+            "dice": "",
+            "attrs": [],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
         "limits": {
           "perTurn": null,
           "perCombat": null,
@@ -166,11 +318,18 @@
         "area": null,
         "move": null,
         "range": null,
-        "requires": [],
+        "requires": [
+          {
+            "kind": "forma-anterior",
+            "value": "ataque direto ou técnica ofensiva no inimigo no turno anterior (L276)"
+          }
+        ],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 3 - Causa 8d10 + CAR de Dano Perfurante. A Infecção Profunda causa 6d6 + CAR de Envenenamento por turno. 7 PDR."
+          "L282: Infecção Profunda substitui a Infecção comum da 4ª Forma deste praticante (L285, L278); as 3 Doses estão no recurso acima."
         ],
+        "maneuver": null,
+        "source": "Respiração do Veneno.md:L282; Respiração do Veneno.md:L274; Respiração do Veneno.md:L276; Respiração do Veneno.md:L278",
         "note": "Nível 3 - Causa 8d10 + CAR de Dano Perfurante. A Infecção Profunda causa 6d6 + CAR de Envenenamento por turno. 7 PDR."
       },
       {
@@ -179,12 +338,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Veneno.md",
+        "mechanic": "ataque",
         "cost": {
           "pdr": 8,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -202,11 +361,82 @@
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
-        "test": null,
-        "apply": [],
+        "damage": [
+          {
+            "dice": "12d12",
+            "flat": 0,
+            "attrs": [
+              "CAR"
+            ],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Perfurante",
+            "scope": "alvo",
+            "when": "falha-no-teste",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": {
+          "attr": "ESQUIVA",
+          "cd": {
+            "base": 13,
+            "attrs": [
+              "DEX"
+            ],
+            "levelHalf": false,
+            "fromRoll": "",
+            "perDamage": null
+          },
+          "onSuccess": "evita",
+          "onFail": "dano-e-status",
+          "once": "nenhum",
+          "who": "alvo"
+        },
+        "apply": [
+          {
+            "status": "envenenado",
+            "dice": "8d8",
+            "flat": 0,
+            "amountAttrs": [
+              "CAR"
+            ],
+            "perTurn": true,
+            "duration": {
+              "turns": 3,
+              "until": ""
+            },
+            "stacking": "nenhum",
+            "condition": "falha-no-teste",
+            "once": false,
+            "test": null,
+            "recover": ""
+          }
+        ],
         "buff": [],
-        "resource": [],
+        "resource": [
+          {
+            "name": "Doses de Contaminação",
+            "target": "inimigo",
+            "gain": 3,
+            "spend": 0,
+            "cap": null,
+            "when": "falha-no-teste",
+            "per": null,
+            "condition": "",
+            "mode": "",
+            "dice": "",
+            "attrs": [],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
         "limits": {
           "perTurn": null,
           "perCombat": null,
@@ -216,23 +446,29 @@
         "area": null,
         "move": null,
         "range": null,
-        "requires": [],
+        "requires": [
+          {
+            "kind": "forma-anterior",
+            "value": "ataque direto ou técnica ofensiva no inimigo no turno anterior (L276)"
+          }
+        ],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 4 - Causa 12d12 + CAR de Dano Perfurante. A Infecção Profunda causa 8d8 + CAR de Envenenamento por turno. 8 PDR."
+          "L283: Infecção Profunda substitui a Infecção comum da 4ª Forma deste praticante (L285, L278); as 3 Doses estão no recurso acima."
         ],
+        "maneuver": null,
+        "source": "Respiração do Veneno.md:L283; Respiração do Veneno.md:L274; Respiração do Veneno.md:L276; Respiração do Veneno.md:L278",
         "note": "Nível 4 - Causa 12d12 + CAR de Dano Perfurante. A Infecção Profunda causa 8d8 + CAR de Envenenamento por turno. 8 PDR."
       }
     ],
     "variants": [],
-    "effects": [
-      {
-        "name": "Bônus Pós-Uso",
-        "note": "Depois de acertar a Forma, o deslocamento do usuário dobra durante 3 turnos. Durante esse período, uma vez por rodada, poderá gastar Reação e 2 PDR para testar 1d20 + DEX + CAR contra um Kekkijutsu de Ação de Ataque que tenha Acerto e seja direcionado contra ele. Em sucesso, anula o ataque. Não funciona contra Ação Lendária, efeitos sem teste de Acerto ou efeitos que impeçam Reação."
-      }
-    ],
+    "effects": [],
     "uncertain": [],
-    "unresolved": [],
+    "unresolved": [
+      "L278: o alvo faz Esquiva (CD 13 + DEX do usuário); em falha, recebe o dano direto, 3 Doses e Infecção Profunda por 3 turnos; em sucesso evita todos os efeitos.",
+      "L285: se o alvo tinha 6 ou mais Doses antes da execução, recebe +1d10 Perfurante por cada 2 Doses, até +6d10 no Nível 4; dados por Dose sem campo (exceção de dados por unidade).",
+      "L287-L289 (Bônus Pós-Uso): deslocamento dobrado por 3 turnos; uma vez por rodada, Reação e 2 PDR para testar 1d20 + DEX + CAR contra um Kekkijutsu de Ação de Ataque que tenha Acerto e seja direcionado ao praticante."
+    ],
     "source": "Respiração do Veneno.md"
   },
   "folder": "cd7175f098105ef6",

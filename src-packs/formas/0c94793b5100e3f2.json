@@ -3,7 +3,7 @@
   "_key": "!items!0c94793b5100e3f2",
   "name": "8ª Presa - Investida Suína",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_besta.webp",
   "system": {
     "breathing": "besta",
     "catalogId": "besta_08",
@@ -11,9 +11,9 @@
     "groupKey": "",
     "variantLabel": "",
     "order": 8,
-    "name": "Investida Suína",
-    "nameJp": "",
-    "sheet": "Respiração da Besta.md:180",
+    "name": "8ª Presa - Investida Suína",
+    "nameJp": "Hachi no Kiba - Bakuretsu Mōshin",
+    "sheet": "Respiração da Besta.md:L180-L200",
     "maneuver": {
       "label": "Ataque",
       "mode": "one",
@@ -23,7 +23,8 @@
     },
     "requiredBreathingLevel": 2,
     "levelsShared": false,
-    "note": "Hachi no Kiba - Bakuretsu Mōshin Tipo de Manobra: Ataque O praticante avança violentamente contra um inimigo e desfere um golpe poderoso, utilizando o impulso da investida para melhorar sua precisão. A técnica permite realizar o ataque ignorando as limitações usuais de distância previstas para essa investida, conforme as condições do cenário. O golpe é considerado um Ataque Padrão para efeitos de contato. A Resistência do Nível 3 aplica-se somente aos ataques provenientes do inimigo atingido.",
+    "niveisSaoQuantidade": false,
+    "note": "",
     "levels": [
       {
         "level": 1,
@@ -36,6 +37,7 @@
           "pdr": null,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -70,8 +72,9 @@
         "requires": [],
         "choice": [],
         "unresolved": [],
-        "source": "Respiração da Besta.md",
-        "note": "Nível 1 - Não é possível utilizar esta técnica."
+        "source": "Respiração da Besta.md:L192",
+        "note": "Nível 1 - Não é possível utilizar esta técnica.",
+        "maneuver": null
       },
       {
         "level": 2,
@@ -79,20 +82,22 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Besta.md",
+        "mechanic": "ataque",
         "cost": {
           "pdr": 2,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
         },
         "attack": {
-          "attrs": [],
+          "attrs": [
+            "FDV"
+          ],
           "critMin": null,
-          "roll": "nenhum",
+          "roll": "acerto",
           "bonus": 0,
           "advantage": false,
           "count": 1,
@@ -102,7 +107,29 @@
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
+        "damage": [
+          {
+            "dice": "",
+            "flat": 0,
+            "attrs": [],
+            "weapon": {
+              "mode": "soma",
+              "multiplier": 1,
+              "attrsBefore": []
+            },
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "da-arma",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
         "test": null,
         "apply": [],
         "buff": [],
@@ -118,9 +145,9 @@
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 2 - Acrescenta FDV à rolagem de Acerto do ataque realizado com esta técnica. 2 PDR."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração da Besta.md:L194; Respiração da Besta.md:L186; Respiração da Besta.md:L188; Respiração da Besta.md:L190; Respiração da Besta.md:L200",
         "note": "Nível 2 - Acrescenta FDV à rolagem de Acerto do ataque realizado com esta técnica. 2 PDR."
       },
       {
@@ -129,20 +156,22 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Besta.md",
+        "mechanic": "ataque",
         "cost": {
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
         },
         "attack": {
-          "attrs": [],
+          "attrs": [
+            "FDV"
+          ],
           "critMin": null,
-          "roll": "nenhum",
+          "roll": "acerto",
           "bonus": 0,
           "advantage": false,
           "count": 1,
@@ -152,7 +181,29 @@
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
+        "damage": [
+          {
+            "dice": "",
+            "flat": 0,
+            "attrs": [],
+            "weapon": {
+              "mode": "soma",
+              "multiplier": 1,
+              "attrsBefore": []
+            },
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "da-arma",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
         "test": null,
         "apply": [],
         "buff": [],
@@ -168,9 +219,9 @@
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 3 - Igual ao nível anterior. Caso acerte, recebe Resistência contra ataques do inimigo atingido até o início de seu próximo turno. 3 PDR."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração da Besta.md:L196; Respiração da Besta.md:L186; Respiração da Besta.md:L188; Respiração da Besta.md:L190; Respiração da Besta.md:L200",
         "note": "Nível 3 - Igual ao nível anterior. Caso acerte, recebe Resistência contra ataques do inimigo atingido até o início de seu próximo turno. 3 PDR."
       },
       {
@@ -179,20 +230,22 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Besta.md",
+        "mechanic": "ataque",
         "cost": {
           "pdr": 4,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
         },
         "attack": {
-          "attrs": [],
+          "attrs": [
+            "FDV"
+          ],
           "critMin": null,
-          "roll": "nenhum",
+          "roll": "acerto",
           "bonus": 0,
           "advantage": false,
           "count": 1,
@@ -202,7 +255,29 @@
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
+        "damage": [
+          {
+            "dice": "",
+            "flat": 0,
+            "attrs": [],
+            "weapon": {
+              "mode": "soma",
+              "multiplier": 1,
+              "attrsBefore": []
+            },
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "da-arma",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
         "test": null,
         "apply": [],
         "buff": [],
@@ -218,16 +293,22 @@
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 4 - Igual ao nível anterior. Caso acerte, poderá realizar um teste de VIT contra CD 8 + CAR + FOR do inimigo atingido. Em caso de sucesso, remove os efeitos de Sangramento e Envenenamento ativos sobre si. 4 PDR."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração da Besta.md:L198; Respiração da Besta.md:L186; Respiração da Besta.md:L188; Respiração da Besta.md:L190; Respiração da Besta.md:L200",
         "note": "Nível 4 - Igual ao nível anterior. Caso acerte, poderá realizar um teste de VIT contra CD 8 + CAR + FOR do inimigo atingido. Em caso de sucesso, remove os efeitos de Sangramento e Envenenamento ativos sobre si. 4 PDR."
       }
     ],
     "variants": [],
     "effects": [],
     "uncertain": [],
-    "unresolved": [],
+    "unresolved": [
+      "L188: ignora as limitações usuais de distância da investida, conforme o cenário: alcance condicional sem campo.",
+      "L190: o golpe é Ataque Padrão para efeitos de contato: sem campo de contato.",
+      "L196: Resistência contra ataques do inimigo atingido até o início do próximo turno: tipo de defesa sem campo (não é RD tipada).",
+      "L198: VIT contra CD 8 + CAR + FOR do inimigo atingido, remove Sangramento e Envenenamento de si em caso de sucesso: CD por atributo do alvo e remoção condicional não têm campo.",
+      "L200: a Resistência do N3 vale só contra ataques do inimigo atingido: escopo sem campo."
+    ],
     "source": "Respiração da Besta.md"
   },
   "folder": "0eb9f7f8748557ff",

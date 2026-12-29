@@ -3,7 +3,7 @@
   "_key": "!items!6aae99e344124651",
   "name": "10ª Forma - Enterro de Avalanche",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_nevasca.webp",
   "system": {
     "breathing": "nevasca",
     "catalogId": "",
@@ -23,6 +23,7 @@
     },
     "requiredBreathingLevel": 1,
     "levelsShared": false,
+    "niveisSaoQuantidade": false,
     "note": "",
     "levels": [
       {
@@ -36,6 +37,7 @@
           "pdr": 6,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -145,6 +147,7 @@
         "unresolved": [
           "L457: Terreno Congelado: a área vira Terreno Difícil por 3 rodadas: sem campo de terreno."
         ],
+        "maneuver": null,
         "source": "Respiração da Nevasca.md:L443; Respiração da Nevasca.md:L441; Respiração da Nevasca.md:L451; Respiração da Nevasca.md:L453; Respiração da Nevasca.md:L455; Respiração da Nevasca.md:L459",
         "note": "Nível 1 - Causa 4d6 de Dano Congelante em um cone de 6m. 6 PDR."
       },
@@ -159,6 +162,7 @@
           "pdr": 8,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -268,6 +272,7 @@
         "unresolved": [
           "L457: Terreno Congelado: a área vira Terreno Difícil por 3 rodadas: sem campo de terreno."
         ],
+        "maneuver": null,
         "source": "Respiração da Nevasca.md:L445; Respiração da Nevasca.md:L441; Respiração da Nevasca.md:L451; Respiração da Nevasca.md:L453; Respiração da Nevasca.md:L455; Respiração da Nevasca.md:L459",
         "note": "Nível 2 - O dano aumenta para 5d8 em um cone de 9m. 8 PDR."
       },
@@ -282,6 +287,7 @@
           "pdr": 10,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -391,6 +397,7 @@
         "unresolved": [
           "L457: Terreno Congelado: a área vira Terreno Difícil por 3 rodadas: sem campo de terreno."
         ],
+        "maneuver": null,
         "source": "Respiração da Nevasca.md:L447; Respiração da Nevasca.md:L441; Respiração da Nevasca.md:L451; Respiração da Nevasca.md:L453; Respiração da Nevasca.md:L455; Respiração da Nevasca.md:L459",
         "note": "Nível 3 - O dano aumenta para 6d10 em um cone de 12m. 10 PDR."
       },
@@ -405,6 +412,7 @@
           "pdr": 12,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -514,6 +522,7 @@
         "unresolved": [
           "L457: Terreno Congelado: a área vira Terreno Difícil por 3 rodadas: sem campo de terreno."
         ],
+        "maneuver": null,
         "source": "Respiração da Nevasca.md:L449; Respiração da Nevasca.md:L441; Respiração da Nevasca.md:L451; Respiração da Nevasca.md:L453; Respiração da Nevasca.md:L455; Respiração da Nevasca.md:L459",
         "note": "Nível 4 - O dano aumenta para 7d12 em um cone de 15m. 12 PDR."
       }

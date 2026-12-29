@@ -3,7 +3,7 @@
   "_key": "!items!5a78285799b0fbcc",
   "name": "1ª Forma - Corte de Vendaval Gelado",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_nevasca.webp",
   "system": {
     "breathing": "nevasca",
     "catalogId": "",
@@ -23,6 +23,7 @@
     },
     "requiredBreathingLevel": 1,
     "levelsShared": false,
+    "niveisSaoQuantidade": false,
     "note": "",
     "levels": [
       {
@@ -36,6 +37,7 @@
           "pdr": 2,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -125,6 +127,7 @@
         "unresolved": [
           "L155: Cegueira Parcial: -2 em Acerto e Defesa e Desvantagem em SAB visual (efeitos do status; não conferidos aqui)."
         ],
+        "maneuver": null,
         "source": "Respiração da Nevasca.md:L143; Respiração da Nevasca.md:L141; Respiração da Nevasca.md:L151; Respiração da Nevasca.md:L153; Respiração da Nevasca.md:L155",
         "note": "Nível 1 - Causa 3d6 de Dano Congelante. 2 PDR."
       },
@@ -139,6 +142,7 @@
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -228,6 +232,7 @@
         "unresolved": [
           "L155: Cegueira Parcial: -2 em Acerto e Defesa e Desvantagem em SAB visual (efeitos do status; não conferidos aqui)."
         ],
+        "maneuver": null,
         "source": "Respiração da Nevasca.md:L145; Respiração da Nevasca.md:L141; Respiração da Nevasca.md:L151; Respiração da Nevasca.md:L153; Respiração da Nevasca.md:L155",
         "note": "Nível 2 - O dano aumenta para 4d6. 3 PDR."
       },
@@ -242,6 +247,7 @@
           "pdr": 4,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -331,6 +337,7 @@
         "unresolved": [
           "L155: Cegueira Parcial: -2 em Acerto e Defesa e Desvantagem em SAB visual (efeitos do status; não conferidos aqui)."
         ],
+        "maneuver": null,
         "source": "Respiração da Nevasca.md:L147; Respiração da Nevasca.md:L141; Respiração da Nevasca.md:L151; Respiração da Nevasca.md:L153; Respiração da Nevasca.md:L155",
         "note": "Nível 3 - O dano aumenta para 5d6. 4 PDR."
       },
@@ -345,6 +352,7 @@
           "pdr": 5,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -434,6 +442,7 @@
         "unresolved": [
           "L155: Cegueira Parcial: -2 em Acerto e Defesa e Desvantagem em SAB visual (efeitos do status; não conferidos aqui)."
         ],
+        "maneuver": null,
         "source": "Respiração da Nevasca.md:L149; Respiração da Nevasca.md:L141; Respiração da Nevasca.md:L151; Respiração da Nevasca.md:L153; Respiração da Nevasca.md:L155",
         "note": "Nível 4 - O dano aumenta para 6d6. 5 PDR."
       }

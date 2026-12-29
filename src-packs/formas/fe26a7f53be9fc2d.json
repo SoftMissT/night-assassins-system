@@ -3,7 +3,7 @@
   "_key": "!items!fe26a7f53be9fc2d",
   "name": "4ª Forma - Saque da Nevasca",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_nevasca.webp",
   "system": {
     "breathing": "nevasca",
     "catalogId": "",
@@ -23,6 +23,7 @@
     },
     "requiredBreathingLevel": 1,
     "levelsShared": false,
+    "niveisSaoQuantidade": false,
     "note": "",
     "levels": [
       {
@@ -36,6 +37,7 @@
           "pdr": 4,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -62,7 +64,7 @@
             "perUnit": null,
             "flatPerUnit": 0,
             "type": "indefinido",
-            "scope": "alvo",
+            "scope": "area",
             "when": "acerto",
             "perTarget": false,
             "ignoresResistance": false,
@@ -116,6 +118,7 @@
           "L233: Congelamento Flash: quem já tinha Hipotermia também ativa Cristalizar: sem campo de dupla condição.",
           "L235: imune a Derrubado e Empurrado durante a investida: sem campo de imunidade."
         ],
+        "maneuver": null,
         "source": "Respiração da Nevasca.md:L219; Respiração da Nevasca.md:L217; Respiração da Nevasca.md:L227; Respiração da Nevasca.md:L229; Respiração da Nevasca.md:L231; Respiração da Nevasca.md:L233; Respiração da Nevasca.md:L235",
         "note": "Nível 1 - Causa 3d8 de dano em uma linha de 4,5m. 4 PDR."
       },
@@ -130,6 +133,7 @@
           "pdr": 5,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -156,7 +160,7 @@
             "perUnit": null,
             "flatPerUnit": 0,
             "type": "indefinido",
-            "scope": "alvo",
+            "scope": "area",
             "when": "acerto",
             "perTarget": false,
             "ignoresResistance": false,
@@ -210,6 +214,7 @@
           "L233: Congelamento Flash: quem já tinha Hipotermia também ativa Cristalizar: sem campo de dupla condição.",
           "L235: imune a Derrubado e Empurrado durante a investida: sem campo de imunidade."
         ],
+        "maneuver": null,
         "source": "Respiração da Nevasca.md:L221; Respiração da Nevasca.md:L217; Respiração da Nevasca.md:L227; Respiração da Nevasca.md:L229; Respiração da Nevasca.md:L231; Respiração da Nevasca.md:L233; Respiração da Nevasca.md:L235",
         "note": "Nível 2 - O dano aumenta para 4d8 em uma linha de 6m. 5 PDR."
       },
@@ -224,6 +229,7 @@
           "pdr": 6,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -250,7 +256,7 @@
             "perUnit": null,
             "flatPerUnit": 0,
             "type": "indefinido",
-            "scope": "alvo",
+            "scope": "area",
             "when": "acerto",
             "perTarget": false,
             "ignoresResistance": false,
@@ -304,6 +310,7 @@
           "L233: Congelamento Flash: quem já tinha Hipotermia também ativa Cristalizar: sem campo de dupla condição.",
           "L235: imune a Derrubado e Empurrado durante a investida: sem campo de imunidade."
         ],
+        "maneuver": null,
         "source": "Respiração da Nevasca.md:L223; Respiração da Nevasca.md:L217; Respiração da Nevasca.md:L227; Respiração da Nevasca.md:L229; Respiração da Nevasca.md:L231; Respiração da Nevasca.md:L233; Respiração da Nevasca.md:L235",
         "note": "Nível 3 - O dano aumenta para 5d8 em uma linha de 7,5m. 6 PDR."
       },
@@ -318,6 +325,7 @@
           "pdr": 8,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -344,7 +352,7 @@
             "perUnit": null,
             "flatPerUnit": 0,
             "type": "indefinido",
-            "scope": "alvo",
+            "scope": "area",
             "when": "acerto",
             "perTarget": false,
             "ignoresResistance": false,
@@ -398,6 +406,7 @@
           "L233: Congelamento Flash: quem já tinha Hipotermia também ativa Cristalizar: sem campo de dupla condição.",
           "L235: imune a Derrubado e Empurrado durante a investida: sem campo de imunidade."
         ],
+        "maneuver": null,
         "source": "Respiração da Nevasca.md:L225; Respiração da Nevasca.md:L217; Respiração da Nevasca.md:L227; Respiração da Nevasca.md:L229; Respiração da Nevasca.md:L231; Respiração da Nevasca.md:L233; Respiração da Nevasca.md:L235",
         "note": "Nível 4 - O dano aumenta para 6d10 em uma linha de 9m. 8 PDR."
       }

@@ -3,7 +3,7 @@
   "_key": "!items!206dd945891391d2",
   "name": "16ª Forma - Arco da Lua, Meia-Lua",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_lua.webp",
   "system": {
     "breathing": "lua",
     "catalogId": "lua_16",
@@ -11,9 +11,9 @@
     "groupKey": "",
     "variantLabel": "",
     "order": 16,
-    "name": "Arco da Lua, Meia-Lua",
-    "nameJp": "",
-    "sheet": "Respiração da Lua.md:512",
+    "name": "16ª Forma - Arco da Lua, Meia-Lua",
+    "nameJp": "Jū Roku no Kata - Gekkō, Katawarezuki",
+    "sheet": "Respiração da Lua.md:L512-L542",
     "maneuver": {
       "label": "Especial + Ataque",
       "mode": "and",
@@ -24,7 +24,8 @@
     },
     "requiredBreathingLevel": 3,
     "levelsShared": false,
-    "note": "Jū Roku no Kata - Gekkō, Katawarezuki Tipo de Manobra: Especial + Ataque Requisitos: Nível 3 de Respiração ou superior e mínimo de 5 em FDV. O praticante libera seis ondas de lâminas crescentes que descem violentamente sobre o campo de batalha, atingindo aliados e inimigos presentes na área. A técnica alcança todos os personagens em um raio de 9m. Realize seis rolagens de Acerto, comparando cada uma com a Defesa dos alvos afetados. Limite de Exaustão: Um mesmo alvo poderá receber no máximo 2 Pontos de Exaustão por utilização desta técnica. Quebra de Arma: Caso um inimigo armado tente bloquear as seis ondas e falhe em todos os Bloqueios, sua arma será destruída. Personagens desarmados deverão seguir as restrições normais do sistema para realizar Bloqueios contra ataques armados. Os ataques são resolvidos individualmente. Cada onda poderá acertar um personagem apenas uma vez. A técnica consome uma Ação Especial e uma Ação de Ataque.",
+    "niveisSaoQuantidade": false,
+    "note": "",
     "levels": [
       {
         "level": 1,
@@ -37,6 +38,7 @@
           "pdr": null,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -71,8 +73,9 @@
         "requires": [],
         "choice": [],
         "unresolved": [],
-        "source": "Respiração da Lua.md",
-        "note": "Nível 1 - Não é possível utilizar esta técnica."
+        "source": "Respiração da Lua.md:L526",
+        "note": "Nível 1 - Não é possível utilizar esta técnica.",
+        "maneuver": null
       },
       {
         "level": 2,
@@ -85,6 +88,7 @@
           "pdr": null,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -119,8 +123,9 @@
         "requires": [],
         "choice": [],
         "unresolved": [],
-        "source": "Respiração da Lua.md",
-        "note": "Nível 2 - Não é possível utilizar esta técnica."
+        "source": "Respiração da Lua.md:L528",
+        "note": "Nível 2 - Não é possível utilizar esta técnica.",
+        "maneuver": null
       },
       {
         "level": 3,
@@ -129,11 +134,11 @@
         "push": null,
         "gap": "",
         "mechanic": "texto",
-        "source": "Respiração da Lua.md",
         "cost": {
           "pdr": 6,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -141,12 +146,12 @@
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
-          "bonus": 0,
+          "roll": "acerto",
+          "bonus": 3,
           "advantage": false,
-          "count": 1,
-          "perAttackRoll": false,
-          "vs": "nenhum",
+          "count": 6,
+          "perAttackRoll": true,
+          "vs": "defesa",
           "critical": "nenhum",
           "extraAttacks": 0,
           "conditionalBonus": []
@@ -162,14 +167,28 @@
           "perRound": null,
           "cooldown": null
         },
-        "area": null,
+        "area": {
+          "shape": "circulo",
+          "radius": 9,
+          "length": null,
+          "maxTargets": null,
+          "includesAllies": true,
+          "turns": null
+        },
         "move": null,
         "range": null,
-        "requires": [],
+        "requires": [
+          {
+            "kind": "nivel-respiracao",
+            "value": "3 (L518)"
+          }
+        ],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 3 - Executa seis ondas com +3 no Acerto. Cada Defesa malsucedida por Esquiva resulta em 2d8 de Dano Perfurante. Cada Defesa malsucedida por Bloqueio resulta em 1d6 de Dano Perfurante e 1 Ponto de Exaustão. 6 PDR."
+          "L530: a defesa define o dano (Esquiva malsucedida → 2d8; Bloqueio malsucedido → 1d6 e 1 Exaustão): o nível é texto para não executar os dois danos juntos."
         ],
+        "maneuver": null,
+        "source": "Respiração da Lua.md:L530; Respiração da Lua.md:L520; Respiração da Lua.md:L522; Respiração da Lua.md:L524; Respiração da Lua.md:L534; Respiração da Lua.md:L540; Respiração da Lua.md:L542",
         "note": "Nível 3 - Executa seis ondas com +3 no Acerto. Cada Defesa malsucedida por Esquiva resulta em 2d8 de Dano Perfurante. Cada Defesa malsucedida por Bloqueio resulta em 1d6 de Dano Perfurante e 1 Ponto de Exaustão. 6 PDR."
       },
       {
@@ -179,11 +198,11 @@
         "push": null,
         "gap": "",
         "mechanic": "texto",
-        "source": "Respiração da Lua.md",
         "cost": {
           "pdr": 8,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -191,12 +210,12 @@
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
-          "bonus": 0,
+          "roll": "acerto",
+          "bonus": 5,
           "advantage": false,
-          "count": 1,
-          "perAttackRoll": false,
-          "vs": "nenhum",
+          "count": 6,
+          "perAttackRoll": true,
+          "vs": "defesa",
           "critical": "nenhum",
           "extraAttacks": 0,
           "conditionalBonus": []
@@ -212,21 +231,43 @@
           "perRound": null,
           "cooldown": null
         },
-        "area": null,
+        "area": {
+          "shape": "circulo",
+          "radius": 9,
+          "length": null,
+          "maxTargets": null,
+          "includesAllies": true,
+          "turns": null
+        },
         "move": null,
         "range": null,
-        "requires": [],
+        "requires": [
+          {
+            "kind": "nivel-respiracao",
+            "value": "3 (L518)"
+          }
+        ],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 4 - Igual ao nível anterior, porém o bônus de Acerto aumenta para +5. 8 PDR."
+          "L532: igual ao Nível 3, com +5 no Acerto: a defesa define o dano; o nível é texto para não executar os dois danos juntos (ver L530)."
         ],
+        "maneuver": null,
+        "source": "Respiração da Lua.md:L532; Respiração da Lua.md:L530; Respiração da Lua.md:L520; Respiração da Lua.md:L522; Respiração da Lua.md:L524; Respiração da Lua.md:L534; Respiração da Lua.md:L540; Respiração da Lua.md:L542",
         "note": "Nível 4 - Igual ao nível anterior, porém o bônus de Acerto aumenta para +5. 8 PDR."
       }
     ],
     "variants": [],
     "effects": [],
     "uncertain": [],
-    "unresolved": [],
+    "unresolved": [
+      "L518: requisito de FDV mínimo 5: o contrato só tem requisito de DEX mínima; FDV 5 fica em pendência.",
+      "L530: a defesa define o dano: Esquiva malsucedida causa 2d8 Perfurante; Bloqueio malsucedido causa 1d6 Perfurante e 1 Exaustão. Os dois danos estão tipados com when falha-no-teste e o nível é texto (não executa) porque o contrato não separa a defesa usada.",
+      "L534: um mesmo alvo recebe no máximo 2 Exaustões por utilização: limite por alvo não tem campo.",
+      "L536: Quebra de Arma: inimigo armado que falha em todos os Bloqueios das seis ondas tem a arma destruída: efeito sobre item, sem campo.",
+      "L538: personagens desarmados seguem as regras normais de Bloqueio contra ataques armados: regra geral, não tipada.",
+      "L540: os ataques são resolvidos individualmente, e cada onda acerta um personagem uma vez: sem campo de limite por alvo.",
+      "L542: a técnica consome uma Ação Especial e uma Ação de Ataque: gasto de ações não tem campo."
+    ],
     "source": "Respiração da Lua.md"
   },
   "folder": "48fba345606960c8",

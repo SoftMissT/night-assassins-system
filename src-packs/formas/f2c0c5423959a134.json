@@ -1,0 +1,330 @@
+{
+  "_id": "f2c0c5423959a134",
+  "_key": "!items!f2c0c5423959a134",
+  "name": "3º Estilo - Dança da Libélula: Olho Hexagonal - Variação Usuários de Veneno",
+  "type": "form",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_inseto.webp",
+  "system": {
+    "breathing": "insetos",
+    "catalogId": "insetos_04",
+    "itemKey": "insetos.3.2",
+    "groupKey": "insetos.3",
+    "variantLabel": "Variação Usuários de Veneno",
+    "order": 3,
+    "name": "3º Estilo - Dança da Libélula: Olho Hexagonal - Variação Usuários de Veneno",
+    "nameJp": "Seirei no Mai Fukugan Rokkaku",
+    "sheet": "Respiração dos Insetos.md:L74-L97",
+    "maneuver": {
+      "label": "Ataque",
+      "mode": "one",
+      "keys": [
+        "ataque"
+      ]
+    },
+    "requiredBreathingLevel": 2,
+    "levelsShared": false,
+    "niveisSaoQuantidade": false,
+    "note": "",
+    "levels": [
+      {
+        "level": 1,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "intencional",
+        "mechanic": null,
+        "cost": {
+          "pdr": null,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "pdrSucesso": null,
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [],
+        "source": "Respiração dos Insetos.md:L94",
+        "note": "Nível 1 · Não é possível usar!",
+        "maneuver": null
+      },
+      {
+        "level": 2,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "ataque-multiplo",
+        "cost": {
+          "pdr": 6,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "pdrSucesso": null,
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "acerto",
+          "bonus": 0,
+          "advantage": false,
+          "count": 6,
+          "perAttackRoll": true,
+          "vs": "defesa",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [
+          {
+            "dice": "",
+            "flat": 0,
+            "attrs": [],
+            "weapon": {
+              "mode": "soma",
+              "multiplier": 1,
+              "attrsBefore": []
+            },
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "da-arma",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "L90: a cada ataque bem-sucedido aplica 1 acúmulo de veneno; L95: os efeitos do veneno têm dano dobrado e +1 turno (veneno com acúmulo e duração sem campo)."
+        ],
+        "maneuver": null,
+        "source": "Respiração dos Insetos.md:L95; Respiração dos Insetos.md:L90; Respiração dos Insetos.md:L92",
+        "note": "Nível 2 · Efeitos do veneno têm dano dobrado e duram +1 turno adicional · 6 PDR"
+      },
+      {
+        "level": 3,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "ataque-multiplo",
+        "cost": {
+          "pdr": 7,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "pdrSucesso": null,
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "acerto",
+          "bonus": 0,
+          "advantage": false,
+          "count": 6,
+          "perAttackRoll": true,
+          "vs": "defesa",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [
+          {
+            "dice": "",
+            "flat": 0,
+            "attrs": [],
+            "weapon": {
+              "mode": "soma",
+              "multiplier": 1,
+              "attrsBefore": []
+            },
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "da-arma",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "L96: a CD para resistir ou escapar de qualquer técnica aumenta em +2 enquanto o inimigo estiver sob o veneno desta técnica (CD sem campo)."
+        ],
+        "maneuver": null,
+        "source": "Respiração dos Insetos.md:L96; Respiração dos Insetos.md:L90; Respiração dos Insetos.md:L92",
+        "note": "Nível 3 · Igual ao anterior + a C.D. para resistir ou escapar de qualquer técnica aumenta em +2 enquanto o inimigo estiver sob efeito do veneno desta técnica · 7 PDR"
+      },
+      {
+        "level": 4,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "ataque-multiplo",
+        "cost": {
+          "pdr": 7,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "pdrSucesso": null,
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "acerto",
+          "bonus": 0,
+          "advantage": false,
+          "count": 6,
+          "perAttackRoll": true,
+          "vs": "defesa",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [
+          {
+            "dice": "",
+            "flat": 0,
+            "attrs": [],
+            "weapon": {
+              "mode": "soma",
+              "multiplier": 1,
+              "attrsBefore": []
+            },
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "da-arma",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": null,
+        "apply": [
+          {
+            "status": "tontura",
+            "dice": "",
+            "flat": 0,
+            "amountAttrs": [],
+            "perTurn": false,
+            "duration": {
+              "turns": null,
+              "until": ""
+            },
+            "stacking": "nenhum",
+            "condition": "acerto",
+            "once": false,
+            "test": null,
+            "recover": ""
+          }
+        ],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "L97: se acertar ao menos 3 dos 6 ataques, o inimigo recebe Tontura (−2 em acertos contra qualquer alvo) por CAR ou DEX turnos, à escolha: condição \"3 de 6 acertos\" e duração por atributo sem campo."
+        ],
+        "maneuver": null,
+        "source": "Respiração dos Insetos.md:L97; Respiração dos Insetos.md:L90; Respiração dos Insetos.md:L92",
+        "note": "Nível 4 · Igual ao anterior + se acertar ao menos 3 dos 6 ataques, o inimigo recebe Tontura (−2 em acertos contra qualquer alvo) por turnos = CAR ou DEX à sua escolha. Não acumulável com a própria técnica · 7 PDR"
+      }
+    ],
+    "variants": [],
+    "effects": [],
+    "uncertain": [],
+    "unresolved": [],
+    "source": "Respiração dos Insetos.md"
+  },
+  "folder": "b496dc6aa2d8defd",
+  "sort": 40,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

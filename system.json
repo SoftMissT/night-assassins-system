@@ -3,7 +3,7 @@
     "type": "system",
     "title": "Night Assassins",
     "description": "Sistema nativo de Night Assassins para Foundry VTT v14: ficha Slayer, criação e progressão, Respirações, armas, inventário e combate automatizado. Em desenvolvimento.",
-    "version": "0.2.5",
+    "version": "1.0.0",
     "media": [
         {
             "type": "setup",
@@ -20,10 +20,26 @@
         "minimum": "14",
         "verified": "14.999"
     },
-    "authors": [{ "name": "SoftMissT", "url": "https://github.com/SoftMissT" }],
+    "authors": [
+        {
+            "name": "SoftMissT",
+            "url": "https://github.com/SoftMissT"
+        }
+    ],
     "esmodules": ["module/night-assassins.mjs"],
-    "styles": ["styles/night-assassins.css", "styles/oni-sheet.css", "styles/journal-hud.css"],
-    "languages": [{ "lang": "pt-BR", "name": "Português (Brasil)", "path": "lang/pt-BR.json" }],
+    "styles": [
+        "styles/night-assassins.css",
+        "styles/oni-sheet.css",
+        "styles/journal-hud.css",
+        "styles/pacto-ceremony.css"
+    ],
+    "languages": [
+        {
+            "lang": "pt-BR",
+            "name": "Português (Brasil)",
+            "path": "lang/pt-BR.json"
+        }
+    ],
     "packs": [
         {
             "name": "armas-cacador",
@@ -31,7 +47,11 @@
             "type": "Item",
             "system": "night-assassins",
             "path": "packs/armas-cacador",
-            "ownership": { "PLAYER": "OBSERVER", "TRUSTED": "OBSERVER", "ASSISTANT": "OWNER" }
+            "ownership": {
+                "PLAYER": "OBSERVER",
+                "TRUSTED": "OBSERVER",
+                "ASSISTANT": "OWNER"
+            }
         },
         {
             "name": "macros-sistema",
@@ -39,7 +59,10 @@
             "type": "Macro",
             "system": "night-assassins",
             "path": "packs/macros-sistema",
-            "ownership": { "PLAYER": "NONE", "ASSISTANT": "OWNER" }
+            "ownership": {
+                "PLAYER": "NONE",
+                "ASSISTANT": "OWNER"
+            }
         },
         {
             "name": "formas",
@@ -47,7 +70,22 @@
             "type": "Item",
             "system": "night-assassins",
             "path": "packs/formas",
-            "ownership": { "PLAYER": "OBSERVER", "TRUSTED": "OBSERVER", "ASSISTANT": "OWNER" }
+            "ownership": {
+                "PLAYER": "OBSERVER",
+                "TRUSTED": "OBSERVER",
+                "ASSISTANT": "OWNER"
+            }
+        },
+        {
+            "name": "kekkijutsus",
+            "label": "Kekkijutsus — Night Assassin's",
+            "type": "Item",
+            "system": "night-assassins",
+            "path": "packs/kekkijutsus",
+            "ownership": {
+                "PLAYER": "NONE",
+                "ASSISTANT": "OWNER"
+            }
         },
         {
             "name": "livro-base",
@@ -55,7 +93,11 @@
             "type": "JournalEntry",
             "system": "night-assassins",
             "path": "packs/livro-base",
-            "ownership": { "PLAYER": "OBSERVER", "TRUSTED": "OBSERVER", "ASSISTANT": "OWNER" }
+            "ownership": {
+                "PLAYER": "OBSERVER",
+                "TRUSTED": "OBSERVER",
+                "ASSISTANT": "OWNER"
+            }
         },
         {
             "name": "livro-respiracoes",
@@ -63,7 +105,11 @@
             "type": "JournalEntry",
             "system": "night-assassins",
             "path": "packs/livro-respiracoes",
-            "ownership": { "PLAYER": "OBSERVER", "TRUSTED": "OBSERVER", "ASSISTANT": "OWNER" }
+            "ownership": {
+                "PLAYER": "OBSERVER",
+                "TRUSTED": "OBSERVER",
+                "ASSISTANT": "OWNER"
+            }
         },
         {
             "name": "livro-mestre",
@@ -71,21 +117,47 @@
             "type": "JournalEntry",
             "system": "night-assassins",
             "path": "packs/livro-mestre",
-            "ownership": { "PLAYER": "NONE", "ASSISTANT": "OWNER" }
+            "ownership": {
+                "PLAYER": "NONE",
+                "ASSISTANT": "OWNER"
+            }
         }
     ],
     "documentTypes": {
-        "Actor": { "slayer": {}, "oni": {} },
+        "Actor": {
+            "slayer": {},
+            "oni": {}
+        },
         "Item": {
-            "weapon": { "htmlFields": ["description"] },
-            "gear": { "htmlFields": ["description"] },
-            "form": { "htmlFields": [] },
-            "breathing-passive": { "htmlFields": [] },
-            "form-combo": { "htmlFields": [] }
+            "weapon": {
+                "htmlFields": ["description"]
+            },
+            "gear": {
+                "htmlFields": ["description"]
+            },
+            "form": {
+                "htmlFields": []
+            },
+            "breathing-passive": {
+                "htmlFields": []
+            },
+            "form-combo": {
+                "htmlFields": []
+            },
+            "kekkijutsu": {
+                "htmlFields": ["description", "detail"]
+            }
         }
     },
     "socket": true,
-    "relationships": { "requires": [{ "id": "dice-so-nice", "type": "module" }] },
+    "relationships": {
+        "requires": [
+            {
+                "id": "dice-so-nice",
+                "type": "module"
+            }
+        ]
+    },
     "url": "https://github.com/SoftMissT/night-assassins-system",
     "manifest": "https://github.com/SoftMissT/night-assassins-system/releases/latest/download/system.json",
     "download": "https://github.com/SoftMissT/night-assassins-system/releases/latest/download/system.zip"

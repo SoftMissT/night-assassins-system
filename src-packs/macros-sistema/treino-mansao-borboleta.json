@@ -1,0 +1,15 @@
+{
+  "_id": "8b253db72402ae68",
+  "_key": "!macros!8b253db72402ae68",
+  "name": "Treino da Mansão Borboleta (Mestre)",
+  "type": "script",
+  "scope": "global",
+  "img": "icons/svg/aura.svg",
+  "command": "if (!game.user.isGM) return ui.notifications.warn('Somente o Mestre.');\nconst { pickActor, pickChoice } = await import('/systems/night-assassins/module/apps/gm-macros.mjs');\nconst { marcarTreinoMansao } = await import('/systems/night-assassins/module/apps/combat-actions.mjs');\nconst actor = await pickActor({ types: ['slayer'], title: 'Treino da Mansão Borboleta' });\nif (!actor) return;\nconst etapa = await pickChoice({ title: 'Treino da Mansão Borboleta', prompt: 'Marcar como concluído para ' + actor.name + ' (as Cabaças seguem a ordem)', choices: { cabacaPequena: 'Cabaça Pequena (+2 PDV máximo)', cabacaMedia: 'Cabaça Média (+2 PDR em sono)', cabacaGigante: 'Cabaça Gigante (libera Estágio 3)', cha: 'Copo de Chá Medicinal (+2 Iniciativa)', completo: 'Treino completo (as três Cabaças; libera Estágio 3)' } });\nif (!etapa) return;\nif (etapa === 'completo') { await marcarTreinoMansao(actor, etapa); return; }\nconst acao = await pickChoice({ title: 'Treino da Mansão Borboleta', prompt: 'Marcar ou desmarcar ' + actor.name + '? (desmarcar é correção; desmarcar uma Cabaça desmarca as seguintes)', choices: { marcar: 'Marcar como concluído', desmarcar: 'Desmarcar (correção do Mestre)' } });\nif (!acao) return;\nawait marcarTreinoMansao(actor, etapa, { desmarcar: acao === 'desmarcar' });\n",
+  "folder": null,
+  "sort": 1000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

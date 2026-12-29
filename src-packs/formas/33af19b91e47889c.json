@@ -3,7 +3,7 @@
   "_key": "!items!33af19b91e47889c",
   "name": "9ª Forma - Ruptura Hemotóxica",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_veneno.webp",
   "system": {
     "breathing": "veneno",
     "catalogId": "",
@@ -11,9 +11,9 @@
     "groupKey": "",
     "variantLabel": "",
     "order": 9,
-    "name": "Ruptura Hemotóxica",
-    "nameJp": "",
-    "sheet": "Respiração do Veneno.md:309",
+    "name": "9ª Forma - Ruptura Hemotóxica",
+    "nameJp": "Ku no Kata - Ketsudoku Hairetsu",
+    "sheet": "Respiração do Veneno.md:L309-L322",
     "maneuver": {
       "label": "Única",
       "mode": "one",
@@ -23,7 +23,8 @@
     },
     "requiredBreathingLevel": 1,
     "levelsShared": false,
-    "note": "Ku no Kata - Ketsudoku Hairetsu Tipo de Manobra: Única O praticante faz um corte de comando ou dispara um projétil de ativação, provocando a ruptura das Doses de Contaminação já presentes em um inimigo visível a até 12 metros. O efeito ocorre no interior da contaminação existente, não cria novas Doses e consome a quantidade escolhida antes do dano. Só é possível ativar a Forma se o alvo possuir pelo menos 2 Doses. O alvo testa VIT (C.D. 10 + CAR); em sucesso recebe metade do dano, e as Doses escolhidas são consumidas da mesma forma. O efeito de redução de cura não se soma a Corta-Cura, da especialização Usuário de Veneno; aplica-se apenas a maior redução. Doses não consumidas permanecem no alvo e continuam causando o dano periódico normal. Esta Forma não pode ser ativada contra um alvo imune à Toxina da Respiração.",
+    "niveisSaoQuantidade": false,
+    "note": "",
     "levels": [
       {
         "level": 1,
@@ -31,12 +32,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Veneno.md",
+        "mechanic": "ataque",
         "cost": {
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -54,11 +55,85 @@
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
-        "test": null,
+        "damage": [
+          {
+            "dice": "2d10",
+            "flat": 0,
+            "attrs": [
+              "CAR"
+            ],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Envenenamento",
+            "scope": "alvo",
+            "when": "sempre",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          },
+          {
+            "dice": "1d8",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": {
+              "unit": "dose",
+              "attr": "",
+              "min": 0,
+              "max": 2
+            },
+            "flatPerUnit": 0,
+            "type": "Envenenamento",
+            "scope": "alvo",
+            "when": "sempre",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": {
+          "attr": "VIT",
+          "cd": {
+            "base": 10,
+            "attrs": [
+              "CAR"
+            ],
+            "levelHalf": false,
+            "fromRoll": "",
+            "perDamage": null
+          },
+          "onSuccess": "metade",
+          "onFail": "dano",
+          "once": "nenhum",
+          "who": "alvo"
+        },
         "apply": [],
         "buff": [],
-        "resource": [],
+        "resource": [
+          {
+            "name": "Doses de Contaminação",
+            "target": "inimigo",
+            "gain": 0,
+            "spend": 2,
+            "cap": null,
+            "when": "uso",
+            "per": null,
+            "condition": "consome até 2 Doses antes do dano (L317-L320)",
+            "mode": "",
+            "dice": "",
+            "attrs": [],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
         "limits": {
           "perTurn": null,
           "perCombat": null,
@@ -70,9 +145,9 @@
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 1 - Consome até 2 Doses. Causa 2d10 + CAR de Dano de Envenenamento + 1d8 por Dose consumida. 3 PDR."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração do Veneno.md:L317; Respiração do Veneno.md:L313; Respiração do Veneno.md:L315; Respiração do Veneno.md:L322",
         "note": "Nível 1 - Consome até 2 Doses. Causa 2d10 + CAR de Dano de Envenenamento + 1d8 por Dose consumida. 3 PDR."
       },
       {
@@ -81,12 +156,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Veneno.md",
+        "mechanic": "ataque",
         "cost": {
           "pdr": 4,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -104,11 +179,85 @@
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
-        "test": null,
+        "damage": [
+          {
+            "dice": "3d10",
+            "flat": 0,
+            "attrs": [
+              "CAR"
+            ],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Envenenamento",
+            "scope": "alvo",
+            "when": "sempre",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          },
+          {
+            "dice": "1d8",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": {
+              "unit": "dose",
+              "attr": "",
+              "min": 0,
+              "max": 4
+            },
+            "flatPerUnit": 0,
+            "type": "Envenenamento",
+            "scope": "alvo",
+            "when": "sempre",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": {
+          "attr": "VIT",
+          "cd": {
+            "base": 10,
+            "attrs": [
+              "CAR"
+            ],
+            "levelHalf": false,
+            "fromRoll": "",
+            "perDamage": null
+          },
+          "onSuccess": "metade",
+          "onFail": "dano",
+          "once": "nenhum",
+          "who": "alvo"
+        },
         "apply": [],
         "buff": [],
-        "resource": [],
+        "resource": [
+          {
+            "name": "Doses de Contaminação",
+            "target": "inimigo",
+            "gain": 0,
+            "spend": 4,
+            "cap": null,
+            "when": "uso",
+            "per": null,
+            "condition": "consome até 4 Doses antes do dano (L317-L320)",
+            "mode": "",
+            "dice": "",
+            "attrs": [],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
         "limits": {
           "perTurn": null,
           "perCombat": null,
@@ -120,9 +269,9 @@
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 2 - Consome até 4 Doses. Causa 3d10 + CAR de Dano de Envenenamento + 1d8 por Dose consumida. 4 PDR."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração do Veneno.md:L318; Respiração do Veneno.md:L313; Respiração do Veneno.md:L315; Respiração do Veneno.md:L322",
         "note": "Nível 2 - Consome até 4 Doses. Causa 3d10 + CAR de Dano de Envenenamento + 1d8 por Dose consumida. 4 PDR."
       },
       {
@@ -131,12 +280,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Veneno.md",
+        "mechanic": "ataque",
         "cost": {
           "pdr": 6,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -154,11 +303,102 @@
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
-        "test": null,
-        "apply": [],
+        "damage": [
+          {
+            "dice": "4d10",
+            "flat": 0,
+            "attrs": [
+              "CAR"
+            ],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Envenenamento",
+            "scope": "alvo",
+            "when": "sempre",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          },
+          {
+            "dice": "1d10",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": {
+              "unit": "dose",
+              "attr": "",
+              "min": 0,
+              "max": 6
+            },
+            "flatPerUnit": 0,
+            "type": "Envenenamento",
+            "scope": "alvo",
+            "when": "sempre",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": {
+          "attr": "VIT",
+          "cd": {
+            "base": 10,
+            "attrs": [
+              "CAR"
+            ],
+            "levelHalf": false,
+            "fromRoll": "",
+            "perDamage": null
+          },
+          "onSuccess": "metade",
+          "onFail": "dano-e-status",
+          "once": "nenhum",
+          "who": "alvo"
+        },
+        "apply": [
+          {
+            "status": "desorientado",
+            "dice": "",
+            "flat": 0,
+            "amountAttrs": [],
+            "perTurn": false,
+            "duration": {
+              "turns": 1,
+              "until": ""
+            },
+            "stacking": "nenhum",
+            "condition": "falha-no-teste",
+            "once": false,
+            "test": null,
+            "recover": ""
+          }
+        ],
         "buff": [],
-        "resource": [],
+        "resource": [
+          {
+            "name": "Doses de Contaminação",
+            "target": "inimigo",
+            "gain": 0,
+            "spend": 6,
+            "cap": null,
+            "when": "uso",
+            "per": null,
+            "condition": "consome até 6 Doses antes do dano (L317-L320)",
+            "mode": "",
+            "dice": "",
+            "attrs": [],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
         "limits": {
           "perTurn": null,
           "perCombat": null,
@@ -170,9 +410,9 @@
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 3 - Consome até 6 Doses. Causa 4d10 + CAR de Dano de Envenenamento + 1d10 por Dose consumida. Em falha no teste de VIT, o alvo também recebe Desorientado por 1 turno. 6 PDR."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração do Veneno.md:L319; Respiração do Veneno.md:L313; Respiração do Veneno.md:L315; Respiração do Veneno.md:L322",
         "note": "Nível 3 - Consome até 6 Doses. Causa 4d10 + CAR de Dano de Envenenamento + 1d10 por Dose consumida. Em falha no teste de VIT, o alvo também recebe Desorientado por 1 turno. 6 PDR."
       },
       {
@@ -181,12 +421,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Veneno.md",
+        "mechanic": "ataque",
         "cost": {
           "pdr": 8,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -204,11 +444,102 @@
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
-        "test": null,
-        "apply": [],
+        "damage": [
+          {
+            "dice": "4d10",
+            "flat": 0,
+            "attrs": [
+              "CAR"
+            ],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Envenenamento",
+            "scope": "alvo",
+            "when": "sempre",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          },
+          {
+            "dice": "2d8",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": {
+              "unit": "dose",
+              "attr": "",
+              "min": 0,
+              "max": 8
+            },
+            "flatPerUnit": 0,
+            "type": "Envenenamento",
+            "scope": "alvo",
+            "when": "sempre",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": {
+          "attr": "VIT",
+          "cd": {
+            "base": 10,
+            "attrs": [
+              "CAR"
+            ],
+            "levelHalf": false,
+            "fromRoll": "",
+            "perDamage": null
+          },
+          "onSuccess": "metade",
+          "onFail": "dano-e-status",
+          "once": "nenhum",
+          "who": "alvo"
+        },
+        "apply": [
+          {
+            "status": "desorientado",
+            "dice": "",
+            "flat": 0,
+            "amountAttrs": [],
+            "perTurn": false,
+            "duration": {
+              "turns": 1,
+              "until": ""
+            },
+            "stacking": "nenhum",
+            "condition": "falha-no-teste",
+            "once": false,
+            "test": null,
+            "recover": ""
+          }
+        ],
         "buff": [],
-        "resource": [],
+        "resource": [
+          {
+            "name": "Doses de Contaminação",
+            "target": "inimigo",
+            "gain": 0,
+            "spend": 8,
+            "cap": null,
+            "when": "uso",
+            "per": null,
+            "condition": "consome até 8 Doses antes do dano (L317-L320)",
+            "mode": "",
+            "dice": "",
+            "attrs": [],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
         "limits": {
           "perTurn": null,
           "perCombat": null,
@@ -221,15 +552,20 @@
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 4 - Consome até 8 Doses. Causa 4d10 + CAR de Dano de Envenenamento + 2d8 por Dose consumida. Em falha no teste de VIT, aplica Desorientado por 1 turno. Se consumir ao menos 6 Doses, também reduz em 50% a cura e regeneração recebida pelo alvo até o início do próximo turno dele. 8 PDR."
+          "L320: com 6 ou mais Doses consumidas, reduz em 50% a cura e a regeneração do alvo até o início do próximo turno dele (sem campo de redução de cura)."
         ],
+        "maneuver": null,
+        "source": "Respiração do Veneno.md:L320; Respiração do Veneno.md:L313; Respiração do Veneno.md:L315; Respiração do Veneno.md:L322",
         "note": "Nível 4 - Consome até 8 Doses. Causa 4d10 + CAR de Dano de Envenenamento + 2d8 por Dose consumida. Em falha no teste de VIT, aplica Desorientado por 1 turno. Se consumir ao menos 6 Doses, também reduz em 50% a cura e regeneração recebida pelo alvo até o início do próximo turno dele. 8 PDR."
       }
     ],
     "variants": [],
     "effects": [],
     "uncertain": [],
-    "unresolved": [],
+    "unresolved": [
+      "L315: só é possível ativar se o alvo tiver pelo menos 2 Doses; alvo a até 12 m e visível; em sucesso no VIT (CD 10 + CAR), recebe metade do dano; as Doses escolhidas são consumidas do mesmo jeito.",
+      "L322: a redução de cura não se soma a Corta-Cura (vale a maior); Doses não consumidas continuam causando dano periódico; não pode ser ativada contra alvo imune à Toxina da Respiração."
+    ],
     "source": "Respiração do Veneno.md"
   },
   "folder": "cd7175f098105ef6",

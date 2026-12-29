@@ -3,7 +3,7 @@
   "_key": "!items!661ebe88fcfb9c18",
   "name": "5º Estilo - Centro das Atenções",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_corvo.webp",
   "system": {
     "breathing": "corvo",
     "catalogId": "corvo_08",
@@ -11,9 +11,9 @@
     "groupKey": "",
     "variantLabel": "",
     "order": 5,
-    "name": "Centro das Atenções",
-    "nameJp": "",
-    "sheet": "Respiração do Corvo.md:240",
+    "name": "5º Estilo - Centro das Atenções",
+    "nameJp": "Go no Kata - Chūmoku no Mato",
+    "sheet": "Respiração do Corvo.md:L240-L286",
     "maneuver": {
       "label": "Única + Reação",
       "mode": "and",
@@ -24,7 +24,8 @@
     },
     "requiredBreathingLevel": 2,
     "levelsShared": false,
-    "note": "Go no Kata - Chūmoku no Mato Tipo de Manobra: Única + Reação O praticante adota uma postura chamativa e utiliza os movimentos do Kasugai para desviar a atenção dos adversários, preparando-se para proteger seus companheiros.",
+    "niveisSaoQuantidade": false,
+    "note": "",
     "levels": [
       {
         "level": 1,
@@ -37,6 +38,7 @@
           "pdr": null,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -71,8 +73,9 @@
         "requires": [],
         "choice": [],
         "unresolved": [],
-        "source": "Respiração do Corvo.md",
-        "note": "Nível 1 - Não é possível utilizar."
+        "source": "Respiração do Corvo.md:L250",
+        "note": "Nível 1 - Não é possível utilizar.",
+        "maneuver": null
       },
       {
         "level": 2,
@@ -80,12 +83,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Corvo.md",
+        "mechanic": "utilidade",
         "cost": {
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -106,7 +109,25 @@
         "damage": [],
         "test": null,
         "apply": [],
-        "buff": [],
+        "buff": [
+          {
+            "target": "aliado",
+            "stat": "esquiva",
+            "value": 1,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": 1,
+            "turnsAttr": "",
+            "stacking": "nao-acumula",
+            "condition": "postura defensiva: até 2 aliados, primeira Esquiva ou Bloqueio (L252)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
         "resource": [],
         "limits": {
           "perTurn": null,
@@ -120,8 +141,10 @@
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 2 - Escolha até 2 aliados a até 6m. Eles recebem +1 na primeira Esquiva ou Bloqueio realizada enquanto a postura estiver ativa. 3 PDR."
+          "L252: até 2 aliados a até 6 m: a quantidade de alvos não tem campo."
         ],
+        "maneuver": null,
+        "source": "Respiração do Corvo.md:L252; Respiração do Corvo.md:L246; Respiração do Corvo.md:L258; Respiração do Corvo.md:L270",
         "note": "Nível 2 - Escolha até 2 aliados a até 6m. Eles recebem +1 na primeira Esquiva ou Bloqueio realizada enquanto a postura estiver ativa. 3 PDR."
       },
       {
@@ -130,12 +153,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Corvo.md",
+        "mechanic": "utilidade",
         "cost": {
           "pdr": 4,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -156,7 +179,25 @@
         "damage": [],
         "test": null,
         "apply": [],
-        "buff": [],
+        "buff": [
+          {
+            "target": "aliado",
+            "stat": "esquiva",
+            "value": 2,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": 1,
+            "turnsAttr": "",
+            "stacking": "nao-acumula",
+            "condition": "postura defensiva: até 3 aliados, primeira Esquiva ou Bloqueio (L254)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
         "resource": [],
         "limits": {
           "perTurn": null,
@@ -170,8 +211,10 @@
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 3 - Poderá escolher até 3 aliados, aumentando o bônus para +2. 4 PDR."
+          "L254: até 3 aliados a até 6 m: a quantidade de alvos não tem campo."
         ],
+        "maneuver": null,
+        "source": "Respiração do Corvo.md:L254; Respiração do Corvo.md:L246; Respiração do Corvo.md:L258; Respiração do Corvo.md:L270",
         "note": "Nível 3 - Poderá escolher até 3 aliados, aumentando o bônus para +2. 4 PDR."
       },
       {
@@ -180,12 +223,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Corvo.md",
+        "mechanic": "utilidade",
         "cost": {
           "pdr": 5,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -206,7 +249,25 @@
         "damage": [],
         "test": null,
         "apply": [],
-        "buff": [],
+        "buff": [
+          {
+            "target": "aliado",
+            "stat": "esquiva",
+            "value": 2,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": 1,
+            "turnsAttr": "",
+            "stacking": "nao-acumula",
+            "condition": "postura defensiva: até 3 aliados, primeira Esquiva ou Bloqueio (L256)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
         "resource": [],
         "limits": {
           "perTurn": null,
@@ -220,24 +281,20 @@
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 4 - Mantém os efeitos anteriores. Os aliados também recebem +1 em seu próximo teste de FDV enquanto a postura estiver ativa. 5 PDR."
+          "L256: até 3 aliados a até 6 m: a quantidade de alvos não tem campo.",
+          "L256: +1 em FDV para os aliados e Interceptação com ataque de +1 em Acerto (L270): sem campo."
         ],
+        "maneuver": null,
+        "source": "Respiração do Corvo.md:L256; Respiração do Corvo.md:L246; Respiração do Corvo.md:L258; Respiração do Corvo.md:L270",
         "note": "Nível 4 - Mantém os efeitos anteriores. Os aliados também recebem +1 em seu próximo teste de FDV enquanto a postura estiver ativa. 5 PDR."
       }
     ],
     "variants": [],
-    "effects": [
-      {
-        "name": "Postura Defensiva",
-        "note": "Duração: Até o início do próximo turno do praticante."
-      },
-      {
-        "name": "Interceptação",
-        "note": "Enquanto a postura estiver ativa, caso um aliado a até 3m seja alvo de um ataque contra um único personagem, o praticante poderá utilizar sua Reação para se colocar no lugar dele. O praticante passa a ser o alvo do ataque e realiza sua Defesa normalmente. Nível 2 - Poderá redirecionar o ataque para si. Nível 3 - Além do redirecionamento, o aliado protegido poderá utilizar sua própria Reação para realizar um Ataque Padrão contra o agressor, caso esteja ao seu alcance. Nível 4 - Mantém os efeitos anteriores. O ataque realizado pelo aliado recebe +1 em Acerto. O ataque inimigo redirecionado é resolvido antes do contra-ataque do aliado. A utilização da Interceptação encerra imediatamente a Postura Defensiva. Limites: O praticante precisa possuir uma Reação disponível. O aliado também precisa possuir sua Reação caso deseje contra-atacar. Não funciona contra ataques em área ou efeitos que impossibilitem o redirecionamento de alvo. Não concede imunidade a Acertos Críticos ou Exaustão. Não gera Ações Únicas ou Ataques adicionais gratuitos."
-      }
-    ],
+    "effects": [],
     "uncertain": [],
-    "unresolved": [],
+    "unresolved": [
+      "L262: Interceptação: redireciona o ataque de um aliado a até 3 m para o praticante (Reação); sem campo de redirecionamento."
+    ],
     "source": "Respiração do Corvo.md"
   },
   "folder": "1608c7ad3238366b",

@@ -3,7 +3,7 @@
   "_key": "!items!f41ab1df898f41e4",
   "name": "9ª Hora - Ponteiro Quebrado",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_tempo.webp",
   "system": {
     "breathing": "tempo",
     "catalogId": "tempo_09",
@@ -11,9 +11,9 @@
     "groupKey": "",
     "variantLabel": "",
     "order": 9,
-    "name": "Ponteiro Quebrado",
-    "nameJp": "",
-    "sheet": "Respiração do Tempo.md:222",
+    "name": "9ª Hora - Ponteiro Quebrado",
+    "nameJp": "Ku no Jikan - Kowareta Pointā",
+    "sheet": "Respiração do Tempo.md:L222-L250",
     "maneuver": {
       "label": "Ataque",
       "mode": "one",
@@ -23,7 +23,8 @@
     },
     "requiredBreathingLevel": 1,
     "levelsShared": false,
-    "note": "Ku no Jikan - Kowareta Pointā Tipo de Manobra: Ataque Requisito: Estar corpo a corpo com o inimigo. O praticante inicia uma sequência de golpes consecutivos contra um único alvo. Cada ataque exige uma nova rolagem de Acerto. O primeiro não recebe penalidade, o segundo recebe −1, o terceiro −2, e assim sucessivamente. O primeiro erro encerra imediatamente a técnica. Não há limite fixo de ataques. O Sangramento é aplicado somente pelo primeiro golpe bem-sucedido da sequência. Nos Níveis 3 e 4, o alvo realiza VIT contra CD 10 + DEX ao receber o primeiro acerto. Uma falha aplica 1 nível de Exaustão. A Exaustão e o Sangramento desta técnica não se acumulam por golpes adicionais. O custo é pago uma única vez na ativação.",
+    "niveisSaoQuantidade": false,
+    "note": "",
     "levels": [
       {
         "level": 1,
@@ -31,12 +32,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Tempo.md",
+        "mechanic": "ataque",
         "cost": {
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -44,17 +45,38 @@
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
+          "roll": "acerto",
           "bonus": 0,
           "advantage": false,
           "count": 1,
-          "perAttackRoll": false,
+          "perAttackRoll": true,
           "vs": "nenhum",
           "critical": "nenhum",
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
+        "damage": [
+          {
+            "dice": "",
+            "flat": 0,
+            "attrs": [
+              "DEX",
+              "CAR"
+            ],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "da-arma",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
         "test": null,
         "apply": [],
         "buff": [],
@@ -70,9 +92,9 @@
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 1: DEX + CAR por acerto. 3 PDR."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração do Tempo.md:L235; Respiração do Tempo.md:L225; Respiração do Tempo.md:L227; Respiração do Tempo.md:L231; Respiração do Tempo.md:L233; Respiração do Tempo.md:L250",
         "note": "Nível 1: DEX + CAR por acerto. 3 PDR."
       },
       {
@@ -81,12 +103,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Tempo.md",
+        "mechanic": "ataque",
         "cost": {
           "pdr": 4,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -94,19 +116,59 @@
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
+          "roll": "acerto",
           "bonus": 0,
           "advantage": false,
           "count": 1,
-          "perAttackRoll": false,
+          "perAttackRoll": true,
           "vs": "nenhum",
           "critical": "nenhum",
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
+        "damage": [
+          {
+            "dice": "",
+            "flat": 0,
+            "attrs": [
+              "DEX",
+              "CAR"
+            ],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "da-arma",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
         "test": null,
-        "apply": [],
+        "apply": [
+          {
+            "status": "sangramento",
+            "dice": "",
+            "flat": 0,
+            "amountAttrs": [
+              "FOR"
+            ],
+            "perTurn": false,
+            "duration": {
+              "turns": 3,
+              "until": ""
+            },
+            "stacking": "nenhum",
+            "condition": "acerto",
+            "once": true,
+            "test": null,
+            "recover": ""
+          }
+        ],
         "buff": [],
         "resource": [],
         "limits": {
@@ -120,9 +182,9 @@
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 2: DEX + CAR por acerto; Sangramento igual a FOR durante 3 turnos. 4 PDR."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração do Tempo.md:L237; Respiração do Tempo.md:L225; Respiração do Tempo.md:L227; Respiração do Tempo.md:L231; Respiração do Tempo.md:L233; Respiração do Tempo.md:L244; Respiração do Tempo.md:L250",
         "note": "Nível 2: DEX + CAR por acerto; Sangramento igual a FOR durante 3 turnos. 4 PDR."
       },
       {
@@ -131,12 +193,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Tempo.md",
+        "mechanic": "ataque",
         "cost": {
           "pdr": 5,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -144,19 +206,90 @@
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
+          "roll": "acerto",
           "bonus": 0,
           "advantage": false,
           "count": 1,
-          "perAttackRoll": false,
+          "perAttackRoll": true,
           "vs": "nenhum",
           "critical": "nenhum",
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
+        "damage": [
+          {
+            "dice": "",
+            "flat": 0,
+            "attrs": [
+              "DEX",
+              "CAR"
+            ],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "da-arma",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
         "test": null,
-        "apply": [],
+        "apply": [
+          {
+            "status": "sangramento",
+            "dice": "",
+            "flat": 0,
+            "amountAttrs": [
+              "FOR"
+            ],
+            "perTurn": false,
+            "duration": {
+              "turns": 3,
+              "until": ""
+            },
+            "stacking": "nenhum",
+            "condition": "acerto",
+            "once": true,
+            "test": null,
+            "recover": ""
+          },
+          {
+            "status": "exaustao",
+            "dice": "",
+            "flat": 0,
+            "amountAttrs": [],
+            "perTurn": false,
+            "duration": {
+              "turns": null,
+              "until": ""
+            },
+            "stacking": "nenhum",
+            "condition": "acerto",
+            "once": true,
+            "test": {
+              "attr": "VIT",
+              "cd": {
+                "base": 10,
+                "attrs": [
+                  "DEX"
+                ],
+                "levelHalf": false,
+                "fromRoll": "",
+                "perDamage": null
+              },
+              "onSuccess": "evita",
+              "onFail": "status",
+              "once": "nenhum",
+              "who": "alvo"
+            },
+            "recover": ""
+          }
+        ],
         "buff": [],
         "resource": [],
         "limits": {
@@ -170,9 +303,9 @@
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 3: DEX + CAR por acerto; mesmo Sangramento e possibilidade de aplicar 1 Exaustão. 5 PDR."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração do Tempo.md:L239; Respiração do Tempo.md:L225; Respiração do Tempo.md:L227; Respiração do Tempo.md:L231; Respiração do Tempo.md:L233; Respiração do Tempo.md:L244; Respiração do Tempo.md:L246; Respiração do Tempo.md:L248; Respiração do Tempo.md:L250",
         "note": "Nível 3: DEX + CAR por acerto; mesmo Sangramento e possibilidade de aplicar 1 Exaustão. 5 PDR."
       },
       {
@@ -181,12 +314,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Tempo.md",
+        "mechanic": "ataque",
         "cost": {
           "pdr": 6,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -194,19 +327,91 @@
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
+          "roll": "acerto",
           "bonus": 0,
           "advantage": false,
           "count": 1,
-          "perAttackRoll": false,
+          "perAttackRoll": true,
           "vs": "nenhum",
           "critical": "nenhum",
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
+        "damage": [
+          {
+            "dice": "",
+            "flat": 0,
+            "attrs": [
+              "DEX",
+              "CAR",
+              "FDV"
+            ],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "da-arma",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
         "test": null,
-        "apply": [],
+        "apply": [
+          {
+            "status": "sangramento",
+            "dice": "",
+            "flat": 0,
+            "amountAttrs": [
+              "FOR"
+            ],
+            "perTurn": false,
+            "duration": {
+              "turns": 3,
+              "until": ""
+            },
+            "stacking": "nenhum",
+            "condition": "acerto",
+            "once": true,
+            "test": null,
+            "recover": ""
+          },
+          {
+            "status": "exaustao",
+            "dice": "",
+            "flat": 0,
+            "amountAttrs": [],
+            "perTurn": false,
+            "duration": {
+              "turns": null,
+              "until": ""
+            },
+            "stacking": "nenhum",
+            "condition": "acerto",
+            "once": true,
+            "test": {
+              "attr": "VIT",
+              "cd": {
+                "base": 10,
+                "attrs": [
+                  "DEX"
+                ],
+                "levelHalf": false,
+                "fromRoll": "",
+                "perDamage": null
+              },
+              "onSuccess": "evita",
+              "onFail": "status",
+              "once": "nenhum",
+              "who": "alvo"
+            },
+            "recover": ""
+          }
+        ],
         "buff": [],
         "resource": [],
         "limits": {
@@ -220,20 +425,27 @@
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 4: DEX + CAR + FDV por acerto; mesmo Sangramento e possibilidade de aplicar 1 Exaustão. 6 PDR."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração do Tempo.md:L241; Respiração do Tempo.md:L225; Respiração do Tempo.md:L227; Respiração do Tempo.md:L231; Respiração do Tempo.md:L233; Respiração do Tempo.md:L244; Respiração do Tempo.md:L246; Respiração do Tempo.md:L248; Respiração do Tempo.md:L250",
         "note": "Nível 4: DEX + CAR + FDV por acerto; mesmo Sangramento e possibilidade de aplicar 1 Exaustão. 6 PDR."
       }
     ],
     "variants": [],
     "effects": [],
     "uncertain": [],
-    "unresolved": [],
+    "unresolved": [
+      "L227: requisito de estar corpo a corpo com o inimigo.",
+      "L231: cada ataque exige nova rolagem de Acerto; o primeiro não tem penalidade, o segundo −1, o terceiro −2, e assim por diante.",
+      "L233: o primeiro erro encerra a técnica; não há limite fixo de ataques (a contagem de golpes não tem campo).",
+      "L244: o Sangramento é aplicado só pelo primeiro golpe bem-sucedido da sequência.",
+      "L248: a Exaustão e o Sangramento não se acumulam por golpes adicionais.",
+      "L250: o custo é pago uma única vez na ativação."
+    ],
     "source": "Respiração do Tempo.md"
   },
   "folder": "6af11245b33e6ef3",
-  "sort": 60,
+  "sort": 80,
   "flags": {},
   "effects": [],
   "_stats": {}

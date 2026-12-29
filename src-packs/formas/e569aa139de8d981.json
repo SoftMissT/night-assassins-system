@@ -3,7 +3,7 @@
   "_key": "!items!e569aa139de8d981",
   "name": "1ª Forma - Escuridão Eterna",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_sombras.webp",
   "system": {
     "breathing": "sombras",
     "catalogId": "sombras_01",
@@ -11,9 +11,9 @@
     "groupKey": "",
     "variantLabel": "",
     "order": 1,
-    "name": "Escuridão Eterna",
-    "nameJp": "",
-    "sheet": "Respiração das Sombras.md:28",
+    "name": "1ª Forma - Escuridão Eterna",
+    "nameJp": "Ichi no Kata - Eien no Yami",
+    "sheet": "Respiração das Sombras.md:L28-L48",
     "maneuver": {
       "label": "Única",
       "mode": "one",
@@ -23,7 +23,8 @@
     },
     "requiredBreathingLevel": 1,
     "levelsShared": false,
-    "note": "Ichi no Kata - Eien no Yami Tipo de Manobra: Única O praticante manifesta uma área de escuridão de 4,5m de raio ao seu redor, dificultando a percepção de seus movimentos e favorecendo ataques inesperados. Duração: 2 turnos, incluindo o da ativação. A escuridão acompanha o praticante, mas não concede Invisibilidade ou Furtividade automaticamente. Novas ativações não acumulam os bônus nem prolongam a duração da técnica.",
+    "niveisSaoQuantidade": false,
+    "note": "",
     "levels": [
       {
         "level": 1,
@@ -31,12 +32,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração das Sombras.md",
+        "mechanic": "utilidade",
         "cost": {
           "pdr": 2,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -57,7 +58,25 @@
         "damage": [],
         "test": null,
         "apply": [],
-        "buff": [],
+        "buff": [
+          {
+            "target": "self",
+            "stat": "acerto",
+            "value": 1,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": 2,
+            "turnsAttr": "",
+            "stacking": "nao-acumula",
+            "condition": "contra inimigos dentro da área (L36)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
         "resource": [],
         "limits": {
           "perTurn": null,
@@ -65,14 +84,23 @@
           "perRound": null,
           "cooldown": null
         },
-        "area": null,
+        "area": {
+          "shape": "circulo",
+          "radius": 4.5,
+          "length": null,
+          "maxTargets": null,
+          "includesAllies": false,
+          "turns": 2
+        },
         "move": null,
         "range": null,
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 1 - Recebe +1 em Acerto contra inimigos dentro da área. 2 PDR."
+          "L46: a escuridão não concede Invisibilidade nem Furtividade automaticamente: negação, sem efeito tipado."
         ],
+        "maneuver": null,
+        "source": "Respiração das Sombras.md:L36; Respiração das Sombras.md:L34; Respiração das Sombras.md:L44; Respiração das Sombras.md:L46; Respiração das Sombras.md:L48",
         "note": "Nível 1 - Recebe +1 em Acerto contra inimigos dentro da área. 2 PDR."
       },
       {
@@ -81,12 +109,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração das Sombras.md",
+        "mechanic": "utilidade",
         "cost": {
           "pdr": 2,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -107,7 +135,42 @@
         "damage": [],
         "test": null,
         "apply": [],
-        "buff": [],
+        "buff": [
+          {
+            "target": "self",
+            "stat": "acerto",
+            "value": 2,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": 2,
+            "turnsAttr": "",
+            "stacking": "nao-acumula",
+            "condition": "contra inimigos dentro da área (L38)",
+            "minBreathingLevel": null,
+            "when": ""
+          },
+          {
+            "target": "self",
+            "stat": "esquiva",
+            "value": 1,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": 2,
+            "turnsAttr": "",
+            "stacking": "nao-acumula",
+            "condition": "",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
         "resource": [],
         "limits": {
           "perTurn": null,
@@ -115,14 +178,21 @@
           "perRound": null,
           "cooldown": null
         },
-        "area": null,
+        "area": {
+          "shape": "circulo",
+          "radius": 4.5,
+          "length": null,
+          "maxTargets": null,
+          "includesAllies": false,
+          "turns": 2
+        },
         "move": null,
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 2 - Recebe +2 em Acerto e +1 em Esquiva. 2 PDR."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração das Sombras.md:L38; Respiração das Sombras.md:L34; Respiração das Sombras.md:L44; Respiração das Sombras.md:L46; Respiração das Sombras.md:L48",
         "note": "Nível 2 - Recebe +2 em Acerto e +1 em Esquiva. 2 PDR."
       },
       {
@@ -131,12 +201,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração das Sombras.md",
+        "mechanic": "utilidade",
         "cost": {
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -157,7 +227,42 @@
         "damage": [],
         "test": null,
         "apply": [],
-        "buff": [],
+        "buff": [
+          {
+            "target": "self",
+            "stat": "acerto",
+            "value": 2,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": 2,
+            "turnsAttr": "",
+            "stacking": "nao-acumula",
+            "condition": "contra inimigos dentro da área (L40)",
+            "minBreathingLevel": null,
+            "when": ""
+          },
+          {
+            "target": "self",
+            "stat": "esquiva",
+            "value": 2,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": 2,
+            "turnsAttr": "",
+            "stacking": "nao-acumula",
+            "condition": "",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
         "resource": [],
         "limits": {
           "perTurn": null,
@@ -165,14 +270,21 @@
           "perRound": null,
           "cooldown": null
         },
-        "area": null,
+        "area": {
+          "shape": "circulo",
+          "radius": 4.5,
+          "length": null,
+          "maxTargets": null,
+          "includesAllies": false,
+          "turns": 2
+        },
         "move": null,
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 3 - Mantém +2 em Acerto e aumenta o bônus de Esquiva para +2. 3 PDR."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração das Sombras.md:L40; Respiração das Sombras.md:L34; Respiração das Sombras.md:L44; Respiração das Sombras.md:L46; Respiração das Sombras.md:L48",
         "note": "Nível 3 - Mantém +2 em Acerto e aumenta o bônus de Esquiva para +2. 3 PDR."
       },
       {
@@ -181,12 +293,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração das Sombras.md",
+        "mechanic": "utilidade",
         "cost": {
           "pdr": 4,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -207,7 +319,42 @@
         "damage": [],
         "test": null,
         "apply": [],
-        "buff": [],
+        "buff": [
+          {
+            "target": "self",
+            "stat": "acerto",
+            "value": 2,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": 2,
+            "turnsAttr": "",
+            "stacking": "nao-acumula",
+            "condition": "contra inimigos dentro da área (L42)",
+            "minBreathingLevel": null,
+            "when": ""
+          },
+          {
+            "target": "self",
+            "stat": "esquiva",
+            "value": 3,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": 2,
+            "turnsAttr": "",
+            "stacking": "nao-acumula",
+            "condition": "",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
         "resource": [],
         "limits": {
           "perTurn": null,
@@ -215,14 +362,21 @@
           "perRound": null,
           "cooldown": null
         },
-        "area": null,
+        "area": {
+          "shape": "circulo",
+          "radius": 4.5,
+          "length": null,
+          "maxTargets": null,
+          "includesAllies": false,
+          "turns": 2
+        },
         "move": null,
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 4 - Mantém +2 em Acerto e aumenta o bônus de Esquiva para +3. 4 PDR."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração das Sombras.md:L42; Respiração das Sombras.md:L34; Respiração das Sombras.md:L44; Respiração das Sombras.md:L46; Respiração das Sombras.md:L48",
         "note": "Nível 4 - Mantém +2 em Acerto e aumenta o bônus de Esquiva para +3. 4 PDR."
       }
     ],

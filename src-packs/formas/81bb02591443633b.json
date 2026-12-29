@@ -3,7 +3,7 @@
   "_key": "!items!81bb02591443633b",
   "name": "6ª Forma - Abaixo de Zero - Intensificação - Frio Extremo",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_neve.webp",
   "system": {
     "breathing": "neve",
     "catalogId": "",
@@ -23,6 +23,7 @@
     },
     "requiredBreathingLevel": 3,
     "levelsShared": false,
+    "niveisSaoQuantidade": false,
     "note": "",
     "levels": [
       {
@@ -36,6 +37,7 @@
           "pdr": null,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -71,7 +73,8 @@
         "choice": [],
         "unresolved": [],
         "source": "",
-        "note": "Sem linha na ficha para este nível."
+        "note": "Sem linha na ficha para este nível.",
+        "maneuver": null
       },
       {
         "level": 2,
@@ -84,6 +87,7 @@
           "pdr": null,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -119,7 +123,8 @@
         "choice": [],
         "unresolved": [],
         "source": "",
-        "note": "Sem linha na ficha para este nível."
+        "note": "Sem linha na ficha para este nível.",
+        "maneuver": null
       },
       {
         "level": 3,
@@ -132,6 +137,7 @@
           "pdr": null,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [
             {
               "kind": "exaustao",
@@ -229,6 +235,7 @@
         "unresolved": [
           "L232: a aplicação de 2 Congelar não recebe o acúmulo extra do Congelamento Direcionado: sem regra de exclusão entre fontes."
         ],
+        "maneuver": null,
         "source": "Respiração da Neve.md:L228; Respiração da Neve.md:L230; Respiração da Neve.md:L232; Respiração da Neve.md:L140; Respiração da Neve.md:L146; Respiração da Neve.md:L148",
         "note": "A partir do Nível 3 de Respiração, o usuário pode ativar essa técnica em Estado de Frio Extremo, seguindo os custos corporais apresentados em Coração de Gelo."
       },
@@ -243,6 +250,7 @@
           "pdr": null,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [
             {
               "kind": "exaustao",
@@ -340,6 +348,7 @@
         "unresolved": [
           "L232: a aplicação de 2 Congelar não recebe o acúmulo extra do Congelamento Direcionado: sem regra de exclusão entre fontes."
         ],
+        "maneuver": null,
         "source": "Respiração da Neve.md:L228; Respiração da Neve.md:L230; Respiração da Neve.md:L232; Respiração da Neve.md:L140; Respiração da Neve.md:L146; Respiração da Neve.md:L148",
         "note": "A partir do Nível 3 de Respiração, o usuário pode ativar essa técnica em Estado de Frio Extremo, seguindo os custos corporais apresentados em Coração de Gelo."
       }

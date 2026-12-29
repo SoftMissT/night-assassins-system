@@ -6,21 +6,43 @@
  */
 const TICK_IDS = ['sangramento', 'hemorragia', 'envenenado', 'corroido', 'em_chamas'];
 export const TICK_STATUSES = Object.freeze({
-    sangramento: { label: 'Sangramento' },
-    hemorragia: { label: 'Hemorragia' },
-    envenenado: { label: 'Envenenamento' },
-    corroido: { label: 'Corroído' },
-    em_chamas: { label: 'Em Chamas' },
+    sangramento: {
+        label: 'Sangramento',
+    },
+    hemorragia: {
+        label: 'Hemorragia',
+    },
+    envenenado: {
+        label: 'Envenenamento',
+    },
+    corroido: {
+        label: 'Corroído',
+    },
+    em_chamas: {
+        label: 'Em Chamas',
+    },
 });
 export const isTickStatus = (id) => TICK_IDS.includes(String(id));
-
-/** Drop finished ticks and keep the rest (each tick loses one turn). Returns the next state. */
+/**
+ * `turns: null` = duração aberta (Tipos de Status: Corroído e Em Chamas duram "até que a substância seja removida" /
+ * "enquanto as chamas persistirem"). Não conta turnos; sai quando o status é removido (applyTicks) ou pelo dono.
+ */
+export const isOpenTick = (t) => t?.turns === null;
+/** Drop finished ticks and keep the rest (each tick loses one turn; open ticks never run out). Returns the next state. */
 export function ticksNext(ticks) {
     return (ticks ?? [])
-        .map((t) => ({ ...t, turns: Number(t.turns) - 1 }))
-        .filter((t) => t.turns > 0);
+        .map((t) =>
+            isOpenTick(t)
+                ? {
+                      ...t,
+                  }
+                : {
+                      ...t,
+                      turns: Number(t.turns) - 1,
+                  }
+        )
+        .filter((t) => isOpenTick(t) || t.turns > 0);
 }
-
 /**
  * Add or refresh a tick on an actor's `system.ticks` list.
  * - Corroído EMPILHA: each new Acid hit adds one die to the ongoing damage.
@@ -38,21 +60,26 @@ export function addTick(
     const old = (ticks ?? []).find((t) => t.id === id);
     let next;
     if (old && (id === 'corroido' || stack)) {
+        // Duração aberta em qualquer lado vence: stacking não encurta um tick que não tem fim.
+        const open = turns === null || isOpenTick(old);
         next = {
             id,
             formula: [old.formula, formula].filter(Boolean).join(' + '),
-            turns: Math.max(old.turns, turns),
+            turns: open ? null : Math.max(old.turns, turns),
             source: String(source || old.source || ''),
         };
     } else {
-        next = { id, formula, turns, source: String(source ?? '') };
+        next = {
+            id,
+            formula,
+            turns,
+            source: String(source ?? ''),
+        };
     }
     return [...rest, next];
 }
-
 /** Formulas of the ticks, for the turn hook to roll. */
 export const tickFormulas = (ticks) => (ticks ?? []).map((t) => t.formula);
-
 /**
  * Exhaustion levels (Tipos de Status.md, trilha de Exaustão 1–8).
  * Numeric effects applied in derived data; the rest are event effects (see combat-actions).
@@ -67,7 +94,6 @@ export function exhaustionEffects(level) {
         disadvantageOnAttack: n >= 4, // Nível 4: Desvantagem nas rolagens de acerto
     };
 }
-
 /**
  * Queimando — Brasas Ardentes (Tipos de Status.md / Respiração da Chamas.md, revisão de 27/10/2026): heat points on the
  * ENEMY per landed hit (1 base per hit, plus the points the technique itself describes — catalog text only).
@@ -97,7 +123,6 @@ export function flameHeatEffects(points) {
 /** CD of the VIT test at 50 Brasas: 8 + FOR do praticante + metade do nível (floor). */
 export const flameStunCd = (forca, level) =>
     8 + Math.trunc(Number(forca) || 0) + Math.floor((Number(level) || 0) / 2);
-
 /**
  * Dano Solar on an Oni (Tipos de Dano.md): Regeneração Suprimida during its next two turns, never renewed or stacked,
  * and one full turn without it before it can be applied again. One counter tells it all: 4 on the hit, −1 at the start
@@ -106,5 +131,8 @@ export const flameStunCd = (forca, level) =>
 export const solarLockHit = (lock) => ((Number(lock) || 0) > 0 ? Number(lock) : 4);
 export function solarLockTurn(lock) {
     const next = Math.max(0, Math.trunc(Number(lock) || 0) - 1);
-    return { lock: next, suppressed: next >= 2 };
+    return {
+        lock: next,
+        suppressed: next >= 2,
+    };
 }

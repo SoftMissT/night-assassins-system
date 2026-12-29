@@ -3,7 +3,7 @@
   "_key": "!items!4b8dc8938b460adc",
   "name": "6ª Hora - Fim de Temporada",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_tempo.webp",
   "system": {
     "breathing": "tempo",
     "catalogId": "tempo_06",
@@ -11,9 +11,9 @@
     "groupKey": "",
     "variantLabel": "",
     "order": 6,
-    "name": "Fim de Temporada",
-    "nameJp": "",
-    "sheet": "Respiração do Tempo.md:143",
+    "name": "6ª Hora - Fim de Temporada",
+    "nameJp": "Roku no Jikan - Shīzun no Owari",
+    "sheet": "Respiração do Tempo.md:L143-L165",
     "maneuver": {
       "label": "Especial",
       "mode": "one",
@@ -23,20 +23,21 @@
     },
     "requiredBreathingLevel": 1,
     "levelsShared": false,
-    "note": "Roku no Jikan - Shīzun no Owari Tipo de Manobra: Especial Amplifica o próximo Ataque Padrão do turno, produzindo um impacto que pode afastar o inimigo. Se acertar, o alvo realiza VIT contra CD 10 + FDV do praticante. Em caso de falha: Uma resistência bem-sucedida impede o empurrão e a recuperação dos aliados. A recuperação só pode ocorrer uma vez por combate para cada aliado.",
+    "niveisSaoQuantidade": false,
+    "note": "",
     "levels": [
       {
         "level": 1,
         "remove": [],
         "immunity": [],
-        "push": null,
+        "push": 1.5,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Tempo.md",
+        "mechanic": "ataque-teste-alvo",
         "cost": {
           "pdr": 2,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -55,7 +56,22 @@
           "conditionalBonus": []
         },
         "damage": [],
-        "test": null,
+        "test": {
+          "attr": "VIT",
+          "cd": {
+            "base": 10,
+            "attrs": [
+              "FDV"
+            ],
+            "levelHalf": false,
+            "fromRoll": "",
+            "perDamage": null
+          },
+          "onSuccess": "evita",
+          "onFail": "nada",
+          "once": "nenhum",
+          "who": "alvo"
+        },
         "apply": [],
         "buff": [],
         "resource": [],
@@ -70,23 +86,23 @@
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 1: Empurra 1,5m. 2 PDR."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração do Tempo.md:L154; Respiração do Tempo.md:L148; Respiração do Tempo.md:L150; Respiração do Tempo.md:L152; Respiração do Tempo.md:L163",
         "note": "Nível 1: Empurra 1,5m. 2 PDR."
       },
       {
         "level": 2,
         "remove": [],
         "immunity": [],
-        "push": null,
+        "push": 3,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Tempo.md",
+        "mechanic": "ataque-teste-alvo",
         "cost": {
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -105,7 +121,22 @@
           "conditionalBonus": []
         },
         "damage": [],
-        "test": null,
+        "test": {
+          "attr": "VIT",
+          "cd": {
+            "base": 10,
+            "attrs": [
+              "FDV"
+            ],
+            "levelHalf": false,
+            "fromRoll": "",
+            "perDamage": null
+          },
+          "onSuccess": "evita",
+          "onFail": "nada",
+          "once": "nenhum",
+          "who": "alvo"
+        },
         "apply": [],
         "buff": [],
         "resource": [],
@@ -120,23 +151,23 @@
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 2: Empurra 3m. 3 PDR."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração do Tempo.md:L156; Respiração do Tempo.md:L148; Respiração do Tempo.md:L150; Respiração do Tempo.md:L152; Respiração do Tempo.md:L163",
         "note": "Nível 2: Empurra 3m. 3 PDR."
       },
       {
         "level": 3,
         "remove": [],
         "immunity": [],
-        "push": null,
+        "push": 4.5,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Tempo.md",
+        "mechanic": "ataque-teste-alvo",
         "cost": {
           "pdr": 4,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -155,10 +186,42 @@
           "conditionalBonus": []
         },
         "damage": [],
-        "test": null,
+        "test": {
+          "attr": "VIT",
+          "cd": {
+            "base": 10,
+            "attrs": [
+              "FDV"
+            ],
+            "levelHalf": false,
+            "fromRoll": "",
+            "perDamage": null
+          },
+          "onSuccess": "evita",
+          "onFail": "nada",
+          "once": "nenhum",
+          "who": "alvo"
+        },
         "apply": [],
         "buff": [],
-        "resource": [],
+        "resource": [
+          {
+            "name": "PDR",
+            "target": "aliado",
+            "gain": 1,
+            "spend": 0,
+            "cap": null,
+            "when": "falha-no-teste",
+            "per": null,
+            "condition": "um aliado libertado do alcance corpo a corpo (L158), uma vez por combate",
+            "mode": "",
+            "dice": "",
+            "attrs": [],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
         "limits": {
           "perTurn": null,
           "perCombat": null,
@@ -170,23 +233,23 @@
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 3: Empurra 4,5m; um aliado libertado do alcance corpo a corpo recupera 1 PDR. 4 PDR."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração do Tempo.md:L158; Respiração do Tempo.md:L148; Respiração do Tempo.md:L150; Respiração do Tempo.md:L152; Respiração do Tempo.md:L163; Respiração do Tempo.md:L165",
         "note": "Nível 3: Empurra 4,5m; um aliado libertado do alcance corpo a corpo recupera 1 PDR. 4 PDR."
       },
       {
         "level": 4,
         "remove": [],
         "immunity": [],
-        "push": null,
+        "push": 6,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Tempo.md",
+        "mechanic": "ataque-teste-alvo",
         "cost": {
           "pdr": 4,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -205,10 +268,42 @@
           "conditionalBonus": []
         },
         "damage": [],
-        "test": null,
+        "test": {
+          "attr": "VIT",
+          "cd": {
+            "base": 10,
+            "attrs": [
+              "FDV"
+            ],
+            "levelHalf": false,
+            "fromRoll": "",
+            "perDamage": null
+          },
+          "onSuccess": "evita",
+          "onFail": "nada",
+          "once": "nenhum",
+          "who": "alvo"
+        },
         "apply": [],
         "buff": [],
-        "resource": [],
+        "resource": [
+          {
+            "name": "PDR",
+            "target": "aliado",
+            "gain": 1,
+            "spend": 0,
+            "cap": null,
+            "when": "falha-no-teste",
+            "per": null,
+            "condition": "até dois aliados libertados, 1 PDR cada, uma vez por combate (L160)",
+            "mode": "",
+            "dice": "",
+            "attrs": [],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
         "limits": {
           "perTurn": null,
           "perCombat": null,
@@ -220,20 +315,24 @@
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 4: Empurra 6m; até dois aliados libertados recuperam 1 PDR cada. 4 PDR."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração do Tempo.md:L160; Respiração do Tempo.md:L148; Respiração do Tempo.md:L150; Respiração do Tempo.md:L152; Respiração do Tempo.md:L163; Respiração do Tempo.md:L165",
         "note": "Nível 4: Empurra 6m; até dois aliados libertados recuperam 1 PDR cada. 4 PDR."
       }
     ],
     "variants": [],
     "effects": [],
     "uncertain": [],
-    "unresolved": [],
+    "unresolved": [
+      "L148: amplifica o próximo Ataque Padrão do turno, produzindo um impacto que pode afastar o inimigo.",
+      "L163: uma resistência bem-sucedida impede o empurrão e a recuperação dos aliados.",
+      "L165: a recuperação só pode ocorrer uma vez por combate para cada aliado."
+    ],
     "source": "Respiração do Tempo.md"
   },
   "folder": "6af11245b33e6ef3",
-  "sort": 40,
+  "sort": 50,
   "flags": {},
   "effects": [],
   "_stats": {}

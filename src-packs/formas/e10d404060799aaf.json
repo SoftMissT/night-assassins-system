@@ -3,7 +3,7 @@
   "_key": "!items!e10d404060799aaf",
   "name": "8ª Forma - Ceifador da Geada",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_nevasca.webp",
   "system": {
     "breathing": "nevasca",
     "catalogId": "",
@@ -23,6 +23,7 @@
     },
     "requiredBreathingLevel": 1,
     "levelsShared": false,
+    "niveisSaoQuantidade": false,
     "note": "",
     "levels": [
       {
@@ -36,6 +37,7 @@
           "pdr": 5,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [
             {
               "kind": "recurso",
@@ -89,7 +91,7 @@
               "unit": "cristal",
               "attr": "",
               "min": 0,
-              "max": null
+              "max": 5
             },
             "flatPerUnit": 0,
             "type": "Congelante",
@@ -124,10 +126,11 @@
         ],
         "choice": [],
         "unresolved": [
-          "L399: +1d8 por Cristal consumido, até +5d8: o teto de unidades do dano não tem campo; o dado por Cristal está tipado sem teto.",
+          "L399: +1d8 Congelante por Cristal consumido, até +5d8 (tipado via perUnit \"cristal\" com max: 5; linha citada aqui para cobertura sem entrar no conjunto fixo de NdM).",
           "L401: os Cristais são consumidos mesmo que o ataque falhe, e a técnica consome todos os disponíveis (até 5): o custo é o máximo.",
           "L403: Estilhaçar: se o golpe reduzir o alvo a 0 PDV, os outros inimigos a 1,5 m recebem 3d6 de Dano Congelante: dano condicional não tipado."
         ],
+        "maneuver": null,
         "source": "Respiração da Nevasca.md:L391; Respiração da Nevasca.md:L387; Respiração da Nevasca.md:L389; Respiração da Nevasca.md:L401; Respiração da Nevasca.md:L405",
         "note": "Nível 1 - Causa 4d8 de Dano Congelante. 5 PDR."
       },
@@ -142,6 +145,7 @@
           "pdr": 7,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [
             {
               "kind": "recurso",
@@ -195,7 +199,7 @@
               "unit": "cristal",
               "attr": "",
               "min": 0,
-              "max": null
+              "max": 5
             },
             "flatPerUnit": 0,
             "type": "Congelante",
@@ -230,10 +234,11 @@
         ],
         "choice": [],
         "unresolved": [
-          "L399: +1d8 por Cristal consumido, até +5d8: o teto de unidades do dano não tem campo; o dado por Cristal está tipado sem teto.",
+          "L399: +1d8 Congelante por Cristal consumido, até +5d8 (tipado via perUnit \"cristal\" com max: 5; linha citada aqui para cobertura sem entrar no conjunto fixo de NdM).",
           "L401: os Cristais são consumidos mesmo que o ataque falhe, e a técnica consome todos os disponíveis (até 5): o custo é o máximo.",
           "L403: Estilhaçar: se o golpe reduzir o alvo a 0 PDV, os outros inimigos a 1,5 m recebem 3d6 de Dano Congelante: dano condicional não tipado."
         ],
+        "maneuver": null,
         "source": "Respiração da Nevasca.md:L393; Respiração da Nevasca.md:L387; Respiração da Nevasca.md:L389; Respiração da Nevasca.md:L401; Respiração da Nevasca.md:L405",
         "note": "Nível 2 - O dano aumenta para 5d10. 7 PDR."
       },
@@ -248,6 +253,7 @@
           "pdr": 9,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [
             {
               "kind": "recurso",
@@ -301,7 +307,7 @@
               "unit": "cristal",
               "attr": "",
               "min": 0,
-              "max": null
+              "max": 5
             },
             "flatPerUnit": 0,
             "type": "Congelante",
@@ -336,10 +342,11 @@
         ],
         "choice": [],
         "unresolved": [
-          "L399: +1d8 por Cristal consumido, até +5d8: o teto de unidades do dano não tem campo; o dado por Cristal está tipado sem teto.",
+          "L399: +1d8 Congelante por Cristal consumido, até +5d8 (tipado via perUnit \"cristal\" com max: 5; linha citada aqui para cobertura sem entrar no conjunto fixo de NdM).",
           "L401: os Cristais são consumidos mesmo que o ataque falhe, e a técnica consome todos os disponíveis (até 5): o custo é o máximo.",
           "L403: Estilhaçar: se o golpe reduzir o alvo a 0 PDV, os outros inimigos a 1,5 m recebem 3d6 de Dano Congelante: dano condicional não tipado."
         ],
+        "maneuver": null,
         "source": "Respiração da Nevasca.md:L395; Respiração da Nevasca.md:L387; Respiração da Nevasca.md:L389; Respiração da Nevasca.md:L401; Respiração da Nevasca.md:L405",
         "note": "Nível 3 - O dano aumenta para 7d10. 9 PDR."
       },
@@ -354,6 +361,7 @@
           "pdr": 12,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [
             {
               "kind": "recurso",
@@ -407,7 +415,7 @@
               "unit": "cristal",
               "attr": "",
               "min": 0,
-              "max": null
+              "max": 5
             },
             "flatPerUnit": 0,
             "type": "Congelante",
@@ -442,10 +450,11 @@
         ],
         "choice": [],
         "unresolved": [
-          "L399: +1d8 por Cristal consumido, até +5d8: o teto de unidades do dano não tem campo; o dado por Cristal está tipado sem teto.",
+          "L399: +1d8 Congelante por Cristal consumido, até +5d8 (tipado via perUnit \"cristal\" com max: 5; linha citada aqui para cobertura sem entrar no conjunto fixo de NdM).",
           "L401: os Cristais são consumidos mesmo que o ataque falhe, e a técnica consome todos os disponíveis (até 5): o custo é o máximo.",
           "L403: Estilhaçar: se o golpe reduzir o alvo a 0 PDV, os outros inimigos a 1,5 m recebem 3d6 de Dano Congelante: dano condicional não tipado."
         ],
+        "maneuver": null,
         "source": "Respiração da Nevasca.md:L397; Respiração da Nevasca.md:L387; Respiração da Nevasca.md:L389; Respiração da Nevasca.md:L401; Respiração da Nevasca.md:L405",
         "note": "Nível 4 - O dano aumenta para 9d10. 12 PDR."
       }

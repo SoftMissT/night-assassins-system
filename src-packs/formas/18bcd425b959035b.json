@@ -3,7 +3,7 @@
   "_key": "!items!18bcd425b959035b",
   "name": "6º Estilo - Clima Rarefeito",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_areia.webp",
   "system": {
     "breathing": "areia",
     "catalogId": "areia_06",
@@ -11,9 +11,9 @@
     "groupKey": "",
     "variantLabel": "",
     "order": 6,
-    "name": "Clima Rarefeito",
-    "nameJp": "",
-    "sheet": "Respiração da Areia.md:140",
+    "name": "6º Estilo - Clima Rarefeito",
+    "nameJp": "Roku no Kata - Mezurashi Tenki",
+    "sheet": "Respiração da Areia.md:L140-L154",
     "maneuver": {
       "label": "Especial",
       "mode": "one",
@@ -23,7 +23,8 @@
     },
     "requiredBreathingLevel": 1,
     "levelsShared": true,
-    "note": "Roku no Kata - Mezurashi Tenki Tipo de Manobra: Especial Custo Fixo: 3 PDR O praticante entra em um estado de concentração profunda, percebendo as alterações das partículas de areia suspensas no ar. Essa percepção permite identificar a posição de inimigos em um raio de até 1 quilômetro. Além disso, recebe +3 em testes de caça ou procura de Onis. A técnica permite localizar presenças inimigas, mas não revela automaticamente suas características, habilidades ou intenções.",
+    "niveisSaoQuantidade": false,
+    "note": "",
     "levels": [
       {
         "level": 1,
@@ -32,11 +33,11 @@
         "push": null,
         "gap": "",
         "mechanic": "texto",
-        "source": "Respiração da Areia.md",
         "cost": {
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -71,9 +72,11 @@
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: (sem texto)"
+          "Clima Rarefeito: percepção de inimigos e bônus de caça sem campo no contrato; ver pendências do Item (L150-L154)."
         ],
-        "note": ""
+        "maneuver": null,
+        "source": "Respiração da Areia.md:L146; Respiração da Areia.md:L148; Respiração da Areia.md:L150; Respiração da Areia.md:L152; Respiração da Areia.md:L154",
+        "note": "Custo Fixo: 3 PDR"
       },
       {
         "level": 2,
@@ -82,11 +85,11 @@
         "push": null,
         "gap": "",
         "mechanic": "texto",
-        "source": "Respiração da Areia.md",
         "cost": {
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -121,9 +124,11 @@
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: (sem texto)"
+          "Clima Rarefeito: percepção de inimigos e bônus de caça sem campo no contrato; ver pendências do Item (L150-L154)."
         ],
-        "note": ""
+        "maneuver": null,
+        "source": "Respiração da Areia.md:L146; Respiração da Areia.md:L148; Respiração da Areia.md:L150; Respiração da Areia.md:L152; Respiração da Areia.md:L154",
+        "note": "Custo Fixo: 3 PDR"
       },
       {
         "level": 3,
@@ -132,11 +137,11 @@
         "push": null,
         "gap": "",
         "mechanic": "texto",
-        "source": "Respiração da Areia.md",
         "cost": {
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -171,9 +176,11 @@
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: (sem texto)"
+          "Clima Rarefeito: percepção de inimigos e bônus de caça sem campo no contrato; ver pendências do Item (L150-L154)."
         ],
-        "note": ""
+        "maneuver": null,
+        "source": "Respiração da Areia.md:L146; Respiração da Areia.md:L148; Respiração da Areia.md:L150; Respiração da Areia.md:L152; Respiração da Areia.md:L154",
+        "note": "Custo Fixo: 3 PDR"
       },
       {
         "level": 4,
@@ -182,11 +189,11 @@
         "push": null,
         "gap": "",
         "mechanic": "texto",
-        "source": "Respiração da Areia.md",
         "cost": {
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -221,15 +228,21 @@
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: (sem texto)"
+          "Clima Rarefeito: percepção de inimigos e bônus de caça sem campo no contrato; ver pendências do Item (L150-L154)."
         ],
-        "note": ""
+        "maneuver": null,
+        "source": "Respiração da Areia.md:L146; Respiração da Areia.md:L148; Respiração da Areia.md:L150; Respiração da Areia.md:L152; Respiração da Areia.md:L154",
+        "note": "Custo Fixo: 3 PDR"
       }
     ],
     "variants": [],
     "effects": [],
     "uncertain": [],
-    "unresolved": [],
+    "unresolved": [
+      "L150: percebe a posição de inimigos em até 1 quilômetro: alcance de percepção sem campo.",
+      "L152: +3 em testes de caça ou procura de Onis: perícia de teste não tipada no contrato.",
+      "L154: a técnica localiza presenças, mas não revela características, habilidades ou intenções (limite de informação, sem campo)."
+    ],
     "source": "Respiração da Areia.md"
   },
   "folder": "2c285404b10519f9",

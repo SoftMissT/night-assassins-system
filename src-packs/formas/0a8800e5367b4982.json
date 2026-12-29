@@ -3,7 +3,7 @@
   "_key": "!items!0a8800e5367b4982",
   "name": "5ª Forma - Ponto de Vista",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_luz.webp",
   "system": {
     "breathing": "luz",
     "catalogId": "luz_06",
@@ -11,9 +11,9 @@
     "groupKey": "",
     "variantLabel": "",
     "order": 5,
-    "name": "Ponto de Vista",
-    "nameJp": "",
-    "sheet": "Respiração da Luz.md:150",
+    "name": "5ª Forma - Ponto de Vista",
+    "nameJp": "Go no Kata - Shiten",
+    "sheet": "Respiração da Luz.md:L150-L176",
     "maneuver": {
       "label": "Movimento + Única",
       "mode": "and",
@@ -24,7 +24,8 @@
     },
     "requiredBreathingLevel": 2,
     "levelsShared": false,
-    "note": "Go no Kata - Shiten Tipo de Manobra: Movimento + Única O praticante aproxima-se do inimigo e libera um clarão diretamente diante de seus olhos, criando miragens que distorcem sua percepção do espaço. Requisito: Estar em alcance corpo a corpo do alvo. O inimigo deverá realizar um teste de INT contra a CD correspondente ao Nível de Respiração. Em caso de falha, seus testes que normalmente utilizariam 1d20 passam a utilizar o dado reduzido indicado durante 3 turnos. O praticante escolhe entre INT e SAB para determinar a CD. O efeito altera o dado utilizado nas rolagens de Acerto, Defesa e testes de características, mas não modifica dados de dano. Novas aplicações não acumulam reduções de dado.",
+    "niveisSaoQuantidade": false,
+    "note": "",
     "levels": [
       {
         "level": 1,
@@ -37,6 +38,7 @@
           "pdr": null,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -71,8 +73,9 @@
         "requires": [],
         "choice": [],
         "unresolved": [],
-        "source": "Respiração da Luz.md",
-        "note": "Nível 1 - Não é possível utilizar esta técnica."
+        "source": "Respiração da Luz.md:L164; Respiração da Luz.md:L158",
+        "note": "Nível 1 - Não é possível utilizar esta técnica.",
+        "maneuver": null
       },
       {
         "level": 2,
@@ -81,11 +84,11 @@
         "push": null,
         "gap": "",
         "mechanic": "texto",
-        "source": "Respiração da Luz.md",
         "cost": {
           "pdr": 5,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -104,7 +107,22 @@
           "conditionalBonus": []
         },
         "damage": [],
-        "test": null,
+        "test": {
+          "attr": "INT",
+          "cd": {
+            "base": 10,
+            "attrs": [
+              "INT"
+            ],
+            "levelHalf": false,
+            "fromRoll": "",
+            "perDamage": null
+          },
+          "onSuccess": "nada",
+          "onFail": "nada",
+          "once": "nenhum",
+          "who": "alvo"
+        },
         "apply": [],
         "buff": [],
         "resource": [],
@@ -120,8 +138,10 @@
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 2 - Teste de INT contra CD 10 + INT ou SAB do praticante. Em caso de falha, o inimigo utiliza 1d12 em vez de 1d20. 5 PDR."
+          "L166: CD 10 + INT ou SAB do praticante; em caso de falha, o inimigo usa 1d12 em vez de 1d20 por 3 turnos (dado reduzido sem campo)."
         ],
+        "maneuver": null,
+        "source": "Respiração da Luz.md:L166; Respiração da Luz.md:L160; Respiração da Luz.md:L162; Respiração da Luz.md:L172; Respiração da Luz.md:L174; Respiração da Luz.md:L176",
         "note": "Nível 2 - Teste de INT contra CD 10 + INT ou SAB do praticante. Em caso de falha, o inimigo utiliza 1d12 em vez de 1d20. 5 PDR."
       },
       {
@@ -131,11 +151,11 @@
         "push": null,
         "gap": "",
         "mechanic": "texto",
-        "source": "Respiração da Luz.md",
         "cost": {
           "pdr": 5,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -154,7 +174,22 @@
           "conditionalBonus": []
         },
         "damage": [],
-        "test": null,
+        "test": {
+          "attr": "INT",
+          "cd": {
+            "base": 12,
+            "attrs": [
+              "INT"
+            ],
+            "levelHalf": false,
+            "fromRoll": "",
+            "perDamage": null
+          },
+          "onSuccess": "nada",
+          "onFail": "nada",
+          "once": "nenhum",
+          "who": "alvo"
+        },
         "apply": [],
         "buff": [],
         "resource": [],
@@ -170,8 +205,10 @@
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 3 - A CD aumenta para 12 + INT ou SAB, e o dado reduzido passa para 1d10. 5 PDR."
+          "L168: CD 12 + INT ou SAB do praticante; dado reduzido passa para 1d10 por 3 turnos (sem campo)."
         ],
+        "maneuver": null,
+        "source": "Respiração da Luz.md:L168; Respiração da Luz.md:L160; Respiração da Luz.md:L162; Respiração da Luz.md:L172; Respiração da Luz.md:L174; Respiração da Luz.md:L176",
         "note": "Nível 3 - A CD aumenta para 12 + INT ou SAB, e o dado reduzido passa para 1d10. 5 PDR."
       },
       {
@@ -181,11 +218,11 @@
         "push": null,
         "gap": "",
         "mechanic": "texto",
-        "source": "Respiração da Luz.md",
         "cost": {
           "pdr": 5,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -204,7 +241,22 @@
           "conditionalBonus": []
         },
         "damage": [],
-        "test": null,
+        "test": {
+          "attr": "INT",
+          "cd": {
+            "base": 14,
+            "attrs": [
+              "INT"
+            ],
+            "levelHalf": false,
+            "fromRoll": "",
+            "perDamage": null
+          },
+          "onSuccess": "nada",
+          "onFail": "nada",
+          "once": "nenhum",
+          "who": "alvo"
+        },
         "apply": [],
         "buff": [],
         "resource": [],
@@ -220,15 +272,22 @@
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 4 - A CD aumenta para 14 + INT ou SAB, e o dado reduzido passa para 1d8. 5 PDR."
+          "L170: CD 14 + INT ou SAB do praticante; dado reduzido passa para 1d8 por 3 turnos (sem campo)."
         ],
+        "maneuver": null,
+        "source": "Respiração da Luz.md:L170; Respiração da Luz.md:L160; Respiração da Luz.md:L162; Respiração da Luz.md:L172; Respiração da Luz.md:L174; Respiração da Luz.md:L176",
         "note": "Nível 4 - A CD aumenta para 14 + INT ou SAB, e o dado reduzido passa para 1d8. 5 PDR."
       }
     ],
     "variants": [],
     "effects": [],
     "uncertain": [],
-    "unresolved": [],
+    "unresolved": [
+      "L158: requisito de estar em alcance corpo a corpo do alvo: sem campo de alcance (range não tipado para este requisito).",
+      "L172: o praticante escolhe INT ou SAB para determinar a CD: escolha sem campo (a CD tipada usa INT).",
+      "L174: o efeito altera o dado de Acerto, Defesa e testes de características, não o dado de dano: sem campo.",
+      "L176: novas aplicações não acumulam reduções de dado."
+    ],
     "source": "Respiração da Luz.md"
   },
   "folder": "e63abe30e7a7f1c9",

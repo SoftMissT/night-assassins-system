@@ -1,0 +1,373 @@
+{
+  "_id": "0e79a6e0d146ce9f",
+  "_key": "!items!0e79a6e0d146ce9f",
+  "name": "Pétalas Caindo",
+  "type": "form-combo",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_flor.webp",
+  "system": {
+    "breathing": "flores",
+    "order": 2,
+    "name": "Pétalas Caindo",
+    "sheet": "Respiração das Flores.md:L48-L58",
+    "steps": [],
+    "levels": [
+      {
+        "level": 1,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "reacao-contra-ataque",
+        "cost": {
+          "pdr": null,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "pdrSucesso": null,
+          "extras": [
+            {
+              "kind": "recurso",
+              "amount": 3,
+              "when": "uso",
+              "resource": "Pétalas Rubras",
+              "all": false,
+              "max": null
+            }
+          ],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "acerto",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [
+          {
+            "dice": "2d6",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Cortante",
+            "scope": "contra-ataque",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [],
+        "maneuver": {
+          "label": "Reação",
+          "mode": "one",
+          "keys": [
+            "reação"
+          ]
+        },
+        "source": "Respiração das Flores.md:L52; Respiração das Flores.md:L54",
+        "note": "Uma vez por combate, ao receber dano de um inimigo adjacente, poderá consumir 3 Pétalas para realizar um contra-ataque de 2d6 de Dano Cortante."
+      },
+      {
+        "level": 2,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "reacao-contra-ataque",
+        "cost": {
+          "pdr": null,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "pdrSucesso": null,
+          "extras": [
+            {
+              "kind": "recurso",
+              "amount": 3,
+              "when": "uso",
+              "resource": "Pétalas Rubras",
+              "all": false,
+              "max": null
+            }
+          ],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "acerto",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [
+          {
+            "dice": "2d6",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Cortante",
+            "scope": "contra-ataque",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [],
+        "maneuver": {
+          "label": "Reação",
+          "mode": "one",
+          "keys": [
+            "reação"
+          ]
+        },
+        "source": "Respiração das Flores.md:L52; Respiração das Flores.md:L54",
+        "note": "Uma vez por combate, ao receber dano de um inimigo adjacente, poderá consumir 3 Pétalas para realizar um contra-ataque de 2d6 de Dano Cortante."
+      },
+      {
+        "level": 3,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "reacao-contra-ataque",
+        "cost": {
+          "pdr": null,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "pdrSucesso": null,
+          "extras": [
+            {
+              "kind": "recurso",
+              "amount": 3,
+              "when": "uso",
+              "resource": "Pétalas Rubras",
+              "all": false,
+              "max": null
+            }
+          ],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "acerto",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [
+          {
+            "dice": "2d6",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Cortante",
+            "scope": "contra-ataque",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [],
+        "maneuver": {
+          "label": "Reação",
+          "mode": "one",
+          "keys": [
+            "reação"
+          ]
+        },
+        "source": "Respiração das Flores.md:L52; Respiração das Flores.md:L54",
+        "note": "Uma vez por combate, ao receber dano de um inimigo adjacente, poderá consumir 3 Pétalas para realizar um contra-ataque de 2d6 de Dano Cortante."
+      },
+      {
+        "level": 4,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "reacao-contra-ataque",
+        "cost": {
+          "pdr": null,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "pdrSucesso": null,
+          "extras": [
+            {
+              "kind": "recurso",
+              "amount": 3,
+              "when": "uso",
+              "resource": "Pétalas Rubras",
+              "all": false,
+              "max": null
+            }
+          ],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "acerto",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [
+          {
+            "dice": "2d6",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Cortante",
+            "scope": "contra-ataque",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [],
+        "maneuver": {
+          "label": "Reação",
+          "mode": "one",
+          "keys": [
+            "reação"
+          ]
+        },
+        "source": "Respiração das Flores.md:L52; Respiração das Flores.md:L54",
+        "note": "Uma vez por combate, ao receber dano de um inimigo adjacente, poderá consumir 3 Pétalas para realizar um contra-ataque de 2d6 de Dano Cortante."
+      }
+    ],
+    "fixedCost": null,
+    "costUnit": "",
+    "limit": "",
+    "limits": {
+      "perTurn": null,
+      "perCombat": 1,
+      "perRound": null,
+      "cooldown": null
+    },
+    "requires": "",
+    "finisher": "",
+    "note": "",
+    "uncertain": [],
+    "unresolved": [
+      "L50: Tipo de Manobra Reação: a manobra é a da Reação do contra-ataque, sem campo de manobra além do Item.",
+      "L54: o contra-ataque usa rolagem de Acerto Padrão contra a Defesa do agressor: a Defesa do agressor não é tipada.",
+      "L56: não pode ser combinado com o 6º Estilo (Pêssego de Roda) na mesma ocasião: sem campo.",
+      "L58: as Pétalas desaparecem ao final do combate ou quando o praticante fica Inconsciente: limpeza já prevista em Pétalas Rubras."
+    ],
+    "source": "Respiração das Flores.md"
+  },
+  "folder": "ebf54b14668a0ee0",
+  "sort": 150,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

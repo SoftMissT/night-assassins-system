@@ -267,3 +267,21 @@ test('weaponCreateSource: a weapon created on a Slayer without a flag starts not
     assert.equal(weaponCreateSource('weapon', undefined, { proficient: null }), null, 'item do mundo');
     assert.equal(weaponCreateSource('gear', 'slayer', { proficient: null }), null, 'gear');
 });
+
+test('weaponCreateSource: a Slayer with no proficient weapon yet gets the proficient one; the next weapons are not', async () => {
+    const { weaponCreateSource, weaponProficient } = await import('../module/core/weapons.mjs');
+    assert.deepEqual(
+        weaponCreateSource('weapon', 'slayer', { proficient: null }, { hasProficient: false }),
+        { 'system.proficient': true },
+        'primeira arma do Slayer sem arma proficiente'
+    );
+    assert.deepEqual(
+        weaponCreateSource('weapon', 'slayer', { proficient: null }, { hasProficient: true }),
+        { 'system.proficient': false },
+        'as seguintes nascem não proficientes'
+    );
+    // Sem arma proficiente e sem nome na ficha: a própria arma recém-criada é a proficiente.
+    const first = { system: { proficient: true } };
+    assert.equal(weaponProficient({ proficientWeapon: '' }, first), true);
+    assert.equal(weaponProficient({ proficientWeapon: '' }, { system: { proficient: false } }), false);
+});

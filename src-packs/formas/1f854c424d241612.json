@@ -3,7 +3,7 @@
   "_key": "!items!1f854c424d241612",
   "name": "7ª Forma - Buraco Negro",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_sombras.webp",
   "system": {
     "breathing": "sombras",
     "catalogId": "sombras_07",
@@ -11,9 +11,9 @@
     "groupKey": "",
     "variantLabel": "",
     "order": 7,
-    "name": "Buraco Negro",
-    "nameJp": "",
-    "sheet": "Respiração das Sombras.md:186",
+    "name": "7ª Forma - Buraco Negro",
+    "nameJp": "Shichi no Kata - Burakku Hōru",
+    "sheet": "Respiração das Sombras.md:L186-L224",
     "maneuver": {
       "label": "Completa",
       "mode": "one",
@@ -23,7 +23,8 @@
     },
     "requiredBreathingLevel": 2,
     "levelsShared": false,
-    "note": "Shichi no Kata - Burakku Hōru Tipo de Manobra: Completa O praticante movimenta-se rapidamente ao redor de um ponto, criando um vórtice de sombras que comprime os inimigos em seu interior. Alcance: 9m. Área: Raio de 3m. Escolha até três inimigos dentro da área. Uma única rolagem de Acerto é comparada às Defesas individuais. Alvo Principal - Recebe o dano integral da técnica. Alvos Secundários - Recebem metade do dano principal, arredondado para baixo, caso sejam atingidos. Os inimigos atingidos realizam FOR contra CD 10 + FDV do praticante. Limite: Uma utilização por combate. O Buraco Negro não recebe os bônus de fortalecimento da 3ª, 5ª ou 6ª Forma. O dano adicional da passiva Ceifador das Trevas é aplicado exclusivamente ao alvo principal.",
+    "niveisSaoQuantidade": false,
+    "note": "",
     "levels": [
       {
         "level": 1,
@@ -36,6 +37,7 @@
           "pdr": null,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -70,8 +72,9 @@
         "requires": [],
         "choice": [],
         "unresolved": [],
-        "source": "Respiração das Sombras.md",
-        "note": "Nível 1 - Não é possível utilizar."
+        "source": "Respiração das Sombras.md:L198",
+        "note": "Nível 1 - Não é possível utilizar.",
+        "maneuver": null
       },
       {
         "level": 2,
@@ -79,12 +82,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração das Sombras.md",
+        "mechanic": "ataque-area",
         "cost": {
           "pdr": 7,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -92,36 +95,98 @@
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
+          "roll": "acerto",
           "bonus": 0,
           "advantage": false,
           "count": 1,
           "perAttackRoll": false,
-          "vs": "nenhum",
+          "vs": "defesa",
           "critical": "nenhum",
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
-        "test": null,
-        "apply": [],
+        "damage": [
+          {
+            "dice": "2d8",
+            "flat": 0,
+            "attrs": [
+              "CAR"
+            ],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Concussão",
+            "scope": "area",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": {
+          "attr": "FOR",
+          "cd": {
+            "base": 10,
+            "attrs": [
+              "FDV"
+            ],
+            "levelHalf": false,
+            "fromRoll": "",
+            "perDamage": null
+          },
+          "onSuccess": "nada",
+          "onFail": "status",
+          "once": "por-ativacao",
+          "who": "alvo"
+        },
+        "apply": [
+          {
+            "status": "desequilibrado",
+            "dice": "",
+            "flat": 0,
+            "amountAttrs": [],
+            "perTurn": false,
+            "duration": {
+              "turns": null,
+              "until": ""
+            },
+            "stacking": "nenhum",
+            "condition": "falha-no-teste",
+            "once": false,
+            "test": null,
+            "recover": ""
+          }
+        ],
         "buff": [],
         "resource": [],
         "limits": {
           "perTurn": null,
-          "perCombat": null,
+          "perCombat": 1,
           "perRound": null,
           "cooldown": null
         },
-        "area": null,
+        "area": {
+          "shape": "circulo",
+          "radius": 3,
+          "length": null,
+          "maxTargets": 3,
+          "includesAllies": false,
+          "turns": null
+        },
         "move": null,
-        "range": null,
+        "range": {
+          "m": 9,
+          "target": "area"
+        },
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 2 - Causa 2d8 + CAR de Dano de Concussão. 7 PDR. Nível 2 - Falha: Desequilibrado."
-        ],
-        "note": "Nível 2 - Causa 2d8 + CAR de Dano de Concussão. 7 PDR. Nível 2 - Falha: Desequilibrado."
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração das Sombras.md:L200; Respiração das Sombras.md:L194; Respiração das Sombras.md:L196; Respiração das Sombras.md:L206; Respiração das Sombras.md:L208; Respiração das Sombras.md:L212; Respiração das Sombras.md:L214; Respiração das Sombras.md:L220; Respiração das Sombras.md:L222; Respiração das Sombras.md:L224",
+        "note": "Nível 2 - Causa 2d8 + CAR de Dano de Concussão. 7 PDR."
       },
       {
         "level": 3,
@@ -129,12 +194,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração das Sombras.md",
+        "mechanic": "ataque-area",
         "cost": {
           "pdr": 8,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -142,36 +207,98 @@
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
+          "roll": "acerto",
           "bonus": 0,
           "advantage": false,
           "count": 1,
           "perAttackRoll": false,
-          "vs": "nenhum",
+          "vs": "defesa",
           "critical": "nenhum",
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
-        "test": null,
-        "apply": [],
+        "damage": [
+          {
+            "dice": "3d8",
+            "flat": 0,
+            "attrs": [
+              "CAR"
+            ],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Concussão",
+            "scope": "area",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": {
+          "attr": "FOR",
+          "cd": {
+            "base": 10,
+            "attrs": [
+              "FDV"
+            ],
+            "levelHalf": false,
+            "fromRoll": "",
+            "perDamage": null
+          },
+          "onSuccess": "nada",
+          "onFail": "status",
+          "once": "por-ativacao",
+          "who": "alvo"
+        },
+        "apply": [
+          {
+            "status": "derrubado",
+            "dice": "",
+            "flat": 0,
+            "amountAttrs": [],
+            "perTurn": false,
+            "duration": {
+              "turns": null,
+              "until": ""
+            },
+            "stacking": "nenhum",
+            "condition": "falha-no-teste",
+            "once": false,
+            "test": null,
+            "recover": ""
+          }
+        ],
         "buff": [],
         "resource": [],
         "limits": {
           "perTurn": null,
-          "perCombat": null,
+          "perCombat": 1,
           "perRound": null,
           "cooldown": null
         },
-        "area": null,
+        "area": {
+          "shape": "circulo",
+          "radius": 3,
+          "length": null,
+          "maxTargets": 3,
+          "includesAllies": false,
+          "turns": null
+        },
         "move": null,
-        "range": null,
+        "range": {
+          "m": 9,
+          "target": "area"
+        },
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 3 - O dano aumenta para 3d8 + CAR. 8 PDR. Nível 3 - Falha: Derrubado."
-        ],
-        "note": "Nível 3 - O dano aumenta para 3d8 + CAR. 8 PDR. Nível 3 - Falha: Derrubado."
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração das Sombras.md:L202; Respiração das Sombras.md:L194; Respiração das Sombras.md:L196; Respiração das Sombras.md:L206; Respiração das Sombras.md:L208; Respiração das Sombras.md:L212; Respiração das Sombras.md:L216; Respiração das Sombras.md:L220; Respiração das Sombras.md:L222; Respiração das Sombras.md:L224",
+        "note": "Nível 3 - O dano aumenta para 3d8 + CAR. 8 PDR."
       },
       {
         "level": 4,
@@ -179,12 +306,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração das Sombras.md",
+        "mechanic": "ataque-area",
         "cost": {
           "pdr": 9,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -192,44 +319,108 @@
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
+          "roll": "acerto",
           "bonus": 0,
           "advantage": false,
           "count": 1,
           "perAttackRoll": false,
-          "vs": "nenhum",
+          "vs": "defesa",
           "critical": "nenhum",
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
-        "test": null,
-        "apply": [],
+        "damage": [
+          {
+            "dice": "4d8",
+            "flat": 0,
+            "attrs": [
+              "CAR"
+            ],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Concussão",
+            "scope": "area",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": {
+          "attr": "FOR",
+          "cd": {
+            "base": 10,
+            "attrs": [
+              "FDV"
+            ],
+            "levelHalf": false,
+            "fromRoll": "",
+            "perDamage": null
+          },
+          "onSuccess": "nada",
+          "onFail": "status",
+          "once": "por-ativacao",
+          "who": "alvo"
+        },
+        "apply": [
+          {
+            "status": "restricao",
+            "dice": "",
+            "flat": 0,
+            "amountAttrs": [],
+            "perTurn": false,
+            "duration": {
+              "turns": null,
+              "until": "proximo-turno"
+            },
+            "stacking": "nenhum",
+            "condition": "falha-no-teste",
+            "once": false,
+            "test": null,
+            "recover": ""
+          }
+        ],
         "buff": [],
         "resource": [],
         "limits": {
           "perTurn": null,
-          "perCombat": null,
+          "perCombat": 1,
           "perRound": null,
           "cooldown": null
         },
-        "area": null,
+        "area": {
+          "shape": "circulo",
+          "radius": 3,
+          "length": null,
+          "maxTargets": 3,
+          "includesAllies": false,
+          "turns": null
+        },
         "move": null,
-        "range": null,
+        "range": {
+          "m": 9,
+          "target": "area"
+        },
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 4 - O dano aumenta para 4d8 + CAR. 9 PDR. Nível 4 - Falha: Restrição de Movimentos até o início do próximo turno do alvo."
-        ],
-        "note": "Nível 4 - O dano aumenta para 4d8 + CAR. 9 PDR. Nível 4 - Falha: Restrição de Movimentos até o início do próximo turno do alvo."
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração das Sombras.md:L204; Respiração das Sombras.md:L194; Respiração das Sombras.md:L196; Respiração das Sombras.md:L206; Respiração das Sombras.md:L208; Respiração das Sombras.md:L212; Respiração das Sombras.md:L218; Respiração das Sombras.md:L220; Respiração das Sombras.md:L222; Respiração das Sombras.md:L224",
+        "note": "Nível 4 - O dano aumenta para 4d8 + CAR. 9 PDR."
       }
     ],
     "variants": [],
     "effects": [],
-    "uncertain": [
-      "dois conjuntos de níveis na mesma Forma (modos): textos juntos em cada nível; PDR do primeiro conjunto"
+    "uncertain": [],
+    "unresolved": [
+      "L210: alvos secundários recebem metade do dano principal, arredondado para baixo: divisão de dano por alvo não tem campo.",
+      "L222: o Buraco Negro não recebe os bônus de fortalecimento da 3ª, 5ª ou 6ª Forma: exclusão não tipada.",
+      "L224: o dano adicional da passiva Ceifador das Trevas vale só para o alvo principal: escopo da passiva não tem campo."
     ],
-    "unresolved": [],
     "source": "Respiração das Sombras.md"
   },
   "folder": "ef3ea93fa6890ce6",

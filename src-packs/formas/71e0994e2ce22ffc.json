@@ -1,9 +1,9 @@
 {
   "_id": "71e0994e2ce22ffc",
   "_key": "!items!71e0994e2ce22ffc",
-  "name": "1ª Forma - Redemoinho de Poeira - 1ª Variação - Redemoinho Escalável",
+  "name": "1º Estilo - Redemoinho de Poeira - 1ª Variação - Redemoinho Escalável",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_vento.webp",
   "system": {
     "breathing": "vento",
     "catalogId": "vento_02",
@@ -11,7 +11,7 @@
     "groupKey": "vento.1",
     "variantLabel": "1ª Variação - Redemoinho Escalável",
     "order": 1,
-    "name": "1ª Forma - Redemoinho de Poeira - 1ª Variação - Redemoinho Escalável",
+    "name": "1º Estilo - Redemoinho de Poeira - 1ª Variação - Redemoinho Escalável",
     "nameJp": "Jin Senpū Sogi",
     "sheet": "Respiração do Vento.md:L122-L149;L161-L172;L542-L554",
     "maneuver": {
@@ -23,6 +23,7 @@
     },
     "requiredBreathingLevel": 1,
     "levelsShared": false,
+    "niveisSaoQuantidade": false,
     "note": "",
     "levels": [
       {
@@ -37,9 +38,11 @@
           "pdrVariable": {
             "min": 1,
             "maxAttr": "DEX",
-            "maxMult": 2
+            "maxMult": 2,
+            "max": null
           },
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -125,6 +128,7 @@
         "unresolved": [
           "L147: custo variável (mínimo 1, máximo 2 × DEX): PDR nulo de propósito."
         ],
+        "maneuver": null,
         "source": "Respiração do Vento.md:L142; Respiração do Vento.md:L134; Respiração do Vento.md:L136; Respiração do Vento.md:L140; Respiração do Vento.md:L147; Respiração do Vento.md:L165",
         "note": "Nível 1 - Realiza um ataque que acrescenta 1d6 de Dano Cortante para cada PDR investido."
       },
@@ -140,9 +144,11 @@
           "pdrVariable": {
             "min": 1,
             "maxAttr": "DEX",
-            "maxMult": 2
+            "maxMult": 2,
+            "max": null
           },
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -226,6 +232,7 @@
         ],
         "choice": [],
         "unresolved": [],
+        "maneuver": null,
         "source": "Respiração do Vento.md:L143; Respiração do Vento.md:L134; Respiração do Vento.md:L136; Respiração do Vento.md:L140; Respiração do Vento.md:L147; Respiração do Vento.md:L166",
         "note": "Nível 2 - Realiza um ataque que acrescenta 1d6 de Dano Cortante para cada PDR investido."
       },
@@ -241,9 +248,11 @@
           "pdrVariable": {
             "min": 1,
             "maxAttr": "DEX",
-            "maxMult": 2
+            "maxMult": 2,
+            "max": null
           },
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -327,6 +336,7 @@
         ],
         "choice": [],
         "unresolved": [],
+        "maneuver": null,
         "source": "Respiração do Vento.md:L144; Respiração do Vento.md:L134; Respiração do Vento.md:L136; Respiração do Vento.md:L140; Respiração do Vento.md:L147; Respiração do Vento.md:L167",
         "note": "Nível 3 - Realiza um ataque que acrescenta 1d6 de Dano Cortante para cada PDR investido."
       },
@@ -342,9 +352,11 @@
           "pdrVariable": {
             "min": 1,
             "maxAttr": "DEX",
-            "maxMult": 2
+            "maxMult": 2,
+            "max": null
           },
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -428,6 +440,7 @@
         ],
         "choice": [],
         "unresolved": [],
+        "maneuver": null,
         "source": "Respiração do Vento.md:L145; Respiração do Vento.md:L134; Respiração do Vento.md:L136; Respiração do Vento.md:L140; Respiração do Vento.md:L147; Respiração do Vento.md:L168",
         "note": "Nível 4 - Realiza um ataque que acrescenta 2d6 de Dano Cortante para cada PDR investido."
       }

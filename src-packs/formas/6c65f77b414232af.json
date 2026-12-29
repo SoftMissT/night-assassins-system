@@ -3,7 +3,7 @@
   "_key": "!items!6c65f77b414232af",
   "name": "12ª Forma - Íris do Céu Noturno",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_lua.webp",
   "system": {
     "breathing": "lua",
     "catalogId": "lua_12",
@@ -11,9 +11,9 @@
     "groupKey": "",
     "variantLabel": "",
     "order": 12,
-    "name": "Íris do Céu Noturno",
-    "nameJp": "",
-    "sheet": "Respiração da Lua.md:378",
+    "name": "12ª Forma - Íris do Céu Noturno",
+    "nameJp": "Jū Ni no Kata - Yozora no Airisu",
+    "sheet": "Respiração da Lua.md:L378-L408",
     "maneuver": {
       "label": "Reação",
       "mode": "one",
@@ -23,7 +23,8 @@
     },
     "requiredBreathingLevel": 1,
     "levelsShared": false,
-    "note": "Jū Ni no Kata - Yozora no Airisu Tipo de Manobra: Reação O praticante concentra sua percepção nos movimentos do inimigo, interferindo na precisão do ataque recebido. Ao ser alvo de um Ataque Padrão ou Técnica de Ataque, poderá gastar PDR para reduzir a rolagem de Acerto do inimigo. Primeiro, realiza um teste de FDV com Vantagem contra o resultado de Acerto inimigo. Sucesso - Reduz a rolagem inimiga em uma quantidade igual aos PDR investidos. Falha - Não reduz a rolagem, mas os PDR são consumidos. Após a redução, o ataque será resolvido normalmente, permitindo ao praticante realizar sua Defesa. Limite: Uma utilização por combate. Recompensa Especial: Na primeira utilização bem-sucedida da técnica na trajetória do personagem, seu PDR Máximo aumenta permanentemente em +1. Esse benefício permanente poderá ser recebido somente uma vez por personagem.",
+    "niveisSaoQuantidade": false,
+    "note": "",
     "levels": [
       {
         "level": 1,
@@ -32,11 +33,16 @@
         "push": null,
         "gap": "",
         "mechanic": "texto",
-        "source": "Respiração da Lua.md",
         "cost": {
           "pdr": null,
-          "pdrVariable": null,
+          "pdrVariable": {
+            "min": 1,
+            "maxAttr": "",
+            "maxMult": 0,
+            "max": 2
+          },
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -55,13 +61,26 @@
           "conditionalBonus": []
         },
         "damage": [],
-        "test": null,
+        "test": {
+          "attr": "FDV",
+          "cd": {
+            "base": null,
+            "attrs": [],
+            "levelHalf": false,
+            "fromRoll": "acerto",
+            "perDamage": null
+          },
+          "onSuccess": "nada",
+          "onFail": "nada",
+          "once": "nenhum",
+          "who": "self"
+        },
         "apply": [],
         "buff": [],
         "resource": [],
         "limits": {
           "perTurn": null,
-          "perCombat": null,
+          "perCombat": 1,
           "perRound": null,
           "cooldown": null
         },
@@ -71,8 +90,11 @@
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 1 - Poderá investir até 2 PDR."
+          "L394: mínimo de 1 PDR é interpretação: a fonte diz \"poderá investir até 2 PDR\", sem mínimo; o teto 2 está tipado.",
+          "L394: a redução da rolagem inimiga não é executada (nível texto)."
         ],
+        "maneuver": null,
+        "source": "Respiração da Lua.md:L394; Respiração da Lua.md:L384; Respiração da Lua.md:L386; Respiração da Lua.md:L388; Respiração da Lua.md:L390; Respiração da Lua.md:L392; Respiração da Lua.md:L402; Respiração da Lua.md:L404",
         "note": "Nível 1 - Poderá investir até 2 PDR."
       },
       {
@@ -82,11 +104,16 @@
         "push": null,
         "gap": "",
         "mechanic": "texto",
-        "source": "Respiração da Lua.md",
         "cost": {
           "pdr": null,
-          "pdrVariable": null,
+          "pdrVariable": {
+            "min": 1,
+            "maxAttr": "",
+            "maxMult": 0,
+            "max": 3
+          },
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -105,13 +132,26 @@
           "conditionalBonus": []
         },
         "damage": [],
-        "test": null,
+        "test": {
+          "attr": "FDV",
+          "cd": {
+            "base": null,
+            "attrs": [],
+            "levelHalf": false,
+            "fromRoll": "acerto",
+            "perDamage": null
+          },
+          "onSuccess": "nada",
+          "onFail": "nada",
+          "once": "nenhum",
+          "who": "self"
+        },
         "apply": [],
         "buff": [],
         "resource": [],
         "limits": {
           "perTurn": null,
-          "perCombat": null,
+          "perCombat": 1,
           "perRound": null,
           "cooldown": null
         },
@@ -121,8 +161,10 @@
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 2 - O limite aumenta para 3 PDR."
+          "L396: a redução da rolagem inimiga não é executada (nível texto); teto de investimento tipado em max."
         ],
+        "maneuver": null,
+        "source": "Respiração da Lua.md:L396; Respiração da Lua.md:L384; Respiração da Lua.md:L386; Respiração da Lua.md:L388; Respiração da Lua.md:L390; Respiração da Lua.md:L392; Respiração da Lua.md:L402; Respiração da Lua.md:L404",
         "note": "Nível 2 - O limite aumenta para 3 PDR."
       },
       {
@@ -132,11 +174,16 @@
         "push": null,
         "gap": "",
         "mechanic": "texto",
-        "source": "Respiração da Lua.md",
         "cost": {
           "pdr": null,
-          "pdrVariable": null,
+          "pdrVariable": {
+            "min": 1,
+            "maxAttr": "",
+            "maxMult": 0,
+            "max": 4
+          },
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -155,13 +202,26 @@
           "conditionalBonus": []
         },
         "damage": [],
-        "test": null,
+        "test": {
+          "attr": "FDV",
+          "cd": {
+            "base": null,
+            "attrs": [],
+            "levelHalf": false,
+            "fromRoll": "acerto",
+            "perDamage": null
+          },
+          "onSuccess": "nada",
+          "onFail": "nada",
+          "once": "nenhum",
+          "who": "self"
+        },
         "apply": [],
         "buff": [],
         "resource": [],
         "limits": {
           "perTurn": null,
-          "perCombat": null,
+          "perCombat": 1,
           "perRound": null,
           "cooldown": null
         },
@@ -171,8 +231,10 @@
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 3 - O limite aumenta para 4 PDR."
+          "L398: a redução da rolagem inimiga não é executada (nível texto); teto de investimento tipado em max."
         ],
+        "maneuver": null,
+        "source": "Respiração da Lua.md:L398; Respiração da Lua.md:L384; Respiração da Lua.md:L386; Respiração da Lua.md:L388; Respiração da Lua.md:L390; Respiração da Lua.md:L392; Respiração da Lua.md:L402; Respiração da Lua.md:L404",
         "note": "Nível 3 - O limite aumenta para 4 PDR."
       },
       {
@@ -182,11 +244,16 @@
         "push": null,
         "gap": "",
         "mechanic": "texto",
-        "source": "Respiração da Lua.md",
         "cost": {
           "pdr": null,
-          "pdrVariable": null,
+          "pdrVariable": {
+            "min": 1,
+            "maxAttr": "",
+            "maxMult": 0,
+            "max": 5
+          },
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -205,13 +272,26 @@
           "conditionalBonus": []
         },
         "damage": [],
-        "test": null,
+        "test": {
+          "attr": "FDV",
+          "cd": {
+            "base": null,
+            "attrs": [],
+            "levelHalf": false,
+            "fromRoll": "acerto",
+            "perDamage": null
+          },
+          "onSuccess": "nada",
+          "onFail": "nada",
+          "once": "nenhum",
+          "who": "self"
+        },
         "apply": [],
         "buff": [],
         "resource": [],
         "limits": {
           "perTurn": null,
-          "perCombat": null,
+          "perCombat": 1,
           "perRound": null,
           "cooldown": null
         },
@@ -221,17 +301,21 @@
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 4 - O limite aumenta para 5 PDR."
+          "L400: a redução da rolagem inimiga não é executada (nível texto); teto de investimento tipado em max."
         ],
+        "maneuver": null,
+        "source": "Respiração da Lua.md:L400; Respiração da Lua.md:L384; Respiração da Lua.md:L386; Respiração da Lua.md:L388; Respiração da Lua.md:L390; Respiração da Lua.md:L392; Respiração da Lua.md:L402; Respiração da Lua.md:L404",
         "note": "Nível 4 - O limite aumenta para 5 PDR."
       }
     ],
     "variants": [],
     "effects": [],
-    "uncertain": [
-      "custo variável: \"poderá investir até N PDR\" por nível (L394–400); PDR nulo."
+    "uncertain": [],
+    "unresolved": [
+      "L388: o teste de FDV tem Vantagem: o contrato não tem Vantagem em teste próprio; tipado sem Vantagem.",
+      "L390 e L392: a redução da rolagem inimiga (igual ao PDR investido) não é executada pelo Item: nível texto. O custo investido e o débito mesmo na falha estão tipados.",
+      "L406 e L408: Recompensa Especial, +1 de PDR Máximo permanente na primeira utilização bem-sucedida, uma vez por personagem: sem campo."
     ],
-    "unresolved": [],
     "source": "Respiração da Lua.md"
   },
   "folder": "48fba345606960c8",

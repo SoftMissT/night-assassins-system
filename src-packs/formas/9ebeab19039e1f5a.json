@@ -3,7 +3,7 @@
   "_key": "!items!9ebeab19039e1f5a",
   "name": "4º Estilo - Maré Impressionante",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_agua.webp",
   "system": {
     "breathing": "agua",
     "catalogId": "agua_04",
@@ -11,9 +11,9 @@
     "groupKey": "",
     "variantLabel": "",
     "order": 4,
-    "name": "Maré Impressionante",
-    "nameJp": "",
-    "sheet": "Respiração da Água.md:92",
+    "name": "4º Estilo - Maré Impressionante",
+    "nameJp": "Shi no Kata - Uchishio",
+    "sheet": "Respiração da Água.md:L92-L104",
     "maneuver": {
       "label": "Especial",
       "mode": "one",
@@ -22,8 +22,9 @@
       ]
     },
     "requiredBreathingLevel": 1,
-    "levelsShared": true,
-    "note": "Shi no Kata - Uchishio Tipo de Manobra: Especial O praticante executa uma sequência de cortes fluidos, movimentando-se como uma maré que avança continuamente. Todos os Níveis - Sempre que finalizar um inimigo ou realizar um Acerto Crítico, poderá executar imediatamente um Ataque Padrão contra outro inimigo que esteja a uma distância máxima equivalente ao seu Deslocamento Padrão. 1 PDR. Caso o novo ataque também finalize um inimigo ou resulte em Acerto Crítico, poderá reativar a técnica, pagando novamente 1 PDR. Cada ativação corresponde mecanicamente a um único ataque, independentemente da quantidade de cortes descritos narrativamente. A reativação sucessiva constitui um efeito próprio desta técnica.",
+    "levelsShared": false,
+    "niveisSaoQuantidade": false,
+    "note": "",
     "levels": [
       {
         "level": 1,
@@ -31,12 +32,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Água.md",
+        "mechanic": "ataque-extra",
         "cost": {
           "pdr": 1,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -51,7 +52,7 @@
           "perAttackRoll": false,
           "vs": "nenhum",
           "critical": "nenhum",
-          "extraAttacks": 0,
+          "extraAttacks": 1,
           "conditionalBonus": []
         },
         "damage": [],
@@ -71,9 +72,11 @@
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: (sem texto)"
+          "L100: gatilho (finalizar inimigo ou Acerto Crítico) sem campo."
         ],
-        "note": ""
+        "maneuver": null,
+        "source": "Respiração da Água.md:L100; Respiração da Água.md:L96; Respiração da Água.md:L98; Respiração da Água.md:L102; Respiração da Água.md:L104",
+        "note": "Todos os Níveis - Sempre que finalizar um inimigo ou realizar um Acerto Crítico, poderá executar imediatamente um Ataque Padrão contra outro inimigo que esteja a uma distância máxima equivalente ao seu Deslocamento Padrão. 1 PDR."
       },
       {
         "level": 2,
@@ -81,12 +84,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Água.md",
+        "mechanic": "ataque-extra",
         "cost": {
           "pdr": 1,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -101,7 +104,7 @@
           "perAttackRoll": false,
           "vs": "nenhum",
           "critical": "nenhum",
-          "extraAttacks": 0,
+          "extraAttacks": 1,
           "conditionalBonus": []
         },
         "damage": [],
@@ -121,9 +124,11 @@
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: (sem texto)"
+          "L100: gatilho (finalizar inimigo ou Acerto Crítico) sem campo."
         ],
-        "note": ""
+        "maneuver": null,
+        "source": "Respiração da Água.md:L100; Respiração da Água.md:L96; Respiração da Água.md:L98; Respiração da Água.md:L102; Respiração da Água.md:L104",
+        "note": "Todos os Níveis - Sempre que finalizar um inimigo ou realizar um Acerto Crítico, poderá executar imediatamente um Ataque Padrão contra outro inimigo que esteja a uma distância máxima equivalente ao seu Deslocamento Padrão. 1 PDR."
       },
       {
         "level": 3,
@@ -131,12 +136,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Água.md",
+        "mechanic": "ataque-extra",
         "cost": {
           "pdr": 1,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -151,7 +156,7 @@
           "perAttackRoll": false,
           "vs": "nenhum",
           "critical": "nenhum",
-          "extraAttacks": 0,
+          "extraAttacks": 1,
           "conditionalBonus": []
         },
         "damage": [],
@@ -171,9 +176,11 @@
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: (sem texto)"
+          "L100: gatilho (finalizar inimigo ou Acerto Crítico) sem campo."
         ],
-        "note": ""
+        "maneuver": null,
+        "source": "Respiração da Água.md:L100; Respiração da Água.md:L96; Respiração da Água.md:L98; Respiração da Água.md:L102; Respiração da Água.md:L104",
+        "note": "Todos os Níveis - Sempre que finalizar um inimigo ou realizar um Acerto Crítico, poderá executar imediatamente um Ataque Padrão contra outro inimigo que esteja a uma distância máxima equivalente ao seu Deslocamento Padrão. 1 PDR."
       },
       {
         "level": 4,
@@ -181,12 +188,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Água.md",
+        "mechanic": "ataque-extra",
         "cost": {
           "pdr": 1,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -201,7 +208,7 @@
           "perAttackRoll": false,
           "vs": "nenhum",
           "critical": "nenhum",
-          "extraAttacks": 0,
+          "extraAttacks": 1,
           "conditionalBonus": []
         },
         "damage": [],
@@ -221,17 +228,20 @@
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: (sem texto)"
+          "L100: gatilho (finalizar inimigo ou Acerto Crítico) sem campo."
         ],
-        "note": ""
+        "maneuver": null,
+        "source": "Respiração da Água.md:L100; Respiração da Água.md:L96; Respiração da Água.md:L98; Respiração da Água.md:L102; Respiração da Água.md:L104",
+        "note": "Todos os Níveis - Sempre que finalizar um inimigo ou realizar um Acerto Crítico, poderá executar imediatamente um Ataque Padrão contra outro inimigo que esteja a uma distância máxima equivalente ao seu Deslocamento Padrão. 1 PDR."
       }
     ],
     "variants": [],
     "effects": [],
-    "uncertain": [
-      "\"poderá executar imediatamente um Ataque Padrão... 1 PDR\" (L100–102): lido como custo da Forma; a ficha não separa ativação de execução extra."
+    "uncertain": [],
+    "unresolved": [
+      "L100: todos os níveis: ao finalizar um inimigo ou acertar Acerto Crítico, executa imediatamente um Ataque Padrão contra outro inimigo a distância máxima igual ao Deslocamento Padrão; a reativação em sucesso custa 1 PDR de novo.",
+      "L104: cada ativação corresponde a um único ataque; a reativação sucessiva é um efeito próprio desta técnica."
     ],
-    "unresolved": [],
     "source": "Respiração da Água.md"
   },
   "folder": "5f7e27fff93f7237",

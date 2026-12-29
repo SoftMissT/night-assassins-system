@@ -1,9 +1,9 @@
 {
   "_id": "8c391ecc008a4a00",
   "_key": "!items!8c391ecc008a4a00",
-  "name": "1ª Forma - Serpentino Duplo",
+  "name": "1º Estilo - Serpentino Duplo",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_pedra.webp",
   "system": {
     "breathing": "pedra",
     "catalogId": "pedra_01",
@@ -11,7 +11,7 @@
     "groupKey": "",
     "variantLabel": "",
     "order": 1,
-    "name": "1ª Forma - Serpentino Duplo",
+    "name": "1º Estilo - Serpentino Duplo",
     "nameJp": "Ichi no Kata - Jamongan Sōkyoku",
     "sheet": "Respiração da Pedra.md:L45-L67",
     "maneuver": {
@@ -23,6 +23,7 @@
     },
     "requiredBreathingLevel": 1,
     "levelsShared": false,
+    "niveisSaoQuantidade": false,
     "note": "",
     "levels": [
       {
@@ -36,6 +37,7 @@
           "pdr": 1,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -122,6 +124,7 @@
         "unresolved": [
           "L65: o Dano de Ferida reduz o PDV Máximo do inimigo e só vale para o dano adicional: efeito de Ferida sem campo."
         ],
+        "maneuver": null,
         "source": "Respiração da Pedra.md:L58; Respiração da Pedra.md:L51; Respiração da Pedra.md:L53; Respiração da Pedra.md:L55; Respiração da Pedra.md:L56; Respiração da Pedra.md:L63; Respiração da Pedra.md:L65; Respiração da Pedra.md:L67",
         "note": "Nível 1 - Acrescenta 1d4 de Dano de Ferida + 1d6 de Concussão. 1 PDR."
       },
@@ -136,6 +139,7 @@
           "pdr": 2,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -222,6 +226,7 @@
         "unresolved": [
           "L65: o Dano de Ferida reduz o PDV Máximo do inimigo e só vale para o dano adicional: efeito de Ferida sem campo."
         ],
+        "maneuver": null,
         "source": "Respiração da Pedra.md:L59; Respiração da Pedra.md:L51; Respiração da Pedra.md:L53; Respiração da Pedra.md:L55; Respiração da Pedra.md:L56; Respiração da Pedra.md:L63; Respiração da Pedra.md:L65; Respiração da Pedra.md:L67",
         "note": "Nível 2 - O dano adicional aumenta para 1d6 de Ferida + 2d6 de Concussão. 2 PDR."
       },
@@ -236,6 +241,7 @@
           "pdr": 2,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -322,6 +328,7 @@
         "unresolved": [
           "L65: o Dano de Ferida reduz o PDV Máximo do inimigo e só vale para o dano adicional: efeito de Ferida sem campo."
         ],
+        "maneuver": null,
         "source": "Respiração da Pedra.md:L60; Respiração da Pedra.md:L51; Respiração da Pedra.md:L53; Respiração da Pedra.md:L55; Respiração da Pedra.md:L56; Respiração da Pedra.md:L63; Respiração da Pedra.md:L65; Respiração da Pedra.md:L67",
         "note": "Nível 3 - O dano adicional aumenta para 2d4 de Ferida + 3d6 de Concussão. 2 PDR."
       },
@@ -336,6 +343,7 @@
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -424,6 +432,7 @@
         "unresolved": [
           "L65: o Dano de Ferida reduz o PDV Máximo do inimigo e só vale para o dano adicional: efeito de Ferida sem campo."
         ],
+        "maneuver": null,
         "source": "Respiração da Pedra.md:L61; Respiração da Pedra.md:L51; Respiração da Pedra.md:L53; Respiração da Pedra.md:L55; Respiração da Pedra.md:L56; Respiração da Pedra.md:L63; Respiração da Pedra.md:L65; Respiração da Pedra.md:L67",
         "note": "Nível 4 - O dano adicional aumenta para 2d4 de Ferida + 4d6 + FOR de Concussão. 3 PDR."
       }

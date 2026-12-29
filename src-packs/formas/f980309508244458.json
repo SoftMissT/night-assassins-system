@@ -1,9 +1,9 @@
 {
   "_id": "f980309508244458",
   "_key": "!items!f980309508244458",
-  "name": "2ª Forma - Esfera de Raios",
+  "name": "2º Estilo - Esfera de Raios",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_trovao.webp",
   "system": {
     "breathing": "trovao",
     "catalogId": "trovao_02",
@@ -11,7 +11,7 @@
     "groupKey": "",
     "variantLabel": "",
     "order": 2,
-    "name": "2ª Forma - Esfera de Raios",
+    "name": "2º Estilo - Esfera de Raios",
     "nameJp": "Ni no Kata - Inadama",
     "sheet": "Respiração do Trovão.md:L124-L152",
     "maneuver": {
@@ -23,6 +23,7 @@
     },
     "requiredBreathingLevel": 1,
     "levelsShared": false,
+    "niveisSaoQuantidade": false,
     "note": "",
     "levels": [
       {
@@ -36,6 +37,7 @@
           "pdr": 5,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -110,8 +112,9 @@
         ],
         "choice": [],
         "unresolved": [],
-        "source": "Respiração do Trovão.md:L132; Respiração do Trovão.md:L134; Respiração do Trovão.md:L136; Respiração do Trovão.md:L140; Respiração do Trovão.md:L148; Respiração do Trovão.md:L150; Respiração do Trovão.md:L152",
-        "note": "Requisito: DEX 3 ou superior."
+        "maneuver": null,
+        "source": "Respiração do Trovão.md:L140; Respiração do Trovão.md:L132; Respiração do Trovão.md:L134; Respiração do Trovão.md:L136; Respiração do Trovão.md:L148; Respiração do Trovão.md:L150; Respiração do Trovão.md:L152",
+        "note": "Nível 1 - Executa cinco ataques, cada um causando 1d4 de Dano Cortante. Recebe até 4 pontos de Energia por execução. 5 PDR."
       },
       {
         "level": 2,
@@ -124,6 +127,7 @@
           "pdr": 5,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -216,8 +220,9 @@
         ],
         "choice": [],
         "unresolved": [],
-        "source": "Respiração do Trovão.md:L132; Respiração do Trovão.md:L134; Respiração do Trovão.md:L136; Respiração do Trovão.md:L138; Respiração do Trovão.md:L142; Respiração do Trovão.md:L148; Respiração do Trovão.md:L150; Respiração do Trovão.md:L152",
-        "note": "Requisito: DEX 3 ou superior."
+        "maneuver": null,
+        "source": "Respiração do Trovão.md:L142; Respiração do Trovão.md:L132; Respiração do Trovão.md:L134; Respiração do Trovão.md:L136; Respiração do Trovão.md:L138; Respiração do Trovão.md:L148; Respiração do Trovão.md:L150; Respiração do Trovão.md:L152",
+        "note": "Nível 2 - O dano aumenta para 1d6 Cortante por ataque. Os dois primeiros golpes recebem Vantagem. Recebe até 4 pontos de Energia por execução. 5 PDR."
       },
       {
         "level": 3,
@@ -230,6 +235,7 @@
           "pdr": 5,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -339,8 +345,9 @@
         ],
         "choice": [],
         "unresolved": [],
-        "source": "Respiração do Trovão.md:L132; Respiração do Trovão.md:L134; Respiração do Trovão.md:L136; Respiração do Trovão.md:L138; Respiração do Trovão.md:L144; Respiração do Trovão.md:L148; Respiração do Trovão.md:L150; Respiração do Trovão.md:L152",
-        "note": "Requisito: DEX 3 ou superior."
+        "maneuver": null,
+        "source": "Respiração do Trovão.md:L144; Respiração do Trovão.md:L132; Respiração do Trovão.md:L134; Respiração do Trovão.md:L136; Respiração do Trovão.md:L138; Respiração do Trovão.md:L148; Respiração do Trovão.md:L150; Respiração do Trovão.md:L152",
+        "note": "Nível 3 - Mantém os cinco ataques de 1d6 Cortante, com Vantagem nos dois primeiros. Cada golpe bem-sucedido acrescenta +1 de Dano Trovejante. Recebe até 4 pontos de Energia por execução. 5 PDR."
       },
       {
         "level": 4,
@@ -353,6 +360,7 @@
           "pdr": 5,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -462,8 +470,9 @@
         ],
         "choice": [],
         "unresolved": [],
-        "source": "Respiração do Trovão.md:L132; Respiração do Trovão.md:L134; Respiração do Trovão.md:L136; Respiração do Trovão.md:L138; Respiração do Trovão.md:L146; Respiração do Trovão.md:L148; Respiração do Trovão.md:L150; Respiração do Trovão.md:L152",
-        "note": "Requisito: DEX 3 ou superior."
+        "maneuver": null,
+        "source": "Respiração do Trovão.md:L146; Respiração do Trovão.md:L132; Respiração do Trovão.md:L134; Respiração do Trovão.md:L136; Respiração do Trovão.md:L138; Respiração do Trovão.md:L148; Respiração do Trovão.md:L150; Respiração do Trovão.md:L152",
+        "note": "Nível 4 - O dano aumenta para 1d8 Cortante por ataque. Mantém a Vantagem nos dois primeiros golpes e acrescenta +2 de Dano Trovejante a cada acerto. Recebe até 4 pontos de Energia por execução. 5 PDR."
       }
     ],
     "variants": [],

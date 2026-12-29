@@ -3,7 +3,7 @@
   "_key": "!items!bb0fbd9c3c112dfc",
   "name": "7º Estilo - Gota de Chuva Penetrante",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_agua.webp",
   "system": {
     "breathing": "agua",
     "catalogId": "agua_07",
@@ -11,9 +11,9 @@
     "groupKey": "",
     "variantLabel": "",
     "order": 7,
-    "name": "Gota de Chuva Penetrante",
-    "nameJp": "",
-    "sheet": "Respiração da Água.md:152",
+    "name": "7º Estilo - Gota de Chuva Penetrante",
+    "nameJp": "Shichi no Kata - Shizuku wa Mondzuki",
+    "sheet": "Respiração da Água.md:L152-L170",
     "maneuver": {
       "label": "Reação",
       "mode": "one",
@@ -23,7 +23,8 @@
     },
     "requiredBreathingLevel": 1,
     "levelsShared": false,
-    "note": "Shichi no Kata - Shizuku wa Mondzuki Tipo de Manobra: Reação Ao receber uma ofensiva inimiga, o praticante concentra sua precisão em movimentos defensivos capazes de interceptar golpes sucessivos. A técnica deverá ser declarada antes da rolagem de Acerto do inimigo. Seu bônus defensivo será aplicado a todos os ataques direcionados ao praticante que pertençam à mesma ação inimiga. Combinação com o 6º Estilo: O contra-ataque somente poderá ser realizado caso o praticante ainda possua sua Ação de Ataque disponível.",
+    "niveisSaoQuantidade": false,
+    "note": "",
     "levels": [
       {
         "level": 1,
@@ -31,12 +32,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Água.md",
+        "mechanic": "utilidade",
         "cost": {
           "pdr": 2,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -57,7 +58,25 @@
         "damage": [],
         "test": null,
         "apply": [],
-        "buff": [],
+        "buff": [
+          {
+            "target": "self",
+            "stat": "bloqueio",
+            "value": 0,
+            "dice": "",
+            "attr": "INT",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "reacao",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
         "resource": [],
         "limits": {
           "perTurn": null,
@@ -70,9 +89,9 @@
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 1 - Acrescenta INT às rolagens de Bloqueio contra os ataques da ação inimiga. 2 PDR."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração da Água.md:L162; Respiração da Água.md:L158; Respiração da Água.md:L160",
         "note": "Nível 1 - Acrescenta INT às rolagens de Bloqueio contra os ataques da ação inimiga. 2 PDR."
       },
       {
@@ -81,12 +100,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Água.md",
+        "mechanic": "utilidade",
         "cost": {
           "pdr": 2,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -107,7 +126,25 @@
         "damage": [],
         "test": null,
         "apply": [],
-        "buff": [],
+        "buff": [
+          {
+            "target": "self",
+            "stat": "bloqueio",
+            "value": 0,
+            "dice": "",
+            "attr": "INT",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "reacao",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
         "resource": [],
         "limits": {
           "perTurn": null,
@@ -120,9 +157,9 @@
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 2 - Igual ao nível anterior. 2 PDR."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração da Água.md:L164; Respiração da Água.md:L158; Respiração da Água.md:L160",
         "note": "Nível 2 - Igual ao nível anterior. 2 PDR."
       },
       {
@@ -131,12 +168,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Água.md",
+        "mechanic": "utilidade",
         "cost": {
           "pdr": 2,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -157,7 +194,25 @@
         "damage": [],
         "test": null,
         "apply": [],
-        "buff": [],
+        "buff": [
+          {
+            "target": "self",
+            "stat": "bloqueio",
+            "value": 0,
+            "dice": "",
+            "attr": "INT",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "reacao",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
         "resource": [],
         "limits": {
           "perTurn": null,
@@ -168,11 +223,18 @@
         "area": null,
         "move": null,
         "range": null,
-        "requires": [],
+        "requires": [
+          {
+            "kind": "bloqueio-sucedido",
+            "value": "6º Estilo por metade do custo, após Bloqueio bem-sucedido"
+          }
+        ],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 3 - Igual ao nível anterior. Após um Bloqueio bem-sucedido, poderá executar imediatamente o 6º Estilo, pagando metade de seu custo normal. 2 PDR, além do custo reduzido do 6º Estilo."
+          "L166: após um Bloqueio bem-sucedido, executa imediatamente o 6º Estilo pagando metade de seu custo; custo reduzido sem campo (o PDR desta linha é o próprio da Gota)."
         ],
+        "maneuver": null,
+        "source": "Respiração da Água.md:L166; Respiração da Água.md:L158; Respiração da Água.md:L160; Respiração da Água.md:L170",
         "note": "Nível 3 - Igual ao nível anterior. Após um Bloqueio bem-sucedido, poderá executar imediatamente o 6º Estilo, pagando metade de seu custo normal. 2 PDR, além do custo reduzido do 6º Estilo."
       },
       {
@@ -181,12 +243,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Água.md",
+        "mechanic": "utilidade",
         "cost": {
           "pdr": 2,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -207,7 +269,25 @@
         "damage": [],
         "test": null,
         "apply": [],
-        "buff": [],
+        "buff": [
+          {
+            "target": "self",
+            "stat": "bloqueio",
+            "value": 0,
+            "dice": "",
+            "attr": "INT",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "reacao",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
         "resource": [],
         "limits": {
           "perTurn": null,
@@ -218,18 +298,28 @@
         "area": null,
         "move": null,
         "range": null,
-        "requires": [],
+        "requires": [
+          {
+            "kind": "bloqueio-sucedido",
+            "value": "6º Estilo por metade do custo, após Bloqueio bem-sucedido"
+          }
+        ],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 4 - Igual ao nível anterior, mantendo a possibilidade de utilizar o 6º Estilo por metade de seu custo. 2 PDR, além do custo reduzido do 6º Estilo."
+          "L168: mantém a possibilidade do 6º Estilo por metade do custo (sem campo)."
         ],
+        "maneuver": null,
+        "source": "Respiração da Água.md:L168; Respiração da Água.md:L158; Respiração da Água.md:L160; Respiração da Água.md:L170",
         "note": "Nível 4 - Igual ao nível anterior, mantendo a possibilidade de utilizar o 6º Estilo por metade de seu custo. 2 PDR, além do custo reduzido do 6º Estilo."
       }
     ],
     "variants": [],
     "effects": [],
     "uncertain": [],
-    "unresolved": [],
+    "unresolved": [
+      "L160: a declaração precisa ser feita antes da rolagem de Acerto do inimigo; o bônus vale para todos os ataques da mesma ação inimiga.",
+      "L170: o contra-ataque (6º Estilo a metade do custo) só pode ser feito se o praticante ainda tiver a Ação de Ataque disponível."
+    ],
     "source": "Respiração da Água.md"
   },
   "folder": "5f7e27fff93f7237",

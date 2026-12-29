@@ -3,7 +3,7 @@
   "_key": "!items!d7c11d6347e67d07",
   "name": "7ª Hora - Atrasado",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_tempo.webp",
   "system": {
     "breathing": "tempo",
     "catalogId": "tempo_07",
@@ -11,9 +11,9 @@
     "groupKey": "",
     "variantLabel": "",
     "order": 7,
-    "name": "Atrasado",
-    "nameJp": "",
-    "sheet": "Respiração do Tempo.md:167",
+    "name": "7ª Hora - Atrasado",
+    "nameJp": "Shichi no Jikan - Osoi",
+    "sheet": "Respiração do Tempo.md:L167-L190",
     "maneuver": {
       "label": "Especial",
       "mode": "one",
@@ -23,7 +23,8 @@
     },
     "requiredBreathingLevel": 1,
     "levelsShared": false,
-    "note": "Shichi no Jikan - Osoi Tipo de Manobra: Especial Custo: 3 PDR. O praticante acelera um ataque, sacrificando sua capacidade de defesa imediata. O bônus é determinado pelo relógio real. Recebe o valor obtido no próximo Acerto realizado neste turno, mas sofre uma penalidade equivalente em sua próxima Esquiva ou Bloqueio até o final do turno seguinte. O horário é registrado na ativação. Mudanças posteriores do relógio não alteram o bônus. Não pode acumular duas ativações da técnica.",
+    "niveisSaoQuantidade": false,
+    "note": "",
     "levels": [
       {
         "level": 1,
@@ -32,11 +33,11 @@
         "push": null,
         "gap": "",
         "mechanic": "texto",
-        "source": "Respiração do Tempo.md",
         "cost": {
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -71,8 +72,10 @@
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 1: Último dígito dos minutos, máximo +2."
+          "L177: bônus pelo relógio real (último dígito dos minutos, máx. +2); o contrato não lê relógio."
         ],
+        "maneuver": null,
+        "source": "Respiração do Tempo.md:L177; Respiração do Tempo.md:L171; Respiração do Tempo.md:L175; Respiração do Tempo.md:L186; Respiração do Tempo.md:L188; Respiração do Tempo.md:L190",
         "note": "Nível 1: Último dígito dos minutos, máximo +2."
       },
       {
@@ -82,11 +85,11 @@
         "push": null,
         "gap": "",
         "mechanic": "texto",
-        "source": "Respiração do Tempo.md",
         "cost": {
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -121,8 +124,10 @@
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 2: Último dígito dos minutos ou primeiro dígito da hora, máximo +3."
+          "L179: dígito dos minutos ou primeiro dígito da hora, máx. +3; relógio sem campo."
         ],
+        "maneuver": null,
+        "source": "Respiração do Tempo.md:L179; Respiração do Tempo.md:L171; Respiração do Tempo.md:L175; Respiração do Tempo.md:L186; Respiração do Tempo.md:L188; Respiração do Tempo.md:L190",
         "note": "Nível 2: Último dígito dos minutos ou primeiro dígito da hora, máximo +3."
       },
       {
@@ -132,11 +137,11 @@
         "push": null,
         "gap": "",
         "mechanic": "texto",
-        "source": "Respiração do Tempo.md",
         "cost": {
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -171,8 +176,10 @@
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 3: Mesma escolha, máximo +4."
+          "L181: mesma escolha, máx. +4; relógio sem campo."
         ],
+        "maneuver": null,
+        "source": "Respiração do Tempo.md:L181; Respiração do Tempo.md:L171; Respiração do Tempo.md:L175; Respiração do Tempo.md:L186; Respiração do Tempo.md:L188; Respiração do Tempo.md:L190",
         "note": "Nível 3: Mesma escolha, máximo +4."
       },
       {
@@ -182,11 +189,11 @@
         "push": null,
         "gap": "",
         "mechanic": "texto",
-        "source": "Respiração do Tempo.md",
         "cost": {
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -221,19 +228,27 @@
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 4: Mesma escolha, máximo +5."
+          "L183: mesma escolha, máx. +5; relógio sem campo."
         ],
+        "maneuver": null,
+        "source": "Respiração do Tempo.md:L183; Respiração do Tempo.md:L171; Respiração do Tempo.md:L175; Respiração do Tempo.md:L186; Respiração do Tempo.md:L188; Respiração do Tempo.md:L190",
         "note": "Nível 4: Mesma escolha, máximo +5."
       }
     ],
     "variants": [],
     "effects": [],
     "uncertain": [],
-    "unresolved": [],
+    "unresolved": [
+      "L171: custo fixo de 3 PDR para as quatro intensidades (a linha de custo é a mesma).",
+      "L175-L183: o bônus vem do relógio real: último dígito dos minutos (máx. +2 no Nível 1; máx. +3, +4 e +5 nos Níveis 2 a 4); o contrato não lê o relógio.",
+      "L186: recebe o valor no próximo Acerto neste turno; sofre penalidade equivalente na próxima Esquiva ou Bloqueio até o final do turno seguinte.",
+      "L188: o horário é registrado na ativação; mudanças posteriores do relógio não alteram o bônus.",
+      "L190: não pode acumular duas ativações da técnica."
+    ],
     "source": "Respiração do Tempo.md"
   },
   "folder": "6af11245b33e6ef3",
-  "sort": 50,
+  "sort": 60,
   "flags": {},
   "effects": [],
   "_stats": {}

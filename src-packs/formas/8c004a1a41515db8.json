@@ -3,7 +3,7 @@
   "_key": "!items!8c004a1a41515db8",
   "name": "5ª Presa - Executor Maluco",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_besta.webp",
   "system": {
     "breathing": "besta",
     "catalogId": "besta_05",
@@ -11,9 +11,9 @@
     "groupKey": "",
     "variantLabel": "",
     "order": 5,
-    "name": "Executor Maluco",
-    "nameJp": "",
-    "sheet": "Respiração da Besta.md:108",
+    "name": "5ª Presa - Executor Maluco",
+    "nameJp": "Go no Kiba - Kuruizaki",
+    "sheet": "Respiração da Besta.md:L110-L132",
     "maneuver": {
       "label": "Ataque",
       "mode": "one",
@@ -23,7 +23,8 @@
     },
     "requiredBreathingLevel": 1,
     "levelsShared": false,
-    "note": "Go no Kiba - Kuruizaki Tipo de Manobra: Ataque O praticante executa uma sequência de cortes horizontais descontrolados, formando um ciclone de lâminas que atinge inimigos e aliados. A técnica alcança até 3m para cada lado e 5m à frente do praticante. Todos os personagens na área deverão realizar um teste de Esquiva contra a CD indicada. O praticante escolhe entre DEX e FOR para determinar a CD. A escolha vale para todos os alvos daquela execução. Combinação com a 4ª Presa: Os ataques adicionais de Triture em Pedaços poderão ser executados como novos ciclones, reproduzindo o dano e a área de Executor Maluco. Cada ciclone deverá ser resolvido separadamente, incluindo os testes de Esquiva dos aliados presentes na área.",
+    "niveisSaoQuantidade": false,
+    "note": "",
     "levels": [
       {
         "level": 1,
@@ -31,12 +32,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Besta.md",
+        "mechanic": "ataque-area",
         "cost": {
           "pdr": 2,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -54,8 +55,41 @@
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
-        "test": null,
+        "damage": [
+          {
+            "dice": "2d10",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Cortante",
+            "scope": "area",
+            "when": "falha-no-teste",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": {
+          "attr": "ESQUIVA",
+          "cd": {
+            "base": 10,
+            "attrs": [
+              "DEX"
+            ],
+            "levelHalf": false,
+            "fromRoll": "",
+            "perDamage": null
+          },
+          "onSuccess": "nada",
+          "onFail": "dano",
+          "once": "nenhum",
+          "who": "alvo"
+        },
         "apply": [],
         "buff": [],
         "resource": [],
@@ -65,14 +99,26 @@
           "perRound": null,
           "cooldown": null
         },
-        "area": null,
+        "area": {
+          "shape": "linha",
+          "radius": null,
+          "length": 5,
+          "maxTargets": null,
+          "includesAllies": true,
+          "turns": null
+        },
         "move": null,
         "range": null,
         "requires": [],
-        "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 1 - CD 10 + DEX ou FOR do praticante. Alvos que falharem recebem 2d10 de Dano Cortante. 2 PDR."
+        "choice": [
+          "DEX",
+          "FOR"
         ],
+        "unresolved": [
+          "L120: \"CD 10 + DEX ou FOR\": a escolha de atributo tem uma só entrada em attrs; a escolha fica em choice (ver L128)."
+        ],
+        "maneuver": null,
+        "source": "Respiração da Besta.md:L120; Respiração da Besta.md:L118; Respiração da Besta.md:L128; Respiração da Besta.md:L132",
         "note": "Nível 1 - CD 10 + DEX ou FOR do praticante. Alvos que falharem recebem 2d10 de Dano Cortante. 2 PDR."
       },
       {
@@ -81,12 +127,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Besta.md",
+        "mechanic": "ataque-area",
         "cost": {
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -104,8 +150,43 @@
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
-        "test": null,
+        "damage": [
+          {
+            "dice": "3d10",
+            "flat": 0,
+            "attrs": [
+              "FOR"
+            ],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Cortante",
+            "scope": "area",
+            "when": "falha-no-teste",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": {
+          "attr": "ESQUIVA",
+          "cd": {
+            "base": 10,
+            "attrs": [
+              "DEX"
+            ],
+            "levelHalf": false,
+            "fromRoll": "",
+            "perDamage": null
+          },
+          "onSuccess": "nada",
+          "onFail": "dano",
+          "once": "nenhum",
+          "who": "alvo"
+        },
         "apply": [],
         "buff": [],
         "resource": [],
@@ -115,14 +196,26 @@
           "perRound": null,
           "cooldown": null
         },
-        "area": null,
+        "area": {
+          "shape": "linha",
+          "radius": null,
+          "length": 5,
+          "maxTargets": null,
+          "includesAllies": true,
+          "turns": null
+        },
         "move": null,
         "range": null,
         "requires": [],
-        "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 2 - O dano aumenta para 3d10 + FOR. 3 PDR."
+        "choice": [
+          "DEX",
+          "FOR"
         ],
+        "unresolved": [
+          "L122: o tipo Cortante é herdado do N1 (a linha não repete o tipo)."
+        ],
+        "maneuver": null,
+        "source": "Respiração da Besta.md:L122; Respiração da Besta.md:L118; Respiração da Besta.md:L128; Respiração da Besta.md:L132",
         "note": "Nível 2 - O dano aumenta para 3d10 + FOR. 3 PDR."
       },
       {
@@ -131,12 +224,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Besta.md",
+        "mechanic": "ataque-area",
         "cost": {
           "pdr": 4,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -154,8 +247,44 @@
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
-        "test": null,
+        "damage": [
+          {
+            "dice": "5d10",
+            "flat": 0,
+            "attrs": [
+              "FOR",
+              "DEX"
+            ],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Cortante",
+            "scope": "area",
+            "when": "falha-no-teste",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": {
+          "attr": "ESQUIVA",
+          "cd": {
+            "base": 12,
+            "attrs": [
+              "DEX"
+            ],
+            "levelHalf": false,
+            "fromRoll": "",
+            "perDamage": null
+          },
+          "onSuccess": "nada",
+          "onFail": "dano",
+          "once": "nenhum",
+          "who": "alvo"
+        },
         "apply": [],
         "buff": [],
         "resource": [],
@@ -165,14 +294,24 @@
           "perRound": null,
           "cooldown": null
         },
-        "area": null,
+        "area": {
+          "shape": "linha",
+          "radius": null,
+          "length": 5,
+          "maxTargets": null,
+          "includesAllies": true,
+          "turns": null
+        },
         "move": null,
         "range": null,
         "requires": [],
-        "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 3 - O dano aumenta para 5d10 + FOR + DEX, e a CD passa a ser 12 + DEX ou FOR. 4 PDR."
+        "choice": [
+          "DEX",
+          "FOR"
         ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração da Besta.md:L124; Respiração da Besta.md:L118; Respiração da Besta.md:L128; Respiração da Besta.md:L132",
         "note": "Nível 3 - O dano aumenta para 5d10 + FOR + DEX, e a CD passa a ser 12 + DEX ou FOR. 4 PDR."
       },
       {
@@ -181,12 +320,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Besta.md",
+        "mechanic": "ataque-area",
         "cost": {
           "pdr": 4,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -204,8 +343,44 @@
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
-        "test": null,
+        "damage": [
+          {
+            "dice": "6d10",
+            "flat": 0,
+            "attrs": [
+              "FOR",
+              "DEX"
+            ],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Cortante",
+            "scope": "area",
+            "when": "falha-no-teste",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": {
+          "attr": "ESQUIVA",
+          "cd": {
+            "base": 14,
+            "attrs": [
+              "DEX"
+            ],
+            "levelHalf": false,
+            "fromRoll": "",
+            "perDamage": null
+          },
+          "onSuccess": "nada",
+          "onFail": "dano",
+          "once": "nenhum",
+          "who": "alvo"
+        },
         "apply": [],
         "buff": [],
         "resource": [],
@@ -215,21 +390,35 @@
           "perRound": null,
           "cooldown": null
         },
-        "area": null,
+        "area": {
+          "shape": "linha",
+          "radius": null,
+          "length": 5,
+          "maxTargets": null,
+          "includesAllies": true,
+          "turns": null
+        },
         "move": null,
         "range": null,
         "requires": [],
-        "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 4 - O dano aumenta para 6d10 + FOR + DEX, e a CD passa a ser 14 + DEX ou FOR. 4 PDR."
+        "choice": [
+          "DEX",
+          "FOR"
         ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração da Besta.md:L126; Respiração da Besta.md:L118; Respiração da Besta.md:L128; Respiração da Besta.md:L132",
         "note": "Nível 4 - O dano aumenta para 6d10 + FOR + DEX, e a CD passa a ser 14 + DEX ou FOR. 4 PDR."
       }
     ],
     "variants": [],
     "effects": [],
     "uncertain": [],
-    "unresolved": [],
+    "unresolved": [
+      "L116: a área é de 3 m para cada lado e 5 m à frente: formato retangular, só o comprimento de 5 m é tipado (linha).",
+      "L120-L128: a CD é 10 (N1), 12 (N3) e 14 (N4) + DEX ou FOR, à escolha do praticante: o atributo da CD é um dos dois, sem campo de escolha; tipado como DEX com a escolha em choice.",
+      "L132: cada ciclone resolve-se à parte, com os testes de Esquiva dos aliados: sem campo de combinação."
+    ],
     "source": "Respiração da Besta.md"
   },
   "folder": "0eb9f7f8748557ff",

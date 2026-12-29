@@ -3,7 +3,7 @@
   "_key": "!items!c46fb9b418233475",
   "name": "12º Estilo - Colheitora de Raízes Ancestrais",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_ameixeira.webp",
   "system": {
     "breathing": "ameixeira",
     "catalogId": "",
@@ -11,9 +11,9 @@
     "groupKey": "",
     "variantLabel": "",
     "order": 12,
-    "name": "Colheitora de Raízes Ancestrais",
-    "nameJp": "",
-    "sheet": "Respiração da Ameixeira.md:385",
+    "name": "12º Estilo - Colheitora de Raízes Ancestrais",
+    "nameJp": "Jū Ni no Kata - Kodai Ne no Karite",
+    "sheet": "Respiração da Ameixeira.md:L385-L413",
     "maneuver": {
       "label": "Completa",
       "mode": "one",
@@ -23,7 +23,8 @@
     },
     "requiredBreathingLevel": 4,
     "levelsShared": false,
-    "note": "Jū Ni no Kata - Kodai Ne no Karite Tipo de Manobra: Completa Requisitos: Nível 4 de Respiração e 5 Raízes acumuladas. O praticante libera todas as suas Raízes em uma explosão de energia espiritual, fazendo raízes gigantescas emergirem do solo e esmagarem os inimigos próximos. Cada inimigo realiza um teste de FOR contra a CD da Ameixeira. Falha - Recebe o dano completo e sofre Paralisia por 1 turno. Sucesso - Recebe metade do dano e sofre Restrição de Movimentos por 1 turno. Sacrifício Supremo: Consome todas as 5 Raízes, encerrando seus benefícios até que sejam novamente acumuladas. Rebote: Após a execução, recebe 1 Ponto de Exaustão. Limite: Uma utilização por combate.",
+    "niveisSaoQuantidade": false,
+    "note": "",
     "levels": [
       {
         "level": 1,
@@ -36,6 +37,7 @@
           "pdr": null,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -70,8 +72,9 @@
         "requires": [],
         "choice": [],
         "unresolved": [],
-        "source": "Respiração da Ameixeira.md",
-        "note": "Nível 1 - Não é possível utilizar esta técnica."
+        "source": "Respiração da Ameixeira.md:L395",
+        "note": "Nível 1 - Não é possível utilizar esta técnica.",
+        "maneuver": null
       },
       {
         "level": 2,
@@ -84,6 +87,7 @@
           "pdr": null,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -118,8 +122,9 @@
         "requires": [],
         "choice": [],
         "unresolved": [],
-        "source": "Respiração da Ameixeira.md",
-        "note": "Nível 2 - Não é possível utilizar esta técnica."
+        "source": "Respiração da Ameixeira.md:L397",
+        "note": "Nível 2 - Não é possível utilizar esta técnica.",
+        "maneuver": null
       },
       {
         "level": 3,
@@ -132,6 +137,7 @@
           "pdr": null,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -166,8 +172,9 @@
         "requires": [],
         "choice": [],
         "unresolved": [],
-        "source": "Respiração da Ameixeira.md",
-        "note": "Nível 3 - Não é possível utilizar esta técnica."
+        "source": "Respiração da Ameixeira.md:L399",
+        "note": "Nível 3 - Não é possível utilizar esta técnica.",
+        "maneuver": null
       },
       {
         "level": 4,
@@ -175,13 +182,30 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Ameixeira.md",
+        "mechanic": "ataque-teste-alvo",
         "cost": {
           "pdr": 10,
           "pdrVariable": null,
           "pdrCondition": "sempre",
-          "extras": [],
+          "pdrSucesso": null,
+          "extras": [
+            {
+              "kind": "recurso",
+              "amount": 5,
+              "when": "uso",
+              "resource": "Raízes",
+              "all": true,
+              "max": null
+            },
+            {
+              "kind": "exaustao",
+              "amount": 1,
+              "when": "apos-execucao",
+              "resource": "",
+              "all": false,
+              "max": null
+            }
+          ],
           "upkeep": null,
           "pdv": null
         },
@@ -198,32 +222,114 @@
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
-        "test": null,
-        "apply": [],
+        "damage": [
+          {
+            "dice": "8d10",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Concussão",
+            "scope": "area",
+            "when": "sempre",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": {
+          "attr": "FOR",
+          "cd": {
+            "base": null,
+            "attrs": [],
+            "levelHalf": false,
+            "fromRoll": "",
+            "perDamage": null
+          },
+          "onSuccess": "metade",
+          "onFail": "dano-e-status",
+          "once": "por-ativacao",
+          "who": "alvo"
+        },
+        "apply": [
+          {
+            "status": "paralisado",
+            "dice": "",
+            "flat": 0,
+            "amountAttrs": [],
+            "perTurn": false,
+            "duration": {
+              "turns": 1,
+              "until": ""
+            },
+            "stacking": "nenhum",
+            "condition": "falha-no-teste",
+            "once": false,
+            "test": null,
+            "recover": ""
+          },
+          {
+            "status": "restricao",
+            "dice": "",
+            "flat": 0,
+            "amountAttrs": [],
+            "perTurn": false,
+            "duration": {
+              "turns": 1,
+              "until": ""
+            },
+            "stacking": "nenhum",
+            "condition": "sucesso-no-teste",
+            "once": false,
+            "test": null,
+            "recover": ""
+          }
+        ],
         "buff": [],
         "resource": [],
         "limits": {
           "perTurn": null,
-          "perCombat": null,
+          "perCombat": 1,
           "perRound": null,
           "cooldown": null
         },
-        "area": null,
+        "area": {
+          "shape": "circulo",
+          "radius": 6,
+          "length": null,
+          "maxTargets": null,
+          "includesAllies": false,
+          "turns": null
+        },
         "move": null,
         "range": null,
-        "requires": [],
-        "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 4 - Causa 8d10 de Concussão contra todos os inimigos em um raio de 6m. 10 PDR + 5 Raízes."
+        "requires": [
+          {
+            "kind": "nivel-respiracao",
+            "value": "4 (L391)"
+          },
+          {
+            "kind": "recurso-minimo",
+            "value": "5 Raízes (L391)"
+          }
         ],
+        "choice": [],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração da Ameixeira.md:L401; Respiração da Ameixeira.md:L391; Respiração da Ameixeira.md:L393; Respiração da Ameixeira.md:L403; Respiração da Ameixeira.md:L405; Respiração da Ameixeira.md:L407; Respiração da Ameixeira.md:L409; Respiração da Ameixeira.md:L411; Respiração da Ameixeira.md:L413",
         "note": "Nível 4 - Causa 8d10 de Concussão contra todos os inimigos em um raio de 6m. 10 PDR + 5 Raízes."
       }
     ],
     "variants": [],
     "effects": [],
     "uncertain": [],
-    "unresolved": [],
+    "unresolved": [
+      "L403: a CD da Ameixeira não está na ficha; o teste de FOR fica com base null."
+    ],
     "source": "Respiração da Ameixeira.md"
   },
   "folder": "e514ebf8b3c473b7",

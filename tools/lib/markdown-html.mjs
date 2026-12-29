@@ -8,10 +8,8 @@
  *  - Front matter e comentários HTML somem.
  *  - Todo texto é escapado: o resultado não contém HTML vindo da fonte.
  */
-
 const escapeHtml = (text) =>
     text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-
 const FRONT_MATTER = /^---\n([\s\S]*?)\n---[ \t]*(?:\n|$)/;
 const COMMENT = /<!--[\s\S]*?-->/g;
 const FENCE = /^ {0,3}(`{3,}|~{3,})(.*)$/;
@@ -23,23 +21,17 @@ const QUOTE = /^ {0,3}>/;
 const LIST = /^( *)([-*+]|\d{1,9}[.)])(?:[ \t]+|$)(.*)$/;
 const DELIMITER_ROW = /^\s*\|?\s*:?-+:?\s*(\|\s*:?-+:?\s*)*\|?\s*$/;
 const CALLOUT = /^\[!([\w-]+)\][+-]?[ \t]*(.*)$/;
-
 /** Remove o front matter YAML do topo, só quando o bloco tem cara de metadado (chave: valor). */
 export function stripFrontMatter(source) {
     const match = FRONT_MATTER.exec(source);
     if (!match || !/^[\w"'-]+\s*:/m.test(match[1])) return source;
     return source.slice(match[0].length);
 }
-
 /** Texto que a conversão e a divisão em seções enxergam: sem front matter, sem comentário, LF e tab de 4. */
 export const normalizeMarkdown = (source) =>
-    stripFrontMatter(source.replace(/\r\n?/g, '\n'))
-        .replace(COMMENT, '')
-        .replace(/\t/g, '    ');
-
+    stripFrontMatter(source.replace(/\r\n?/g, '\n')).replace(COMMENT, '').replace(/\t/g, '    ');
 const isBlank = (line) => line.trim() === '';
 const indentOf = (line) => /^ */.exec(line)[0].length;
-
 /** Rótulo de wikilink sem alias: `[[#Seção]]` (mesma página) mostra só a seção; `[[Pasta/Arq#Seção]]` mostra "Arq › Seção". */
 const wikiLabel = (target) => {
     const [file, heading] = target.split('#');
@@ -47,30 +39,34 @@ const wikiLabel = (target) => {
     if (!name) return heading?.trim() ?? '';
     return heading?.trim() ? `${name} › ${heading.trim()}` : name;
 };
-
 const WIKILINK = /!?\[\[([^\]|\n]+?)(?:\|([^\]\n]+))?\]\]/g;
-
 /** Troca todo wikilink pelo seu rótulo de texto. Vale também dentro de código: o Foundry enriquece `[[...]]` mesmo em <code>. */
-const wikiInText = (text) => text.replace(WIKILINK, (_, target, alias) => alias?.trim() || wikiLabel(target));
-
+const wikiInText = (text) =>
+    text.replace(WIKILINK, (_, target, alias) => alias?.trim() || wikiLabel(target));
 /** Texto de nome (título de página): sem marcação, sem wikilink, sem HTML. */
 export function plainText(markdown) {
     return markdown
-        .replace(/\[\[([^\]|#]+)(?:#[^\]|]*)?(?:\|([^\]]+))?\]\]/g, (_, t, alias) => alias?.trim() || wikiLabel(t))
+        .replace(
+            /\[\[([^\]|#]+)(?:#[^\]|]*)?(?:\|([^\]]+))?\]\]/g,
+            (_, t, alias) => alias?.trim() || wikiLabel(t)
+        )
         .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
         .replace(/\*\*|__|~~|==|`/g, '')
         .replace(/\\(.)/g, '$1')
         .trim();
 }
-
 /** Inline: código, escapes, wikilinks, links e ênfase. Trechos já resolvidos ficam fora da escapagem. */
 export function inlineHtml(text) {
     const held = [];
     const hold = (html) => `\u0000${held.push(html) - 1}\u0000`;
     let s = text;
-    s = s.replace(/`([^`\n]+)`/g, (_, code) => hold(`<code>${escapeHtml(wikiInText(code))}</code>`));
+    s = s.replace(/`([^`\n]+)`/g, (_, code) =>
+        hold(`<code>${escapeHtml(wikiInText(code))}</code>`)
+    );
     s = s.replace(/\\([\\`*_{}[\]()#+\-.!|<>~=&$])/g, (_, ch) => hold(escapeHtml(ch)));
-    s = s.replace(WIKILINK, (_, target, alias) => hold(escapeHtml(alias?.trim() || wikiLabel(target))));
+    s = s.replace(WIKILINK, (_, target, alias) =>
+        hold(escapeHtml(alias?.trim() || wikiLabel(target)))
+    );
     s = s.replace(/\[([^\]\n]+)\]\(([^)\s]+)\)/g, (_, label, url) =>
         hold(`<a href="${escapeHtml(url)}">${escapeHtml(label)}</a>`)
     );
@@ -83,10 +79,8 @@ export function inlineHtml(text) {
     s = s.replace(/(^|[^\w])_(?=\S)([^_\n]*?\S)_(?!\w)/g, '$1<em>$2</em>');
     return s.replace(/\u0000(\d+)\u0000/g, (_, n) => held[Number(n)]);
 }
-
 const startsBlock = (line) =>
     ATX.test(line) || FENCE.test(line) || HR.test(line) || QUOTE.test(line) || LIST.test(line);
-
 /**
  * Converte o Markdown de um arquivo inteiro em HTML.
  * Falha se restar `[[` no resultado: um wikilink não convertido viraria rolagem inline no Foundry.
@@ -142,7 +136,9 @@ function renderBlocks(lines) {
 
 function renderFence(lines, i, match, out) {
     const marker = match[1];
-    const closing = new RegExp(`^ {0,3}${marker[0] === '`' ? '`' : '~'}{${marker.length},}[ \\t]*$`);
+    const closing = new RegExp(
+        `^ {0,3}${marker[0] === '`' ? '`' : '~'}{${marker.length},}[ \\t]*$`
+    );
     const body = [];
     let j = i + 1;
     while (j < lines.length && !closing.test(lines[j])) body.push(lines[j++]);
@@ -230,7 +226,12 @@ function renderTable(lines, i, out) {
     });
     const rows = [];
     let j = i + 2;
-    while (j < lines.length && !isBlank(lines[j]) && lines[j].includes('|') && !startsBlock(lines[j])) {
+    while (
+        j < lines.length &&
+        !isBlank(lines[j]) &&
+        lines[j].includes('|') &&
+        !startsBlock(lines[j])
+    ) {
         rows.push(splitRow(lines[j]));
         j++;
     }
@@ -241,10 +242,14 @@ function renderTable(lines, i, out) {
         return `<${tag}${style}>${inlineHtml(text ?? '')}</${tag}>`;
     };
     out.push('<table>', '<thead>');
-    out.push(`<tr>${Array.from({ length: columns }, (_, k) => cell('th', head[k], k)).join('')}</tr>`);
+    out.push(
+        `<tr>${Array.from({ length: columns }, (_, k) => cell('th', head[k], k)).join('')}</tr>`
+    );
     out.push('</thead>', '<tbody>');
     for (const row of rows) {
-        out.push(`<tr>${Array.from({ length: columns }, (_, k) => cell('td', row[k], k)).join('')}</tr>`);
+        out.push(
+            `<tr>${Array.from({ length: columns }, (_, k) => cell('td', row[k], k)).join('')}</tr>`
+        );
     }
     out.push('</tbody>', '</table>');
     return j;
@@ -298,7 +303,8 @@ function renderList(lines, i, out) {
     for (const chunk of items) {
         // Lista justa: o primeiro parágrafo do item fica sem <p>, mesmo com sublista logo abaixo.
         const blocks = renderBlocks(chunk);
-        if (blocks[0]?.startsWith('<p>') && blocks[0].endsWith('</p>')) blocks[0] = blocks[0].slice(3, -4);
+        if (blocks[0]?.startsWith('<p>') && blocks[0].endsWith('</p>'))
+            blocks[0] = blocks[0].slice(3, -4);
         out.push(`<li>${blocks.join('\n')}</li>`);
     }
     out.push(`</${tag}>`);

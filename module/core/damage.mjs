@@ -35,11 +35,26 @@ export const normalizeDamageType = (t) =>
               .replace(/[\u0300-\u036f]/g, '')
               .toLowerCase(); // "Ácido" → "acido"
 /**
+ * Marcas da Regeneração Oni que o diálogo de dano também oferece (Glicínia e Nichirin). Não são tipos de dano: ficam
+ * fora de DAMAGE_TYPES (resistências, parser dos testes) e não entram na divisão de Ferida nem nas Resistências.
+ * A marca em si é lida por oniHitMarks (core/oni.mjs).
+ */
+export const MARK_DAMAGE_TYPES = Object.freeze({
+    glicinia: 'Glicínia',
+    nichirin: 'Nichirin',
+});
+export const isMarkType = (type) => Object.hasOwn(MARK_DAMAGE_TYPES, normalizeDamageType(type));
+/** Tipos normalizados de uma lista, sem as marcas de Regeneração Oni. */
+export const damageTypeKeys = (types) =>
+    (types ?? [])
+        .map(normalizeDamageType)
+        .filter((t) => Boolean(t) && !Object.hasOwn(MARK_DAMAGE_TYPES, t));
+/**
  * Ferida pura: every type of one damage instance is Ferida (only the PDV maximum drops). Mixed instances
  * (Ferida + another type in one value) keep the common path; an empty list is not Ferida.
  */
 export const isWoundOnly = (types) => {
-    const keys = (types ?? []).map(normalizeDamageType).filter(Boolean);
+    const keys = damageTypeKeys(types);
     return keys.length > 0 && keys.every((t) => t === 'ferida');
 };
 /**
@@ -50,10 +65,16 @@ export const isWoundOnly = (types) => {
  * 0 carries none.
  */
 export function damageBuckets(components) {
-    const out = { common: 0, types: [], wound: 0, hasWound: false, ambiguous: false };
+    const out = {
+        common: 0,
+        types: [],
+        wound: 0,
+        hasWound: false,
+        ambiguous: false,
+    };
     for (const c of components ?? []) {
         const amount = Math.max(0, Math.trunc(Number(c?.amount) || 0));
-        const keys = (c?.types ?? []).map(normalizeDamageType).filter(Boolean);
+        const keys = damageTypeKeys(c?.types);
         if (amount > 0 && keys.includes('ferida')) out.hasWound = true;
         if (isWoundOnly(keys)) {
             out.wound += amount;
@@ -78,8 +99,45 @@ export function damageFormulas(entries, attributes = {}) {
         list.filter((e) => isWoundOnly(e.types)),
         attributes
     ).formula;
-    if (wound && !formula) return { formula: wound, types: ['ferida'], woundFormula: '', invalid };
-    return { formula, types: entriesTypes(common), woundFormula: wound, invalid };
+    // Marcas de Regeneração Oni (Glicínia, Nichirin) valem para o golpe inteiro, também quando a entrada era Ferida + marca.
+    const marks = list
+        .flatMap((e) => (e.types ?? []).map(normalizeDamageType))
+        .filter((t) => Object.hasOwn(MARK_DAMAGE_TYPES, t));
+    if (wound && !formula)
+        return {
+            formula: wound,
+            types: [...new Set(['ferida', ...marks])],
+            woundFormula: '',
+            invalid,
+        };
+    return {
+        formula,
+        types: [...new Set([...entriesTypes(common), ...marks])],
+        woundFormula: wound,
+        invalid,
+    };
+}
+/**
+ * Marcas do golpe inteiro: entram em toda parte com dano. A divisão de Ferida pode deixar a marca de fora da parte que
+ * sobrou (uma parte comum zerada sai da lista), e a marca tem de continuar valendo para o Oni.
+ */
+export function carryMarkTypes(parts, types) {
+    const marks = [
+        ...new Set(
+            (types ?? [])
+                .map(normalizeDamageType)
+                .filter((t) => Object.hasOwn(MARK_DAMAGE_TYPES, t))
+        ),
+    ];
+    if (!marks.length) return parts;
+    return parts.map((p) =>
+        p.amount > 0
+            ? {
+                  ...p,
+                  types: [...new Set([...(p.types ?? []), ...marks])],
+              }
+            : p
+    );
 }
 /**
  * Splits a rolled total that already includes its Ferida share: "half" = metade arredondada para cima (Sol), a number =
@@ -91,8 +149,14 @@ export function splitWound(total, share, types = []) {
     const wound = Math.min(all, Math.max(0, asked));
     const common = types.map(normalizeDamageType).filter((t) => t && t !== 'ferida');
     const parts = [
-        { amount: all - wound, types: common },
-        { amount: wound, types: ['ferida'] },
+        {
+            amount: all - wound,
+            types: common,
+        },
+        {
+            amount: wound,
+            types: ['ferida'],
+        },
     ];
     const kept = parts.filter((p) => p.amount > 0);
     return kept.length ? kept : [parts[0]];
@@ -110,7 +174,10 @@ export function halveComponents(components) {
         seen += c.amount;
         half.set(c, Math.floor(seen / 2) - before);
     }
-    return list.map((c) => ({ amount: half.get(c), types: c.types }));
+    return list.map((c) => ({
+        amount: half.get(c),
+        types: c.types,
+    }));
 }
 /**
  * Components of a chat card button. Cards posted before `data-components` existed (or with a broken value) fall back to
@@ -124,7 +191,10 @@ export function cardComponents({ components, amount, types } = {}) {
             list.length &&
             list.every((c) => Number.isFinite(c?.amount) && Array.isArray(c.types))
         )
-            return list.map((c) => ({ amount: c.amount, types: c.types }));
+            return list.map((c) => ({
+                amount: c.amount,
+                types: c.types,
+            }));
     } catch {
         // old card: no components attribute
     }
@@ -203,9 +273,11 @@ export function applyResistances(
         for (const _ of matchedVuln) total *= 2; // each vulnerability doubles
         notes.push(`Vulnerável: ${matchedVuln.map((t) => DAMAGE_TYPES[t] ?? t).join(', ')}`);
     }
-    return { total, note: notes.join(' · ') };
+    return {
+        total,
+        note: notes.join(' · '),
+    };
 }
-
 /** Empty Redução de Dano fixa (no Forma giving it). */
 export const NO_FORM_RD = Object.freeze({
     amount: 0,
@@ -213,7 +285,6 @@ export const NO_FORM_RD = Object.freeze({
     types: Object.freeze([]),
     source: '',
 });
-
 /**
  * Redução de Dano fixa de uma Forma (Respiração do Magma, Armadura do Rei): takes `amount` off the PHYSICAL common
  * damage of each hit (types in `rd.types`); Ferida is not reduced. It is NOT the Resistência de metade: it runs before
@@ -234,10 +305,20 @@ export function flatReductionCut(components, rd) {
     );
     return Math.min(amount, sum);
 }
-
 /** A Forma's Redução de Dano lasts `turns` starts of its owner's turn (the status-ticks rule); at 0 it is gone. */
 export function tickFormRd(rd) {
-    if (!(rd?.turns > 0)) return rd ?? { ...NO_FORM_RD, types: [] };
+    if (!(rd?.turns > 0))
+        return (
+            rd ?? {
+                ...NO_FORM_RD,
+                types: [],
+            }
+        );
     const [next] = ticksNext([rd]);
-    return next ?? { ...NO_FORM_RD, types: [] };
+    return (
+        next ?? {
+            ...NO_FORM_RD,
+            types: [],
+        }
+    );
 }

@@ -3,7 +3,7 @@
   "_key": "!items!199f5f0ed2bd93bc",
   "name": "3º Estilo - Impor Limites",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_corvo.webp",
   "system": {
     "breathing": "corvo",
     "catalogId": "corvo_06",
@@ -11,9 +11,9 @@
     "groupKey": "",
     "variantLabel": "",
     "order": 3,
-    "name": "Impor Limites",
-    "nameJp": "",
-    "sheet": "Respiração do Corvo.md:173",
+    "name": "3º Estilo - Impor Limites",
+    "nameJp": "San no Kata - Seigen o Kasu",
+    "sheet": "Respiração do Corvo.md:L173-L199",
     "maneuver": {
       "label": "Completa",
       "mode": "one",
@@ -23,7 +23,8 @@
     },
     "requiredBreathingLevel": 1,
     "levelsShared": false,
-    "note": "San no Kata - Seigen o Kasu Tipo de Manobra: Completa O praticante concentra sua respiração e produz a ilusão de uma grande revoada de corvos. As manifestações cobrem uma área de 5m de raio ao redor do usuário, dificultando a percepção dos inimigos e protegendo os companheiros presentes. Duração: Até o início do próximo turno do praticante. A revoada não constitui uma barreira física. Inimigos poderão atravessá-la, mas considerarão a área como terreno difícil devido à interferência visual. Aliados poderão entrar ou sair livremente, perdendo os benefícios enquanto estiverem fora da área. A técnica não remove Atordoamento, Exaustão ou outros efeitos incapacitantes. Limite: Bônus de Defesa concedidos pela própria Respiração do Corvo não poderão ultrapassar +2 quando forem aplicáveis à mesma rolagem.",
+    "niveisSaoQuantidade": false,
+    "note": "",
     "levels": [
       {
         "level": 1,
@@ -31,12 +32,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Corvo.md",
+        "mechanic": "utilidade",
         "cost": {
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -57,7 +58,25 @@
         "damage": [],
         "test": null,
         "apply": [],
-        "buff": [],
+        "buff": [
+          {
+            "target": "aliado",
+            "stat": "esquiva",
+            "value": 1,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": 1,
+            "turnsAttr": "",
+            "stacking": "nao-acumula",
+            "condition": "dentro da área de 5 m; Esquiva ou Bloqueio contra ataques à distância e Kekkijutsus à distância (L183)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
         "resource": [],
         "limits": {
           "perTurn": null,
@@ -65,14 +84,23 @@
           "perRound": null,
           "cooldown": null
         },
-        "area": null,
+        "area": {
+          "shape": "circulo",
+          "radius": 5,
+          "length": null,
+          "maxTargets": null,
+          "includesAllies": true,
+          "turns": 1
+        },
         "move": null,
         "range": null,
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 1 - Até 2 aliados dentro da área recebem +1 em Esquiva ou Bloqueio contra ataques à distância e Kekkijutsus que permitam essas Defesas. 3 PDR."
+          "L183: Esquiva ou Bloqueio à escolha do praticante: a escolha não tem campo."
         ],
+        "maneuver": null,
+        "source": "Respiração do Corvo.md:L183; Respiração do Corvo.md:L179; Respiração do Corvo.md:L191; Respiração do Corvo.md:L197; Respiração do Corvo.md:L199",
         "note": "Nível 1 - Até 2 aliados dentro da área recebem +1 em Esquiva ou Bloqueio contra ataques à distância e Kekkijutsus que permitam essas Defesas. 3 PDR."
       },
       {
@@ -81,12 +109,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Corvo.md",
+        "mechanic": "utilidade",
         "cost": {
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -107,7 +135,25 @@
         "damage": [],
         "test": null,
         "apply": [],
-        "buff": [],
+        "buff": [
+          {
+            "target": "aliado",
+            "stat": "FDV",
+            "value": 1,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": 1,
+            "turnsAttr": "",
+            "stacking": "nao-acumula",
+            "condition": "dentro da área de 5 m; testes de FDV (L185)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
         "resource": [],
         "limits": {
           "perTurn": null,
@@ -115,14 +161,23 @@
           "perRound": null,
           "cooldown": null
         },
-        "area": null,
+        "area": {
+          "shape": "circulo",
+          "radius": 5,
+          "length": null,
+          "maxTargets": null,
+          "includesAllies": true,
+          "turns": 1
+        },
         "move": null,
         "range": null,
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 2 - O benefício poderá ser concedido a até 3 aliados. Eles também recebem +1 em testes de FDV e CAR enquanto estiverem na área. 3 PDR."
+          "L185: CAR +1 dentro da área também: CAR não é atributo de buff no contrato."
         ],
+        "maneuver": null,
+        "source": "Respiração do Corvo.md:L185; Respiração do Corvo.md:L179; Respiração do Corvo.md:L191; Respiração do Corvo.md:L197; Respiração do Corvo.md:L199",
         "note": "Nível 2 - O benefício poderá ser concedido a até 3 aliados. Eles também recebem +1 em testes de FDV e CAR enquanto estiverem na área. 3 PDR."
       },
       {
@@ -131,12 +186,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Corvo.md",
+        "mechanic": "utilidade",
         "cost": {
           "pdr": 4,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -157,7 +212,25 @@
         "damage": [],
         "test": null,
         "apply": [],
-        "buff": [],
+        "buff": [
+          {
+            "target": "aliado",
+            "stat": "esquiva",
+            "value": 2,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": 1,
+            "turnsAttr": "",
+            "stacking": "nao-acumula",
+            "condition": "dentro da área de 5 m; Esquiva ou Bloqueio contra ataques à distância e Kekkijutsus à distância (L187)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
         "resource": [],
         "limits": {
           "perTurn": null,
@@ -165,28 +238,39 @@
           "perRound": null,
           "cooldown": null
         },
-        "area": null,
+        "area": {
+          "shape": "circulo",
+          "radius": 5,
+          "length": null,
+          "maxTargets": null,
+          "includesAllies": true,
+          "turns": 1
+        },
         "move": null,
         "range": null,
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 3 - O bônus de Esquiva ou Bloqueio aumenta para +2. Mantém os demais efeitos. 4 PDR."
+          "L187: Esquiva ou Bloqueio à escolha do praticante: a escolha não tem campo."
         ],
+        "maneuver": null,
+        "source": "Respiração do Corvo.md:L187; Respiração do Corvo.md:L179; Respiração do Corvo.md:L191; Respiração do Corvo.md:L197; Respiração do Corvo.md:L199",
         "note": "Nível 3 - O bônus de Esquiva ou Bloqueio aumenta para +2. Mantém os demais efeitos. 4 PDR."
       },
       {
         "level": 4,
-        "remove": [],
+        "remove": [
+          "amedrontado"
+        ],
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Corvo.md",
+        "mechanic": "utilidade",
         "cost": {
           "pdr": 5,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -207,7 +291,25 @@
         "damage": [],
         "test": null,
         "apply": [],
-        "buff": [],
+        "buff": [
+          {
+            "target": "aliado",
+            "stat": "FDV",
+            "value": 2,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": 1,
+            "turnsAttr": "",
+            "stacking": "nao-acumula",
+            "condition": "dentro da área de 5 m; testes de FDV (L189)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
         "resource": [],
         "limits": {
           "perTurn": null,
@@ -215,21 +317,33 @@
           "perRound": null,
           "cooldown": null
         },
-        "area": null,
+        "area": {
+          "shape": "circulo",
+          "radius": 5,
+          "length": null,
+          "maxTargets": null,
+          "includesAllies": true,
+          "turns": 1
+        },
         "move": null,
         "range": null,
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 4 - O bônus em testes de FDV e CAR aumenta para +2. Ao ativar a técnica, também poderá remover Amedrontado de 1 aliado dentro da área. 5 PDR."
+          "L189: CAR +2 dentro da área também: CAR não é atributo de buff no contrato.",
+          "L189: remover Amedrontado de 1 aliado dentro da área: alvo do efeito sem campo."
         ],
+        "maneuver": null,
+        "source": "Respiração do Corvo.md:L189; Respiração do Corvo.md:L179; Respiração do Corvo.md:L191; Respiração do Corvo.md:L197; Respiração do Corvo.md:L199",
         "note": "Nível 4 - O bônus em testes de FDV e CAR aumenta para +2. Ao ativar a técnica, também poderá remover Amedrontado de 1 aliado dentro da área. 5 PDR."
       }
     ],
     "variants": [],
     "effects": [],
     "uncertain": [],
-    "unresolved": [],
+    "unresolved": [
+      "L191: a revoada não é barreira e vira terreno difícil para inimigos; CAR não é atributo de buff no contrato (apenas FDV tipado)."
+    ],
     "source": "Respiração do Corvo.md"
   },
   "folder": "1608c7ad3238366b",

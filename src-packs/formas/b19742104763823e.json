@@ -1,0 +1,308 @@
+{
+  "_id": "b19742104763823e",
+  "_key": "!items!b19742104763823e",
+  "name": "1ª Forma - Valsa - 1ª Variação - Valsa Veloz",
+  "type": "form",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_sol.webp",
+  "system": {
+    "breathing": "sol",
+    "catalogId": "sol_01",
+    "itemKey": "sol.1.1",
+    "groupKey": "sol.1",
+    "variantLabel": "1ª Variação - Valsa Veloz",
+    "order": 1,
+    "name": "1ª Forma - Valsa - 1ª Variação - Valsa Veloz",
+    "nameJp": "Enbu Issen",
+    "sheet": "Respiração do Sol.md:L68-L83",
+    "maneuver": {
+      "label": "Completa",
+      "mode": "one",
+      "keys": [
+        "completa"
+      ]
+    },
+    "requiredBreathingLevel": 2,
+    "levelsShared": false,
+    "niveisSaoQuantidade": false,
+    "note": "",
+    "levels": [
+      {
+        "level": 1,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "intencional",
+        "mechanic": null,
+        "cost": {
+          "pdr": null,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "pdrSucesso": null,
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [],
+        "source": "",
+        "note": "Sem linha na ficha para este nível.",
+        "maneuver": null
+      },
+      {
+        "level": 2,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "dano-proximo-ataque",
+        "cost": {
+          "pdr": 2,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "pdrSucesso": null,
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [
+          {
+            "dice": "2d6",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Cortante",
+            "scope": "proximo-ataque",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": {
+          "distance": 3,
+          "noOA": false
+        },
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração do Sol.md:L76; Respiração do Sol.md:L74; Respiração do Sol.md:L70; Respiração do Sol.md:L83",
+        "note": "Nível 2: +2d6 Cortante. +2 PDR."
+      },
+      {
+        "level": 3,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "dano-proximo-ataque",
+        "cost": {
+          "pdr": 2,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "pdrSucesso": null,
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [
+          {
+            "dice": "3d6",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Cortante",
+            "scope": "proximo-ataque",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": {
+          "distance": 3,
+          "noOA": false
+        },
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração do Sol.md:L78; Respiração do Sol.md:L74; Respiração do Sol.md:L70; Respiração do Sol.md:L83",
+        "note": "Nível 3: +3d6 Cortante. +2 PDR."
+      },
+      {
+        "level": 4,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "dano-proximo-ataque",
+        "cost": {
+          "pdr": 3,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "pdrSucesso": null,
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [
+          {
+            "dice": "4d6",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Cortante",
+            "scope": "proximo-ataque",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": {
+          "distance": 3,
+          "noOA": false
+        },
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração do Sol.md:L80; Respiração do Sol.md:L74; Respiração do Sol.md:L70; Respiração do Sol.md:L83",
+        "note": "Nível 4: +4d6 Cortante. +3 PDR."
+      }
+    ],
+    "variants": [],
+    "effects": [],
+    "uncertain": [],
+    "unresolved": [
+      "L72: requisito \"ter presenciado a Primeira Forma do Trovão\": a ficha não tem campo de requisito de conhecimento.",
+      "L76 a L80: o custo de +2/+2/+3 PDR é somado ao custo da Valsa do mesmo nível: a soma entre Itens não é tipada.",
+      "L83: a variação mantém os efeitos da Valsa e não concede outro ataque; o ganho de Raios fica com a Valsa (não é duplicado)."
+    ],
+    "source": "Respiração do Sol.md"
+  },
+  "folder": "5d1bd541662c52de",
+  "sort": 10,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

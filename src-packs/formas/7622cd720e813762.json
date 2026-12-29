@@ -3,7 +3,7 @@
   "_key": "!items!7622cd720e813762",
   "name": "12ª Hora - Sentença de Cronos",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_tempo.webp",
   "system": {
     "breathing": "tempo",
     "catalogId": "tempo_12",
@@ -11,9 +11,9 @@
     "groupKey": "",
     "variantLabel": "",
     "order": 12,
-    "name": "Sentença de Cronos",
-    "nameJp": "",
-    "sheet": "Respiração do Tempo.md:290",
+    "name": "12ª Hora - Sentença de Cronos",
+    "nameJp": "Jū Ni no Jikan - Kuronosu no Senkoku",
+    "sheet": "Respiração do Tempo.md:L290-L325",
     "maneuver": {
       "label": "Completa",
       "mode": "one",
@@ -23,7 +23,8 @@
     },
     "requiredBreathingLevel": 2,
     "levelsShared": false,
-    "note": "Jū Ni no Jikan - Kuronosu no Senkoku Tipo de Manobra: Completa Requisito: Nível 2 de Respiração. Após percorrer todas as Horas, o praticante alcança uma percepção extraordinária do ritmo da batalha, antecipando movimentos e protegendo seus companheiros. Para ativá-la, precisa ter utilizado as outras 11 Horas ao menos uma vez durante o mesmo combate.",
+    "niveisSaoQuantidade": false,
+    "note": "",
     "levels": [
       {
         "level": 1,
@@ -36,6 +37,7 @@
           "pdr": null,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -70,8 +72,9 @@
         "requires": [],
         "choice": [],
         "unresolved": [],
-        "source": "Respiração do Tempo.md",
-        "note": "Nível 1: Indisponível."
+        "source": "Respiração do Tempo.md:L300; Respiração do Tempo.md:L293; Respiração do Tempo.md:L294; Respiração do Tempo.md:L298",
+        "note": "Nível 1: Indisponível.",
+        "maneuver": null
       },
       {
         "level": 2,
@@ -79,12 +82,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Tempo.md",
+        "mechanic": "utilidade",
         "cost": {
           "pdr": 10,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -105,7 +108,42 @@
         "damage": [],
         "test": null,
         "apply": [],
-        "buff": [],
+        "buff": [
+          {
+            "target": "self",
+            "stat": "esquiva",
+            "value": 2,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": 3,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "",
+            "minBreathingLevel": null,
+            "when": ""
+          },
+          {
+            "target": "self",
+            "stat": "bloqueio",
+            "value": 2,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": 3,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
         "resource": [],
         "limits": {
           "perTurn": null,
@@ -116,11 +154,20 @@
         "area": null,
         "move": null,
         "range": null,
-        "requires": [],
-        "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 2: +2 em Esquiva e Bloqueio por 3 turnos. 10 PDR."
+        "requires": [
+          {
+            "kind": "nivel-respiracao",
+            "value": "2"
+          },
+          {
+            "kind": "recurso-minimo",
+            "value": "horas-usadas:11"
+          }
         ],
+        "choice": [],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração do Tempo.md:L302; Respiração do Tempo.md:L293; Respiração do Tempo.md:L294; Respiração do Tempo.md:L298; Respiração do Tempo.md:L317",
         "note": "Nível 2: +2 em Esquiva e Bloqueio por 3 turnos. 10 PDR."
       },
       {
@@ -129,12 +176,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Tempo.md",
+        "mechanic": "utilidade",
         "cost": {
           "pdr": 12,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -155,7 +202,59 @@
         "damage": [],
         "test": null,
         "apply": [],
-        "buff": [],
+        "buff": [
+          {
+            "target": "self",
+            "stat": "esquiva",
+            "value": 2,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": 3,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "",
+            "minBreathingLevel": null,
+            "when": ""
+          },
+          {
+            "target": "self",
+            "stat": "bloqueio",
+            "value": 2,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": 3,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "",
+            "minBreathingLevel": null,
+            "when": ""
+          },
+          {
+            "target": "self",
+            "stat": "acerto",
+            "value": 2,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": 3,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
         "resource": [],
         "limits": {
           "perTurn": null,
@@ -166,11 +265,20 @@
         "area": null,
         "move": null,
         "range": null,
-        "requires": [],
-        "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 3: +2 em Esquiva, Bloqueio e Acerto por 3 turnos. 12 PDR."
+        "requires": [
+          {
+            "kind": "nivel-respiracao",
+            "value": "2"
+          },
+          {
+            "kind": "recurso-minimo",
+            "value": "horas-usadas:11"
+          }
         ],
+        "choice": [],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração do Tempo.md:L304; Respiração do Tempo.md:L293; Respiração do Tempo.md:L294; Respiração do Tempo.md:L298; Respiração do Tempo.md:L317",
         "note": "Nível 3: +2 em Esquiva, Bloqueio e Acerto por 3 turnos. 12 PDR."
       },
       {
@@ -179,12 +287,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Tempo.md",
+        "mechanic": "utilidade",
         "cost": {
           "pdr": 16,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -205,7 +313,59 @@
         "damage": [],
         "test": null,
         "apply": [],
-        "buff": [],
+        "buff": [
+          {
+            "target": "self",
+            "stat": "esquiva",
+            "value": 3,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": 3,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "",
+            "minBreathingLevel": null,
+            "when": ""
+          },
+          {
+            "target": "self",
+            "stat": "bloqueio",
+            "value": 3,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": 3,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "",
+            "minBreathingLevel": null,
+            "when": ""
+          },
+          {
+            "target": "self",
+            "stat": "acerto",
+            "value": 3,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": 3,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
         "resource": [],
         "limits": {
           "perTurn": null,
@@ -216,31 +376,38 @@
         "area": null,
         "move": null,
         "range": null,
-        "requires": [],
+        "requires": [
+          {
+            "kind": "nivel-respiracao",
+            "value": "2"
+          },
+          {
+            "kind": "recurso-minimo",
+            "value": "horas-usadas:11"
+          }
+        ],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 4: +3 em Esquiva, Bloqueio e Acerto por 3 turnos; Vantagem em uma rolagem de Acerto ou Defesa durante a duração. 16 PDR."
+          "L306: Vantagem em uma rolagem de Acerto ou Defesa durante a duração (sem campo de Vantagem por rolagem escolhida)."
         ],
+        "maneuver": null,
+        "source": "Respiração do Tempo.md:L306; Respiração do Tempo.md:L293; Respiração do Tempo.md:L294; Respiração do Tempo.md:L298; Respiração do Tempo.md:L317",
         "note": "Nível 4: +3 em Esquiva, Bloqueio e Acerto por 3 turnos; Vantagem em uma rolagem de Acerto ou Defesa durante a duração. 16 PDR."
       }
     ],
     "variants": [],
-    "effects": [
-      {
-        "name": "Projeção do Tempo",
-        "note": "Enquanto Sentença de Cronos estiver ativa, o praticante poderá gastar sua Ação Especial e 2 PDR para compartilhar seus bônus defensivos com um aliado a até 9m. Realiza FDV contra CD 12. Em caso de sucesso, o aliado recebe o bônus de Esquiva e Bloqueio até o final do próximo turno dele. Limite: Duas projeções por ativação de Sentença de Cronos."
-      },
-      {
-        "name": "Sinergia: Respiração da Luz",
-        "note": "Durante a ativação de Sentença de Cronos, um aliado que utilize a Respiração da Luz poderá gastar 5 PDR para receber +1 em Esquiva e Acerto durante 3 turnos. Limite: Um aliado por ativação. Sentença de Cronos não pode ser utilizada novamente antes de um Descanso Longo."
-      }
-    ],
+    "effects": [],
     "uncertain": [],
-    "unresolved": [],
+    "unresolved": [
+      "L298: para ativá-la, precisa ter usado as outras 11 Horas ao menos uma vez no mesmo combate (requisito de recurso `horas-usadas`, ver recursos-tempo.md).",
+      "L311-L317 (Projeção do Tempo): gastar a Ação Especial e 2 PDR para compartilhar bônus defensivos com aliado a até 9 m; FDV CD 12; sucesso dá o bônus até o final do próximo turno do aliado; duas projeções por ativação.",
+      "L319-L323 (Sinergia com a Luz): durante a ativação, um aliado da Respiração da Luz pode gastar 5 PDR para +1 em Esquiva e Acerto por 3 turnos; um aliado por ativação.",
+      "L325: não pode ser usada de novo antes de um Descanso Longo."
+    ],
     "source": "Respiração do Tempo.md"
   },
   "folder": "6af11245b33e6ef3",
-  "sort": 90,
+  "sort": 110,
   "flags": {},
   "effects": [],
   "_stats": {}

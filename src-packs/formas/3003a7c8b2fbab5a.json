@@ -1,0 +1,104 @@
+{
+  "_id": "3003a7c8b2fbab5a",
+  "_key": "!items!3003a7c8b2fbab5a",
+  "name": "Passiva Especial - Lucidez Estelar",
+  "type": "breathing-passive",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_estrelas.webp",
+  "system": {
+    "breathing": "estrelas",
+    "order": 1,
+    "name": "Passiva Especial - Lucidez Estelar",
+    "nameJp": "",
+    "sheet": "Respiração das Estrelas.md:Respiração das Estrelas.md:L15-L39",
+    "kind": "passiva",
+    "note": "",
+    "effects": [],
+    "uncertain": [],
+    "unresolved": [
+      "L27-L31: aumento de alcance das Formas: BUFF não tem stat de alcance; o patamar fica como nota.",
+      "L35: Curvatura Estelar (consumir 1 Constelação para ignorar penalidades de cobertura parcial): ação de custo não tem campo no recurso.",
+      "L37: o alcance adicional não aumenta os raios de área: regra de escopo não tem campo.",
+      "L25: limite de 2 por rodada tipado em limits.perRound (passiva)."
+    ],
+    "source": "Respiração das Estrelas.md:L19;L21;L23;L25;L27;L29;L31;L33;L35;L37;L39",
+    "resources": [
+      {
+        "name": "Constelações",
+        "unit": "Constelação",
+        "cap": 7,
+        "gains": [
+          {
+            "when": "acerto",
+            "amount": 1,
+            "faixa": null,
+            "per": null,
+            "damageTypes": [],
+            "condition": "acerta um inimigo a pelo menos 6 m, ou um inimigo que desconhece sua posição (L23); um mesmo ataque concede só 1 pelos gatilhos normais (L25)",
+            "bonusIfSwitch": 0
+          },
+          {
+            "when": "turno",
+            "amount": 1,
+            "faixa": null,
+            "per": null,
+            "damageTypes": [],
+            "condition": "completa uma rodada inteira fora do alcance corpo a corpo dos adversários (L23)",
+            "bonusIfSwitch": 0
+          }
+        ],
+        "losses": [
+          {
+            "when": "combate",
+            "amount": null,
+            "condition": "fim do combate ou praticante Inconsciente (L39)"
+          }
+        ],
+        "spends": [],
+        "tiers": [
+          {
+            "at": 2,
+            "buff": [],
+            "damage": [],
+            "apply": [],
+            "note": "Alcance das Formas +1,5 m (L27)"
+          },
+          {
+            "at": 4,
+            "buff": [],
+            "damage": [],
+            "apply": [],
+            "note": "Alcance total +3 m e desbloqueia Curvatura Estelar (L29, L35)"
+          },
+          {
+            "at": 6,
+            "buff": [],
+            "damage": [],
+            "apply": [],
+            "note": "Alcance total +4,5 m (L31)"
+          },
+          {
+            "at": 7,
+            "buff": [],
+            "damage": [],
+            "apply": [],
+            "note": "Permite ativar a Supernova (L33)"
+          }
+        ],
+        "recover": null,
+        "clearsAt": "combate"
+      }
+    ],
+    "states": [],
+    "limits": {
+      "perTurn": null,
+      "perCombat": null,
+      "perRound": 2,
+      "cooldown": null
+    }
+  },
+  "folder": "ed06aa77dd53468d",
+  "sort": 100,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

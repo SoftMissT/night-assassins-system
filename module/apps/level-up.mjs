@@ -7,20 +7,16 @@ import {
     MAX_NATURAL_ATTRIBUTE,
     MAX_SLAYER_LEVEL,
     ORIGINS,
-    attributeSnapshots,
     classRank,
     currentAttributes,
-    folegoMax,
     giftBonusPerLevel,
-    slayerMaxResources,
 } from '../core/progression.mjs';
-import { giftAttributeBonuses, resolveBonuses } from '../core/bonuses.mjs';
+import { slayerMaxAt } from '../core/slayer-levels.mjs';
 import { CLASSES, findClass } from '../core/classes.mjs';
 import { breathingLevel, isStage, levelEvents, patente } from '../core/levels.mjs';
-import { levelUpChatLine, shortMilestoneLabel } from '../core/milestone-summary.mjs';
+import { levelUpChatLines, shortMilestoneLabel } from '../core/milestone-summary.mjs';
 import { escapeHtml } from '../core/journal-data.mjs';
-import { chatNotice, rollToChat } from './rolls.mjs';
-
+import { chatNotice, rollToChat, nasDialog } from './rolls.mjs';
 const { DialogV2 } = foundry.applications.api;
 const ATTR_LABELS = {
     vit: 'VIT',
@@ -31,41 +27,6 @@ const ATTR_LABELS = {
     int: 'INT',
     sab: 'SAB',
 };
-
-/** Maxima for a given level and choices, using the actor's creation values. */
-function maxAt(sys, level, progression) {
-    const gift = giftAttributeBonuses(sys.gift, level, sys.giftAttr);
-    const permanent = Object.fromEntries(
-        ATTRIBUTE_IDS.map((id) => [id, sys.attributes[id] + gift[id]])
-    );
-    const snaps = attributeSnapshots(
-        permanent,
-        progression.gain3,
-        progression.gain7,
-        progression.gain13,
-        progression.gain15,
-        progression.gain19
-    );
-    const res = slayerMaxResources({
-        level,
-        origin: sys.originId,
-        snapshots: snaps,
-        gift: sys.gift,
-        level14: progression.level14,
-        level20: progression.level20,
-        mb2d6: progression.mb2d6,
-    });
-    const rosa = resolveBonuses({ metal: sys.metal, breathingLevel: breathingLevel(level) })
-        .pdrMaximo.total;
-    return {
-        pdv: res.pdv,
-        pdr: res.pdr + rosa,
-        folego: folegoMax(currentAttributes(level, snaps).fdv + sys.attributeBonus.fdv),
-        snaps,
-        permanent,
-    };
-}
-
 export async function levelUp(actor) {
     const sys = actor.system;
     const from = sys.level;
@@ -82,7 +43,6 @@ export async function levelUp(actor) {
             'A Origem desta ficha saiu do catálogo. O Mestre precisa reescolher a Origem em Correções do Mestre antes de subir de nível.'
         );
     }
-
     const to = from + 1;
     // +1 attribute at 3/7/15/19. Level 13 has none (the vanilla exception was removed); a stored gain13 is kept as is.
     const needGain = [3, 7, 15, 19].includes(to);
@@ -91,9 +51,8 @@ export async function levelUp(actor) {
     const need20 = to === 20;
     // Mestre de Batalha Rank S (§6.4): 2d6 rolled once, at level 11, flat on the PDV maximum.
     const needMb = to === 11 && sys.classId === 'classe_mb' && !(sys.progression.mb2d6 > 0);
-
-    const before = maxAt(sys, from, sys.progression);
-    const preview = maxAt(sys, to, sys.progression);
+    const before = slayerMaxAt(sys, from, sys.progression);
+    const preview = slayerMaxAt(sys, to, sys.progression);
     const current = currentAttributes(from, before.snaps);
     const gainOptions = ATTRIBUTE_IDS.filter((id) => current[id] < MAX_NATURAL_ATTRIBUTE);
     if (needGain && !gainOptions.length) {
@@ -101,7 +60,6 @@ export async function levelUp(actor) {
             'Todos os atributos estão no limite natural 7; nenhum +1 é possível.'
         );
     }
-
     const rank = classRank(to);
     // Levels 5 and 9 have no catalog milestones: skip the list/paragraph instead of rendering it empty.
     const events = levelEvents(to);
@@ -120,12 +78,15 @@ export async function levelUp(actor) {
         to >= 15
             ? `<p class="nas-muted">Extensão 15–20 (v0.3): regras em avaliação mecânica, não homologadas em combate completo.</p>`
             : '';
-
     const attrSelect = needGain
         ? `<label>+1 permanente (nível ${to})<select name="gain">${gainOptions.map((id) => `<option value="${id}">${ATTR_LABELS[id]} ${current[id]} → ${current[id] + 1}</option>`).join('')}</select></label>`
         : '';
     const classSelect = needClass
-        ? `<label>Classe / Especialização (Rank C)<select name="classId">${CLASSES.map(({ id, name }) => `<option value="${id}">${name}</option>`).join('')}</select></label>`
+        ? `<label>Classe / Especialização (Rank C)<select name="classId">${CLASSES.map(
+              ({ id, name }) => ` < option value = "${id}" > $ {
+		name
+	} < /option>`
+          ).join('')}</select > < /label>`
         : '';
     const l14Select = need14
         ? `<label>Escolha permanente do nível 14<select name="level14"><option value="pdv">+VIT×3 PDV (+${current.vit * 3})</option><option value="pdr">+FDV×2 PDR (+${current.fdv * 2})</option></select></label>`
@@ -133,11 +94,17 @@ export async function levelUp(actor) {
     const l20Select = need20
         ? `<label>Escolha permanente do nível 20<select name="level20"><option value="pdv">+VIT×3 PDV (+${current.vit * 3})</option><option value="pdr">+FDV×2 PDR (+${current.fdv * 2})</option></select></label>`
         : '';
-
-    const result = await DialogV2.wait({
-        window: { title: `${actor.name}: nível ${from} → ${to}`, icon: 'fa-solid fa-stairs' },
-        classes: ['nas-sheet', 'nas-levelup'],
-        content: `<div class="nas-levelup-body">
+    const result = await DialogV2.wait(
+        nasDialog({
+            window: {
+                title: `${actor.name}: nível ${from} → ${to}`,
+                icon: 'fa-solid fa-stairs',
+            },
+            position: {
+                width: 460,
+            },
+            classes: ['nas-sheet', 'nas-levelup'],
+            content: `<div class="nas-levelup-body">
       <p><strong>Ganho de PDV:</strong> +${preview.pdv - before.pdv} · <strong>Ganho de PDR:</strong> +${preview.pdr - before.pdr}${needGain || need14 || need20 ? ' (antes da escolha)' : ''}</p>
       <p><strong>${stageLabel}:</strong> ${patente(from)} → ${patente(to)} · <strong>Respiração:</strong> nível ${breathingLevel(to)}${breathingLevel(to) > breathingLevel(from) ? ' (sobe!)' : ''}</p>
       ${rank ? `<p><strong>Rank da Classe:</strong> ${rank}</p>` : ''}${giftNote}${fixedNote}${stageNote}
@@ -145,29 +112,35 @@ export async function levelUp(actor) {
       ${events.length ? `<ul class="nas-events">${events.map((e) => `<li><i class="fa-solid fa-flag"></i> ${shortMilestoneLabel(e.label)}</li>`).join('')}</ul>` : ''}
       <div class="nas-fields">${attrSelect}${classSelect}${l14Select}${l20Select}</div>
     </div>`,
-        buttons: [
-            {
-                action: 'up',
-                label: `Subir para o nível ${to}`,
-                default: true,
-                icon: 'fa-solid fa-check',
-                callback: (event, button) => {
-                    const f = button.form.elements;
-                    return {
-                        gain: f.gain?.value ?? '',
-                        classId: f.classId?.value ?? '',
-                        level14: f.level14?.value ?? '',
-                        level20: f.level20?.value ?? '',
-                    };
+            buttons: [
+                {
+                    action: 'up',
+                    label: `Subir para o nível ${to}`,
+                    default: true,
+                    icon: 'fa-solid fa-check',
+                    callback: (event, button) => {
+                        const f = button.form.elements;
+                        return {
+                            gain: f.gain?.value ?? '',
+                            classId: f.classId?.value ?? '',
+                            level14: f.level14?.value ?? '',
+                            level20: f.level20?.value ?? '',
+                        };
+                    },
                 },
-            },
-            { action: 'cancel', label: 'Cancelar', icon: 'fa-solid fa-xmark' },
-        ],
-        rejectClose: false,
-    });
+                {
+                    action: 'cancel',
+                    label: 'Cancelar',
+                    icon: 'fa-solid fa-xmark',
+                },
+            ],
+            rejectClose: false,
+        })
+    );
     if (!result || result === 'cancel') return;
-
-    const progression = { ...sys.progression };
+    const progression = {
+        ...sys.progression,
+    };
     if (to === 3) progression.gain3 = result.gain;
     if (to === 7) progression.gain7 = result.gain;
     if (to === 15) progression.gain15 = result.gain;
@@ -182,7 +155,7 @@ export async function levelUp(actor) {
         );
         progression.mb2d6 = roll.total;
     }
-    const after = maxAt(sys, to, progression);
+    const after = slayerMaxAt(sys, to, progression);
     const dPdv = after.pdv - before.pdv;
     const dPdr = after.pdr - before.pdr;
     const update = {
@@ -193,7 +166,7 @@ export async function levelUp(actor) {
     };
     if (needClass && result.classId) update['system.classId'] = result.classId;
     await actor.update(update);
-    // Chat: one mechanical line (numbers, patente, respiração, short milestone names). Rule prose lives in the Diário J.
+    // Chat: short lines (vitals, patente/respiração, one per mark). Rule prose lives in the Diário J.
     const marks = [
         needGain ? `+1 ${ATTR_LABELS[result.gain]}` : null,
         needClass ? `Classe: ${findClass(result.classId)?.name}` : null,
@@ -203,17 +176,31 @@ export async function levelUp(actor) {
         need20 ? `Nível 20: ${result.level20 === 'pdv' ? '+VIT×3 PDV' : '+FDV×2 PDR'}` : null,
         ...events.map((e) => shortMilestoneLabel(e.label)),
     ];
+    // O card mostra o máximo da ficha (com ajuste de bônus do ator), como o Descer: soma a diferença entre o derivado e a base.
+    const shift = {
+        pdv: Number.isFinite(sys.resources?.pdv?.max) ? sys.resources.pdv.max - before.pdv : 0,
+        pdr: Number.isFinite(sys.resources?.pdr?.max) ? sys.resources.pdr.max - before.pdr : 0,
+    };
+    const [vitals, stage, ...markLines] = levelUpChatLines({
+        before: {
+            ...before,
+            pdv: before.pdv + shift.pdv,
+            pdr: before.pdr + shift.pdr,
+        },
+        after: {
+            ...after,
+            pdv: after.pdv + shift.pdv,
+            pdr: after.pdr + shift.pdr,
+        },
+        folego: after.folego,
+        stageLabel,
+        patente: patente(to),
+        breathingLevel: breathingLevel(to),
+        marks,
+    });
     await chatNotice(
         actor,
         `<div class="nas-chat-card nas-chat-card--levelup"><h3>${escapeHtml(actor.name)} · nível ${to}</h3>
-      <p>${levelUpChatLine({
-          before,
-          after,
-          folego: after.folego,
-          stageLabel,
-          patente: patente(to),
-          breathingLevel: breathingLevel(to),
-          marks,
-      })}</p></div>`
+      <p>${escapeHtml(vitals)}</p><p>${escapeHtml(stage)}</p>${markLines.map((line) => `<p class="nas-chat-mark">${escapeHtml(line)}</p>`).join('')}</div>`
     );
 }

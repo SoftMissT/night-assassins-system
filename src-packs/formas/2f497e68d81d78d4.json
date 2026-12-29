@@ -3,7 +3,7 @@
   "_key": "!items!2f497e68d81d78d4",
   "name": "3ª Forma - Rio de Lava",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_magma.webp",
   "system": {
     "breathing": "magma",
     "catalogId": "magma_03",
@@ -23,6 +23,7 @@
     },
     "requiredBreathingLevel": 1,
     "levelsShared": false,
+    "niveisSaoQuantidade": false,
     "note": "San no Kata - Yogan Kawa Tipo de Manobra: Ataque Realiza três cortes consecutivos com a espada, lançando ondas de magma contra um inimigo a até 9m. Cada onda exige uma rolagem de Acerto contra Defesa normal. Cada onda que causar dano aplica 1 Camada de Magma. Os danos indicados abaixo substituem o dano normal da arma. O Dano de Ferida é retirado do dano já causado, não acrescentado a ele. Se as três ondas causarem dano, o alvo testa FOR (C.D. 10 + FDV do usuário) ou é Empurrado 1,5m. Críticos não aumentam o limite de Ferida nem as Camadas aplicadas.",
     "levels": [
       {
@@ -37,6 +38,7 @@
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -73,7 +75,8 @@
         "unresolved": [
           "texto da fase 2, ainda não tipado: Nível 1 - Cada onda causa 1d6 + FDV de Dano Cortante. 3 PDR."
         ],
-        "note": "Nível 1 - Cada onda causa 1d6 + FDV de Dano Cortante. 3 PDR."
+        "note": "Nível 1 - Cada onda causa 1d6 + FDV de Dano Cortante. 3 PDR.",
+        "maneuver": null
       },
       {
         "level": 2,
@@ -87,6 +90,7 @@
           "pdr": 4,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -123,7 +127,8 @@
         "unresolved": [
           "texto da fase 2, ainda não tipado: Nível 2 - Cada onda causa 1d8 + FDV de Dano Cortante. 4 PDR."
         ],
-        "note": "Nível 2 - Cada onda causa 1d8 + FDV de Dano Cortante. 4 PDR."
+        "note": "Nível 2 - Cada onda causa 1d8 + FDV de Dano Cortante. 4 PDR.",
+        "maneuver": null
       },
       {
         "level": 3,
@@ -137,6 +142,7 @@
           "pdr": 5,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -173,7 +179,8 @@
         "unresolved": [
           "texto da fase 2, ainda não tipado: Nível 3 - Cada onda causa 2d6 + FDV de Dano Cortante. Se pelo menos duas ondas causarem dano, até 2 pontos do dano causado são convertidos em Dano de Ferida. 5 PDR."
         ],
-        "note": "Nível 3 - Cada onda causa 2d6 + FDV de Dano Cortante. Se pelo menos duas ondas causarem dano, até 2 pontos do dano causado são convertidos em Dano de Ferida. 5 PDR."
+        "note": "Nível 3 - Cada onda causa 2d6 + FDV de Dano Cortante. Se pelo menos duas ondas causarem dano, até 2 pontos do dano causado são convertidos em Dano de Ferida. 5 PDR.",
+        "maneuver": null
       },
       {
         "level": 4,
@@ -187,6 +194,7 @@
           "pdr": 6,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -223,7 +231,8 @@
         "unresolved": [
           "texto da fase 2, ainda não tipado: Nível 4 - Cada onda causa 2d8 + FDV de Dano Cortante. Se pelo menos duas ondas causarem dano, até 3 pontos do dano causado são convertidos em Dano de Ferida. 6 PDR."
         ],
-        "note": "Nível 4 - Cada onda causa 2d8 + FDV de Dano Cortante. Se pelo menos duas ondas causarem dano, até 3 pontos do dano causado são convertidos em Dano de Ferida. 6 PDR."
+        "note": "Nível 4 - Cada onda causa 2d8 + FDV de Dano Cortante. Se pelo menos duas ondas causarem dano, até 3 pontos do dano causado são convertidos em Dano de Ferida. 6 PDR.",
+        "maneuver": null
       }
     ],
     "variants": [],

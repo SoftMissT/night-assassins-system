@@ -134,13 +134,15 @@ test('ficha Slayer sem chip de modo, sem "De onde vêm os atributos" e sem "Miss
     assert.match(hbs, /Anotações do jogador/);
 });
 
-test('aba Combate mostra as ações do turno logo abaixo de Acerto/Bloqueio/Esquiva/Iniciativa', () => {
+test('aba Combate abre com as ações do turno; Acerto/Bloqueio/Esquiva/Iniciativa ficam no trilho, sem repetir', () => {
+    // QA 2026-12-27 (item 5): a faixa repetida da aba Combate saiu; o trilho esquerdo tem os selos.
     const hbs = file('templates/actor/slayer-sheet.hbs');
     const start = hbs.indexOf('data-tab="combate"');
     const combat = hbs.slice(start, hbs.indexOf('data-tab="testes"'));
-    const initiative = combat.indexOf('data-action="initiative"');
     const slots = combat.indexOf('{{#each actionSlots}}');
-    assert.ok(initiative > 0 && slots > initiative, 'ações depois da linha de testes de combate');
+    assert.equal(combat.indexOf('data-action="initiative"'), -1, 'Iniciativa não se repete na aba');
+    assert.ok(hbs.slice(0, start).includes('data-action="initiative"'), 'Iniciativa segue no trilho');
+    assert.ok(slots > 0, 'ações do turno na aba');
     assert.ok(slots < combat.indexOf('Arma equipada'), 'ações antes da arma equipada');
     assert.equal(combat.match(/\{\{#each actionSlots\}\}/g)?.length, 1, 'uma faixa só na aba');
     // A aba Estados continua com os botões interativos e "Novo turno".
@@ -149,20 +151,18 @@ test('aba Combate mostra as ações do turno logo abaixo de Acerto/Bloqueio/Esqu
     assert.match(states, /data-action="resetTurn"/);
 });
 
-test('exactly eight principal reference screenshots exist (Slayer + Oni)', () => {
+test('exactly six principal reference screenshots exist (Slayer + Oni)', () => {
     const dir = new URL('assets/references/', base);
     const expected = [
         '01-personagem-visao-geral.png',
         '02-combate.png',
-        '03-testes-corrigido.png',
         '04-estados-pendente-refino.png',
         '05-inventario.png',
-        '06-diario-jornal.png',
         '07-configuracoes.png',
         '08-oni-ficha.png',
     ];
     for (const name of expected) assert.ok(existsSync(new URL(name, dir)), name);
-    assert.equal(readdirSync(dir).filter((f) => f.endsWith('.png')).length, 8);
+    assert.equal(readdirSync(dir).filter((f) => f.endsWith('.png')).length, 6);
 });
 
 test('Slayer form writes system fields rather than CSB system.props', () => {

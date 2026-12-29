@@ -3,7 +3,7 @@
   "_key": "!items!0e28acb6054f4ba0",
   "name": "3ª Forma - Topázio das Profundezas",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_cristal.webp",
   "system": {
     "breathing": "cristal",
     "catalogId": "cristal_03",
@@ -11,9 +11,9 @@
     "groupKey": "",
     "variantLabel": "",
     "order": 3,
-    "name": "Topázio das Profundezas",
-    "nameJp": "",
-    "sheet": "Respiração do Cristal.md:150",
+    "name": "3ª Forma - Topázio das Profundezas",
+    "nameJp": "San no Kata - Fukai Tokoro Kara no Topazu",
+    "sheet": "Respiração do Cristal.md:L150-L180",
     "maneuver": {
       "label": "Especial",
       "mode": "one",
@@ -23,7 +23,8 @@
     },
     "requiredBreathingLevel": 1,
     "levelsShared": false,
-    "note": "San no Kata - Fukai Tokoro Kara no Topazu Tipo de Manobra: Especial O praticante reveste sua arma de um brilho azul-topázio, utilizando a refração da luz para corrigir a trajetória de seus golpes e identificar pequenas aberturas nas defesas inimigas. Duração: 2 turnos, incluindo o da ativação.",
+    "niveisSaoQuantidade": false,
+    "note": "",
     "levels": [
       {
         "level": 1,
@@ -31,12 +32,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Cristal.md",
+        "mechanic": "utilidade",
         "cost": {
           "pdr": 2,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -57,7 +58,25 @@
         "damage": [],
         "test": null,
         "apply": [],
-        "buff": [],
+        "buff": [
+          {
+            "target": "self",
+            "stat": "acerto",
+            "value": 1,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": 2,
+            "turnsAttr": "",
+            "stacking": "substitui",
+            "condition": "primeiro ataque realizado em cada turno (L158, L162); Forma de 2 turnos (L166)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
         "resource": [],
         "limits": {
           "perTurn": null,
@@ -70,9 +89,9 @@
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 1 - Recebe +1 em Acerto no primeiro ataque realizado em cada turno. 2 PDR."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração do Cristal.md:L158; Respiração do Cristal.md:L166; Respiração do Cristal.md:L174; Respiração do Cristal.md:L176; Respiração do Cristal.md:L178",
         "note": "Nível 1 - Recebe +1 em Acerto no primeiro ataque realizado em cada turno. 2 PDR."
       },
       {
@@ -81,12 +100,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Cristal.md",
+        "mechanic": "utilidade",
         "cost": {
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -107,7 +126,25 @@
         "damage": [],
         "test": null,
         "apply": [],
-        "buff": [],
+        "buff": [
+          {
+            "target": "self",
+            "stat": "acerto",
+            "value": 1,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": 2,
+            "turnsAttr": "",
+            "stacking": "substitui",
+            "condition": "primeiro ataque realizado em cada turno (L158, L162); Forma de 2 turnos (L166)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
         "resource": [],
         "limits": {
           "perTurn": null,
@@ -120,9 +157,9 @@
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 2 - Mantém o bônus anterior e recebe +1 nos testes de Respiração da Recuperação enquanto a Forma estiver ativa. 3 PDR."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração do Cristal.md:L160; Respiração do Cristal.md:L166; Respiração do Cristal.md:L174; Respiração do Cristal.md:L176; Respiração do Cristal.md:L178",
         "note": "Nível 2 - Mantém o bônus anterior e recebe +1 nos testes de Respiração da Recuperação enquanto a Forma estiver ativa. 3 PDR."
       },
       {
@@ -131,12 +168,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Cristal.md",
+        "mechanic": "utilidade",
         "cost": {
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -157,7 +194,25 @@
         "damage": [],
         "test": null,
         "apply": [],
-        "buff": [],
+        "buff": [
+          {
+            "target": "self",
+            "stat": "acerto",
+            "value": 2,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": 2,
+            "turnsAttr": "",
+            "stacking": "substitui",
+            "condition": "primeiro ataque realizado em cada turno (L158, L162); Forma de 2 turnos (L166)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
         "resource": [],
         "limits": {
           "perTurn": null,
@@ -170,9 +225,9 @@
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 3 - O bônus de Acerto aumenta para +2 no primeiro ataque de cada turno. Mantém o benefício de Recuperação. 3 PDR."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração do Cristal.md:L162; Respiração do Cristal.md:L166; Respiração do Cristal.md:L174; Respiração do Cristal.md:L176; Respiração do Cristal.md:L178",
         "note": "Nível 3 - O bônus de Acerto aumenta para +2 no primeiro ataque de cada turno. Mantém o benefício de Recuperação. 3 PDR."
       },
       {
@@ -181,19 +236,19 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Cristal.md",
+        "mechanic": "utilidade",
         "cost": {
           "pdr": 4,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
         },
         "attack": {
           "attrs": [],
-          "critMin": null,
+          "critMin": 19,
           "roll": "nenhum",
           "bonus": 0,
           "advantage": false,
@@ -207,7 +262,25 @@
         "damage": [],
         "test": null,
         "apply": [],
-        "buff": [],
+        "buff": [
+          {
+            "target": "self",
+            "stat": "acerto",
+            "value": 2,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": 2,
+            "turnsAttr": "",
+            "stacking": "substitui",
+            "condition": "primeiro ataque realizado em cada turno (L158, L162); Forma de 2 turnos (L166)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
         "resource": [],
         "limits": {
           "perTurn": null,
@@ -220,25 +293,24 @@
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 4 - Mantém os bônus anteriores. Uma vez por ativação, o primeiro ataque realizado durante a Forma poderá considerar um resultado natural de 19 ou 20 como Acerto Crítico. 4 PDR."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração do Cristal.md:L164; Respiração do Cristal.md:L166; Respiração do Cristal.md:L174; Respiração do Cristal.md:L176; Respiração do Cristal.md:L178",
         "note": "Nível 4 - Mantém os bônus anteriores. Uma vez por ativação, o primeiro ataque realizado durante a Forma poderá considerar um resultado natural de 19 ou 20 como Acerto Crítico. 4 PDR."
       }
     ],
     "variants": [],
-    "effects": [
-      {
-        "name": "Afinidade com Águas Profundas",
-        "note": "Quando estiver combatendo próximo a um rio, lago ou mar que faça parte relevante do terreno, recebe +1 na primeira Esquiva realizada em cada turno enquanto a técnica estiver ativa."
-      },
-      {
-        "name": "Restrições",
-        "note": "A ampliação da margem de Acerto Crítico vale para apenas um ataque por ativação. O bônus de Recuperação não concede novas utilizações da Respiração da Recuperação. Os bônus de Acerto não se multiplicam pela quantidade de ataques. Ativar outra gema encerra imediatamente esta Forma."
-      }
-    ],
+    "effects": [],
     "uncertain": [],
-    "unresolved": [],
+    "unresolved": [
+      "L160: +1 nos testes de Respiração da Recuperação enquanto a Forma estiver ativa: teste de recuperação sem campo de bônus.",
+      "L162: o benefício de Recuperação continua no N3: mesma pendência do N2 (L160).",
+      "L164: crítico no 19 ou 20 natural: vale uma vez por ativação e só no primeiro ataque da Forma; critMin aplica a todos os ataques, então o limite fica em pendência.",
+      "L170: Afinidade com Águas Profundas (+1 na primeira Esquiva do turno perto de água): condição de terreno sem campo.",
+      "L176: o bônus de Recuperação não concede novas utilizações da Respiração da Recuperação: regra sem campo.",
+      "L178: os bônus de Acerto não se multiplicam pela quantidade de ataques: regra sem campo.",
+      "L166: duração de 2 turnos incluindo o da ativação: sem campo."
+    ],
     "source": "Respiração do Cristal.md"
   },
   "folder": "1a24346554931729",

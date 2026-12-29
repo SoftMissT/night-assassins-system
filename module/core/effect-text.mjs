@@ -7,24 +7,86 @@
 const esc = (t) =>
     String(t ?? '').replace(
         /[&<>"']/g,
-        (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]
+        (c) =>
+            ({
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                '"': '&quot;',
+                "'": '&#39;',
+            })[c]
     );
+/** Wikilink do Obsidian nunca aparece cru: [[caminho|alias]] vira alias; [[caminho/Nome]] vira Nome. */
+export const semWikilinks = (t) =>
+    String(t ?? '')
+        .replace(/\[\[([^\]|]+)\|([^\]]+)\]\]/g, '$2')
+        .replace(/\[\[([^\]]+)\]\]/g, (_, c) =>
+            c.split('/').pop().replace(/\.md$/i, '').replace(/^#/, '')
+        );
 const inline = (s) =>
-    esc(s)
+    esc(semWikilinks(s))
         .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
         .replace(/\*(.+?)\*/g, '<em>$1</em>');
-
+/** Manobra da Forma ("Tipo de Manobra: Ataque" no texto), ou '' quando o texto não diz. */
+export function manobraDoEfeito(text) {
+    const m = /Tipo de Manobra:\s*\**\s*([^\n*]+)/i.exec(semWikilinks(text));
+    return m ? m[1].replace(/\s+/g, ' ').trim() : '';
+}
+/**
+ * Frase curta do próprio nível no texto da Forma ("Nível 2: ..."), sem o cabeçalho que se repete em cada nível e sem
+ * wikilinks. Usada no diálogo de nível, para o jogador ver custo, dano e efeito sem ler o texto inteiro.
+ */
+export function resumoDoNivel(text, nivel, max = 180) {
+    const limpo = semWikilinks(text).replace(/\*\*/g, '');
+    const m = new RegExp(
+        `N[ií]vel\\s*${Number(nivel)}\\s*[:\\-–—]\\s*([\\s\\S]*?)(?=\\s*N[ií]vel\\s*\\d\\s*[:\\-–—]|\\n\\n|$)`,
+        'i'
+    ).exec(limpo);
+    // O custo já aparece no chip da linha; sai daqui para não repetir ("· Custo 3 PDR.").
+    const limpa = (t) =>
+        String(t ?? '')
+            .replace(/\s+/g, ' ')
+            .replace(/\s*[·•]?\s*Custo\s*\d+\s*PDR\.?\s*$/i, '')
+            .trim();
+    // Sem "Nível N:" no texto (Formas de descrição única): a frase do efeito depois da manobra, sem o custo.
+    let frase = limpa(m?.[1]);
+    if (!frase) {
+        const depois = limpa(
+            semWikilinks(text)
+                .replace(/\*\*/g, '')
+                .split(/Tipo de Manobra:\s*/i)[1] ?? ''
+        );
+        frase = limpa(
+            depois
+                .replace(/Custo\s+Fixo:?\s*\d+\s*PDR\.?/i, '')
+                .replace(/Custo[^.]*?PDR\.?/i, '')
+                .replace(/^\S+\s*/, '')
+        );
+    }
+    return frase.length > max ? `${frase.slice(0, max - 1).trimEnd()}…` : frase;
+}
+/**
+ * Troca o custo escrito no resumo do nível ("... neste turno. 3 PDR.", "Custo: 3 PDR") pelo custo com desconto, para não
+ * contradizer o chip da linha. Só mexe no custo da própria técnica: o número tem de ser o custo do nível e abrir a frase
+ * (ou vir depois de "Custo"), então "recupera 3 PDR" e "pode gastar 1 PDR" ficam como estão.
+ */
+export function custoNoResumo(texto, original, atual) {
+    const de = Number(original);
+    const para = Number(atual);
+    if (!Number.isFinite(de) || !Number.isFinite(para) || de === para) return String(texto ?? '');
+    return String(texto ?? '').replace(
+        new RegExp(`(^|[.!?]\\s+|Custo(?:\\s+Fixo)?:?\\s*)${de}(\\s*PDR\\b)`, 'gi'),
+        (_, antes, depois) => `${antes}${para}${depois}`
+    );
+}
 /** Table separator rows (|---|---|) contain only dashes, colons and pipes. */
 const isSeparator = (line) => /^[|\s:-]+$/.test(line) && line.includes('-');
-
 /**
  * Render a catalog effect text to safe HTML blocks: paragraphs, `###` headings, `---` rules,
  * `> ` blockquotes and `| a | b |` tables (first row = header).
  */
 export function effectHtml(text) {
-    const lines = String(text ?? '')
-        .replace(/\r\n?/g, '\n')
-        .split('\n');
+    const lines = semWikilinks(text).replace(/\r\n?/g, '\n').split('\n');
     const out = [];
     let table = null;
     let para = [];
@@ -52,7 +114,10 @@ export function effectHtml(text) {
                 .replace(/^\||\|$/g, '')
                 .split('|')
                 .map((c) => inline(c.trim()));
-            if (!table) table = { rows: [] };
+            if (!table)
+                table = {
+                    rows: [],
+                };
             table.rows.push(cells);
             continue;
         }

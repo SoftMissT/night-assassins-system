@@ -3,7 +3,7 @@
   "_key": "!items!b4b598421ccc5069",
   "name": "6ª Forma - Abaixo de Zero",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_neve.webp",
   "system": {
     "breathing": "neve",
     "catalogId": "neve_06",
@@ -23,6 +23,7 @@
     },
     "requiredBreathingLevel": 1,
     "levelsShared": false,
+    "niveisSaoQuantidade": false,
     "note": "",
     "levels": [
       {
@@ -36,6 +37,7 @@
           "pdr": 2,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -105,6 +107,7 @@
         "requires": [],
         "choice": [],
         "unresolved": [],
+        "maneuver": null,
         "source": "Respiração da Neve.md:L218; Respiração da Neve.md:L210; Respiração da Neve.md:L212; Respiração da Neve.md:L214; Respiração da Neve.md:L216",
         "note": "Nível 1 - Adiciona FDV como bônus nas rolagens de Acerto realizadas com a arma revestida. 2 PDR."
       },
@@ -119,6 +122,7 @@
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -208,6 +212,7 @@
         "requires": [],
         "choice": [],
         "unresolved": [],
+        "maneuver": null,
         "source": "Respiração da Neve.md:L220; Respiração da Neve.md:L210; Respiração da Neve.md:L212; Respiração da Neve.md:L214; Respiração da Neve.md:L216",
         "note": "Nível 2 - Efeitos anteriores + Adiciona FDV ao dano causado por cada ataque com a arma revestida. 3 PDR."
       },
@@ -222,6 +227,7 @@
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -316,6 +322,7 @@
         "unresolved": [
           "L222: recupera 2 PDV ou 1 PDR à escolha, uma vez por turno e até duas vezes na ativação: sem campo de escolha nem de limite por ativação; não tipado como recurso."
         ],
+        "maneuver": null,
         "source": "Respiração da Neve.md:L222; Respiração da Neve.md:L210; Respiração da Neve.md:L212; Respiração da Neve.md:L214; Respiração da Neve.md:L216",
         "note": "Nível 3 - Efeitos anteriores + Ao aplicar Congelar com sucesso, o usuário pode recuperar 2 PDV ou 1 PDR, à sua escolha. Essa recuperação pode acontecer uma vez por turno, até duas vezes durante a mesma ativação. Desbloqueia a intensificação extrema. 3 PDR."
       },
@@ -330,6 +337,7 @@
           "pdr": 4,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -448,6 +456,7 @@
           "L222: recupera 2 PDV ou 1 PDR à escolha, uma vez por turno e até duas vezes na ativação: sem campo de escolha nem de limite por ativação; não tipado como recurso.",
           "L224: a explosão de gelo acontece no momento em que o inimigo chega a 5 Congelar, uma vez por ativação e não desfaz a Prisão Glacial: o contrato não tem limite de dano por ativação."
         ],
+        "maneuver": null,
         "source": "Respiração da Neve.md:L224; Respiração da Neve.md:L210; Respiração da Neve.md:L212; Respiração da Neve.md:L214; Respiração da Neve.md:L216",
         "note": "Nível 4 - Efeitos anteriores + Quando um inimigo alcançar 5 Congelar enquanto essa Forma estiver ativa, uma explosão de gelo causa automaticamente 6d4 de dano de Concussão. A explosão pode acontecer uma vez por ativação e não desfaz a Prisão Glacial. 4 PDR."
       }

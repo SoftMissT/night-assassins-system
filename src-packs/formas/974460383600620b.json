@@ -1,0 +1,285 @@
+{
+  "_id": "974460383600620b",
+  "_key": "!items!974460383600620b",
+  "name": "7ª Forma - Cauda do Profeta - Modalidade 2 - Raposa de Nove Sombras",
+  "type": "form",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_raposa.webp",
+  "system": {
+    "breathing": "raposa",
+    "catalogId": "",
+    "itemKey": "raposa.7.2",
+    "groupKey": "raposa.7",
+    "variantLabel": "Modalidade 2 - Raposa de Nove Sombras",
+    "order": 7,
+    "name": "7ª Forma - Cauda do Profeta - Modalidade 2 - Raposa de Nove Sombras",
+    "nameJp": "Shichi no Kata - Yogen-sha no Shippo",
+    "sheet": "Respiração da Raposa.md:L403-L427",
+    "maneuver": {
+      "label": "Completa",
+      "mode": "one",
+      "keys": [
+        "completa"
+      ]
+    },
+    "requiredBreathingLevel": 3,
+    "levelsShared": false,
+    "niveisSaoQuantidade": false,
+    "note": "",
+    "levels": [
+      {
+        "level": 1,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "intencional",
+        "mechanic": null,
+        "cost": {
+          "pdr": null,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "pdrSucesso": null,
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [],
+        "source": "Respiração da Raposa.md:L413",
+        "note": "Nível 1 - Não é possível utilizar esta modalidade.",
+        "maneuver": null
+      },
+      {
+        "level": 2,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "intencional",
+        "mechanic": null,
+        "cost": {
+          "pdr": null,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "pdrSucesso": null,
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [],
+        "source": "Respiração da Raposa.md:L414",
+        "note": "Nível 2 - Não é possível utilizar esta modalidade.",
+        "maneuver": null
+      },
+      {
+        "level": 3,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "cost": {
+          "pdr": 6,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "pdrSucesso": null,
+          "extras": [
+            {
+              "kind": "recurso",
+              "amount": 3,
+              "when": "uso",
+              "resource": "Véus",
+              "all": false,
+              "max": null
+            }
+          ],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [
+          {
+            "kind": "nivel-respiracao",
+            "value": "Nível 3 de Respiração (L409)"
+          },
+          {
+            "kind": "recurso-minimo",
+            "value": "6 Véus (L409)"
+          }
+        ],
+        "choice": [],
+        "unresolved": [
+          "L415: cria duas imagens durante 2 turnos: duração de imagens sem campo."
+        ],
+        "maneuver": null,
+        "source": "Respiração da Raposa.md:L415; Respiração da Raposa.md:L409; Respiração da Raposa.md:L411; Respiração da Raposa.md:L427",
+        "note": "Nível 3 - Cria duas imagens durante 2 turnos. 6 PDR."
+      },
+      {
+        "level": 4,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "cost": {
+          "pdr": 6,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "pdrSucesso": null,
+          "extras": [
+            {
+              "kind": "recurso",
+              "amount": 3,
+              "when": "uso",
+              "resource": "Véus",
+              "all": false,
+              "max": null
+            }
+          ],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [
+          {
+            "kind": "nivel-respiracao",
+            "value": "Nível 3 de Respiração (L409)"
+          },
+          {
+            "kind": "recurso-minimo",
+            "value": "6 Véus (L409)"
+          }
+        ],
+        "choice": [],
+        "unresolved": [
+          "L416: cria duas imagens durante 3 turnos: duração de imagens sem campo."
+        ],
+        "maneuver": null,
+        "source": "Respiração da Raposa.md:L416; Respiração da Raposa.md:L409; Respiração da Raposa.md:L411; Respiração da Raposa.md:L427",
+        "note": "Nível 4 - Cria duas imagens durante 3 turnos. 6 PDR."
+      }
+    ],
+    "variants": [],
+    "effects": [],
+    "uncertain": [],
+    "unresolved": [
+      "L411: consome 3 Véus para criar duas imagens: custo em Véus tipado como extra de recurso.",
+      "L417: as imagens não causam dano e confundem a identificação; desaparecem ao fim da duração: efeito de ilusão sem campo.",
+      "L419: inimigo que tentar atacar faz teste de INT contra CD 10 + INT; falha: ataca uma imagem; uma vez por turno do inimigo: teste de defesa sem campo de execução."
+    ],
+    "source": "Respiração da Raposa.md"
+  },
+  "folder": "7821d3e6a2596827",
+  "sort": 80,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

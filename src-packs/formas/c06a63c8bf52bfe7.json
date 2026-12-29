@@ -3,7 +3,7 @@
   "_key": "!items!c06a63c8bf52bfe7",
   "name": "11º Estilo - Pomar Eterno",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_ameixeira.webp",
   "system": {
     "breathing": "ameixeira",
     "catalogId": "",
@@ -11,9 +11,9 @@
     "groupKey": "",
     "variantLabel": "",
     "order": 11,
-    "name": "Pomar Eterno",
-    "nameJp": "",
-    "sheet": "Respiração da Ameixeira.md:357",
+    "name": "11º Estilo - Pomar Eterno",
+    "nameJp": "Jū Ichi no Kata - Eien no Kajuen",
+    "sheet": "Respiração da Ameixeira.md:L357-L381",
     "maneuver": {
       "label": "Completa",
       "mode": "one",
@@ -23,21 +23,33 @@
     },
     "requiredBreathingLevel": 1,
     "levelsShared": false,
-    "note": "Jū Ichi no Kata - Eien no Kajuen Tipo de Manobra: Completa O praticante expande suas raízes espirituais pelo campo de batalha, criando uma área defensiva que protege aliados e dificulta a movimentação inimiga. Duração: Até 3 rodadas. Santuário: Aliados dentro do Pomar recebem Redução de Dano 2 contra danos Cortantes, Perfurantes e de Concussão, além de imunidade a Amedrontado. Terreno Hostil: Inimigos dentro da área sofrem Terreno Difícil. A técnica termina antecipadamente se o praticante ficar Inconsciente, deslocar-se voluntariamente mais de 1,5m ou sofrer, em um único golpe, dano superior à metade de seu PDV máximo. O Pomar acompanha a posição do praticante. Seus efeitos de Terreno Difícil não se multiplicam com os do Jardim do Inverno.",
+    "niveisSaoQuantidade": false,
+    "note": "",
     "levels": [
       {
         "level": 1,
         "remove": [],
-        "immunity": [],
+        "immunity": [
+          "amedrontado"
+        ],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Ameixeira.md",
+        "mechanic": "utilidade",
         "cost": {
           "pdr": 6,
           "pdrVariable": null,
           "pdrCondition": "sempre",
-          "extras": [],
+          "pdrSucesso": null,
+          "extras": [
+            {
+              "kind": "recurso",
+              "amount": 1,
+              "when": "uso",
+              "resource": "Raízes",
+              "all": false,
+              "max": null
+            }
+          ],
           "upkeep": null,
           "pdv": null
         },
@@ -57,7 +69,25 @@
         "damage": [],
         "test": null,
         "apply": [],
-        "buff": [],
+        "buff": [
+          {
+            "target": "aliado",
+            "stat": "rd",
+            "value": 2,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "enquanto-area",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "contra Cortantes, Perfurantes e de Concussão, para aliados dentro do Pomar (L375)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
         "resource": [],
         "limits": {
           "perTurn": null,
@@ -65,29 +95,47 @@
           "perRound": null,
           "cooldown": null
         },
-        "area": null,
+        "area": {
+          "shape": "circulo",
+          "radius": 3,
+          "length": null,
+          "maxTargets": null,
+          "includesAllies": true,
+          "turns": 3
+        },
         "move": null,
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 1 - Cria um Pomar com raio de 3m. 6 PDR + 1 Raiz."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração da Ameixeira.md:L367; Respiração da Ameixeira.md:L359; Respiração da Ameixeira.md:L363; Respiração da Ameixeira.md:L365; Respiração da Ameixeira.md:L375; Respiração da Ameixeira.md:L377; Respiração da Ameixeira.md:L379; Respiração da Ameixeira.md:L381",
         "note": "Nível 1 - Cria um Pomar com raio de 3m. 6 PDR + 1 Raiz."
       },
       {
         "level": 2,
         "remove": [],
-        "immunity": [],
+        "immunity": [
+          "amedrontado"
+        ],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Ameixeira.md",
+        "mechanic": "utilidade",
         "cost": {
           "pdr": 7,
           "pdrVariable": null,
           "pdrCondition": "sempre",
-          "extras": [],
+          "pdrSucesso": null,
+          "extras": [
+            {
+              "kind": "recurso",
+              "amount": 1,
+              "when": "uso",
+              "resource": "Raízes",
+              "all": false,
+              "max": null
+            }
+          ],
           "upkeep": null,
           "pdv": null
         },
@@ -107,7 +155,25 @@
         "damage": [],
         "test": null,
         "apply": [],
-        "buff": [],
+        "buff": [
+          {
+            "target": "aliado",
+            "stat": "rd",
+            "value": 2,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "enquanto-area",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "contra Cortantes, Perfurantes e de Concussão, para aliados dentro do Pomar (L375)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
         "resource": [],
         "limits": {
           "perTurn": null,
@@ -115,29 +181,47 @@
           "perRound": null,
           "cooldown": null
         },
-        "area": null,
+        "area": {
+          "shape": "circulo",
+          "radius": 4.5,
+          "length": null,
+          "maxTargets": null,
+          "includesAllies": true,
+          "turns": 3
+        },
         "move": null,
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 2 - O raio aumenta para 4,5m. 7 PDR + 1 Raiz."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração da Ameixeira.md:L369; Respiração da Ameixeira.md:L359; Respiração da Ameixeira.md:L363; Respiração da Ameixeira.md:L365; Respiração da Ameixeira.md:L375; Respiração da Ameixeira.md:L377; Respiração da Ameixeira.md:L379; Respiração da Ameixeira.md:L381",
         "note": "Nível 2 - O raio aumenta para 4,5m. 7 PDR + 1 Raiz."
       },
       {
         "level": 3,
         "remove": [],
-        "immunity": [],
+        "immunity": [
+          "amedrontado"
+        ],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Ameixeira.md",
+        "mechanic": "utilidade",
         "cost": {
           "pdr": 8,
           "pdrVariable": null,
           "pdrCondition": "sempre",
-          "extras": [],
+          "pdrSucesso": null,
+          "extras": [
+            {
+              "kind": "recurso",
+              "amount": 2,
+              "when": "uso",
+              "resource": "Raízes",
+              "all": false,
+              "max": null
+            }
+          ],
           "upkeep": null,
           "pdv": null
         },
@@ -157,7 +241,25 @@
         "damage": [],
         "test": null,
         "apply": [],
-        "buff": [],
+        "buff": [
+          {
+            "target": "aliado",
+            "stat": "rd",
+            "value": 2,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "enquanto-area",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "contra Cortantes, Perfurantes e de Concussão, para aliados dentro do Pomar (L375)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
         "resource": [],
         "limits": {
           "perTurn": null,
@@ -165,29 +267,47 @@
           "perRound": null,
           "cooldown": null
         },
-        "area": null,
+        "area": {
+          "shape": "circulo",
+          "radius": 6,
+          "length": null,
+          "maxTargets": null,
+          "includesAllies": true,
+          "turns": 3
+        },
         "move": null,
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 3 - O raio aumenta para 6m. 8 PDR + 2 Raízes."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração da Ameixeira.md:L371; Respiração da Ameixeira.md:L359; Respiração da Ameixeira.md:L363; Respiração da Ameixeira.md:L365; Respiração da Ameixeira.md:L375; Respiração da Ameixeira.md:L377; Respiração da Ameixeira.md:L379; Respiração da Ameixeira.md:L381",
         "note": "Nível 3 - O raio aumenta para 6m. 8 PDR + 2 Raízes."
       },
       {
         "level": 4,
         "remove": [],
-        "immunity": [],
+        "immunity": [
+          "amedrontado"
+        ],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Ameixeira.md",
+        "mechanic": "utilidade",
         "cost": {
           "pdr": 9,
           "pdrVariable": null,
           "pdrCondition": "sempre",
-          "extras": [],
+          "pdrSucesso": null,
+          "extras": [
+            {
+              "kind": "recurso",
+              "amount": 2,
+              "when": "uso",
+              "resource": "Raízes",
+              "all": false,
+              "max": null
+            }
+          ],
           "upkeep": null,
           "pdv": null
         },
@@ -207,7 +327,25 @@
         "damage": [],
         "test": null,
         "apply": [],
-        "buff": [],
+        "buff": [
+          {
+            "target": "aliado",
+            "stat": "rd",
+            "value": 2,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "enquanto-area",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "contra Cortantes, Perfurantes e de Concussão, para aliados dentro do Pomar (L375)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
         "resource": [],
         "limits": {
           "perTurn": null,
@@ -215,21 +353,33 @@
           "perRound": null,
           "cooldown": null
         },
-        "area": null,
+        "area": {
+          "shape": "circulo",
+          "radius": 9,
+          "length": null,
+          "maxTargets": null,
+          "includesAllies": true,
+          "turns": 3
+        },
         "move": null,
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 4 - O raio aumenta para 9m. 9 PDR + 2 Raízes."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração da Ameixeira.md:L373; Respiração da Ameixeira.md:L359; Respiração da Ameixeira.md:L363; Respiração da Ameixeira.md:L365; Respiração da Ameixeira.md:L375; Respiração da Ameixeira.md:L377; Respiração da Ameixeira.md:L379; Respiração da Ameixeira.md:L381",
         "note": "Nível 4 - O raio aumenta para 9m. 9 PDR + 2 Raízes."
       }
     ],
     "variants": [],
     "effects": [],
     "uncertain": [],
-    "unresolved": [],
+    "unresolved": [
+      "L365: duração \"até 3 rodadas\": o contrato conta área persistente em turnos (area.turns); a conversão de rodadas não tem campo.",
+      "L377: inimigos na área sofrem Terreno Difícil: o estado não existe em statuses.mjs.",
+      "L379: a técnica termina antes se o praticante ficar Inconsciente, se deslocar mais de 1,5 m voluntariamente ou sofrer, em um golpe, mais da metade do PDV máximo: término antecipado não tem campo.",
+      "L381: o Pomar acompanha a posição do praticante; Terreno Difícil não se multiplica com o do Jardim do Inverno: regra de empilhamento sem campo."
+    ],
     "source": "Respiração da Ameixeira.md"
   },
   "folder": "e514ebf8b3c473b7",

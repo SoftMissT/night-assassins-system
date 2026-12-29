@@ -6,7 +6,6 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { CLASS_IDS } from '../module/core/classes.mjs';
 import { newTurnState } from '../module/core/dual-breathing.mjs';
-
 class Field {
     constructor(options = {}) {
         this.options = options;
@@ -36,7 +35,9 @@ class ArrayField extends Field {
     }
 }
 globalThis.foundry = {
-    abstract: { TypeDataModel: class {} },
+    abstract: {
+        TypeDataModel: class {},
+    },
     data: {
         fields: {
             SchemaField,
@@ -55,7 +56,6 @@ globalThis.foundry = {
 };
 const { SlayerData } = await import('../module/data/slayer.mjs');
 const schema = new SchemaField(SlayerData.defineSchema());
-
 /** Opens a sheet stored as `source`: missing keys take the schema defaults. */
 function open(source = {}) {
     const data = Object.assign(new SlayerData(), schema.fill(source));
@@ -64,18 +64,55 @@ function open(source = {}) {
 }
 const DUAL = CLASS_IDS.duasRespiracoes;
 const kim = (extra = {}) =>
-    open({ level: 6, classId: DUAL, breathing: 'metal', secondaryBreathing: 'sangue', ...extra });
+    open({
+        level: 6,
+        classId: DUAL,
+        breathing: 'metal',
+        secondaryBreathing: 'sangue',
+        ...extra,
+    });
 const hwan = (extra = {}) =>
-    open({ level: 6, classId: DUAL, breathing: 'chamas', secondaryBreathing: 'neve', ...extra });
-const EMPTY_PAIR = { compat: '', source: '', pending: false, cost: { pdr: 0, pdv: 0 } };
-const NO_SLOTS = { menor: 0, derivada: 0, composta: 0 };
-
+    open({
+        level: 6,
+        classId: DUAL,
+        breathing: 'chamas',
+        secondaryBreathing: 'neve',
+        ...extra,
+    });
+const EMPTY_PAIR = {
+    compat: '',
+    source: '',
+    pending: false,
+    cost: {
+        pdr: 0,
+        pdv: 0,
+    },
+};
+const NO_SLOTS = {
+    menor: 0,
+    derivada: 0,
+    composta: 0,
+};
 test('ficha antiga sem os campos abre com os padrões vazios', () => {
-    const data = open({ level: 8, breathing: 'chamas', passives: { toxicWound: 2 } });
+    const data = open({
+        level: 8,
+        breathing: 'chamas',
+        passives: {
+            toxicWound: 2,
+        },
+    });
     assert.equal(data.classId, '');
     assert.equal(data.secondaryBreathing, '');
-    assert.deepEqual(data.customSecondaryBreathing, { name: '', description: '', forms: [] });
-    assert.deepEqual(data.breathingPair, { compat: '', compatNote: '', approved: false });
+    assert.deepEqual(data.customSecondaryBreathing, {
+        name: '',
+        description: '',
+        forms: [],
+    });
+    assert.deepEqual(data.breathingPair, {
+        compat: '',
+        compatNote: '',
+        approved: false,
+    });
     assert.deepEqual(data.variations, []);
     assert.equal(data.passives.toxicWound, 2);
     assert.deepEqual(data.passives.dual, newTurnState());
@@ -85,21 +122,26 @@ test('ficha antiga sem os campos abre com os padrões vazios', () => {
     assert.deepEqual(data.derived.variationSlots, NO_SLOTS);
     assert.deepEqual(data.derived.breathingPair, EMPTY_PAIR);
 });
-
 test('Kim (Metal + Sangue): compatível, +1 PDR', () => {
     const { derived } = kim();
     assert.equal(derived.breathing.key, 'metal');
     assert.equal(derived.secondaryBreathing.key, 'sangue');
     assert.equal(derived.secondaryLevel, 2);
-    assert.deepEqual(derived.variationSlots, { menor: 2, derivada: 0, composta: 0 });
+    assert.deepEqual(derived.variationSlots, {
+        menor: 2,
+        derivada: 0,
+        composta: 0,
+    });
     assert.deepEqual(derived.breathingPair, {
         compat: 'compativel',
         source: 'tabela',
         pending: false,
-        cost: { pdr: 1, pdv: 0 },
+        cost: {
+            pdr: 1,
+            pdv: 0,
+        },
     });
 });
-
 test('Hwan (Chamas + Neve): incompatível, +2 PDR e +2 PDV', () => {
     const { derived } = hwan();
     assert.equal(derived.secondaryBreathing.key, 'neve');
@@ -108,10 +150,12 @@ test('Hwan (Chamas + Neve): incompatível, +2 PDR e +2 PDV', () => {
         compat: 'incompativel',
         source: 'tabela',
         pending: false,
-        cost: { pdr: 2, pdv: 2 },
+        cost: {
+            pdr: 2,
+            pdv: 2,
+        },
     });
 });
-
 test('nível da Secundária e vagas de Variação por nível', () => {
     const rows = [
         [1, 0, 0, 0, 0],
@@ -124,54 +168,109 @@ test('nível da Secundária e vagas de Variação por nível', () => {
         [14, 4, 2, 1, 1],
     ];
     for (const [level, secondary, menor, derivada, composta] of rows) {
-        const { derived } = kim({ level });
+        const { derived } = kim({
+            level,
+        });
         assert.equal(derived.secondaryLevel, secondary, `nível ${level}`);
-        assert.deepEqual(derived.variationSlots, { menor, derivada, composta }, `nível ${level}`);
+        assert.deepEqual(
+            derived.variationSlots,
+            {
+                menor,
+                derivada,
+                composta,
+            },
+            `nível ${level}`
+        );
     }
 });
-
 test('a decisão do Mestre vence a tabela, nos dois sentidos', () => {
-    assert.deepEqual(kim({ breathingPair: { compat: 'incompativel' } }).derived.breathingPair, {
-        compat: 'incompativel',
-        source: 'mestre',
-        pending: false,
-        cost: { pdr: 2, pdv: 2 },
-    });
-    assert.deepEqual(hwan({ breathingPair: { compat: 'compativel' } }).derived.breathingPair, {
-        compat: 'compativel',
-        source: 'mestre',
-        pending: false,
-        cost: { pdr: 1, pdv: 0 },
-    });
+    assert.deepEqual(
+        kim({
+            breathingPair: {
+                compat: 'incompativel',
+            },
+        }).derived.breathingPair,
+        {
+            compat: 'incompativel',
+            source: 'mestre',
+            pending: false,
+            cost: {
+                pdr: 2,
+                pdv: 2,
+            },
+        }
+    );
+    assert.deepEqual(
+        hwan({
+            breathingPair: {
+                compat: 'compativel',
+            },
+        }).derived.breathingPair,
+        {
+            compat: 'compativel',
+            source: 'mestre',
+            pending: false,
+            cost: {
+                pdr: 1,
+                pdv: 0,
+            },
+        }
+    );
 });
-
 test('sem Secundária, a decisão guardada do Mestre não gera par nem custo', () => {
-    const { derived } = kim({ secondaryBreathing: '', breathingPair: { compat: 'incompativel' } });
+    const { derived } = kim({
+        secondaryBreathing: '',
+        breathingPair: {
+            compat: 'incompativel',
+        },
+    });
     assert.deepEqual(derived.breathingPair, EMPTY_PAIR);
 });
-
 test('par fora da tabela fica pendente do Mestre; Secundária própria é resolvida', () => {
-    const custom = { name: 'Eclipse', description: '', forms: [{ id: 'e1', name: 'Corte' }] };
-    const { derived } = kim({ secondaryBreathing: 'Eclipse', customSecondaryBreathing: custom });
+    const custom = {
+        name: 'Eclipse',
+        description: '',
+        forms: [
+            {
+                id: 'e1',
+                name: 'Corte',
+            },
+        ],
+    };
+    const { derived } = kim({
+        secondaryBreathing: 'Eclipse',
+        customSecondaryBreathing: custom,
+    });
     assert.equal(derived.secondaryBreathing.name, 'Eclipse');
     assert.deepEqual(derived.breathingPair, {
         compat: '',
         source: 'indefinida',
         pending: true,
-        cost: { pdr: 0, pdv: 0 },
+        cost: {
+            pdr: 0,
+            pdv: 0,
+        },
     });
 });
-
 test('Secundária guardada sem a classe: nível 0 e nenhuma vaga', () => {
     for (const classId of ['', CLASS_IDS.kakushi]) {
-        const { derived } = kim({ level: 20, classId });
+        const { derived } = kim({
+            level: 20,
+            classId,
+        });
         assert.equal(derived.secondaryLevel, 0);
         assert.deepEqual(derived.variationSlots, NO_SLOTS);
     }
 });
-
 test('Variação registrada nasce sem aprovação do Mestre e usa os termos do núcleo', () => {
-    const [variation] = kim({ variations: [{ id: 'v1', name: 'Corte Rubro' }] }).variations;
+    const [variation] = kim({
+        variations: [
+            {
+                id: 'v1',
+                name: 'Corte Rubro',
+            },
+        ],
+    }).variations;
     assert.equal(variation.approved, false);
     assert.deepEqual(
         [variation.type, variation.baseBreathing, variation.influenceBreathing],

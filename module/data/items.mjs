@@ -56,6 +56,8 @@ export class WeaponData extends foundry.abstract.TypeDataModel {
             catalogId: str(),
             category: str('basica'),
             type: str(),
+            // Alcance para a regra de Paralisia (corpo a corpo): '' = automático pelo tipo; 'corpo' ou 'alcance' (weapons.mjs).
+            reach: str(''),
             range: str(),
             properties: str(),
             requirement: str(),
@@ -72,7 +74,9 @@ export class WeaponData extends foundry.abstract.TypeDataModel {
                 initial: null,
             }),
             /** Reforge done on the weapon (Rank SS): 0 none, 16 or 20. */
-            reforja: int(0, { choices: [0, 16, 20] }),
+            reforja: int(0, {
+                choices: [0, 16, 20],
+            }),
             /** Proficiency of this weapon for its Slayer. null = absent (old weapons: legacy rule); see weaponProficient. */
             proficient: new f.BooleanField({
                 required: false,
@@ -95,6 +99,14 @@ export class WeaponData extends foundry.abstract.TypeDataModel {
                 max: 60,
             }), // Respiração das Chamas: Fogo Fátuo points on this weapon (reset at combat end)
             equipped: new f.BooleanField({
+                initial: false,
+            }),
+            // Metal da arma (Tipos de Dano:99): Elétrico dá Desvantagem a quem está com um Item equipado de metal.
+            metal: new f.BooleanField({
+                initial: false,
+            }),
+            // Arma de treino (Rito da Batalha de Patente, L19): mantém acerto/proficiência/alcance, sem rolar dano.
+            training: new f.BooleanField({
                 initial: false,
             }),
             quantity: int(1, {
@@ -130,6 +142,10 @@ export class GearData extends foundry.abstract.TypeDataModel {
             heal: str(),
             effect: str(),
             equipped: new f.BooleanField({
+                initial: false,
+            }),
+            // Armadura de metal (Tipos de Dano:99): Elétrico dá Desvantagem a quem a veste.
+            metal: new f.BooleanField({
                 initial: false,
             }),
             description: new f.HTMLField({

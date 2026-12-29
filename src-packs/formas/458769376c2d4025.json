@@ -3,7 +3,7 @@
   "_key": "!items!458769376c2d4025",
   "name": "10ª Forma - Raio Brilhante de Graça",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_sol.webp",
   "system": {
     "breathing": "sol",
     "catalogId": "sol_10",
@@ -11,9 +11,9 @@
     "groupKey": "",
     "variantLabel": "",
     "order": 10,
-    "name": "Raio Brilhante de Graça",
-    "nameJp": "",
-    "sheet": "Respiração do Sol.md:274",
+    "name": "10ª Forma - Raio Brilhante de Graça",
+    "nameJp": "Hinokami Kagura - Kiki Onkō",
+    "sheet": "Respiração do Sol.md:L266-L283",
     "maneuver": {
       "label": "Completa",
       "mode": "one",
@@ -23,7 +23,8 @@
     },
     "requiredBreathingLevel": 3,
     "levelsShared": false,
-    "note": "Hinokami Kagura - Kiki Onkō Tipo de Manobra: Completa O praticante salta e desfere um corte espiralado, liberando uma grande expansão de chamas solares. Inimigos realizam Esquiva ou Bloqueio contra uma única rolagem de Acerto do praticante. Sucesso na Defesa reduz o dano à metade. Aliados não são atingidos.",
+    "niveisSaoQuantidade": false,
+    "note": "",
     "levels": [
       {
         "level": 1,
@@ -36,6 +37,7 @@
           "pdr": null,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -70,8 +72,9 @@
         "requires": [],
         "choice": [],
         "unresolved": [],
-        "source": "Respiração do Sol.md",
-        "note": "Níveis 1 e 2: Indisponível."
+        "source": "Respiração do Sol.md:L274",
+        "note": "Níveis 1 e 2: Indisponível.",
+        "maneuver": null
       },
       {
         "level": 2,
@@ -84,6 +87,7 @@
           "pdr": null,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -118,8 +122,9 @@
         "requires": [],
         "choice": [],
         "unresolved": [],
-        "source": "Respiração do Sol.md",
-        "note": "Níveis 1 e 2: Indisponível."
+        "source": "Respiração do Sol.md:L274",
+        "note": "Níveis 1 e 2: Indisponível.",
+        "maneuver": null
       },
       {
         "level": 3,
@@ -127,12 +132,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Sol.md",
+        "mechanic": "ataque-area",
         "cost": {
           "pdr": 7,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -140,17 +145,37 @@
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
+          "roll": "acerto",
           "bonus": 0,
           "advantage": false,
           "count": 1,
           "perAttackRoll": false,
-          "vs": "nenhum",
+          "vs": "defesa",
           "critical": "nenhum",
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
+        "damage": [
+          {
+            "dice": "4d8",
+            "flat": 0,
+            "attrs": [
+              "FDV"
+            ],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Cortante",
+            "scope": "area",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
         "test": null,
         "apply": [],
         "buff": [],
@@ -161,14 +186,21 @@
           "perRound": null,
           "cooldown": null
         },
-        "area": null,
+        "area": {
+          "shape": "circulo",
+          "radius": 3,
+          "length": null,
+          "maxTargets": null,
+          "includesAllies": false,
+          "turns": null
+        },
         "move": null,
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 3: 4d8 + FDV Cortante em raio de 3m. 7 PDR."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração do Sol.md:L276; Respiração do Sol.md:L268; Respiração do Sol.md:L281; Respiração do Sol.md:L283",
         "note": "Nível 3: 4d8 + FDV Cortante em raio de 3m. 7 PDR."
       },
       {
@@ -177,12 +209,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Sol.md",
+        "mechanic": "ataque-area",
         "cost": {
           "pdr": 9,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -190,17 +222,37 @@
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
+          "roll": "acerto",
           "bonus": 0,
           "advantage": false,
           "count": 1,
           "perAttackRoll": false,
-          "vs": "nenhum",
+          "vs": "defesa",
           "critical": "nenhum",
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
+        "damage": [
+          {
+            "dice": "5d8",
+            "flat": 0,
+            "attrs": [
+              "FDV"
+            ],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Cortante",
+            "scope": "area",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
         "test": null,
         "apply": [],
         "buff": [],
@@ -211,25 +263,34 @@
           "perRound": null,
           "cooldown": null
         },
-        "area": null,
+        "area": {
+          "shape": "circulo",
+          "radius": 4.5,
+          "length": null,
+          "maxTargets": null,
+          "includesAllies": false,
+          "turns": null
+        },
         "move": null,
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 4: 5d8 + FDV Cortante em raio de 4,5m. 9 PDR."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração do Sol.md:L278; Respiração do Sol.md:L268; Respiração do Sol.md:L281; Respiração do Sol.md:L283",
         "note": "Nível 4: 5d8 + FDV Cortante em raio de 4,5m. 9 PDR."
       }
     ],
     "variants": [],
     "effects": [],
     "uncertain": [],
-    "unresolved": [],
+    "unresolved": [
+      "L283: sucesso na Defesa reduz o dano à metade: a redução por Defesa bem-sucedida não tem campo de área."
+    ],
     "source": "Respiração do Sol.md"
   },
   "folder": "5d1bd541662c52de",
-  "sort": 90,
+  "sort": 110,
   "flags": {},
   "effects": [],
   "_stats": {}

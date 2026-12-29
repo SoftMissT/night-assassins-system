@@ -3,7 +3,7 @@
   "_key": "!items!8cbfabd2dbb36c50",
   "name": "4ª Forma - Corte de Advecção / Flecha Neblinada",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_nevoa.webp",
   "system": {
     "breathing": "nevoa",
     "catalogId": "nevoa_04",
@@ -23,6 +23,7 @@
     },
     "requiredBreathingLevel": 1,
     "levelsShared": false,
+    "niveisSaoQuantidade": false,
     "note": "",
     "levels": [
       {
@@ -36,6 +37,7 @@
           "pdr": 2,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -109,6 +111,7 @@
         "requires": [],
         "choice": [],
         "unresolved": [],
+        "maneuver": null,
         "source": "Respiração da Névoa.md:L145; Respiração da Névoa.md:L143; Respiração da Névoa.md:L153; Respiração da Névoa.md:L155",
         "note": "Nível 1 - Avança até 3 metros e concede Vantagem ao próximo Ataque Padrão ou Forma ofensiva realizada no turno. Se acertar, acrescenta 1d6 Cortante ao dano. 2 PDR."
       },
@@ -123,6 +126,7 @@
           "pdr": 2,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -196,6 +200,7 @@
         "requires": [],
         "choice": [],
         "unresolved": [],
+        "maneuver": null,
         "source": "Respiração da Névoa.md:L147; Respiração da Névoa.md:L143; Respiração da Névoa.md:L153; Respiração da Névoa.md:L155",
         "note": "Nível 2 - Mantém o avanço e a Vantagem. O dano adicional aumenta para 2d6 Cortante. 2 PDR."
       },
@@ -210,6 +215,7 @@
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -283,6 +289,7 @@
         "requires": [],
         "choice": [],
         "unresolved": [],
+        "maneuver": null,
         "source": "Respiração da Névoa.md:L149; Respiração da Névoa.md:L143; Respiração da Névoa.md:L153; Respiração da Névoa.md:L155",
         "note": "Nível 3 - Mantém o avanço e a Vantagem. O dano adicional aumenta para 3d6 Cortante. 3 PDR."
       },
@@ -297,6 +304,7 @@
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -370,6 +378,7 @@
         "requires": [],
         "choice": [],
         "unresolved": [],
+        "maneuver": null,
         "source": "Respiração da Névoa.md:L151; Respiração da Névoa.md:L143; Respiração da Névoa.md:L153; Respiração da Névoa.md:L155",
         "note": "Nível 4 - Mantém o avanço e a Vantagem. O dano adicional aumenta para 4d6 Cortante. 3 PDR."
       }

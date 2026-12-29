@@ -3,7 +3,7 @@
   "_key": "!items!48a2df90ab6d2b8f",
   "name": "4ª Forma - Infecção",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_veneno.webp",
   "system": {
     "breathing": "veneno",
     "catalogId": "veneno_05",
@@ -11,9 +11,9 @@
     "groupKey": "",
     "variantLabel": "",
     "order": 4,
-    "name": "Infecção",
-    "nameJp": "",
-    "sheet": "Respiração do Veneno.md:225",
+    "name": "4ª Forma - Infecção",
+    "nameJp": "Shi no Kata - Densen",
+    "sheet": "Respiração do Veneno.md:L225-L238",
     "maneuver": {
       "label": "Especial",
       "mode": "one",
@@ -23,7 +23,8 @@
     },
     "requiredBreathingLevel": 1,
     "levelsShared": false,
-    "note": "Shi no Kata - Densen Tipo de Manobra: Especial A próxima arma, estocada ou munição é impregnada com uma infecção tóxica que se manifesta no próximo ataque direto bem-sucedido até o fim do turno seguinte. A Infecção causa Dano de Envenenamento por 4 turnos do alvo, sem nova ação ou gasto de PDR. Uma nova aplicação renova o efeito, mas não cria uma segunda Infecção da 4ª Forma. Onis podem tentar encerrar a Infecção com VIT (C.D. 12 + CAR) ao fim de cada turno, depois de sofrer seu dano. A Infecção pode coexistir com a Toxina da Respiração e com o Veneno do Usuário, respeitando cada limite.",
+    "niveisSaoQuantidade": false,
+    "note": "",
     "levels": [
       {
         "level": 1,
@@ -31,12 +32,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Veneno.md",
+        "mechanic": "status-no-alvo",
         "cost": {
           "pdr": 4,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -56,7 +57,26 @@
         },
         "damage": [],
         "test": null,
-        "apply": [],
+        "apply": [
+          {
+            "status": "envenenado",
+            "dice": "",
+            "flat": 4,
+            "amountAttrs": [
+              "CAR"
+            ],
+            "perTurn": true,
+            "duration": {
+              "turns": 4,
+              "until": ""
+            },
+            "stacking": "nenhum",
+            "condition": "acerto",
+            "once": false,
+            "test": null,
+            "recover": "VIT (CD 12 + CAR) ao fim de cada turno, depois do dano: sucesso encerra a Infecção (L238)"
+          }
+        ],
         "buff": [],
         "resource": [],
         "limits": {
@@ -71,8 +91,10 @@
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 1 - Primeiro turno: 4 + CAR. Segundo: 6 + CAR. Terceiro: 8 + CAR. Quarto: 10 + CAR. 4 PDR."
+          "L233: o dano sobe a cada turno (4 + CAR, 6 + CAR, 8 + CAR, 10 + CAR); o campo de valor fixo guarda só o primeiro turno (4)."
         ],
+        "maneuver": null,
+        "source": "Respiração do Veneno.md:L233; Respiração do Veneno.md:L231; Respiração do Veneno.md:L238",
         "note": "Nível 1 - Primeiro turno: 4 + CAR. Segundo: 6 + CAR. Terceiro: 8 + CAR. Quarto: 10 + CAR. 4 PDR."
       },
       {
@@ -81,12 +103,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Veneno.md",
+        "mechanic": "status-no-alvo",
         "cost": {
           "pdr": 4,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -106,7 +128,26 @@
         },
         "damage": [],
         "test": null,
-        "apply": [],
+        "apply": [
+          {
+            "status": "envenenado",
+            "dice": "2d6",
+            "flat": 4,
+            "amountAttrs": [
+              "CAR"
+            ],
+            "perTurn": true,
+            "duration": {
+              "turns": 4,
+              "until": ""
+            },
+            "stacking": "nenhum",
+            "condition": "acerto",
+            "once": false,
+            "test": null,
+            "recover": "VIT (CD 12 + CAR) ao fim de cada turno, depois do dano: sucesso encerra a Infecção (L238)"
+          }
+        ],
         "buff": [],
         "resource": [],
         "limits": {
@@ -121,8 +162,10 @@
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 2 - Mantém o dano do Nível 1 e acrescenta +2d6 a cada turno. 4 PDR."
+          "L234: o dano sobe a cada turno (4 + CAR, 6 + CAR, 8 + CAR, 10 + CAR); o campo de valor fixo guarda só o primeiro turno (4); a partir do N2 soma +2d6 por turno (campo de dado por turno no status)."
         ],
+        "maneuver": null,
+        "source": "Respiração do Veneno.md:L234; Respiração do Veneno.md:L231; Respiração do Veneno.md:L238",
         "note": "Nível 2 - Mantém o dano do Nível 1 e acrescenta +2d6 a cada turno. 4 PDR."
       },
       {
@@ -131,12 +174,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Veneno.md",
+        "mechanic": "status-no-alvo",
         "cost": {
           "pdr": 5,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -156,7 +199,26 @@
         },
         "damage": [],
         "test": null,
-        "apply": [],
+        "apply": [
+          {
+            "status": "envenenado",
+            "dice": "3d6",
+            "flat": 4,
+            "amountAttrs": [
+              "CAR"
+            ],
+            "perTurn": true,
+            "duration": {
+              "turns": 4,
+              "until": ""
+            },
+            "stacking": "nenhum",
+            "condition": "acerto",
+            "once": false,
+            "test": null,
+            "recover": "VIT (CD 12 + CAR) ao fim de cada turno, depois do dano: sucesso encerra a Infecção (L238)"
+          }
+        ],
         "buff": [],
         "resource": [],
         "limits": {
@@ -171,8 +233,10 @@
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 3 - Mantém o dano do Nível 1 e acrescenta +3d6 a cada turno. 5 PDR."
+          "L235: o dano sobe a cada turno (4 + CAR, 6 + CAR, 8 + CAR, 10 + CAR); o campo de valor fixo guarda só o primeiro turno (4); a partir do N3 soma +3d6 por turno (campo de dado por turno no status)."
         ],
+        "maneuver": null,
+        "source": "Respiração do Veneno.md:L235; Respiração do Veneno.md:L231; Respiração do Veneno.md:L238",
         "note": "Nível 3 - Mantém o dano do Nível 1 e acrescenta +3d6 a cada turno. 5 PDR."
       },
       {
@@ -181,12 +245,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Veneno.md",
+        "mechanic": "status-no-alvo",
         "cost": {
           "pdr": 5,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -206,7 +270,26 @@
         },
         "damage": [],
         "test": null,
-        "apply": [],
+        "apply": [
+          {
+            "status": "envenenado",
+            "dice": "4d6",
+            "flat": 4,
+            "amountAttrs": [
+              "CAR"
+            ],
+            "perTurn": true,
+            "duration": {
+              "turns": 4,
+              "until": ""
+            },
+            "stacking": "nenhum",
+            "condition": "acerto",
+            "once": false,
+            "test": null,
+            "recover": "VIT (CD 12 + CAR) ao fim de cada turno, depois do dano: sucesso encerra a Infecção (L238)"
+          }
+        ],
         "buff": [],
         "resource": [],
         "limits": {
@@ -221,15 +304,20 @@
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 4 - Mantém o dano do Nível 1 e acrescenta +4d6 a cada turno. 5 PDR."
+          "L236: o dano sobe a cada turno (4 + CAR, 6 + CAR, 8 + CAR, 10 + CAR); o campo de valor fixo guarda só o primeiro turno (4); a partir do N4 soma +4d6 por turno (campo de dado por turno no status)."
         ],
+        "maneuver": null,
+        "source": "Respiração do Veneno.md:L236; Respiração do Veneno.md:L231; Respiração do Veneno.md:L238",
         "note": "Nível 4 - Mantém o dano do Nível 1 e acrescenta +4d6 a cada turno. 5 PDR."
       }
     ],
     "variants": [],
     "effects": [],
     "uncertain": [],
-    "unresolved": [],
+    "unresolved": [
+      "L231: a infecção se manifesta no próximo ataque direto bem-sucedido até o fim do turno seguinte, e causa dano por 4 turnos do alvo sem nova ação ou PDR.",
+      "L238: uma nova aplicação renova o efeito e não cria uma segunda Infecção; a tentativa de encerrar com VIT (CD 12 + CAR) fica em recover do status."
+    ],
     "source": "Respiração do Veneno.md"
   },
   "folder": "cd7175f098105ef6",

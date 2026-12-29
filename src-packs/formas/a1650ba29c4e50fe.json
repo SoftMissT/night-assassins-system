@@ -3,7 +3,7 @@
   "_key": "!items!a1650ba29c4e50fe",
   "name": "7ª Forma - Espelho do Infortúnio, ao Luar",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_lua.webp",
   "system": {
     "breathing": "lua",
     "catalogId": "lua_07",
@@ -11,9 +11,9 @@
     "groupKey": "",
     "variantLabel": "",
     "order": 7,
-    "name": "Espelho do Infortúnio, ao Luar",
-    "nameJp": "",
-    "sheet": "Respiração da Lua.md:250",
+    "name": "7ª Forma - Espelho do Infortúnio, ao Luar",
+    "nameJp": "Shichi no Kata - Yakkyō, Zukibae",
+    "sheet": "Respiração da Lua.md:L250-L272",
     "maneuver": {
       "label": "Ataque",
       "mode": "one",
@@ -23,7 +23,8 @@
     },
     "requiredBreathingLevel": 1,
     "levelsShared": false,
-    "note": "Shichi no Kata - Yakkyō, Zukibae Tipo de Manobra: Ataque O praticante desfere um corte crescente de grande alcance, liberando várias lâminas que se espalham em diferentes direções. A técnica atinge até seis inimigos em um cone de 6m. Realize uma única rolagem de Acerto com Vantagem, comparando seu resultado com a Defesa individual de cada alvo. Cada alvo poderá ser atingido somente uma vez. A técnica ignora cobertura leve, mas não atravessa obstáculos sólidos que bloqueiem completamente sua trajetória.",
+    "niveisSaoQuantidade": false,
+    "note": "",
     "levels": [
       {
         "level": 1,
@@ -31,12 +32,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Lua.md",
+        "mechanic": "ataque-area",
         "cost": {
           "pdr": 2,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -44,17 +45,37 @@
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
+          "roll": "acerto",
           "bonus": 0,
-          "advantage": false,
+          "advantage": true,
           "count": 1,
           "perAttackRoll": false,
-          "vs": "nenhum",
+          "vs": "defesa",
           "critical": "nenhum",
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
+        "damage": [
+          {
+            "dice": "1d6",
+            "flat": 0,
+            "attrs": [
+              "DEX"
+            ],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Cortante",
+            "scope": "area",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
         "test": null,
         "apply": [],
         "buff": [],
@@ -65,14 +86,21 @@
           "perRound": null,
           "cooldown": null
         },
-        "area": null,
+        "area": {
+          "shape": "cone",
+          "radius": null,
+          "length": 6,
+          "maxTargets": 6,
+          "includesAllies": false,
+          "turns": null
+        },
         "move": null,
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 1 - Causa 1d6 + DEX de Dano Cortante por inimigo atingido. 2 PDR."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração da Lua.md:L262; Respiração da Lua.md:L256; Respiração da Lua.md:L258; Respiração da Lua.md:L260; Respiração da Lua.md:L270; Respiração da Lua.md:L272",
         "note": "Nível 1 - Causa 1d6 + DEX de Dano Cortante por inimigo atingido. 2 PDR."
       },
       {
@@ -81,12 +109,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Lua.md",
+        "mechanic": "ataque-area",
         "cost": {
           "pdr": 2,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -94,17 +122,38 @@
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
+          "roll": "acerto",
           "bonus": 0,
-          "advantage": false,
+          "advantage": true,
           "count": 1,
           "perAttackRoll": false,
-          "vs": "nenhum",
+          "vs": "defesa",
           "critical": "nenhum",
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
+        "damage": [
+          {
+            "dice": "1d8",
+            "flat": 0,
+            "attrs": [
+              "DEX",
+              "SAB"
+            ],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Cortante",
+            "scope": "area",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
         "test": null,
         "apply": [],
         "buff": [],
@@ -115,14 +164,21 @@
           "perRound": null,
           "cooldown": null
         },
-        "area": null,
+        "area": {
+          "shape": "cone",
+          "radius": null,
+          "length": 6,
+          "maxTargets": 6,
+          "includesAllies": false,
+          "turns": null
+        },
         "move": null,
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 2 - O dano aumenta para 1d8 + DEX + SAB. 2 PDR."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração da Lua.md:L264; Respiração da Lua.md:L256; Respiração da Lua.md:L258; Respiração da Lua.md:L260; Respiração da Lua.md:L270; Respiração da Lua.md:L272",
         "note": "Nível 2 - O dano aumenta para 1d8 + DEX + SAB. 2 PDR."
       },
       {
@@ -131,12 +187,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Lua.md",
+        "mechanic": "ataque-area",
         "cost": {
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -144,17 +200,39 @@
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
+          "roll": "acerto",
           "bonus": 0,
-          "advantage": false,
+          "advantage": true,
           "count": 1,
           "perAttackRoll": false,
-          "vs": "nenhum",
+          "vs": "defesa",
           "critical": "nenhum",
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
+        "damage": [
+          {
+            "dice": "2d8",
+            "flat": 0,
+            "attrs": [
+              "DEX",
+              "SAB",
+              "CAR"
+            ],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Cortante",
+            "scope": "area",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
         "test": null,
         "apply": [],
         "buff": [],
@@ -165,14 +243,21 @@
           "perRound": null,
           "cooldown": null
         },
-        "area": null,
+        "area": {
+          "shape": "cone",
+          "radius": null,
+          "length": 6,
+          "maxTargets": 6,
+          "includesAllies": false,
+          "turns": null
+        },
         "move": null,
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 3 - O dano aumenta para 2d8 + DEX + SAB + CAR. 3 PDR."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração da Lua.md:L266; Respiração da Lua.md:L256; Respiração da Lua.md:L258; Respiração da Lua.md:L260; Respiração da Lua.md:L270; Respiração da Lua.md:L272",
         "note": "Nível 3 - O dano aumenta para 2d8 + DEX + SAB + CAR. 3 PDR."
       },
       {
@@ -181,12 +266,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Lua.md",
+        "mechanic": "ataque-area",
         "cost": {
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -194,17 +279,40 @@
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
+          "roll": "acerto",
           "bonus": 0,
-          "advantage": false,
+          "advantage": true,
           "count": 1,
           "perAttackRoll": false,
-          "vs": "nenhum",
+          "vs": "defesa",
           "critical": "nenhum",
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
+        "damage": [
+          {
+            "dice": "2d10",
+            "flat": 0,
+            "attrs": [
+              "DEX",
+              "SAB",
+              "CAR",
+              "FDV"
+            ],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Cortante",
+            "scope": "area",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
         "test": null,
         "apply": [],
         "buff": [],
@@ -215,21 +323,31 @@
           "perRound": null,
           "cooldown": null
         },
-        "area": null,
+        "area": {
+          "shape": "cone",
+          "radius": null,
+          "length": 6,
+          "maxTargets": 6,
+          "includesAllies": false,
+          "turns": null
+        },
         "move": null,
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 4 - O dano aumenta para 2d10 + DEX + SAB + CAR + FDV. 3 PDR."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração da Lua.md:L268; Respiração da Lua.md:L256; Respiração da Lua.md:L258; Respiração da Lua.md:L260; Respiração da Lua.md:L270; Respiração da Lua.md:L272",
         "note": "Nível 4 - O dano aumenta para 2d10 + DEX + SAB + CAR + FDV. 3 PDR."
       }
     ],
     "variants": [],
     "effects": [],
     "uncertain": [],
-    "unresolved": [],
+    "unresolved": [
+      "L270: cada alvo só pode ser atingido uma vez: limite de uma vez por alvo já está no maxTargets; a repetição por execução não tem campo.",
+      "L272: a técnica ignora cobertura leve, mas não atravessa obstáculos sólidos que bloqueiem a trajetória: cobertura não tem campo."
+    ],
     "source": "Respiração da Lua.md"
   },
   "folder": "48fba345606960c8",

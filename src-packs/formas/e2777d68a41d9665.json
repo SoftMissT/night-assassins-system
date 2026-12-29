@@ -3,7 +3,7 @@
   "_key": "!items!e2777d68a41d9665",
   "name": "3º Estilo - Parede de Proteção",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_grama.webp",
   "system": {
     "breathing": "grama",
     "catalogId": "grama_03",
@@ -11,9 +11,9 @@
     "groupKey": "",
     "variantLabel": "",
     "order": 3,
-    "name": "Parede de Proteção",
-    "nameJp": "",
-    "sheet": "Respiração da Grama.md:78",
+    "name": "3º Estilo - Parede de Proteção",
+    "nameJp": "San no Kata - Bōgo Kabe",
+    "sheet": "Respiração da Grama.md:L78-L96",
     "maneuver": {
       "label": "Reação",
       "mode": "one",
@@ -23,7 +23,8 @@
     },
     "requiredBreathingLevel": 1,
     "levelsShared": false,
-    "note": "San no Kata - Bōgo Kabe Tipo de Manobra: Reação Ao receber um ataque, o praticante realiza um movimento defensivo rápido, erguendo uma barreira de folhas e energia natural para reduzir ou anular o impacto. Esta técnica não poderá ser utilizada contra Kekkijutsus. A proteção se aplica ao ataque que provocou a Reação, não permanecendo ativa contra ataques posteriores.",
+    "niveisSaoQuantidade": false,
+    "note": "",
     "levels": [
       {
         "level": 1,
@@ -31,12 +32,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Grama.md",
+        "mechanic": "reacao-bloqueio",
         "cost": {
           "pdr": 1,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -57,7 +58,25 @@
         "damage": [],
         "test": null,
         "apply": [],
-        "buff": [],
+        "buff": [
+          {
+            "target": "self",
+            "stat": "bloqueio",
+            "value": 1,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "reacao",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "Esquiva ou Bloqueio contra o ataque anunciado (L88)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
         "resource": [],
         "limits": {
           "perTurn": null,
@@ -71,8 +90,10 @@
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 1 - Recebe +1 em Esquiva ou Bloqueio contra o ataque anunciado. 1 PDR."
+          "L88: +1 em Esquiva ou Bloqueio: o contrato tem o bônus de Bloqueio; a escolha da Esquiva fica pendente."
         ],
+        "maneuver": null,
+        "source": "Respiração da Grama.md:L88",
         "note": "Nível 1 - Recebe +1 em Esquiva ou Bloqueio contra o ataque anunciado. 1 PDR."
       },
       {
@@ -81,12 +102,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Grama.md",
+        "mechanic": "reacao-bloqueio",
         "cost": {
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -107,7 +128,25 @@
         "damage": [],
         "test": null,
         "apply": [],
-        "buff": [],
+        "buff": [
+          {
+            "target": "self",
+            "stat": "bloqueio",
+            "value": 1,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "reacao",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "Igual ao Nível 1 (L90)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
         "resource": [],
         "limits": {
           "perTurn": null,
@@ -121,8 +160,10 @@
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 2 - Igual ao nível anterior. Caso falhe na Defesa, recebe apenas metade do dano. 3 PDR."
+          "L90: falha na Defesa: recebe apenas metade do dano; redução de dano por falha sem campo."
         ],
+        "maneuver": null,
+        "source": "Respiração da Grama.md:L90",
         "note": "Nível 2 - Igual ao nível anterior. Caso falhe na Defesa, recebe apenas metade do dano. 3 PDR."
       },
       {
@@ -131,12 +172,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Grama.md",
+        "mechanic": "reacao-bloqueio",
         "cost": {
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -157,7 +198,25 @@
         "damage": [],
         "test": null,
         "apply": [],
-        "buff": [],
+        "buff": [
+          {
+            "target": "self",
+            "stat": "bloqueio",
+            "value": 2,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "reacao",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "bônus de defesa +2 (L92)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
         "resource": [],
         "limits": {
           "perTurn": null,
@@ -171,8 +230,10 @@
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 3 - O bônus defensivo aumenta para +2, mantendo a redução de dano em caso de falha. 3 PDR."
+          "L92: mantém a redução de dano em caso de falha: sem campo."
         ],
+        "maneuver": null,
+        "source": "Respiração da Grama.md:L92",
         "note": "Nível 3 - O bônus defensivo aumenta para +2, mantendo a redução de dano em caso de falha. 3 PDR."
       },
       {
@@ -181,12 +242,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Grama.md",
+        "mechanic": "utilidade",
         "cost": {
           "pdr": 4,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -207,7 +268,25 @@
         "damage": [],
         "test": null,
         "apply": [],
-        "buff": [],
+        "buff": [
+          {
+            "target": "self",
+            "stat": "anulacao-ataque",
+            "value": 1,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "reacao",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "bloqueia automaticamente o ataque anunciado, sem rolagem de Esquiva, Bloqueio ou CD (L94)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
         "resource": [],
         "limits": {
           "perTurn": null,
@@ -220,16 +299,18 @@
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 4 - Bloqueia automaticamente o ataque anunciado, sem necessidade de rolagem de Esquiva, Bloqueio ou teste de CD. 4 PDR."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração da Grama.md:L94",
         "note": "Nível 4 - Bloqueia automaticamente o ataque anunciado, sem necessidade de rolagem de Esquiva, Bloqueio ou teste de CD. 4 PDR."
       }
     ],
     "variants": [],
     "effects": [],
     "uncertain": [],
-    "unresolved": [],
+    "unresolved": [
+      "L86: não pode ser usada contra Kekkijutsus: restrição de alvo sem campo."
+    ],
     "source": "Respiração da Grama.md"
   },
   "folder": "b8f22d415cdbe802",

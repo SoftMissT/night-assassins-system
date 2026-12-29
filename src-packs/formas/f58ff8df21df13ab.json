@@ -1,0 +1,319 @@
+{
+  "_id": "f58ff8df21df13ab",
+  "_key": "!items!f58ff8df21df13ab",
+  "name": "1º Estilo - Círculo de Rosas / Prisão de Rosas - Círculo de Rosas",
+  "type": "form",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_cerejeira.webp",
+  "system": {
+    "breathing": "cerejeira",
+    "catalogId": "cerejeira_01",
+    "itemKey": "cerejeira.1.1",
+    "groupKey": "cerejeira.1",
+    "variantLabel": "Círculo de Rosas",
+    "order": 1,
+    "name": "1º Estilo - Círculo de Rosas / Prisão de Rosas - Círculo de Rosas",
+    "nameJp": "Ichi no Kata - Bara no Wa",
+    "sheet": "Respiração da Cerejeira.md:L32-L52",
+    "maneuver": {
+      "label": "Ataque",
+      "mode": "one",
+      "keys": [
+        "ataque"
+      ]
+    },
+    "requiredBreathingLevel": 1,
+    "levelsShared": false,
+    "niveisSaoQuantidade": false,
+    "note": "",
+    "levels": [
+      {
+        "level": 1,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "recurso",
+        "cost": {
+          "pdr": 1,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "pdrSucesso": null,
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [
+          {
+            "name": "PDR",
+            "target": "aliado",
+            "gain": 1,
+            "spend": 0,
+            "cap": null,
+            "when": "turno",
+            "per": null,
+            "condition": "Círculo de Rosas: aliado recupera 1 PDR no início de cada turno, por 3 turnos (L44)",
+            "mode": "",
+            "dice": "",
+            "attrs": [],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "L44: a duração de 3 turnos não tem campo em recurso (RESOURCE não tem duração)."
+        ],
+        "maneuver": null,
+        "source": "Respiração da Cerejeira.md:L44",
+        "note": "Nível 1 - O alvo recupera ou perde 1 PDR por turno, durante 3 turnos. 1 PDR."
+      },
+      {
+        "level": 2,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "recurso",
+        "cost": {
+          "pdr": 2,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "pdrSucesso": null,
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [
+          {
+            "name": "PDR",
+            "target": "aliado",
+            "gain": 2,
+            "spend": 0,
+            "cap": null,
+            "when": "turno",
+            "per": null,
+            "condition": "Círculo de Rosas: aliado recupera 2 PDR no início de cada turno, por 3 turnos (L46)",
+            "mode": "",
+            "dice": "",
+            "attrs": [],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "L46: a duração de 3 turnos não tem campo em recurso (RESOURCE não tem duração)."
+        ],
+        "maneuver": null,
+        "source": "Respiração da Cerejeira.md:L46",
+        "note": "Nível 2 - O efeito aumenta para 2 PDR por turno, durante 3 turnos. 2 PDR."
+      },
+      {
+        "level": 3,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "recurso",
+        "cost": {
+          "pdr": 3,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "pdrSucesso": null,
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [
+          {
+            "name": "PDR",
+            "target": "aliado",
+            "gain": 2,
+            "spend": 0,
+            "cap": null,
+            "when": "turno",
+            "per": null,
+            "condition": "Círculo de Rosas: aliado recupera 2 PDR no início de cada turno, por 4 turnos (L48)",
+            "mode": "",
+            "dice": "",
+            "attrs": [],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "L48: a duração de 4 turnos não tem campo em recurso (RESOURCE não tem duração)."
+        ],
+        "maneuver": null,
+        "source": "Respiração da Cerejeira.md:L48",
+        "note": "Nível 3 - Mantém 2 PDR por turno, mas a duração aumenta para 4 turnos. 3 PDR."
+      },
+      {
+        "level": 4,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "recurso",
+        "cost": {
+          "pdr": 4,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "pdrSucesso": null,
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [
+          {
+            "name": "PDR",
+            "target": "aliado",
+            "gain": 3,
+            "spend": 0,
+            "cap": null,
+            "when": "turno",
+            "per": null,
+            "condition": "Círculo de Rosas: aliado recupera 3 PDR no início de cada turno, por 4 turnos (L50)",
+            "mode": "",
+            "dice": "",
+            "attrs": [],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "L50: a duração de 4 turnos não tem campo em recurso (RESOURCE não tem duração)."
+        ],
+        "maneuver": null,
+        "source": "Respiração da Cerejeira.md:L50",
+        "note": "Nível 4 - O efeito aumenta para 3 PDR por turno, durante 4 turnos. 4 PDR."
+      }
+    ],
+    "variants": [],
+    "effects": [],
+    "uncertain": [],
+    "unresolved": [
+      "L52: não pode ser usada em si mesmo; um mesmo alvo não recebe círculos múltiplos para acumular: restrição de alvo sem campo."
+    ],
+    "source": "Respiração da Cerejeira.md"
+  },
+  "folder": "b16fd89fdfbfdfe5",
+  "sort": 0,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

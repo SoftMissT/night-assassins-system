@@ -3,7 +3,7 @@
   "_key": "!items!5eecf6bb39db9e5b",
   "name": "3ª Presa - Rasgue e Devore",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_besta.webp",
   "system": {
     "breathing": "besta",
     "catalogId": "besta_03",
@@ -11,9 +11,9 @@
     "groupKey": "",
     "variantLabel": "",
     "order": 3,
-    "name": "Rasgue e Devore",
-    "nameJp": "",
-    "sheet": "Respiração da Besta.md:66",
+    "name": "3ª Presa - Rasgue e Devore",
+    "nameJp": "San no Kiba - Kuizaki",
+    "sheet": "Respiração da Besta.md:L66-L82",
     "maneuver": {
       "label": "Especial",
       "mode": "one",
@@ -23,7 +23,8 @@
     },
     "requiredBreathingLevel": 1,
     "levelsShared": false,
-    "note": "San no Kiba - Kuizaki Tipo de Manobra: Especial O praticante concentra seus instintos predatórios em uma sequência de golpes contra a garganta do inimigo, recuperando sua própria vitalidade com o ataque. Restrição: Caso o ataque fortalecido não finalize o inimigo, o praticante não poderá utilizar Rasgue e Devore novamente durante esse combate, independentemente do alvo escolhido.",
+    "niveisSaoQuantidade": false,
+    "note": "",
     "levels": [
       {
         "level": 1,
@@ -31,12 +32,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Besta.md",
+        "mechanic": "recurso",
         "cost": {
           "pdr": 1,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -58,7 +59,24 @@
         "test": null,
         "apply": [],
         "buff": [],
-        "resource": [],
+        "resource": [
+          {
+            "name": "PDV",
+            "target": "self",
+            "gain": 0,
+            "spend": 0,
+            "cap": null,
+            "when": "acerto",
+            "per": null,
+            "condition": "igual ao dano causado no próximo ataque bem-sucedido, Padrão ou técnica (L74)",
+            "mode": "",
+            "dice": "",
+            "attrs": [],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
         "limits": {
           "perTurn": null,
           "perCombat": null,
@@ -70,9 +88,9 @@
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 1 - No próximo ataque bem-sucedido, Padrão ou proveniente de uma técnica, recupera PDV igual ao dano causado. 1 PDR."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração da Besta.md:L74; Respiração da Besta.md:L82",
         "note": "Nível 1 - No próximo ataque bem-sucedido, Padrão ou proveniente de uma técnica, recupera PDV igual ao dano causado. 1 PDR."
       },
       {
@@ -81,12 +99,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Besta.md",
+        "mechanic": "recurso",
         "cost": {
           "pdr": 2,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -105,10 +123,40 @@
           "conditionalBonus": []
         },
         "damage": [],
-        "test": null,
+        "test": {
+          "attr": "SAB",
+          "cd": {
+            "base": 16,
+            "attrs": [],
+            "levelHalf": false,
+            "fromRoll": "",
+            "perDamage": null
+          },
+          "onSuccess": "nada",
+          "onFail": "nada",
+          "once": "nenhum",
+          "who": "self"
+        },
         "apply": [],
         "buff": [],
-        "resource": [],
+        "resource": [
+          {
+            "name": "PDV",
+            "target": "self",
+            "gain": 0,
+            "spend": 0,
+            "cap": null,
+            "when": "acerto",
+            "per": null,
+            "condition": "igual ao dano causado no próximo ataque bem-sucedido, Padrão ou técnica (L74)",
+            "mode": "",
+            "dice": "",
+            "attrs": [],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
         "limits": {
           "perTurn": null,
           "perCombat": null,
@@ -120,9 +168,9 @@
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 2 - Igual ao nível anterior. Antes de utilizar a técnica, poderá realizar um teste de SAB contra CD 16 para descobrir o PDV restante do inimigo. 2 PDR."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração da Besta.md:L76; Respiração da Besta.md:L82",
         "note": "Nível 2 - Igual ao nível anterior. Antes de utilizar a técnica, poderá realizar um teste de SAB contra CD 16 para descobrir o PDV restante do inimigo. 2 PDR."
       },
       {
@@ -131,12 +179,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Besta.md",
+        "mechanic": "recurso",
         "cost": {
           "pdr": 2,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -155,10 +203,40 @@
           "conditionalBonus": []
         },
         "damage": [],
-        "test": null,
+        "test": {
+          "attr": "SAB",
+          "cd": {
+            "base": 14,
+            "attrs": [],
+            "levelHalf": false,
+            "fromRoll": "",
+            "perDamage": null
+          },
+          "onSuccess": "nada",
+          "onFail": "nada",
+          "once": "nenhum",
+          "who": "self"
+        },
         "apply": [],
         "buff": [],
-        "resource": [],
+        "resource": [
+          {
+            "name": "PDV",
+            "target": "self",
+            "gain": 0,
+            "spend": 0,
+            "cap": null,
+            "when": "acerto",
+            "per": null,
+            "condition": "igual ao dano causado no próximo ataque bem-sucedido, Padrão ou técnica (L74)",
+            "mode": "",
+            "dice": "",
+            "attrs": [],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
         "limits": {
           "perTurn": null,
           "perCombat": null,
@@ -170,9 +248,9 @@
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 3 - A CD do teste de SAB diminui para 14. 2 PDR."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração da Besta.md:L78; Respiração da Besta.md:L82",
         "note": "Nível 3 - A CD do teste de SAB diminui para 14. 2 PDR."
       },
       {
@@ -181,12 +259,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Besta.md",
+        "mechanic": "recurso",
         "cost": {
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -205,10 +283,40 @@
           "conditionalBonus": []
         },
         "damage": [],
-        "test": null,
+        "test": {
+          "attr": "SAB",
+          "cd": {
+            "base": 14,
+            "attrs": [],
+            "levelHalf": false,
+            "fromRoll": "",
+            "perDamage": null
+          },
+          "onSuccess": "nada",
+          "onFail": "nada",
+          "once": "nenhum",
+          "who": "self"
+        },
         "apply": [],
         "buff": [],
-        "resource": [],
+        "resource": [
+          {
+            "name": "PDV",
+            "target": "self",
+            "gain": 0,
+            "spend": 0,
+            "cap": null,
+            "when": "acerto",
+            "per": null,
+            "condition": "igual ao dano causado no próximo ataque bem-sucedido, Padrão ou técnica (L74)",
+            "mode": "",
+            "dice": "",
+            "attrs": [],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
         "limits": {
           "perTurn": null,
           "perCombat": null,
@@ -219,17 +327,25 @@
         "move": null,
         "range": null,
         "requires": [],
-        "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 4 - Igual ao nível anterior. Ao utilizar a técnica, poderá escolher entre receber +5m de Deslocamento ou +2 em Bloqueio até o final de seu próximo turno. 3 PDR."
+        "choice": [
+          "+5 m de Deslocamento (L80)",
+          "+2 em Bloqueio até o fim do próximo turno (L80)"
         ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração da Besta.md:L80; Respiração da Besta.md:L82",
         "note": "Nível 4 - Igual ao nível anterior. Ao utilizar a técnica, poderá escolher entre receber +5m de Deslocamento ou +2 em Bloqueio até o final de seu próximo turno. 3 PDR."
       }
     ],
     "variants": [],
     "effects": [],
     "uncertain": [],
-    "unresolved": [],
+    "unresolved": [
+      "L74: recupera PDV igual ao dano causado: o valor depende do dano do golpe e não tem campo (gain é fixo).",
+      "L76: o teste de SAB revela o PDV restante do inimigo, antes da técnica: informação sem campo.",
+      "L80: no N4, +5 m de Deslocamento ou +2 em Bloqueio até o fim do próximo turno, à escolha: escolha entre bônus sem campo.",
+      "L82: se o ataque fortalecido não finalizar o inimigo, a técnica não pode ser usada de novo no combate: limite condicional ao resultado sem campo."
+    ],
     "source": "Respiração da Besta.md"
   },
   "folder": "0eb9f7f8748557ff",

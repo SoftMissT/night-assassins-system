@@ -1,9 +1,9 @@
 {
   "_id": "b6b441abaeca0188",
   "_key": "!items!b6b441abaeca0188",
-  "name": "7ª Forma - Supressão - Colapso Circulatório",
+  "name": "7º Pacto - Supressão - Colapso Circulatório",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_sangue.webp",
   "system": {
     "breathing": "sangue",
     "catalogId": "",
@@ -11,7 +11,7 @@
     "groupKey": "sangue.7",
     "variantLabel": "Colapso Circulatório",
     "order": 7,
-    "name": "7ª Forma - Supressão - Colapso Circulatório",
+    "name": "7º Pacto - Supressão - Colapso Circulatório",
     "nameJp": "Dai Shichi Kyotei Yokusei",
     "sheet": "Respiração do Sangue.md:L334-L344",
     "maneuver": {
@@ -23,6 +23,7 @@
     },
     "requiredBreathingLevel": 2,
     "levelsShared": false,
+    "niveisSaoQuantidade": false,
     "note": "",
     "levels": [
       {
@@ -36,6 +37,7 @@
           "pdr": null,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -71,7 +73,8 @@
         "choice": [],
         "unresolved": [],
         "source": "",
-        "note": "Sem linha na ficha para este nível."
+        "note": "Sem linha na ficha para este nível.",
+        "maneuver": null
       },
       {
         "level": 2,
@@ -84,6 +87,7 @@
           "pdr": null,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -161,6 +165,7 @@
         "unresolved": [
           "L338: a Exaustão alternativa só pode ser aplicada uma vez por alvo no combate: limite por alvo não tipado."
         ],
+        "maneuver": null,
         "source": "Respiração do Sangue.md:L338; Respiração do Sangue.md:L336; Respiração do Sangue.md:L340; Respiração do Sangue.md:L342; Respiração do Sangue.md:L344",
         "note": "Níveis 2 e 3: em falha de VIT, substitui Amedrontado por 1 nível de Exaustão. Cada alvo só pode receber esta Exaustão alternativa uma vez por combate."
       },
@@ -175,6 +180,7 @@
           "pdr": null,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -252,6 +258,7 @@
         "unresolved": [
           "L338: a Exaustão alternativa só pode ser aplicada uma vez por alvo no combate: limite por alvo não tipado."
         ],
+        "maneuver": null,
         "source": "Respiração do Sangue.md:L338; Respiração do Sangue.md:L336; Respiração do Sangue.md:L340; Respiração do Sangue.md:L342; Respiração do Sangue.md:L344",
         "note": "Níveis 2 e 3: em falha de VIT, substitui Amedrontado por 1 nível de Exaustão. Cada alvo só pode receber esta Exaustão alternativa uma vez por combate."
       },
@@ -266,6 +273,7 @@
           "pdr": null,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -359,6 +367,7 @@
         "unresolved": [
           "L339: no Nível 4, a Restrição de Movimentos pode substituir o Amedrontado; a Exaustão do Pacto é conservada: escolha entre status não tipada."
         ],
+        "maneuver": null,
         "source": "Respiração do Sangue.md:L339; Respiração do Sangue.md:L336; Respiração do Sangue.md:L340; Respiração do Sangue.md:L342; Respiração do Sangue.md:L344",
         "note": "Nível 4: em falha de VIT, conserva 1 nível de Exaustão previsto no Pacto e pode substituir Amedrontado por Restrição de Movimentos até o fim do próximo turno do alvo. Não adiciona uma segunda Exaustão."
       }

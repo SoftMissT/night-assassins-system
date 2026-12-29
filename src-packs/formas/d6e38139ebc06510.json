@@ -1,0 +1,70 @@
+{
+  "_id": "d6e38139ebc06510",
+  "_key": "!items!d6e38139ebc06510",
+  "name": "Passiva Especial - Nona Cauda",
+  "type": "breathing-passive",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_raposa.webp",
+  "system": {
+    "breathing": "raposa",
+    "order": 3,
+    "name": "Passiva Especial - Nona Cauda",
+    "nameJp": "",
+    "sheet": "Respiração da Raposa.md:Respiração da Raposa.md:L108-L133",
+    "kind": "estado",
+    "note": "",
+    "effects": [
+      {
+        "name": "Requisito",
+        "note": "Nível 4 de Respiração e 9 Véus acumulados; consome todos os Véus (L114, L129)"
+      },
+      {
+        "name": "Finalização",
+        "note": "enquanto ativo, pode executar A Última Mentira é a Verdade (L126)"
+      }
+    ],
+    "uncertain": [],
+    "unresolved": [
+      "L118: duração de FDV turnos, máximo de 3: duração por atributo com teto sem campo.",
+      "L122: ataques contra o praticante recebem Desvantagem: efeito sobre o atacante sem campo.",
+      "L129: uma ativação por combate; não recebe novos Véus durante a duração (L131): limites sem campo.",
+      "L133: se sofrer dano de fonte que impeça Esquiva, o estado termina: condição sem campo."
+    ],
+    "source": "Respiração da Raposa.md:L114;L116;L118;L120;L122;L124;L129;L131;L133",
+    "resources": [],
+    "states": [
+      {
+        "name": "Nona Cauda",
+        "effects": [
+          {
+            "target": "self",
+            "stat": "vantagem-acerto",
+            "value": 1,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": null,
+            "turnsAttr": "FDV",
+            "stacking": "soma",
+            "condition": "Ataques Padrão e Técnicas de Ataque do praticante (L124); duração de FDV turnos (L118)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ]
+      }
+    ],
+    "limits": {
+      "perTurn": null,
+      "perCombat": null,
+      "perRound": null,
+      "cooldown": null
+    }
+  },
+  "folder": "7821d3e6a2596827",
+  "sort": 140,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

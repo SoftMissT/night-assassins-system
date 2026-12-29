@@ -82,7 +82,14 @@ export const ORIGINS = Object.freeze({
         hab1: 'Passo Fantasma',
         hab6: 'Ponto Cego',
     },
-    origem_samurai: { name: 'Samurai', d12: 11, pdv: 14, pdr: 6, hab1: 'Bushidō', hab6: 'Iaidō' },
+    origem_samurai: {
+        name: 'Samurai',
+        d12: 11,
+        pdv: 14,
+        pdr: 6,
+        hab1: 'Bushidō',
+        hab6: 'Iaidō',
+    },
     origem_tsuguko: {
         name: 'Tsuguko',
         d12: 12,
@@ -94,18 +101,47 @@ export const ORIGINS = Object.freeze({
 });
 /** Habilidades Especiais (Dom do Sangue), 1d100 table from Habilidades Especiais.md. */
 export const GIFTS = Object.freeze({
-    sem_habilidade: { name: 'Sem Habilidade', roll: [1, 25] },
-    tato_sensitivo: { name: 'Tato Sensitivo', roll: [26, 36] },
-    audicao_sobrenatural: { name: 'Audição Sobrenatural', roll: [37, 47] },
-    visao_agucada: { name: 'Visão Aguçada', roll: [48, 58] },
-    olfato_sobrenatural: { name: 'Olfato Sobrenatural', roll: [59, 69] },
-    metamorfose_carnivora: { name: 'Metamorfose Carnívora', roll: [70, 80] },
-    tsuyoi: { name: 'Tsuyoi', roll: [81, 91] },
-    marechi: { name: 'Marechi', roll: [92, 98] },
-    oketsu: { name: 'Ōketsu', roll: [99] },
-    marca_do_destino: { name: 'Marca do Destino', roll: [100] },
+    sem_habilidade: {
+        name: 'Sem Habilidade',
+        roll: [1, 25],
+    },
+    tato_sensitivo: {
+        name: 'Tato Sensitivo',
+        roll: [26, 36],
+    },
+    audicao_sobrenatural: {
+        name: 'Audição Sobrenatural',
+        roll: [37, 47],
+    },
+    visao_agucada: {
+        name: 'Visão Aguçada',
+        roll: [48, 58],
+    },
+    olfato_sobrenatural: {
+        name: 'Olfato Sobrenatural',
+        roll: [59, 69],
+    },
+    metamorfose_carnivora: {
+        name: 'Metamorfose Carnívora',
+        roll: [70, 80],
+    },
+    tsuyoi: {
+        name: 'Tsuyoi',
+        roll: [81, 91],
+    },
+    marechi: {
+        name: 'Marechi',
+        roll: [92, 98],
+    },
+    oketsu: {
+        name: 'Ōketsu',
+        roll: [99],
+    },
+    marca_do_destino: {
+        name: 'Marca do Destino',
+        roll: [100],
+    },
 });
-
 /**
  * Display label of a catalog id. A stored id that is no longer in the catalog (e.g. a removed
  * vanilla Origin or Gift on an older sheet) is shown as is, so the GM can see what to re-choose.
@@ -114,7 +150,6 @@ export function catalogLabel(catalog, id) {
     if (!id) return '';
     return Object.hasOwn(catalog, id) ? catalog[id].name : `${id} (fora do catálogo)`;
 }
-
 /**
  * Options for a catalog <select>. When the stored id is not in the catalog it is kept as a selected
  * option, so a form submit (submitOnChange) does not silently erase it before the GM re-chooses.
@@ -135,16 +170,26 @@ export function catalogChoices(catalog, selectedId) {
     }
     return options;
 }
-
 export function originMilestones(origin, level) {
     if (!origin) return [];
     return [
-        { level: 1, name: origin.hab1, effect: origin.effect1 },
-        { level: 6, name: origin.hab6, effect: origin.effect6 },
+        {
+            level: 1,
+            name: origin.hab1,
+            effect: origin.effect1,
+        },
+        {
+            level: 6,
+            name: origin.hab6,
+            effect: origin.effect6,
+        },
         ...(origin.milestones ?? []),
     ]
         .sort((a, b) => a.level - b.level)
-        .map((entry) => ({ ...entry, unlocked: level >= entry.level }));
+        .map((entry) => ({
+            ...entry,
+            unlocked: level >= entry.level,
+        }));
 }
 export function classRank(level) {
     if (level >= 12) return 'SS';
@@ -181,25 +226,47 @@ export function attributeSnapshots(
     gain19 = ''
 ) {
     const s1 = Object.fromEntries(ATTRIBUTE_IDS.map((id) => [id, Number(base?.[id]) || 0]));
-    const s3 = { ...s1 };
+    const s3 = {
+        ...s1,
+    };
     addAttributeGain(s3, gain3);
-    const s7 = { ...s3 };
+    const s7 = {
+        ...s3,
+    };
     addAttributeGain(s7, gain7);
-    const s13 = { ...s7 };
+    const s13 = {
+        ...s7,
+    };
     addAttributeGain(s13, gain13);
-    const s15 = { ...s13 };
+    const s15 = {
+        ...s13,
+    };
     addAttributeGain(s15, gain15);
-    const s19 = { ...s15 };
+    const s19 = {
+        ...s15,
+    };
     addAttributeGain(s19, gain19);
-    return { 1: s1, 3: s3, 7: s7, 13: s13, 15: s15, 19: s19 };
+    return {
+        1: s1,
+        3: s3,
+        7: s7,
+        13: s13,
+        15: s15,
+        19: s19,
+    };
 }
 export function currentAttributes(level, snapshots) {
-    return { ...snapshots[snapshotLevel(level)] };
+    return {
+        ...snapshots[snapshotLevel(level)],
+    };
 }
 export function giftBonusPerLevel(gift, level) {
     const pdv = gift === 'tsuyoi' ? (level >= 12 ? 4 : level >= 6 ? 3 : 2) : 0;
     const pdr = gift === 'marechi' ? 1 : gift === 'oketsu' ? 2 : 0;
-    return { pdv, pdr };
+    return {
+        pdv,
+        pdr,
+    };
 }
 export function slayerMaxResources({
     level,
@@ -211,7 +278,11 @@ export function slayerMaxResources({
     mb2d6 = 0,
 }) {
     const o = typeof origin === 'string' ? ORIGINS[origin] : origin;
-    if (!o) return { pdv: null, pdr: null };
+    if (!o)
+        return {
+            pdv: null,
+            pdr: null,
+        };
     const n = Math.max(1, Math.min(MAX_SLAYER_LEVEL, Math.trunc(Number(level) || 1)));
     const hab = giftBonusPerLevel(gift, n);
     let pdv = 0;
@@ -237,7 +308,10 @@ export function slayerMaxResources({
         if (level20 === 'pdv') pdv += s19.vit * 3;
         if (level20 === 'pdr') pdr += s19.fdv * 2;
     }
-    return { pdv, pdr };
+    return {
+        pdv,
+        pdr,
+    };
 }
 export function folegoMax(fdv) {
     return 2 + (Number(fdv) || 0);

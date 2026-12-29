@@ -1,0 +1,38 @@
+{
+  "_id": "7841640a04565f3a",
+  "_key": "!items!7841640a04565f3a",
+  "name": "Passiva Especial - Sexto Sentido Natural",
+  "type": "breathing-passive",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_madeira.webp",
+  "system": {
+    "breathing": "madeira",
+    "order": 1,
+    "name": "Passiva Especial - Sexto Sentido Natural",
+    "nameJp": "",
+    "sheet": "Respiração da Madeira.md:L191-L207",
+    "kind": "passiva",
+    "note": "",
+    "effects": [],
+    "uncertain": [],
+    "unresolved": [
+      "L197: +1 em todos os testes de Percepção: perícia não tipada no contrato.",
+      "L199: uma vez por dia, evita ser atingido por ataque surpresa ou furtivo que iniciaria o combate: contador diário não tipado.",
+      "L201-L203: PDV Máximo Adicional = Nível de Respiração × aliados com Respiração de sinergia próximos: bônus de PDV Máximo, sem campo no contrato.",
+      "L205: Respirações de sinergia: Água, Flores, Grama e Luz (usadas na fórmula da L203)."
+    ],
+    "source": "Respiração da Madeira.md:L195;L197;L199;L201;L203;L205",
+    "resources": [],
+    "states": [],
+    "limits": {
+      "perTurn": null,
+      "perCombat": null,
+      "perRound": null,
+      "cooldown": null
+    }
+  },
+  "folder": "64d756ef3528f773",
+  "sort": 60,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

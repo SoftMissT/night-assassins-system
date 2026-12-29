@@ -3,7 +3,7 @@
   "_key": "!items!512fc04d23159bf5",
   "name": "5º Estilo - Peônias da Futilidade",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_flor.webp",
   "system": {
     "breathing": "flores",
     "catalogId": "flores_05",
@@ -11,9 +11,9 @@
     "groupKey": "",
     "variantLabel": "",
     "order": 5,
-    "name": "Peônias da Futilidade",
-    "nameJp": "",
-    "sheet": "Respiração das Flores.md:206",
+    "name": "5º Estilo - Peônias da Futilidade",
+    "nameJp": "Go no Kata - Ada no Shakuyaku",
+    "sheet": "Respiração das Flores.md:L206-L228",
     "maneuver": {
       "label": "Ataque",
       "mode": "one",
@@ -23,7 +23,8 @@
     },
     "requiredBreathingLevel": 3,
     "levelsShared": false,
-    "note": "Go no Kata - Ada no Shakuyaku Tipo de Manobra: Ataque O praticante executa nove cortes consecutivos, entrelaçando seus movimentos em uma sequência rápida e precisa. Cada golpe exige uma rolagem de Acerto e causa o dano normal da arma. A técnica permite aplicar sementes em até dois acertos bem-sucedidos por execução, pagando os custos normais. As sementes plantadas não poderão desabrochar durante esse mesmo turno, salvo alguma habilidade que estabeleça expressamente uma exceção. A execução inteira concede no máximo 1 Pétala pelo gatilho de acerto da passiva, independentemente da quantidade de golpes.",
+    "niveisSaoQuantidade": false,
+    "note": "",
     "levels": [
       {
         "level": 1,
@@ -36,6 +37,7 @@
           "pdr": null,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -70,8 +72,9 @@
         "requires": [],
         "choice": [],
         "unresolved": [],
-        "source": "Respiração das Flores.md",
-        "note": "Nível 1 - Não é possível utilizar."
+        "source": "Respiração das Flores.md:L214",
+        "note": "Nível 1 - Não é possível utilizar.",
+        "maneuver": null
       },
       {
         "level": 2,
@@ -84,6 +87,7 @@
           "pdr": null,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -118,8 +122,9 @@
         "requires": [],
         "choice": [],
         "unresolved": [],
-        "source": "Respiração das Flores.md",
-        "note": "Nível 2 - Não é possível utilizar."
+        "source": "Respiração das Flores.md:L216",
+        "note": "Nível 2 - Não é possível utilizar.",
+        "maneuver": null
       },
       {
         "level": 3,
@@ -127,12 +132,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração das Flores.md",
+        "mechanic": "ataque-multiplo",
         "cost": {
           "pdr": 8,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -140,17 +145,39 @@
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
+          "roll": "acerto",
           "bonus": 0,
           "advantage": false,
-          "count": 1,
-          "perAttackRoll": false,
+          "count": 9,
+          "perAttackRoll": true,
           "vs": "nenhum",
           "critical": "nenhum",
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
+        "damage": [
+          {
+            "dice": "",
+            "flat": 0,
+            "attrs": [],
+            "weapon": {
+              "mode": "soma",
+              "multiplier": 1,
+              "attrsBefore": []
+            },
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "da-arma",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
         "test": null,
         "apply": [],
         "buff": [],
@@ -167,8 +194,10 @@
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 3 - Realiza 9 ataques, recebendo Vantagem nos 3 últimos. 8 PDR."
+          "L218: Vantagem nos 3 últimos golpes: Vantagem por golpe sem campo (attack.advantage é global)."
         ],
+        "maneuver": null,
+        "source": "Respiração das Flores.md:L218",
         "note": "Nível 3 - Realiza 9 ataques, recebendo Vantagem nos 3 últimos. 8 PDR."
       },
       {
@@ -177,12 +206,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração das Flores.md",
+        "mechanic": "ataque-multiplo",
         "cost": {
           "pdr": 9,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -190,17 +219,39 @@
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
+          "roll": "acerto",
           "bonus": 0,
           "advantage": false,
-          "count": 1,
-          "perAttackRoll": false,
+          "count": 9,
+          "perAttackRoll": true,
           "vs": "nenhum",
           "critical": "nenhum",
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
+        "damage": [
+          {
+            "dice": "",
+            "flat": 0,
+            "attrs": [],
+            "weapon": {
+              "mode": "soma",
+              "multiplier": 1,
+              "attrsBefore": []
+            },
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "da-arma",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
         "test": null,
         "apply": [],
         "buff": [],
@@ -217,19 +268,25 @@
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 4 - Realiza 9 ataques, recebendo Vantagem nos 5 últimos. 9 PDR."
+          "L220: Vantagem nos 5 últimos golpes: Vantagem por golpe sem campo (attack.advantage é global)."
         ],
+        "maneuver": null,
+        "source": "Respiração das Flores.md:L220",
         "note": "Nível 4 - Realiza 9 ataques, recebendo Vantagem nos 5 últimos. 9 PDR."
       }
     ],
     "variants": [],
     "effects": [],
     "uncertain": [],
-    "unresolved": [],
+    "unresolved": [
+      "L224: sementes em até dois acertos bem-sucedidos por execução, pagando os custos normais: limite de acertos sem campo.",
+      "L226: as sementes plantadas não desabrocham no mesmo turno, salvo exceção expressa: sem campo.",
+      "L228: a execução inteira concede no máximo 1 Pétala pelo gatilho de acerto da passiva: limite por execução sem campo."
+    ],
     "source": "Respiração das Flores.md"
   },
   "folder": "ebf54b14668a0ee0",
-  "sort": 40,
+  "sort": 100,
   "flags": {},
   "effects": [],
   "_stats": {}

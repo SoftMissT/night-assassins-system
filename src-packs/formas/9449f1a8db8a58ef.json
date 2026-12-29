@@ -3,7 +3,7 @@
   "_key": "!items!9449f1a8db8a58ef",
   "name": "7ª Forma - Câmara de Pressão",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_cristal.webp",
   "system": {
     "breathing": "cristal",
     "catalogId": "",
@@ -11,9 +11,9 @@
     "groupKey": "",
     "variantLabel": "",
     "order": 7,
-    "name": "Câmara de Pressão",
-    "nameJp": "",
-    "sheet": "Respiração do Cristal.md:306",
+    "name": "7ª Forma - Câmara de Pressão",
+    "nameJp": "Shichi no Kata - Atsuroku no Ma",
+    "sheet": "Respiração do Cristal.md:L306-L352",
     "maneuver": {
       "label": "Completa",
       "mode": "one",
@@ -23,7 +23,8 @@
     },
     "requiredBreathingLevel": 2,
     "levelsShared": false,
-    "note": "Shichi no Kata - Atsuroku no Ma Tipo de Manobra: Completa O praticante concentra o calor herdado da Lava e o movimento acelerado do Vento para formar uma região de pressão instável. Fragmentos cristalinos surgem ao redor da lâmina e se espalham violentamente, atingindo os adversários próximos. Escolha até 3 inimigos dentro da área. Realize uma única rolagem de Acerto e compare o resultado com a Defesa individual de cada alvo. Cada inimigo atingido realiza FOR contra CD 10 + FDV do praticante.",
+    "niveisSaoQuantidade": false,
+    "note": "",
     "levels": [
       {
         "level": 1,
@@ -36,6 +37,7 @@
           "pdr": null,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -70,8 +72,9 @@
         "requires": [],
         "choice": [],
         "unresolved": [],
-        "source": "Respiração do Cristal.md",
-        "note": "Nível 1 - Não é possível utilizar."
+        "source": "Respiração do Cristal.md:L316",
+        "note": "Nível 1 - Não é possível utilizar.",
+        "maneuver": null
       },
       {
         "level": 2,
@@ -79,12 +82,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Cristal.md",
+        "mechanic": "ataque-area",
         "cost": {
           "pdr": 6,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -92,7 +95,7 @@
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
+          "roll": "acerto",
           "bonus": 0,
           "advantage": false,
           "count": 1,
@@ -102,26 +105,102 @@
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
-        "test": null,
-        "apply": [],
+        "damage": [
+          {
+            "dice": "2d6",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Perfurante",
+            "scope": "area",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          },
+          {
+            "dice": "1d6",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Fogo",
+            "scope": "area",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": {
+          "attr": "FOR",
+          "cd": {
+            "base": 10,
+            "attrs": [
+              "FDV"
+            ],
+            "levelHalf": false,
+            "fromRoll": "",
+            "perDamage": null
+          },
+          "onSuccess": "nada",
+          "onFail": "status",
+          "once": "nenhum",
+          "who": "alvo"
+        },
+        "apply": [
+          {
+            "status": "desequilibrado",
+            "dice": "",
+            "flat": 0,
+            "amountAttrs": [],
+            "perTurn": false,
+            "duration": {
+              "turns": null,
+              "until": ""
+            },
+            "stacking": "nenhum",
+            "condition": "falha-no-teste",
+            "once": false,
+            "test": null,
+            "recover": ""
+          }
+        ],
         "buff": [],
         "resource": [],
         "limits": {
           "perTurn": null,
-          "perCombat": null,
+          "perCombat": 1,
           "perRound": null,
           "cooldown": null
         },
-        "area": null,
+        "area": {
+          "shape": "circulo",
+          "radius": 3,
+          "length": null,
+          "maxTargets": 3,
+          "includesAllies": false,
+          "turns": null
+        },
         "move": null,
         "range": null,
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 2 - Causa 2d6 de Dano Perfurante + 1d6 de Dano de Fogo em uma área de 3m de raio. 6 PDR. Nível 2 - Falha: recebe Desequilibrado."
+          "L330: Desequilibrado no N2 em falha de FOR; no N3 e N4 a falha dá Derrubado (L332), e a lista de status é por nível."
         ],
-        "note": "Nível 2 - Causa 2d6 de Dano Perfurante + 1d6 de Dano de Fogo em uma área de 3m de raio. 6 PDR. Nível 2 - Falha: recebe Desequilibrado."
+        "maneuver": null,
+        "source": "Respiração do Cristal.md:L318; Respiração do Cristal.md:L324; Respiração do Cristal.md:L326; Respiração do Cristal.md:L328; Respiração do Cristal.md:L330; Respiração do Cristal.md:L342; Respiração do Cristal.md:L346",
+        "note": "Nível 2 - Causa 2d6 de Dano Perfurante + 1d6 de Dano de Fogo em uma área de 3m de raio. 6 PDR."
       },
       {
         "level": 3,
@@ -129,12 +208,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Cristal.md",
+        "mechanic": "ataque-area",
         "cost": {
           "pdr": 7,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -142,7 +221,7 @@
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
+          "roll": "acerto",
           "bonus": 0,
           "advantage": false,
           "count": 1,
@@ -152,26 +231,100 @@
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
-        "test": null,
-        "apply": [],
+        "damage": [
+          {
+            "dice": "3d6",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Perfurante",
+            "scope": "area",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          },
+          {
+            "dice": "1d6",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Fogo",
+            "scope": "area",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": {
+          "attr": "FOR",
+          "cd": {
+            "base": 10,
+            "attrs": [
+              "FDV"
+            ],
+            "levelHalf": false,
+            "fromRoll": "",
+            "perDamage": null
+          },
+          "onSuccess": "nada",
+          "onFail": "status",
+          "once": "nenhum",
+          "who": "alvo"
+        },
+        "apply": [
+          {
+            "status": "derrubado",
+            "dice": "",
+            "flat": 0,
+            "amountAttrs": [],
+            "perTurn": false,
+            "duration": {
+              "turns": null,
+              "until": ""
+            },
+            "stacking": "nenhum",
+            "condition": "falha-no-teste",
+            "once": false,
+            "test": null,
+            "recover": ""
+          }
+        ],
         "buff": [],
         "resource": [],
         "limits": {
           "perTurn": null,
-          "perCombat": null,
+          "perCombat": 1,
           "perRound": null,
           "cooldown": null
         },
-        "area": null,
+        "area": {
+          "shape": "circulo",
+          "radius": 4.5,
+          "length": null,
+          "maxTargets": 3,
+          "includesAllies": false,
+          "turns": null
+        },
         "move": null,
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 3 - O dano aumenta para 3d6 Perfurante + 1d6 de Fogo e o raio aumenta para 4,5m. 7 PDR. Níveis 3 e 4 - Falha: fica Derrubado."
-        ],
-        "note": "Nível 3 - O dano aumenta para 3d6 Perfurante + 1d6 de Fogo e o raio aumenta para 4,5m. 7 PDR. Níveis 3 e 4 - Falha: fica Derrubado."
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração do Cristal.md:L320; Respiração do Cristal.md:L324; Respiração do Cristal.md:L326; Respiração do Cristal.md:L328; Respiração do Cristal.md:L332; Respiração do Cristal.md:L342; Respiração do Cristal.md:L346",
+        "note": "Nível 3 - O dano aumenta para 3d6 Perfurante + 1d6 de Fogo e o raio aumenta para 4,5m. 7 PDR."
       },
       {
         "level": 4,
@@ -179,12 +332,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Cristal.md",
+        "mechanic": "ataque-area",
         "cost": {
           "pdr": 8,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -192,7 +345,7 @@
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
+          "roll": "acerto",
           "bonus": 0,
           "advantage": false,
           "count": 1,
@@ -202,43 +355,131 @@
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
-        "test": null,
-        "apply": [],
+        "damage": [
+          {
+            "dice": "4d6",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Perfurante",
+            "scope": "area",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          },
+          {
+            "dice": "2d6",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Fogo",
+            "scope": "area",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          },
+          {
+            "dice": "1d4",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Perfurante",
+            "scope": "area",
+            "when": "inicio-do-turno",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": {
+          "attr": "FOR",
+          "cd": {
+            "base": 10,
+            "attrs": [
+              "FDV"
+            ],
+            "levelHalf": false,
+            "fromRoll": "",
+            "perDamage": null
+          },
+          "onSuccess": "nada",
+          "onFail": "status",
+          "once": "nenhum",
+          "who": "alvo"
+        },
+        "apply": [
+          {
+            "status": "derrubado",
+            "dice": "",
+            "flat": 0,
+            "amountAttrs": [],
+            "perTurn": false,
+            "duration": {
+              "turns": null,
+              "until": ""
+            },
+            "stacking": "nenhum",
+            "condition": "falha-no-teste",
+            "once": false,
+            "test": null,
+            "recover": ""
+          }
+        ],
         "buff": [],
         "resource": [],
         "limits": {
           "perTurn": null,
-          "perCombat": null,
+          "perCombat": 1,
           "perRound": null,
           "cooldown": null
         },
-        "area": null,
+        "area": {
+          "shape": "circulo",
+          "radius": 4.5,
+          "length": null,
+          "maxTargets": 3,
+          "includesAllies": false,
+          "turns": null
+        },
         "move": null,
         "range": null,
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 4 - O dano aumenta para 4d6 Perfurante + 2d6 de Fogo, mantendo o raio de 4,5m. 8 PDR. Níveis 3 e 4 - Falha: fica Derrubado."
+          "L338: o 1d4 residual vale uma vez por duração, para quem entra ou começa o turno na região: área de 1,5 m não tem campo."
         ],
-        "note": "Nível 4 - O dano aumenta para 4d6 Perfurante + 2d6 de Fogo, mantendo o raio de 4,5m. 8 PDR. Níveis 3 e 4 - Falha: fica Derrubado."
+        "maneuver": null,
+        "source": "Respiração do Cristal.md:L322; Respiração do Cristal.md:L324; Respiração do Cristal.md:L326; Respiração do Cristal.md:L328; Respiração do Cristal.md:L332; Respiração do Cristal.md:L336; Respiração do Cristal.md:L338; Respiração do Cristal.md:L342; Respiração do Cristal.md:L346",
+        "note": "Nível 4 - O dano aumenta para 4d6 Perfurante + 2d6 de Fogo, mantendo o raio de 4,5m. 8 PDR."
       }
     ],
     "variants": [],
-    "effects": [
-      {
-        "name": "Fragmentação Residual",
-        "note": "No Nível 4, após a execução da técnica, uma região de 1,5m de raio ao redor do praticante permanece coberta por fragmentos até o início de seu próximo turno. Um inimigo que entrar nessa região ou começar seu turno nela sofre 1d4 de Dano Perfurante, uma única vez durante a duração do efeito."
-      },
-      {
-        "name": "Limites",
-        "note": "Máximo de 3 inimigos afetados diretamente por utilização. Os dados de dano da técnica não são multiplicados pela quantidade de alvos. Cada inimigo poderá sofrer apenas uma aplicação do dano residual por utilização. Áreas residuais de diferentes ativações não acumulam dano. Uma utilização por combate. A técnica não ignora automaticamente Reduções de Dano ou Resistências."
-      }
+    "effects": [],
+    "uncertain": [],
+    "unresolved": [
+      "L326: uma única rolagem de Acerto comparada à Defesa individual de cada alvo: tipado como acerto simples; a comparação por alvo fica em pendência.",
+      "L338: região residual de 1,5 m após o N4 não tem campo de área; o 1d4 de Perfurante é tipado como dano de início de turno no N4.",
+      "L344: os dados não são multiplicados pela quantidade de alvos: regra sem campo.",
+      "L346: cada inimigo sofre uma aplicação do dano residual por utilização; áreas residuais não acumulam: sem campo.",
+      "L352: a técnica não ignora automaticamente Reduções de Dano ou Resistências: sem campo."
     ],
-    "uncertain": [
-      "dois conjuntos de níveis na mesma Forma (modos): textos juntos em cada nível; PDR do primeiro conjunto"
-    ],
-    "unresolved": [],
     "source": "Respiração do Cristal.md"
   },
   "folder": "1a24346554931729",

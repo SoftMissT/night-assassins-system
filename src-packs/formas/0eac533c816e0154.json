@@ -3,7 +3,7 @@
   "_key": "!items!0eac533c816e0154",
   "name": "5ª Forma - Recuo Estelar",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_estrelas.webp",
   "system": {
     "breathing": "estrelas",
     "catalogId": "",
@@ -11,9 +11,9 @@
     "groupKey": "",
     "variantLabel": "",
     "order": 5,
-    "name": "Recuo Estelar",
-    "nameJp": "",
-    "sheet": "Respiração das Estrelas.md:195",
+    "name": "5ª Forma - Recuo Estelar",
+    "nameJp": "Go no Kata - Hoshi no Taihi",
+    "sheet": "Respiração das Estrelas.md:L195-L221",
     "maneuver": {
       "label": "Reação",
       "mode": "one",
@@ -23,7 +23,8 @@
     },
     "requiredBreathingLevel": 1,
     "levelsShared": false,
-    "note": "Go no Kata - Hoshi no Taihi Tipo de Manobra: Reação Requisito: Pelo menos 1 Constelação. Quando um inimigo realiza um ataque corpo a corpo contra o praticante, ele utiliza um rastro luminoso para recuar rapidamente. Falha no teste permite metade do deslocamento indicado. O movimento não provoca Ataques de Oportunidade. Se terminar fora do alcance do ataque e o inimigo não puder alcançá-lo, o ataque falha. A partir do Nível 2, nesse caso o agressor recebe Desvantagem no próximo Acerto contra o praticante até o final de seu próximo turno. Quando o recuo fizer o ataque falhar, concede 1 Constelação, respeitando o limite de ganho por rodada.",
+    "niveisSaoQuantidade": false,
+    "note": "",
     "levels": [
       {
         "level": 1,
@@ -32,11 +33,11 @@
         "push": null,
         "gap": "",
         "mechanic": "texto",
-        "source": "Respiração das Estrelas.md",
         "cost": {
           "pdr": 2,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -55,7 +56,20 @@
           "conditionalBonus": []
         },
         "damage": [],
-        "test": null,
+        "test": {
+          "attr": "DEX",
+          "cd": {
+            "base": 13,
+            "attrs": [],
+            "levelHalf": false,
+            "fromRoll": "",
+            "perDamage": null
+          },
+          "onSuccess": "nada",
+          "onFail": "nada",
+          "once": "nenhum",
+          "who": "self"
+        },
         "apply": [],
         "buff": [],
         "resource": [],
@@ -66,13 +80,18 @@
           "cooldown": null
         },
         "area": null,
-        "move": null,
+        "move": {
+          "distance": 4.5,
+          "noOA": true
+        },
         "range": null,
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 1 - Desloca-se até 4,5m mediante teste de DEX CD 13. 2 PDR."
+          "L213-L221: recuo e teste de DEX tipados; o efeito de reação e a falha pela metade não têm mecânica própria no executor (texto)."
         ],
+        "maneuver": null,
+        "source": "Respiração das Estrelas.md:L205; Respiração das Estrelas.md:L213; Respiração das Estrelas.md:L215; Respiração das Estrelas.md:L217; Respiração das Estrelas.md:L219; Respiração das Estrelas.md:L221",
         "note": "Nível 1 - Desloca-se até 4,5m mediante teste de DEX CD 13. 2 PDR."
       },
       {
@@ -82,11 +101,11 @@
         "push": null,
         "gap": "",
         "mechanic": "texto",
-        "source": "Respiração das Estrelas.md",
         "cost": {
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -105,7 +124,20 @@
           "conditionalBonus": []
         },
         "damage": [],
-        "test": null,
+        "test": {
+          "attr": "DEX",
+          "cd": {
+            "base": 12,
+            "attrs": [],
+            "levelHalf": false,
+            "fromRoll": "",
+            "perDamage": null
+          },
+          "onSuccess": "nada",
+          "onFail": "nada",
+          "once": "nenhum",
+          "who": "self"
+        },
         "apply": [],
         "buff": [],
         "resource": [],
@@ -116,13 +148,18 @@
           "cooldown": null
         },
         "area": null,
-        "move": null,
+        "move": {
+          "distance": 4.5,
+          "noOA": true
+        },
         "range": null,
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 2 - Mantém 4,5m, com CD 12. 3 PDR."
+          "L213-L221: recuo e teste de DEX tipados; o efeito de reação e a falha pela metade não têm mecânica própria no executor (texto)."
         ],
+        "maneuver": null,
+        "source": "Respiração das Estrelas.md:L207; Respiração das Estrelas.md:L213; Respiração das Estrelas.md:L215; Respiração das Estrelas.md:L217; Respiração das Estrelas.md:L219; Respiração das Estrelas.md:L221",
         "note": "Nível 2 - Mantém 4,5m, com CD 12. 3 PDR."
       },
       {
@@ -132,11 +169,11 @@
         "push": null,
         "gap": "",
         "mechanic": "texto",
-        "source": "Respiração das Estrelas.md",
         "cost": {
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -155,7 +192,20 @@
           "conditionalBonus": []
         },
         "damage": [],
-        "test": null,
+        "test": {
+          "attr": "DEX",
+          "cd": {
+            "base": 11,
+            "attrs": [],
+            "levelHalf": false,
+            "fromRoll": "",
+            "perDamage": null
+          },
+          "onSuccess": "nada",
+          "onFail": "nada",
+          "once": "nenhum",
+          "who": "self"
+        },
         "apply": [],
         "buff": [],
         "resource": [],
@@ -166,13 +216,18 @@
           "cooldown": null
         },
         "area": null,
-        "move": null,
+        "move": {
+          "distance": 6,
+          "noOA": true
+        },
         "range": null,
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 3 - O deslocamento aumenta para 6m, com CD 11. 3 PDR."
+          "L213-L221: recuo e teste de DEX tipados; o efeito de reação e a falha pela metade não têm mecânica própria no executor (texto)."
         ],
+        "maneuver": null,
+        "source": "Respiração das Estrelas.md:L209; Respiração das Estrelas.md:L213; Respiração das Estrelas.md:L215; Respiração das Estrelas.md:L217; Respiração das Estrelas.md:L219; Respiração das Estrelas.md:L221",
         "note": "Nível 3 - O deslocamento aumenta para 6m, com CD 11. 3 PDR."
       },
       {
@@ -182,11 +237,11 @@
         "push": null,
         "gap": "",
         "mechanic": "texto",
-        "source": "Respiração das Estrelas.md",
         "cost": {
           "pdr": 4,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -216,20 +271,31 @@
           "cooldown": null
         },
         "area": null,
-        "move": null,
+        "move": {
+          "distance": 6,
+          "noOA": true
+        },
         "range": null,
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 4 - Desloca-se até 6m sem teste. Também poderá reagir a ataques à distância originados a até 6m. 4 PDR."
+          "L213-L221: recuo e teste de DEX tipados; o efeito de reação e a falha pela metade não têm mecânica própria no executor (texto)."
         ],
+        "maneuver": null,
+        "source": "Respiração das Estrelas.md:L211; Respiração das Estrelas.md:L213; Respiração das Estrelas.md:L215; Respiração das Estrelas.md:L217; Respiração das Estrelas.md:L219; Respiração das Estrelas.md:L221",
         "note": "Nível 4 - Desloca-se até 6m sem teste. Também poderá reagir a ataques à distância originados a até 6m. 4 PDR."
       }
     ],
     "variants": [],
     "effects": [],
     "uncertain": [],
-    "unresolved": [],
+    "unresolved": [
+      "L213: falha no teste de DEX permite metade do deslocamento: campo de falha parcial não tem.",
+      "L217: se terminar fora do alcance e o inimigo não puder alcançá-lo, o ataque falha: regra sem campo.",
+      "L219: a partir do N2, o agressor recebe Desvantagem no próximo Acerto contra o praticante até o fim do próximo turno: Desvantagem não tem campo em buff.",
+      "L211: N4 reage a ataques à distância originados a até 6 m: gatilho de reação não tem campo.",
+      "L221: se o recuo fizer o ataque falhar, +1 Constelação com limite por rodada: ganho condicional sem campo, removido do nível (pendência)."
+    ],
     "source": "Respiração das Estrelas.md"
   },
   "folder": "ed06aa77dd53468d",

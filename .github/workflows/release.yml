@@ -34,6 +34,8 @@ jobs:
         run: npm run pack:livros
       - name: Pack formas compendium
         run: npm run pack:formas
+      - name: Pack kekkijutsus compendium
+        run: npm run build:kekkijutsu-pack
 
       - name: Check compiled packs
         run: npm run check:packs
@@ -85,6 +87,8 @@ jobs:
           rm -f dist/system/packs/livro-mestre/{LOCK,LOG,LOG.old}
           cp -R packs/formas dist/system/packs/
           rm -f dist/system/packs/formas/{LOCK,LOG,LOG.old}
+          cp -R packs/kekkijutsus dist/system/packs/
+          rm -f dist/system/packs/kekkijutsus/{LOCK,LOG,LOG.old}
 
           # mockups de design: fora do pacote Foundry
           rm -rf dist/system/assets/references

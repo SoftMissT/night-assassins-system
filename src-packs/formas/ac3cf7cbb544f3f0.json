@@ -3,7 +3,7 @@
   "_key": "!items!ac3cf7cbb544f3f0",
   "name": "Fluxo - Corrida do Luar",
   "type": "form-combo",
-  "img": "icons/svg/book.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_nevasca.webp",
   "system": {
     "breathing": "nevasca",
     "order": 2,
@@ -28,7 +28,17 @@
           "pdr": null,
           "pdrVariable": null,
           "pdrCondition": "sempre",
-          "extras": [],
+          "pdrSucesso": null,
+          "extras": [
+            {
+              "kind": "recurso",
+              "amount": 2,
+              "when": "uso",
+              "resource": "Cristais",
+              "all": false,
+              "max": null
+            }
+          ],
           "upkeep": null,
           "pdv": null
         },
@@ -80,7 +90,14 @@
         "requires": [],
         "choice": [],
         "unresolved": [],
-        "source": "Respiração da Nevasca.md:L307; Respiração da Nevasca.md:L305; Respiração da Nevasca.md:L315; Respiração da Nevasca.md:L317",
+        "maneuver": {
+          "label": "Fluxo (sem Tipo de Manobra na ficha)",
+          "mode": "one",
+          "keys": [
+            "passiva"
+          ]
+        },
+        "source": "Respiração da Nevasca.md:L307; Respiração da Nevasca.md:L299; Respiração da Nevasca.md:L305; Respiração da Nevasca.md:L315; Respiração da Nevasca.md:L317",
         "note": "Nível 1 - Causa 2d6 de dano."
       },
       {
@@ -94,7 +111,17 @@
           "pdr": null,
           "pdrVariable": null,
           "pdrCondition": "sempre",
-          "extras": [],
+          "pdrSucesso": null,
+          "extras": [
+            {
+              "kind": "recurso",
+              "amount": 2,
+              "when": "uso",
+              "resource": "Cristais",
+              "all": false,
+              "max": null
+            }
+          ],
           "upkeep": null,
           "pdv": null
         },
@@ -146,7 +173,14 @@
         "requires": [],
         "choice": [],
         "unresolved": [],
-        "source": "Respiração da Nevasca.md:L309; Respiração da Nevasca.md:L305; Respiração da Nevasca.md:L315; Respiração da Nevasca.md:L317",
+        "maneuver": {
+          "label": "Fluxo (sem Tipo de Manobra na ficha)",
+          "mode": "one",
+          "keys": [
+            "passiva"
+          ]
+        },
+        "source": "Respiração da Nevasca.md:L309; Respiração da Nevasca.md:L299; Respiração da Nevasca.md:L305; Respiração da Nevasca.md:L315; Respiração da Nevasca.md:L317",
         "note": "Nível 2 - O dano aumenta para 2d8."
       },
       {
@@ -160,7 +194,17 @@
           "pdr": null,
           "pdrVariable": null,
           "pdrCondition": "sempre",
-          "extras": [],
+          "pdrSucesso": null,
+          "extras": [
+            {
+              "kind": "recurso",
+              "amount": 2,
+              "when": "uso",
+              "resource": "Cristais",
+              "all": false,
+              "max": null
+            }
+          ],
           "upkeep": null,
           "pdv": null
         },
@@ -212,7 +256,14 @@
         "requires": [],
         "choice": [],
         "unresolved": [],
-        "source": "Respiração da Nevasca.md:L311; Respiração da Nevasca.md:L305; Respiração da Nevasca.md:L315; Respiração da Nevasca.md:L317",
+        "maneuver": {
+          "label": "Fluxo (sem Tipo de Manobra na ficha)",
+          "mode": "one",
+          "keys": [
+            "passiva"
+          ]
+        },
+        "source": "Respiração da Nevasca.md:L311; Respiração da Nevasca.md:L299; Respiração da Nevasca.md:L305; Respiração da Nevasca.md:L315; Respiração da Nevasca.md:L317",
         "note": "Nível 3 - O dano aumenta para 3d8."
       },
       {
@@ -226,7 +277,17 @@
           "pdr": null,
           "pdrVariable": null,
           "pdrCondition": "sempre",
-          "extras": [],
+          "pdrSucesso": null,
+          "extras": [
+            {
+              "kind": "recurso",
+              "amount": 2,
+              "when": "uso",
+              "resource": "Cristais",
+              "all": false,
+              "max": null
+            }
+          ],
           "upkeep": null,
           "pdv": null
         },
@@ -278,7 +339,14 @@
         "requires": [],
         "choice": [],
         "unresolved": [],
-        "source": "Respiração da Nevasca.md:L313; Respiração da Nevasca.md:L305; Respiração da Nevasca.md:L315; Respiração da Nevasca.md:L317",
+        "maneuver": {
+          "label": "Fluxo (sem Tipo de Manobra na ficha)",
+          "mode": "one",
+          "keys": [
+            "passiva"
+          ]
+        },
+        "source": "Respiração da Nevasca.md:L313; Respiração da Nevasca.md:L299; Respiração da Nevasca.md:L305; Respiração da Nevasca.md:L315; Respiração da Nevasca.md:L317",
         "note": "Nível 4 - O dano aumenta para 4d8."
       }
     ],

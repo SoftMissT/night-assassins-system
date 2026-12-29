@@ -3,7 +3,7 @@
   "_key": "!items!2887e5753a9730e1",
   "name": "1º Estilo - Bater das Asas",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_corvo.webp",
   "system": {
     "breathing": "corvo",
     "catalogId": "corvo_04",
@@ -11,9 +11,9 @@
     "groupKey": "",
     "variantLabel": "",
     "order": 1,
-    "name": "Bater das Asas",
-    "nameJp": "",
-    "sheet": "Respiração do Corvo.md:103",
+    "name": "1º Estilo - Bater das Asas",
+    "nameJp": "Ichi no Kata - Habataki",
+    "sheet": "Respiração do Corvo.md:L103-L131",
     "maneuver": {
       "label": "Especial",
       "mode": "one",
@@ -23,7 +23,8 @@
     },
     "requiredBreathingLevel": 1,
     "levelsShared": false,
-    "note": "Ichi no Kata - Habataki Tipo de Manobra: Especial O praticante sincroniza sua respiração com o chamado do Kasugai, inspirando seus companheiros e ajudando-os a reagir às habilidades dos Onis. Duração: 2 rodadas, incluindo a da ativação.",
+    "niveisSaoQuantidade": false,
+    "note": "",
     "levels": [
       {
         "level": 1,
@@ -31,12 +32,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Corvo.md",
+        "mechanic": "utilidade",
         "cost": {
           "pdr": 2,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -57,7 +58,25 @@
         "damage": [],
         "test": null,
         "apply": [],
-        "buff": [],
+        "buff": [
+          {
+            "target": "aliado",
+            "stat": "defesa",
+            "value": 1,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "rodada",
+            "turns": 2,
+            "turnsAttr": "",
+            "stacking": "nao-acumula",
+            "condition": "Defesa ou Resistência contra Kekkijutsus; até 2 aliados (L111); 2 rodadas com a ativação (L119)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
         "resource": [],
         "limits": {
           "perTurn": null,
@@ -71,8 +90,10 @@
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 1 - Escolha até 2 aliados em seu campo de visão. Eles recebem Motivado e +1 em testes de Defesa ou Resistência contra Kekkijutsus. 2 PDR."
+          "L111: até 2 aliados escolhidos: a quantidade de alvos não tem campo."
         ],
+        "maneuver": null,
+        "source": "Respiração do Corvo.md:L111; Respiração do Corvo.md:L107; Respiração do Corvo.md:L119; Respiração do Corvo.md:L121",
         "note": "Nível 1 - Escolha até 2 aliados em seu campo de visão. Eles recebem Motivado e +1 em testes de Defesa ou Resistência contra Kekkijutsus. 2 PDR."
       },
       {
@@ -81,12 +102,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Corvo.md",
+        "mechanic": "utilidade",
         "cost": {
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -107,7 +128,25 @@
         "damage": [],
         "test": null,
         "apply": [],
-        "buff": [],
+        "buff": [
+          {
+            "target": "aliado",
+            "stat": "defesa",
+            "value": 2,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "rodada",
+            "turns": 2,
+            "turnsAttr": "",
+            "stacking": "nao-acumula",
+            "condition": "Defesa ou Resistência contra Kekkijutsus; até 2 aliados (L113); 2 rodadas com a ativação (L119)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
         "resource": [],
         "limits": {
           "perTurn": null,
@@ -121,8 +160,10 @@
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 2 - O bônus aumenta para +2, mantendo até 2 aliados. 3 PDR."
+          "L113: até 2 aliados escolhidos: a quantidade de alvos não tem campo."
         ],
+        "maneuver": null,
+        "source": "Respiração do Corvo.md:L113; Respiração do Corvo.md:L107; Respiração do Corvo.md:L119; Respiração do Corvo.md:L121",
         "note": "Nível 2 - O bônus aumenta para +2, mantendo até 2 aliados. 3 PDR."
       },
       {
@@ -131,12 +172,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Corvo.md",
+        "mechanic": "utilidade",
         "cost": {
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -157,7 +198,25 @@
         "damage": [],
         "test": null,
         "apply": [],
-        "buff": [],
+        "buff": [
+          {
+            "target": "aliado",
+            "stat": "defesa",
+            "value": 2,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "rodada",
+            "turns": 2,
+            "turnsAttr": "",
+            "stacking": "nao-acumula",
+            "condition": "Defesa ou Resistência contra Kekkijutsus; até 3 aliados (L115); 2 rodadas com a ativação (L119)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
         "resource": [],
         "limits": {
           "perTurn": null,
@@ -171,8 +230,10 @@
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 3 - O efeito poderá beneficiar até 3 aliados, mantendo o bônus de +2. 3 PDR."
+          "L115: até 3 aliados escolhidos: a quantidade de alvos não tem campo."
         ],
+        "maneuver": null,
+        "source": "Respiração do Corvo.md:L115; Respiração do Corvo.md:L107; Respiração do Corvo.md:L119; Respiração do Corvo.md:L121",
         "note": "Nível 3 - O efeito poderá beneficiar até 3 aliados, mantendo o bônus de +2. 3 PDR."
       },
       {
@@ -181,12 +242,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Corvo.md",
+        "mechanic": "utilidade",
         "cost": {
           "pdr": 4,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -207,7 +268,25 @@
         "damage": [],
         "test": null,
         "apply": [],
-        "buff": [],
+        "buff": [
+          {
+            "target": "aliado",
+            "stat": "defesa",
+            "value": 2,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "rodada",
+            "turns": 2,
+            "turnsAttr": "",
+            "stacking": "nao-acumula",
+            "condition": "Defesa ou Resistência contra Kekkijutsus; até 3 aliados (L117); 2 rodadas com a ativação (L119)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
         "resource": [],
         "limits": {
           "perTurn": null,
@@ -221,20 +300,21 @@
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 4 - Mantém os efeitos anteriores. Cada aliado beneficiado também recebe +1 na primeira Defesa contra um ataque comum enquanto estiver Motivado. 4 PDR."
+          "L117: até 3 aliados escolhidos: a quantidade de alvos não tem campo.",
+          "L117: +1 na primeira Defesa contra ataque comum enquanto Motivado: bônus condicional sem campo."
         ],
+        "maneuver": null,
+        "source": "Respiração do Corvo.md:L117; Respiração do Corvo.md:L107; Respiração do Corvo.md:L119; Respiração do Corvo.md:L121",
         "note": "Nível 4 - Mantém os efeitos anteriores. Cada aliado beneficiado também recebe +1 na primeira Defesa contra um ataque comum enquanto estiver Motivado. 4 PDR."
       }
     ],
     "variants": [],
-    "effects": [
-      {
-        "name": "Status Especial - Motivado",
-        "note": "O personagem Motivado ignora as penalidades de deslocamento causadas por terreno difícil durante a duração da técnica. Também poderá considerar uma Respiração adicional da mesma linhagem da sua Respiração Original para satisfazer um requisito de Sinergia. Esse benefício de Sinergia poderá ser utilizado apenas uma vez por personagem durante a duração de Motivado. Motivado não concede técnicas, níveis de Respiração ou ações adicionais. Limite: Os bônus de Defesa e Resistência desta Forma não se acumulam com novas ativações."
-      }
-    ],
+    "effects": [],
     "uncertain": [],
-    "unresolved": [],
+    "unresolved": [
+      "Motivado (L121-L131): status próprio, fora de statuses.mjs; não aplicado como status.",
+      "L125: Motivado ignora penalidades de terreno difícil e aceita uma Respiração adicional da mesma linhagem como Sinergia, uma vez: sem campo."
+    ],
     "source": "Respiração do Corvo.md"
   },
   "folder": "1608c7ad3238366b",

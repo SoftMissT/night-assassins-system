@@ -3,7 +3,7 @@
   "_key": "!items!bb5be35a8d1b3ddf",
   "name": "3ª Forma - Nevasca",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_neve.webp",
   "system": {
     "breathing": "neve",
     "catalogId": "neve_03",
@@ -23,6 +23,7 @@
     },
     "requiredBreathingLevel": 1,
     "levelsShared": false,
+    "niveisSaoQuantidade": false,
     "note": "",
     "levels": [
       {
@@ -36,6 +37,7 @@
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -110,6 +112,7 @@
         ],
         "choice": [],
         "unresolved": [],
+        "maneuver": null,
         "source": "Respiração da Neve.md:L102; Respiração da Neve.md:L100; Respiração da Neve.md:L110; Respiração da Neve.md:L112",
         "note": "Nível 1 - Permite conceder Furtividade a um aliado por rodada. 3 PDR."
       },
@@ -124,6 +127,7 @@
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -200,6 +204,7 @@
         "unresolved": [
           "L104: movimentação normal enquanto oculto: o contrato não tem movimento condicionado à cobertura."
         ],
+        "maneuver": null,
         "source": "Respiração da Neve.md:L104; Respiração da Neve.md:L100; Respiração da Neve.md:L110; Respiração da Neve.md:L112",
         "note": "Nível 2 - Efeito anterior. O aliado beneficiado pode utilizar sua movimentação normal enquanto a cobertura permitir que permaneça oculto. 3 PDR."
       },
@@ -214,6 +219,7 @@
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -290,6 +296,7 @@
         "unresolved": [
           "L104: movimentação normal enquanto oculto: o contrato não tem movimento condicionado à cobertura."
         ],
+        "maneuver": null,
         "source": "Respiração da Neve.md:L106; Respiração da Neve.md:L100; Respiração da Neve.md:L110; Respiração da Neve.md:L112",
         "note": "Nível 3 - Efeitos anteriores. O aliado beneficiado recebe +1 em testes de Furtividade realizados na nevasca. 3 PDR."
       },
@@ -304,6 +311,7 @@
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -380,6 +388,7 @@
         "unresolved": [
           "L104: movimentação normal enquanto oculto: o contrato não tem movimento condicionado à cobertura."
         ],
+        "maneuver": null,
         "source": "Respiração da Neve.md:L108; Respiração da Neve.md:L100; Respiração da Neve.md:L110; Respiração da Neve.md:L112",
         "note": "Nível 4 - Efeitos anteriores, porém o bônus em testes de Furtividade aumenta para +2. 3 PDR."
       }

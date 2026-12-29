@@ -1,0 +1,464 @@
+{
+    "id": "rito-patente",
+    "titulo": "Rito da Patente e Armas de Treino",
+    "fonte": "plans/docs-sistema/02 - Combate/Rito_Batalha_Patente_Night_Assassins_SEM_FOLEGO.md",
+    "regras": {
+        "id": "rito-regras",
+        "titulo": "Rito da Patente",
+        "texto": "# O Rito da Batalha de Patente versão simples, sem Fôlego\n\n> A Nichirin fica guardada. Nesta arena, um Caçador prova a precisão da sua Respiração sem colocar a vida de outro em risco.\n\n**Objetivo:** duelo supervisionado 1×1 em que vence quem conquista **3 Marcas Técnicas** primeiro. Não se usam **Fôlego de Combate, Momentum, Pontos de Guarda ou dano nos PDV**. Marcas são apenas o placar da prova, não um recurso que o jogador gasta.\n\n**Natureza da regra:** proposta para a campanha. Mantém a base de testes e ações do Night Assassin's, mas a pontuação e a conversão de técnicas são regras exclusivas do rito. Não altera o funcionamento das Respirações fora dele.\n\n## 1. Preparação\n\n- Dois Caçadores aceitam o duelo. Um instrutor arbitra e pode interromper qualquer execução perigosa.\n- Armas cortantes são trocadas por réplicas acolchoadas ou madeira de treino adequadas à arma habitual. Mantêm-se a proficiência, o atributo de acerto e o alcance praticável; o **dano normal da arma não é rolado**.\n- Ambos começam com **0/3 Marcas**. Seus **PDR permanecem normais** e são gastos pelas Respirações conforme suas descrições. Não existe reserva nova.\n- Nenhuma Marca altera PDV, PDR, patentes, atributos ou a ficha fora do duelo.\n\n## 2. Ordem e ações\n\nUse a iniciativa aplicável à mesa e preserve a economia normal do Night Assassin's:\n\n- **1 Ação de Movimento**, **1 Ação de Ataque**, **1 Ação Especial** por turno;\n- **1 Ação Única** por rodada;\n- **Ação Completa** consome Movimento + Ataque;\n- **Reação** conforme a técnica disponível; **Defesas** normalmente ilimitadas.\n\nFormas que substituem ou concedem ações seguem a própria descrição. Não se inventa Ação extra para marcar pontos.\n\n## 3. Como ganhar Marcas Técnicas\n\n**Golpe limpo:** gaste Ação de Ataque e role `1d20 + FOR ou DEX`, segundo a arma ou técnica. O defensor responde com `1d20 + FOR` (Bloqueio) ou `1d20 + DEX` (Esquiva), quando a Forma permitir. O ataque só vence se superar a Defesa: **empate é da Defesa**.\n\n- **Sucesso:** +1 Marca para o atacante.\n- **Falha:** nenhuma Marca.\n- **Crítico ofensivo (20 natural):** se o ataque não for neutralizado, o golpe rende **+1 Marca extra** em vez de dobrar dano.\n- **Crítico defensivo (20 natural):** anula o golpe e concede o **+2 no próximo acerto contra aquele oponente até o final do próximo turno**, conforme a referência básica; não concede Marca sozinho.\n- **Falha crítica ofensiva (1 natural):** a ação falha e permite ao defensor um Ataque Padrão de oportunidade, como previsto pelo livro; se acertar, pode render 1 Marca. Esse contra-ataque não gasta uma nova Ação de Ataque, mas não pode virar cadeia de oportunidades.\n- **Falha crítica defensiva (1 natural):** concede +1 Marca adicional ao atacante se o golpe acertar, em substituição ao dano extra da falha crítica do livro.\n\n**Limites:** um uso de Ação de Ataque, técnica ou contra-ataque pode render normalmente **apenas uma Marca**, exceto a Marca adicional por crítico; cada duelista pode receber **no máximo 2 Marcas na mesma rodada**. A soma nunca passa de 3.\n\n## 6. Vitória, empate e segurança\n\n- **3 Marcas:** vitória imediatamente, mesmo que a Forma ainda tivesse outros acertos a resolver.\n- **Após 5 rodadas**, caso ninguém tenha 3: vence quem tiver mais Marcas.\n- **Empate ao final da 5ª rodada:** uma rodada extra decisiva. Se persistir o empate, o resultado oficial é empate técnico; não se força um vencedor.\n- O juiz encerra o duelo a qualquer momento se houver risco físico, arma inadequada, descontrole, infração deliberada ou desistência.\n- Vitória é reconhecimento na arena, **não promoção automática de patente** nem XP automático.\n\n## 7. Exemplo rápido\n\n**Caçador A (Água)** declara um Golpe limpo de treino. Rola `d20 (13) + DEX 4 = 17`. **Caçador B (Vento)** tenta Esquiva: `d20 (10) + DEX 3 = 13`. O ataque passa: **A tem 1 Marca**. Não se rola dano.\n\nNo turno de B, ele usa **Finta** com Ação Especial. Rola `d20 (14) + INT 3 = 17`; A responde `d20 (9) + SAB 3 = 12`. B ganha Vantagem em seu próximo ataque do turno, que ainda usa Ação de Ataque. B acerta: **1 Marca para B**. O placar está **1–1**.\n\nNa rodada seguinte, A escolhe **Guarda técnica** com Ação Especial. B o ataca com total 14 e A Bloqueia com total 20: margem de 6. A recebe **+1 Marca por defesa bem-sucedida**, indo a **2–1**. As regras normais de Bloqueio continuam valendo.\n\n## Cartão rápido do Mestre\n\n**Meta:** 3 Marcas | **Limite:** 2 por duelista/rodada | **Fim:** até 5 rodadas (+1 de desempate)  \n**Ataque:** d20 + FOR/DEX | **Defesa:** d20 + FOR/DEX | **Empate:** defesa vence  \n**Respirações:** PDR, ações, requisitos e testes normais; danos viram demonstração técnica  \n**Sem:** Fôlego, Momentum, PG, dano em PDV, efeitos letais e promoção automática.\n\n---\n\n**Fontes utilizadas:** *Night Assassin's V2.5* testes, ações, críticos, condições e progressão; PDFs V25.1 anexados; `Manobras de Combate.md` apenas como referência de nomes e propostas de testes, com adaptação explícita de custo para ações; `O RITO DA BATALHA DE PATENTE.md` premissa narrativa e supervisão. Esta versão **não altera** `Respiração da Recuperação.md`."
+    },
+    "manobrasRespiracoes": {
+        "id": "manobras-respiracoes",
+        "titulo": "Manobras e Respirações",
+        "texto": "## 4. Manobras técnicas, sem Fôlego\n\nEstas são **versões de arena** das opções de combate; não reescrevem o arquivo geral de Manobras. O custo em Fôlego é retirado e substituído pela ação indicada. Não se aplica uma segunda manobra à mesma ação. As rolagens não causam dano real.\n\n| Opção | Custo | Teste e resultado |\n|---|---|---|\n| **Desarmar** | Ação de Ataque | `1d20 + FOR/DEX` do atacante contra `1d20 + FOR/DEX` do defensor, usando os atributos apropriados à arma. Se superar: **+1 Marca** e arma de treino cai adjacente. Recuperá-la exige a próxima Ação de Movimento do alvo. |\n| **Derrubar** | Ação de Ataque | `1d20 + FOR` contra `1d20 + FOR ou DEX` do alvo, à escolha dele. Se superar: **+1 Marca**; alvo fica no chão e precisa gastar Movimento para levantar. Até levantar, tem **−2 na primeira Defesa**. |\n| **Fintar** | Ação Especial | `1d20 + INT ou CAR` contra `1d20 + SAB ou INT` do rival. Se superar: **Vantagem no próximo ataque** desse turno; não pontua por si só. |\n| **Guarda técnica** | Ação Especial | Até o início do próximo turno, se um Bloqueio ou Esquiva superar o ataque por **5 ou mais**, ganha **+1 Marca**, no máximo uma vez por rodada. Não pontua por apenas permanecer parado. |\n\n**Importante:** o jogador escolhe **Golpe limpo, Desarmar ou Derrubar** como uso daquela Ação de Ataque; não recebe a Marca de golpe limpo *e* a Marca da manobra ao mesmo tempo. Finta e Guarda competem pela Ação Especial, então são escolhas reais. Um personagem desarmado ainda pode esquivar; para Bloquear arma, vale o requisito normal de estar armado ou de ter uma exceção da própria técnica.\n\n## 5. Respirações no duelo\n\nOs Caçadores podem utilizar **Formas já desbloqueadas**, respeitando **Nível de Respiração, tipo de ação, custo de PDR, alcance, requisitos e testes**. O que muda é apenas a forma de reconhecer o resultado técnico.\n\n1. **Forma ofensiva com um acerto:** um acerto válido dá +1 Marca, sem rolar ou somar dados de dano. Crítico segue a regra do rito.\n2. **Forma com múltiplos acertos:** role todos os acertos e defesas que a Forma exigir, mas **o uso inteiro da Forma concede no máximo 1 Marca normal** se ao menos um acerto passar. Um crítico de ataque não neutralizado pode conceder a Marca extra, respeitando o teto por rodada. Ataques adicionais realmente concedidos como **ações separadas** podem pontuar separadamente.\n3. **Forma defensiva, movimentação ou fortalecimento:** conserva seus efeitos de defesa, bônus de acerto, Vantagem, deslocamento e custos quando forem compatíveis com armas de treino. Não concede Marca automaticamente. Pode ser combinada com Guarda técnica somente se a economia de ações permitir.\n4. **Forma que aplica controle extremo** (Atordoamento, Paralisia, Amedrontado incapacitante, prisão prolongada): se o teste original for vencido, substitua o impedimento por uma **Brecha**: −2 na próxima Defesa do alvo, até o final do próximo turno do usuário. Brechas não se acumulam. Se o efeito original também representa um ataque bem-sucedido, ele pode marcar o ponto normal, não um ponto extra pelo status.\n5. **Sangramento, Envenenamento, Ferida, dano periódico ou dano necrótico:** não são aplicados fisicamente. Um contato tecnicamente válido pode marcar 1 ponto, **sem dano persistente ou redução de PDV máximo**. Efeitos exclusivamente de dano automático precisam de uma disputa técnica para pontuar: `1d20 + FOR/DEX` do usuário contra `1d20 + FOR/DEX` do alvo; o Mestre escolhe a característica pertinente ao gesto descrito. Se a Forma já prevê um teste ou CD, use **esse teste**, sem criar outro.\n6. **Invisibilidade, inalvejabilidade ou imunidade prolongada:** o Caçador demonstra a técnica, mas não pode ficar fora do duelo por vários turnos; até o início do seu próximo turno, o **primeiro ataque contra ele tem Desvantagem**. Não pontua automaticamente.\n7. **Técnicas de suporte ou recuperação:** não concedem Marcas. Seus custos e recuperação de PDR continuam seguindo seus **documentos próprios**; não há PDV perdido pelo rito para restaurar, e a técnica não é reproduzida aqui.\n8. **Formas que exigem amputação, dano real em PDV, lesão permanente, morte ou golpe impossível de conter:** não são executadas no duelo; o instrutor pode aceitar uma demonstração sem pontuação. Ação Épica sacrificial e efeitos de morte instantânea ficam fora da prova.\n\n**Hierarquia:** esta conversão de Marcas é uma exceção exclusiva do rito; as demais regras específicas das técnicas prevalecem quando não criam ferimentos reais ou vitória automática sem confronto técnico."
+    },
+    "armasTreino": {
+        "id": "armas-treino",
+        "titulo": "Armas de Treino",
+        "total": 49,
+        "armas": [
+            {
+                "id": "arco_longo-treino",
+                "originalId": "arco_longo",
+                "nome": "Arco Longo (Treino)",
+                "categoria": "basica",
+                "acerto": "DEX",
+                "alcance": "20m",
+                "requisito": ""
+            },
+            {
+                "id": "balestra-treino",
+                "originalId": "balestra",
+                "nome": "Balestra (Treino)",
+                "categoria": "basica",
+                "acerto": "DEX",
+                "alcance": "15m",
+                "requisito": ""
+            },
+            {
+                "id": "bastao_retratil-treino",
+                "originalId": "bastao_retratil",
+                "nome": "Bastão Retrátil (Treino)",
+                "categoria": "basica",
+                "acerto": "FOR ou DEX",
+                "alcance": "1,5m padrão ou 3m se estendido",
+                "requisito": ""
+            },
+            {
+                "id": "chicote-treino",
+                "originalId": "chicote",
+                "nome": "Chicote (Treino)",
+                "categoria": "basica",
+                "acerto": "DEX",
+                "alcance": "3m",
+                "requisito": ""
+            },
+            {
+                "id": "cutelos_gemeos-treino",
+                "originalId": "cutelos_gemeos",
+                "nome": "Cutelos Gêmeos (Treino)",
+                "categoria": "basica",
+                "acerto": "FOR ou DEX",
+                "alcance": "1,5m",
+                "requisito": ""
+            },
+            {
+                "id": "double_blade-treino",
+                "originalId": "double_blade",
+                "nome": "Double Blade (Treino)",
+                "categoria": "basica",
+                "acerto": "FOR ou DEX",
+                "alcance": "1,5m",
+                "requisito": ""
+            },
+            {
+                "id": "escopeta_cano_duplo-treino",
+                "originalId": "escopeta_cano_duplo",
+                "nome": "Escopeta Cano Duplo (Treino)",
+                "categoria": "basica",
+                "acerto": "DEX",
+                "alcance": "12m",
+                "requisito": "2 de FOR"
+            },
+            {
+                "id": "escudo_de_batalha-treino",
+                "originalId": "escudo_de_batalha",
+                "nome": "Escudo de Batalha (Treino)",
+                "categoria": "basica",
+                "acerto": "FOR",
+                "alcance": "1,5m corpo a corpo / 6,5m arremesso",
+                "requisito": ""
+            },
+            {
+                "id": "espada_chicote-treino",
+                "originalId": "espada_chicote",
+                "nome": "Espada Chicote (Treino)",
+                "categoria": "basica",
+                "acerto": "DEX",
+                "alcance": "7m",
+                "requisito": ""
+            },
+            {
+                "id": "espada_ondular-treino",
+                "originalId": "espada_ondular",
+                "nome": "Espada Ondular (Treino)",
+                "categoria": "basica",
+                "acerto": "DEX",
+                "alcance": "1,5m",
+                "requisito": ""
+            },
+            {
+                "id": "foice-treino",
+                "originalId": "foice",
+                "nome": "Foice (Treino)",
+                "categoria": "basica",
+                "acerto": "FOR ou DEX",
+                "alcance": "3,5m",
+                "requisito": "2+ de DEX e 2+ de FOR"
+            },
+            {
+                "id": "fuuma_shuriken-treino",
+                "originalId": "fuuma_shuriken",
+                "nome": "Fuuma Shuriken (Treino)",
+                "categoria": "basica",
+                "acerto": "DEX",
+                "alcance": "1,5m corpo a corpo / 9m arremesso",
+                "requisito": "3+ de DEX"
+            },
+            {
+                "id": "ioio_de_lamina-treino",
+                "originalId": "ioio_de_lamina",
+                "nome": "Ioiô de Lâmina (Treino)",
+                "categoria": "basica",
+                "acerto": "FOR ou DEX",
+                "alcance": "5m",
+                "requisito": ""
+            },
+            {
+                "id": "kama-treino",
+                "originalId": "kama",
+                "nome": "Kama (Treino)",
+                "categoria": "basica",
+                "acerto": "DEX",
+                "alcance": "1,5m",
+                "requisito": ""
+            },
+            {
+                "id": "katana-treino",
+                "originalId": "katana",
+                "nome": "Katana (Treino)",
+                "categoria": "basica",
+                "acerto": "FOR ou DEX",
+                "alcance": "1,5m",
+                "requisito": ""
+            },
+            {
+                "id": "katana_ferrao-treino",
+                "originalId": "katana_ferrao",
+                "nome": "Katana Ferrão (Treino)",
+                "categoria": "basica",
+                "acerto": "DEX",
+                "alcance": "1,5m",
+                "requisito": ""
+            },
+            {
+                "id": "katana_serrilhada-treino",
+                "originalId": "katana_serrilhada",
+                "nome": "Katana Serrilhada (Treino)",
+                "categoria": "basica",
+                "acerto": "FOR ou DEX",
+                "alcance": "1,5m",
+                "requisito": ""
+            },
+            {
+                "id": "kusarigama-treino",
+                "originalId": "kusarigama",
+                "nome": "Kusarigama (Treino)",
+                "categoria": "basica",
+                "acerto": "FOR ou DEX",
+                "alcance": "5m",
+                "requisito": ""
+            },
+            {
+                "id": "manoplas_soqueiras-treino",
+                "originalId": "manoplas_soqueiras",
+                "nome": "Manoplas / Soqueiras (Treino)",
+                "categoria": "basica",
+                "acerto": "FOR ou DEX",
+                "alcance": "1,5m",
+                "requisito": ""
+            },
+            {
+                "id": "nagamaki-treino",
+                "originalId": "nagamaki",
+                "nome": "Nagamaki (Treino)",
+                "categoria": "basica",
+                "acerto": "FOR ou DEX",
+                "alcance": "2m",
+                "requisito": ""
+            },
+            {
+                "id": "naginata-treino",
+                "originalId": "naginata",
+                "nome": "Naginata (Treino)",
+                "categoria": "basica",
+                "acerto": "FOR ou DEX",
+                "alcance": "2m",
+                "requisito": ""
+            },
+            {
+                "id": "ono_mangual-treino",
+                "originalId": "ono_mangual",
+                "nome": "Ono & Mangual (Treino)",
+                "categoria": "basica",
+                "acerto": "FOR ou DEX",
+                "alcance": "2,5m",
+                "requisito": "4+ de FOR"
+            },
+            {
+                "id": "rapieira-treino",
+                "originalId": "rapieira",
+                "nome": "Rapieira (Treino)",
+                "categoria": "basica",
+                "acerto": "DEX",
+                "alcance": "1,5m",
+                "requisito": ""
+            },
+            {
+                "id": "revolver-treino",
+                "originalId": "revolver",
+                "nome": "Revólver (Treino)",
+                "categoria": "basica",
+                "acerto": "DEX",
+                "alcance": "15m",
+                "requisito": ""
+            },
+            {
+                "id": "rifle-treino",
+                "originalId": "rifle",
+                "nome": "Rifle (Treino)",
+                "categoria": "basica",
+                "acerto": "DEX",
+                "alcance": "30m",
+                "requisito": ""
+            },
+            {
+                "id": "tetsubo-treino",
+                "originalId": "tetsubo",
+                "nome": "Tetsubo (Treino)",
+                "categoria": "basica",
+                "acerto": "FOR",
+                "alcance": "1,5m",
+                "requisito": ""
+            },
+            {
+                "id": "boosted_gear_manoplas_do_imperador_dragao_vermelho-treino",
+                "originalId": "boosted_gear_manoplas_do_imperador_dragao_vermelho",
+                "nome": "Twin Longinus · Boosted & Dividing Gear (Treino)",
+                "categoria": "especial",
+                "acerto": "FOR",
+                "alcance": "1,5m",
+                "requisito": ""
+            },
+            {
+                "id": "cerbero-treino",
+                "originalId": "cerbero",
+                "nome": "Cérbero (Treino)",
+                "categoria": "especial",
+                "acerto": "FOR ou DEX",
+                "alcance": "1,5m / 3m",
+                "requisito": ""
+            },
+            {
+                "id": "correntes_de_jade_ceifadoras_de_chi-treino",
+                "originalId": "correntes_de_jade_ceifadoras_de_chi",
+                "nome": "Correntes de Jade Ceifadoras de Chi (Treino)",
+                "categoria": "especial",
+                "acerto": "DEX",
+                "alcance": "1,5m empunhadas / 5m com corrente",
+                "requisito": ""
+            },
+            {
+                "id": "extase_tesoura_da_nevoa_sagrada-treino",
+                "originalId": "extase_tesoura_da_nevoa_sagrada",
+                "nome": "Êxtase Tesoura da Névoa Sagrada (Treino)",
+                "categoria": "especial",
+                "acerto": "FOR ou DEX",
+                "alcance": "1,5m fechada / 3m em cone de corte",
+                "requisito": ""
+            },
+            {
+                "id": "gae_bolg_espinho_do_destino_selado-treino",
+                "originalId": "gae_bolg_espinho_do_destino_selado",
+                "nome": "Gáe Bolg Espinho do Destino Selado (Treino)",
+                "categoria": "especial",
+                "acerto": "FOR ou DEX",
+                "alcance": "3m",
+                "requisito": "Despertar Verdadeiro: Rank S, Estágio de Unificação e conhecer o Nome Verdadeiro. Uso perfeito: Rank SS e Estágio de Identidade."
+            },
+            {
+                "id": "gilgamesh_yoroi_do_sol-treino",
+                "originalId": "gilgamesh_yoroi_do_sol",
+                "nome": "Gilgamesh Yoroi do Sol (Treino)",
+                "categoria": "especial",
+                "acerto": "FOR ou DEX",
+                "alcance": "1,5m",
+                "requisito": ""
+            },
+            {
+                "id": "gumbai_leque_do_pilar_quebrado-treino",
+                "originalId": "gumbai_leque_do_pilar_quebrado",
+                "nome": "Gumbai Leque do Pilar Quebrado (Treino)",
+                "categoria": "especial",
+                "acerto": "DEX",
+                "alcance": "1,5m corpo a corpo / 4,5m em arco de comando",
+                "requisito": ""
+            },
+            {
+                "id": "imperator_s_edge_estandarte_das_cem_legioes-treino",
+                "originalId": "imperator_s_edge_estandarte_das_cem_legioes",
+                "nome": "Imperator's Edge Estandarte das Cem Legiões (Treino)",
+                "categoria": "especial",
+                "acerto": "FOR ou DEX",
+                "alcance": "3m",
+                "requisito": ""
+            },
+            {
+                "id": "impurity_arms_punhos_gemeos_de_kegare-treino",
+                "originalId": "impurity_arms_punhos_gemeos_de_kegare",
+                "nome": "Impurity Arms Punhos Gêmeos de Kegare (Treino)",
+                "categoria": "especial",
+                "acerto": "FOR ou DEX",
+                "alcance": "1,5m",
+                "requisito": ""
+            },
+            {
+                "id": "moonfang_runkah-treino",
+                "originalId": "moonfang_runkah",
+                "nome": "Moonfang Runkah (Treino)",
+                "categoria": "especial",
+                "acerto": "FOR ou DEX",
+                "alcance": "3m",
+                "requisito": "Despertar Verdadeiro: Rank S, Estágio de Unificação e conhecer o Nome Verdadeiro. Uso perfeito: Rank SS e Estágio de Identidade."
+            },
+            {
+                "id": "orochimaru_jakkojin-treino",
+                "originalId": "orochimaru_jakkojin",
+                "nome": "Orochimaru Jakkojin (Treino)",
+                "categoria": "especial",
+                "acerto": "FOR ou DEX",
+                "alcance": "1,5m retraída / 6m com Jakkojin",
+                "requisito": ""
+            },
+            {
+                "id": "playful_cloud_sansetsukon_da_nuvem_ironica-treino",
+                "originalId": "playful_cloud_sansetsukon_da_nuvem_ironica",
+                "nome": "Playful Cloud Sansetsukon da Nuvem Irônica (Treino)",
+                "categoria": "especial",
+                "acerto": "FOR",
+                "alcance": "1,5m compacto / 3m articulado",
+                "requisito": ""
+            },
+            {
+                "id": "rebellion-treino",
+                "originalId": "rebellion",
+                "nome": "Rebellion (Treino)",
+                "categoria": "especial",
+                "acerto": "FOR",
+                "alcance": "2m",
+                "requisito": ""
+            },
+            {
+                "id": "red_queen_motor_carmesim-treino",
+                "originalId": "red_queen_motor_carmesim",
+                "nome": "Red Queen Motor Carmesim (Treino)",
+                "categoria": "especial",
+                "acerto": "FOR ou DEX",
+                "alcance": "1,5m",
+                "requisito": ""
+            },
+            {
+                "id": "weal_and_woe_lancas_gemeas_de_obsidiana_umbral-treino",
+                "originalId": "weal_and_woe_lancas_gemeas_de_obsidiana_umbral",
+                "nome": "Weal and Woe Lanças Gêmeas de Obsidiana Umbral (Treino)",
+                "categoria": "especial",
+                "acerto": "FOR ou DEX",
+                "alcance": "2m",
+                "requisito": ""
+            },
+            {
+                "id": "woldo_lua_do_exilio-treino",
+                "originalId": "woldo_lua_do_exilio",
+                "nome": "Woldo Lua do Exílio (Treino)",
+                "categoria": "especial",
+                "acerto": "FOR ou DEX",
+                "alcance": "3m",
+                "requisito": "Despertar Verdadeiro: Rank S, Estágio de Unificação e conhecer o Nome Verdadeiro. Uso perfeito: Rank SS e Estágio de Identidade."
+            },
+            {
+                "id": "yamato_the_rift_walker_s_legacy-treino",
+                "originalId": "yamato_the_rift_walker_s_legacy",
+                "nome": "Yamato The Rift-Walker's Legacy (Treino)",
+                "categoria": "especial",
+                "acerto": "FOR ou DEX",
+                "alcance": "1,5m físico / 12m em Cortes Dimensionais",
+                "requisito": ""
+            },
+            {
+                "id": "fusion_sword-treino",
+                "originalId": "fusion_sword",
+                "nome": "Fusion Sword (Treino)",
+                "categoria": "especial",
+                "acerto": "FOR ou DEX",
+                "alcance": "1,5m a 2m",
+                "requisito": "FOR 4 (somente na forma completa)"
+            },
+            {
+                "id": "ultima_weapon-treino",
+                "originalId": "ultima_weapon",
+                "nome": "Ultima Weapon (Treino)",
+                "categoria": "especial",
+                "acerto": "FOR ou DEX",
+                "alcance": "1,5m",
+                "requisito": ""
+            },
+            {
+                "id": "demon_slayer_sword-treino",
+                "originalId": "demon_slayer_sword",
+                "nome": "Demon-Slayer Sword (Treino)",
+                "categoria": "especial",
+                "acerto": "FOR",
+                "alcance": "2m",
+                "requisito": ""
+            },
+            {
+                "id": "rhitta-treino",
+                "originalId": "rhitta",
+                "nome": "Rhitta (Treino)",
+                "categoria": "especial",
+                "acerto": "FOR",
+                "alcance": "2,5m",
+                "requisito": "FOR 4"
+            },
+            {
+                "id": "dragon_slayer-treino",
+                "originalId": "dragon_slayer",
+                "nome": "Dragon Slayer (Treino)",
+                "categoria": "especial",
+                "acerto": "FOR",
+                "alcance": "2m",
+                "requisito": ""
+            },
+            {
+                "id": "machados_de_olaf-treino",
+                "originalId": "machados_de_olaf",
+                "nome": "Machados de Olaf (Treino)",
+                "categoria": "especial",
+                "acerto": "FOR",
+                "alcance": "1,5m",
+                "requisito": "FOR 4"
+            }
+        ],
+        "texto": "## Armas de Treino (Madeira / Acolchoadas)\n\nNo sistema, cada uma das **49 armas** do compêndio possui uma versão `(Treino)` (`training: true`). Ao atacar com uma arma de treino:\n\n- Rola apenas o **acerto** (`1d20 + atributo`, mantendo proficiência, alcance e crítico);\n- O **dano normal da arma não é rolado** — o card exibe **\"Arma de treino: sem dano\"**;\n- O card traz os botões **\"Marca Técnica\"** (placar `0/3`, máximo 3) e **\"Zerar Rito (Mestre)\"**;\n- Marcas Técnicas **nunca** alteram PDV, PDR ou atributos da ficha.\n\n## 1. Preparação\n\n- Dois Caçadores aceitam o duelo. Um instrutor arbitra e pode interromper qualquer execução perigosa.\n- Armas cortantes são trocadas por réplicas acolchoadas ou madeira de treino adequadas à arma habitual. Mantêm-se a proficiência, o atributo de acerto e o alcance praticável; o **dano normal da arma não é rolado**.\n- Ambos começam com **0/3 Marcas**. Seus **PDR permanecem normais** e são gastos pelas Respirações conforme suas descrições. Não existe reserva nova.\n- Nenhuma Marca altera PDV, PDR, patentes, atributos ou a ficha fora do duelo.\n\n### Catálogo de Armas de Treino (49 armas)\n\n| Arma | Categoria | Acerto | Alcance | Requisito |\n| --- | --- | --- | --- | --- |\n| Arco Longo (Treino) | basica | DEX | 20m | — |\n| Balestra (Treino) | basica | DEX | 15m | — |\n| Bastão Retrátil (Treino) | basica | FOR ou DEX | 1,5m padrão ou 3m se estendido | — |\n| Chicote (Treino) | basica | DEX | 3m | — |\n| Cutelos Gêmeos (Treino) | basica | FOR ou DEX | 1,5m | — |\n| Double Blade (Treino) | basica | FOR ou DEX | 1,5m | — |\n| Escopeta Cano Duplo (Treino) | basica | DEX | 12m | 2 de FOR |\n| Escudo de Batalha (Treino) | basica | FOR | 1,5m corpo a corpo / 6,5m arremesso | — |\n| Espada Chicote (Treino) | basica | DEX | 7m | — |\n| Espada Ondular (Treino) | basica | DEX | 1,5m | — |\n| Foice (Treino) | basica | FOR ou DEX | 3,5m | 2+ de DEX e 2+ de FOR |\n| Fuuma Shuriken (Treino) | basica | DEX | 1,5m corpo a corpo / 9m arremesso | 3+ de DEX |\n| Ioiô de Lâmina (Treino) | basica | FOR ou DEX | 5m | — |\n| Kama (Treino) | basica | DEX | 1,5m | — |\n| Katana (Treino) | basica | FOR ou DEX | 1,5m | — |\n| Katana Ferrão (Treino) | basica | DEX | 1,5m | — |\n| Katana Serrilhada (Treino) | basica | FOR ou DEX | 1,5m | — |\n| Kusarigama (Treino) | basica | FOR ou DEX | 5m | — |\n| Manoplas / Soqueiras (Treino) | basica | FOR ou DEX | 1,5m | — |\n| Nagamaki (Treino) | basica | FOR ou DEX | 2m | — |\n| Naginata (Treino) | basica | FOR ou DEX | 2m | — |\n| Ono & Mangual (Treino) | basica | FOR ou DEX | 2,5m | 4+ de FOR |\n| Rapieira (Treino) | basica | DEX | 1,5m | — |\n| Revólver (Treino) | basica | DEX | 15m | — |\n| Rifle (Treino) | basica | DEX | 30m | — |\n| Tetsubo (Treino) | basica | FOR | 1,5m | — |\n| Twin Longinus · Boosted & Dividing Gear (Treino) | especial | FOR | 1,5m | — |\n| Cérbero (Treino) | especial | FOR ou DEX | 1,5m / 3m | — |\n| Correntes de Jade Ceifadoras de Chi (Treino) | especial | DEX | 1,5m empunhadas / 5m com corrente | — |\n| Êxtase Tesoura da Névoa Sagrada (Treino) | especial | FOR ou DEX | 1,5m fechada / 3m em cone de corte | — |\n| Gáe Bolg Espinho do Destino Selado (Treino) | especial | FOR ou DEX | 3m | Despertar Verdadeiro: Rank S, Estágio de Unificação e conhecer o Nome Verdadeiro. Uso perfeito: Rank SS e Estágio de Identidade. |\n| Gilgamesh Yoroi do Sol (Treino) | especial | FOR ou DEX | 1,5m | — |\n| Gumbai Leque do Pilar Quebrado (Treino) | especial | DEX | 1,5m corpo a corpo / 4,5m em arco de comando | — |\n| Imperator's Edge Estandarte das Cem Legiões (Treino) | especial | FOR ou DEX | 3m | — |\n| Impurity Arms Punhos Gêmeos de Kegare (Treino) | especial | FOR ou DEX | 1,5m | — |\n| Moonfang Runkah (Treino) | especial | FOR ou DEX | 3m | Despertar Verdadeiro: Rank S, Estágio de Unificação e conhecer o Nome Verdadeiro. Uso perfeito: Rank SS e Estágio de Identidade. |\n| Orochimaru Jakkojin (Treino) | especial | FOR ou DEX | 1,5m retraída / 6m com Jakkojin | — |\n| Playful Cloud Sansetsukon da Nuvem Irônica (Treino) | especial | FOR | 1,5m compacto / 3m articulado | — |\n| Rebellion (Treino) | especial | FOR | 2m | — |\n| Red Queen Motor Carmesim (Treino) | especial | FOR ou DEX | 1,5m | — |\n| Weal and Woe Lanças Gêmeas de Obsidiana Umbral (Treino) | especial | FOR ou DEX | 2m | — |\n| Woldo Lua do Exílio (Treino) | especial | FOR ou DEX | 3m | Despertar Verdadeiro: Rank S, Estágio de Unificação e conhecer o Nome Verdadeiro. Uso perfeito: Rank SS e Estágio de Identidade. |\n| Yamato The Rift-Walker's Legacy (Treino) | especial | FOR ou DEX | 1,5m físico / 12m em Cortes Dimensionais | — |\n| Fusion Sword (Treino) | especial | FOR ou DEX | 1,5m a 2m | FOR 4 (somente na forma completa) |\n| Ultima Weapon (Treino) | especial | FOR ou DEX | 1,5m | — |\n| Demon-Slayer Sword (Treino) | especial | FOR | 2m | — |\n| Rhitta (Treino) | especial | FOR | 2,5m | FOR 4 |\n| Dragon Slayer (Treino) | especial | FOR | 2m | — |\n| Machados de Olaf (Treino) | especial | FOR | 1,5m | FOR 4 |"
+    }
+}

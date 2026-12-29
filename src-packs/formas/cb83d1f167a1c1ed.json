@@ -1,0 +1,124 @@
+{
+  "_id": "cb83d1f167a1c1ed",
+  "_key": "!items!cb83d1f167a1c1ed",
+  "name": "Passiva Especial - Anéis da Carapaça",
+  "type": "breathing-passive",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_tartaruga.webp",
+  "system": {
+    "breathing": "tartaruga",
+    "order": 1,
+    "name": "Passiva Especial - Anéis da Carapaça",
+    "nameJp": "",
+    "sheet": "Respiração da Tartaruga.md:L15-L33",
+    "kind": "passiva",
+    "note": "",
+    "effects": [],
+    "uncertain": [],
+    "unresolved": [
+      "L23: a 1ª, a 4ª e a 6ª Formas também podem conceder Anéis conforme suas descrições (ver os níveis desses Itens).",
+      "L25: não concede vários Anéis por uma mesma ocorrência; o limite de 2 por rodada está em limits.perRound.",
+      "L27: +1 de Redução de Dano físico por Anel acumulado, até +5, contra Cortante, Perfurante e Concussão: escala por Anel sem campo de RD por unidade."
+    ],
+    "source": "Respiração da Tartaruga.md:L17;L19;L21;L23;L25;L27;L29;L31;L33",
+    "resources": [
+      {
+        "name": "Anéis",
+        "unit": "Anel",
+        "cap": 5,
+        "gains": [
+          {
+            "when": "bloqueio",
+            "amount": 1,
+            "faixa": null,
+            "per": null,
+            "damageTypes": [],
+            "condition": "impede ou assume um ataque contra um aliado (L21)",
+            "bonusIfSwitch": 0
+          },
+          {
+            "when": "uso",
+            "amount": 1,
+            "faixa": null,
+            "per": null,
+            "damageTypes": [],
+            "condition": "remove uma condição negativa de aliado com uma Forma (L21)",
+            "bonusIfSwitch": 0
+          }
+        ],
+        "losses": [
+          {
+            "when": "combate",
+            "amount": null,
+            "condition": "ao final do combate ou ao ficar Inconsciente (L33)"
+          }
+        ],
+        "spends": [],
+        "tiers": [
+          {
+            "at": 3,
+            "buff": [
+              {
+                "target": "aliado",
+                "stat": "esquiva",
+                "value": 1,
+                "dice": "",
+                "attr": "",
+                "attrNeg": false,
+                "attrOpt": [],
+                "attrHalf": false,
+                "duration": "enquanto-area",
+                "turns": null,
+                "turnsAttr": "",
+                "stacking": "soma",
+                "condition": "aliados em até 3m (L29)",
+                "minBreathingLevel": null,
+                "when": ""
+              },
+              {
+                "target": "aliado",
+                "stat": "bloqueio",
+                "value": 1,
+                "dice": "",
+                "attr": "",
+                "attrNeg": false,
+                "attrOpt": [],
+                "attrHalf": false,
+                "duration": "enquanto-area",
+                "turns": null,
+                "turnsAttr": "",
+                "stacking": "soma",
+                "condition": "aliados em até 3m (L29)",
+                "minBreathingLevel": null,
+                "when": ""
+              }
+            ],
+            "damage": [],
+            "apply": [],
+            "note": "L29"
+          },
+          {
+            "at": 5,
+            "buff": [],
+            "damage": [],
+            "apply": [],
+            "note": "permite ativar o Estado Supremo Genbu (L31)"
+          }
+        ],
+        "recover": null,
+        "clearsAt": "combate"
+      }
+    ],
+    "states": [],
+    "limits": {
+      "perTurn": null,
+      "perCombat": null,
+      "perRound": 2,
+      "cooldown": null
+    }
+  },
+  "folder": "6accd8354b9d2da1",
+  "sort": 90,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

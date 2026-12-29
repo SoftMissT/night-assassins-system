@@ -1,0 +1,42 @@
+{
+  "_id": "7029625fcb5132a6",
+  "_key": "!items!7029625fcb5132a6",
+  "name": "Passiva Especial - Regras Gerais da Respiração do Cristal",
+  "type": "breathing-passive",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_cristal.webp",
+  "system": {
+    "breathing": "cristal",
+    "order": 2,
+    "name": "Passiva Especial - Regras Gerais da Respiração do Cristal",
+    "nameJp": "",
+    "sheet": "Respiração do Cristal.md:Respiração do Cristal.md:L406-L444",
+    "kind": "regra",
+    "note": "",
+    "effects": [],
+    "uncertain": [],
+    "unresolved": [
+      "L408: somente uma gema entre Esmeraldas, Topázio, Rubi e Ametista fica ativa; ativar outra encerra a anterior: exclusão entre Formas sem campo.",
+      "L410: Diamante Aquarela também encerra a gema ativa: exclusão sem campo.",
+      "L414-L416: bônus de Acerto e de Esquiva/Bloqueio concedidos pela Respiração não passam de +2 por rolagem: teto sem campo.",
+      "L420: efeitos que acrescentam dados ao dano valem uma vez por ação: sem campo.",
+      "L426: Dano de Ferida não é aplicado por nenhuma Forma desta versão: regra sem campo.",
+      "L430: Dano Perfurante (fragmentos) e L432: Dano de Fogo (calor da Lava) usados como tipos das Formas, sem regra extra.",
+      "L440: margem de crítico ampliada só pelo Topázio: sem campo.",
+      "L444: Formas de 2 turnos vão do turno de ativação até o fim do turno seguinte do praticante: duração sem campo."
+    ],
+    "source": "Respiração do Cristal.md:L408;L410;L412;L414;L416;L418;L420;L422;L426;L440;L444",
+    "resources": [],
+    "states": [],
+    "limits": {
+      "perTurn": null,
+      "perCombat": null,
+      "perRound": null,
+      "cooldown": null
+    }
+  },
+  "folder": "1a24346554931729",
+  "sort": 90,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

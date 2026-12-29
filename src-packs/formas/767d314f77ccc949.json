@@ -1,0 +1,271 @@
+{
+  "_id": "767d314f77ccc949",
+  "_key": "!items!767d314f77ccc949",
+  "name": "Passiva Especial - Renovação Total!",
+  "type": "breathing-passive",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_cerejeira.webp",
+  "system": {
+    "breathing": "cerejeira",
+    "order": 6,
+    "name": "Passiva Especial - Renovação Total!",
+    "nameJp": "",
+    "sheet": "Respiração da Cerejeira.md:Respiração da Cerejeira.md:L164-L202",
+    "kind": "passiva",
+    "note": "",
+    "effects": [],
+    "uncertain": [],
+    "unresolved": [
+      "L172: a distância conta só quando percorrida por Ações de Movimento: escopo de ganho com condição de ação, tipado como movimento.",
+      "L186: a 60 m, sempre que um inimigo receber Supressão, o aliado mais próximo pode fazer VIT CD 12 e, se passar, recupera 1d6 PDV: efeito em outro personagem sem campo.",
+      "L200: os bônus de um novo estágio substituem os anteriores: tipado com stacking substitui em cada buff.",
+      "L202: a distância permanece registrada durante o combate e o praticante avança pelos estágios sem reiniciar a contagem: clearsAt combate."
+    ],
+    "source": "Respiração da Cerejeira.md:L170;L172;L174;L176;L178;L180;L182;L184;L186;L188;L190;L192;L194;L196;L198;L200;L202",
+    "resources": [
+      {
+        "name": "Distância percorrida",
+        "unit": "m",
+        "cap": null,
+        "gains": [
+          {
+            "when": "movimento",
+            "amount": 1,
+            "faixa": null,
+            "per": 1,
+            "damageTypes": [],
+            "condition": "distância percorrida por Ações de Movimento, acumulada durante o combate (L172); a unidade de contagem por metro é interpretação",
+            "bonusIfSwitch": 0
+          }
+        ],
+        "losses": [],
+        "spends": [],
+        "tiers": [
+          {
+            "at": 20,
+            "buff": [
+              {
+                "target": "self",
+                "stat": "esquiva",
+                "value": 1,
+                "dice": "",
+                "attr": "",
+                "attrNeg": false,
+                "attrOpt": [],
+                "attrHalf": false,
+                "duration": "combate",
+                "turns": null,
+                "turnsAttr": "",
+                "stacking": "substitui",
+                "condition": "20 m: Você Não Me Pega! (L176)",
+                "minBreathingLevel": null,
+                "when": ""
+              },
+              {
+                "target": "self",
+                "stat": "deslocamento",
+                "value": 2,
+                "dice": "",
+                "attr": "",
+                "attrNeg": false,
+                "attrOpt": [],
+                "attrHalf": false,
+                "duration": "combate",
+                "turns": null,
+                "turnsAttr": "",
+                "stacking": "substitui",
+                "condition": "20 m: +2 m de Deslocamento (L176)",
+                "minBreathingLevel": null,
+                "when": ""
+              }
+            ],
+            "damage": [],
+            "apply": [],
+            "note": ""
+          },
+          {
+            "at": 40,
+            "buff": [
+              {
+                "target": "self",
+                "stat": "esquiva",
+                "value": 1,
+                "dice": "",
+                "attr": "",
+                "attrNeg": false,
+                "attrOpt": [],
+                "attrHalf": false,
+                "duration": "combate",
+                "turns": null,
+                "turnsAttr": "",
+                "stacking": "substitui",
+                "condition": "40 m: Melhor e Mais Rápido! (L180)",
+                "minBreathingLevel": null,
+                "when": ""
+              },
+              {
+                "target": "self",
+                "stat": "deslocamento",
+                "value": 3,
+                "dice": "",
+                "attr": "",
+                "attrNeg": false,
+                "attrOpt": [],
+                "attrHalf": false,
+                "duration": "combate",
+                "turns": null,
+                "turnsAttr": "",
+                "stacking": "substitui",
+                "condition": "40 m: +3 m de Deslocamento (L180)",
+                "minBreathingLevel": null,
+                "when": ""
+              }
+            ],
+            "damage": [],
+            "apply": [],
+            "note": ""
+          },
+          {
+            "at": 60,
+            "buff": [
+              {
+                "target": "self",
+                "stat": "esquiva",
+                "value": 2,
+                "dice": "",
+                "attr": "",
+                "attrNeg": false,
+                "attrOpt": [],
+                "attrHalf": false,
+                "duration": "combate",
+                "turns": null,
+                "turnsAttr": "",
+                "stacking": "substitui",
+                "condition": "60 m: Inalcançável! (L184)",
+                "minBreathingLevel": null,
+                "when": ""
+              },
+              {
+                "target": "self",
+                "stat": "deslocamento",
+                "value": 3,
+                "dice": "",
+                "attr": "",
+                "attrNeg": false,
+                "attrOpt": [],
+                "attrHalf": false,
+                "duration": "combate",
+                "turns": null,
+                "turnsAttr": "",
+                "stacking": "substitui",
+                "condition": "60 m: +3 m de Deslocamento (L184)",
+                "minBreathingLevel": null,
+                "when": ""
+              }
+            ],
+            "damage": [],
+            "apply": [],
+            "note": "60 m: a cada Supressão em inimigo, o aliado mais próximo faz VIT CD 12 (L186); pendência abaixo"
+          },
+          {
+            "at": 80,
+            "buff": [
+              {
+                "target": "self",
+                "stat": "esquiva",
+                "value": 2,
+                "dice": "",
+                "attr": "",
+                "attrNeg": false,
+                "attrOpt": [],
+                "attrHalf": false,
+                "duration": "combate",
+                "turns": null,
+                "turnsAttr": "",
+                "stacking": "substitui",
+                "condition": "80 m: Vivendo e Vibrante! (L188)",
+                "minBreathingLevel": null,
+                "when": ""
+              },
+              {
+                "target": "self",
+                "stat": "deslocamento",
+                "value": 3,
+                "dice": "",
+                "attr": "",
+                "attrNeg": false,
+                "attrOpt": [],
+                "attrHalf": false,
+                "duration": "combate",
+                "turns": null,
+                "turnsAttr": "",
+                "stacking": "substitui",
+                "condition": "80 m: +3 m de Deslocamento (L188)",
+                "minBreathingLevel": null,
+                "when": ""
+              }
+            ],
+            "damage": [],
+            "apply": [],
+            "note": "80 m: CD do teste de VIT para recuperação cai para 10 (L192)"
+          },
+          {
+            "at": 100,
+            "buff": [
+              {
+                "target": "self",
+                "stat": "esquiva",
+                "value": 2,
+                "dice": "",
+                "attr": "",
+                "attrNeg": false,
+                "attrOpt": [],
+                "attrHalf": false,
+                "duration": "combate",
+                "turns": null,
+                "turnsAttr": "",
+                "stacking": "substitui",
+                "condition": "100 m: Muito Adiante! (L196)",
+                "minBreathingLevel": null,
+                "when": ""
+              },
+              {
+                "target": "self",
+                "stat": "deslocamento",
+                "value": 4,
+                "dice": "",
+                "attr": "",
+                "attrNeg": false,
+                "attrOpt": [],
+                "attrHalf": false,
+                "duration": "combate",
+                "turns": null,
+                "turnsAttr": "",
+                "stacking": "substitui",
+                "condition": "100 m: +4 m de Deslocamento (L196)",
+                "minBreathingLevel": null,
+                "when": ""
+              }
+            ],
+            "damage": [],
+            "apply": [],
+            "note": "100 m: CD do teste de VIT para recuperação cai para 8 (L198)"
+          }
+        ],
+        "recover": null,
+        "clearsAt": "combate"
+      }
+    ],
+    "states": [],
+    "limits": {
+      "perTurn": null,
+      "perCombat": null,
+      "perRound": null,
+      "cooldown": null
+    }
+  },
+  "folder": "b16fd89fdfbfdfe5",
+  "sort": 80,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

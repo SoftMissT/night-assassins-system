@@ -1,0 +1,38 @@
+{
+  "_id": "66264d1a19285917",
+  "_key": "!items!66264d1a19285917",
+  "name": "Passiva Especial - Reservatório Venefício",
+  "type": "breathing-passive",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_veneno.webp",
+  "system": {
+    "breathing": "veneno",
+    "order": 1,
+    "name": "Passiva Especial - Reservatório Venefício",
+    "nameJp": "",
+    "sheet": "Respiração do Veneno.md:L37-L51",
+    "kind": "regra",
+    "note": "",
+    "effects": [],
+    "uncertain": [],
+    "unresolved": [
+      "L39: equipamento de três câmaras (Inoculação, Dispersão, Condensação) e concentrado fictício da Corporação; a Respiração transforma o concentrado, sem criar substância do nada.",
+      "L47: o concentrado das Formas comuns está incluído no custo de PDR de cada técnica; não é segunda reserva de PDR, de cargas ou de Doses. Venenos externos e antídotos são itens próprios.",
+      "L49: se todas as câmaras forem destruídas, não há novos efeitos de veneno material até um reservatório funcional; Doses e áreas existentes persistem (dependência sem campo).",
+      "L51: nuvens, líquidos e espinhos interagem com o cenário e podem afetar aliados; o praticante ignora as próprias toxinas (Imunidade Alta), mas aliados não ganham imunidade."
+    ],
+    "source": "Respiração do Veneno.md:L39;L41;L43;L45;L47;L49;L51",
+    "resources": [],
+    "states": [],
+    "limits": {
+      "perTurn": null,
+      "perCombat": null,
+      "perRound": null,
+      "cooldown": null
+    }
+  },
+  "folder": "cd7175f098105ef6",
+  "sort": 100,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

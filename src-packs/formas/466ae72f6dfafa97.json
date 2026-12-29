@@ -1,0 +1,38 @@
+{
+  "_id": "466ae72f6dfafa97",
+  "_key": "!items!466ae72f6dfafa97",
+  "name": "Passiva Especial - Dano de Veneno / Ferida por Ataque Padrão",
+  "type": "breathing-passive",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_inseto.webp",
+  "system": {
+    "breathing": "insetos",
+    "order": 2,
+    "name": "Passiva Especial - Dano de Veneno / Ferida por Ataque Padrão",
+    "nameJp": "",
+    "sheet": "Respiração dos Insetos.md:L121-L127",
+    "kind": "passiva",
+    "note": "",
+    "effects": [],
+    "uncertain": [],
+    "unresolved": [
+      "L122: ativa desde o Nível 1, apesar de a Forma só existir a partir do Nível 3.",
+      "L124: Níveis 1 e 2: ataques padrão (sem fortalecimento por técnica) causam +1 de Dano de Veneno por acerto, mesmo sem Usuário de Veneno.",
+      "L125: do Nível 3 em diante, esse bônus passa a ser Dano de Ferida, aplicado diretamente nos PDV Máximos do inimigo.",
+      "L127: não é efeito de contato e só se aplica uma vez por ação."
+    ],
+    "source": "Respiração dos Insetos.md:L121;L122;L124;L125;L127",
+    "resources": [],
+    "states": [],
+    "limits": {
+      "perTurn": null,
+      "perCombat": null,
+      "perRound": null,
+      "cooldown": null
+    }
+  },
+  "folder": "b496dc6aa2d8defd",
+  "sort": 70,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

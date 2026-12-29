@@ -1,0 +1,79 @@
+{
+  "_id": "699330e30abaf117",
+  "_key": "!items!699330e30abaf117",
+  "name": "Passiva Especial - Sonho Profundo",
+  "type": "breathing-passive",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_sonhos.webp",
+  "system": {
+    "breathing": "sonhos",
+    "order": 3,
+    "name": "Passiva Especial - Sonho Profundo",
+    "nameJp": "",
+    "sheet": "Respiração do Sonhos.md:Respiração do Sonhos.md:L52-L74",
+    "kind": "estado",
+    "note": "",
+    "effects": [],
+    "uncertain": [],
+    "unresolved": [
+      "L58: custo de 7 PDR por ativação e requisito de Nível 3 de Respiração: a passiva não tem campo de custo nem de requisito por ativação; a ativação deve ser um Item de Forma.",
+      "L69: +2 em testes para resistir a efeitos mentais: estatística sem campo em BUFF_STATS.",
+      "L70: uma vez por ativação, pode gastar a Reação para repetir uma Esquiva malsucedida: repetição de rolagem sem campo.",
+      "L72: ao terminar, realiza SAB contra CD 12 e, se falhar, recebe Desorientado por 1 turno: efeito sobre o próprio praticante sem campo (apply atinge alvo).",
+      "L74: não concede imunidade mental, ações extras nem anulação de ataques: limite de escopo sem campo."
+    ],
+    "source": "Respiração do Sonhos.md:L58;L63;L64;L68;L69;L70;L72;L74",
+    "resources": [],
+    "states": [
+      {
+        "name": "Sonho Profundo",
+        "effects": [
+          {
+            "target": "self",
+            "stat": "esquiva",
+            "value": 2,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": 2,
+            "turnsAttr": "",
+            "stacking": "nao-acumula",
+            "condition": "+2 em Esquiva: 2 turnos no Nível 3 (L63), 3 turnos no Nível 4 (L64)",
+            "minBreathingLevel": 3,
+            "when": ""
+          },
+          {
+            "target": "self",
+            "stat": "esquiva",
+            "value": 2,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": 3,
+            "turnsAttr": "",
+            "stacking": "nao-acumula",
+            "condition": "+2 em Esquiva no Nível 4 (L64), duração de 3 turnos",
+            "minBreathingLevel": 4,
+            "when": ""
+          }
+        ]
+      }
+    ],
+    "limits": {
+      "perTurn": null,
+      "perCombat": 1,
+      "perRound": null,
+      "cooldown": null
+    }
+  },
+  "folder": "6cafa36ed3e82c28",
+  "sort": 110,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

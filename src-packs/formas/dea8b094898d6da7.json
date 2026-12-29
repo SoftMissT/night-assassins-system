@@ -3,7 +3,7 @@
   "_key": "!items!dea8b094898d6da7",
   "name": "4ª Forma - Brilho Distante",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_lua.webp",
   "system": {
     "breathing": "lua",
     "catalogId": "lua_04",
@@ -11,9 +11,9 @@
     "groupKey": "",
     "variantLabel": "",
     "order": 4,
-    "name": "Brilho Distante",
-    "nameJp": "",
-    "sheet": "Respiração da Lua.md:170",
+    "name": "4ª Forma - Brilho Distante",
+    "nameJp": "Shi no Kata - Tōi Akarusa",
+    "sheet": "Respiração da Lua.md:L170-L194",
     "maneuver": {
       "label": "Única",
       "mode": "one",
@@ -23,7 +23,8 @@
     },
     "requiredBreathingLevel": 2,
     "levelsShared": false,
-    "note": "Shi no Kata - Tōi Akarusa Tipo de Manobra: Única O praticante altera rapidamente seu ritmo de combate, convertendo uma ação disponível em outra já utilizada. Poderá converter uma Ação de Movimento, Ataque ou Especial ainda disponível em outro desses três tipos de ação. Restrições: Não poderá converter Ações Únicas, Reações ou Ações Livres. A técnica consome a Ação Única utilizada para ativá-la. Não permite executar a mesma Forma duas vezes no mesmo turno. A conversão somente poderá acontecer uma vez por utilização.",
+    "niveisSaoQuantidade": false,
+    "note": "",
     "levels": [
       {
         "level": 1,
@@ -36,6 +37,7 @@
           "pdr": null,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -70,8 +72,9 @@
         "requires": [],
         "choice": [],
         "unresolved": [],
-        "source": "Respiração da Lua.md",
-        "note": "Nível 1 - Não é possível utilizar esta técnica."
+        "source": "Respiração da Lua.md:L180",
+        "note": "Nível 1 - Não é possível utilizar esta técnica.",
+        "maneuver": null
       },
       {
         "level": 2,
@@ -79,12 +82,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Lua.md",
+        "mechanic": "utilidade",
         "cost": {
           "pdr": 4,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -108,7 +111,7 @@
         "buff": [],
         "resource": [],
         "limits": {
-          "perTurn": null,
+          "perTurn": 1,
           "perCombat": null,
           "perRound": null,
           "cooldown": null
@@ -118,9 +121,9 @@
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 2 - Realiza uma conversão de ação. 4 PDR."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração da Lua.md:L182; Respiração da Lua.md:L176; Respiração da Lua.md:L178; Respiração da Lua.md:L192",
         "note": "Nível 2 - Realiza uma conversão de ação. 4 PDR."
       },
       {
@@ -129,12 +132,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Lua.md",
+        "mechanic": "utilidade",
         "cost": {
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -158,7 +161,7 @@
         "buff": [],
         "resource": [],
         "limits": {
-          "perTurn": null,
+          "perTurn": 1,
           "perCombat": null,
           "perRound": null,
           "cooldown": null
@@ -168,9 +171,9 @@
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 3 - Igual ao nível anterior. 3 PDR."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração da Lua.md:L184; Respiração da Lua.md:L176; Respiração da Lua.md:L178; Respiração da Lua.md:L192",
         "note": "Nível 3 - Igual ao nível anterior. 3 PDR."
       },
       {
@@ -179,12 +182,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Lua.md",
+        "mechanic": "utilidade",
         "cost": {
           "pdr": 3,
           "pdrVariable": null,
-          "pdrCondition": "sempre",
+          "pdrCondition": "sucesso-teste",
+          "pdrSucesso": 2,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -203,12 +206,25 @@
           "conditionalBonus": []
         },
         "damage": [],
-        "test": null,
+        "test": {
+          "attr": "FDV",
+          "cd": {
+            "base": 14,
+            "attrs": [],
+            "levelHalf": false,
+            "fromRoll": "",
+            "perDamage": null
+          },
+          "onSuccess": "nada",
+          "onFail": "nada",
+          "once": "nenhum",
+          "who": "self"
+        },
         "apply": [],
         "buff": [],
         "resource": [],
         "limits": {
-          "perTurn": null,
+          "perTurn": 1,
           "perCombat": null,
           "perRound": null,
           "cooldown": null
@@ -218,16 +234,21 @@
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 4 - Igual ao nível anterior. Poderá realizar um teste de FDV contra CD 14. Em caso de sucesso, o custo diminui para 2 PDR. Caso falhe, permanece em 3 PDR. 3 PDR."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração da Lua.md:L186; Respiração da Lua.md:L176; Respiração da Lua.md:L178; Respiração da Lua.md:L192",
         "note": "Nível 4 - Igual ao nível anterior. Poderá realizar um teste de FDV contra CD 14. Em caso de sucesso, o custo diminui para 2 PDR. Caso falhe, permanece em 3 PDR. 3 PDR."
       }
     ],
     "variants": [],
     "effects": [],
     "uncertain": [],
-    "unresolved": [],
+    "unresolved": [
+      "L178: converte uma Ação de Movimento, Ataque ou Especial disponível em outro desses três tipos: a conversão de ação (efeito central) não tem campo.",
+      "L188: não converte Ações Únicas, Reações nem Ações Livres: restrição de tipo de ação não tem campo.",
+      "L190: a técnica consome a Ação Única usada para ativá-la: gasto da ação de ativação não tem campo.",
+      "L194: a conversão acontece uma vez por utilização: limite já expresso em limits.perTurn, sem campo de utilização."
+    ],
     "source": "Respiração da Lua.md"
   },
   "folder": "48fba345606960c8",

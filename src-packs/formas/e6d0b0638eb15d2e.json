@@ -1,9 +1,9 @@
 {
   "_id": "e6d0b0638eb15d2e",
   "_key": "!items!e6d0b0638eb15d2e",
-  "name": "7ª Forma - Supressão",
+  "name": "7º Pacto - Supressão",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_sangue.webp",
   "system": {
     "breathing": "sangue",
     "catalogId": "sangue_08",
@@ -11,7 +11,7 @@
     "groupKey": "sangue.7",
     "variantLabel": "",
     "order": 7,
-    "name": "7ª Forma - Supressão",
+    "name": "7º Pacto - Supressão",
     "nameJp": "Dai Shichi Kyotei Yokusei",
     "sheet": "Respiração do Sangue.md:L315-L332",
     "maneuver": {
@@ -23,6 +23,7 @@
     },
     "requiredBreathingLevel": 2,
     "levelsShared": false,
+    "niveisSaoQuantidade": false,
     "note": "",
     "levels": [
       {
@@ -36,6 +37,7 @@
           "pdr": null,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -71,7 +73,8 @@
         "choice": [],
         "unresolved": [],
         "source": "Respiração do Sangue.md:L326",
-        "note": "Nível 1 - Não é possível utilizar esta técnica neste nível."
+        "note": "Nível 1 - Não é possível utilizar esta técnica neste nível.",
+        "maneuver": null
       },
       {
         "level": 2,
@@ -84,6 +87,7 @@
           "pdr": 4,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -175,6 +179,7 @@
         ],
         "choice": [],
         "unresolved": [],
+        "maneuver": null,
         "source": "Respiração do Sangue.md:L328; Respiração do Sangue.md:L318; Respiração do Sangue.md:L320; Respiração do Sangue.md:L322; Respiração do Sangue.md:L324; Respiração do Sangue.md:L326",
         "note": "Nível 2 - O ataque causa 4d12 de dano. Se o alvo falhar no teste de VIT, fica Amedrontado por 3 turnos. Custo: 4 PDR."
       },
@@ -189,6 +194,7 @@
           "pdr": 4,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -280,6 +286,7 @@
         ],
         "choice": [],
         "unresolved": [],
+        "maneuver": null,
         "source": "Respiração do Sangue.md:L330; Respiração do Sangue.md:L318; Respiração do Sangue.md:L320; Respiração do Sangue.md:L322; Respiração do Sangue.md:L324; Respiração do Sangue.md:L326",
         "note": "Nível 3 - O ataque causa 6d12 de dano. Se o alvo falhar no teste de VIT, fica Amedrontado por 3 turnos. Custo: 4 PDR."
       },
@@ -294,6 +301,7 @@
           "pdr": 5,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -401,6 +409,7 @@
         ],
         "choice": [],
         "unresolved": [],
+        "maneuver": null,
         "source": "Respiração do Sangue.md:L332; Respiração do Sangue.md:L318; Respiração do Sangue.md:L320; Respiração do Sangue.md:L322; Respiração do Sangue.md:L324; Respiração do Sangue.md:L326",
         "note": "Nível 4 - O ataque causa 6d12 de dano. Se o alvo falhar no teste de VIT, fica Amedrontado por 3 turnos e recebe 1 nível de Exaustão. Custo: 5 PDR."
       }

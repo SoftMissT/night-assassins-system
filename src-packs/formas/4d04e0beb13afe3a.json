@@ -1,9 +1,9 @@
 {
   "_id": "4d04e0beb13afe3a",
   "_key": "!items!4d04e0beb13afe3a",
-  "name": "5ª Forma - Gotas de Sangue",
+  "name": "5º Pacto - Gotas de Sangue",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_sangue.webp",
   "system": {
     "breathing": "sangue",
     "catalogId": "sangue_06",
@@ -11,7 +11,7 @@
     "groupKey": "",
     "variantLabel": "",
     "order": 5,
-    "name": "5ª Forma - Gotas de Sangue",
+    "name": "5º Pacto - Gotas de Sangue",
     "nameJp": "Dai Go Kyotei Chi no Shizuku",
     "sheet": "Respiração do Sangue.md:L242-L269",
     "maneuver": {
@@ -23,6 +23,7 @@
     },
     "requiredBreathingLevel": 1,
     "levelsShared": false,
+    "niveisSaoQuantidade": false,
     "note": "",
     "levels": [
       {
@@ -36,6 +37,7 @@
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -178,6 +180,7 @@
         "requires": [],
         "choice": [],
         "unresolved": [],
+        "maneuver": null,
         "source": "Respiração do Sangue.md:L253; Respiração do Sangue.md:L249; Respiração do Sangue.md:L251; Respiração do Sangue.md:L261; Respiração do Sangue.md:L263; Respiração do Sangue.md:L267",
         "note": "Nível 1 - Cada alvo recupera 1d4 + VIT de PDV. Custo: 3 PDR."
       },
@@ -192,6 +195,7 @@
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -334,6 +338,7 @@
         "requires": [],
         "choice": [],
         "unresolved": [],
+        "maneuver": null,
         "source": "Respiração do Sangue.md:L255; Respiração do Sangue.md:L249; Respiração do Sangue.md:L251; Respiração do Sangue.md:L261; Respiração do Sangue.md:L263; Respiração do Sangue.md:L267",
         "note": "Nível 2 - Cada alvo recupera 1d6 + VIT de PDV. Custo: 3 PDR."
       },
@@ -348,6 +353,7 @@
           "pdr": 4,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -490,6 +496,7 @@
         "requires": [],
         "choice": [],
         "unresolved": [],
+        "maneuver": null,
         "source": "Respiração do Sangue.md:L257; Respiração do Sangue.md:L249; Respiração do Sangue.md:L251; Respiração do Sangue.md:L261; Respiração do Sangue.md:L263; Respiração do Sangue.md:L267",
         "note": "Nível 3 - Cada alvo recupera 2d6 + VIT de PDV. Custo: 4 PDR."
       },
@@ -504,6 +511,7 @@
           "pdr": 5,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -646,6 +654,7 @@
         "requires": [],
         "choice": [],
         "unresolved": [],
+        "maneuver": null,
         "source": "Respiração do Sangue.md:L259; Respiração do Sangue.md:L249; Respiração do Sangue.md:L251; Respiração do Sangue.md:L261; Respiração do Sangue.md:L263; Respiração do Sangue.md:L267",
         "note": "Nível 4 - Cada alvo recupera 3d6 + VIT de PDV. Custo: 5 PDR."
       }

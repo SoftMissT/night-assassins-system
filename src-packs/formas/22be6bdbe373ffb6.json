@@ -3,7 +3,7 @@
   "_key": "!items!22be6bdbe373ffb6",
   "name": "7ª Forma - Lampejo",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_luz.webp",
   "system": {
     "breathing": "luz",
     "catalogId": "luz_08",
@@ -11,9 +11,9 @@
     "groupKey": "",
     "variantLabel": "",
     "order": 7,
-    "name": "Lampejo",
-    "nameJp": "",
-    "sheet": "Respiração da Luz.md:216",
+    "name": "7ª Forma - Lampejo",
+    "nameJp": "Shichi no Kata - Senkō",
+    "sheet": "Respiração da Luz.md:L216-L240",
     "maneuver": {
       "label": "Especial",
       "mode": "one",
@@ -23,7 +23,8 @@
     },
     "requiredBreathingLevel": 1,
     "levelsShared": false,
-    "note": "Shichi no Kata - Senkō Tipo de Manobra: Especial O praticante libera um lampejo de luz que distorce a percepção do adversário, permitindo inverter os resultados de uma disputa antes que seus efeitos sejam resolvidos. Durante a duração da técnica, poderá trocar uma vez o resultado natural de um d20 seu, ou de um aliado quando permitido, com o resultado natural de um d20 inimigo. A troca deve ocorrer durante uma disputa direta entre os personagens, antes da aplicação dos modificadores e da resolução dos efeitos. Limitação: Apenas uma troca poderá ser realizada por ativação. A técnica troca os resultados naturais dos dados, não os modificadores das características. Após a troca, as rolagens são resolvidas normalmente.",
+    "niveisSaoQuantidade": false,
+    "note": "",
     "levels": [
       {
         "level": 1,
@@ -32,11 +33,11 @@
         "push": null,
         "gap": "",
         "mechanic": "texto",
-        "source": "Respiração da Luz.md",
         "cost": {
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -71,8 +72,11 @@
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 1 - Poderá trocar uma rolagem sua com uma rolagem inimiga até o início de seu próximo turno. 3 PDR."
+          "L228: troca uma rolagem sua com uma rolagem inimiga até o início do seu próximo turno: duração sem campo para troca de d20.",
+          "L236: apenas uma troca por ativação."
         ],
+        "maneuver": null,
+        "source": "Respiração da Luz.md:L228; Respiração da Luz.md:L222; Respiração da Luz.md:L224; Respiração da Luz.md:L236; Respiração da Luz.md:L238; Respiração da Luz.md:L240",
         "note": "Nível 1 - Poderá trocar uma rolagem sua com uma rolagem inimiga até o início de seu próximo turno. 3 PDR."
       },
       {
@@ -82,11 +86,11 @@
         "push": null,
         "gap": "",
         "mechanic": "texto",
-        "source": "Respiração da Luz.md",
         "cost": {
           "pdr": 4,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -121,8 +125,11 @@
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 2 - O prazo aumenta até o final de seu próximo turno. 4 PDR."
+          "L230: o prazo aumenta até o final do seu próximo turno: duração sem campo para troca de d20.",
+          "L236: apenas uma troca por ativação."
         ],
+        "maneuver": null,
+        "source": "Respiração da Luz.md:L230; Respiração da Luz.md:L222; Respiração da Luz.md:L224; Respiração da Luz.md:L236; Respiração da Luz.md:L238; Respiração da Luz.md:L240",
         "note": "Nível 2 - O prazo aumenta até o final de seu próximo turno. 4 PDR."
       },
       {
@@ -132,11 +139,11 @@
         "push": null,
         "gap": "",
         "mechanic": "texto",
-        "source": "Respiração da Luz.md",
         "cost": {
           "pdr": 5,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -171,8 +178,11 @@
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 3 - Poderá trocar uma rolagem sua ou de um aliado com uma rolagem inimiga até o início de seu próximo turno. 5 PDR."
+          "L232: pode trocar uma rolagem sua ou de um aliado com uma rolagem inimiga até o início do seu próximo turno: escolha de aliado sem campo.",
+          "L236: apenas uma troca por ativação."
         ],
+        "maneuver": null,
+        "source": "Respiração da Luz.md:L232; Respiração da Luz.md:L222; Respiração da Luz.md:L224; Respiração da Luz.md:L236; Respiração da Luz.md:L238; Respiração da Luz.md:L240",
         "note": "Nível 3 - Poderá trocar uma rolagem sua ou de um aliado com uma rolagem inimiga até o início de seu próximo turno. 5 PDR."
       },
       {
@@ -182,11 +192,11 @@
         "push": null,
         "gap": "",
         "mechanic": "texto",
-        "source": "Respiração da Luz.md",
         "cost": {
           "pdr": 6,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -221,15 +231,23 @@
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 4 - Igual ao nível anterior, porém o efeito permanece disponível até o final de seu próximo turno. 6 PDR."
+          "L234: igual ao Nível 3, mas o efeito permanece disponível até o final do seu próximo turno.",
+          "L236: apenas uma troca por ativação."
         ],
+        "maneuver": null,
+        "source": "Respiração da Luz.md:L234; Respiração da Luz.md:L222; Respiração da Luz.md:L224; Respiração da Luz.md:L236; Respiração da Luz.md:L238; Respiração da Luz.md:L240",
         "note": "Nível 4 - Igual ao nível anterior, porém o efeito permanece disponível até o final de seu próximo turno. 6 PDR."
       }
     ],
     "variants": [],
     "effects": [],
     "uncertain": [],
-    "unresolved": [],
+    "unresolved": [
+      "L222: troca de d20 natural (de um d20 seu ou de aliado quando permitido) com um d20 inimigo, durante disputa direta, antes dos modificadores: a troca não tem campo no contrato.",
+      "L236: apenas uma troca por ativação.",
+      "L238: a troca é dos resultados naturais dos dados, não dos modificadores das características.",
+      "L240: após a troca, as rolagens são resolvidas normalmente."
+    ],
     "source": "Respiração da Luz.md"
   },
   "folder": "e63abe30e7a7f1c9",

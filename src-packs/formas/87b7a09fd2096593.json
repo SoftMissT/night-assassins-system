@@ -3,7 +3,7 @@
   "_key": "!items!87b7a09fd2096593",
   "name": "6º Estilo - Corrente Ancestral da Carapaça",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_tartaruga.webp",
   "system": {
     "breathing": "tartaruga",
     "catalogId": "",
@@ -11,9 +11,9 @@
     "groupKey": "",
     "variantLabel": "",
     "order": 6,
-    "name": "Corrente Ancestral da Carapaça",
-    "nameJp": "",
-    "sheet": "Respiração da Tartaruga.md:192",
+    "name": "6º Estilo - Corrente Ancestral da Carapaça",
+    "nameJp": "Roku no Kata - Kōra no Sosen no Nagare",
+    "sheet": "Respiração da Tartaruga.md:L192-L214",
     "maneuver": {
       "label": "Especial",
       "mode": "one",
@@ -23,20 +23,30 @@
     },
     "requiredBreathingLevel": 1,
     "levelsShared": false,
-    "note": "Roku no Kata - Kōra no Sosen no Nagare Tipo de Manobra: Especial O praticante transfere para sua carapaça espiritual as condições negativas de um aliado, suportando seus efeitos até conseguir dissipá-los. Condições Elegíveis: Sangramento, Hemorragia, Envenenamento, Em Chamas, Derrubado, Desequilibrado, Desorientado e Atordoamento. A partir do Nível 3, também poderá remover Fadiga Corporal, Mental e Espiritual. Não remove Exaustão, Dano de Ferida, Morte ou condições permanentes. Quando uma utilização remover pelo menos uma condição, concede 2 Anéis, respeitando o limite de ganho por rodada.",
+    "niveisSaoQuantidade": false,
+    "note": "",
     "levels": [
       {
         "level": 1,
-        "remove": [],
+        "remove": [
+          "sangramento",
+          "hemorragia",
+          "envenenado",
+          "em_chamas",
+          "derrubado",
+          "desequilibrado",
+          "desorientado",
+          "atordoado"
+        ],
         "immunity": [],
         "push": null,
         "gap": "",
         "mechanic": "texto",
-        "source": "Respiração da Tartaruga.md",
         "cost": {
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -58,7 +68,24 @@
         "test": null,
         "apply": [],
         "buff": [],
-        "resource": [],
+        "resource": [
+          {
+            "name": "Anéis",
+            "target": "self",
+            "gain": 2,
+            "spend": 0,
+            "cap": null,
+            "when": "uso",
+            "per": null,
+            "condition": "quando a utilização remove pelo menos uma condição (L214)",
+            "mode": "",
+            "dice": "",
+            "attrs": [],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
         "limits": {
           "perTurn": null,
           "perCombat": null,
@@ -71,22 +98,33 @@
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 1 - Remove 1 condição negativa de um aliado adjacente, recebendo-a até o final do próximo turno. 3 PDR."
+          "L200: remove 1 condições de aliado e o praticante as recebe até o fim do próximo turno: transferência de condição sem campo (a remoção está em remove; a transferência não)."
         ],
+        "maneuver": null,
+        "source": "Respiração da Tartaruga.md:L200; Respiração da Tartaruga.md:L196; Respiração da Tartaruga.md:L198; Respiração da Tartaruga.md:L208; Respiração da Tartaruga.md:L210; Respiração da Tartaruga.md:L212",
         "note": "Nível 1 - Remove 1 condição negativa de um aliado adjacente, recebendo-a até o final do próximo turno. 3 PDR."
       },
       {
         "level": 2,
-        "remove": [],
+        "remove": [
+          "sangramento",
+          "hemorragia",
+          "envenenado",
+          "em_chamas",
+          "derrubado",
+          "desequilibrado",
+          "desorientado",
+          "atordoado"
+        ],
         "immunity": [],
         "push": null,
         "gap": "",
         "mechanic": "texto",
-        "source": "Respiração da Tartaruga.md",
         "cost": {
           "pdr": 4,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -108,7 +146,24 @@
         "test": null,
         "apply": [],
         "buff": [],
-        "resource": [],
+        "resource": [
+          {
+            "name": "Anéis",
+            "target": "self",
+            "gain": 2,
+            "spend": 0,
+            "cap": null,
+            "when": "uso",
+            "per": null,
+            "condition": "quando a utilização remove pelo menos uma condição (L214)",
+            "mode": "",
+            "dice": "",
+            "attrs": [],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
         "limits": {
           "perTurn": null,
           "perCombat": null,
@@ -121,22 +176,36 @@
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 2 - Remove até 2 condições negativas de um aliado adjacente, recebendo-as pelo mesmo período. 4 PDR."
+          "L202: remove até 2 condições de aliado e o praticante as recebe até o fim do próximo turno: transferência de condição sem campo (a remoção está em remove; a transferência não)."
         ],
+        "maneuver": null,
+        "source": "Respiração da Tartaruga.md:L202; Respiração da Tartaruga.md:L196; Respiração da Tartaruga.md:L198; Respiração da Tartaruga.md:L208; Respiração da Tartaruga.md:L210; Respiração da Tartaruga.md:L212",
         "note": "Nível 2 - Remove até 2 condições negativas de um aliado adjacente, recebendo-as pelo mesmo período. 4 PDR."
       },
       {
         "level": 3,
-        "remove": [],
+        "remove": [
+          "sangramento",
+          "hemorragia",
+          "envenenado",
+          "em_chamas",
+          "derrubado",
+          "desequilibrado",
+          "desorientado",
+          "atordoado",
+          "fadiga_corporal",
+          "fadiga_mental",
+          "fadiga_espiritual"
+        ],
         "immunity": [],
         "push": null,
         "gap": "",
         "mechanic": "texto",
-        "source": "Respiração da Tartaruga.md",
         "cost": {
           "pdr": 5,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -158,7 +227,24 @@
         "test": null,
         "apply": [],
         "buff": [],
-        "resource": [],
+        "resource": [
+          {
+            "name": "Anéis",
+            "target": "self",
+            "gain": 2,
+            "spend": 0,
+            "cap": null,
+            "when": "uso",
+            "per": null,
+            "condition": "quando a utilização remove pelo menos uma condição (L214)",
+            "mode": "",
+            "dice": "",
+            "attrs": [],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
         "limits": {
           "perTurn": null,
           "perCombat": null,
@@ -171,22 +257,36 @@
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 3 - Remove todas as condições elegíveis de um aliado a até 3m, recebendo-as até o final do próximo turno. 5 PDR."
+          "L204: remove todas as elegíveis condições de aliado e o praticante as recebe até o fim do próximo turno: transferência de condição sem campo (a remoção está em remove; a transferência não)."
         ],
+        "maneuver": null,
+        "source": "Respiração da Tartaruga.md:L204; Respiração da Tartaruga.md:L196; Respiração da Tartaruga.md:L198; Respiração da Tartaruga.md:L208; Respiração da Tartaruga.md:L210; Respiração da Tartaruga.md:L212",
         "note": "Nível 3 - Remove todas as condições elegíveis de um aliado a até 3m, recebendo-as até o final do próximo turno. 5 PDR."
       },
       {
         "level": 4,
-        "remove": [],
+        "remove": [
+          "sangramento",
+          "hemorragia",
+          "envenenado",
+          "em_chamas",
+          "derrubado",
+          "desequilibrado",
+          "desorientado",
+          "atordoado",
+          "fadiga_corporal",
+          "fadiga_mental",
+          "fadiga_espiritual"
+        ],
         "immunity": [],
         "push": null,
         "gap": "",
         "mechanic": "texto",
-        "source": "Respiração da Tartaruga.md",
         "cost": {
           "pdr": 7,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -208,7 +308,24 @@
         "test": null,
         "apply": [],
         "buff": [],
-        "resource": [],
+        "resource": [
+          {
+            "name": "Anéis",
+            "target": "self",
+            "gain": 2,
+            "spend": 0,
+            "cap": null,
+            "when": "uso",
+            "per": null,
+            "condition": "quando a utilização remove pelo menos uma condição (L214)",
+            "mode": "",
+            "dice": "",
+            "attrs": [],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
         "limits": {
           "perTurn": null,
           "perCombat": null,
@@ -221,15 +338,20 @@
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 4 - Remove todas as condições elegíveis de um aliado a até 3m, sem sofrer seus efeitos. 7 PDR."
+          "L206: remove todas as elegíveis condições de aliado e o praticante as recebe até o fim do próximo turno, ou sem sofrer seus efeitos no N4: transferência de condição sem campo (a remoção está em remove; a transferência não)."
         ],
+        "maneuver": null,
+        "source": "Respiração da Tartaruga.md:L206; Respiração da Tartaruga.md:L196; Respiração da Tartaruga.md:L198; Respiração da Tartaruga.md:L208; Respiração da Tartaruga.md:L210; Respiração da Tartaruga.md:L212",
         "note": "Nível 4 - Remove todas as condições elegíveis de um aliado a até 3m, sem sofrer seus efeitos. 7 PDR."
       }
     ],
     "variants": [],
     "effects": [],
     "uncertain": [],
-    "unresolved": [],
+    "unresolved": [
+      "L208: condições elegíveis: Sangramento, Hemorragia, Envenenamento, Em Chamas, Derrubado, Desequilibrado, Desorientado e Atordoamento; a partir do N3, também as Fadigas (Corporal, Mental e Espiritual).",
+      "L212: não remove Exaustão, Dano de Ferida, Morte ou condições permanentes."
+    ],
     "source": "Respiração da Tartaruga.md"
   },
   "folder": "6accd8354b9d2da1",

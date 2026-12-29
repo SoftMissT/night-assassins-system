@@ -41,6 +41,7 @@ export const STATUSES = Object.freeze([
     s('amedrontado', 'Amedrontado', 'terror', 'Psicológico'),
     s('frenesi', 'Frenesi (Berserk)', 'lightning', 'Psicológico'),
     s('desequilibrado', 'Desequilibrado', 'falling', 'Posicionamento'),
+    s('sem_reacao', 'Sem Reação', 'cancel', 'Posicionamento'), // Elétrico na falha: até o início do próximo turno do alvo (Tipos de Dano:99)
     s('desorientado', 'Desorientado', 'stoned', 'Posicionamento'),
     s('distraido', 'Distraído', 'eye', 'Posicionamento'),
     s('empurrado', 'Empurrado', 'wing', 'Posicionamento'),
@@ -64,6 +65,8 @@ export const STATUSES = Object.freeze([
             disadvantageOn: ['sab'],
         },
     }),
+    // Ofegante (02 - Combate/Respirações de Suporte/Respiração de Concentração Total.md L56-L62): Deslocamento 0 m e sem Respirações.
+    s('ofegante', 'Ofegante', 'daze', 'Fadiga'),
     s('encorajado', 'Encorajado', 'aura', 'Benéfico'),
     s('ferida', 'Ferida', 'blood', 'Ferida'),
     s('exaustao', 'Exaustão', 'sleep', 'Ferida'),

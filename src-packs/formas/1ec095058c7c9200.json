@@ -3,7 +3,7 @@
   "_key": "!items!1ec095058c7c9200",
   "name": "11ª Forma - Dança Solar da Auréola do Dragão",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_sol.webp",
   "system": {
     "breathing": "sol",
     "catalogId": "sol_11",
@@ -11,9 +11,9 @@
     "groupKey": "",
     "variantLabel": "",
     "order": 11,
-    "name": "Dança Solar da Auréola do Dragão",
-    "nameJp": "",
-    "sheet": "Respiração do Sol.md:293",
+    "name": "11ª Forma - Dança Solar da Auréola do Dragão",
+    "nameJp": "Hinokami Kagura - Nichiun no Ryū Kaburimai",
+    "sheet": "Respiração do Sol.md:L285-L304",
     "maneuver": {
       "label": "Completa",
       "mode": "one",
@@ -23,7 +23,8 @@
     },
     "requiredBreathingLevel": 3,
     "levelsShared": false,
-    "note": "Hinokami Kagura - Nichiun no Ryū Kaburimai Tipo de Manobra: Completa O praticante se desloca em zigue-zague, executando seis cortes consecutivos que formam a trajetória de um dragão solar. Cada golpe possui sua própria rolagem de Acerto. Um mesmo alvo pode receber até 3 golpes. O praticante pode percorrer até 6m durante a execução, distribuindo seus ataques entre inimigos alcançáveis. Cada acerto consecutivo concede +1 em Acerto ao próximo golpe da sequência, até o máximo de +2. Um erro reinicia o bônus.",
+    "niveisSaoQuantidade": false,
+    "note": "",
     "levels": [
       {
         "level": 1,
@@ -36,6 +37,7 @@
           "pdr": null,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -70,8 +72,9 @@
         "requires": [],
         "choice": [],
         "unresolved": [],
-        "source": "Respiração do Sol.md",
-        "note": "Níveis 1 e 2: Indisponível."
+        "source": "Respiração do Sol.md:L293",
+        "note": "Níveis 1 e 2: Indisponível.",
+        "maneuver": null
       },
       {
         "level": 2,
@@ -84,6 +87,7 @@
           "pdr": null,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -118,8 +122,9 @@
         "requires": [],
         "choice": [],
         "unresolved": [],
-        "source": "Respiração do Sol.md",
-        "note": "Níveis 1 e 2: Indisponível."
+        "source": "Respiração do Sol.md:L293",
+        "note": "Níveis 1 e 2: Indisponível.",
+        "maneuver": null
       },
       {
         "level": 3,
@@ -127,12 +132,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Sol.md",
+        "mechanic": "ataque-multiplo",
         "cost": {
           "pdr": 8,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -140,17 +145,35 @@
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
+          "roll": "acerto",
           "bonus": 0,
           "advantage": false,
-          "count": 1,
-          "perAttackRoll": false,
-          "vs": "nenhum",
+          "count": 6,
+          "perAttackRoll": true,
+          "vs": "defesa",
           "critical": "nenhum",
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
+        "damage": [
+          {
+            "dice": "1d6",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Cortante",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
         "test": null,
         "apply": [],
         "buff": [],
@@ -162,13 +185,16 @@
           "cooldown": null
         },
         "area": null,
-        "move": null,
+        "move": {
+          "distance": 6,
+          "noOA": false
+        },
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 3: 6 golpes de 1d6 Cortante cada. 8 PDR."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração do Sol.md:L295; Respiração do Sol.md:L287; Respiração do Sol.md:L289; Respiração do Sol.md:L300; Respiração do Sol.md:L302; Respiração do Sol.md:L304",
         "note": "Nível 3: 6 golpes de 1d6 Cortante cada. 8 PDR."
       },
       {
@@ -177,12 +203,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Sol.md",
+        "mechanic": "ataque-multiplo",
         "cost": {
           "pdr": 9,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -190,17 +216,35 @@
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
+          "roll": "acerto",
           "bonus": 0,
           "advantage": false,
-          "count": 1,
-          "perAttackRoll": false,
-          "vs": "nenhum",
+          "count": 6,
+          "perAttackRoll": true,
+          "vs": "defesa",
           "critical": "nenhum",
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
+        "damage": [
+          {
+            "dice": "1d8",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Cortante",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
         "test": null,
         "apply": [],
         "buff": [],
@@ -212,24 +256,31 @@
           "cooldown": null
         },
         "area": null,
-        "move": null,
+        "move": {
+          "distance": 6,
+          "noOA": false
+        },
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 4: 6 golpes de 1d8 Cortante cada. 9 PDR."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração do Sol.md:L297; Respiração do Sol.md:L287; Respiração do Sol.md:L289; Respiração do Sol.md:L300; Respiração do Sol.md:L302; Respiração do Sol.md:L304",
         "note": "Nível 4: 6 golpes de 1d8 Cortante cada. 9 PDR."
       }
     ],
     "variants": [],
     "effects": [],
     "uncertain": [],
-    "unresolved": [],
+    "unresolved": [
+      "L300: um mesmo alvo recebe até 3 golpes: limite por alvo não tem campo.",
+      "L304: cada acerto consecutivo dá +1 em Acerto ao próximo golpe, até +2; um erro reinicia: bônus de sequência não tem campo.",
+      "L302: percorre até 6 m distribuindo os ataques: a distribuição entre alvos não tem campo."
+    ],
     "source": "Respiração do Sol.md"
   },
   "folder": "5d1bd541662c52de",
-  "sort": 100,
+  "sort": 120,
   "flags": {},
   "effects": [],
   "_stats": {}

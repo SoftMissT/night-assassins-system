@@ -1,9 +1,9 @@
 {
   "_id": "261a0d541d84d0fd",
   "_key": "!items!261a0d541d84d0fd",
-  "name": "7º Estilo Cem Vagalumes",
+  "name": "7º Estilo - Cem Vagalumes",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_vagalume.webp",
   "system": {
     "breathing": "vagalume",
     "catalogId": "vagalume_08",
@@ -11,9 +11,9 @@
     "groupKey": "",
     "variantLabel": "",
     "order": 7,
-    "name": "Estilo Cem Vagalumes",
-    "nameJp": "",
-    "sheet": "Respiração do Vagalume.md:182",
+    "name": "7º Estilo - Cem Vagalumes",
+    "nameJp": "Shichi no Kata Hyakukei",
+    "sheet": "Respiração do Vagalume.md:L182-L200",
     "maneuver": {
       "label": "Completa + Única",
       "mode": "and",
@@ -23,8 +23,9 @@
       ]
     },
     "requiredBreathingLevel": 3,
-    "levelsShared": false,
-    "note": "Shichi no Kata Hyakukei Tipo de Manobra: Completa + Única Custo Fixo: 10 PDR [!warning] Requisito Mínimo de 40 Acúmulos de Centelha no alvo. O usuário usa toda a sua velocidade para correr em padrão de zigue-zague, confundindo o oponente e criando uma abertura para enrolar a espada diretamente no pescoço e injetar Centelha. O dano escala com o Momento quanto maior a velocidade e distância percorrida, maior o dano. Execução: deve-se gastar todo o deslocamento em linha reta em direção ao inimigo. Se houver qualquer obstáculo grande o suficiente no caminho, o usuário deve passar em um teste de DEX (C.D. 18). Nível · Dano Base · Efeito Adicional",
+    "levelsShared": true,
+    "niveisSaoQuantidade": false,
+    "note": "",
     "levels": [
       {
         "level": 1,
@@ -37,6 +38,7 @@
           "pdr": null,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -71,8 +73,9 @@
         "requires": [],
         "choice": [],
         "unresolved": [],
-        "source": "Respiração do Vagalume.md",
-        "note": "Nível 1 · Não é possível usar!"
+        "source": "Respiração do Vagalume.md:L197",
+        "note": "Nível 1 · Não é possível usar!",
+        "maneuver": null
       },
       {
         "level": 2,
@@ -85,6 +88,7 @@
           "pdr": null,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -119,8 +123,9 @@
         "requires": [],
         "choice": [],
         "unresolved": [],
-        "source": "Respiração do Vagalume.md",
-        "note": "Nível 2 · Não é possível usar!"
+        "source": "Respiração do Vagalume.md:L198",
+        "note": "Nível 2 · Não é possível usar!",
+        "maneuver": null
       },
       {
         "level": 3,
@@ -128,12 +133,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Vagalume.md",
+        "mechanic": "ataque",
         "cost": {
           "pdr": 10,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -141,17 +146,57 @@
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
+          "roll": "acerto",
           "bonus": 0,
           "advantage": false,
           "count": 1,
           "perAttackRoll": false,
-          "vs": "nenhum",
+          "vs": "defesa",
           "critical": "nenhum",
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
+        "damage": [
+          {
+            "dice": "10d8",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "indefinido",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          },
+          {
+            "dice": "",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": {
+              "unit": "acumulo-de-centelha",
+              "attr": "",
+              "min": 0,
+              "max": null
+            },
+            "flatPerUnit": 1,
+            "type": "indefinido",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
         "test": null,
         "apply": [],
         "buff": [],
@@ -165,11 +210,19 @@
         "area": null,
         "move": null,
         "range": null,
-        "requires": [],
+        "requires": [
+          {
+            "kind": "recurso-minimo",
+            "value": "Acúmulos de Centelha:40"
+          }
+        ],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 3 · 10d8 + 1 por Acúmulo de Centelha · Inimigo não pode usar habilidades de cura por turnos = metade do deslocamento percorrido"
+          "L199: o dano escala com o Momento (deslocamento em linha reta, L193; bônus de deslocamento sem campo).",
+          "L199: o inimigo não pode usar habilidades de cura por turnos = metade do deslocamento percorrido (sem campo de cura)."
         ],
+        "maneuver": null,
+        "source": "Respiração do Vagalume.md:L199; Respiração do Vagalume.md:L186; Respiração do Vagalume.md:L188; Respiração do Vagalume.md:L191; Respiração do Vagalume.md:L193",
         "note": "Nível 3 · 10d8 + 1 por Acúmulo de Centelha · Inimigo não pode usar habilidades de cura por turnos = metade do deslocamento percorrido"
       },
       {
@@ -178,12 +231,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Vagalume.md",
+        "mechanic": "ataque",
         "cost": {
           "pdr": 10,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -191,17 +244,59 @@
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
+          "roll": "acerto",
           "bonus": 0,
           "advantage": false,
           "count": 1,
           "perAttackRoll": false,
-          "vs": "nenhum",
+          "vs": "defesa",
           "critical": "nenhum",
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
+        "damage": [
+          {
+            "dice": "10d10",
+            "flat": 0,
+            "attrs": [
+              "DEX"
+            ],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "indefinido",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          },
+          {
+            "dice": "",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": {
+              "unit": "acumulo-de-centelha",
+              "attr": "",
+              "min": 0,
+              "max": null
+            },
+            "flatPerUnit": 1,
+            "type": "indefinido",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
         "test": null,
         "apply": [],
         "buff": [],
@@ -215,22 +310,33 @@
         "area": null,
         "move": null,
         "range": null,
-        "requires": [],
+        "requires": [
+          {
+            "kind": "recurso-minimo",
+            "value": "Acúmulos de Centelha:40"
+          }
+        ],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 4 · 10d10 + DEX + 1 por Acúmulo de Centelha · Inimigo não pode usar habilidades de cura por turnos = metade do deslocamento percorrido"
+          "L200: o dano escala com o Momento (deslocamento em linha reta, L193; bônus de deslocamento sem campo).",
+          "L200: o inimigo não pode usar habilidades de cura por turnos = metade do deslocamento percorrido (sem campo de cura)."
         ],
+        "maneuver": null,
+        "source": "Respiração do Vagalume.md:L200; Respiração do Vagalume.md:L186; Respiração do Vagalume.md:L188; Respiração do Vagalume.md:L191; Respiração do Vagalume.md:L193",
         "note": "Nível 4 · 10d10 + DEX + 1 por Acúmulo de Centelha · Inimigo não pode usar habilidades de cura por turnos = metade do deslocamento percorrido"
       }
     ],
     "variants": [],
     "effects": [],
     "uncertain": [],
-    "unresolved": [],
+    "unresolved": [
+      "L193: a execução exige gastar todo o deslocamento em linha reta; se houver obstáculo grande, teste de DEX CD 18 (sem campo de teste condicional).",
+      "L189: requisito de no mínimo 40 Acúmulos de Centelha no alvo."
+    ],
     "source": "Respiração do Vagalume.md"
   },
   "folder": "bef6726cec78c634",
-  "sort": 60,
+  "sort": 70,
   "flags": {},
   "effects": [],
   "_stats": {}

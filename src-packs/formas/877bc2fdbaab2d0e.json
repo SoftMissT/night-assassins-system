@@ -3,7 +3,7 @@
   "_key": "!items!877bc2fdbaab2d0e",
   "name": "4ª Forma - Cataclisma",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_magma.webp",
   "system": {
     "breathing": "magma",
     "catalogId": "magma_04",
@@ -23,6 +23,7 @@
     },
     "requiredBreathingLevel": 2,
     "levelsShared": false,
+    "niveisSaoQuantidade": false,
     "note": "Shi no Kata - Dai Hendo Tipo de Manobra: Completa O usuário libera uma violenta erupção circular ao seu redor. Todos os inimigos na área testam VIT (C.D. 10 + FDV do usuário). Se passarem, recebem metade do dano, sem Camadas ou condições. Se falharem, recebem o dano integral e os efeitos indicados. A área da erupção torna-se uma Zona de Fusão com o mesmo raio. O usuário pode desviar a erupção de aliados identificados, excluindo-os do dano direto e formando passagens seguras para eles.",
     "levels": [
       {
@@ -36,6 +37,7 @@
           "pdr": null,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -71,7 +73,8 @@
         "choice": [],
         "unresolved": [],
         "source": "Respiração do Magma.md",
-        "note": "Nível 1 - Não é possível usar!"
+        "note": "Nível 1 - Não é possível usar!",
+        "maneuver": null
       },
       {
         "level": 2,
@@ -85,6 +88,7 @@
           "pdr": 6,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -121,7 +125,8 @@
         "unresolved": [
           "texto da fase 2, ainda não tipado: Nível 2 - Causa 4d8 + FDV de Dano de Concussão em um raio de 3m. Na falha, aplica 2 Camadas de Magma se causar dano e o status Desequilibrado. 6 PDR."
         ],
-        "note": "Nível 2 - Causa 4d8 + FDV de Dano de Concussão em um raio de 3m. Na falha, aplica 2 Camadas de Magma se causar dano e o status Desequilibrado. 6 PDR."
+        "note": "Nível 2 - Causa 4d8 + FDV de Dano de Concussão em um raio de 3m. Na falha, aplica 2 Camadas de Magma se causar dano e o status Desequilibrado. 6 PDR.",
+        "maneuver": null
       },
       {
         "level": 3,
@@ -135,6 +140,7 @@
           "pdr": 7,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -171,7 +177,8 @@
         "unresolved": [
           "texto da fase 2, ainda não tipado: Nível 3 - Causa 5d8 + FDV de Dano de Concussão em um raio de 3m. Na falha, aplica 2 Camadas de Magma se causar dano e o status Derrubado. 7 PDR."
         ],
-        "note": "Nível 3 - Causa 5d8 + FDV de Dano de Concussão em um raio de 3m. Na falha, aplica 2 Camadas de Magma se causar dano e o status Derrubado. 7 PDR."
+        "note": "Nível 3 - Causa 5d8 + FDV de Dano de Concussão em um raio de 3m. Na falha, aplica 2 Camadas de Magma se causar dano e o status Derrubado. 7 PDR.",
+        "maneuver": null
       },
       {
         "level": 4,
@@ -185,6 +192,7 @@
           "pdr": 8,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -221,7 +229,8 @@
         "unresolved": [
           "texto da fase 2, ainda não tipado: Nível 4 - Causa 6d10 + FDV de Dano de Concussão em um raio de 4,5m. Na falha, aplica 2 Camadas de Magma se causar dano e o status Derrubado. 8 PDR."
         ],
-        "note": "Nível 4 - Causa 6d10 + FDV de Dano de Concussão em um raio de 4,5m. Na falha, aplica 2 Camadas de Magma se causar dano e o status Derrubado. 8 PDR."
+        "note": "Nível 4 - Causa 6d10 + FDV de Dano de Concussão em um raio de 4,5m. Na falha, aplica 2 Camadas de Magma se causar dano e o status Derrubado. 8 PDR.",
+        "maneuver": null
       }
     ],
     "variants": [],

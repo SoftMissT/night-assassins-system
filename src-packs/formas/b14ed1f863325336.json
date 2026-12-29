@@ -3,7 +3,7 @@
   "_key": "!items!b14ed1f863325336",
   "name": "5º Estilo - Emaranhado de Mil Raízes",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_ameixeira.webp",
   "system": {
     "breathing": "ameixeira",
     "catalogId": "",
@@ -11,9 +11,9 @@
     "groupKey": "",
     "variantLabel": "",
     "order": 5,
-    "name": "Emaranhado de Mil Raízes",
-    "nameJp": "",
-    "sheet": "Respiração da Ameixeira.md:219",
+    "name": "5º Estilo - Emaranhado de Mil Raízes",
+    "nameJp": "Go no Kata - Sen no Ne no Motsure",
+    "sheet": "Respiração da Ameixeira.md:L219-L239",
     "maneuver": {
       "label": "Especial",
       "mode": "one",
@@ -23,7 +23,8 @@
     },
     "requiredBreathingLevel": 1,
     "levelsShared": false,
-    "note": "Go no Kata - Sen no Ne no Motsure Tipo de Manobra: Especial O praticante finca sua arma no solo, fazendo raízes espirituais envolverem as pernas dos inimigos. Cada alvo realiza um teste de FOR contra a CD da Ameixeira. Em caso de falha, recebe Restrição de Movimentos até o início do próximo turno do praticante, permanecendo capaz de realizar ações que não exijam deslocamento. Restringir efetivamente um inimigo poderá gerar 1 Raiz.",
+    "niveisSaoQuantidade": false,
+    "note": "",
     "levels": [
       {
         "level": 1,
@@ -31,12 +32,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Ameixeira.md",
+        "mechanic": "status-no-alvo",
         "cost": {
           "pdr": 2,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -55,8 +56,38 @@
           "conditionalBonus": []
         },
         "damage": [],
-        "test": null,
-        "apply": [],
+        "test": {
+          "attr": "FOR",
+          "cd": {
+            "base": null,
+            "attrs": [],
+            "levelHalf": false,
+            "fromRoll": "",
+            "perDamage": null
+          },
+          "onSuccess": "nada",
+          "onFail": "status",
+          "once": "por-ativacao",
+          "who": "alvo"
+        },
+        "apply": [
+          {
+            "status": "restricao",
+            "dice": "",
+            "flat": 0,
+            "amountAttrs": [],
+            "perTurn": false,
+            "duration": {
+              "turns": null,
+              "until": "proximo-turno"
+            },
+            "stacking": "nenhum",
+            "condition": "falha-no-teste",
+            "once": false,
+            "test": null,
+            "recover": ""
+          }
+        ],
         "buff": [],
         "resource": [],
         "limits": {
@@ -65,14 +96,24 @@
           "perRound": null,
           "cooldown": null
         },
-        "area": null,
+        "area": {
+          "shape": "nenhuma",
+          "radius": null,
+          "length": null,
+          "maxTargets": 1,
+          "includesAllies": false,
+          "turns": null
+        },
         "move": null,
-        "range": null,
+        "range": {
+          "m": 6,
+          "target": "inimigo"
+        },
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 1 - Afeta um inimigo a até 6m. 2 PDR."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração da Ameixeira.md:L227; Respiração da Ameixeira.md:L221; Respiração da Ameixeira.md:L225; Respiração da Ameixeira.md:L235; Respiração da Ameixeira.md:L237; Respiração da Ameixeira.md:L239",
         "note": "Nível 1 - Afeta um inimigo a até 6m. 2 PDR."
       },
       {
@@ -81,12 +122,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Ameixeira.md",
+        "mechanic": "status-no-alvo",
         "cost": {
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -105,8 +146,38 @@
           "conditionalBonus": []
         },
         "damage": [],
-        "test": null,
-        "apply": [],
+        "test": {
+          "attr": "FOR",
+          "cd": {
+            "base": null,
+            "attrs": [],
+            "levelHalf": false,
+            "fromRoll": "",
+            "perDamage": null
+          },
+          "onSuccess": "nada",
+          "onFail": "status",
+          "once": "por-ativacao",
+          "who": "alvo"
+        },
+        "apply": [
+          {
+            "status": "restricao",
+            "dice": "",
+            "flat": 0,
+            "amountAttrs": [],
+            "perTurn": false,
+            "duration": {
+              "turns": null,
+              "until": "proximo-turno"
+            },
+            "stacking": "nenhum",
+            "condition": "falha-no-teste",
+            "once": false,
+            "test": null,
+            "recover": ""
+          }
+        ],
         "buff": [],
         "resource": [],
         "limits": {
@@ -115,14 +186,24 @@
           "perRound": null,
           "cooldown": null
         },
-        "area": null,
+        "area": {
+          "shape": "nenhuma",
+          "radius": null,
+          "length": null,
+          "maxTargets": 2,
+          "includesAllies": false,
+          "turns": null
+        },
         "move": null,
-        "range": null,
+        "range": {
+          "m": 6,
+          "target": "inimigo"
+        },
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 2 - Afeta até dois inimigos a até 6m. 3 PDR."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração da Ameixeira.md:L229; Respiração da Ameixeira.md:L221; Respiração da Ameixeira.md:L225; Respiração da Ameixeira.md:L235; Respiração da Ameixeira.md:L237; Respiração da Ameixeira.md:L239",
         "note": "Nível 2 - Afeta até dois inimigos a até 6m. 3 PDR."
       },
       {
@@ -131,12 +212,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Ameixeira.md",
+        "mechanic": "status-no-alvo",
         "cost": {
           "pdr": 4,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -155,8 +236,38 @@
           "conditionalBonus": []
         },
         "damage": [],
-        "test": null,
-        "apply": [],
+        "test": {
+          "attr": "FOR",
+          "cd": {
+            "base": null,
+            "attrs": [],
+            "levelHalf": false,
+            "fromRoll": "",
+            "perDamage": null
+          },
+          "onSuccess": "nada",
+          "onFail": "status",
+          "once": "por-ativacao",
+          "who": "alvo"
+        },
+        "apply": [
+          {
+            "status": "restricao",
+            "dice": "",
+            "flat": 0,
+            "amountAttrs": [],
+            "perTurn": false,
+            "duration": {
+              "turns": null,
+              "until": "proximo-turno"
+            },
+            "stacking": "nenhum",
+            "condition": "falha-no-teste",
+            "once": false,
+            "test": null,
+            "recover": ""
+          }
+        ],
         "buff": [],
         "resource": [],
         "limits": {
@@ -165,14 +276,24 @@
           "perRound": null,
           "cooldown": null
         },
-        "area": null,
+        "area": {
+          "shape": "nenhuma",
+          "radius": null,
+          "length": null,
+          "maxTargets": 3,
+          "includesAllies": false,
+          "turns": null
+        },
         "move": null,
-        "range": null,
+        "range": {
+          "m": 6,
+          "target": "inimigo"
+        },
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 3 - Afeta até três inimigos a até 6m. 4 PDR."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração da Ameixeira.md:L231; Respiração da Ameixeira.md:L221; Respiração da Ameixeira.md:L225; Respiração da Ameixeira.md:L235; Respiração da Ameixeira.md:L237; Respiração da Ameixeira.md:L239",
         "note": "Nível 3 - Afeta até três inimigos a até 6m. 4 PDR."
       },
       {
@@ -181,12 +302,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Ameixeira.md",
+        "mechanic": "status-no-alvo",
         "cost": {
           "pdr": 6,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -205,8 +326,38 @@
           "conditionalBonus": []
         },
         "damage": [],
-        "test": null,
-        "apply": [],
+        "test": {
+          "attr": "FOR",
+          "cd": {
+            "base": null,
+            "attrs": [],
+            "levelHalf": false,
+            "fromRoll": "",
+            "perDamage": null
+          },
+          "onSuccess": "nada",
+          "onFail": "status",
+          "once": "por-ativacao",
+          "who": "alvo"
+        },
+        "apply": [
+          {
+            "status": "restricao",
+            "dice": "",
+            "flat": 0,
+            "amountAttrs": [],
+            "perTurn": false,
+            "duration": {
+              "turns": null,
+              "until": "proximo-turno"
+            },
+            "stacking": "nenhum",
+            "condition": "falha-no-teste",
+            "once": false,
+            "test": null,
+            "recover": ""
+          }
+        ],
         "buff": [],
         "resource": [],
         "limits": {
@@ -215,21 +366,31 @@
           "perRound": null,
           "cooldown": null
         },
-        "area": null,
+        "area": {
+          "shape": "circulo",
+          "radius": 3,
+          "length": null,
+          "maxTargets": null,
+          "includesAllies": false,
+          "turns": null
+        },
         "move": null,
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 4 - Afeta todos os inimigos em um raio de 3m. 6 PDR."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração da Ameixeira.md:L233; Respiração da Ameixeira.md:L221; Respiração da Ameixeira.md:L225; Respiração da Ameixeira.md:L235; Respiração da Ameixeira.md:L237; Respiração da Ameixeira.md:L239",
         "note": "Nível 4 - Afeta todos os inimigos em um raio de 3m. 6 PDR."
       }
     ],
     "variants": [],
     "effects": [],
     "uncertain": [],
-    "unresolved": [],
+    "unresolved": [
+      "L235: cada alvo faz FOR contra a CD da Ameixeira: a CD não está na ficha; o teste fica com base null.",
+      "L239: restringir efetivamente um inimigo gera 1 Raiz: ganho ligado à passiva Raízes."
+    ],
     "source": "Respiração da Ameixeira.md"
   },
   "folder": "e514ebf8b3c473b7",

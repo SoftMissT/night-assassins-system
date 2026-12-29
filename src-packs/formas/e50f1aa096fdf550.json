@@ -3,7 +3,7 @@
   "_key": "!items!e50f1aa096fdf550",
   "name": "3º Estilo - Farpas Mortais",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_flor.webp",
   "system": {
     "breathing": "flores",
     "catalogId": "flores_03",
@@ -11,9 +11,9 @@
     "groupKey": "",
     "variantLabel": "",
     "order": 3,
-    "name": "Farpas Mortais",
-    "nameJp": "",
-    "sheet": "Respiração das Flores.md:152",
+    "name": "3º Estilo - Farpas Mortais",
+    "nameJp": "San no Kata - Chimei-tekina Hahen",
+    "sheet": "Respiração das Flores.md:L152-L176",
     "maneuver": {
       "label": "Especial",
       "mode": "one",
@@ -23,7 +23,8 @@
     },
     "requiredBreathingLevel": 1,
     "levelsShared": false,
-    "note": "San no Kata - Chimei-tekina Hahen Tipo de Manobra: Especial O praticante executa uma sequência veloz de cortes ou disparos, liberando farpas pontiagudas que atingem pontos vulneráveis do inimigo. Com uma arma corpo a corpo, o praticante poderá lançar as farpas a até 6m. Com uma arma à distância, elas acompanharão o projétil. O bônus é aplicado uma vez por ação.",
+    "niveisSaoQuantidade": false,
+    "note": "",
     "levels": [
       {
         "level": 1,
@@ -31,12 +32,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração das Flores.md",
+        "mechanic": "dano-proximo-ataque",
         "cost": {
           "pdr": 1,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -54,7 +55,25 @@
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
+        "damage": [
+          {
+            "dice": "1d4",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Perfurante",
+            "scope": "proximo-ataque",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
         "test": null,
         "apply": [],
         "buff": [],
@@ -67,12 +86,15 @@
         },
         "area": null,
         "move": null,
-        "range": null,
+        "range": {
+          "m": 6,
+          "target": "inimigo"
+        },
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 1 - Acrescenta 1d4 de Dano Perfurante ao próximo Ataque Padrão realizado neste turno. 1 PDR."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração das Flores.md:L160; Respiração das Flores.md:L168",
         "note": "Nível 1 - Acrescenta 1d4 de Dano Perfurante ao próximo Ataque Padrão realizado neste turno. 1 PDR."
       },
       {
@@ -81,12 +103,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração das Flores.md",
+        "mechanic": "dano-proximo-ataque",
         "cost": {
           "pdr": 1,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -104,7 +126,25 @@
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
+        "damage": [
+          {
+            "dice": "2d4",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Perfurante",
+            "scope": "proximo-ataque",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
         "test": null,
         "apply": [],
         "buff": [],
@@ -117,12 +157,15 @@
         },
         "area": null,
         "move": null,
-        "range": null,
+        "range": {
+          "m": 6,
+          "target": "inimigo"
+        },
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 2 - O dano adicional aumenta para 2d4. 1 PDR."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração das Flores.md:L162; Respiração das Flores.md:L168",
         "note": "Nível 2 - O dano adicional aumenta para 2d4. 1 PDR."
       },
       {
@@ -131,12 +174,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração das Flores.md",
+        "mechanic": "dano-proximo-ataque",
         "cost": {
           "pdr": 1,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -154,7 +197,25 @@
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
+        "damage": [
+          {
+            "dice": "3d4",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Perfurante",
+            "scope": "proximo-ataque",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
         "test": null,
         "apply": [],
         "buff": [],
@@ -167,12 +228,15 @@
         },
         "area": null,
         "move": null,
-        "range": null,
+        "range": {
+          "m": 6,
+          "target": "inimigo"
+        },
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 3 - O dano adicional aumenta para 3d4. 1 PDR."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração das Flores.md:L164; Respiração das Flores.md:L168",
         "note": "Nível 3 - O dano adicional aumenta para 3d4. 1 PDR."
       },
       {
@@ -181,12 +245,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração das Flores.md",
+        "mechanic": "dano-proximo-ataque",
         "cost": {
           "pdr": 1,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -204,7 +268,25 @@
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
+        "damage": [
+          {
+            "dice": "4d4",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Perfurante",
+            "scope": "proximo-ataque",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
         "test": null,
         "apply": [],
         "buff": [],
@@ -217,28 +299,30 @@
         },
         "area": null,
         "move": null,
-        "range": null,
+        "range": {
+          "m": 6,
+          "target": "inimigo"
+        },
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 4 - O dano adicional aumenta para 4d4. 1 PDR."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração das Flores.md:L166; Respiração das Flores.md:L168",
         "note": "Nível 4 - O dano adicional aumenta para 4d4. 1 PDR."
       }
     ],
     "variants": [],
-    "effects": [
-      {
-        "name": "Combo Antecedente Tsuguko",
-        "note": "Se possuir o antecedente Tsuguko e acertar o ataque fortalecido, poderá utilizar sua Ação Única disponível e pagar mais 1 PDR para realizar outro Ataque Padrão com bônus de CAR no Acerto. Se esse novo ataque acertar, poderá gastar mais 5 PDR para plantar e eclodir imediatamente duas sementes de um único tipo, respeitando o limite de sementes no alvo."
-      }
-    ],
+    "effects": [],
     "uncertain": [],
-    "unresolved": [],
+    "unresolved": [
+      "L170: o bônus é aplicado uma vez por ação: a limitação por ação está no escopo proximo-ataque, sem contador de ação.",
+      "L174: com o antecedente Tsuguko, após acertar o ataque fortalecido, pode usar a Ação Única e pagar 1 PDR para outro Ataque Padrão com bônus de CAR no Acerto: combo com custo adicional sem campo.",
+      "L176: se esse novo ataque acertar, pode gastar 5 PDR para plantar e eclodir duas sementes de um tipo: combo sem campo."
+    ],
     "source": "Respiração das Flores.md"
   },
   "folder": "ebf54b14668a0ee0",
-  "sort": 20,
+  "sort": 50,
   "flags": {},
   "effects": [],
   "_stats": {}

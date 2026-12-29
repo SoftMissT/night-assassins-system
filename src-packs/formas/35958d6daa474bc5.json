@@ -1,9 +1,9 @@
 {
   "_id": "35958d6daa474bc5",
   "_key": "!items!35958d6daa474bc5",
-  "name": "2ª Forma - Quebra Superior / Esmagamento da Superfície / Pedregulho Gigante",
+  "name": "2º Estilo - Quebra Superior / Esmagamento da Superfície / Pedregulho Gigante",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_pedra.webp",
   "system": {
     "breathing": "pedra",
     "catalogId": "pedra_02",
@@ -11,7 +11,7 @@
     "groupKey": "",
     "variantLabel": "",
     "order": 2,
-    "name": "2ª Forma - Quebra Superior / Esmagamento da Superfície / Pedregulho Gigante",
+    "name": "2º Estilo - Quebra Superior / Esmagamento da Superfície / Pedregulho Gigante",
     "nameJp": "Ni no Kata - Tenmen Kudaki / Hyōmen Kurasshu / Kyoseki",
     "sheet": "Respiração da Pedra.md:L71-L96",
     "maneuver": {
@@ -23,6 +23,7 @@
     },
     "requiredBreathingLevel": 1,
     "levelsShared": false,
+    "niveisSaoQuantidade": false,
     "note": "",
     "levels": [
       {
@@ -36,6 +37,7 @@
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -105,6 +107,7 @@
         "requires": [],
         "choice": [],
         "unresolved": [],
+        "maneuver": null,
         "source": "Respiração da Pedra.md:L89; Respiração da Pedra.md:L87; Respiração da Pedra.md:L94; Respiração da Pedra.md:L96",
         "note": "Nível 1 - Causa 3d10 de Concussão e aplica Sangramento de 4 pontos durante 2 turnos. 3 PDR."
       },
@@ -119,6 +122,7 @@
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -188,6 +192,7 @@
         "requires": [],
         "choice": [],
         "unresolved": [],
+        "maneuver": null,
         "source": "Respiração da Pedra.md:L90; Respiração da Pedra.md:L87; Respiração da Pedra.md:L94; Respiração da Pedra.md:L96",
         "note": "Nível 2 - Mantém 3d10 de Concussão e aumenta o Sangramento para 5 pontos durante 2 turnos. 3 PDR."
       },
@@ -202,6 +207,7 @@
           "pdr": 4,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -271,6 +277,7 @@
         "requires": [],
         "choice": [],
         "unresolved": [],
+        "maneuver": null,
         "source": "Respiração da Pedra.md:L91; Respiração da Pedra.md:L87; Respiração da Pedra.md:L94; Respiração da Pedra.md:L96",
         "note": "Nível 3 - O dano aumenta para 4d10 de Concussão e o Sangramento para 6 pontos durante 2 turnos. 4 PDR."
       },
@@ -285,6 +292,7 @@
           "pdr": 4,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -354,6 +362,7 @@
         "requires": [],
         "choice": [],
         "unresolved": [],
+        "maneuver": null,
         "source": "Respiração da Pedra.md:L92; Respiração da Pedra.md:L87; Respiração da Pedra.md:L94; Respiração da Pedra.md:L96",
         "note": "Nível 4 - O dano aumenta para 5d10 de Concussão e o Sangramento para 7 pontos durante 2 turnos. 4 PDR."
       }

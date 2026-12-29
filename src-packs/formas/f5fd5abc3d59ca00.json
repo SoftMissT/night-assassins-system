@@ -3,7 +3,7 @@
   "_key": "!items!f5fd5abc3d59ca00",
   "name": "7ª Forma - Neblina (Oboro)",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_nevoa.webp",
   "system": {
     "breathing": "nevoa",
     "catalogId": "nevoa_07",
@@ -23,6 +23,7 @@
     },
     "requiredBreathingLevel": 2,
     "levelsShared": false,
+    "niveisSaoQuantidade": false,
     "note": "",
     "levels": [
       {
@@ -36,6 +37,7 @@
           "pdr": null,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -71,7 +73,8 @@
         "choice": [],
         "unresolved": [],
         "source": "Respiração da Névoa.md:L212",
-        "note": "Nível 1 - Não é possível utilizar esta Forma."
+        "note": "Nível 1 - Não é possível utilizar esta Forma.",
+        "maneuver": null
       },
       {
         "level": 2,
@@ -84,6 +87,7 @@
           "pdr": 4,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -182,6 +186,7 @@
         "unresolved": [
           "L224: nova reposicionação de 3 m no turno seguinte, sem gastar ação: segunda movimentação não tipada."
         ],
+        "maneuver": null,
         "source": "Respiração da Névoa.md:L214; Respiração da Névoa.md:L210; Respiração da Névoa.md:L220; Respiração da Névoa.md:L222; Respiração da Névoa.md:L224; Respiração da Névoa.md:L226",
         "note": "Nível 2 - Recebe +2 em Esquiva e Vantagem no primeiro ataque ofensivo de cada turno enquanto Oboro durar. 4 PDR."
       },
@@ -196,6 +201,7 @@
           "pdr": 5,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -294,6 +300,7 @@
         "unresolved": [
           "L224: nova reposicionação de 3 m no turno seguinte, sem gastar ação: segunda movimentação não tipada."
         ],
+        "maneuver": null,
         "source": "Respiração da Névoa.md:L216; Respiração da Névoa.md:L210; Respiração da Névoa.md:L220; Respiração da Névoa.md:L222; Respiração da Névoa.md:L224; Respiração da Névoa.md:L226",
         "note": "Nível 3 - O bônus de Esquiva aumenta para +3, mantendo a Vantagem no primeiro ataque ofensivo de cada turno. 5 PDR."
       },
@@ -308,6 +315,7 @@
           "pdr": 6,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -406,6 +414,7 @@
         "unresolved": [
           "L224: nova reposicionação de 3 m no turno seguinte, sem gastar ação: segunda movimentação não tipada."
         ],
+        "maneuver": null,
         "source": "Respiração da Névoa.md:L218; Respiração da Névoa.md:L210; Respiração da Névoa.md:L220; Respiração da Névoa.md:L222; Respiração da Névoa.md:L224; Respiração da Névoa.md:L226",
         "note": "Nível 4 - O bônus de Esquiva aumenta para +4, mantendo a Vantagem no primeiro ataque ofensivo de cada turno. 6 PDR."
       }

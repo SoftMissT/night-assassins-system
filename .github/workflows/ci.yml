@@ -35,6 +35,8 @@ jobs:
         run: npm run pack:livros
       - name: Pack formas compendium
         run: npm run pack:formas
+      - name: Pack kekkijutsus compendium
+        run: npm run build:kekkijutsu-pack
 
       - name: Check compiled packs
         run: npm run check:packs

@@ -3,7 +3,7 @@
   "_key": "!items!435795f9e7381f9d",
   "name": "4ª Forma - Na Mira das Estacas",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_madeira.webp",
   "system": {
     "breathing": "madeira",
     "catalogId": "madeira_04",
@@ -11,9 +11,9 @@
     "groupKey": "",
     "variantLabel": "",
     "order": 4,
-    "name": "Na Mira das Estacas",
-    "nameJp": "",
-    "sheet": "Respiração da Madeira.md:92",
+    "name": "4ª Forma - Na Mira das Estacas",
+    "nameJp": "Shi no Kata - Jūjisen",
+    "sheet": "Respiração da Madeira.md:L92-L130",
     "maneuver": {
       "label": "Especial + Ataque",
       "mode": "and",
@@ -24,7 +24,8 @@
     },
     "requiredBreathingLevel": 1,
     "levelsShared": true,
-    "note": "Shi no Kata - Jūjisen Tipo de Manobra: Especial + Ataque O praticante libera uma chuva de estacas de madeira pontiagudas contra um inimigo, causando uma quantidade variável de Dano Perfurante. O inimigo deverá rolar 1d10 para determinar quantas estacas o atingirão. Essa rolagem substitui os testes convencionais de Acerto e Defesa da técnica. Custo: 1 PDR para cada estaca que atingir o inimigo. O dano total será determinado pelo número de estacas acertadas: 1 Estaca - Causa 1d8 de Dano Perfurante. 1 PDR. 2 Estacas - Causa 2d8 de Dano Perfurante. 2 PDR. 3 Estacas - Causa 4d8 de Dano Perfurante. 3 PDR. 4 Estacas - Causa 5d8 de Dano Perfurante. 4 PDR. 5 Estacas - Causa 6d8 de Dano Perfurante. 5 PDR. 6 Estacas - Causa 6d8 + SAB de Dano Perfurante. 6 PDR. 7 Estacas - Causa 6d8 + SAB + FDV de Dano Perfurante. 7 PDR. 8 Estacas - Causa 6d8 + (2 × SAB) + FDV de Dano Perfurante. 8 PDR. 9 Estacas - Causa 6d8 + (2 × SAB) + (2 × FDV) de Dano Perfurante. 9 PDR. 10 Estacas - Causa 10d8 + (2 × SAB) + (2 × FDV) de Dano Perfurante. 10 PDR. Todas as estacas fazem parte de uma única execução da técnica. O dano indicado corresponde ao total causado, não ao dano individual de cada estaca. A técnica consome uma Ação Especial e uma Ação de Ataque.",
+    "niveisSaoQuantidade": false,
+    "note": "",
     "levels": [
       {
         "level": 1,
@@ -33,11 +34,11 @@
         "push": null,
         "gap": "",
         "mechanic": "texto",
-        "source": "Respiração da Madeira.md",
         "cost": {
           "pdr": null,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -72,9 +73,11 @@
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: (sem texto)"
+          "Tabela de estacas (L100-L126) não tipada: ver pendências do Item; dano por contagem não cabe em dados fixos."
         ],
-        "note": ""
+        "maneuver": null,
+        "source": "Respiração da Madeira.md:L98; Respiração da Madeira.md:L102; Respiração da Madeira.md:L128; Respiração da Madeira.md:L130",
+        "note": "O praticante libera uma chuva de estacas de madeira pontiagudas contra um inimigo, causando uma quantidade variável de Dano Perfurante."
       },
       {
         "level": 2,
@@ -83,11 +86,11 @@
         "push": null,
         "gap": "",
         "mechanic": "texto",
-        "source": "Respiração da Madeira.md",
         "cost": {
           "pdr": null,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -122,9 +125,11 @@
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: (sem texto)"
+          "Tabela de estacas (L100-L126) não tipada: ver pendências do Item; dano por contagem não cabe em dados fixos."
         ],
-        "note": ""
+        "maneuver": null,
+        "source": "Respiração da Madeira.md:L98; Respiração da Madeira.md:L102; Respiração da Madeira.md:L128; Respiração da Madeira.md:L130",
+        "note": "O praticante libera uma chuva de estacas de madeira pontiagudas contra um inimigo, causando uma quantidade variável de Dano Perfurante."
       },
       {
         "level": 3,
@@ -133,11 +138,11 @@
         "push": null,
         "gap": "",
         "mechanic": "texto",
-        "source": "Respiração da Madeira.md",
         "cost": {
           "pdr": null,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -172,9 +177,11 @@
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: (sem texto)"
+          "Tabela de estacas (L100-L126) não tipada: ver pendências do Item; dano por contagem não cabe em dados fixos."
         ],
-        "note": ""
+        "maneuver": null,
+        "source": "Respiração da Madeira.md:L98; Respiração da Madeira.md:L102; Respiração da Madeira.md:L128; Respiração da Madeira.md:L130",
+        "note": "O praticante libera uma chuva de estacas de madeira pontiagudas contra um inimigo, causando uma quantidade variável de Dano Perfurante."
       },
       {
         "level": 4,
@@ -183,11 +190,11 @@
         "push": null,
         "gap": "",
         "mechanic": "texto",
-        "source": "Respiração da Madeira.md",
         "cost": {
           "pdr": null,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -222,17 +229,22 @@
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: (sem texto)"
+          "Tabela de estacas (L100-L126) não tipada: ver pendências do Item; dano por contagem não cabe em dados fixos."
         ],
-        "note": ""
+        "maneuver": null,
+        "source": "Respiração da Madeira.md:L98; Respiração da Madeira.md:L102; Respiração da Madeira.md:L128; Respiração da Madeira.md:L130",
+        "note": "O praticante libera uma chuva de estacas de madeira pontiagudas contra um inimigo, causando uma quantidade variável de Dano Perfurante."
       }
     ],
     "variants": [],
     "effects": [],
-    "uncertain": [
-      "custo por estaca que atinge o inimigo (\"1 PDR para cada estaca\", L104); as linhas \"N Estacas\" (L108–112) são faixas de dano, não níveis; PDR nulo."
+    "uncertain": [],
+    "unresolved": [
+      "L100: o inimigo rola 1d10 para determinar quantas estacas atingem; a rolagem substitui os testes de Acerto e Defesa (L102): contagem por rolagem não tipada.",
+      "L104: custo de 1 PDR para cada estaca que atingir: custo variável sem teto no contrato (cost.pdr fica vazio).",
+      "L108-L126: dano por número de estacas acertadas (1: 1d8; 2: 2d8; 3: 4d8; 4: 5d8; 5: 6d8; 6: 6d8 + SAB; 7: 6d8 + SAB + FDV; 8: 6d8 + 2×SAB + FDV; 9: 6d8 + 2×SAB + 2×FDV; 10: 10d8 + 2×SAB + 2×FDV), Perfurante, com PDR por contagem (1 a 10). Não tipada: cada linha somaria dano falso.",
+      "L128: todas as estacas são uma única execução; o dano indicado é o total, não o de cada estaca (regra de agregação sem campo)."
     ],
-    "unresolved": [],
     "source": "Respiração da Madeira.md"
   },
   "folder": "64d756ef3528f773",

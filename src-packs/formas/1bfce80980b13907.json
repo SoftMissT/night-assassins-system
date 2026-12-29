@@ -1,0 +1,122 @@
+{
+  "_id": "1bfce80980b13907",
+  "_key": "!items!1bfce80980b13907",
+  "name": "Passiva Especial - Mumificação",
+  "type": "breathing-passive",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_areia.webp",
+  "system": {
+    "breathing": "areia",
+    "order": 1,
+    "name": "Passiva Especial - Mumificação",
+    "nameJp": "",
+    "sheet": "Respiração da Areia.md:L216-L225",
+    "kind": "estado",
+    "note": "",
+    "effects": [],
+    "uncertain": [],
+    "unresolved": [
+      "L223: execução instantânea com Dano Necrótico ou dano total acima de VIT × 10: o alvo morre sem testes (condição de morte sem campo de execução)."
+    ],
+    "source": "Respiração da Areia.md:L218;L220;L221;L222;L223;L225",
+    "resources": [
+      {
+        "name": "Acúmulos de Mumificação",
+        "unit": "Acúmulo",
+        "cap": null,
+        "gains": [
+          {
+            "when": "acerto",
+            "amount": 1,
+            "faixa": null,
+            "per": null,
+            "damageTypes": [],
+            "condition": "ataque bem-sucedido enquanto a Calamidade do Faraó estiver ativa, no Nível 3 (L211)",
+            "bonusIfSwitch": 0
+          },
+          {
+            "when": "acerto",
+            "amount": 2,
+            "faixa": null,
+            "per": null,
+            "damageTypes": [],
+            "condition": "ataque bem-sucedido enquanto a Calamidade do Faraó estiver ativa, no Nível 4 (L212)",
+            "bonusIfSwitch": 0
+          }
+        ],
+        "losses": [],
+        "spends": [],
+        "tiers": [
+          {
+            "at": 2,
+            "buff": [],
+            "damage": [],
+            "apply": [
+              {
+                "status": "restricao",
+                "dice": "",
+                "flat": 0,
+                "amountAttrs": [],
+                "perTurn": false,
+                "duration": {
+                  "turns": null,
+                  "until": ""
+                },
+                "stacking": "nenhum",
+                "condition": "sempre",
+                "once": false,
+                "test": null,
+                "recover": ""
+              }
+            ],
+            "note": "Restrição de Movimentos e sem Bloqueio (L220)"
+          },
+          {
+            "at": 4,
+            "buff": [],
+            "damage": [],
+            "apply": [],
+            "note": "2 Pontos de Exaustão, aplicados ao atingir o quarto acúmulo e não a cada ataque (L221)"
+          },
+          {
+            "at": 6,
+            "buff": [],
+            "damage": [],
+            "apply": [
+              {
+                "status": "vulneravel",
+                "dice": "",
+                "flat": 0,
+                "amountAttrs": [],
+                "perTurn": false,
+                "duration": {
+                  "turns": null,
+                  "until": ""
+                },
+                "stacking": "nenhum",
+                "condition": "sempre",
+                "once": false,
+                "test": null,
+                "recover": ""
+              }
+            ],
+            "note": "sem Esquiva ou Bloqueio contra o próximo ataque direcionado (L222); execução instantânea com Dano Necrótico ou dano acima de VIT × 10 (L223)"
+          }
+        ],
+        "recover": null,
+        "clearsAt": ""
+      }
+    ],
+    "states": [],
+    "limits": {
+      "perTurn": null,
+      "perCombat": null,
+      "perRound": null,
+      "cooldown": null
+    }
+  },
+  "folder": "2c285404b10519f9",
+  "sort": 90,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

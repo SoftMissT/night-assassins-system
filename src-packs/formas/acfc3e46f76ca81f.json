@@ -1,0 +1,63 @@
+{
+  "_id": "acfc3e46f76ca81f",
+  "_key": "!items!acfc3e46f76ca81f",
+  "name": "Passiva Especial - Estado Supremo - Genbu",
+  "type": "breathing-passive",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_tartaruga.webp",
+  "system": {
+    "breathing": "tartaruga",
+    "order": 2,
+    "name": "Passiva Especial - Estado Supremo - Genbu",
+    "nameJp": "",
+    "sheet": "Respiração da Tartaruga.md:L35-L58",
+    "kind": "estado",
+    "note": "",
+    "effects": [],
+    "uncertain": [],
+    "unresolved": [
+      "L41: Requisito de 5 Anéis, consumidos pela ativação (L43).",
+      "L45: Resistência a Cortante, Perfurante e Concussão (dano reduzido à metade) para si e aliados em até 6 m, durante FDV turnos (máximo 3): Resistência sem campo no contrato.",
+      "L49: enquanto ativo não pode usar Esquiva, mas pode Bloquear: restrição de Defesa sem campo.",
+      "L53: não pode ativar outro Genbu enquanto o atual durar.",
+      "L56: a RD de Genbu não se acumula com a RD dos Anéis; aplica-se o maior valor (regra de não acumulação sem campo).",
+      "L58: ao término normal recupera 2d6 de PDR, respeitando o máximo; se ficar Inconsciente antes, perde a recuperação (recuperação de PDR sem campo de término)."
+    ],
+    "source": "Respiração da Tartaruga.md:L39;L41;L43;L45;L47;L49;L51;L53;L56",
+    "resources": [],
+    "states": [
+      {
+        "name": "Genbu",
+        "effects": [
+          {
+            "target": "self",
+            "stat": "rd",
+            "value": 0,
+            "dice": "",
+            "attr": "FDV",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": null,
+            "turnsAttr": "FDV",
+            "stacking": "soma",
+            "condition": "Redução de Dano física igual à FDV enquanto ativo (L51); até o máximo de 3 turnos (L45)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ]
+      }
+    ],
+    "limits": {
+      "perTurn": null,
+      "perCombat": null,
+      "perRound": null,
+      "cooldown": null
+    }
+  },
+  "folder": "6accd8354b9d2da1",
+  "sort": 100,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

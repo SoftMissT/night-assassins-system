@@ -3,7 +3,7 @@
   "_key": "!items!2291c45f9d14ff90",
   "name": "3º Estilo - Braço que Sustenta o Céu",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_tartaruga.webp",
   "system": {
     "breathing": "tartaruga",
     "catalogId": "",
@@ -11,9 +11,9 @@
     "groupKey": "",
     "variantLabel": "",
     "order": 3,
-    "name": "Braço que Sustenta o Céu",
-    "nameJp": "",
-    "sheet": "Respiração da Tartaruga.md:106",
+    "name": "3º Estilo - Braço que Sustenta o Céu",
+    "nameJp": "San no Kata - Ochiru Sora o Sasaeru Ude",
+    "sheet": "Respiração da Tartaruga.md:L106-L128",
     "maneuver": {
       "label": "Reação",
       "mode": "one",
@@ -23,7 +23,8 @@
     },
     "requiredBreathingLevel": 1,
     "levelsShared": false,
-    "note": "San no Kata - Ochiru Sora o Sasaeru Ude Tipo de Manobra: Reação O praticante assume um ataque direcionado a um aliado adjacente, concentrando sua proteção no braço utilizado para interceptar o impacto. O aliado não sofre o ataque. O praticante recebe o dano restante após a redução. A RD desta Forma não se acumula com a RD dos Anéis ou de Genbu. Aplica-se o maior valor. A interposição concede 1 Anel. Limitação: Não reduz danos que ignorem Redução de Dano, como o Trovejante.",
+    "niveisSaoQuantidade": false,
+    "note": "",
     "levels": [
       {
         "level": 1,
@@ -31,12 +32,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Tartaruga.md",
+        "mechanic": "utilidade",
         "cost": {
           "pdr": 2,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -57,8 +58,60 @@
         "damage": [],
         "test": null,
         "apply": [],
-        "buff": [],
-        "resource": [],
+        "buff": [
+          {
+            "target": "self",
+            "stat": "rd",
+            "value": 0,
+            "dice": "",
+            "attr": "VIT",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "ataque",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "Redução de Dano por termo de VIT ou FDV (L114-L120)",
+            "minBreathingLevel": null,
+            "when": ""
+          },
+          {
+            "target": "self",
+            "stat": "rd",
+            "value": 0,
+            "dice": "",
+            "attr": "FDV",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "ataque",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "Redução de Dano por termo de VIT ou FDV (L114-L120)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
+        "resource": [
+          {
+            "name": "Anéis",
+            "target": "self",
+            "gain": 1,
+            "spend": 0,
+            "cap": null,
+            "when": "uso",
+            "per": null,
+            "condition": "interposição (L126)",
+            "mode": "",
+            "dice": "",
+            "attrs": [],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
         "limits": {
           "perTurn": null,
           "perCombat": null,
@@ -67,12 +120,19 @@
         },
         "area": null,
         "move": null,
-        "range": null,
+        "range": {
+          "m": null,
+          "target": "aliado"
+        },
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 1 - Assume o ataque e recebe Redução de Dano igual a VIT + FDV. 2 PDR."
+          "L122: o aliado não sofre o ataque; o praticante recebe o dano restante após a redução.",
+          "L124: a RD desta Forma não se acumula com a RD dos Anéis ou de Genbu; aplica-se o maior valor (regra de não acumulação sem campo; as entradas de RD somam entre si).",
+          "L128: não reduz danos que ignorem Redução de Dano, como o Trovejante."
         ],
+        "maneuver": null,
+        "source": "Respiração da Tartaruga.md:L114; Respiração da Tartaruga.md:L110; Respiração da Tartaruga.md:L112; Respiração da Tartaruga.md:L122; Respiração da Tartaruga.md:L124; Respiração da Tartaruga.md:L126; Respiração da Tartaruga.md:L128",
         "note": "Nível 1 - Assume o ataque e recebe Redução de Dano igual a VIT + FDV. 2 PDR."
       },
       {
@@ -81,12 +141,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Tartaruga.md",
+        "mechanic": "utilidade",
         "cost": {
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -107,8 +167,77 @@
         "damage": [],
         "test": null,
         "apply": [],
-        "buff": [],
-        "resource": [],
+        "buff": [
+          {
+            "target": "self",
+            "stat": "rd",
+            "value": 0,
+            "dice": "",
+            "attr": "VIT",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "ataque",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "Redução de Dano por termo de VIT ou FDV (L114-L120)",
+            "minBreathingLevel": null,
+            "when": ""
+          },
+          {
+            "target": "self",
+            "stat": "rd",
+            "value": 0,
+            "dice": "",
+            "attr": "FDV",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "ataque",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "Redução de Dano por termo de VIT ou FDV (L114-L120)",
+            "minBreathingLevel": null,
+            "when": ""
+          },
+          {
+            "target": "self",
+            "stat": "rd",
+            "value": 3,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "ataque",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "valor fixo da redução (+3 no N2, +4 no N4)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
+        "resource": [
+          {
+            "name": "Anéis",
+            "target": "self",
+            "gain": 1,
+            "spend": 0,
+            "cap": null,
+            "when": "uso",
+            "per": null,
+            "condition": "interposição (L126)",
+            "mode": "",
+            "dice": "",
+            "attrs": [],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
         "limits": {
           "perTurn": null,
           "perCombat": null,
@@ -117,12 +246,19 @@
         },
         "area": null,
         "move": null,
-        "range": null,
+        "range": {
+          "m": null,
+          "target": "aliado"
+        },
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 2 - A redução aumenta para VIT + FDV + 3. 3 PDR."
+          "L122: o aliado não sofre o ataque; o praticante recebe o dano restante após a redução.",
+          "L124: a RD desta Forma não se acumula com a RD dos Anéis ou de Genbu; aplica-se o maior valor (regra de não acumulação sem campo; as entradas de RD somam entre si).",
+          "L128: não reduz danos que ignorem Redução de Dano, como o Trovejante."
         ],
+        "maneuver": null,
+        "source": "Respiração da Tartaruga.md:L116; Respiração da Tartaruga.md:L110; Respiração da Tartaruga.md:L112; Respiração da Tartaruga.md:L122; Respiração da Tartaruga.md:L124; Respiração da Tartaruga.md:L126; Respiração da Tartaruga.md:L128",
         "note": "Nível 2 - A redução aumenta para VIT + FDV + 3. 3 PDR."
       },
       {
@@ -131,12 +267,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Tartaruga.md",
+        "mechanic": "utilidade",
         "cost": {
           "pdr": 4,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -157,8 +293,94 @@
         "damage": [],
         "test": null,
         "apply": [],
-        "buff": [],
-        "resource": [],
+        "buff": [
+          {
+            "target": "self",
+            "stat": "rd",
+            "value": 0,
+            "dice": "",
+            "attr": "VIT",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "ataque",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "Redução de Dano por termo de VIT ou FDV (L114-L120)",
+            "minBreathingLevel": null,
+            "when": ""
+          },
+          {
+            "target": "self",
+            "stat": "rd",
+            "value": 0,
+            "dice": "",
+            "attr": "VIT",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "ataque",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "Redução de Dano por termo de VIT ou FDV (L114-L120)",
+            "minBreathingLevel": null,
+            "when": ""
+          },
+          {
+            "target": "self",
+            "stat": "rd",
+            "value": 0,
+            "dice": "",
+            "attr": "FDV",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "ataque",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "Redução de Dano por termo de VIT ou FDV (L114-L120)",
+            "minBreathingLevel": null,
+            "when": ""
+          },
+          {
+            "target": "self",
+            "stat": "rd",
+            "value": 0,
+            "dice": "",
+            "attr": "FDV",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "ataque",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "Redução de Dano por termo de VIT ou FDV (L114-L120)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
+        "resource": [
+          {
+            "name": "Anéis",
+            "target": "self",
+            "gain": 1,
+            "spend": 0,
+            "cap": null,
+            "when": "uso",
+            "per": null,
+            "condition": "interposição (L126)",
+            "mode": "",
+            "dice": "",
+            "attrs": [],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
         "limits": {
           "perTurn": null,
           "perCombat": null,
@@ -167,12 +389,19 @@
         },
         "area": null,
         "move": null,
-        "range": null,
+        "range": {
+          "m": null,
+          "target": "aliado"
+        },
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 3 - A redução aumenta para 2 × (VIT + FDV). 4 PDR."
+          "L122: o aliado não sofre o ataque; o praticante recebe o dano restante após a redução.",
+          "L124: a RD desta Forma não se acumula com a RD dos Anéis ou de Genbu; aplica-se o maior valor (regra de não acumulação sem campo; as entradas de RD somam entre si).",
+          "L128: não reduz danos que ignorem Redução de Dano, como o Trovejante."
         ],
+        "maneuver": null,
+        "source": "Respiração da Tartaruga.md:L118; Respiração da Tartaruga.md:L110; Respiração da Tartaruga.md:L112; Respiração da Tartaruga.md:L122; Respiração da Tartaruga.md:L124; Respiração da Tartaruga.md:L126; Respiração da Tartaruga.md:L128",
         "note": "Nível 3 - A redução aumenta para 2 × (VIT + FDV). 4 PDR."
       },
       {
@@ -181,12 +410,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Tartaruga.md",
+        "mechanic": "utilidade",
         "cost": {
           "pdr": 5,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -207,8 +436,128 @@
         "damage": [],
         "test": null,
         "apply": [],
-        "buff": [],
-        "resource": [],
+        "buff": [
+          {
+            "target": "self",
+            "stat": "rd",
+            "value": 0,
+            "dice": "",
+            "attr": "VIT",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "ataque",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "Redução de Dano por termo de VIT ou FDV (L114-L120)",
+            "minBreathingLevel": null,
+            "when": ""
+          },
+          {
+            "target": "self",
+            "stat": "rd",
+            "value": 0,
+            "dice": "",
+            "attr": "VIT",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "ataque",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "Redução de Dano por termo de VIT ou FDV (L114-L120)",
+            "minBreathingLevel": null,
+            "when": ""
+          },
+          {
+            "target": "self",
+            "stat": "rd",
+            "value": 0,
+            "dice": "",
+            "attr": "FDV",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "ataque",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "Redução de Dano por termo de VIT ou FDV (L114-L120)",
+            "minBreathingLevel": null,
+            "when": ""
+          },
+          {
+            "target": "self",
+            "stat": "rd",
+            "value": 0,
+            "dice": "",
+            "attr": "FDV",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "ataque",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "Redução de Dano por termo de VIT ou FDV (L114-L120)",
+            "minBreathingLevel": null,
+            "when": ""
+          },
+          {
+            "target": "self",
+            "stat": "rd",
+            "value": 4,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "ataque",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "valor fixo da redução (+3 no N2, +4 no N4)",
+            "minBreathingLevel": null,
+            "when": ""
+          },
+          {
+            "target": "aliado",
+            "stat": "defesa",
+            "value": 2,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "rodada",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "aliado também recebe +2 em Defesa até o fim da rodada (L120)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
+        "resource": [
+          {
+            "name": "Anéis",
+            "target": "self",
+            "gain": 1,
+            "spend": 0,
+            "cap": null,
+            "when": "uso",
+            "per": null,
+            "condition": "interposição (L126)",
+            "mode": "",
+            "dice": "",
+            "attrs": [],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
         "limits": {
           "perTurn": null,
           "perCombat": null,
@@ -217,12 +566,19 @@
         },
         "area": null,
         "move": null,
-        "range": null,
+        "range": {
+          "m": null,
+          "target": "aliado"
+        },
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 4 - A redução aumenta para 2 × (VIT + FDV) + 4. O aliado também recebe +2 em Defesa até o final da rodada. 5 PDR."
+          "L122: o aliado não sofre o ataque; o praticante recebe o dano restante após a redução.",
+          "L124: a RD desta Forma não se acumula com a RD dos Anéis ou de Genbu; aplica-se o maior valor (regra de não acumulação sem campo; as entradas de RD somam entre si).",
+          "L128: não reduz danos que ignorem Redução de Dano, como o Trovejante."
         ],
+        "maneuver": null,
+        "source": "Respiração da Tartaruga.md:L120; Respiração da Tartaruga.md:L110; Respiração da Tartaruga.md:L112; Respiração da Tartaruga.md:L122; Respiração da Tartaruga.md:L124; Respiração da Tartaruga.md:L126; Respiração da Tartaruga.md:L128",
         "note": "Nível 4 - A redução aumenta para 2 × (VIT + FDV) + 4. O aliado também recebe +2 em Defesa até o final da rodada. 5 PDR."
       }
     ],

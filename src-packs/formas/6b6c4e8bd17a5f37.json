@@ -1,17 +1,17 @@
 {
   "_id": "6b6c4e8bd17a5f37",
   "_key": "!items!6b6c4e8bd17a5f37",
-  "name": "8ª Forma - O Último Sacrifício - Modo II Sacrifício Escarlate",
+  "name": "8º Pacto - O Último Sacrifício - Modo II Sacrifício Escarlate",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_sangue.webp",
   "system": {
     "breathing": "sangue",
-    "catalogId": "",
+    "catalogId": "sangue_09",
     "itemKey": "sangue.8.2",
     "groupKey": "sangue.8",
     "variantLabel": "Modo II Sacrifício Escarlate",
     "order": 8,
-    "name": "8ª Forma - O Último Sacrifício - Modo II Sacrifício Escarlate",
+    "name": "8º Pacto - O Último Sacrifício - Modo II Sacrifício Escarlate",
     "nameJp": "Dai Hachi Kyotei Saigo no Gisei",
     "sheet": "Respiração do Sangue.md:L378-L396",
     "maneuver": {
@@ -23,6 +23,7 @@
     },
     "requiredBreathingLevel": 2,
     "levelsShared": false,
+    "niveisSaoQuantidade": false,
     "note": "",
     "levels": [
       {
@@ -36,6 +37,7 @@
           "pdr": null,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -71,7 +73,8 @@
         "choice": [],
         "unresolved": [],
         "source": "Respiração do Sangue.md:L384",
-        "note": "Nível 1 - Não é possível utilizar esta técnica neste nível."
+        "note": "Nível 1 - Não é possível utilizar esta técnica neste nível.",
+        "maneuver": null
       },
       {
         "level": 2,
@@ -84,6 +87,7 @@
           "pdr": 6,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -148,6 +152,7 @@
         ],
         "choice": [],
         "unresolved": [],
+        "maneuver": null,
         "source": "Respiração do Sangue.md:L386; Respiração do Sangue.md:L353; Respiração do Sangue.md:L380; Respiração do Sangue.md:L382; Respiração do Sangue.md:L392",
         "note": "Nível 2 - Causa 10d20 de dano a cada inimigo afetado. Consequência: Cai a 0 PDV, entra À Beira da Morte e realiza o Teste de Morte exigido por este Pacto. Custo: 6 PDR."
       },
@@ -162,6 +167,7 @@
           "pdr": 6,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -226,6 +232,7 @@
         ],
         "choice": [],
         "unresolved": [],
+        "maneuver": null,
         "source": "Respiração do Sangue.md:L388; Respiração do Sangue.md:L353; Respiração do Sangue.md:L380; Respiração do Sangue.md:L382; Respiração do Sangue.md:L392",
         "note": "Nível 3 - Causa 12d20 de dano a cada inimigo afetado. Consequência: cai a 0 PDV, entra À Beira da Morte e realiza duas rolagens de Teste de Morte, escolhendo o resultado mais favorável conforme a regra de Vida e Morte. Custo: 6 PDR."
       },
@@ -240,6 +247,7 @@
           "pdr": 6,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -329,6 +337,7 @@
           "DEX"
         ],
         "unresolved": [],
+        "maneuver": null,
         "source": "Respiração do Sangue.md:L390; Respiração do Sangue.md:L353; Respiração do Sangue.md:L380; Respiração do Sangue.md:L382; Respiração do Sangue.md:L392",
         "note": "Nível 4 - Causa 12d20 + (4 × FOR) ou 12d20 + (4 × DEX) de dano a cada inimigo afetado, à escolha do praticante. Consequência: permanece com 1 PDV e fica desmaiado pelo restante do combate. Custo: 6 PDR."
       }

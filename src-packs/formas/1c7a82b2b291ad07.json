@@ -1,0 +1,82 @@
+{
+  "_id": "1c7a82b2b291ad07",
+  "_key": "!items!1c7a82b2b291ad07",
+  "name": "Passiva Especial - Lótus Prismática",
+  "type": "breathing-passive",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_cristal.webp",
+  "system": {
+    "breathing": "cristal",
+    "order": 1,
+    "name": "Passiva Especial - Lótus Prismática",
+    "nameJp": "",
+    "sheet": "Respiração do Cristal.md:Respiração do Cristal.md:L28-L67",
+    "kind": "passiva",
+    "note": "",
+    "effects": [],
+    "uncertain": [],
+    "unresolved": [
+      "L32: a quantidade de aliados é igual ao Nível de Respiração atual, escolhida no início do combate sem ação: escolha de aliados não tem campo.",
+      "L36: Lótus Vital: +2 de PDV Máximo temporário e 2 PDV temporários: sem campo de PDV Máximo temporário em buff.",
+      "L38: Lótus Espiritual: +2 de PDR Máximo temporário e 2 PDR temporários: sem campo de PDR Máximo temporário em buff.",
+      "L52: cada aliado recebe um só benefício por combate, e o mesmo personagem não acumula várias Lótus (L54): regra de escolha sem campo.",
+      "L62: ao final do combate, limites voltam ao normal e excedentes somem: tipado como clearsAt \"combate\"; o excedente não tem campo.",
+      "L64: sem aliados compatíveis suficientes, os benefícios restantes não são distribuídos: regra sem campo.",
+      "L67: Respirações compatíveis: Pedra, Areia e Luz. Lista de compatibilidade não tem campo."
+    ],
+    "source": "Respiração do Cristal.md:L32;L34;L36;L38;L42;L52;L54;L56;L58;L60;L62;L64",
+    "resources": [
+      {
+        "name": "Lótus Prismática",
+        "unit": "aliado",
+        "cap": 4,
+        "gains": [],
+        "losses": [],
+        "spends": [],
+        "tiers": [
+          {
+            "at": 1,
+            "buff": [],
+            "damage": [],
+            "apply": [],
+            "note": "Nível 1: beneficia até 1 aliado compatível (L42)"
+          },
+          {
+            "at": 2,
+            "buff": [],
+            "damage": [],
+            "apply": [],
+            "note": "Nível 2: beneficia até 2 aliados compatíveis (L44)"
+          },
+          {
+            "at": 3,
+            "buff": [],
+            "damage": [],
+            "apply": [],
+            "note": "Nível 3: beneficia até 3 aliados compatíveis (L46)"
+          },
+          {
+            "at": 4,
+            "buff": [],
+            "damage": [],
+            "apply": [],
+            "note": "Nível 4: beneficia até 4 aliados compatíveis (L48)"
+          }
+        ],
+        "recover": null,
+        "clearsAt": "combate"
+      }
+    ],
+    "states": [],
+    "limits": {
+      "perTurn": null,
+      "perCombat": 1,
+      "perRound": null,
+      "cooldown": null
+    }
+  },
+  "folder": "1a24346554931729",
+  "sort": 80,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

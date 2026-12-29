@@ -1,0 +1,37 @@
+{
+  "_id": "33caf2bba3471357",
+  "_key": "!items!33caf2bba3471357",
+  "name": "Passiva Especial - Regras Gerais da Respiração das Estrelas",
+  "type": "breathing-passive",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_estrelas.webp",
+  "system": {
+    "breathing": "estrelas",
+    "order": 4,
+    "name": "Passiva Especial - Regras Gerais da Respiração das Estrelas",
+    "nameJp": "",
+    "sheet": "Respiração das Estrelas.md:Respiração das Estrelas.md:L383-L409",
+    "kind": "regra",
+    "note": "",
+    "effects": [],
+    "uncertain": [],
+    "unresolved": [
+      "L403: Constelações limitadas a 7, com ganhos especiais respeitando 2 por rodada: limites já em limits e no recurso da Lucidez Estelar.",
+      "L405: efeitos de contato valem uma vez por ação, salvo exceção expressa: regra sem campo.",
+      "L409: Dano Solar não é provocado automaticamente: sem campo (não há tipo Solar no enum)."
+    ],
+    "source": "Respiração das Estrelas.md:L385;L393;L403;L405;L407",
+    "resources": [],
+    "states": [],
+    "limits": {
+      "perTurn": null,
+      "perCombat": null,
+      "perRound": null,
+      "cooldown": null
+    }
+  },
+  "folder": "ed06aa77dd53468d",
+  "sort": 130,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

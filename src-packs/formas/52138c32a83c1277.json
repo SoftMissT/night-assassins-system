@@ -3,7 +3,7 @@
   "_key": "!items!52138c32a83c1277",
   "name": "15ª Forma - Sacrifício do Duque da Lua",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_lua.webp",
   "system": {
     "breathing": "lua",
     "catalogId": "lua_15",
@@ -11,19 +11,23 @@
     "groupKey": "",
     "variantLabel": "",
     "order": 15,
-    "name": "Sacrifício do Duque da Lua",
-    "nameJp": "",
-    "sheet": "Respiração da Lua.md:476",
+    "name": "15ª Forma - Sacrifício do Duque da Lua",
+    "nameJp": "Jū Go no Kata - Tsuki no Kōshaku no Gisei",
+    "sheet": "Respiração da Lua.md:L476-L508",
     "maneuver": {
       "label": "Todas as ações do turno, exceto Reação",
-      "mode": "one",
+      "mode": "and",
       "keys": [
-        "reação"
+        "ataque",
+        "movimento",
+        "especial",
+        "única"
       ]
     },
     "requiredBreathingLevel": 4,
     "levelsShared": false,
-    "note": "Jū Go no Kata - Tsuki no Kōshaku no Gisei Tipo de Manobra: Todas as ações do turno, exceto Reação Requisitos: Nível 4 de Respiração, mínimo de 4 em FDV e DEX e arma desembainhada. Custo Fixo: 20 PDR. O praticante abandona completamente sua defesa e realiza uma investida desesperada, aceitando um ataque inimigo para criar uma abertura mortal. Escolha um inimigo ao alcance da investida. Antes de executar o golpe, esse inimigo poderá realizar imediatamente um Ataque Padrão ou Técnica de Ataque contra o praticante. O praticante não poderá realizar Esquiva, Bloqueio ou Reação para se defender desse ataque. Caso permaneça capaz de lutar após receber o golpe, executará sua técnica. Sucesso - Sofre Dano Cortante igual a um quarto do PDV que o praticante possuía no momento da ativação, arredondado para cima. Falha - Sofre Dano Cortante igual à metade do PDV que o praticante possuía no momento da ativação, arredondado para cima, e perde seus bônus temporários de características. Limite: Uma utilização por combate. A técnica consome todas as ações disponíveis do turno, exceto a Reação, que permanece disponível após a execução.",
+    "niveisSaoQuantidade": false,
+    "note": "",
     "levels": [
       {
         "level": 1,
@@ -36,6 +40,7 @@
           "pdr": null,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -70,8 +75,9 @@
         "requires": [],
         "choice": [],
         "unresolved": [],
-        "source": "Respiração da Lua.md",
-        "note": "Nível 1 - Não é possível utilizar esta técnica."
+        "source": "Respiração da Lua.md:L494",
+        "note": "Nível 1 - Não é possível utilizar esta técnica.",
+        "maneuver": null
       },
       {
         "level": 2,
@@ -84,6 +90,7 @@
           "pdr": null,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -118,8 +125,9 @@
         "requires": [],
         "choice": [],
         "unresolved": [],
-        "source": "Respiração da Lua.md",
-        "note": "Nível 2 - Não é possível utilizar esta técnica."
+        "source": "Respiração da Lua.md:L496",
+        "note": "Nível 2 - Não é possível utilizar esta técnica.",
+        "maneuver": null
       },
       {
         "level": 3,
@@ -132,6 +140,7 @@
           "pdr": null,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -166,8 +175,9 @@
         "requires": [],
         "choice": [],
         "unresolved": [],
-        "source": "Respiração da Lua.md",
-        "note": "Nível 3 - Não é possível utilizar esta técnica."
+        "source": "Respiração da Lua.md:L498",
+        "note": "Nível 3 - Não é possível utilizar esta técnica.",
+        "maneuver": null
       },
       {
         "level": 4,
@@ -176,11 +186,11 @@
         "push": null,
         "gap": "",
         "mechanic": "texto",
-        "source": "Respiração da Lua.md",
         "cost": {
           "pdr": 20,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -205,25 +215,42 @@
         "resource": [],
         "limits": {
           "perTurn": null,
-          "perCombat": null,
+          "perCombat": 1,
           "perRound": null,
           "cooldown": null
         },
         "area": null,
         "move": null,
         "range": null,
-        "requires": [],
+        "requires": [
+          {
+            "kind": "nivel-respiracao",
+            "value": "4 (L482)"
+          },
+          {
+            "kind": "dex-minima",
+            "value": "4 (L482)"
+          }
+        ],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 4 - O inimigo realiza um teste de VIT contra CD 12 + DEX do praticante."
+          "L484: custo fixo de 20 PDR; a execução inteira (ataque prévio do inimigo, teste de VIT CD 12 + DEX e dano em fração do PDV) é texto, sem executor."
         ],
+        "maneuver": null,
+        "source": "Respiração da Lua.md:L500; Respiração da Lua.md:L484; Respiração da Lua.md:L482; Respiração da Lua.md:L486; Respiração da Lua.md:L488; Respiração da Lua.md:L490; Respiração da Lua.md:L492; Respiração da Lua.md:L502; Respiração da Lua.md:L504; Respiração da Lua.md:L506; Respiração da Lua.md:L508",
         "note": "Nível 4 - O inimigo realiza um teste de VIT contra CD 12 + DEX do praticante."
       }
     ],
     "variants": [],
     "effects": [],
     "uncertain": [],
-    "unresolved": [],
+    "unresolved": [
+      "L482: requisito de FDV mínimo 4 e arma desembainhada: o contrato só tem o requisito de DEX mínima (tipado como DEX 4); FDV e a arma ficam em pendência.",
+      "L488 e L490: o inimigo escolhido pode atacar antes do golpe, e o praticante não pode Esquivar, Bloqueio nem Reação contra esse ataque: sem executor de ataque prévio.",
+      "L500: o inimigo faz VIT contra CD 12 + DEX do praticante: teste de sucesso ou falha com dano em fração do PDV; sem executor.",
+      "L502: sucesso causa Dano Cortante igual a 1/4 do PDV do praticante na ativação, arredondado para cima; falha causa metade e tira bônus temporários de características: sem campo de dano por fração do PDV.",
+      "L508: consome todas as ações do turno, exceto a Reação, que permanece disponível: sem campo de consumo de ações."
+    ],
     "source": "Respiração da Lua.md"
   },
   "folder": "48fba345606960c8",

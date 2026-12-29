@@ -4,39 +4,50 @@
  */
 import { CLASS_IDS, unlockedRanks } from './classes.mjs';
 import { LEVELS } from './levels.mjs';
-
 export const COMPATIBLE = 'compativel';
 export const INCOMPATIBLE = 'incompativel';
 /** Pair the Mestre has not classified yet; also the "no override" value. */
 export const UNDEFINED_COMPAT = '';
-
 export const COMPAT_LABELS = Object.freeze({
     [COMPATIBLE]: 'Compatível',
     [INCOMPATIBLE]: 'Incompatível',
     [UNDEFINED_COMPAT]: 'A definir pelo Mestre',
 });
-
 const COMPAT_COSTS = Object.freeze({
-    [COMPATIBLE]: Object.freeze({ pdr: 1, pdv: 0 }),
-    [INCOMPATIBLE]: Object.freeze({ pdr: 2, pdv: 2 }),
-    [UNDEFINED_COMPAT]: Object.freeze({ pdr: 0, pdv: 0 }),
+    [COMPATIBLE]: Object.freeze({
+        pdr: 1,
+        pdv: 0,
+    }),
+    [INCOMPATIBLE]: Object.freeze({
+        pdr: 2,
+        pdv: 2,
+    }),
+    [UNDEFINED_COMPAT]: Object.freeze({
+        pdr: 0,
+        pdv: 0,
+    }),
 });
-
 /** Pairs confirmed by the operator. Every other pair is classified by the Mestre. */
 const KNOWN_PAIRS = Object.freeze([
-    Object.freeze({ pair: Object.freeze(['metal', 'sangue']), compat: COMPATIBLE }),
-    Object.freeze({ pair: Object.freeze(['chamas', 'neve']), compat: INCOMPATIBLE }),
+    Object.freeze({
+        pair: Object.freeze(['metal', 'sangue']),
+        compat: COMPATIBLE,
+    }),
+    Object.freeze({
+        pair: Object.freeze(['chamas', 'neve']),
+        compat: INCOMPATIBLE,
+    }),
 ]);
-
 /** Extra PDR of a Técnica Derivada, on top of compatibility. */
 export const DERIVED_EXTRA_PDR = 1;
 /** Secondary techniques + Variations allowed per turn. */
 export const BASE_TURN_LIMIT = 1;
-
 /** Classes.md grants Secondary level 1 at character level 2; the catalog has no milestone for it. */
-const SECONDARY_FIRST = Object.freeze({ secondaryLevel: 1, level: 2 });
+const SECONDARY_FIRST = Object.freeze({
+    secondaryLevel: 1,
+    level: 2,
+});
 const SECONDARY_PREFIX = 'breathing:secondary-';
-
 /** [{ secondaryLevel, level }]: character level required by each Secondary level. */
 export const SECONDARY_MILESTONES = Object.freeze(
     [
@@ -53,7 +64,6 @@ export const SECONDARY_MILESTONES = Object.freeze(
         ),
     ].sort((a, b) => a.level - b.level)
 );
-
 /**
  * Comparable id of a Breathing given as a key, a name or a resolved `{ key, name }`.
  * Every homebrew Breathing resolves to the key "custom", so those are identified by name.
@@ -72,7 +82,6 @@ export function breathingId(ref) {
         .toLowerCase()
         .replace(/^respiracao\s+d[aeo]s?\s+/, '');
 }
-
 /**
  * Validates the choice of the Secondary.
  * `errors` make the pair invalid; `warnings` are decisions still pending with the Mestre.
@@ -95,31 +104,48 @@ export function validateSecondary({
     if (!approved) warnings.push('aprovacao-mestre');
     if (!errors.length && pairCompatibility(primary, secondary, override).pending)
         warnings.push('compatibilidade');
-    return { ok: errors.length === 0, errors, warnings };
+    return {
+        ok: errors.length === 0,
+        errors,
+        warnings,
+    };
 }
-
 /**
  * Compatibility of a pair, in any order: Mestre override, then known pairs, then undefined.
  * `source` is "mestre", "tabela" or "indefinida".
  */
 export function pairCompatibility(primary, secondary, override = UNDEFINED_COMPAT) {
     if (override === COMPATIBLE || override === INCOMPATIBLE) {
-        return { compat: override, source: 'mestre', pending: false };
+        return {
+            compat: override,
+            source: 'mestre',
+            pending: false,
+        };
     }
     const ids = [breathingId(primary), breathingId(secondary)];
     const known = KNOWN_PAIRS.find(
         ({ pair }) => ids[0] !== ids[1] && ids.every((id) => pair.includes(id))
     );
-    if (known) return { compat: known.compat, source: 'tabela', pending: false };
-    return { compat: UNDEFINED_COMPAT, source: 'indefinida', pending: true };
+    if (known)
+        return {
+            compat: known.compat,
+            source: 'tabela',
+            pending: false,
+        };
+    return {
+        compat: UNDEFINED_COMPAT,
+        source: 'indefinida',
+        pending: true,
+    };
 }
-
 /** Compatibility cost. An unclassified pair costs 0 and is flagged as `pending`. */
 export function compatCost(compat) {
     const known = compat === COMPATIBLE || compat === INCOMPATIBLE;
-    return { ...COMPAT_COSTS[known ? compat : UNDEFINED_COMPAT], pending: !known };
+    return {
+        ...COMPAT_COSTS[known ? compat : UNDEFINED_COMPAT],
+        pending: !known,
+    };
 }
-
 /**
  * What is being used: `{ kind: "tecnica", breathing: "primaria" | "secundaria" }` or
  * `{ kind: "variacao", type: "menor" | "derivada" }`. Unknown shapes throw, so they are never free.
@@ -131,15 +157,18 @@ function usesSecondary(use) {
     if (use?.kind === 'variacao' && ['menor', 'derivada'].includes(use.type)) return true;
     throw new TypeError(`Uso de Duas Respirações inválido: ${JSON.stringify(use)}`);
 }
-
 /** Cost added to the base technique. Any Variation pays compatibility once, whatever its base technique. */
 export function extraCost(use, compat) {
-    if (!usesSecondary(use)) return { pdr: 0, pdv: 0, pending: false };
+    if (!usesSecondary(use))
+        return {
+            pdr: 0,
+            pdv: 0,
+            pending: false,
+        };
     const cost = compatCost(compat);
     if (use.type === 'derivada' && use.kind === 'variacao') cost.pdr += DERIVED_EXTRA_PDR;
     return cost;
 }
-
 /** Base cost plus the extra cost. */
 export function totalCost(base, use, compat) {
     const extra = extraCost(use, compat);
@@ -149,15 +178,16 @@ export function totalCost(base, use, compat) {
         pending: extra.pending,
     };
 }
-
 /** Whether the resources pay the cost. The PDV cost can never bring the character to 0. */
 export function checkPayment(resources, cost) {
     const errors = [];
     if ((resources?.pdr ?? 0) < cost.pdr) errors.push('pdr-insuficiente');
     if (cost.pdv > 0 && (resources?.pdv ?? 0) <= cost.pdv) errors.push('pdv-insuficiente');
-    return { ok: errors.length === 0, errors };
+    return {
+        ok: errors.length === 0,
+        errors,
+    };
 }
-
 /** Secondary Breathing level 0–4; 0 without the class or below the first milestone. */
 export function secondaryBreathingLevel(level, classId) {
     if (classId !== CLASS_IDS.duasRespiracoes) return 0;
@@ -166,7 +196,6 @@ export function secondaryBreathingLevel(level, classId) {
             ?.secondaryLevel ?? 0
     );
 }
-
 /** How many Variations of each type can be registered (totals, not gains). */
 export function variationSlots(level, classId) {
     const ranks = classId === CLASS_IDS.duasRespiracoes ? unlockedRanks(level) : [];
@@ -176,20 +205,21 @@ export function variationSlots(level, classId) {
         composta: ranks.includes('SS') ? 1 : 0,
     };
 }
-
 /** Clean state for the start of a turn. */
 export function newTurnState() {
-    return { uses: 0 };
+    return {
+        uses: 0,
+    };
 }
-
 /** Whether `use` still fits in this turn. Primary techniques are never limited here. */
 export function canUseThisTurn(state, use, limit = BASE_TURN_LIMIT) {
     return !usesSecondary(use) || (state?.uses ?? 0) < limit;
 }
-
 /** New state after `use`; the state received is not changed. Throws when the limit is exceeded. */
 export function registerUse(state, use, limit = BASE_TURN_LIMIT) {
     if (!canUseThisTurn(state, use, limit))
         throw new RangeError('Limite de Secundária/Variação por turno atingido');
-    return { uses: (state?.uses ?? 0) + (usesSecondary(use) ? 1 : 0) };
+    return {
+        uses: (state?.uses ?? 0) + (usesSecondary(use) ? 1 : 0),
+    };
 }

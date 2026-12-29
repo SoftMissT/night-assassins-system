@@ -3,7 +3,7 @@
   "_key": "!items!cdd00dcd7b479d11",
   "name": "9ª Forma - A Dança Final dos Dragões",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_dragao.webp",
   "system": {
     "breathing": "dragao",
     "catalogId": "",
@@ -11,9 +11,9 @@
     "groupKey": "",
     "variantLabel": "",
     "order": 9,
-    "name": "A Dança Final dos Dragões",
-    "nameJp": "",
-    "sheet": "Respiração do Dragão.md:380",
+    "name": "9ª Forma - A Dança Final dos Dragões",
+    "nameJp": "Ku no Kata - Ryūbu no Owari",
+    "sheet": "Respiração do Dragão.md:L380-L437",
     "maneuver": {
       "label": "Completa",
       "mode": "one",
@@ -23,7 +23,8 @@
     },
     "requiredBreathingLevel": 3,
     "levelsShared": false,
-    "note": "Ku no Kata - Ryūbu no Owari O Peso que Encontra a Abertura Tipo de Manobra: Completa A técnica final desenvolvida por Katsuro Minamizawa representa a união entre a força destrutiva dos dragões e a disciplina de quem aprendeu a medir cada movimento. O praticante observa o adversário, suporta sua pressão e reconhece as aberturas deixadas ao longo do combate. Ao executar a Forma, as Marcas do Dragão acumuladas entram em ressonância. Diferentes manifestações dracônicas acompanham os movimentos da Nichirin até convergirem em um único golpe decisivo.",
+    "niveisSaoQuantidade": false,
+    "note": "",
     "levels": [
       {
         "level": 1,
@@ -36,6 +37,7 @@
           "pdr": null,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -70,8 +72,9 @@
         "requires": [],
         "choice": [],
         "unresolved": [],
-        "source": "Respiração do Dragão.md",
-        "note": "Nível 1 - Não é possível utilizar."
+        "source": "Respiração do Dragão.md:L405",
+        "note": "Nível 1 - Não é possível utilizar.",
+        "maneuver": null
       },
       {
         "level": 2,
@@ -84,6 +87,7 @@
           "pdr": null,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -118,8 +122,9 @@
         "requires": [],
         "choice": [],
         "unresolved": [],
-        "source": "Respiração do Dragão.md",
-        "note": "Nível 2 - Não é possível utilizar."
+        "source": "Respiração do Dragão.md:L407",
+        "note": "Nível 2 - Não é possível utilizar.",
+        "maneuver": null
       },
       {
         "level": 3,
@@ -127,12 +132,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Dragão.md",
+        "mechanic": "ataque",
         "cost": {
           "pdr": 9,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -140,7 +145,7 @@
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
+          "roll": "acerto",
           "bonus": 0,
           "advantage": false,
           "count": 1,
@@ -150,25 +155,115 @@
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
+        "damage": [
+          {
+            "dice": "4d8",
+            "flat": 0,
+            "attrs": [
+              "FOR"
+            ],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Cortante",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          },
+          {
+            "dice": "1d8",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": {
+              "unit": "marca",
+              "attr": "",
+              "min": 1,
+              "max": 2
+            },
+            "flatPerUnit": 0,
+            "type": "Cortante",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
         "test": null,
         "apply": [],
-        "buff": [],
-        "resource": [],
+        "buff": [
+          {
+            "target": "self",
+            "stat": "acerto",
+            "value": 1,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "ataque",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "se o alvo estiver Desequilibrado no momento da execução (L415)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
+        "resource": [
+          {
+            "name": "Marcas do Dragão",
+            "target": "inimigo",
+            "gain": 0,
+            "spend": 0,
+            "cap": null,
+            "when": "uso",
+            "per": null,
+            "condition": "todas as Marcas do alvo são consumidas ao declarar (L421); gasto do alvo não é executado (pendência)",
+            "mode": "",
+            "dice": "",
+            "attrs": [],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
         "limits": {
           "perTurn": null,
-          "perCombat": null,
+          "perCombat": 1,
           "perRound": null,
           "cooldown": null
         },
         "area": null,
         "move": null,
         "range": null,
-        "requires": [],
-        "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 3 - Realiza um ataque que causa 4d8 + FOR de Dano Cortante, acrescentando +1d8 para cada 2 Marcas consumidas, até o máximo de +2d8 adicionais. Ignora até 2 pontos de Redução de Dano Física. 9 PDR."
+        "requires": [
+          {
+            "kind": "recurso-minimo",
+            "value": "Marcas do Dragão: 3 no alvo (L396)"
+          },
+          {
+            "kind": "ataque-recebido",
+            "value": "dano sofrido ou Bloqueio bem-sucedido no combate (L398)"
+          },
+          {
+            "kind": "nivel-respiracao",
+            "value": "3"
+          }
         ],
+        "choice": [],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração do Dragão.md:L409; Respiração do Dragão.md:L396; Respiração do Dragão.md:L398; Respiração do Dragão.md:L400; Respiração do Dragão.md:L415; Respiração do Dragão.md:L421; Respiração do Dragão.md:L423; Respiração do Dragão.md:L425; Respiração do Dragão.md:L429",
         "note": "Nível 3 - Realiza um ataque que causa 4d8 + FOR de Dano Cortante, acrescentando +1d8 para cada 2 Marcas consumidas, até o máximo de +2d8 adicionais. Ignora até 2 pontos de Redução de Dano Física. 9 PDR."
       },
       {
@@ -177,12 +272,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Dragão.md",
+        "mechanic": "ataque",
         "cost": {
           "pdr": 11,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -190,7 +285,7 @@
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
+          "roll": "acerto",
           "bonus": 0,
           "advantage": false,
           "count": 1,
@@ -200,53 +295,133 @@
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
+        "damage": [
+          {
+            "dice": "6d8",
+            "flat": 0,
+            "attrs": [
+              "FOR"
+            ],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Cortante",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          },
+          {
+            "dice": "1d8",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": {
+              "unit": "marca",
+              "attr": "",
+              "min": 1,
+              "max": 3
+            },
+            "flatPerUnit": 0,
+            "type": "Cortante",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
         "test": null,
         "apply": [],
-        "buff": [],
-        "resource": [],
+        "buff": [
+          {
+            "target": "self",
+            "stat": "acerto",
+            "value": 1,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "ataque",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "se o alvo estiver Desequilibrado no momento da execução (L415)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
+        "resource": [
+          {
+            "name": "Marcas do Dragão",
+            "target": "inimigo",
+            "gain": 0,
+            "spend": 0,
+            "cap": null,
+            "when": "uso",
+            "per": null,
+            "condition": "todas as Marcas do alvo são consumidas ao declarar (L421); gasto do alvo não é executado (pendência)",
+            "mode": "",
+            "dice": "",
+            "attrs": [],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
         "limits": {
           "perTurn": null,
-          "perCombat": null,
+          "perCombat": 1,
           "perRound": null,
           "cooldown": null
         },
         "area": null,
         "move": null,
         "range": null,
-        "requires": [],
-        "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 4 - O dano-base aumenta para 6d8 + FOR, acrescentando +1d8 para cada 2 Marcas consumidas, até o máximo de +3d8 adicionais. Ignora até 3 pontos de Redução de Dano Física. 11 PDR."
+        "requires": [
+          {
+            "kind": "recurso-minimo",
+            "value": "Marcas do Dragão: 3 no alvo (L396)"
+          },
+          {
+            "kind": "ataque-recebido",
+            "value": "dano sofrido ou Bloqueio bem-sucedido no combate (L398)"
+          },
+          {
+            "kind": "nivel-respiracao",
+            "value": "3"
+          }
         ],
+        "choice": [],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração do Dragão.md:L411; Respiração do Dragão.md:L396; Respiração do Dragão.md:L398; Respiração do Dragão.md:L400; Respiração do Dragão.md:L415; Respiração do Dragão.md:L421; Respiração do Dragão.md:L423; Respiração do Dragão.md:L425; Respiração do Dragão.md:L429",
         "note": "Nível 4 - O dano-base aumenta para 6d8 + FOR, acrescentando +1d8 para cada 2 Marcas consumidas, até o máximo de +3d8 adicionais. Ignora até 3 pontos de Redução de Dano Física. 11 PDR."
       }
     ],
     "variants": [],
-    "effects": [
-      {
-        "name": "Requisitos",
-        "note": "Possuir pelo menos 3 Marcas do Dragão acumuladas no alvo. Ter sofrido dano ou realizado um Bloqueio bem-sucedido contra um ataque inimigo durante o combate atual. Estar no Nível 3 ou superior de Respiração."
-      },
-      {
-        "name": "Execução",
-        "note": ""
-      },
-      {
-        "name": "Peso da Balança",
-        "note": "Se o alvo estiver Desequilibrado no momento da execução, o ataque recebe +1 em Acerto. Esse benefício não aumenta o dano nem aplica novos status."
-      },
-      {
-        "name": "Restrições",
-        "note": "Todas as Marcas acumuladas no alvo são consumidas ao declarar a Forma. Se o ataque errar, as Marcas e o PDR gastos não são recuperados. O ataque exige uma única rolagem de Acerto. Não ignora Resistências ou Imunidades. A Redução de Dano ignorada é limitada aos valores indicados. Não causa Dano Verdadeiro. Não multiplica o dano total recebido anteriormente pelo praticante. Não concede ataques adicionais. Limite: Uma utilização por combate."
-      }
-    ],
+    "effects": [],
     "uncertain": [],
-    "unresolved": [],
+    "unresolved": [
+      "L409-L411: +1d8 para cada 2 Marcas consumidas (até +2d8 no N3 e +3d8 no N4): tipado com perUnit \"marca\" e teto em dados (2/3); degrau de 2 Marcas por dado sem campo dedicado.",
+      "L415: +1 em Acerto se o alvo estiver Desequilibrado: condição tipada como buff com a condição escrita.",
+      "L421: todas as Marcas do alvo são consumidas ao declarar: gasto do alvo não é executado pelo executor (só gasta recursos do próprio usuário); pendência de integração.",
+      "L423: se errar, Marcas e PDR gastos não são recuperados: regra sem campo.",
+      "L427-L435: não ignora Resistências nem Imunidades; não causa Dano Verdadeiro; não multiplica dano recebido; não concede ataques: regras sem campo.",
+      "L429: a RD ignorada é limitada aos valores indicados: ignorar parte da RD não tem campo no dano."
+    ],
     "source": "Respiração do Dragão.md"
   },
   "folder": "307e5b08c0c09fbe",
-  "sort": 70,
+  "sort": 80,
   "flags": {},
   "effects": [],
   "_stats": {}

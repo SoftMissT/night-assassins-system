@@ -1,0 +1,67 @@
+{
+  "_id": "befdb78e26fe883a",
+  "_key": "!items!befdb78e26fe883a",
+  "name": "Passiva Especial - Olhos Escarlates",
+  "type": "breathing-passive",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_raposa.webp",
+  "system": {
+    "breathing": "raposa",
+    "order": 1,
+    "name": "Passiva Especial - Olhos Escarlates",
+    "nameJp": "",
+    "sheet": "Respiração da Raposa.md:Respiração da Raposa.md:L28-L45",
+    "kind": "passiva",
+    "note": "",
+    "effects": [
+      {
+        "name": "Percepção visual",
+        "note": "+2 em testes de SAB ou INT de Percepção visual (L36)"
+      },
+      {
+        "name": "Surpresa",
+        "note": "não pode ser surpreendido por ataques físicos (L40)"
+      }
+    ],
+    "uncertain": [],
+    "unresolved": [
+      "L38: +1 no PDR Máximo desde o Nível 1: bônus de máximo de PDR sem campo."
+    ],
+    "source": "Respiração da Raposa.md:L32;L36;L38;L40;L43;L45",
+    "resources": [],
+    "states": [
+      {
+        "name": "Sensibilidade à Luz",
+        "effects": [
+          {
+            "target": "self",
+            "stat": "acerto",
+            "value": -1,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "combate",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "Ataques Padrão e Técnicas de Ataque (L45)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ]
+      }
+    ],
+    "limits": {
+      "perTurn": null,
+      "perCombat": null,
+      "perRound": null,
+      "cooldown": null
+    }
+  },
+  "folder": "7821d3e6a2596827",
+  "sort": 120,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

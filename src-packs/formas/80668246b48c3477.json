@@ -1,0 +1,39 @@
+{
+  "_id": "80668246b48c3477",
+  "_key": "!items!80668246b48c3477",
+  "name": "Passiva Especial - Regras Gerais da Respiração das Sombras",
+  "type": "breathing-passive",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_sombras.webp",
+  "system": {
+    "breathing": "sombras",
+    "order": 2,
+    "name": "Passiva Especial - Regras Gerais da Respiração das Sombras",
+    "nameJp": "",
+    "sheet": "Respiração das Sombras.md:L275-L301",
+    "kind": "regra",
+    "note": "",
+    "effects": [],
+    "uncertain": [],
+    "unresolved": [
+      "L277: apenas uma entre a 3ª, 5ª e 6ª Formas fica ativa; ativar outra encerra a anterior: exclusão mútua não tipada.",
+      "L279: teto dos dados de fortalecimento (+1d4, +1d6, +2d4, +2d6 por Nível). Os dados das Formas já respeitam esse teto; a regra em si não tem campo.",
+      "L289: Desequilibrado aplica −2 na próxima Defesa: consumo da penalidade não tem campo.",
+      "L295: Escuridão não concede Invisibilidade, Inalvejável nem Furtividade automaticamente: negação, sem efeito tipado.",
+      "L301: reações limitadas a uma por rodada, salvo exceção das regras do sistema: limite genérico não tipado nesta Respiração."
+    ],
+    "source": "Respiração das Sombras.md:L277;L279;L281;L283;L285;L287;L289;L291;L293;L295;L297;L299;L301",
+    "resources": [],
+    "states": [],
+    "limits": {
+      "perTurn": null,
+      "perCombat": null,
+      "perRound": null,
+      "cooldown": null
+    }
+  },
+  "folder": "ef3ea93fa6890ce6",
+  "sort": 80,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

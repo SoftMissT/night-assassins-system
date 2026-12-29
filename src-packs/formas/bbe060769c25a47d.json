@@ -3,7 +3,7 @@
   "_key": "!items!bbe060769c25a47d",
   "name": "7ª Forma - A Têmpera que Ninguém Viu",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_metal.webp",
   "system": {
     "breathing": "metal",
     "catalogId": "metal_08",
@@ -23,6 +23,7 @@
     },
     "requiredBreathingLevel": 1,
     "levelsShared": false,
+    "niveisSaoQuantidade": false,
     "note": "",
     "levels": [
       {
@@ -36,6 +37,7 @@
           "pdr": 2,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -88,6 +90,7 @@
         "requires": [],
         "choice": [],
         "unresolved": [],
+        "maneuver": null,
         "source": "Respiração do Metal.md:L279; Respiração do Metal.md:L287; Respiração do Metal.md:L291",
         "note": "Nível 1 - Recebe +3 no teste de VIT para resistir a uma condição física recebida. 2 PDR."
       },
@@ -102,6 +105,7 @@
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -154,6 +158,7 @@
         "requires": [],
         "choice": [],
         "unresolved": [],
+        "maneuver": null,
         "source": "Respiração do Metal.md:L281; Respiração do Metal.md:L287; Respiração do Metal.md:L291",
         "note": "Nível 2 - Recebe +4 no teste de VIT para resistir a uma condição física recebida. 3 PDR."
       },
@@ -168,6 +173,7 @@
           "pdr": 4,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -220,6 +226,7 @@
         "requires": [],
         "choice": [],
         "unresolved": [],
+        "maneuver": null,
         "source": "Respiração do Metal.md:L283; Respiração do Metal.md:L287; Respiração do Metal.md:L291",
         "note": "Nível 3 - Recebe +6 no teste de VIT para resistir a uma condição física recebida. Pode utilizar a Forma contra condições físicas provocadas por fontes sobrenaturais, desde que o resultado seja uma condição física. 4 PDR."
       },
@@ -234,6 +241,7 @@
           "pdr": 5,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -286,6 +294,7 @@
         "requires": [],
         "choice": [],
         "unresolved": [],
+        "maneuver": null,
         "source": "Respiração do Metal.md:L285; Respiração do Metal.md:L287; Respiração do Metal.md:L291",
         "note": "Nível 4 - Nega completamente uma condição física recebida, sem necessidade de teste, desde que ainda possa utilizar sua Reação. 5 PDR."
       }

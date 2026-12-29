@@ -3,7 +3,7 @@
   "_key": "!items!f894b57f1fddc2cb",
   "name": "4º Estilo - Vingança",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_aranha.webp",
   "system": {
     "breathing": "aranha",
     "catalogId": "aranha_04",
@@ -11,9 +11,9 @@
     "groupKey": "",
     "variantLabel": "",
     "order": 4,
-    "name": "Vingança",
-    "nameJp": "",
-    "sheet": "Respiração da Aranha.md:130",
+    "name": "4º Estilo - Vingança",
+    "nameJp": "Shi no Kata - Fukushū",
+    "sheet": "Respiração da Aranha.md:L130-L150",
     "maneuver": {
       "label": "Ataque",
       "mode": "one",
@@ -23,7 +23,8 @@
     },
     "requiredBreathingLevel": 1,
     "levelsShared": false,
-    "note": "Shi no Kata - Fukushū Tipo de Manobra: Ataque Após sofrer um golpe, o praticante identifica uma abertura no agressor e responde com um ataque venenoso direcionado a seus pontos vulneráveis. Requisito: Ter sido atingido por um ataque não defendido durante o último turno do inimigo. A técnica deverá ser direcionada ao mesmo adversário. O ataque recebe +1 no Acerto em todos os níveis. Caso atinja o alvo, aplica Veneno como efeito de contato, causando o dano indicado no início do próximo turno do inimigo. O dano do Veneno é aplicado uma única vez no início do próximo turno do inimigo. O efeito de Amedrontamento é resolvido após o acerto.",
+    "niveisSaoQuantidade": false,
+    "note": "",
     "levels": [
       {
         "level": 1,
@@ -31,12 +32,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Aranha.md",
+        "mechanic": "ataque",
         "cost": {
           "pdr": 2,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -44,8 +45,8 @@
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
-          "bonus": 0,
+          "roll": "acerto",
+          "bonus": 1,
           "advantage": false,
           "count": 1,
           "perAttackRoll": false,
@@ -54,9 +55,46 @@
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
+        "damage": [
+          {
+            "dice": "1d4",
+            "flat": 0,
+            "attrs": [
+              "FDV"
+            ],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Venenoso",
+            "scope": "alvo",
+            "when": "inicio-do-turno",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
         "test": null,
-        "apply": [],
+        "apply": [
+          {
+            "status": "envenenado",
+            "dice": "",
+            "flat": 0,
+            "amountAttrs": [],
+            "perTurn": false,
+            "duration": {
+              "turns": 1,
+              "until": "proximo-turno"
+            },
+            "stacking": "nenhum",
+            "condition": "acerto",
+            "once": true,
+            "test": null,
+            "recover": ""
+          }
+        ],
         "buff": [],
         "resource": [],
         "limits": {
@@ -68,11 +106,18 @@
         "area": null,
         "move": null,
         "range": null,
-        "requires": [],
+        "requires": [
+          {
+            "kind": "ataque-recebido",
+            "value": "atingido por ataque não defendido no último turno do inimigo; mesmo adversário (L138)"
+          }
+        ],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 1 - Causa 1d4 + FDV de Dano Venenoso. 2 PDR."
+          "L142: dano de Veneno 1d4 + FDV aplicado uma vez no início do próximo turno do inimigo (L150)."
         ],
+        "maneuver": null,
+        "source": "Respiração da Aranha.md:L142; Respiração da Aranha.md:L138; Respiração da Aranha.md:L140; Respiração da Aranha.md:L150",
         "note": "Nível 1 - Causa 1d4 + FDV de Dano Venenoso. 2 PDR."
       },
       {
@@ -81,12 +126,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Aranha.md",
+        "mechanic": "ataque",
         "cost": {
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -94,8 +139,8 @@
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
-          "bonus": 0,
+          "roll": "acerto",
+          "bonus": 1,
           "advantage": false,
           "count": 1,
           "perAttackRoll": false,
@@ -104,9 +149,46 @@
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
+        "damage": [
+          {
+            "dice": "2d6",
+            "flat": 0,
+            "attrs": [
+              "FDV"
+            ],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Venenoso",
+            "scope": "alvo",
+            "when": "inicio-do-turno",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
         "test": null,
-        "apply": [],
+        "apply": [
+          {
+            "status": "envenenado",
+            "dice": "",
+            "flat": 0,
+            "amountAttrs": [],
+            "perTurn": false,
+            "duration": {
+              "turns": 1,
+              "until": "proximo-turno"
+            },
+            "stacking": "nenhum",
+            "condition": "acerto",
+            "once": true,
+            "test": null,
+            "recover": ""
+          }
+        ],
         "buff": [],
         "resource": [],
         "limits": {
@@ -118,11 +200,18 @@
         "area": null,
         "move": null,
         "range": null,
-        "requires": [],
+        "requires": [
+          {
+            "kind": "ataque-recebido",
+            "value": "atingido por ataque não defendido no último turno do inimigo; mesmo adversário (L138)"
+          }
+        ],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 2 - O dano aumenta para 2d6 + FDV. 3 PDR."
+          "L144: dano de Veneno 2d6 + FDV aplicado uma vez no início do próximo turno do inimigo (L150)."
         ],
+        "maneuver": null,
+        "source": "Respiração da Aranha.md:L144; Respiração da Aranha.md:L138; Respiração da Aranha.md:L140; Respiração da Aranha.md:L150",
         "note": "Nível 2 - O dano aumenta para 2d6 + FDV. 3 PDR."
       },
       {
@@ -131,12 +220,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Aranha.md",
+        "mechanic": "ataque",
         "cost": {
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -144,8 +233,8 @@
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
-          "bonus": 0,
+          "roll": "acerto",
+          "bonus": 1,
           "advantage": false,
           "count": 1,
           "perAttackRoll": false,
@@ -154,9 +243,77 @@
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
+        "damage": [
+          {
+            "dice": "2d6",
+            "flat": 0,
+            "attrs": [
+              "FDV"
+            ],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Venenoso",
+            "scope": "alvo",
+            "when": "inicio-do-turno",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
         "test": null,
-        "apply": [],
+        "apply": [
+          {
+            "status": "envenenado",
+            "dice": "",
+            "flat": 0,
+            "amountAttrs": [],
+            "perTurn": false,
+            "duration": {
+              "turns": 1,
+              "until": "proximo-turno"
+            },
+            "stacking": "nenhum",
+            "condition": "acerto",
+            "once": true,
+            "test": null,
+            "recover": ""
+          },
+          {
+            "status": "amedrontado",
+            "dice": "",
+            "flat": 0,
+            "amountAttrs": [],
+            "perTurn": false,
+            "duration": {
+              "turns": 1,
+              "until": "proximo-turno"
+            },
+            "stacking": "nenhum",
+            "condition": "acerto",
+            "once": false,
+            "test": {
+              "attr": "FDV",
+              "cd": {
+                "base": 10,
+                "attrs": [
+                  "CAR"
+                ],
+                "levelHalf": false,
+                "fromRoll": "",
+                "perDamage": null
+              },
+              "onSuccess": "nada",
+              "onFail": "status",
+              "once": "nenhum",
+              "who": "alvo"
+            },
+            "recover": ""
+          }
+        ],
         "buff": [],
         "resource": [],
         "limits": {
@@ -168,11 +325,19 @@
         "area": null,
         "move": null,
         "range": null,
-        "requires": [],
+        "requires": [
+          {
+            "kind": "ataque-recebido",
+            "value": "atingido por ataque não defendido no último turno do inimigo; mesmo adversário (L138)"
+          }
+        ],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 3 - Igual ao nível anterior. O inimigo deverá realizar um teste de FDV ou SAB, à sua escolha, contra CD 10 + CAR. Em caso de falha, ficará Amedrontado até o início de seu próximo turno. 3 PDR."
+          "L146;L144: dano de Veneno 2d6 + FDV aplicado uma vez no início do próximo turno do inimigo (L150).",
+          "L146;L144: teste de FDV ou SAB à escolha do alvo contra CD 10 + CAR: o atributo fixo é FDV."
         ],
+        "maneuver": null,
+        "source": "Respiração da Aranha.md:L146; Respiração da Aranha.md:L144; Respiração da Aranha.md:L138; Respiração da Aranha.md:L140; Respiração da Aranha.md:L150",
         "note": "Nível 3 - Igual ao nível anterior. O inimigo deverá realizar um teste de FDV ou SAB, à sua escolha, contra CD 10 + CAR. Em caso de falha, ficará Amedrontado até o início de seu próximo turno. 3 PDR."
       },
       {
@@ -181,12 +346,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Aranha.md",
+        "mechanic": "ataque",
         "cost": {
           "pdr": 4,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -194,8 +359,8 @@
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
-          "bonus": 0,
+          "roll": "acerto",
+          "bonus": 1,
           "advantage": false,
           "count": 1,
           "perAttackRoll": false,
@@ -204,9 +369,77 @@
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
+        "damage": [
+          {
+            "dice": "2d8",
+            "flat": 0,
+            "attrs": [
+              "FDV"
+            ],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Venenoso",
+            "scope": "alvo",
+            "when": "inicio-do-turno",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
         "test": null,
-        "apply": [],
+        "apply": [
+          {
+            "status": "envenenado",
+            "dice": "",
+            "flat": 0,
+            "amountAttrs": [],
+            "perTurn": false,
+            "duration": {
+              "turns": 1,
+              "until": "proximo-turno"
+            },
+            "stacking": "nenhum",
+            "condition": "acerto",
+            "once": true,
+            "test": null,
+            "recover": ""
+          },
+          {
+            "status": "amedrontado",
+            "dice": "",
+            "flat": 0,
+            "amountAttrs": [],
+            "perTurn": false,
+            "duration": {
+              "turns": 1,
+              "until": "proximo-turno"
+            },
+            "stacking": "nenhum",
+            "condition": "acerto",
+            "once": false,
+            "test": {
+              "attr": "FDV",
+              "cd": {
+                "base": 12,
+                "attrs": [
+                  "CAR"
+                ],
+                "levelHalf": false,
+                "fromRoll": "",
+                "perDamage": null
+              },
+              "onSuccess": "nada",
+              "onFail": "status",
+              "once": "nenhum",
+              "who": "alvo"
+            },
+            "recover": ""
+          }
+        ],
         "buff": [],
         "resource": [],
         "limits": {
@@ -218,11 +451,19 @@
         "area": null,
         "move": null,
         "range": null,
-        "requires": [],
+        "requires": [
+          {
+            "kind": "ataque-recebido",
+            "value": "atingido por ataque não defendido no último turno do inimigo; mesmo adversário (L138)"
+          }
+        ],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 4 - O dano aumenta para 2d8 + FDV, e a CD do teste para resistir ao Amedrontamento passa a ser 12 + CAR. 4 PDR."
+          "L148: dano de Veneno 2d8 + FDV aplicado uma vez no início do próximo turno do inimigo (L150).",
+          "L148: teste de FDV ou SAB à escolha do alvo contra CD 12 + CAR: o atributo fixo é FDV."
         ],
+        "maneuver": null,
+        "source": "Respiração da Aranha.md:L148; Respiração da Aranha.md:L138; Respiração da Aranha.md:L140; Respiração da Aranha.md:L150",
         "note": "Nível 4 - O dano aumenta para 2d8 + FDV, e a CD do teste para resistir ao Amedrontamento passa a ser 12 + CAR. 4 PDR."
       }
     ],
@@ -233,7 +474,7 @@
     "source": "Respiração da Aranha.md"
   },
   "folder": "ac0d25f3cf9e59c9",
-  "sort": 30,
+  "sort": 50,
   "flags": {},
   "effects": [],
   "_stats": {}

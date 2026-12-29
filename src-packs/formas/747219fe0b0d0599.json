@@ -1,9 +1,9 @@
 {
   "_id": "747219fe0b0d0599",
   "_key": "!items!747219fe0b0d0599",
-  "name": "8ª Forma - Ignição",
+  "name": "8º Estilo - Ignição",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_chamas.webp",
   "system": {
     "breathing": "chamas",
     "catalogId": "chamas_08",
@@ -11,7 +11,7 @@
     "groupKey": "",
     "variantLabel": "",
     "order": 8,
-    "name": "8ª Forma - Ignição",
+    "name": "8º Estilo - Ignição",
     "nameJp": "Hachi no Kata - Tenka",
     "sheet": "Respiração da Chamas.md:L254-L271",
     "maneuver": {
@@ -23,6 +23,7 @@
     },
     "requiredBreathingLevel": 3,
     "levelsShared": false,
+    "niveisSaoQuantidade": false,
     "note": "",
     "levels": [
       {
@@ -36,6 +37,7 @@
           "pdr": null,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -71,7 +73,8 @@
         "choice": [],
         "unresolved": [],
         "source": "Respiração da Chamas.md:L264",
-        "note": "Nível 1 - Não é possível utilizar esta técnica."
+        "note": "Nível 1 - Não é possível utilizar esta técnica.",
+        "maneuver": null
       },
       {
         "level": 2,
@@ -84,6 +87,7 @@
           "pdr": null,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -119,7 +123,8 @@
         "choice": [],
         "unresolved": [],
         "source": "Respiração da Chamas.md:L265",
-        "note": "Nível 2 - Não é possível utilizar esta técnica."
+        "note": "Nível 2 - Não é possível utilizar esta técnica.",
+        "maneuver": null
       },
       {
         "level": 3,
@@ -132,6 +137,7 @@
           "pdr": 5,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": {
             "amount": 5,
@@ -208,6 +214,7 @@
           "L266: o custo de 5 PDV por turno vale por 3 turnos; o campo upkeep não tem duração.",
           "L266: o bônus de +2d8 concussivo vale enquanto a técnica estiver ativa (3 turnos); o estado não é modelado aqui."
         ],
+        "maneuver": null,
         "source": "Respiração da Chamas.md:L266; Respiração da Chamas.md:L269; Respiração da Chamas.md:L271",
         "note": "Nível 3 - Sofre 5 pontos de dano por turno durante 3 turnos. Enquanto a técnica estiver ativa, seus Ataques Padrão e técnicas ofensivas recebem +2d8 de dano concussivo. 5 PDR."
       },
@@ -222,6 +229,7 @@
           "pdr": 5,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": {
             "amount": 5,
@@ -298,6 +306,7 @@
           "L267: o custo de 5 PDV por turno vale por 3 turnos; o campo upkeep não tem duração.",
           "L267: o bônus de +4d8 concussivo vale enquanto a técnica estiver ativa (3 turnos); o estado não é modelado aqui."
         ],
+        "maneuver": null,
         "source": "Respiração da Chamas.md:L267; Respiração da Chamas.md:L269; Respiração da Chamas.md:L271",
         "note": "Nível 4 - Igual ao nível anterior, porém o dano adicional aumenta para +4d8 de dano concussivo. 5 PDR."
       }

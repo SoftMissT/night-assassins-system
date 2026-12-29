@@ -1,3 +1,35 @@
+{{#if isKekkijutsu}}
+<div class="nas-item-app">
+  <header class="nas-item-head">
+    <div class="nas-item-title">
+      <input class="nas-item-name" type="text" name="name" value="{{item.name}}" aria-label="Nome" {{#unless editable}}disabled{{/unless}}>
+      <span class="nas-item-kind">Kekkijutsu{{#if system.rank}} · Rank {{system.rank}}{{/if}}</span>
+    </div>
+  </header>
+  <div class="nas-item-body">
+    <div class="nas-item-grid">
+      <label>Rank<input type="text" name="system.rank" value="{{system.rank}}" {{#unless editable}}disabled{{/unless}}></label>
+      <label>Custo (PDK)<input type="number" min="0" name="system.cost" value="{{system.cost}}" {{#unless editable}}disabled{{/unless}}></label>
+      <label>Tipo de ação<input type="text" name="system.action" value="{{system.action}}" {{#unless editable}}disabled{{/unless}}></label>
+      <label>Dano (fórmula e tipo)<input type="text" name="system.damage" value="{{system.damage}}" placeholder="ex.: 2d6 Cortante" {{#unless editable}}disabled{{/unless}}></label>
+      <label>Alcance<input type="text" name="system.range" value="{{system.range}}" {{#unless editable}}disabled{{/unless}}></label>
+      <label>Teste / CD<input type="text" name="system.test" value="{{system.test}}" {{#unless editable}}disabled{{/unless}}></label>
+    </div>
+    <section class="nas-panel">
+      <h3 class="nas-panel-title">Descrição curta</h3>
+      <textarea name="system.description" rows="2" {{#unless editable}}disabled{{/unless}}>{{system.description}}</textarea>
+    </section>
+    <section class="nas-panel">
+      <h3 class="nas-panel-title">Efeito curto</h3>
+      <textarea name="system.effect" rows="3" {{#unless editable}}disabled{{/unless}}>{{system.effect}}</textarea>
+    </section>
+    <section class="nas-panel">
+      <h3 class="nas-panel-title">Texto completo</h3>
+      <textarea name="system.detail" rows="10" {{#unless editable}}disabled{{/unless}}>{{system.detail}}</textarea>
+    </section>
+  </div>
+</div>
+{{else}}
 {{#if isFormData}}
 <div class="nas-item-app">
   <header class="nas-item-head">
@@ -9,7 +41,7 @@
   <section class="nas-item-body">
     {{#if isForm}}<dl class="nas-item-stats"><dt>Manobra</dt><dd>{{system.maneuver.label}}</dd><dt>Desbloqueio</dt><dd>Nível {{system.requiredBreathingLevel}} de Respiração</dd></dl>{{/if}}
     <p class="nas-item-desc">{{system.note}}</p>
-    <p class="nas-muted">Somente leitura. As Formas da ficha ainda vêm do catálogo.</p>
+    <p class="nas-muted">Somente leitura. Quando a Forma tem catálogo, a ficha executa pela regra do catálogo.</p>
   </section>
 </div>
 {{else}}
@@ -29,6 +61,7 @@
       <label>Quantidade<input type="number" min="0" name="system.quantity" value="{{system.quantity}}" {{#unless editable}}disabled{{/unless}}></label>
       <label>Peso (kg)<input type="number" min="0" step="0.1" name="system.weight" value="{{system.weight}}" {{#unless editable}}disabled{{/unless}}></label>
       <label>Raridade<select name="system.rarity" {{#unless editable}}disabled{{/unless}}>{{#each rarities}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>
+      <label class="nas-check"><input type="checkbox" name="system.metal" {{#if system.metal}}checked{{/if}} {{#unless editable}}disabled{{/unless}}> Metal (Elétrico: Desvantagem no teste de VIT)</label>
     </div>
 
     {{#if isWeapon}}
@@ -39,6 +72,7 @@
           <dt>Acerto com</dt><dd>{{hitAttrs}}</dd>
           <dt>Propriedades</dt><dd>{{system.properties}}</dd>
           <dt>Tipos de dano</dt><dd>{{#each system.damageTypes}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}</dd>
+          <dt>Alcance (Paralisia)</dt><dd><select name="system.reach" {{#unless editable}}disabled{{/unless}}>{{#each reachOptions}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select></dd>
           {{#if system.requirement}}<dt>Requisito</dt><dd>{{system.requirement}}</dd>{{/if}}
         </dl>
         <table class="nas-table">
@@ -88,4 +122,5 @@
     </section>
   </div>
 </div>
+{{/if}}
 {{/if}}

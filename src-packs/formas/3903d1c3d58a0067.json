@@ -3,7 +3,7 @@
   "_key": "!items!3903d1c3d58a0067",
   "name": "6º Estilo - Domínio dos Pesadelos",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_sonhos.webp",
   "system": {
     "breathing": "sonhos",
     "catalogId": "sonhos_07",
@@ -11,9 +11,9 @@
     "groupKey": "",
     "variantLabel": "",
     "order": 6,
-    "name": "Domínio dos Pesadelos",
-    "nameJp": "",
-    "sheet": "Respiração do Sonhos.md:206",
+    "name": "6º Estilo - Domínio dos Pesadelos",
+    "nameJp": "Roku no Kata - Akumu no Ryōiki",
+    "sheet": "Respiração do Sonhos.md:L206-L235",
     "maneuver": {
       "label": "Ataque",
       "mode": "one",
@@ -23,7 +23,8 @@
     },
     "requiredBreathingLevel": 2,
     "levelsShared": false,
-    "note": "Roku no Kata - Akumu no Ryōiki Tipo de Manobra: Ataque O praticante estabelece uma área de percepção distorcida, envolvendo os inimigos em imagens ameaçadoras e movimentos difíceis de interpretar. Área: Círculo de 10m de diâmetro, em um ponto visível ao praticante. Duração: 3 turnos, incluindo a ativação. No início de seu turno, cada inimigo dentro da área realiza SAB contra CD 10 + SAB do praticante. Em caso de sucesso, sofre metade do dano. Em caso de falha, sofre o dano integral. Nos Níveis 3 e 4, a primeira falha de um inimigo durante a ativação também aplica Desorientado por 1 turno. Os inimigos podem sair normalmente da área utilizando seu deslocamento. O Domínio permanece no mesmo local, não acompanha o praticante e não causa dano fora de seus limites. Uma nova utilização encerra o Domínio anterior.",
+    "niveisSaoQuantidade": false,
+    "note": "",
     "levels": [
       {
         "level": 1,
@@ -36,6 +37,7 @@
           "pdr": null,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -70,8 +72,9 @@
         "requires": [],
         "choice": [],
         "unresolved": [],
-        "source": "Respiração do Sonhos.md",
-        "note": "Nível 1: Indisponível."
+        "source": "Respiração do Sonhos.md:L218",
+        "note": "Nível 1: Indisponível.",
+        "maneuver": null
       },
       {
         "level": 2,
@@ -79,12 +82,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Sonhos.md",
+        "mechanic": "ataque-area",
         "cost": {
           "pdr": 5,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -102,8 +105,41 @@
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
-        "test": null,
+        "damage": [
+          {
+            "dice": "2d6",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Concussão",
+            "scope": "area",
+            "when": "inicio-do-turno",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": {
+          "attr": "SAB",
+          "cd": {
+            "base": 10,
+            "attrs": [
+              "SAB"
+            ],
+            "levelHalf": false,
+            "fromRoll": "",
+            "perDamage": null
+          },
+          "onSuccess": "metade",
+          "onFail": "dano",
+          "once": "nenhum",
+          "who": "alvo"
+        },
         "apply": [],
         "buff": [],
         "resource": [],
@@ -113,14 +149,21 @@
           "perRound": null,
           "cooldown": null
         },
-        "area": null,
+        "area": {
+          "shape": "circulo",
+          "radius": 5,
+          "length": null,
+          "maxTargets": null,
+          "includesAllies": false,
+          "turns": 3
+        },
         "move": null,
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 2: 2d6 de dano Concussivo por turno. 5 PDR."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração do Sonhos.md:L220",
         "note": "Nível 2: 2d6 de dano Concussivo por turno. 5 PDR."
       },
       {
@@ -129,12 +172,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Sonhos.md",
+        "mechanic": "ataque-area",
         "cost": {
           "pdr": 6,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -152,9 +195,59 @@
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
-        "test": null,
-        "apply": [],
+        "damage": [
+          {
+            "dice": "3d6",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Concussão",
+            "scope": "area",
+            "when": "inicio-do-turno",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": {
+          "attr": "SAB",
+          "cd": {
+            "base": 10,
+            "attrs": [
+              "SAB"
+            ],
+            "levelHalf": false,
+            "fromRoll": "",
+            "perDamage": null
+          },
+          "onSuccess": "metade",
+          "onFail": "dano-e-status",
+          "once": "nenhum",
+          "who": "alvo"
+        },
+        "apply": [
+          {
+            "status": "desorientado",
+            "dice": "",
+            "flat": 0,
+            "amountAttrs": [],
+            "perTurn": false,
+            "duration": {
+              "turns": 1,
+              "until": ""
+            },
+            "stacking": "nenhum",
+            "condition": "falha-no-teste",
+            "once": true,
+            "test": null,
+            "recover": ""
+          }
+        ],
         "buff": [],
         "resource": [],
         "limits": {
@@ -163,14 +256,21 @@
           "perRound": null,
           "cooldown": null
         },
-        "area": null,
+        "area": {
+          "shape": "circulo",
+          "radius": 5,
+          "length": null,
+          "maxTargets": null,
+          "includesAllies": false,
+          "turns": 3
+        },
         "move": null,
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 3: 3d6 de dano Concussivo por turno. 6 PDR."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração do Sonhos.md:L222",
         "note": "Nível 3: 3d6 de dano Concussivo por turno. 6 PDR."
       },
       {
@@ -179,12 +279,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Sonhos.md",
+        "mechanic": "ataque-area",
         "cost": {
           "pdr": 7,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -202,9 +302,59 @@
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
-        "test": null,
-        "apply": [],
+        "damage": [
+          {
+            "dice": "4d6",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Concussão",
+            "scope": "area",
+            "when": "inicio-do-turno",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": {
+          "attr": "SAB",
+          "cd": {
+            "base": 10,
+            "attrs": [
+              "SAB"
+            ],
+            "levelHalf": false,
+            "fromRoll": "",
+            "perDamage": null
+          },
+          "onSuccess": "metade",
+          "onFail": "dano-e-status",
+          "once": "nenhum",
+          "who": "alvo"
+        },
+        "apply": [
+          {
+            "status": "desorientado",
+            "dice": "",
+            "flat": 0,
+            "amountAttrs": [],
+            "perTurn": false,
+            "duration": {
+              "turns": 1,
+              "until": ""
+            },
+            "stacking": "nenhum",
+            "condition": "falha-no-teste",
+            "once": true,
+            "test": null,
+            "recover": ""
+          }
+        ],
         "buff": [],
         "resource": [],
         "limits": {
@@ -213,21 +363,30 @@
           "perRound": null,
           "cooldown": null
         },
-        "area": null,
+        "area": {
+          "shape": "circulo",
+          "radius": 5,
+          "length": null,
+          "maxTargets": null,
+          "includesAllies": false,
+          "turns": 3
+        },
         "move": null,
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 4: 4d6 de dano Concussivo por turno. 7 PDR."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração do Sonhos.md:L224",
         "note": "Nível 4: 4d6 de dano Concussivo por turno. 7 PDR."
       }
     ],
     "variants": [],
     "effects": [],
     "uncertain": [],
-    "unresolved": [],
+    "unresolved": [
+      "L235: uma nova utilização encerra o Domínio anterior: encerramento de área sem campo."
+    ],
     "source": "Respiração do Sonhos.md"
   },
   "folder": "6cafa36ed3e82c28",

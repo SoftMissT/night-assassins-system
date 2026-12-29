@@ -3,7 +3,7 @@
   "_key": "!items!2412711b3b8f6b74",
   "name": "6ª Forma - Névoa sob o Luar",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_nevoa.webp",
   "system": {
     "breathing": "nevoa",
     "catalogId": "nevoa_06",
@@ -23,6 +23,7 @@
     },
     "requiredBreathingLevel": 1,
     "levelsShared": false,
+    "niveisSaoQuantidade": false,
     "note": "",
     "levels": [
       {
@@ -36,6 +37,7 @@
           "pdr": 4,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -95,6 +97,7 @@
         "requires": [],
         "choice": [],
         "unresolved": [],
+        "maneuver": null,
         "source": "Respiração da Névoa.md:L189; Respiração da Névoa.md:L187; Respiração da Névoa.md:L197; Respiração da Névoa.md:L199; Respiração da Névoa.md:L201",
         "note": "Nível 1 - Ataca inimigos em cone de 6 metros. Cada alvo atingido sofre 4d6 Cortante. 4 PDR."
       },
@@ -109,6 +112,7 @@
           "pdr": 5,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -168,6 +172,7 @@
         "requires": [],
         "choice": [],
         "unresolved": [],
+        "maneuver": null,
         "source": "Respiração da Névoa.md:L191; Respiração da Névoa.md:L187; Respiração da Névoa.md:L197; Respiração da Névoa.md:L199; Respiração da Névoa.md:L201",
         "note": "Nível 2 - O dano por alvo aumenta para 5d6 Cortante. 5 PDR."
       },
@@ -182,6 +187,7 @@
           "pdr": 6,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -241,6 +247,7 @@
         "requires": [],
         "choice": [],
         "unresolved": [],
+        "maneuver": null,
         "source": "Respiração da Névoa.md:L193; Respiração da Névoa.md:L187; Respiração da Névoa.md:L197; Respiração da Névoa.md:L199; Respiração da Névoa.md:L201",
         "note": "Nível 3 - O dano por alvo aumenta para 6d6 Cortante. 6 PDR."
       },
@@ -255,6 +262,7 @@
           "pdr": 7,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -314,6 +322,7 @@
         "requires": [],
         "choice": [],
         "unresolved": [],
+        "maneuver": null,
         "source": "Respiração da Névoa.md:L195; Respiração da Névoa.md:L187; Respiração da Névoa.md:L197; Respiração da Névoa.md:L199; Respiração da Névoa.md:L201",
         "note": "Nível 4 - O dano por alvo aumenta para 8d6 Cortante. 7 PDR."
       }

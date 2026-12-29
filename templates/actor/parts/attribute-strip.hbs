@@ -1,21 +1,29 @@
-{{!-- Faixa única de atributos. Sem asInput: cada atributo é um botão de teste (Caçador).
-      Com asInput=true (Oni): cada atributo é um campo numérico, `editable` controla só o campo (estrutura travada),
-      e um botão de teste fica ao lado, sempre ativo. --}}
+{{!-- Faixa única de atributos. Cada atributo é uma caixa só, com o nome e o número centralizados.
+      Sem asInput (Caçador) e com asInput travado (Oni): a caixa inteira é o botão de teste.
+      Com asInput e editable (Oni destravado): o número é o campo da base, e o nome vira o botão de teste,
+      porque o campo não pode ser o botão. --}}
 <div class="nas-attrs" role="group" aria-label="Atributos">
   {{#each attributes}}
   {{#if ../asInput}}
+  {{#if ../editable}}
   <div class="nas-attr-cell">
-    <label class="nas-attr" style="--nas-accent:{{color}}" data-tooltip="{{full}}">
-      <span class="nas-attr-name">{{name}}</span>
-      <input class="nas-attr-value" type="number" min="0" max="12" name="system.attributes.{{id}}" value="{{value}}" aria-label="{{full}}" {{#unless ../editable}}disabled{{/unless}}>
-    </label>
-    <button type="button" class="nas-attr-roll" data-action="attribute" data-attribute="{{id}}" aria-label="Testar {{full}}: {{total}}" data-tooltip="Testar {{full}} ({{total}})"><i class="fa-solid fa-dice-d20" aria-hidden="true"></i></button>
+    <div class="nas-attr nas-attr-field" style="--nas-accent:{{color}}" data-tooltip="{{full}}">
+      <button type="button" class="nas-attr-name" data-action="attribute" data-attribute="{{id}}" aria-label="Testar {{full}}: {{total}}" data-tooltip="Testar {{full}} ({{total}})">{{name}}</button>
+      <input class="nas-attr-value" type="number" min="0" max="12" name="system.attributes.{{id}}" value="{{value}}" aria-label="{{full}}">
+    </div>
   </div>
+  {{else}}
+  <div class="nas-attr-cell">
+    <button type="button" class="nas-attr" style="--nas-accent:{{color}}" data-action="attribute" data-attribute="{{id}}" aria-label="Testar {{full}}: {{total}}" data-tooltip="Testar {{full}} ({{total}})">
+      <span class="nas-attr-name">{{name}}</span>
+      <strong class="nas-attr-value">{{total}}</strong>
+    </button>
+  </div>
+  {{/if}}
   {{else}}
   <button type="button" class="nas-attr" style="--nas-accent:{{color}}" data-action="attribute" data-attribute="{{id}}" aria-label="Testar {{full}}: {{total}}" data-tooltip="Testar {{full}} ({{sources}})">
     <span class="nas-attr-name">{{name}}</span>
     <strong class="nas-attr-value">{{total}}</strong>
-    <i class="fa-solid fa-dice-d20 nas-attr-die" aria-hidden="true"></i>
   </button>
   {{/if}}
   {{/each}}

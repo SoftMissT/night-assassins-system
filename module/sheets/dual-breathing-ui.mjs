@@ -3,7 +3,7 @@
  * No Foundry globals here, so tests/dual-breathing-sheet.test.mjs runs it in Node.
  * Rules live in core/dual-breathing.mjs; texts are lang keys (NA.Dual.*).
  */
-import { BREATHINGS, formsFor } from '../core/breathing.mjs';
+import { formsFor, isOutOfPatch, patchBreathingsFor } from '../core/breathing.mjs';
 import { CLASS_IDS } from '../core/classes.mjs';
 import {
     COMPATIBLE,
@@ -15,7 +15,6 @@ import {
     pairCompatibility,
     validateSecondary,
 } from '../core/dual-breathing.mjs';
-
 export const VARIATION_TYPES = Object.freeze(['menor', 'derivada', 'composta']);
 export const VARIATION_TRAITS = Object.freeze([
     'elemento',
@@ -26,7 +25,11 @@ export const VARIATION_TRAITS = Object.freeze([
     'ritmo',
 ]);
 /** Traits each type may combine. A Composta by "Execução condicional" records none of these. */
-const TRAIT_LIMIT = Object.freeze({ menor: 1, derivada: 2, composta: 1 });
+const TRAIT_LIMIT = Object.freeze({
+    menor: 1,
+    derivada: 2,
+    composta: 1,
+});
 /** Traits the rule leaves out of a type (Classes.md §5). */
 const TRAIT_EXCLUDED = Object.freeze({
     menor: ['defesa'],
@@ -42,7 +45,6 @@ const TEXT_FIELDS = Object.freeze([
     'limitation',
     'description',
 ]);
-
 const COMPAT_KEYS = Object.freeze({
     [COMPATIBLE]: 'NA.Dual.Compat.compativel',
     [INCOMPATIBLE]: 'NA.Dual.Compat.incompativel',
@@ -54,25 +56,35 @@ const traitKey = (trait) => `NA.Dual.Trait.${trait}`;
 const sideKey = (side) => `NA.Dual.Side.${side}`;
 const errorKey = (code) => `NA.Dual.Error.${code}`;
 const escapeHtml = (text) => String(text ?? '').replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
-
 /** Primária and Secundária of an actor's system data: the resolved Breathing, or the stored text. */
 const primaryRef = (system) => system.derived.breathing ?? system.breathing ?? '';
 const secondaryRef = (system) =>
     system.derived.secondaryBreathing ?? system.secondaryBreathing ?? '';
 const refName = (ref) => (typeof ref === 'string' ? ref : (ref?.name ?? ''));
-
 /**
  * Options of a Breathing select: catalog, the character's own one and whatever is stored.
  * The stored value is always listed, so saving another field of the form never erases it.
  */
 export function breathingOptions({ stored = '', custom = null, exclude = '' } = {}) {
     const ownName = custom?.forms?.length ? String(custom.name ?? '').trim() : '';
-    const list = BREATHINGS.map((b) => ({ name: b.name, own: false }));
+    // Escolha nova: só o patch atual. A Respiração já guardada entra pela regra abaixo, mesmo fora do patch.
+    const list = patchBreathingsFor(refName(stored)).map((b) => ({
+        name: b.name,
+        own: false,
+    }));
     for (const name of [ownName, refName(stored)]) {
         if (!name) continue;
         const known = list.find((o) => breathingId(o.name) === breathingId(name));
-        if (!known) list.push({ name, own: name === ownName });
-        else if (name === ownName) Object.assign(known, { name, own: true });
+        if (!known)
+            list.push({
+                name,
+                own: name === ownName,
+            });
+        else if (name === ownName)
+            Object.assign(known, {
+                name,
+                own: true,
+            });
     }
     const current = breathingId(stored);
     const excluded = breathingId(exclude);
@@ -82,7 +94,6 @@ export function breathingOptions({ stored = '', custom = null, exclude = '' } = 
         disabled: !!excluded && breathingId(o.name) === excluded && breathingId(o.name) !== current,
     }));
 }
-
 /**
  * Update that drops the approvals of a pair once one of its Breathings changes: what the Mestre
  * approved was that pair. Empty when nothing changed.
@@ -90,7 +101,11 @@ export function breathingOptions({ stored = '', custom = null, exclude = '' } = 
 export function pairResetUpdate(system, previous, next) {
     if (breathingId(previous) === breathingId(next)) return {};
     return {
-        'system.breathingPair': { compat: UNDEFINED_COMPAT, compatNote: '', approved: false },
+        'system.breathingPair': {
+            compat: UNDEFINED_COMPAT,
+            compatNote: '',
+            approved: false,
+        },
         'system.variations': (system.variations ?? []).map((v) => ({
             ...v,
             traits: [...(v.traits ?? [])],
@@ -98,7 +113,6 @@ export function pairResetUpdate(system, previous, next) {
         })),
     };
 }
-
 /** Update for a new Secundária (`name` may be empty), or the lang keys of why it was refused. */
 export function secondaryUpdate(system, name) {
     const next = String(name ?? '').trim();
@@ -108,7 +122,12 @@ export function secondaryUpdate(system, name) {
             secondary: next,
             classId: system.classId,
         });
-        if (errors.length) return { ok: false, errors: errors.map(errorKey), update: null };
+        if (errors.length)
+            return {
+                ok: false,
+                errors: errors.map(errorKey),
+                update: null,
+            };
     }
     return {
         ok: true,
@@ -119,7 +138,6 @@ export function secondaryUpdate(system, name) {
         },
     };
 }
-
 /** Per type: registered, allowed and free. Entries over the limit are kept and flagged. */
 export function slotUsage(variations = [], slots = {}) {
     return VARIATION_TYPES.map((type) => {
@@ -135,20 +153,26 @@ export function slotUsage(variations = [], slots = {}) {
         };
     });
 }
-
 /** Types offered by the dialog: those with a free slot, plus the current type of the entry in edition. */
 export function allowedTypes(variations, slots, currentType = null) {
     return slotUsage(variations, slots)
         .filter((s) => s.free > 0 || s.type === currentType)
         .map((s) => s.type);
 }
-
 /** Techniques a Variação can start from: unlocked active Forms of each Breathing, by its own level. */
 export function baseFormGroups(system) {
     const d = system.derived;
     return [
-        { side: 'primaria', source: d.breathing, level: d.breathingLevel },
-        { side: 'secundaria', source: d.secondaryBreathing, level: d.secondaryLevel },
+        {
+            side: 'primaria',
+            source: d.breathing,
+            level: d.breathingLevel,
+        },
+        {
+            side: 'secundaria',
+            source: d.secondaryBreathing,
+            level: d.secondaryLevel,
+        },
     ].map(({ side, source, level }) => ({
         side,
         label: sideKey(side),
@@ -156,19 +180,35 @@ export function baseFormGroups(system) {
         forms: source
             ? formsFor(source, level)
                   .filter((f) => f.unlocked && !f.passive)
-                  .map((f) => ({ id: f.id, name: f.name }))
+                  .map((f) => ({
+                      id: f.id,
+                      name: f.name,
+                  }))
             : [],
     }));
 }
-
 /** Extra cost of a Variação over its base technique. A Composta depends on two techniques: `formula`. */
 export function variationCost(variation, compat) {
     if (variation.type === 'composta')
-        return { formula: true, pdr: 0, pdv: 0, pending: compat === UNDEFINED_COMPAT };
-    const cost = extraCost({ kind: 'variacao', type: variation.type }, compat);
-    return { ...cost, pdr: cost.pdr + (Number(variation.extraCost) || 0), formula: false };
+        return {
+            formula: true,
+            pdr: 0,
+            pdv: 0,
+            pending: compat === UNDEFINED_COMPAT,
+        };
+    const cost = extraCost(
+        {
+            kind: 'variacao',
+            type: variation.type,
+        },
+        compat
+    );
+    return {
+        ...cost,
+        pdr: cost.pdr + (Number(variation.extraCost) || 0),
+        formula: false,
+    };
 }
-
 /** Id not used by any registered Variação. */
 export function newVariationId(
     variations = [],
@@ -180,7 +220,6 @@ export function newVariationId(
         if (!taken.has(id)) return id;
     }
 }
-
 /** Draft of a new Variação, or a copy of a stored one, in the shape the dialog reads. */
 export function toDraft(variation = {}, type = 'menor') {
     return {
@@ -192,14 +231,17 @@ export function toDraft(variation = {}, type = 'menor') {
         approved: variation.approved === true,
     };
 }
-
 /** `primaria:<formId>` → side and Form. Form ids may contain ":". */
 function parseBase(base) {
     const [side, ...rest] = String(base ?? '').split(':');
     const formId = rest.join(':');
-    return SIDES.includes(side) && formId ? { side, formId } : null;
+    return SIDES.includes(side) && formId
+        ? {
+              side,
+              formId,
+          }
+        : null;
 }
-
 /**
  * Validates a draft and returns the WHOLE new `system.variations` array (Foundry replaces arrays;
  * updating by index would corrupt it). `id` null creates. Only the Mestre approves: an edit by the
@@ -209,8 +251,12 @@ export function saveVariation(system, draft, { id = null, isGM = false, random }
     const variations = system.variations ?? [];
     const previous = id ? variations.find((v) => v.id === id) : null;
     const errors = [];
-    if (id && !previous) return { ok: false, errors: [errorKey('removida')], variations: null };
-
+    if (id && !previous)
+        return {
+            ok: false,
+            errors: [errorKey('removida')],
+            variations: null,
+        };
     const text = Object.fromEntries(
         TEXT_FIELDS.map((key) => [key, String(draft[key] ?? '').trim()])
     );
@@ -221,7 +267,6 @@ export function saveVariation(system, draft, { id = null, isGM = false, random }
         !allowedTypes(variations, system.derived.variationSlots, previous?.type).includes(type)
     )
         errors.push('vaga');
-
     const base = parseBase(draft.base);
     const unlocked =
         !!base &&
@@ -232,7 +277,6 @@ export function saveVariation(system, draft, { id = null, isGM = false, random }
         !!base && previous?.baseBreathing === base.side && previous?.baseFormId === base.formId;
     if (!unlocked && !kept) errors.push('base');
     if (!refName(secondaryRef(system))) errors.push('secundaria-ausente');
-
     const traits = [...new Set(draft.traits ?? [])].filter((t) => VARIATION_TRAITS.includes(t));
     if (type) {
         if (type !== 'composta' && !traits.length) errors.push('traco');
@@ -240,8 +284,12 @@ export function saveVariation(system, draft, { id = null, isGM = false, random }
         if (traits.some((t) => TRAIT_EXCLUDED[type].includes(t))) errors.push(`traco-${type}`);
     }
     if (!text.limitation) errors.push(type === 'composta' ? 'preco' : 'limitacao');
-    if (errors.length) return { ok: false, errors: errors.map(errorKey), variations: null };
-
+    if (errors.length)
+        return {
+            ok: false,
+            errors: errors.map(errorKey),
+            variations: null,
+        };
     const entry = {
         ...text,
         id: previous?.id ?? newVariationId(variations, random),
@@ -262,10 +310,8 @@ export function saveVariation(system, draft, { id = null, isGM = false, random }
             : [...variations, entry],
     };
 }
-
 /** The whole array without `id`. */
 export const removeVariation = (variations = [], id) => variations.filter((v) => v.id !== id);
-
 /** View model of the panel, or null when the class is another one. */
 export function dualBreathingContext(system, { editable = false, isGM = false } = {}) {
     if (system.classId !== CLASS_IDS.duasRespiracoes) return null;
@@ -301,7 +347,8 @@ export function dualBreathingContext(system, { editable = false, isGM = false } 
             custom: system.customSecondaryBreathing,
             exclude: primary,
         }),
-        hasOwn: !!system.customSecondaryBreathing?.forms?.length,
+        // Secundária guardada fora do patch atual: segue valendo, só avisa.
+        secondaryOutOfPatch: hasSecondary && isOutOfPatch(refName(secondary)),
         errors: hasSecondary ? check.errors.map(errorKey) : [],
         warnings: hasSecondary ? check.warnings.map((code) => `NA.Dual.Warning.${code}`) : [],
         compat: {
@@ -317,7 +364,11 @@ export function dualBreathingContext(system, { editable = false, isGM = false } 
                 selected: id === system.breathingPair.compat,
             })),
         },
-        cost: { pdr: pair.cost.pdr, pdv: pair.cost.pdv, pending: pair.pending },
+        cost: {
+            pdr: pair.cost.pdr,
+            pdv: pair.cost.pdv,
+            pending: pair.pending,
+        },
         slots,
         overLimit: slots.some((s) => s.over),
         canAdd: editable && unlocked && hasSecondary && check.ok && slots.some((s) => s.free > 0),
@@ -338,7 +389,6 @@ export function dualBreathingContext(system, { editable = false, isGM = false } 
         }),
     };
 }
-
 /** Body of the add/edit dialog. `t` translates lang keys; every stored text is escaped. */
 export function variationFormHtml(draft, { types, groups, isGM = false, t }) {
     const text = (key) => escapeHtml(t(key));

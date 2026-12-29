@@ -1,38 +1,88 @@
 <div class="oni-creation">
   <section class="panel">
-    <h3><i>◆</i>Origem, nível e especialização</h3>
+    <h3><i>◆</i>Tipo, origem, nível e especialização</h3>
     <div class="fields">
+      <label>Modo de criação<select data-field="creationType">{{#each creationTypes}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{name}}</option>{{/each}}</select></label>
       <label>Origem<select data-field="originId"><option value="">—</option>{{#each origins}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{name}}</option>{{/each}}</select></label>
-      <label>Nível<input type="number" min="1" max="20" value="{{level}}" data-field="level"></label>
+      <label>Nível<input type="number" min="1" max="{{maxLevel}}" value="{{level}}" data-field="level"></label>
       <label>Especialização<select data-field="specializationId"><option value="">—</option>{{#each specializations}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{name}}</option>{{/each}}</select></label>
     </div>
-    {{#if origin}}<p class="hint">Passiva: {{origin.passive}} · Habilidade 1: {{origin.ability}}</p>{{/if}}
+    {{#if isCorrupted}}
+      <div class="fields corrupted">
+        <label>Nível de Queda<input type="number" min="1" max="20" value="{{fallLevel}}" data-field="fallLevel"></label>
+        <label>PDR Máximo Anterior<input type="number" min="0" value="{{formerPdrMax}}" data-field="formerPdrMax"></label>
+      </div>
+    {{/if}}
+    {{#if origin}}
+      <div class="oni-creation-passive">
+        <p class="hint"><strong>Passiva: {{origin.passive}}</strong> · Habilidade 1: {{origin.ability}}</p>
+        <div class="oni-text">{{{origin.passiveHtml}}}</div>
+      </div>
+    {{/if}}
+  </section>
+
+  {{#if isMinion}}
+    <section class="panel">
+      <h3><i>◆</i>Minion Oni (Criação Rápida)</h3>
+      <div class="fields">
+        <label>Tipo de Minion<select data-field="minionTier">{{#each minionTiers}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{name}}</option>{{/each}}</select></label>
+        <label>Pacote de atributos<select data-field="minionPackage">{{#each minionPackages}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{name}}</option>{{/each}}</select></label>
+        <label>Ataque básico<select data-field="minionAttack">{{#each minionAttacks}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{name}}</option>{{/each}}</select></label>
+        <label>Fraqueza simples<select data-field="minionWeakness">{{#each minionWeaknesses}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{value}}</option>{{/each}}</select></label>
+      </div>
+      <div class="fields">
+        <label>Traço de Oni (opcional)<input type="text" value="{{minionTrait}}" placeholder="Ex.: Regeneração Fraca, Empurrão Bruto..." data-field="minionTrait"></label>
+      </div>
+      <p class="hint">Atributos do pacote: {{#each finals}}{{id}} {{value}} · {{/each}}</p>
+    </section>
+  {{else}}
+    <section class="panel">
+      <h3><i>◆</i>Reserva de atributos</h3>
+      <p class="hint">Reserva {{pool}}: cada valor entra uma vez, teto {{cap}}. Pontos de atributo ganhos até o nível {{level}}: {{pointsUpTo}}, a distribuir na ficha depois da criação.</p>
+      <div class="fields">
+        {{#each attributes}}
+          <label>{{full}} ({{id}})<select data-field="att_{{id}}">{{#each options}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{value}}</option>{{/each}}</select></label>
+        {{/each}}
+      </div>
+    </section>
+
+    <section class="panel">
+      <h3><i>◆</i>+{{bonusValue}} em três atributos diferentes</h3>
+      <p class="hint">Depois da reserva, escolha três atributos diferentes para receber +{{bonusValue}} cada. Não é permitido repetir um atributo.</p>
+      <div class="fields">
+        {{#each bonusSlots}}
+          <label>{{label}}<select data-field="{{field}}">{{#each options}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{name}}</option>{{/each}}</select></label>
+        {{/each}}
+      </div>
+      <p class="hint">Total final: {{#each finals}}{{id}} {{value}} · {{/each}}</p>
+    </section>
+  {{/if}}
+
+  <section class="panel oni-creation-preview">
+    <h3><i>◆</i>Prévia de PDV / PDK iniciais</h3>
+    {{#if preview.valid}}
+      <dl class="readouts">
+        <div><dt>{{#if preview.isMinion}}PDV de Minion{{else}}PDV inicial (Nível 1){{/if}}</dt><dd>{{preview.pdv}}</dd></div>
+        <div><dt>{{#if preview.isMinion}}PDK de Cena{{else}}PDK inicial (Nível 1){{/if}}</dt><dd>{{preview.pdk}}</dd></div>
+        {{#unless preview.isMinion}}<div><dt>PDK no nível {{level}}</dt><dd>{{preview.levelPdk}}</dd></div>{{/unless}}
+      </dl>
+    {{else}}
+      <p class="hint">Escolha uma Origem para calcular a prévia de PDV e PDK iniciais.</p>
+    {{/if}}
   </section>
 
   <section class="panel">
-    <h3><i>◆</i>Reserva de atributos</h3>
-    <p class="hint">Reserva {{pool}}: cada valor entra uma vez, teto {{cap}}. Pontos de atributo ganhos até o nível {{level}}: {{pointsUpTo}}, a distribuir na ficha depois da criação.</p>
+    <h3><i>◆</i>Kekkijutsu inicial <span class="meta">compêndio · {{kekkijutsuEligibility.scaleHint}}</span></h3>
+    <p class="hint">{{kekkijutsuEligibility.reason}}</p>
     <div class="fields">
-      {{#each attributes}}
-        <label>{{full}} ({{id}})<select data-field="att_{{id}}">{{#each options}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{value}}</option>{{/each}}</select></label>
-      {{/each}}
+      <label>Kekkijutsu do compêndio (opcional)<select data-field="kekkijutsuId"><option value="">— Nenhum (opcional) —</option>{{#each kekkijutsus}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{name}} ({{scale}} · {{cost}} PDK)</option>{{/each}}</select></label>
     </div>
-  </section>
-
-  <section class="panel">
-    <h3><i>◆</i>+{{bonusValue}} em três atributos diferentes</h3>
-    <p class="hint">Depois da reserva, escolha três atributos diferentes para receber +{{bonusValue}} cada. Não é permitido repetir um atributo.</p>
-    <div class="fields">
-      {{#each bonusSlots}}
-        <label>{{label}}<select data-field="{{field}}">{{#each options}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{name}}</option>{{/each}}</select></label>
-      {{/each}}
-    </div>
-    <p class="hint">Total final: {{#each finals}}{{id}} {{value}} · {{/each}}</p>
   </section>
 
   {{#if errors.length}}<p class="warn">{{#each errors}}{{this}} {{/each}}</p>{{/if}}
 
   <footer class="oni-creation-actions">
+    <button type="button" class="add cancel" data-action="cancel">Cancelar</button>
     <button type="button" class="add" data-action="apply" {{#unless ok}}disabled{{/unless}}>Gravar no Oni</button>
   </footer>
 </div>

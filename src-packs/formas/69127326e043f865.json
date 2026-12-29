@@ -1,0 +1,54 @@
+{
+  "_id": "69127326e043f865",
+  "_key": "!items!69127326e043f865",
+  "name": "Passiva Especial - Ações do Lobo Cinzento",
+  "type": "breathing-passive",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_lobo.webp",
+  "system": {
+    "breathing": "lobo",
+    "order": 3,
+    "name": "Passiva Especial - Ações do Lobo Cinzento",
+    "nameJp": "",
+    "sheet": "Respiração do Lobo.md:Respiração do Lobo.md:L92-L139",
+    "kind": "passiva",
+    "note": "",
+    "effects": [
+      {
+        "name": "Morder",
+        "note": "Ataque contra inimigo adjacente, com a rolagem normal de Acerto e o dano do nível; se acertar, pode aplicar Marcação da Presa (L96-L100)"
+      },
+      {
+        "name": "Cercar",
+        "note": "Ataque substituído por manobra: próximo ataque de um aliado contra o alvo cercado recebe +1 em Acerto até o próximo turno do familiar (L102-L112)"
+      },
+      {
+        "name": "Vigiar",
+        "note": "Ataque substituído por manobra defensiva: aliado recebe +1 (Níveis 1 e 2) ou +2 (Níveis 3 e 4) em Esquiva ou Bloqueio (L117-L129)"
+      },
+      {
+        "name": "Farejar",
+        "note": "Ataque substituído por investigação: teste de SAB contra a dificuldade do Mestre; sucesso revela trilha ou odor (L131-L139)"
+      }
+    ],
+    "uncertain": [],
+    "unresolved": [
+      "L114: Cercar Nível 3: aliado a até 9 m do inimigo, não só adjacente: alcance sem campo.",
+      "L115: Cercar Nível 4: se o ataque beneficiado acertar, o alvo também recebe Desequilibrado, uma vez por ativação: condição sem campo; não aplicado.",
+      "L129: a duração de Vigiar vai até o início do próximo turno do familiar ou até a primeira Defesa: duração condicional sem campo."
+    ],
+    "source": "Respiração do Lobo.md:L96;L100;L102;L110;L114;L117;L125;L131;L139",
+    "resources": [],
+    "states": [],
+    "limits": {
+      "perTurn": null,
+      "perCombat": null,
+      "perRound": null,
+      "cooldown": null
+    }
+  },
+  "folder": "9ce96fe9e40ac2c5",
+  "sort": 30,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

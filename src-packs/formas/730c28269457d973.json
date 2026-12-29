@@ -3,7 +3,7 @@
   "_key": "!items!730c28269457d973",
   "name": "10ª Forma - Domínio da Morte Venenosa",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_veneno.webp",
   "system": {
     "breathing": "veneno",
     "catalogId": "",
@@ -11,9 +11,9 @@
     "groupKey": "",
     "variantLabel": "",
     "order": 10,
-    "name": "Domínio da Morte Venenosa",
-    "nameJp": "",
-    "sheet": "Respiração do Veneno.md:324",
+    "name": "10ª Forma - Domínio da Morte Venenosa",
+    "nameJp": "Jū no Kata - Dokudoku no Ryōiki",
+    "sheet": "Respiração do Veneno.md:L324-L343",
     "maneuver": {
       "label": "Completa",
       "mode": "one",
@@ -23,7 +23,8 @@
     },
     "requiredBreathingLevel": 3,
     "levelsShared": false,
-    "note": "Jū no Kata - Dokudoku no Ryōiki Tipo de Manobra: Completa Limite: Uma vez por combate. O praticante libera simultaneamente as três câmaras do Reservatório Venefício, formando uma zona material de névoa, gotas corrosivas e espinhos suspensos ao redor de um ponto que possa alcançar com a arma ou um disparo. A área não atravessa Cobertura Total. O efeito inicial é resolvido por VIT (C.D. 12 + CAR) para todas as criaturas atingidas. Em sucesso, recebem metade do dano inicial e nenhuma Dose; em falha, recebem o dano integral e as Doses descritas. A exposição acontece quando uma criatura entra ou inicia seu turno na área. Não gera Doses extras e não ocorre imediatamente apenas porque a área foi criada sob o alvo. O dano ambiental desta Forma não ultrapassa uma ocorrência por rodada contra cada criatura, mesmo que outras nuvens do usuário ocupem parte do mesmo espaço. A área é perigosa para todos, inclusive aliados, mas o usuário pode, no momento da ativação, deixar até dois corredores de 1,5 metro de largura livres da nuvem; criaturas nesses corredores não são atingidas pelo efeito inicial nem pela exposição enquanto permanecerem neles. Os corredores permanecem na mesma posição durante a duração, não protegem quem sair deles e não impedem que inimigos também os utilizem. O usuário ignora suas próprias toxinas pela passiva Imunidade Alta. A técnica não altera as regras do Veneno do Usuário, não remove imunidade a Envenenamento e não impede automaticamente que um Oni utilize Kekkijutsu.",
+    "niveisSaoQuantidade": false,
+    "note": "",
     "levels": [
       {
         "level": 1,
@@ -36,6 +37,7 @@
           "pdr": null,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -70,8 +72,9 @@
         "requires": [],
         "choice": [],
         "unresolved": [],
-        "source": "Respiração do Veneno.md",
-        "note": "Nível 1 - Não é possível utilizar esta técnica."
+        "source": "Respiração do Veneno.md:L334",
+        "note": "Nível 1 - Não é possível utilizar esta técnica.",
+        "maneuver": null
       },
       {
         "level": 2,
@@ -84,6 +87,7 @@
           "pdr": null,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -118,8 +122,9 @@
         "requires": [],
         "choice": [],
         "unresolved": [],
-        "source": "Respiração do Veneno.md",
-        "note": "Nível 2 - Não é possível utilizar esta técnica."
+        "source": "Respiração do Veneno.md:L335",
+        "note": "Nível 2 - Não é possível utilizar esta técnica.",
+        "maneuver": null
       },
       {
         "level": 3,
@@ -127,12 +132,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Veneno.md",
+        "mechanic": "ataque-area",
         "cost": {
           "pdr": 8,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -150,25 +155,103 @@
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
-        "test": null,
+        "damage": [
+          {
+            "dice": "6d10",
+            "flat": 0,
+            "attrs": [
+              "CAR"
+            ],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Envenenamento",
+            "scope": "area",
+            "when": "sempre",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          },
+          {
+            "dice": "2d8",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Envenenamento",
+            "scope": "area",
+            "when": "inicio-do-turno",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": {
+          "attr": "VIT",
+          "cd": {
+            "base": 12,
+            "attrs": [
+              "CAR"
+            ],
+            "levelHalf": false,
+            "fromRoll": "",
+            "perDamage": null
+          },
+          "onSuccess": "metade",
+          "onFail": "dano",
+          "once": "por-execucao",
+          "who": "alvo"
+        },
         "apply": [],
         "buff": [],
-        "resource": [],
+        "resource": [
+          {
+            "name": "Doses de Contaminação",
+            "target": "inimigo",
+            "gain": 2,
+            "spend": 0,
+            "cap": null,
+            "when": "falha-no-teste",
+            "per": null,
+            "condition": "",
+            "mode": "",
+            "dice": "",
+            "attrs": [],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
         "limits": {
           "perTurn": null,
-          "perCombat": null,
+          "perCombat": 1,
           "perRound": null,
           "cooldown": null
         },
-        "area": null,
+        "area": {
+          "shape": "circulo",
+          "radius": 4.5,
+          "length": null,
+          "maxTargets": null,
+          "includesAllies": true,
+          "turns": 2
+        },
         "move": null,
         "range": null,
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 3 - Cria uma área de 4,5 metros de raio. O efeito inicial causa 6d10 + CAR de Dano de Envenenamento e aplica 2 Doses de Contaminação a cada alvo que falhar. A área permanece até o início do segundo turno seguinte do usuário e causa 2d8 de Envenenamento por exposição, uma vez por rodada. 8 PDR."
+          "L336: em falha, 2 Doses por alvo (no recurso acima); exposição de 2d8 uma vez por rodada, ao entrar ou iniciar o turno na área."
         ],
+        "maneuver": null,
+        "source": "Respiração do Veneno.md:L336; Respiração do Veneno.md:L328; Respiração do Veneno.md:L330; Respiração do Veneno.md:L332; Respiração do Veneno.md:L339; Respiração do Veneno.md:L341",
         "note": "Nível 3 - Cria uma área de 4,5 metros de raio. O efeito inicial causa 6d10 + CAR de Dano de Envenenamento e aplica 2 Doses de Contaminação a cada alvo que falhar. A área permanece até o início do segundo turno seguinte do usuário e causa 2d8 de Envenenamento por exposição, uma vez por rodada. 8 PDR."
       },
       {
@@ -177,12 +260,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Veneno.md",
+        "mechanic": "ataque-area",
         "cost": {
           "pdr": 10,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -200,32 +283,116 @@
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
-        "test": null,
+        "damage": [
+          {
+            "dice": "9d10",
+            "flat": 0,
+            "attrs": [
+              "CAR"
+            ],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Envenenamento",
+            "scope": "area",
+            "when": "sempre",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          },
+          {
+            "dice": "3d8",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Envenenamento",
+            "scope": "area",
+            "when": "inicio-do-turno",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": {
+          "attr": "VIT",
+          "cd": {
+            "base": 12,
+            "attrs": [
+              "CAR"
+            ],
+            "levelHalf": false,
+            "fromRoll": "",
+            "perDamage": null
+          },
+          "onSuccess": "metade",
+          "onFail": "dano",
+          "once": "por-execucao",
+          "who": "alvo"
+        },
         "apply": [],
         "buff": [],
-        "resource": [],
+        "resource": [
+          {
+            "name": "Doses de Contaminação",
+            "target": "inimigo",
+            "gain": 3,
+            "spend": 0,
+            "cap": null,
+            "when": "falha-no-teste",
+            "per": null,
+            "condition": "",
+            "mode": "",
+            "dice": "",
+            "attrs": [],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
         "limits": {
           "perTurn": null,
-          "perCombat": null,
+          "perCombat": 1,
           "perRound": null,
           "cooldown": null
         },
-        "area": null,
+        "area": {
+          "shape": "circulo",
+          "radius": 6,
+          "length": null,
+          "maxTargets": null,
+          "includesAllies": true,
+          "turns": 3
+        },
         "move": null,
         "range": null,
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 4 - Cria uma área de 6 metros de raio. O efeito inicial causa 9d10 + CAR de Dano de Envenenamento e aplica 3 Doses de Contaminação a cada alvo que falhar. A área permanece até o início do terceiro turno seguinte do usuário e causa 3d8 de Envenenamento por exposição, uma vez por rodada. 10 PDR."
+          "L337: em falha, 3 Doses por alvo (no recurso acima); exposição de 3d8 uma vez por rodada, ao entrar ou iniciar o turno na área."
         ],
+        "maneuver": null,
+        "source": "Respiração do Veneno.md:L337; Respiração do Veneno.md:L328; Respiração do Veneno.md:L330; Respiração do Veneno.md:L332; Respiração do Veneno.md:L339; Respiração do Veneno.md:L341",
         "note": "Nível 4 - Cria uma área de 6 metros de raio. O efeito inicial causa 9d10 + CAR de Dano de Envenenamento e aplica 3 Doses de Contaminação a cada alvo que falhar. A área permanece até o início do terceiro turno seguinte do usuário e causa 3d8 de Envenenamento por exposição, uma vez por rodada. 10 PDR."
       }
     ],
     "variants": [],
     "effects": [],
     "uncertain": [],
-    "unresolved": [],
+    "unresolved": [
+      "L330: uma vez por combate (limite tipado no nível).",
+      "L332: libera as três câmaras e cria zona de névoa, gotas e espinhos; não atravessa Cobertura Total; o efeito inicial é resolvido por VIT (CD 12 + CAR).",
+      "L339: a exposição ocorre quando a criatura entra ou inicia o turno na área; não gera Doses extras; não ocorre só porque a área foi criada sob o alvo.",
+      "L341: até dois corredores de 1,5 m livres da nuvem, que não protegem quem sai deles e não impedem o uso por inimigos; o usuário ignora as próprias toxinas (Imunidade Alta).",
+      "L343: não altera a especialização Veneno do Usuário, não remove imunidade a Envenenamento e não impede automaticamente um Oni de usar Kekkijutsu."
+    ],
     "source": "Respiração do Veneno.md"
   },
   "folder": "cd7175f098105ef6",

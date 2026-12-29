@@ -3,7 +3,7 @@
   "_key": "!items!30255605c397bf5e",
   "name": "9º Estilo - Respingos de Água",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_agua.webp",
   "system": {
     "breathing": "agua",
     "catalogId": "agua_09",
@@ -11,9 +11,9 @@
     "groupKey": "",
     "variantLabel": "",
     "order": 9,
-    "name": "Respingos de Água",
-    "nameJp": "",
-    "sheet": "Respiração da Água.md:196",
+    "name": "9º Estilo - Respingos de Água",
+    "nameJp": "Ku no Kata - Suiryū Shibuki",
+    "sheet": "Respiração da Água.md:L196-L218",
     "maneuver": {
       "label": "Única",
       "mode": "one",
@@ -23,7 +23,8 @@
     },
     "requiredBreathingLevel": 1,
     "levelsShared": false,
-    "note": "Ku no Kata - Suiryū Shibuki Tipo de Manobra: Única O praticante aperfeiçoa seus movimentos, reduzindo o tempo de contato com o solo e aumentando sua agilidade em saltos, esquivas e mudanças de direção. Enquanto os efeitos estiverem ativos, o praticante também receberá um bônus de Deslocamento em metros igual ao seu Nível de Respiração e obterá sucesso automático no teste de salto do 2º Estilo. Combinação de Sinergia: Enquanto o efeito estiver ativo, poderá gastar 1 PDR e utilizar uma Ação Única para permitir que um aliado execute imediatamente uma técnica do tipo Especial. Essa utilização não aumenta nem renova os bônus da técnica. Respirações de Sinergia: Flores, Grama e Madeira.",
+    "niveisSaoQuantidade": false,
+    "note": "",
     "levels": [
       {
         "level": 1,
@@ -31,12 +32,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Água.md",
+        "mechanic": "utilidade",
         "cost": {
           "pdr": 2,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -57,7 +58,25 @@
         "damage": [],
         "test": null,
         "apply": [],
-        "buff": [],
+        "buff": [
+          {
+            "target": "self",
+            "stat": "esquiva",
+            "value": 1,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": 2,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
         "resource": [],
         "limits": {
           "perTurn": null,
@@ -70,9 +89,9 @@
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 1 - Recebe +1 nas rolagens de Esquiva durante os próximos dois turnos. 2 PDR."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração da Água.md:L204; Respiração da Água.md:L200; Respiração da Água.md:L202",
         "note": "Nível 1 - Recebe +1 nas rolagens de Esquiva durante os próximos dois turnos. 2 PDR."
       },
       {
@@ -81,12 +100,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Água.md",
+        "mechanic": "utilidade",
         "cost": {
           "pdr": 2,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -107,7 +126,25 @@
         "damage": [],
         "test": null,
         "apply": [],
-        "buff": [],
+        "buff": [
+          {
+            "target": "self",
+            "stat": "esquiva",
+            "value": 1,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": 2,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
         "resource": [],
         "limits": {
           "perTurn": null,
@@ -120,9 +157,9 @@
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 2 - Igual ao nível anterior. 2 PDR."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração da Água.md:L206; Respiração da Água.md:L200; Respiração da Água.md:L202",
         "note": "Nível 2 - Igual ao nível anterior. 2 PDR."
       },
       {
@@ -131,12 +168,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Água.md",
+        "mechanic": "utilidade",
         "cost": {
           "pdr": 4,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -157,7 +194,25 @@
         "damage": [],
         "test": null,
         "apply": [],
-        "buff": [],
+        "buff": [
+          {
+            "target": "self",
+            "stat": "esquiva",
+            "value": 3,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": 2,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
         "resource": [],
         "limits": {
           "perTurn": null,
@@ -170,9 +225,9 @@
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 3 - O bônus de Esquiva aumenta para +3 durante os próximos dois turnos. 4 PDR."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração da Água.md:L208; Respiração da Água.md:L200; Respiração da Água.md:L202",
         "note": "Nível 3 - O bônus de Esquiva aumenta para +3 durante os próximos dois turnos. 4 PDR."
       },
       {
@@ -181,12 +236,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Água.md",
+        "mechanic": "utilidade",
         "cost": {
           "pdr": 4,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -207,7 +262,25 @@
         "damage": [],
         "test": null,
         "apply": [],
-        "buff": [],
+        "buff": [
+          {
+            "target": "self",
+            "stat": "esquiva",
+            "value": 3,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": 2,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
         "resource": [],
         "limits": {
           "perTurn": null,
@@ -220,16 +293,21 @@
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 4 - Igual ao nível anterior. 4 PDR."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração da Água.md:L210; Respiração da Água.md:L200; Respiração da Água.md:L202",
         "note": "Nível 4 - Igual ao nível anterior. 4 PDR."
       }
     ],
     "variants": [],
     "effects": [],
     "uncertain": [],
-    "unresolved": [],
+    "unresolved": [
+      "L212: bônus de Deslocamento em metros igual ao Nível de Respiração enquanto o efeito estiver ativo; sucesso automático no teste de salto do 2º Estilo (escala e efeito cruzado sem campo).",
+      "L214: enquanto o efeito estiver ativo, gasta 1 PDR e uma Ação Única para permitir que um aliado execute imediatamente uma técnica Especial: sinergia sem campo.",
+      "L216: essa utilização não aumenta nem renova os bônus da técnica.",
+      "L218: Respirações de sinergia: Flores, Grama e Madeira (sem campo)."
+    ],
     "source": "Respiração da Água.md"
   },
   "folder": "5f7e27fff93f7237",

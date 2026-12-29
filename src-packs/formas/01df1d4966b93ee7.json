@@ -1,9 +1,9 @@
 {
   "_id": "01df1d4966b93ee7",
   "_key": "!items!01df1d4966b93ee7",
-  "name": "7ª Forma - Deus do Trovão Flamejante",
+  "name": "7º Estilo - Deus do Trovão Flamejante",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_trovao.webp",
   "system": {
     "breathing": "trovao",
     "catalogId": "trovao_07",
@@ -11,7 +11,7 @@
     "groupKey": "",
     "variantLabel": "",
     "order": 7,
-    "name": "7ª Forma - Deus do Trovão Flamejante",
+    "name": "7º Estilo - Deus do Trovão Flamejante",
     "nameJp": "Shichi no Kata - Honoikazuchi no Kami",
     "sheet": "Respiração do Trovão.md:L454-L504",
     "maneuver": {
@@ -27,6 +27,7 @@
     },
     "requiredBreathingLevel": 3,
     "levelsShared": false,
+    "niveisSaoQuantidade": false,
     "note": "",
     "levels": [
       {
@@ -40,6 +41,7 @@
           "pdr": null,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -75,7 +77,8 @@
         "choice": [],
         "unresolved": [],
         "source": "Respiração do Trovão.md:L482",
-        "note": "Nível 1 - Não é possível utilizar esta técnica."
+        "note": "Nível 1 - Não é possível utilizar esta técnica.",
+        "maneuver": null
       },
       {
         "level": 2,
@@ -88,6 +91,7 @@
           "pdr": null,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -123,7 +127,8 @@
         "choice": [],
         "unresolved": [],
         "source": "Respiração do Trovão.md:L484",
-        "note": "Nível 2 - Não é possível utilizar esta técnica."
+        "note": "Nível 2 - Não é possível utilizar esta técnica.",
+        "maneuver": null
       },
       {
         "level": 3,
@@ -136,6 +141,7 @@
           "pdr": 7,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [
             {
               "kind": "exaustao",
@@ -288,6 +294,7 @@
         "unresolved": [
           "L486: a perda de 1d6 PDV é dano a si mesmo sem tipo; a regra de não reduzir por Resistência a Dano é tipada, o tipo não."
         ],
+        "maneuver": null,
         "source": "Respiração do Trovão.md:L456; Respiração do Trovão.md:L460; Respiração do Trovão.md:L462; Respiração do Trovão.md:L464; Respiração do Trovão.md:L466; Respiração do Trovão.md:L468; Respiração do Trovão.md:L470; Respiração do Trovão.md:L472; Respiração do Trovão.md:L474; Respiração do Trovão.md:L476; Respiração do Trovão.md:L478; Respiração do Trovão.md:L480; Respiração do Trovão.md:L486; Respiração do Trovão.md:L490; Respiração do Trovão.md:L492; Respiração do Trovão.md:L494",
         "note": "Shichi no Kata - Honoikazuchi no Kami"
       },
@@ -302,6 +309,7 @@
           "pdr": 7,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [
             {
               "kind": "exaustao",
@@ -454,6 +462,7 @@
         "unresolved": [
           "L488: a perda de 1d4 PDV é dano a si mesmo sem tipo; a regra de não reduzir por Resistência a Dano é tipada, o tipo não."
         ],
+        "maneuver": null,
         "source": "Respiração do Trovão.md:L456; Respiração do Trovão.md:L460; Respiração do Trovão.md:L462; Respiração do Trovão.md:L464; Respiração do Trovão.md:L466; Respiração do Trovão.md:L468; Respiração do Trovão.md:L470; Respiração do Trovão.md:L472; Respiração do Trovão.md:L474; Respiração do Trovão.md:L476; Respiração do Trovão.md:L478; Respiração do Trovão.md:L480; Respiração do Trovão.md:L488; Respiração do Trovão.md:L490; Respiração do Trovão.md:L492; Respiração do Trovão.md:L494",
         "note": "Shichi no Kata - Honoikazuchi no Kami"
       }

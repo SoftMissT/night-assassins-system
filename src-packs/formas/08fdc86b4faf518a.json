@@ -3,7 +3,7 @@
   "_key": "!items!08fdc86b4faf518a",
   "name": "8º Estilo - Ampulheta do Caos",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_areia.webp",
   "system": {
     "breathing": "areia",
     "catalogId": "areia_08",
@@ -11,9 +11,9 @@
     "groupKey": "",
     "variantLabel": "",
     "order": 8,
-    "name": "Ampulheta do Caos",
-    "nameJp": "",
-    "sheet": "Respiração da Areia.md:175",
+    "name": "8º Estilo - Ampulheta do Caos",
+    "nameJp": "Hachi no Kata - Kaosu Sunadokei",
+    "sheet": "Respiração da Areia.md:L175-L195",
     "maneuver": {
       "label": "Única",
       "mode": "one",
@@ -23,7 +23,8 @@
     },
     "requiredBreathingLevel": 2,
     "levelsShared": true,
-    "note": "Hachi no Kata - Kaosu Sunadokei Tipo de Manobra: Única Requisito: Nível 2 de Respiração ou superior. Custo Fixo: 6 PDR O praticante desenha uma ampulheta no solo utilizando sua Nichirin e posiciona-se em seu centro, criando uma área que fortalece suas capacidades ofensivas. Enquanto permanecer dentro da ampulheta, poderá executar seus ataques à distância. Atacantes à Distância: Seus Ataques Padrão e técnicas ofensivas recebem dano adicional de Concussão igual à DEX ou FOR, à escolha do praticante. Saída Forçada: Um golpe que cause dano superior a 7 + VIT poderá expulsar o praticante da área, desfazendo a ampulheta. O benefício ofensivo somente poderá ser utilizado enquanto o praticante permanecer dentro do desenho. A técnica não concede ataques adicionais nem modifica os custos das demais Formas.",
+    "niveisSaoQuantidade": false,
+    "note": "",
     "levels": [
       {
         "level": 1,
@@ -36,6 +37,7 @@
           "pdr": null,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -70,8 +72,9 @@
         "requires": [],
         "choice": [],
         "unresolved": [],
-        "source": "Respiração da Areia.md",
-        "note": "Sem linha na ficha para este nível."
+        "source": "Respiração da Areia.md:L181",
+        "note": "Requisito: Nível 2 de Respiração ou superior.",
+        "maneuver": null
       },
       {
         "level": 2,
@@ -79,12 +82,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Areia.md",
+        "mechanic": "utilidade",
         "cost": {
           "pdr": 6,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -105,7 +108,28 @@
         "damage": [],
         "test": null,
         "apply": [],
-        "buff": [],
+        "buff": [
+          {
+            "target": "self",
+            "stat": "dano-arma",
+            "value": 0,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [
+              "DEX",
+              "FOR"
+            ],
+            "attrHalf": false,
+            "duration": "ataque",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "dano adicional de Concussão igual à DEX ou FOR, à escolha, nos Ataques Padrão e técnicas ofensivas dentro da ampulheta (L189)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
         "resource": [],
         "limits": {
           "perTurn": null,
@@ -119,9 +143,11 @@
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: (sem texto)"
+          "Ampulheta do Caos: saída forçada e área sem campo no contrato; ver pendências do Item (L191-L195)."
         ],
-        "note": ""
+        "maneuver": null,
+        "source": "Respiração da Areia.md:L183; Respiração da Areia.md:L185; Respiração da Areia.md:L187; Respiração da Areia.md:L189; Respiração da Areia.md:L191; Respiração da Areia.md:L193; Respiração da Areia.md:L195",
+        "note": "Custo Fixo: 6 PDR"
       },
       {
         "level": 3,
@@ -129,12 +155,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Areia.md",
+        "mechanic": "utilidade",
         "cost": {
           "pdr": 6,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -155,7 +181,28 @@
         "damage": [],
         "test": null,
         "apply": [],
-        "buff": [],
+        "buff": [
+          {
+            "target": "self",
+            "stat": "dano-arma",
+            "value": 0,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [
+              "DEX",
+              "FOR"
+            ],
+            "attrHalf": false,
+            "duration": "ataque",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "dano adicional de Concussão igual à DEX ou FOR, à escolha, nos Ataques Padrão e técnicas ofensivas dentro da ampulheta (L189)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
         "resource": [],
         "limits": {
           "perTurn": null,
@@ -169,9 +216,11 @@
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: (sem texto)"
+          "Ampulheta do Caos: saída forçada e área sem campo no contrato; ver pendências do Item (L191-L195)."
         ],
-        "note": ""
+        "maneuver": null,
+        "source": "Respiração da Areia.md:L183; Respiração da Areia.md:L185; Respiração da Areia.md:L187; Respiração da Areia.md:L189; Respiração da Areia.md:L191; Respiração da Areia.md:L193; Respiração da Areia.md:L195",
+        "note": "Custo Fixo: 6 PDR"
       },
       {
         "level": 4,
@@ -179,12 +228,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Areia.md",
+        "mechanic": "utilidade",
         "cost": {
           "pdr": 6,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -205,7 +254,28 @@
         "damage": [],
         "test": null,
         "apply": [],
-        "buff": [],
+        "buff": [
+          {
+            "target": "self",
+            "stat": "dano-arma",
+            "value": 0,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [
+              "DEX",
+              "FOR"
+            ],
+            "attrHalf": false,
+            "duration": "ataque",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "dano adicional de Concussão igual à DEX ou FOR, à escolha, nos Ataques Padrão e técnicas ofensivas dentro da ampulheta (L189)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
         "resource": [],
         "limits": {
           "perTurn": null,
@@ -219,15 +289,20 @@
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: (sem texto)"
+          "Ampulheta do Caos: saída forçada e área sem campo no contrato; ver pendências do Item (L191-L195)."
         ],
-        "note": ""
+        "maneuver": null,
+        "source": "Respiração da Areia.md:L183; Respiração da Areia.md:L185; Respiração da Areia.md:L187; Respiração da Areia.md:L189; Respiração da Areia.md:L191; Respiração da Areia.md:L193; Respiração da Areia.md:L195",
+        "note": "Custo Fixo: 6 PDR"
       }
     ],
     "variants": [],
     "effects": [],
     "uncertain": [],
-    "unresolved": [],
+    "unresolved": [
+      "L191: um golpe com dano superior a 7 + VIT expulsa o praticante da área e desfaz a ampulheta: término por dano sem campo.",
+      "L195: não concede ataques adicionais nem altera o custo das demais Formas (regra de escopo sem campo)."
+    ],
     "source": "Respiração da Areia.md"
   },
   "folder": "2c285404b10519f9",

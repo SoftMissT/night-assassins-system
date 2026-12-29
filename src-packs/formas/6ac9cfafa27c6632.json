@@ -1,0 +1,38 @@
+{
+  "_id": "6ac9cfafa27c6632",
+  "_key": "!items!6ac9cfafa27c6632",
+  "name": "Passiva Especial - Transformação Demoníaca (evento excepcional)",
+  "type": "breathing-passive",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_eclipse.webp",
+  "system": {
+    "breathing": "eclipse",
+    "order": 2,
+    "name": "Passiva Especial - Transformação Demoníaca (evento excepcional)",
+    "nameJp": "",
+    "sheet": "Respiração do Eclipse.md:Respiração do Eclipse.md:L440-L469",
+    "kind": "regra",
+    "note": "",
+    "effects": [],
+    "uncertain": [],
+    "unresolved": [
+      "L442-L444: não é efeito automático da técnica; depende de autorização expressa do Mestre.",
+      "L446: se o praticante for reduzido a 0 PDV durante o Eclipse Solar, o Mestre pode autorizar um evento excepcional.",
+      "L452-L464: condições: estar sob o Eclipse Solar ao chegar a 0 PDV; a tentativa não substitui os testes de morte; não concede poderes, regeneração ou ações de Oni de graça; regras de Transformação Demoníaca da campanha valem; se não houver capacidade definida, o Mestre define os requisitos antes; se negada, vale a queda a 0 PDV normal.",
+      "L467: limite de uma manifestação excepcional por personagem, por combate; quem já tem Transformação Demoníaca segue as regras próprias dela."
+    ],
+    "source": "Respiração do Eclipse.md:L442;L444;L446;L452;L454;L456;L458;L460;L462;L464;L467;L469",
+    "resources": [],
+    "states": [],
+    "limits": {
+      "perTurn": null,
+      "perCombat": null,
+      "perRound": null,
+      "cooldown": null
+    }
+  },
+  "folder": "86afac68038de8eb",
+  "sort": 70,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

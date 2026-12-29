@@ -3,7 +3,7 @@
   "_key": "!items!9b78d828dad554d6",
   "name": "1ª Forma - Energia da Natureza",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_madeira.webp",
   "system": {
     "breathing": "madeira",
     "catalogId": "madeira_01",
@@ -11,9 +11,9 @@
     "groupKey": "",
     "variantLabel": "",
     "order": 1,
-    "name": "Energia da Natureza",
-    "nameJp": "",
-    "sheet": "Respiração da Madeira.md:24",
+    "name": "1ª Forma - Energia da Natureza",
+    "nameJp": "Ichi no Kata - Shizen no Enerugī",
+    "sheet": "Respiração da Madeira.md:L24-L40",
     "maneuver": {
       "label": "Especial",
       "mode": "one",
@@ -23,7 +23,8 @@
     },
     "requiredBreathingLevel": 1,
     "levelsShared": false,
-    "note": "Ichi no Kata - Shizen no Enerugī Tipo de Manobra: Especial O praticante harmoniza sua respiração com a natureza ao redor, absorvendo energia vital para restaurar seus ferimentos. A técnica recupera os PDV do próprio praticante, sem ultrapassar seu PDV Máximo.",
+    "niveisSaoQuantidade": false,
+    "note": "",
     "levels": [
       {
         "level": 1,
@@ -31,12 +32,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Madeira.md",
+        "mechanic": "recurso",
         "cost": {
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -58,7 +59,26 @@
         "test": null,
         "apply": [],
         "buff": [],
-        "resource": [],
+        "resource": [
+          {
+            "name": "PDV",
+            "target": "self",
+            "gain": 0,
+            "spend": 0,
+            "cap": null,
+            "when": "uso",
+            "per": null,
+            "condition": "",
+            "mode": "",
+            "dice": "1d4",
+            "attrs": [
+              "SAB"
+            ],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
         "limits": {
           "perTurn": null,
           "perCombat": null,
@@ -70,9 +90,9 @@
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 1 - Recupera 1d4 + SAB de PDV. 3 PDR."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração da Madeira.md:L32; Respiração da Madeira.md:L30; Respiração da Madeira.md:L40",
         "note": "Nível 1 - Recupera 1d4 + SAB de PDV. 3 PDR."
       },
       {
@@ -81,12 +101,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Madeira.md",
+        "mechanic": "recurso",
         "cost": {
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -108,7 +128,26 @@
         "test": null,
         "apply": [],
         "buff": [],
-        "resource": [],
+        "resource": [
+          {
+            "name": "PDV",
+            "target": "self",
+            "gain": 0,
+            "spend": 0,
+            "cap": null,
+            "when": "uso",
+            "per": null,
+            "condition": "",
+            "mode": "",
+            "dice": "1d6",
+            "attrs": [
+              "SAB"
+            ],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
         "limits": {
           "perTurn": null,
           "perCombat": null,
@@ -120,9 +159,9 @@
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 2 - A recuperação aumenta para 1d6 + SAB de PDV. 3 PDR."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração da Madeira.md:L34; Respiração da Madeira.md:L30; Respiração da Madeira.md:L40",
         "note": "Nível 2 - A recuperação aumenta para 1d6 + SAB de PDV. 3 PDR."
       },
       {
@@ -131,12 +170,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Madeira.md",
+        "mechanic": "recurso",
         "cost": {
           "pdr": 4,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -158,7 +197,26 @@
         "test": null,
         "apply": [],
         "buff": [],
-        "resource": [],
+        "resource": [
+          {
+            "name": "PDV",
+            "target": "self",
+            "gain": 0,
+            "spend": 0,
+            "cap": null,
+            "when": "uso",
+            "per": null,
+            "condition": "",
+            "mode": "",
+            "dice": "2d4",
+            "attrs": [
+              "SAB"
+            ],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
         "limits": {
           "perTurn": null,
           "perCombat": null,
@@ -170,9 +228,9 @@
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 3 - A recuperação aumenta para 2d4 + SAB de PDV. 4 PDR."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração da Madeira.md:L36; Respiração da Madeira.md:L30; Respiração da Madeira.md:L40",
         "note": "Nível 3 - A recuperação aumenta para 2d4 + SAB de PDV. 4 PDR."
       },
       {
@@ -181,12 +239,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Madeira.md",
+        "mechanic": "recurso",
         "cost": {
           "pdr": 4,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -208,7 +266,26 @@
         "test": null,
         "apply": [],
         "buff": [],
-        "resource": [],
+        "resource": [
+          {
+            "name": "PDV",
+            "target": "self",
+            "gain": 0,
+            "spend": 0,
+            "cap": null,
+            "when": "uso",
+            "per": null,
+            "condition": "",
+            "mode": "",
+            "dice": "2d6",
+            "attrs": [
+              "SAB"
+            ],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
         "limits": {
           "perTurn": null,
           "perCombat": null,
@@ -220,9 +297,9 @@
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 4 - A recuperação aumenta para 2d6 + SAB de PDV. 4 PDR."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração da Madeira.md:L38; Respiração da Madeira.md:L30; Respiração da Madeira.md:L40",
         "note": "Nível 4 - A recuperação aumenta para 2d6 + SAB de PDV. 4 PDR."
       }
     ],

@@ -1,0 +1,195 @@
+{
+  "_id": "12eac18dd1e52c51",
+  "_key": "!items!12eac18dd1e52c51",
+  "name": "Passiva Especial - Véus da Raposa",
+  "type": "breathing-passive",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_raposa.webp",
+  "system": {
+    "breathing": "raposa",
+    "order": 2,
+    "name": "Passiva Especial - Véus da Raposa",
+    "nameJp": "",
+    "sheet": "Respiração da Raposa.md:Respiração da Raposa.md:L49-L106",
+    "kind": "passiva",
+    "note": "",
+    "effects": [],
+    "uncertain": [],
+    "unresolved": [
+      "L76: até 2 Véus por rodada: limite por rodada sem campo no recurso.",
+      "L78: a mesma ocorrência não concede Véus por vários requisitos; a Esquiva perfeita concede 2: regra de exclusividade sem campo.",
+      "L80: Véus desaparecem ao fim do combate: tipado em clearsAt."
+    ],
+    "source": "Respiração da Raposa.md:L53;L57;L59;L65;L67;L69;L71;L73;L76;L78;L80",
+    "resources": [
+      {
+        "name": "Véus",
+        "unit": "Véu",
+        "cap": 9,
+        "gains": [
+          {
+            "when": "esquiva",
+            "amount": 2,
+            "faixa": null,
+            "per": null,
+            "damageTypes": [],
+            "condition": "Esquiva perfeita que evita completamente um ataque (L65)",
+            "bonusIfSwitch": 0
+          },
+          {
+            "when": "uso",
+            "amount": 1,
+            "faixa": null,
+            "per": null,
+            "damageTypes": [],
+            "condition": "aplicar Distraído ou Desorientado a um inimigo (L67)",
+            "bonusIfSwitch": 0
+          },
+          {
+            "when": "bloqueio",
+            "amount": 1,
+            "faixa": null,
+            "per": null,
+            "damageTypes": [],
+            "condition": "Reação defensiva com sucesso (L69)",
+            "bonusIfSwitch": 0
+          },
+          {
+            "when": "dano-sofrido",
+            "amount": 1,
+            "faixa": null,
+            "per": null,
+            "damageTypes": [],
+            "condition": "impedir efetivamente que um aliado receba dano (L71)",
+            "bonusIfSwitch": 0
+          },
+          {
+            "when": "uso",
+            "amount": 1,
+            "faixa": null,
+            "per": null,
+            "damageTypes": [],
+            "condition": "recuperar PDV de um aliado por meio de uma Forma (L73)",
+            "bonusIfSwitch": 0
+          }
+        ],
+        "losses": [],
+        "spends": [],
+        "tiers": [
+          {
+            "at": 1,
+            "buff": [
+              {
+                "target": "self",
+                "stat": "esquiva",
+                "value": 1,
+                "dice": "",
+                "attr": "",
+                "attrNeg": false,
+                "attrOpt": [],
+                "attrHalf": false,
+                "duration": "combate",
+                "turns": null,
+                "turnsAttr": "",
+                "stacking": "soma",
+                "condition": "+1 em Esquiva por Véu, máximo +3 (L88)",
+                "minBreathingLevel": null,
+                "when": ""
+              }
+            ],
+            "damage": [],
+            "apply": [],
+            "note": ""
+          },
+          {
+            "at": 4,
+            "buff": [
+              {
+                "target": "self",
+                "stat": "esquiva",
+                "value": 3,
+                "dice": "",
+                "attr": "",
+                "attrNeg": false,
+                "attrOpt": [],
+                "attrHalf": false,
+                "duration": "combate",
+                "turns": null,
+                "turnsAttr": "",
+                "stacking": "substitui",
+                "condition": "Caudas Enganadoras: mantém +3 em Esquiva (L92)",
+                "minBreathingLevel": null,
+                "when": ""
+              },
+              {
+                "target": "self",
+                "stat": "acerto",
+                "value": 1,
+                "dice": "",
+                "attr": "",
+                "attrNeg": false,
+                "attrOpt": [],
+                "attrHalf": false,
+                "duration": "combate",
+                "turns": null,
+                "turnsAttr": "",
+                "stacking": "soma",
+                "condition": "+1 em Acerto por Véu acima de 3, máximo +3 (L92)",
+                "minBreathingLevel": null,
+                "when": ""
+              }
+            ],
+            "damage": [],
+            "apply": [],
+            "note": "uma vez por rodada, o inimigo que errar pode ficar Distraído até o início do próximo turno dele (L94)"
+          },
+          {
+            "at": 7,
+            "buff": [
+              {
+                "target": "self",
+                "stat": "vantagem-acerto",
+                "value": 1,
+                "dice": "",
+                "attr": "",
+                "attrNeg": false,
+                "attrOpt": [],
+                "attrHalf": false,
+                "duration": "turno",
+                "turns": null,
+                "turnsAttr": "",
+                "stacking": "soma",
+                "condition": "primeiro Ataque Padrão ou Técnica de Ataque de cada turno (L100)",
+                "minBreathingLevel": null,
+                "when": ""
+              }
+            ],
+            "damage": [],
+            "apply": [],
+            "note": "Caudas Ilusórias: Desorientado aplicado pelo praticante dura 2 turnos (L102)"
+          },
+          {
+            "at": 9,
+            "buff": [],
+            "damage": [],
+            "apply": [],
+            "note": "Nona Cauda: no Nível 4, pode consumir os 9 Véus para ativar o estado (L106)"
+          }
+        ],
+        "recover": null,
+        "clearsAt": "combate"
+      }
+    ],
+    "states": [],
+    "limits": {
+      "perTurn": null,
+      "perCombat": null,
+      "perRound": null,
+      "cooldown": null
+    }
+  },
+  "folder": "7821d3e6a2596827",
+  "sort": 130,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

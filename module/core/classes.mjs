@@ -4,7 +4,6 @@
  * milestones of slayer-progression.json; levels 16 and 20 are reserved and grant nothing.
  */
 import { LEVELS } from './levels.mjs';
-
 export const CLASS_IDS = Object.freeze({
     mestreBatalha: 'classe_mb',
     veneno: 'classe_usuario_de_veneno',
@@ -12,10 +11,8 @@ export const CLASS_IDS = Object.freeze({
     companheiroOni: 'classe_companheiro_oni',
     duasRespiracoes: 'classe_usuario_de_duas_resp',
 });
-
 /** Levels reserved by the progression for the classes, without any mechanical benefit. */
 export const RESERVED_CLASS_LEVELS = Object.freeze([16, 20]);
-
 /**
  * The only classes a table exception may set at character creation (level 1). The base rule chooses the class at
  * level 4 (Classes.md, Companheiro de Oni and Usuário de Duas Respirações are the exceptions).
@@ -24,9 +21,19 @@ export const EARLY_CREATION_CLASS_IDS = Object.freeze([
     CLASS_IDS.companheiroOni,
     CLASS_IDS.duasRespiracoes,
 ]);
-
+/** Options for the "Classe no nível 1" select: only the two exception classes, never the other three. */
+export function earlyCreationClassOptions(selectedId = '') {
+    return EARLY_CREATION_CLASS_IDS.map((id) => ({
+        id,
+        name: findClass(id).name,
+        selected: id === selectedId,
+    }));
+}
+/** The class id a creation may save at level 1, or null (base rule: class at level 4). */
+export function resolveEarlyCreationClass(id, allowed) {
+    return allowed && EARLY_CREATION_CLASS_IDS.includes(id) ? id : null;
+}
 const UNLOCK_PREFIX = 'class:unlock-';
-
 /** [{ rank, level }] in ascending order, read from the progression catalog. */
 export const RANK_MILESTONES = Object.freeze(
     Object.entries(LEVELS)
@@ -42,14 +49,21 @@ export const RANK_MILESTONES = Object.freeze(
         )
         .sort((a, b) => a.level - b.level)
 );
-
 /** `replaces` lists benefits whose numbers this one substitutes (never add both). */
 const benefit = (id, rank, name, summary, replaces = []) =>
-    Object.freeze({ id, rank, name, summary, replaces: Object.freeze(replaces) });
-
+    Object.freeze({
+        id,
+        rank,
+        name,
+        summary,
+        replaces: Object.freeze(replaces),
+    });
 const define = (id, name, benefits) =>
-    Object.freeze({ id, name, benefits: Object.freeze(benefits) });
-
+    Object.freeze({
+        id,
+        name,
+        benefits: Object.freeze(benefits),
+    });
 export const CLASSES = Object.freeze([
     define(CLASS_IDS.mestreBatalha, 'Mestre de Batalha', [
         benefit(
@@ -215,19 +229,16 @@ export const CLASSES = Object.freeze([
         ),
     ]),
 ]);
-
 /** Class definition by id, or null. */
 export function findClass(classId) {
     return CLASSES.find((entry) => entry.id === classId) ?? null;
 }
-
 /** Ranks already reached at `level`, ascending (empty below level 4). */
 export function unlockedRanks(level) {
     return RANK_MILESTONES.filter((milestone) => level >= milestone.level).map(
         (milestone) => milestone.rank
     );
 }
-
 /** All benefits of the class with the level that grants each one and whether it is unlocked. */
 export function classMilestones(classId, level) {
     const ranks = unlockedRanks(level);
@@ -237,19 +248,16 @@ export function classMilestones(classId, level) {
         unlocked: ranks.includes(entry.rank),
     }));
 }
-
 /** Benefits unlocked at `level`, including those already replaced by a higher rank. */
 export function unlockedBenefits(classId, level) {
     return classMilestones(classId, level).filter((entry) => entry.unlocked);
 }
-
 /** Unlocked benefits without the replaced ones: the list that is safe to apply together. */
 export function activeBenefits(classId, level) {
     const unlocked = unlockedBenefits(classId, level);
     const replaced = new Set(unlocked.flatMap((entry) => entry.replaces));
     return unlocked.filter((entry) => !replaced.has(entry.id));
 }
-
 /** Whether the class has the benefit `benefitId` unlocked at `level`. */
 export function hasBenefit(classId, level, benefitId) {
     return unlockedBenefits(classId, level).some((entry) => entry.id === benefitId);

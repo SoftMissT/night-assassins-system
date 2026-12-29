@@ -1,0 +1,40 @@
+{
+  "_id": "8f92a17434657674",
+  "_key": "!items!8f92a17434657674",
+  "name": "Passiva Especial - Dom Natural",
+  "type": "breathing-passive",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_corvo.webp",
+  "system": {
+    "breathing": "corvo",
+    "order": 3,
+    "name": "Passiva Especial - Dom Natural",
+    "nameJp": "",
+    "sheet": "Respiração do Corvo.md:Respiração do Corvo.md:L93-L99",
+    "kind": "passiva",
+    "note": "",
+    "effects": [
+      {
+        "name": "Maestria por origem",
+        "note": "com a origem Mestre de Uma Coisa Só, pode escolher qualquer das seis Formas como Maestria, não só a 1ª (L95-L97)"
+      }
+    ],
+    "uncertain": [],
+    "unresolved": [
+      "L99: a Forma escolhida precisa estar desbloqueada e cumprir os requisitos normais de Maestria da origem: requisito sem campo."
+    ],
+    "source": "Respiração do Corvo.md:L95;L97;L99",
+    "resources": [],
+    "states": [],
+    "limits": {
+      "perTurn": null,
+      "perCombat": null,
+      "perRound": null,
+      "cooldown": null
+    }
+  },
+  "folder": "1608c7ad3238366b",
+  "sort": 80,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

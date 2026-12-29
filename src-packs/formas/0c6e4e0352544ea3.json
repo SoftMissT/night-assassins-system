@@ -3,7 +3,7 @@
   "_key": "!items!0c6e4e0352544ea3",
   "name": "5º Estilo - Chuva Misericordiosa de um Dia Seco",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_agua.webp",
   "system": {
     "breathing": "agua",
     "catalogId": "agua_05",
@@ -11,9 +11,9 @@
     "groupKey": "",
     "variantLabel": "",
     "order": 5,
-    "name": "Chuva Misericordiosa de um Dia Seco",
-    "nameJp": "",
-    "sheet": "Respiração da Água.md:108",
+    "name": "5º Estilo - Chuva Misericordiosa de um Dia Seco",
+    "nameJp": "Go no Kata - Kanten no Jiu",
+    "sheet": "Respiração da Água.md:L108-L126",
     "maneuver": {
       "label": "Especial",
       "mode": "one",
@@ -23,7 +23,8 @@
     },
     "requiredBreathingLevel": 2,
     "levelsShared": false,
-    "note": "Go no Kata - Kanten no Jiu Tipo de Manobra: Especial O praticante executa um corte sereno e preciso, concedendo uma morte rápida e misericordiosa a um adversário rendido ou incapaz de se defender. Requisito: O inimigo deverá estar rendido ou Atordoado, sem condições de continuar combatendo normalmente. A recuperação de PDR somente ocorre se o ataque finalizar o alvo.",
+    "niveisSaoQuantidade": false,
+    "note": "",
     "levels": [
       {
         "level": 1,
@@ -36,6 +37,7 @@
           "pdr": null,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -70,8 +72,9 @@
         "requires": [],
         "choice": [],
         "unresolved": [],
-        "source": "Respiração da Água.md",
-        "note": "Nível 1 - Não é possível utilizar esta técnica."
+        "source": "Respiração da Água.md:L118; Respiração da Água.md:L116",
+        "note": "Nível 1 - Não é possível utilizar esta técnica.",
+        "maneuver": null
       },
       {
         "level": 2,
@@ -79,12 +82,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Água.md",
+        "mechanic": "ataque",
         "cost": {
           "pdr": 0,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -92,21 +95,60 @@
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
+          "roll": "automatico",
           "bonus": 0,
           "advantage": false,
           "count": 1,
           "perAttackRoll": false,
           "vs": "nenhum",
-          "critical": "nenhum",
+          "critical": "automatico",
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
+        "damage": [
+          {
+            "dice": "",
+            "flat": 0,
+            "attrs": [],
+            "weapon": {
+              "mode": "soma",
+              "multiplier": 1,
+              "attrsBefore": []
+            },
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "da-arma",
+            "scope": "alvo",
+            "when": "acerto-critico",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
         "test": null,
         "apply": [],
         "buff": [],
-        "resource": [],
+        "resource": [
+          {
+            "name": "PDR",
+            "target": "self",
+            "gain": 2,
+            "spend": 0,
+            "cap": null,
+            "when": "uso",
+            "per": null,
+            "condition": "somente se o ataque finalizar o alvo",
+            "mode": "",
+            "dice": "",
+            "attrs": [],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
         "limits": {
           "perTurn": null,
           "perCombat": null,
@@ -116,11 +158,18 @@
         "area": null,
         "move": null,
         "range": null,
-        "requires": [],
+        "requires": [
+          {
+            "kind": "estado-ativo",
+            "value": "alvo rendido ou Atordoado"
+          }
+        ],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 2 - Realiza um Acerto Crítico automático, sem rolagem de Acerto. Caso finalize o inimigo, recupera 2 PDR. 0 PDR."
+          "L120: Acerto Crítico automático, sem rolagem de Acerto; o dano crítico segue a arma (multiplicador sem campo)."
         ],
+        "maneuver": null,
+        "source": "Respiração da Água.md:L120; Respiração da Água.md:L112; Respiração da Água.md:L114; Respiração da Água.md:L116; Respiração da Água.md:L126",
         "note": "Nível 2 - Realiza um Acerto Crítico automático, sem rolagem de Acerto. Caso finalize o inimigo, recupera 2 PDR. 0 PDR."
       },
       {
@@ -129,12 +178,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Água.md",
+        "mechanic": "ataque",
         "cost": {
           "pdr": 0,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -142,21 +191,60 @@
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
+          "roll": "automatico",
           "bonus": 0,
           "advantage": false,
           "count": 1,
           "perAttackRoll": false,
           "vs": "nenhum",
-          "critical": "nenhum",
+          "critical": "automatico",
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
+        "damage": [
+          {
+            "dice": "",
+            "flat": 0,
+            "attrs": [],
+            "weapon": {
+              "mode": "soma",
+              "multiplier": 1,
+              "attrsBefore": []
+            },
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "da-arma",
+            "scope": "alvo",
+            "when": "acerto-critico",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
         "test": null,
         "apply": [],
         "buff": [],
-        "resource": [],
+        "resource": [
+          {
+            "name": "PDR",
+            "target": "self",
+            "gain": 3,
+            "spend": 0,
+            "cap": null,
+            "when": "uso",
+            "per": null,
+            "condition": "somente se o ataque finalizar o alvo",
+            "mode": "",
+            "dice": "",
+            "attrs": [],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
         "limits": {
           "perTurn": null,
           "perCombat": null,
@@ -166,11 +254,18 @@
         "area": null,
         "move": null,
         "range": null,
-        "requires": [],
+        "requires": [
+          {
+            "kind": "estado-ativo",
+            "value": "alvo rendido ou Atordoado"
+          }
+        ],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 3 - Igual ao nível anterior, porém recupera 3 PDR caso finalize o inimigo. 0 PDR."
+          "L122: igual ao Nível 2, com recuperação de 3 PDR se finalizar o alvo."
         ],
+        "maneuver": null,
+        "source": "Respiração da Água.md:L122; Respiração da Água.md:L112; Respiração da Água.md:L114; Respiração da Água.md:L116; Respiração da Água.md:L126",
         "note": "Nível 3 - Igual ao nível anterior, porém recupera 3 PDR caso finalize o inimigo. 0 PDR."
       },
       {
@@ -179,12 +274,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Água.md",
+        "mechanic": "ataque",
         "cost": {
           "pdr": 0,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -192,21 +287,60 @@
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
+          "roll": "automatico",
           "bonus": 0,
           "advantage": false,
           "count": 1,
           "perAttackRoll": false,
           "vs": "nenhum",
-          "critical": "nenhum",
+          "critical": "automatico",
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
+        "damage": [
+          {
+            "dice": "",
+            "flat": 0,
+            "attrs": [],
+            "weapon": {
+              "mode": "soma",
+              "multiplier": 1,
+              "attrsBefore": []
+            },
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "da-arma",
+            "scope": "alvo",
+            "when": "acerto-critico",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
         "test": null,
         "apply": [],
         "buff": [],
-        "resource": [],
+        "resource": [
+          {
+            "name": "PDR",
+            "target": "self",
+            "gain": 4,
+            "spend": 0,
+            "cap": null,
+            "when": "uso",
+            "per": null,
+            "condition": "somente se o ataque finalizar o alvo",
+            "mode": "",
+            "dice": "",
+            "attrs": [],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
         "limits": {
           "perTurn": null,
           "perCombat": null,
@@ -216,18 +350,27 @@
         "area": null,
         "move": null,
         "range": null,
-        "requires": [],
+        "requires": [
+          {
+            "kind": "estado-ativo",
+            "value": "alvo rendido ou Atordoado"
+          }
+        ],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 4 - Igual ao nível anterior, porém recupera 4 PDR caso finalize o inimigo. 0 PDR."
+          "L124: igual ao Nível 2, com recuperação de 4 PDR se finalizar o alvo."
         ],
+        "maneuver": null,
+        "source": "Respiração da Água.md:L124; Respiração da Água.md:L112; Respiração da Água.md:L114; Respiração da Água.md:L116; Respiração da Água.md:L126",
         "note": "Nível 4 - Igual ao nível anterior, porém recupera 4 PDR caso finalize o inimigo. 0 PDR."
       }
     ],
     "variants": [],
     "effects": [],
     "uncertain": [],
-    "unresolved": [],
+    "unresolved": [
+      "L126: a recuperação de PDR só ocorre se o ataque finalizar o alvo."
+    ],
     "source": "Respiração da Água.md"
   },
   "folder": "5f7e27fff93f7237",

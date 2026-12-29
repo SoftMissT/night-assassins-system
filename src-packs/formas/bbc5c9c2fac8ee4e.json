@@ -3,7 +3,7 @@
   "_key": "!items!bbc5c9c2fac8ee4e",
   "name": "8ª Forma - A Forja que Criou a Si Mesma",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_metal.webp",
   "system": {
     "breathing": "metal",
     "catalogId": "metal_09",
@@ -23,6 +23,7 @@
     },
     "requiredBreathingLevel": 3,
     "levelsShared": false,
+    "niveisSaoQuantidade": false,
     "note": "",
     "levels": [
       {
@@ -36,6 +37,7 @@
           "pdr": null,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -71,7 +73,8 @@
         "choice": [],
         "unresolved": [],
         "source": "Respiração do Metal.md:L315",
-        "note": "Nível 1 - Não é possível usar!"
+        "note": "Nível 1 - Não é possível usar!",
+        "maneuver": null
       },
       {
         "level": 2,
@@ -84,6 +87,7 @@
           "pdr": null,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -119,7 +123,8 @@
         "choice": [],
         "unresolved": [],
         "source": "Respiração do Metal.md:L317",
-        "note": "Nível 2 - Não é possível usar!"
+        "note": "Nível 2 - Não é possível usar!",
+        "maneuver": null
       },
       {
         "level": 3,
@@ -132,6 +137,7 @@
           "pdr": 8,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -247,14 +253,19 @@
         "range": null,
         "requires": [
           {
+            "kind": "nivel-respiracao",
+            "value": "3 (L307)"
+          },
+          {
             "kind": "recurso-minimo",
-            "value": "Nível 3 de Respiração e 2 acertos acumulados pela 5ª Forma (L307)"
+            "value": "Acertos Forjados:2 (L307)"
           }
         ],
         "choice": [],
         "unresolved": [
           "L335: Metal Branco termina ao fim do golpe (consumo do estado): efeito de término não tipado no nível."
         ],
+        "maneuver": null,
         "source": "Respiração do Metal.md:L319; Respiração do Metal.md:L325; Respiração do Metal.md:L305; Respiração do Metal.md:L307; Respiração do Metal.md:L309; Respiração do Metal.md:L311; Respiração do Metal.md:L313; Respiração do Metal.md:L323; Respiração do Metal.md:L331; Respiração do Metal.md:L333; Respiração do Metal.md:L335",
         "note": "Nível 3 - Causa 6d10 + FOR de dano de Concussão, acrescentando +1d8 para cada acerto acumulado através da Quinta Forma, até o máximo de quatro acertos. O golpe ignora Resistência a dano de Concussão do alvo. 8 PDR."
       },
@@ -269,6 +280,7 @@
           "pdr": 10,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -424,6 +436,7 @@
         "unresolved": [
           "L321: ignora Resistências físicas aplicáveis: o contrato tem ignoresResistance só por dano; a referência a todas as Resistências físicas fica no texto."
         ],
+        "maneuver": null,
         "source": "Respiração do Metal.md:L321; Respiração do Metal.md:L325; Respiração do Metal.md:L305; Respiração do Metal.md:L307; Respiração do Metal.md:L309; Respiração do Metal.md:L311; Respiração do Metal.md:L313; Respiração do Metal.md:L323; Respiração do Metal.md:L331; Respiração do Metal.md:L333; Respiração do Metal.md:L335",
         "note": "Nível 4 - Causa 8d10 + FOR de dano de Concussão, acrescentando +1d10 para cada acerto acumulado através da Quinta Forma, até o máximo de quatro acertos. O golpe ignora Resistências físicas aplicáveis contra seu dano. Se acertar, o alvo realiza um teste de VIT com CD igual a 10 + FOR do usuário. Caso falhe, recebe Derrubado. 10 PDR."
       }

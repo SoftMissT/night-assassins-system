@@ -1,0 +1,325 @@
+{
+  "_id": "8b43f2dcd42a1f9c",
+  "_key": "!items!8b43f2dcd42a1f9c",
+  "name": "1ª Hora - Tik Tak",
+  "type": "form",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_tempo.webp",
+  "system": {
+    "breathing": "tempo",
+    "catalogId": "tempo_01",
+    "itemKey": "tempo.1",
+    "groupKey": "",
+    "variantLabel": "",
+    "order": 1,
+    "name": "1ª Hora - Tik Tak",
+    "nameJp": "Ichi no Jikan - Chikku Takku",
+    "sheet": "Respiração do Tempo.md:L22-L40",
+    "maneuver": {
+      "label": "Passiva",
+      "mode": "one",
+      "keys": [
+        "passiva"
+      ]
+    },
+    "requiredBreathingLevel": 1,
+    "levelsShared": false,
+    "niveisSaoQuantidade": false,
+    "note": "",
+    "levels": [
+      {
+        "level": 1,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "cost": {
+          "pdr": 0,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "pdrSucesso": null,
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [
+          {
+            "dice": "1d4",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Sonoro",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "L29: +1d4 Sonoro no 4º acerto bem-sucedido; a contagem de acertos e a resistência de VIT ficam na Forma."
+        ],
+        "maneuver": null,
+        "source": "Respiração do Tempo.md:L29; Respiração do Tempo.md:L25; Respiração do Tempo.md:L27; Respiração do Tempo.md:L38; Respiração do Tempo.md:L40",
+        "note": "Nível 1: +1d4 Sonoro. Custo: 0 PDR."
+      },
+      {
+        "level": 2,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "cost": {
+          "pdr": 0,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "pdrSucesso": null,
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [
+          {
+            "dice": "2d4",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Sonoro",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "L31: +2d4 Sonoro no 4º acerto bem-sucedido; contagem na Forma."
+        ],
+        "maneuver": null,
+        "source": "Respiração do Tempo.md:L31; Respiração do Tempo.md:L25; Respiração do Tempo.md:L27; Respiração do Tempo.md:L38; Respiração do Tempo.md:L40",
+        "note": "Nível 2: +2d4 Sonoro. Custo: 0 PDR."
+      },
+      {
+        "level": 3,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "cost": {
+          "pdr": 0,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "pdrSucesso": null,
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [
+          {
+            "dice": "3d4",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Sonoro",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "L33: +3d4 Sonoro no 4º acerto bem-sucedido; contagem na Forma."
+        ],
+        "maneuver": null,
+        "source": "Respiração do Tempo.md:L33; Respiração do Tempo.md:L25; Respiração do Tempo.md:L27; Respiração do Tempo.md:L38; Respiração do Tempo.md:L40",
+        "note": "Nível 3: +3d4 Sonoro. Custo: 0 PDR."
+      },
+      {
+        "level": 4,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "cost": {
+          "pdr": 0,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "pdrSucesso": null,
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [
+          {
+            "dice": "4d4",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Sonoro",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "L35: +4d4 Sonoro no 4º acerto bem-sucedido; contagem na Forma."
+        ],
+        "maneuver": null,
+        "source": "Respiração do Tempo.md:L35; Respiração do Tempo.md:L25; Respiração do Tempo.md:L27; Respiração do Tempo.md:L38; Respiração do Tempo.md:L40",
+        "note": "Nível 4: +4d4 Sonoro. Custo: 0 PDR."
+      }
+    ],
+    "variants": [],
+    "effects": [],
+    "uncertain": [],
+    "unresolved": [
+      "L38: após o quarto acerto a contagem recomeça; no máximo um acerto por turno conta para a progressão (contagem de acertos sem campo).",
+      "L40: quando ativada, permite reposicionar-se até 3 m, uma vez por rodada, sem conceder Ação de Movimento adicional.",
+      "L40: o Dano Sonoro permite resistência normal de VIT (sem teste tipado: a CD não é dada na ficha)."
+    ],
+    "source": "Respiração do Tempo.md"
+  },
+  "folder": "6af11245b33e6ef3",
+  "sort": 0,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

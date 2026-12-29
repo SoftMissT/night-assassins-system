@@ -1,28 +1,26 @@
 {
   "_id": "12a5264d833c39d3",
   "_key": "!items!12a5264d833c39d3",
-  "name": "Classificação do Conhecimento Lunar",
+  "name": "Passiva Especial - Classificação do Conhecimento Lunar",
   "type": "breathing-passive",
-  "img": "icons/svg/book.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_lua.webp",
   "system": {
     "breathing": "lua",
     "order": 2,
-    "name": "Classificação do Conhecimento Lunar",
+    "name": "Passiva Especial - Classificação do Conhecimento Lunar",
     "nameJp": "",
-    "sheet": "Respiração da Lua.md:64",
+    "sheet": "Respiração da Lua.md:L64-L84",
     "kind": "regra",
     "note": "",
-    "effects": [
-      {
-        "name": "Formas Humanas - 1ª à 8ª",
-        "note": "Representam técnicas que podem ser executadas por um corpo humano extremamente treinado. Caso um Exterminador humano utilize três ou mais Formas Humanas diferentes durante o mesmo combate, receberá 1 Ponto de Exaustão ao final do confronto. Um Exterminador Corrompido não sofre essa penalidade específica."
-      },
-      {
-        "name": "Formas Proibidas - 9ª à 16ª",
-        "note": "Representam conhecimentos especialmente perigosos, associados às técnicas mais destrutivas de Kokushibo. Desgaste Humano: Após executar uma Forma Proibida, um Exterminador humano recebe 1 Ponto de Exaustão e perde 1d6 PDV que não pode ser reduzido por Resistência. Além disso, deverá realizar um teste de VIT contra CD 12. Em caso de falha, recebe -2 em DEX até o final do combate. Exterminador Corrompido: Poderá ignorar uma das duas penalidades imediatas, escolhendo entre a Exaustão ou a perda de 1d6 PDV. O teste de VIT continua necessário. Essas consequências ocorrem uma vez por execução, independentemente da quantidade de ataques realizados pela Forma."
-      }
-    ],
+    "effects": [],
     "uncertain": [],
+    "unresolved": [
+      "L70: um Exterminador humano que usa três ou mais Formas Humanas diferentes no mesmo combate recebe 1 Ponto de Exaustão ao fim do confronto; Corrompido não sofre: penalidade de fim de combate, sem campo; a tarefa A1 aplica.",
+      "L78: Desgaste Humano (Formas Proibidas): 1 Exaustão, perda de 1d6 PDV que Resistência não reduz e teste de VIT CD 12 (falha: −2 em DEX até o fim do combate): penalidade não tipada nos níveis; a tarefa A1 aplica.",
+      "L82: Exterminador Corrompido pode ignorar uma das duas penalidades imediatas (Exaustão ou 1d6 PDV); o teste de VIT continua necessário: escolha do jogador não tem campo.",
+      "L84: as consequências ocorrem uma vez por execução, independentemente da quantidade de ataques da Forma: sem campo de execução."
+    ],
+    "source": "Respiração da Lua.md:L66;L68;L70;L72;L74;L76;L78;L80;L82;L84",
     "resources": [],
     "states": [],
     "limits": {
@@ -30,9 +28,7 @@
       "perCombat": null,
       "perRound": null,
       "cooldown": null
-    },
-    "unresolved": [],
-    "source": "Respiração da Lua.md"
+    }
   },
   "folder": "48fba345606960c8",
   "sort": 170,

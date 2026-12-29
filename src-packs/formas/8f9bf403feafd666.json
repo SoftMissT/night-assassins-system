@@ -1,0 +1,271 @@
+{
+  "_id": "8f9bf403feafd666",
+  "_key": "!items!8f9bf403feafd666",
+  "name": "8ª Hora - Vício do Relógio",
+  "type": "form",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_tempo.webp",
+  "system": {
+    "breathing": "tempo",
+    "catalogId": "tempo_08",
+    "itemKey": "tempo.8",
+    "groupKey": "",
+    "variantLabel": "",
+    "order": 8,
+    "name": "8ª Hora - Vício do Relógio",
+    "nameJp": "Hachi no Jikan - Tokei Chūdoku",
+    "sheet": "Respiração do Tempo.md:L192-L220",
+    "maneuver": {
+      "label": "Passiva",
+      "mode": "one",
+      "keys": [
+        "passiva"
+      ]
+    },
+    "requiredBreathingLevel": 1,
+    "levelsShared": false,
+    "niveisSaoQuantidade": false,
+    "note": "",
+    "levels": [
+      {
+        "level": 1,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "cost": {
+          "pdr": null,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "pdrSucesso": null,
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [
+          "Preferência por Números Pares",
+          "Preferência por Números Ímpares",
+          "Ver Horas Iguais"
+        ],
+        "unresolved": [
+          "L201: manias Pares, Ímpares e Ver Horas Iguais (escolha permanente) e limites por rodada; sem campo de mania."
+        ],
+        "maneuver": null,
+        "source": "Respiração do Tempo.md:L208; Respiração do Tempo.md:L201; Respiração do Tempo.md:L197; Respiração do Tempo.md:L199; Respiração do Tempo.md:L213; Respiração do Tempo.md:L215; Respiração do Tempo.md:L220",
+        "note": "Níveis 1 e 2: Uma vez por rodada, quando obtiver resultado natural par em teste de INT ou SAB, recebe +1 no teste."
+      },
+      {
+        "level": 2,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "cost": {
+          "pdr": null,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "pdrSucesso": null,
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [
+          "Preferência por Números Pares",
+          "Preferência por Números Ímpares",
+          "Ver Horas Iguais"
+        ],
+        "unresolved": [
+          "L201: manias e limites por rodada (Níveis 1 e 2); sem campo de mania."
+        ],
+        "maneuver": null,
+        "source": "Respiração do Tempo.md:L208; Respiração do Tempo.md:L201; Respiração do Tempo.md:L197; Respiração do Tempo.md:L199; Respiração do Tempo.md:L213; Respiração do Tempo.md:L215; Respiração do Tempo.md:L220",
+        "note": "Níveis 1 e 2: Uma vez por rodada, quando obtiver resultado natural par em teste de INT ou SAB, recebe +1 no teste."
+      },
+      {
+        "level": 3,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "cost": {
+          "pdr": 2,
+          "pdrVariable": null,
+          "pdrCondition": "opcional",
+          "pdrSucesso": null,
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [
+          "Preferência por Números Pares",
+          "Preferência por Números Ímpares",
+          "Ver Horas Iguais"
+        ],
+        "unresolved": [
+          "L203: gastar 2 PDR para receber +3 em vez de +1 (opcional, na rolagem): o gasto é escolhido na rolagem, não automatizado."
+        ],
+        "maneuver": null,
+        "source": "Respiração do Tempo.md:L203; Respiração do Tempo.md:L197; Respiração do Tempo.md:L199; Respiração do Tempo.md:L210; Respiração do Tempo.md:L213; Respiração do Tempo.md:L217; Respiração do Tempo.md:L220",
+        "note": "Níveis 3 e 4: Pode gastar 2 PDR para receber +3 em vez de +1."
+      },
+      {
+        "level": 4,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "cost": {
+          "pdr": 2,
+          "pdrVariable": null,
+          "pdrCondition": "opcional",
+          "pdrSucesso": null,
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [
+          "Preferência por Números Pares",
+          "Preferência por Números Ímpares",
+          "Ver Horas Iguais"
+        ],
+        "unresolved": [
+          "L203: gastar 2 PDR para +3 em vez de +1; em Ver Horas Iguais, mais uma repetição por 2 PDR (L217): gasto opcional na rolagem, não automatizado."
+        ],
+        "maneuver": null,
+        "source": "Respiração do Tempo.md:L203; Respiração do Tempo.md:L197; Respiração do Tempo.md:L199; Respiração do Tempo.md:L210; Respiração do Tempo.md:L213; Respiração do Tempo.md:L217; Respiração do Tempo.md:L220",
+        "note": "Níveis 3 e 4: Pode gastar 2 PDR para receber +3 em vez de +1."
+      }
+    ],
+    "variants": [],
+    "effects": [],
+    "uncertain": [],
+    "unresolved": [
+      "L197: o praticante escolhe permanentemente uma das três manias; a escolha não pode ser substituída durante a campanha.",
+      "L201-L203: Preferência por Pares: nos Níveis 1 e 2, uma vez por rodada, +1 em Esquiva com resultado natural ímpar; nos Níveis 3 e 4, gastar 2 PDR para +3.",
+      "L208-L210: Preferência por Ímpares: nos Níveis 1 e 2, uma vez por rodada, +1 em teste de INT ou SAB com resultado natural par; nos Níveis 3 e 4, gastar 2 PDR para +3.",
+      "L215-L217: Ver Horas Iguais: ao obter 11 natural em d20, repetir uma vez (Níveis 1 e 2); nos Níveis 3 e 4, após a repetição, gastar 2 PDR para repetir mais uma vez com o último resultado.",
+      "L220: a mania não pode ser substituída por outra durante a campanha."
+    ],
+    "source": "Respiração do Tempo.md"
+  },
+  "folder": "6af11245b33e6ef3",
+  "sort": 70,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

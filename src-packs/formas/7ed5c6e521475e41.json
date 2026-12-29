@@ -1,0 +1,37 @@
+{
+  "_id": "7ed5c6e521475e41",
+  "_key": "!items!7ed5c6e521475e41",
+  "name": "Passiva Especial - Rastros de Luz",
+  "type": "breathing-passive",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_estrelas.webp",
+  "system": {
+    "breathing": "estrelas",
+    "order": 2,
+    "name": "Passiva Especial - Rastros de Luz",
+    "nameJp": "",
+    "sheet": "Respiração das Estrelas.md:Respiração das Estrelas.md:L41-L49",
+    "kind": "passiva",
+    "note": "",
+    "effects": [],
+    "uncertain": [],
+    "unresolved": [
+      "L43: uma vez por turno, ao executar Forma ofensiva, pode deixar trajetória de até 1,5 m: a passiva não tem campo de área de rastro.",
+      "L45: inimigos que atravessarem o rastro recebem 1d4 de Dano Cortante, uma vez por turno: dano de passiva sem campo de dano.",
+      "L47: criar o rastro sob um inimigo não causa dano imediato: regra sem campo."
+    ],
+    "source": "Respiração das Estrelas.md:L43;L45;L47;L49",
+    "resources": [],
+    "states": [],
+    "limits": {
+      "perTurn": 1,
+      "perCombat": null,
+      "perRound": null,
+      "cooldown": null
+    }
+  },
+  "folder": "ed06aa77dd53468d",
+  "sort": 110,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

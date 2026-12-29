@@ -3,7 +3,7 @@
   "_key": "!items!836bd5084b8bc7c2",
   "name": "10ª Forma - Encarnação do Tigre Branco: Deus da Montanha",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_tigre.webp",
   "system": {
     "breathing": "tigre",
     "catalogId": "",
@@ -11,9 +11,9 @@
     "groupKey": "",
     "variantLabel": "",
     "order": 10,
-    "name": "Encarnação do Tigre Branco: Deus da Montanha",
-    "nameJp": "",
-    "sheet": "Respiração do Tigre.md:312",
+    "name": "10ª Forma - Encarnação do Tigre Branco: Deus da Montanha",
+    "nameJp": "Jū no Kata - Byakko Yama no Kami",
+    "sheet": "Respiração do Tigre.md:L312-L344",
     "maneuver": {
       "label": "Especial",
       "mode": "one",
@@ -23,7 +23,8 @@
     },
     "requiredBreathingLevel": 2,
     "levelsShared": false,
-    "note": "Jū no Kata - Byakko Yama no Kami Tipo de Manobra: Especial Duração: Até 3 turnos. O praticante força o próprio corpo além de seus limites, manifestando uma presença predatória que lembra um tigre branco. A Forma exige um custo inicial de PDR e um custo adicional de PDV no início de cada turno em que permanecer ativa, incluindo o turno de ativação.",
+    "niveisSaoQuantidade": false,
+    "note": "",
     "levels": [
       {
         "level": 1,
@@ -36,6 +37,7 @@
           "pdr": null,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -70,8 +72,9 @@
         "requires": [],
         "choice": [],
         "unresolved": [],
-        "source": "Respiração do Tigre.md",
-        "note": "Nível 1 - Indisponível."
+        "source": "Respiração do Tigre.md:L322",
+        "note": "Nível 1 - Indisponível.",
+        "maneuver": null
       },
       {
         "level": 2,
@@ -80,13 +83,26 @@
         "push": null,
         "gap": "",
         "mechanic": "texto",
-        "source": "Respiração do Tigre.md",
         "cost": {
           "pdr": 10,
           "pdrVariable": null,
           "pdrCondition": "sempre",
-          "extras": [],
-          "upkeep": null,
+          "pdrSucesso": null,
+          "extras": [
+            {
+              "kind": "exaustao",
+              "amount": 1,
+              "when": "apos-execucao",
+              "resource": "",
+              "all": false,
+              "max": null
+            }
+          ],
+          "upkeep": {
+            "amount": 4,
+            "resource": "PDV",
+            "per": "turno"
+          },
           "pdv": null
         },
         "attack": {
@@ -119,8 +135,10 @@
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 2 - Despertar: Recebe +1,5m de alcance em ataques corpo a corpo e melhora a visão em ambientes escuros. 10 PDR + 4 PDV por turno."
+          "L324: alcance e visão do N2 não têm campo: texto transcrito, sem mecânica própria."
         ],
+        "maneuver": null,
+        "source": "Respiração do Tigre.md:L324; Respiração do Tigre.md:L320; Respiração do Tigre.md:L340",
         "note": "Nível 2 - Despertar: Recebe +1,5m de alcance em ataques corpo a corpo e melhora a visão em ambientes escuros. 10 PDR + 4 PDV por turno."
       },
       {
@@ -129,14 +147,27 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Tigre.md",
+        "mechanic": "utilidade",
         "cost": {
           "pdr": 12,
           "pdrVariable": null,
           "pdrCondition": "sempre",
-          "extras": [],
-          "upkeep": null,
+          "pdrSucesso": null,
+          "extras": [
+            {
+              "kind": "exaustao",
+              "amount": 1,
+              "when": "apos-execucao",
+              "resource": "",
+              "all": false,
+              "max": null
+            }
+          ],
+          "upkeep": {
+            "amount": 5,
+            "resource": "PDV",
+            "per": "turno"
+          },
           "pdv": null
         },
         "attack": {
@@ -155,7 +186,25 @@
         "damage": [],
         "test": null,
         "apply": [],
-        "buff": [],
+        "buff": [
+          {
+            "target": "self",
+            "stat": "dano-arma",
+            "value": 2,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": 3,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "primeiro ataque bem-sucedido de cada turno (L326); mantido no N4 (L328)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
         "resource": [],
         "limits": {
           "perTurn": null,
@@ -169,8 +218,10 @@
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 3 - Frenesi da Besta: Mantém os benefícios anteriores, recebe +2 de dano no primeiro ataque bem-sucedido de cada turno e +2 em resistências contra Amedrontado. 12 PDR + 5 PDV por turno."
+          "L324: alcance e visão do N2 não têm campo: texto transcrito, sem mecânica própria."
         ],
+        "maneuver": null,
+        "source": "Respiração do Tigre.md:L326; Respiração do Tigre.md:L320; Respiração do Tigre.md:L340",
         "note": "Nível 3 - Frenesi da Besta: Mantém os benefícios anteriores, recebe +2 de dano no primeiro ataque bem-sucedido de cada turno e +2 em resistências contra Amedrontado. 12 PDR + 5 PDV por turno."
       },
       {
@@ -179,14 +230,27 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Tigre.md",
+        "mechanic": "utilidade",
         "cost": {
           "pdr": 15,
           "pdrVariable": null,
           "pdrCondition": "sempre",
-          "extras": [],
-          "upkeep": null,
+          "pdrSucesso": null,
+          "extras": [
+            {
+              "kind": "exaustao",
+              "amount": 1,
+              "when": "apos-execucao",
+              "resource": "",
+              "all": false,
+              "max": null
+            }
+          ],
+          "upkeep": {
+            "amount": 6,
+            "resource": "PDV",
+            "per": "turno"
+          },
           "pdv": null
         },
         "attack": {
@@ -205,7 +269,42 @@
         "damage": [],
         "test": null,
         "apply": [],
-        "buff": [],
+        "buff": [
+          {
+            "target": "self",
+            "stat": "dano-arma",
+            "value": 2,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": 3,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "primeiro ataque bem-sucedido de cada turno (L326); mantido no N4 (L328)",
+            "minBreathingLevel": null,
+            "when": ""
+          },
+          {
+            "target": "self",
+            "stat": "acerto",
+            "value": 1,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": 3,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "enquanto a Forma estiver ativa (até 3 turnos), L328",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
         "resource": [],
         "limits": {
           "perTurn": null,
@@ -219,20 +318,24 @@
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 4 - Predador Supremo: Mantém os benefícios anteriores, recebe +1 em Acerto e ignora até 2 pontos de Redução de Dano do alvo. 15 PDR + 6 PDV por turno."
+          "L324: alcance e visão do N2 não têm campo: texto transcrito, sem mecânica própria."
         ],
+        "maneuver": null,
+        "source": "Respiração do Tigre.md:L328; Respiração do Tigre.md:L320; Respiração do Tigre.md:L340",
         "note": "Nível 4 - Predador Supremo: Mantém os benefícios anteriores, recebe +1 em Acerto e ignora até 2 pontos de Redução de Dano do alvo. 15 PDR + 6 PDV por turno."
       }
     ],
     "variants": [],
-    "effects": [
-      {
-        "name": "O Preço do Poder",
-        "note": "O gasto de PDV é um custo da técnica, não um novo tipo de dano. Esse custo não pode ser reduzido ou transferido. O PDV gasto não poderá ser recuperado enquanto a Forma estiver ativa. O praticante poderá encerrar a Forma no início de seu turno, antes de pagar o próximo custo. Quando a Forma termina, recebe 1 nível de Exaustão. Não poderá ativar a 10ª Forma novamente antes de um Descanso Longo. A Forma não concede imunidade automática a Atordoamento nem ignora toda Redução de Dano."
-      }
-    ],
+    "effects": [],
     "uncertain": [],
-    "unresolved": [],
+    "unresolved": [
+      "L320: custo de PDV por turno enquanto ativa, incluindo o turno de ativação: upkeep tipado por turno.",
+      "L324: +1,5 m de alcance em ataques corpo a corpo e visão em ambientes escuros: alcance e visão sem campo.",
+      "L326: +2 em resistências contra Amedrontado: teste de resistência sem campo.",
+      "L328: ignora até 2 pontos de RD do alvo: ignorar parte da RD não tem campo.",
+      "L336-L342: PDV gasto não é recuperado enquanto ativa; encerrar no início do turno antes do custo; Exaustão ao terminar; não reativar antes de Descanso Longo: regras sem campo, exceto o nível de Exaustão (tipado).",
+      "L344: sem imunidade automática a Atordoamento nem ignora toda RD: regra sem campo."
+    ],
     "source": "Respiração do Tigre.md"
   },
   "folder": "e9c8155b1cd75688",

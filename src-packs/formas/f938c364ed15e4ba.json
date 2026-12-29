@@ -3,7 +3,7 @@
   "_key": "!items!f938c364ed15e4ba",
   "name": "4ª Forma - A Ira de Tiamat",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_dragao.webp",
   "system": {
     "breathing": "dragao",
     "catalogId": "dragao_04",
@@ -11,9 +11,9 @@
     "groupKey": "",
     "variantLabel": "",
     "order": 4,
-    "name": "A Ira de Tiamat",
-    "nameJp": "",
-    "sheet": "Respiração do Dragão.md:165",
+    "name": "4ª Forma - A Ira de Tiamat",
+    "nameJp": "Shi no Kata - Tiamato no Ikari",
+    "sheet": "Respiração do Dragão.md:L165-L203",
     "maneuver": {
       "label": "Ataque",
       "mode": "one",
@@ -23,7 +23,8 @@
     },
     "requiredBreathingLevel": 1,
     "levelsShared": false,
-    "note": "Shi no Kata - Tiamato no Ikari Tipo de Manobra: Ataque O praticante desfere um golpe envolto por uma manifestação dracônica, estimulando sua resistência e acelerando temporariamente a recuperação de seu corpo. Realize um Ataque Padrão utilizando sua arma. Caso acerte, além do dano normal, ativa o efeito de Regeneração de Tiamat.",
+    "niveisSaoQuantidade": false,
+    "note": "",
     "levels": [
       {
         "level": 1,
@@ -31,12 +32,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Dragão.md",
+        "mechanic": "ataque",
         "cost": {
           "pdr": 4,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -44,7 +45,7 @@
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
+          "roll": "acerto",
           "bonus": 0,
           "advantage": false,
           "count": 1,
@@ -54,11 +55,63 @@
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
-        "test": null,
+        "damage": [
+          {
+            "dice": "",
+            "flat": 0,
+            "attrs": [],
+            "weapon": {
+              "mode": "soma",
+              "multiplier": 1,
+              "attrsBefore": []
+            },
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "da-arma",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": {
+          "attr": "DEX",
+          "cd": {
+            "base": 12,
+            "attrs": [],
+            "levelHalf": false,
+            "fromRoll": "",
+            "perDamage": null
+          },
+          "onSuccess": "nada",
+          "onFail": "nada",
+          "once": "nenhum",
+          "who": "self"
+        },
         "apply": [],
         "buff": [],
-        "resource": [],
+        "resource": [
+          {
+            "name": "PDV",
+            "target": "self",
+            "gain": 0,
+            "spend": 0,
+            "cap": null,
+            "when": "acerto",
+            "per": null,
+            "condition": "Regeneração de Tiamat: se o ataque acertar; uma ativação por combate (L195, L197)",
+            "mode": "",
+            "dice": "1d4",
+            "attrs": [],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
         "limits": {
           "perTurn": null,
           "perCombat": null,
@@ -70,9 +123,9 @@
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 1 - Recupera 1d4 PDV ao final de cada um de seus próximos 2 turnos, incluindo o da ativação. 4 PDR."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração do Dragão.md:L177; Respiração do Dragão.md:L173; Respiração do Dragão.md:L175; Respiração do Dragão.md:L187; Respiração do Dragão.md:L189; Respiração do Dragão.md:L191; Respiração do Dragão.md:L195; Respiração do Dragão.md:L197; Respiração do Dragão.md:L199; Respiração do Dragão.md:L201; Respiração do Dragão.md:L203",
         "note": "Nível 1 - Recupera 1d4 PDV ao final de cada um de seus próximos 2 turnos, incluindo o da ativação. 4 PDR."
       },
       {
@@ -81,12 +134,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Dragão.md",
+        "mechanic": "ataque",
         "cost": {
           "pdr": 4,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -94,7 +147,7 @@
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
+          "roll": "acerto",
           "bonus": 0,
           "advantage": false,
           "count": 1,
@@ -104,11 +157,63 @@
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
-        "test": null,
+        "damage": [
+          {
+            "dice": "",
+            "flat": 0,
+            "attrs": [],
+            "weapon": {
+              "mode": "soma",
+              "multiplier": 1,
+              "attrsBefore": []
+            },
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "da-arma",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": {
+          "attr": "DEX",
+          "cd": {
+            "base": 12,
+            "attrs": [],
+            "levelHalf": false,
+            "fromRoll": "",
+            "perDamage": null
+          },
+          "onSuccess": "nada",
+          "onFail": "nada",
+          "once": "nenhum",
+          "who": "self"
+        },
         "apply": [],
         "buff": [],
-        "resource": [],
+        "resource": [
+          {
+            "name": "PDV",
+            "target": "self",
+            "gain": 1,
+            "spend": 0,
+            "cap": null,
+            "when": "acerto",
+            "per": null,
+            "condition": "Regeneração de Tiamat: se o ataque acertar; uma ativação por combate (L195, L197)",
+            "mode": "",
+            "dice": "1d4",
+            "attrs": [],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
         "limits": {
           "perTurn": null,
           "perCombat": null,
@@ -120,9 +225,9 @@
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 2 - A recuperação aumenta para 1d4 + 1 PDV por turno. 4 PDR."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração do Dragão.md:L179; Respiração do Dragão.md:L173; Respiração do Dragão.md:L175; Respiração do Dragão.md:L187; Respiração do Dragão.md:L189; Respiração do Dragão.md:L191; Respiração do Dragão.md:L195; Respiração do Dragão.md:L197; Respiração do Dragão.md:L199; Respiração do Dragão.md:L201; Respiração do Dragão.md:L203",
         "note": "Nível 2 - A recuperação aumenta para 1d4 + 1 PDV por turno. 4 PDR."
       },
       {
@@ -131,12 +236,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Dragão.md",
+        "mechanic": "ataque",
         "cost": {
           "pdr": 5,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -144,7 +249,7 @@
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
+          "roll": "acerto",
           "bonus": 0,
           "advantage": false,
           "count": 1,
@@ -154,11 +259,63 @@
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
-        "test": null,
+        "damage": [
+          {
+            "dice": "",
+            "flat": 0,
+            "attrs": [],
+            "weapon": {
+              "mode": "soma",
+              "multiplier": 1,
+              "attrsBefore": []
+            },
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "da-arma",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": {
+          "attr": "DEX",
+          "cd": {
+            "base": 12,
+            "attrs": [],
+            "levelHalf": false,
+            "fromRoll": "",
+            "perDamage": null
+          },
+          "onSuccess": "nada",
+          "onFail": "nada",
+          "once": "nenhum",
+          "who": "self"
+        },
         "apply": [],
         "buff": [],
-        "resource": [],
+        "resource": [
+          {
+            "name": "PDV",
+            "target": "self",
+            "gain": 1,
+            "spend": 0,
+            "cap": null,
+            "when": "acerto",
+            "per": null,
+            "condition": "Regeneração de Tiamat: se o ataque acertar; uma ativação por combate (L195, L197)",
+            "mode": "",
+            "dice": "1d6",
+            "attrs": [],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
         "limits": {
           "perTurn": null,
           "perCombat": null,
@@ -170,9 +327,9 @@
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 3 - A recuperação aumenta para 1d6 + 1 PDV por turno. 5 PDR."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração do Dragão.md:L181; Respiração do Dragão.md:L173; Respiração do Dragão.md:L175; Respiração do Dragão.md:L187; Respiração do Dragão.md:L189; Respiração do Dragão.md:L191; Respiração do Dragão.md:L195; Respiração do Dragão.md:L197; Respiração do Dragão.md:L199; Respiração do Dragão.md:L201; Respiração do Dragão.md:L203",
         "note": "Nível 3 - A recuperação aumenta para 1d6 + 1 PDV por turno. 5 PDR."
       },
       {
@@ -181,12 +338,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Dragão.md",
+        "mechanic": "ataque",
         "cost": {
           "pdr": 5,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -194,7 +351,7 @@
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
+          "roll": "acerto",
           "bonus": 0,
           "advantage": false,
           "count": 1,
@@ -204,11 +361,65 @@
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
-        "test": null,
+        "damage": [
+          {
+            "dice": "",
+            "flat": 0,
+            "attrs": [],
+            "weapon": {
+              "mode": "soma",
+              "multiplier": 1,
+              "attrsBefore": []
+            },
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "da-arma",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": {
+          "attr": "DEX",
+          "cd": {
+            "base": 12,
+            "attrs": [],
+            "levelHalf": false,
+            "fromRoll": "",
+            "perDamage": null
+          },
+          "onSuccess": "nada",
+          "onFail": "nada",
+          "once": "nenhum",
+          "who": "self"
+        },
         "apply": [],
         "buff": [],
-        "resource": [],
+        "resource": [
+          {
+            "name": "PDV",
+            "target": "self",
+            "gain": 0,
+            "spend": 0,
+            "cap": null,
+            "when": "acerto",
+            "per": null,
+            "condition": "Regeneração de Tiamat: se o ataque acertar; uma ativação por combate (L195, L197)",
+            "mode": "",
+            "dice": "1d6",
+            "attrs": [
+              "VIT"
+            ],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
         "limits": {
           "perTurn": null,
           "perCombat": null,
@@ -220,29 +431,26 @@
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 4 - A recuperação aumenta para 1d6 + VIT por turno, considerando no máximo +3 de VIT nessa recuperação. 5 PDR."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração do Dragão.md:L183; Respiração do Dragão.md:L173; Respiração do Dragão.md:L175; Respiração do Dragão.md:L187; Respiração do Dragão.md:L189; Respiração do Dragão.md:L191; Respiração do Dragão.md:L195; Respiração do Dragão.md:L197; Respiração do Dragão.md:L199; Respiração do Dragão.md:L201; Respiração do Dragão.md:L203",
         "note": "Nível 4 - A recuperação aumenta para 1d6 + VIT por turno, considerando no máximo +3 de VIT nessa recuperação. 5 PDR."
       }
     ],
     "variants": [],
-    "effects": [
-      {
-        "name": "Impulso de Tiamat",
-        "note": "Se o ataque acertar, o praticante poderá realizar um teste de DEX contra CD 12. Em caso de sucesso, recebe Ilusão de Voo até o final de seu próximo turno, mas sem os bônus de Acerto ou Defesa da 2ª Forma. Esse teste não concede deslocamento ou ação adicional."
-      },
-      {
-        "name": "Restrições",
-        "note": "A Regeneração somente é ativada se o ataque acertar. Somente uma ativação de Regeneração de Tiamat poderá ocorrer por combate. A recuperação não ultrapassa o PDV Máximo. O efeito não recupera Dano de Ferida. Novas ativações da técnica não acumulam regenerações."
-      }
-    ],
+    "effects": [],
     "uncertain": [],
-    "unresolved": [],
+    "unresolved": [
+      "L177: \"ao final de cada um dos próximos 2 turnos\": duração de recuperação por turno sem campo.",
+      "L183: VIT no máximo +3 na recuperação do N4: teto por atributo sem campo (attrs sem teto).",
+      "L187-L191: o Impulso de Tiamat dá Ilusão de Voo a quem passa no DEX CD 12, sem bônus de Acerto ou Defesa: estado sem campo em apply.",
+      "L201: não recupera Dano de Ferida: regra sem campo.",
+      "L197: limite de uma ativação de Regeneração de Tiamat por combate: é limite da Regeneração, não da Forma; sem campo (removido do nível)."
+    ],
     "source": "Respiração do Dragão.md"
   },
   "folder": "307e5b08c0c09fbe",
-  "sort": 20,
+  "sort": 30,
   "flags": {},
   "effects": [],
   "_stats": {}

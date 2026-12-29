@@ -1,9 +1,9 @@
 {
   "_id": "156e121d3836d1fe",
   "_key": "!items!156e121d3836d1fe",
-  "name": "6ª Forma: Enganação dos 72 Espíritos",
+  "name": "6ª Forma - Enganação dos 72 Espíritos",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_macaco.webp",
   "system": {
     "breathing": "macaco",
     "catalogId": "",
@@ -11,9 +11,9 @@
     "groupKey": "",
     "variantLabel": "",
     "order": 6,
-    "name": "Enganação dos 72 Espíritos",
-    "nameJp": "",
-    "sheet": "Respiração do Macaco.md:142",
+    "name": "6ª Forma - Enganação dos 72 Espíritos",
+    "nameJp": "Roku no Kata - Nanajūni Tamashii no Izanai",
+    "sheet": "Respiração do Macaco.md:L142-L161",
     "maneuver": {
       "label": "Reação",
       "mode": "one",
@@ -23,7 +23,8 @@
     },
     "requiredBreathingLevel": 1,
     "levelsShared": false,
-    "note": "Roku no Kata - Nanajūni Tamashii no Izanai Tipo de Manobra: Reação O praticante se esquiva rapidamente, deixando uma imagem residual que confunde o adversário. O deslocamento não provoca Ataques de Oportunidade. Uma esquiva bem-sucedida poderá conceder 1 Impulso. O bônus defensivo não se acumula com o Rei dos Macacos.",
+    "niveisSaoQuantidade": false,
+    "note": "",
     "levels": [
       {
         "level": 1,
@@ -31,12 +32,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Macaco.md",
+        "mechanic": "utilidade",
         "cost": {
           "pdr": 2,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -57,7 +58,25 @@
         "damage": [],
         "test": null,
         "apply": [],
-        "buff": [],
+        "buff": [
+          {
+            "target": "self",
+            "stat": "esquiva",
+            "value": 2,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "reacao",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "+2 em Esquiva (L150)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
         "resource": [],
         "limits": {
           "perTurn": null,
@@ -70,9 +89,9 @@
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 1: +2 em Esquiva. 2 PDR."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração do Macaco.md:L150; Respiração do Macaco.md:L148; Respiração do Macaco.md:L159",
         "note": "Nível 1: +2 em Esquiva. 2 PDR."
       },
       {
@@ -81,12 +100,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Macaco.md",
+        "mechanic": "utilidade",
         "cost": {
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -107,7 +126,25 @@
         "damage": [],
         "test": null,
         "apply": [],
-        "buff": [],
+        "buff": [
+          {
+            "target": "self",
+            "stat": "esquiva",
+            "value": 2,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "reacao",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "+2 em Esquiva (L152)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
         "resource": [],
         "limits": {
           "perTurn": null,
@@ -116,13 +153,16 @@
           "cooldown": null
         },
         "area": null,
-        "move": null,
+        "move": {
+          "distance": 1.5,
+          "noOA": true
+        },
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 2: +2 em Esquiva e reposicionamento de 1,5m após uma esquiva bem-sucedida. 3 PDR."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração do Macaco.md:L152; Respiração do Macaco.md:L148; Respiração do Macaco.md:L159",
         "note": "Nível 2: +2 em Esquiva e reposicionamento de 1,5m após uma esquiva bem-sucedida. 3 PDR."
       },
       {
@@ -131,12 +171,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Macaco.md",
+        "mechanic": "utilidade",
         "cost": {
           "pdr": 4,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -157,7 +197,25 @@
         "damage": [],
         "test": null,
         "apply": [],
-        "buff": [],
+        "buff": [
+          {
+            "target": "self",
+            "stat": "esquiva",
+            "value": 3,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "reacao",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "+3 em Esquiva (L154)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
         "resource": [],
         "limits": {
           "perTurn": null,
@@ -166,13 +224,16 @@
           "cooldown": null
         },
         "area": null,
-        "move": null,
+        "move": {
+          "distance": 3,
+          "noOA": true
+        },
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 3: +3 em Esquiva e reposicionamento de 3m. 4 PDR."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração do Macaco.md:L154; Respiração do Macaco.md:L148; Respiração do Macaco.md:L159",
         "note": "Nível 3: +3 em Esquiva e reposicionamento de 3m. 4 PDR."
       },
       {
@@ -181,12 +242,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Macaco.md",
+        "mechanic": "utilidade",
         "cost": {
           "pdr": 5,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -207,7 +268,25 @@
         "damage": [],
         "test": null,
         "apply": [],
-        "buff": [],
+        "buff": [
+          {
+            "target": "self",
+            "stat": "esquiva",
+            "value": 4,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "reacao",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "+4 em Esquiva (L156)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
         "resource": [],
         "limits": {
           "perTurn": null,
@@ -216,20 +295,25 @@
           "cooldown": null
         },
         "area": null,
-        "move": null,
+        "move": {
+          "distance": 3,
+          "noOA": true
+        },
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 4: +4 em Esquiva e reposicionamento de 3m. 5 PDR."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração do Macaco.md:L156; Respiração do Macaco.md:L148; Respiração do Macaco.md:L159",
         "note": "Nível 4: +4 em Esquiva e reposicionamento de 3m. 5 PDR."
       }
     ],
     "variants": [],
     "effects": [],
     "uncertain": [],
-    "unresolved": [],
+    "unresolved": [
+      "L161: uma esquiva bem-sucedida pode conceder 1 Impulso; o bônus não se acumula com o Rei dos Macacos: sem campo."
+    ],
     "source": "Respiração do Macaco.md"
   },
   "folder": "fcaf8a5d7cedcb86",

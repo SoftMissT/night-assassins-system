@@ -1,0 +1,40 @@
+{
+  "_id": "d72cd71fc0f673e4",
+  "_key": "!items!d72cd71fc0f673e4",
+  "name": "Passiva Especial - Regras Gerais da Respiração do Tempo",
+  "type": "breathing-passive",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_tempo.webp",
+  "system": {
+    "breathing": "tempo",
+    "order": 2,
+    "name": "Passiva Especial - Regras Gerais da Respiração do Tempo",
+    "nameJp": "",
+    "sheet": "Respiração do Tempo.md:Respiração do Tempo.md:L347-L362",
+    "kind": "regra",
+    "note": "",
+    "effects": [],
+    "uncertain": [],
+    "unresolved": [
+      "L349: relógio real é usado somente na 2ª e na 7ª Horas; o horário é registrado no instante da ativação.",
+      "L351: Dano Sonoro segue a resistência por VIT do sistema.",
+      "L353: Sangramento causa dano no início do turno, conforme sua duração.",
+      "L355: Exaustão mantém os efeitos cumulativos normais, respeitando os limites da técnica.",
+      "L357: nenhuma Forma concede Ação Única adicional.",
+      "L359: recuperações não ultrapassam os valores máximos de PDV e PDR."
+    ],
+    "source": "Respiração do Tempo.md:L349;L351;L353;L355;L357;L359;L361",
+    "resources": [],
+    "states": [],
+    "limits": {
+      "perTurn": null,
+      "perCombat": null,
+      "perRound": null,
+      "cooldown": null
+    }
+  },
+  "folder": "6af11245b33e6ef3",
+  "sort": 130,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

@@ -3,7 +3,7 @@
   "_key": "!items!46d434dadd257619",
   "name": "6ª Forma - Labirinto de Gelo",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_nevasca.webp",
   "system": {
     "breathing": "nevasca",
     "catalogId": "",
@@ -24,6 +24,7 @@
     },
     "requiredBreathingLevel": 1,
     "levelsShared": false,
+    "niveisSaoQuantidade": false,
     "note": "",
     "levels": [
       {
@@ -37,6 +38,7 @@
           "pdr": 7,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [
             {
               "kind": "recurso",
@@ -161,6 +163,7 @@
           "L343: Terreno Difícil: o deslocamento dos inimigos custa o dobro; sem multiplicador de deslocamento de inimigos.",
           "L345-L347: Saída do Labirinto: teste de DEX ao tentar sair; a falha também interrompe o deslocamento: interrupção não tipada."
         ],
+        "maneuver": null,
         "source": "Respiração da Nevasca.md:L331; Respiração da Nevasca.md:L327; Respiração da Nevasca.md:L329; Respiração da Nevasca.md:L339; Respiração da Nevasca.md:L341; Respiração da Nevasca.md:L343; Respiração da Nevasca.md:L345; Respiração da Nevasca.md:L347; Respiração da Nevasca.md:L349",
         "note": "Nível 1 - Causa 1d6 de Dano Congelante por turno. 7 PDR + 2 Cristais."
       },
@@ -175,6 +178,7 @@
           "pdr": 8,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [
             {
               "kind": "recurso",
@@ -299,6 +303,7 @@
           "L343: Terreno Difícil: o deslocamento dos inimigos custa o dobro; sem multiplicador de deslocamento de inimigos.",
           "L345-L347: Saída do Labirinto: teste de DEX ao tentar sair; a falha também interrompe o deslocamento: interrupção não tipada."
         ],
+        "maneuver": null,
         "source": "Respiração da Nevasca.md:L333; Respiração da Nevasca.md:L327; Respiração da Nevasca.md:L329; Respiração da Nevasca.md:L339; Respiração da Nevasca.md:L341; Respiração da Nevasca.md:L343; Respiração da Nevasca.md:L345; Respiração da Nevasca.md:L347; Respiração da Nevasca.md:L349",
         "note": "Nível 2 - O dano aumenta para 1d8. 8 PDR + 2 Cristais."
       },
@@ -313,6 +318,7 @@
           "pdr": 9,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [
             {
               "kind": "recurso",
@@ -437,6 +443,7 @@
           "L343: Terreno Difícil: o deslocamento dos inimigos custa o dobro; sem multiplicador de deslocamento de inimigos.",
           "L345-L347: Saída do Labirinto: teste de DEX ao tentar sair; a falha também interrompe o deslocamento: interrupção não tipada."
         ],
+        "maneuver": null,
         "source": "Respiração da Nevasca.md:L335; Respiração da Nevasca.md:L327; Respiração da Nevasca.md:L329; Respiração da Nevasca.md:L339; Respiração da Nevasca.md:L341; Respiração da Nevasca.md:L343; Respiração da Nevasca.md:L345; Respiração da Nevasca.md:L347; Respiração da Nevasca.md:L349",
         "note": "Nível 3 - O dano aumenta para 2d6. 9 PDR + 2 Cristais."
       },
@@ -451,6 +458,7 @@
           "pdr": 10,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [
             {
               "kind": "recurso",
@@ -575,6 +583,7 @@
           "L343: Terreno Difícil: o deslocamento dos inimigos custa o dobro; sem multiplicador de deslocamento de inimigos.",
           "L345-L347: Saída do Labirinto: teste de DEX ao tentar sair; a falha também interrompe o deslocamento: interrupção não tipada."
         ],
+        "maneuver": null,
         "source": "Respiração da Nevasca.md:L337; Respiração da Nevasca.md:L327; Respiração da Nevasca.md:L329; Respiração da Nevasca.md:L339; Respiração da Nevasca.md:L341; Respiração da Nevasca.md:L343; Respiração da Nevasca.md:L345; Respiração da Nevasca.md:L347; Respiração da Nevasca.md:L349",
         "note": "Nível 4 - O dano aumenta para 2d8. 10 PDR + 2 Cristais."
       }

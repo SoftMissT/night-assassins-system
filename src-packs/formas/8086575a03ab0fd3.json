@@ -3,7 +3,7 @@
   "_key": "!items!8086575a03ab0fd3",
   "name": "2ª Hora - Estação do Limbo",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_tempo.webp",
   "system": {
     "breathing": "tempo",
     "catalogId": "tempo_02",
@@ -11,9 +11,9 @@
     "groupKey": "",
     "variantLabel": "",
     "order": 2,
-    "name": "Estação do Limbo",
-    "nameJp": "",
-    "sheet": "Respiração do Tempo.md:42",
+    "name": "2ª Hora - Estação do Limbo",
+    "nameJp": "Ni no Jikan - Rinbo-eki",
+    "sheet": "Respiração do Tempo.md:L42-L65",
     "maneuver": {
       "label": "Completa",
       "mode": "one",
@@ -23,7 +23,8 @@
     },
     "requiredBreathingLevel": 1,
     "levelsShared": false,
-    "note": "Ni no Jikan - Rinbo-eki Tipo de Manobra: Completa Executa dois ataques rápidos após uma movimentação circular. Ambos exigem rolagens de Acerto independentes. O dano depende do último dígito dos minutos do relógio real, registrado no momento da ativação. Dígito par: utiliza DEX. Dígito ímpar: utiliza FDV. Os dois golpes integram a mesma Ação Completa e não concedem ataques adicionais.",
+    "niveisSaoQuantidade": false,
+    "note": "",
     "levels": [
       {
         "level": 1,
@@ -31,12 +32,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Tempo.md",
+        "mechanic": "ataque-multiplo",
         "cost": {
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -44,17 +45,35 @@
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
-          "bonus": 0,
+          "roll": "acerto",
+          "bonus": 1,
           "advantage": false,
-          "count": 1,
+          "count": 2,
           "perAttackRoll": false,
           "vs": "nenhum",
           "critical": "nenhum",
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
+        "damage": [
+          {
+            "dice": "2d4",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "indefinido",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
         "test": null,
         "apply": [],
         "buff": [],
@@ -70,9 +89,9 @@
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 1: Dois ataques de 2d4 + atributo; +1 em Acerto. 3 PDR."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração do Tempo.md:L54; Respiração do Tempo.md:L45; Respiração do Tempo.md:L47; Respiração do Tempo.md:L49; Respiração do Tempo.md:L52; Respiração do Tempo.md:L65",
         "note": "Nível 1: Dois ataques de 2d4 + atributo; +1 em Acerto. 3 PDR."
       },
       {
@@ -81,12 +100,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Tempo.md",
+        "mechanic": "ataque-multiplo",
         "cost": {
           "pdr": 4,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -94,17 +113,35 @@
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
-          "bonus": 0,
+          "roll": "acerto",
+          "bonus": 1,
           "advantage": false,
-          "count": 1,
+          "count": 2,
           "perAttackRoll": false,
           "vs": "nenhum",
           "critical": "nenhum",
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
+        "damage": [
+          {
+            "dice": "2d6",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "indefinido",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
         "test": null,
         "apply": [],
         "buff": [],
@@ -120,9 +157,9 @@
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 2: Dois ataques de 2d6 + atributo; +1 em Acerto. 4 PDR."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração do Tempo.md:L56; Respiração do Tempo.md:L45; Respiração do Tempo.md:L47; Respiração do Tempo.md:L49; Respiração do Tempo.md:L52; Respiração do Tempo.md:L65",
         "note": "Nível 2: Dois ataques de 2d6 + atributo; +1 em Acerto. 4 PDR."
       },
       {
@@ -131,12 +168,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Tempo.md",
+        "mechanic": "ataque-multiplo",
         "cost": {
           "pdr": 5,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -144,17 +181,35 @@
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
-          "bonus": 0,
+          "roll": "acerto",
+          "bonus": 2,
           "advantage": false,
-          "count": 1,
+          "count": 2,
           "perAttackRoll": false,
           "vs": "nenhum",
           "critical": "nenhum",
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
+        "damage": [
+          {
+            "dice": "2d8",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "indefinido",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
         "test": null,
         "apply": [],
         "buff": [],
@@ -170,9 +225,9 @@
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 3: Dois ataques de 2d8 + atributo; +2 em Acerto. 5 PDR."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração do Tempo.md:L58; Respiração do Tempo.md:L45; Respiração do Tempo.md:L47; Respiração do Tempo.md:L49; Respiração do Tempo.md:L52; Respiração do Tempo.md:L65",
         "note": "Nível 3: Dois ataques de 2d8 + atributo; +2 em Acerto. 5 PDR."
       },
       {
@@ -181,12 +236,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Tempo.md",
+        "mechanic": "ataque-multiplo",
         "cost": {
           "pdr": 6,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -194,19 +249,69 @@
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
-          "bonus": 0,
+          "roll": "acerto",
+          "bonus": 2,
           "advantage": false,
-          "count": 1,
+          "count": 2,
           "perAttackRoll": false,
           "vs": "nenhum",
           "critical": "nenhum",
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
+        "damage": [
+          {
+            "dice": "2d8",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "indefinido",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
         "test": null,
-        "apply": [],
+        "apply": [
+          {
+            "status": "desorientado",
+            "dice": "",
+            "flat": 0,
+            "amountAttrs": [],
+            "perTurn": false,
+            "duration": {
+              "turns": 1,
+              "until": ""
+            },
+            "stacking": "nenhum",
+            "condition": "dois-acertos-no-alvo",
+            "once": false,
+            "test": {
+              "attr": "VIT",
+              "cd": {
+                "base": 10,
+                "attrs": [
+                  "DEX"
+                ],
+                "levelHalf": false,
+                "fromRoll": "",
+                "perDamage": null
+              },
+              "onSuccess": "evita",
+              "onFail": "nada",
+              "once": "nenhum",
+              "who": "alvo"
+            },
+            "recover": ""
+          }
+        ],
         "buff": [],
         "resource": [],
         "limits": {
@@ -221,21 +326,24 @@
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 4: Dois ataques de 2d8 + atributo; +2 em Acerto. 6 PDR. Nível 4: Se ambos acertarem o mesmo inimigo, ele realiza VIT contra CD 10 + DEX. Uma falha aplica Desorientado por 1 turno."
+          "L63: se ambos acertarem o mesmo inimigo, ele realiza VIT contra CD 10 + DEX; falha aplica Desorientado por 1 turno (o teste está no status)."
         ],
-        "note": "Nível 4: Dois ataques de 2d8 + atributo; +2 em Acerto. 6 PDR. Nível 4: Se ambos acertarem o mesmo inimigo, ele realiza VIT contra CD 10 + DEX. Uma falha aplica Desorientado por 1 turno."
+        "maneuver": null,
+        "source": "Respiração do Tempo.md:L60; Respiração do Tempo.md:L45; Respiração do Tempo.md:L47; Respiração do Tempo.md:L49; Respiração do Tempo.md:L52; Respiração do Tempo.md:L63; Respiração do Tempo.md:L65",
+        "note": "Nível 4: Dois ataques de 2d8 + atributo; +2 em Acerto. 6 PDR."
       }
     ],
     "variants": [],
     "effects": [],
-    "uncertain": [
-      "dois conjuntos de níveis na mesma Forma (modos): textos juntos em cada nível; PDR do primeiro conjunto"
+    "uncertain": [],
+    "unresolved": [
+      "L49-L52: o dano usa DEX se o último dígito dos minutos do relógio real for par, FDV se ímpar; o atributo é escolhido na ativação e não tem campo por paridade.",
+      "L65: os dois golpes integram a mesma Ação Completa e não concedem ataques adicionais."
     ],
-    "unresolved": [],
     "source": "Respiração do Tempo.md"
   },
   "folder": "6af11245b33e6ef3",
-  "sort": 0,
+  "sort": 10,
   "flags": {},
   "effects": [],
   "_stats": {}

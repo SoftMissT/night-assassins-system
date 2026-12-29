@@ -1,0 +1,111 @@
+{
+  "_id": "250f9e9e3bd167b4",
+  "_key": "!items!250f9e9e3bd167b4",
+  "name": "Passiva Especial - Raios de Luz",
+  "type": "breathing-passive",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_sol.webp",
+  "system": {
+    "breathing": "sol",
+    "order": 1,
+    "name": "Passiva Especial - Raios de Luz",
+    "nameJp": "",
+    "sheet": "Respiração do Sol.md:L20-L45",
+    "kind": "recurso",
+    "note": "",
+    "effects": [],
+    "uncertain": [],
+    "unresolved": [
+      "L35: limite de 2 Raios por rodada: o recurso não tem campo de limite por rodada; o ganho fica registrado em condition.",
+      "L43: os Raios não substituem PDR e não concedem ações extras (L391): negação, sem efeito tipado."
+    ],
+    "source": "Respiração do Sol.md:L20;L22;L24;L26;L28;L30;L32;L35;L37;L39;L41;L43;L45",
+    "resources": [
+      {
+        "name": "Raios de Luz",
+        "unit": "raio",
+        "cap": 6,
+        "gains": [
+          {
+            "when": "acerto",
+            "amount": 1,
+            "faixa": null,
+            "per": null,
+            "damageTypes": [],
+            "condition": "+1 ao acertar uma Forma ofensiva (L28); +1 adicional se a Forma acertada for diferente da utilizada no turno anterior (L30); limite de 2 Raios por rodada (L35)",
+            "bonusIfSwitch": 1
+          },
+          {
+            "when": "esquiva",
+            "amount": 1,
+            "faixa": null,
+            "per": null,
+            "damageTypes": [],
+            "condition": "+1 ao evitar um ataque com a 4ª Forma (L32)",
+            "bonusIfSwitch": 0
+          }
+        ],
+        "losses": [
+          {
+            "when": "combate",
+            "amount": null,
+            "condition": "zerados ao terminar o combate ou ao ficar inconsciente (L43)"
+          },
+          {
+            "when": "uso",
+            "amount": null,
+            "condition": "a 13ª Forma consome todos os Raios (L43; L335)"
+          }
+        ],
+        "spends": [],
+        "tiers": [
+          {
+            "at": 3,
+            "buff": [
+              {
+                "target": "self",
+                "stat": "acerto",
+                "value": 1,
+                "dice": "",
+                "attr": "",
+                "attrNeg": false,
+                "attrOpt": [],
+                "attrHalf": false,
+                "duration": "turno",
+                "turns": 1,
+                "turnsAttr": "",
+                "stacking": "nao-acumula",
+                "condition": "primeiro ataque de Forma de cada turno, com 3 a 5 Raios (L40)",
+                "minBreathingLevel": null,
+                "when": ""
+              }
+            ],
+            "damage": [],
+            "apply": [],
+            "note": "3 a 5 Raios: +1 em Acerto no primeiro ataque de Forma de cada turno (L40)."
+          },
+          {
+            "at": 6,
+            "buff": [],
+            "damage": [],
+            "apply": [],
+            "note": "6 Raios: mantém o bônus de 3 a 5 e permite ativar a 13ª Forma, que consome todos os Raios (L41; L43)."
+          }
+        ],
+        "recover": null,
+        "clearsAt": "combate"
+      }
+    ],
+    "states": [],
+    "limits": {
+      "perTurn": null,
+      "perCombat": null,
+      "perRound": null,
+      "cooldown": null
+    }
+  },
+  "folder": "5d1bd541662c52de",
+  "sort": 140,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

@@ -1,0 +1,182 @@
+{
+  "_id": "2ff13c18aead5138",
+  "_key": "!items!2ff13c18aead5138",
+  "name": "Passiva Especial - Acúmulo de Centelha",
+  "type": "breathing-passive",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_vagalume.webp",
+  "system": {
+    "breathing": "vagalume",
+    "order": 1,
+    "name": "Passiva Especial - Acúmulo de Centelha",
+    "nameJp": "",
+    "sheet": "Respiração do Vagalume.md:L33-L55",
+    "kind": "passiva",
+    "note": "",
+    "effects": [],
+    "uncertain": [],
+    "unresolved": [
+      "L36: acúmulos são efeito de contato e não se transferem entre alvos (sem campo de contato).",
+      "L38: todos os estilos, exceto o 3º (sem variação) e o 8º, aplicam acúmulo ao acertar (regra por Forma, lida em cada Item).",
+      "L26-L29: Respiração Restritiva: não pode ser usada com armas que usam só FOR (ou requisito de FOR), armas de duas mãos, Katana, Katana Serrilhada, Cutelos Gêmeos, Nagamaki e Soqueiras; nas demais armas, o dano vira Perfurante com ferrão (restrição de arma sem campo no contrato).",
+      "L44-L53: \"Kakushi\" é citado nos níveis 5, 20 e 90 sem definição neste arquivo (termo não tipado).",
+      "L40: a fonte não diz se os acúmulos somem ao fim do combate; a limpeza fica sem campo (recurso sem clearsAt definido)."
+    ],
+    "source": "Respiração do Vagalume.md:L36;L38;L40;L44;L45;L46;L47;L48;L49;L50;L51;L52;L53;L54;L55",
+    "resources": [
+      {
+        "name": "Acúmulos de Centelha",
+        "unit": "Acúmulo",
+        "cap": null,
+        "gains": [
+          {
+            "when": "acerto",
+            "amount": 1,
+            "faixa": null,
+            "per": null,
+            "damageTypes": [],
+            "condition": "cada Forma aplica a quantidade de Centelhas da sua tabela (uma unidade por Centelha); ligado a um único inimigo (L36)",
+            "bonusIfSwitch": 0
+          }
+        ],
+        "losses": [],
+        "spends": [],
+        "tiers": [
+          {
+            "at": 5,
+            "buff": [],
+            "damage": [],
+            "apply": [],
+            "note": "Adiciona metade do CAR ao dano de Veneno aplicado (L44); se Kakushi, reduz as curas do inimigo no mesmo valor"
+          },
+          {
+            "at": 10,
+            "buff": [
+              {
+                "target": "self",
+                "stat": "acerto",
+                "value": 1,
+                "dice": "",
+                "attr": "",
+                "attrNeg": false,
+                "attrOpt": [],
+                "attrHalf": false,
+                "duration": "turno",
+                "turns": null,
+                "turnsAttr": "",
+                "stacking": "soma",
+                "condition": "+1 de acerto contra o inimigo com Centelhas (L45)",
+                "minBreathingLevel": null,
+                "when": ""
+              }
+            ],
+            "damage": [],
+            "apply": [],
+            "note": ""
+          },
+          {
+            "at": 20,
+            "buff": [],
+            "damage": [],
+            "apply": [],
+            "note": "Adiciona CAR completo ao dano de Veneno (L46); se Kakushi, reduz as curas do inimigo (L46)"
+          },
+          {
+            "at": 30,
+            "buff": [
+              {
+                "target": "alvo",
+                "stat": "acerto",
+                "value": -2,
+                "dice": "",
+                "attr": "",
+                "attrNeg": false,
+                "attrOpt": [],
+                "attrHalf": false,
+                "duration": "turno",
+                "turns": null,
+                "turnsAttr": "",
+                "stacking": "soma",
+                "condition": "inimigo tem −2 nas rolagens de acerto (L47)",
+                "minBreathingLevel": null,
+                "when": ""
+              }
+            ],
+            "damage": [],
+            "apply": [],
+            "note": ""
+          },
+          {
+            "at": 40,
+            "buff": [],
+            "damage": [],
+            "apply": [],
+            "note": "2 pontos de Exaustão no inimigo (L48)"
+          },
+          {
+            "at": 50,
+            "buff": [],
+            "damage": [],
+            "apply": [],
+            "note": "todos os ataques do usuário aplicam metade do dano como Dano Necrótico (L49)"
+          },
+          {
+            "at": 60,
+            "buff": [],
+            "damage": [],
+            "apply": [],
+            "note": "todos os ataques do usuário causam Dano Necrótico completo (L50)"
+          },
+          {
+            "at": 70,
+            "buff": [],
+            "damage": [],
+            "apply": [],
+            "note": "+1 ataque padrão no turno do usuário (L51)"
+          },
+          {
+            "at": 80,
+            "buff": [],
+            "damage": [],
+            "apply": [],
+            "note": "acertos críticos causam paralisia de 1 turno e o inimigo não pode mais se curar em combate (L52)"
+          },
+          {
+            "at": 90,
+            "buff": [],
+            "damage": [],
+            "apply": [],
+            "note": "+1 ataque padrão adicional; crítico diminuído em −1; se Kakushi, o próximo ataque de respiração aplica o dobro de Centelhas (L53)"
+          },
+          {
+            "at": 100,
+            "buff": [],
+            "damage": [],
+            "apply": [],
+            "note": "o Oni se apaga em vagalumes ao invés de poeira negra (L54)"
+          },
+          {
+            "at": 200,
+            "buff": [],
+            "damage": [],
+            "apply": [],
+            "note": "uso gratuito de duas formas à escolha (L55)"
+          }
+        ],
+        "recover": null,
+        "clearsAt": ""
+      }
+    ],
+    "states": [],
+    "limits": {
+      "perTurn": null,
+      "perCombat": null,
+      "perRound": null,
+      "cooldown": null
+    }
+  },
+  "folder": "bef6726cec78c634",
+  "sort": 90,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

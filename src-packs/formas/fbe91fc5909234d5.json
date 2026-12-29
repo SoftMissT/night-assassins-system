@@ -1,9 +1,9 @@
 {
   "_id": "fbe91fc5909234d5",
   "_key": "!items!fbe91fc5909234d5",
-  "name": "2ª Forma - Garras do Vento Puro",
+  "name": "2º Estilo - Garras do Vento Puro",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_vento.webp",
   "system": {
     "breathing": "vento",
     "catalogId": "vento_03",
@@ -11,7 +11,7 @@
     "groupKey": "",
     "variantLabel": "",
     "order": 2,
-    "name": "2ª Forma - Garras do Vento Puro",
+    "name": "2º Estilo - Garras do Vento Puro",
     "nameJp": "Ni no Kata - Sōsō Shinato Kaze",
     "sheet": "Respiração do Vento.md:L176-L202",
     "maneuver": {
@@ -23,6 +23,7 @@
     },
     "requiredBreathingLevel": 2,
     "levelsShared": false,
+    "niveisSaoQuantidade": false,
     "note": "",
     "levels": [
       {
@@ -36,6 +37,7 @@
           "pdr": null,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -71,7 +73,8 @@
         "choice": [],
         "unresolved": [],
         "source": "Respiração do Vento.md:L188",
-        "note": "Nível 1 - Não é possível utilizar esta técnica."
+        "note": "Nível 1 - Não é possível utilizar esta técnica.",
+        "maneuver": null
       },
       {
         "level": 2,
@@ -84,6 +87,7 @@
           "pdr": 4,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -158,6 +162,7 @@
         "requires": [],
         "choice": [],
         "unresolved": [],
+        "maneuver": null,
         "source": "Respiração do Vento.md:L184; Respiração do Vento.md:L186; Respiração do Vento.md:L190; Respiração do Vento.md:L196",
         "note": "A técnica fortalece o primeiro Ataque Padrão realizado após sua ativação."
       },
@@ -172,6 +177,7 @@
           "pdr": 4,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -246,6 +252,7 @@
         "requires": [],
         "choice": [],
         "unresolved": [],
+        "maneuver": null,
         "source": "Respiração do Vento.md:L184; Respiração do Vento.md:L186; Respiração do Vento.md:L192; Respiração do Vento.md:L196",
         "note": "A técnica fortalece o primeiro Ataque Padrão realizado após sua ativação."
       },
@@ -260,6 +267,7 @@
           "pdr": 5,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -338,6 +346,7 @@
         "unresolved": [
           "L196: \"Dados extras de Corrente e outros efeitos independentes\" são somados após a multiplicação; ficam no passivo Corrente do Vendaval, não neste Item."
         ],
+        "maneuver": null,
         "source": "Respiração do Vento.md:L184; Respiração do Vento.md:L186; Respiração do Vento.md:L194; Respiração do Vento.md:L196",
         "note": "A técnica fortalece o primeiro Ataque Padrão realizado após sua ativação."
       }

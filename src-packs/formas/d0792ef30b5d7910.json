@@ -3,7 +3,7 @@
   "_key": "!items!d0792ef30b5d7910",
   "name": "6º Estilo - Vitória Prometida de Yatagarasu",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_corvo.webp",
   "system": {
     "breathing": "corvo",
     "catalogId": "corvo_09",
@@ -11,9 +11,9 @@
     "groupKey": "",
     "variantLabel": "",
     "order": 6,
-    "name": "Vitória Prometida de Yatagarasu",
-    "nameJp": "",
-    "sheet": "Respiração do Corvo.md:291",
+    "name": "6º Estilo - Vitória Prometida de Yatagarasu",
+    "nameJp": "Roku no Kata - Yatagarasu no Shōri",
+    "sheet": "Respiração do Corvo.md:L289-L341",
     "maneuver": {
       "label": "Ataque",
       "mode": "one",
@@ -23,7 +23,8 @@
     },
     "requiredBreathingLevel": 2,
     "levelsShared": false,
-    "note": "Roku no Kata - Yatagarasu no Shōri Tipo de Manobra: Ataque Requisito: Corvo Kasugai presente e uma arma Nichirin compatível. O praticante sincroniza seus movimentos com o chamado do Kasugai, produzindo uma vibração que percorre a lâmina Nichirin e intensifica seu poder de corte. A ressonância permite executar golpes mais precisos e penetrantes, enfraquecendo parcialmente a proteção física dos adversários. Duração: Até 2 turnos do praticante, incluindo o da ativação. A técnica é ativada durante uma Ação de Ataque e poderá fortalecer um Ataque Padrão realizado nessa mesma ação. Para manter a ressonância no segundo turno, o praticante deverá pagar o custo adicional no início desse turno: Caso não pague a manutenção, a técnica termina imediatamente. O Kasugai deverá continuar presente e capaz de emitir seu chamado durante toda a duração. Limites: O dano adicional é aplicado apenas uma vez por turno. Ataques adicionais não multiplicam os dados de ressonância. A técnica não concede ataques extras. A ressonância ignora somente a quantidade indicada de Redução de Dano Física. Resistências percentuais, imunidades e proteções especiais continuam funcionando normalmente. O dano causado permanece Cortante, não sendo considerado Dano Sonoro. Apenas uma utilização da Vitória Prometida de Yatagarasu poderá permanecer ativa por vez.",
+    "niveisSaoQuantidade": false,
+    "note": "",
     "levels": [
       {
         "level": 1,
@@ -36,6 +37,7 @@
           "pdr": null,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -70,8 +72,9 @@
         "requires": [],
         "choice": [],
         "unresolved": [],
-        "source": "Respiração do Corvo.md",
-        "note": "Nível 1 - Não é possível utilizar."
+        "source": "Respiração do Corvo.md:L303",
+        "note": "Nível 1 - Não é possível utilizar.",
+        "maneuver": null
       },
       {
         "level": 2,
@@ -79,12 +82,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Corvo.md",
+        "mechanic": "ataque",
         "cost": {
           "pdr": 4,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -92,7 +95,7 @@
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
+          "roll": "acerto",
           "bonus": 0,
           "advantage": false,
           "count": 1,
@@ -102,7 +105,25 @@
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
+        "damage": [
+          {
+            "dice": "2d8",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Cortante",
+            "scope": "proximo-ataque",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
         "test": null,
         "apply": [],
         "buff": [],
@@ -119,9 +140,12 @@
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 2 - O primeiro Ataque Padrão bem-sucedido de cada turno recebe +2d8 de Dano Cortante e ignora até 2 pontos de Redução de Dano Física. 4 PDR. Nível 2 - 1 PDR."
+          "L305: ignora até 2 pontos de RD Física: ignorar parte da RD não tem campo.",
+          "L317: duração de 2 turnos; manutenção de 1 PDR no início do 2º turno: sem campo de custo por turno."
         ],
-        "note": "Nível 2 - O primeiro Ataque Padrão bem-sucedido de cada turno recebe +2d8 de Dano Cortante e ignora até 2 pontos de Redução de Dano Física. 4 PDR. Nível 2 - 1 PDR."
+        "maneuver": null,
+        "source": "Respiração do Corvo.md:L305; Respiração do Corvo.md:L299; Respiração do Corvo.md:L323; Respiração do Corvo.md:L329",
+        "note": "Nível 2 - O primeiro Ataque Padrão bem-sucedido de cada turno recebe +2d8 de Dano Cortante e ignora até 2 pontos de Redução de Dano Física. 4 PDR."
       },
       {
         "level": 3,
@@ -129,12 +153,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Corvo.md",
+        "mechanic": "ataque",
         "cost": {
           "pdr": 5,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -142,7 +166,7 @@
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
+          "roll": "acerto",
           "bonus": 0,
           "advantage": false,
           "count": 1,
@@ -152,7 +176,25 @@
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
+        "damage": [
+          {
+            "dice": "3d8",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Cortante",
+            "scope": "proximo-ataque",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
         "test": null,
         "apply": [],
         "buff": [],
@@ -169,9 +211,12 @@
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 3 - O dano adicional aumenta para +3d8 e poderá ignorar até 3 pontos de Redução de Dano Física. 5 PDR. Nível 3 - 2 PDR."
+          "L307: ignora até 3 pontos de RD Física: ignorar parte da RD não tem campo.",
+          "L319: duração de 2 turnos; manutenção de 2 PDR no início do 2º turno: sem campo de custo por turno."
         ],
-        "note": "Nível 3 - O dano adicional aumenta para +3d8 e poderá ignorar até 3 pontos de Redução de Dano Física. 5 PDR. Nível 3 - 2 PDR."
+        "maneuver": null,
+        "source": "Respiração do Corvo.md:L307; Respiração do Corvo.md:L299; Respiração do Corvo.md:L323; Respiração do Corvo.md:L329",
+        "note": "Nível 3 - O dano adicional aumenta para +3d8 e poderá ignorar até 3 pontos de Redução de Dano Física. 5 PDR."
       },
       {
         "level": 4,
@@ -179,12 +224,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Corvo.md",
+        "mechanic": "ataque",
         "cost": {
           "pdr": 6,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -192,7 +237,7 @@
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
+          "roll": "acerto",
           "bonus": 0,
           "advantage": false,
           "count": 1,
@@ -202,7 +247,25 @@
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
+        "damage": [
+          {
+            "dice": "4d8",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Cortante",
+            "scope": "proximo-ataque",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
         "test": null,
         "apply": [],
         "buff": [],
@@ -219,17 +282,20 @@
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 4 - O dano adicional aumenta para +4d8 e poderá ignorar até 4 pontos de Redução de Dano Física. 6 PDR. Nível 4 - 2 PDR."
+          "L309: ignora até 4 pontos de RD Física: ignorar parte da RD não tem campo.",
+          "L321: duração de 2 turnos; manutenção de 2 PDR no início do 2º turno: sem campo de custo por turno."
         ],
-        "note": "Nível 4 - O dano adicional aumenta para +4d8 e poderá ignorar até 4 pontos de Redução de Dano Física. 6 PDR. Nível 4 - 2 PDR."
+        "maneuver": null,
+        "source": "Respiração do Corvo.md:L309; Respiração do Corvo.md:L299; Respiração do Corvo.md:L323; Respiração do Corvo.md:L329",
+        "note": "Nível 4 - O dano adicional aumenta para +4d8 e poderá ignorar até 4 pontos de Redução de Dano Física. 6 PDR."
       }
     ],
     "variants": [],
     "effects": [],
-    "uncertain": [
-      "dois conjuntos de níveis na mesma Forma (modos): textos juntos em cada nível; PDR do primeiro conjunto"
+    "uncertain": [],
+    "unresolved": [
+      "L297: requisito \"Corvo Kasugai presente e Nichirin compatível\": sem campo de requisito; não bloqueado."
     ],
-    "unresolved": [],
     "source": "Respiração do Corvo.md"
   },
   "folder": "1608c7ad3238366b",

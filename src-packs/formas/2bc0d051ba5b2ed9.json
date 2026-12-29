@@ -1,9 +1,9 @@
 {
   "_id": "2bc0d051ba5b2ed9",
   "_key": "!items!2bc0d051ba5b2ed9",
-  "name": "1ª Forma - Coagulação Sanguínea - Modo Lâmina Coagulada",
+  "name": "1º Pacto - Coagulação Sanguínea - Modo Lâmina Coagulada",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_sangue.webp",
   "system": {
     "breathing": "sangue",
     "catalogId": "sangue_01",
@@ -11,7 +11,7 @@
     "groupKey": "sangue.1",
     "variantLabel": "Modo Lâmina Coagulada",
     "order": 1,
-    "name": "1ª Forma - Coagulação Sanguínea - Modo Lâmina Coagulada",
+    "name": "1º Pacto - Coagulação Sanguínea - Modo Lâmina Coagulada",
     "nameJp": "Saisho no Kyotei Ketsueki Gyōko",
     "sheet": "Respiração do Sangue.md:L135-L153",
     "maneuver": {
@@ -23,6 +23,7 @@
     },
     "requiredBreathingLevel": 1,
     "levelsShared": false,
+    "niveisSaoQuantidade": false,
     "note": "",
     "levels": [
       {
@@ -36,6 +37,7 @@
           "pdr": 1,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -88,6 +90,7 @@
         "requires": [],
         "choice": [],
         "unresolved": [],
+        "maneuver": null,
         "source": "Respiração do Sangue.md:L150; Respiração do Sangue.md:L139; Respiração do Sangue.md:L141; Respiração do Sangue.md:L148",
         "note": "Nível 1 - Dano adicional de +1d8. Custo: 1 PDR."
       },
@@ -102,6 +105,7 @@
           "pdr": 2,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -154,6 +158,7 @@
         "requires": [],
         "choice": [],
         "unresolved": [],
+        "maneuver": null,
         "source": "Respiração do Sangue.md:L151; Respiração do Sangue.md:L139; Respiração do Sangue.md:L141; Respiração do Sangue.md:L148",
         "note": "Nível 2 - Dano adicional de +2d8. Custo: 2 PDR."
       },
@@ -168,6 +173,7 @@
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -220,6 +226,7 @@
         "requires": [],
         "choice": [],
         "unresolved": [],
+        "maneuver": null,
         "source": "Respiração do Sangue.md:L152; Respiração do Sangue.md:L139; Respiração do Sangue.md:L141; Respiração do Sangue.md:L148",
         "note": "Nível 3 - Dano adicional de +3d8. Custo: 3 PDR."
       },
@@ -234,6 +241,7 @@
           "pdr": 4,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -286,6 +294,7 @@
         "requires": [],
         "choice": [],
         "unresolved": [],
+        "maneuver": null,
         "source": "Respiração do Sangue.md:L153; Respiração do Sangue.md:L139; Respiração do Sangue.md:L141; Respiração do Sangue.md:L148",
         "note": "Nível 4 - Dano adicional de +4d8. Custo: 4 PDR."
       }

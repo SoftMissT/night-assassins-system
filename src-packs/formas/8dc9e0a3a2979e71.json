@@ -1,0 +1,70 @@
+{
+  "_id": "8dc9e0a3a2979e71",
+  "_key": "!items!8dc9e0a3a2979e71",
+  "name": "Passiva Especial - Marca do Dragão",
+  "type": "breathing-passive",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_dragao.webp",
+  "system": {
+    "breathing": "dragao",
+    "order": 1,
+    "name": "Passiva Especial - Marca do Dragão",
+    "nameJp": "",
+    "sheet": "Respiração do Dragão.md:Respiração do Dragão.md:L38-L44",
+    "kind": "passiva",
+    "note": "",
+    "effects": [],
+    "uncertain": [],
+    "unresolved": [
+      "L44: até 6 Marcas em um único inimigo; para marcar outro alvo, abandona as anteriores: troca de alvo sem campo.",
+      "L72-L78: as Marcas não causam dano por si, não se transferem entre inimigos e não geram Acerto Crítico na ativação: regras sem campo.",
+      "L42: \"uma Marca por ação ofensiva\" não tem campo de ação ofensiva: o ganho usa o gatilho de acerto."
+    ],
+    "source": "Respiração do Dragão.md:L40;L42;L44;L72;L74;L76;L78;L80",
+    "resources": [
+      {
+        "name": "Marcas do Dragão",
+        "unit": "Marca",
+        "cap": 6,
+        "gains": [
+          {
+            "when": "acerto",
+            "amount": 1,
+            "faixa": null,
+            "per": null,
+            "damageTypes": [],
+            "condition": "um por acerto em Ataque Padrão ou técnica ofensiva da Respiração; uma por ação ofensiva, mesmo com vários ataques (L40, L42, L446)",
+            "bonusIfSwitch": 0
+          }
+        ],
+        "losses": [
+          {
+            "when": "uso",
+            "amount": null,
+            "condition": "consumidas pela ativação da 1ª Forma; as restantes permanecem no alvo (L62)"
+          },
+          {
+            "when": "combate",
+            "amount": null,
+            "condition": "fim do combate ou alvo derrotado (L76)"
+          }
+        ],
+        "spends": [],
+        "tiers": [],
+        "recover": null,
+        "clearsAt": "combate"
+      }
+    ],
+    "states": [],
+    "limits": {
+      "perTurn": null,
+      "perCombat": null,
+      "perRound": null,
+      "cooldown": null
+    }
+  },
+  "folder": "307e5b08c0c09fbe",
+  "sort": 90,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

@@ -1,0 +1,40 @@
+{
+  "_id": "7eebd94dcc266f37",
+  "_key": "!items!7eebd94dcc266f37",
+  "name": "Passiva Especial - Planície da Tranquilidade",
+  "type": "breathing-passive",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_grama.webp",
+  "system": {
+    "breathing": "grama",
+    "order": 2,
+    "name": "Passiva Especial - Planície da Tranquilidade",
+    "nameJp": "",
+    "sheet": "Respiração da Grama.md:Respiração da Grama.md:L220-L238",
+    "kind": "passiva",
+    "note": "",
+    "effects": [],
+    "uncertain": [],
+    "unresolved": [
+      "L226: Testes de Morte com CAR no lugar de VIT: troca de atributo em teste de morte sem campo.",
+      "L228: Segunda Chance: 3 PDR, uma vez por sessão; limite por sessão não existe em LIMITS (perTurn, perCombat, perRound, cooldown).",
+      "L230: teste de FDV contra CD 12 que dá +1 no teste de morte de um aliado: efeito em outro personagem sem campo.",
+      "L234: Ausência de Natureza: -2 no PDR Máximo e -2 em Iniciativa, em ambiente sem natureza decidido pelo Mestre: sem campo.",
+      "L236: Resistência Natural a um tipo à escolha (Cortante, Perfurante ou Concussivo): a fonte diz \"Concussivo\" e o contrato tem \"Concussão\"; escolha de tipo não tipada.",
+      "L238: Vulnerabilidade Natural a Dano Necrótico (vulnerabilidade a tipo de dano sem campo no contrato)."
+    ],
+    "source": "Respiração da Grama.md:L226;L228;L230;L234;L236;L238",
+    "resources": [],
+    "states": [],
+    "limits": {
+      "perTurn": null,
+      "perCombat": null,
+      "perRound": null,
+      "cooldown": null
+    }
+  },
+  "folder": "b8f22d415cdbe802",
+  "sort": 80,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

@@ -3,7 +3,7 @@
   "_key": "!items!5b837ac2f8e4f3d4",
   "name": "2ª Forma - Espinhos Entrelaçados",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_veneno.webp",
   "system": {
     "breathing": "veneno",
     "catalogId": "veneno_03",
@@ -11,9 +11,9 @@
     "groupKey": "",
     "variantLabel": "",
     "order": 2,
-    "name": "Espinhos Entrelaçados",
-    "nameJp": "",
-    "sheet": "Respiração do Veneno.md:180",
+    "name": "2ª Forma - Espinhos Entrelaçados",
+    "nameJp": "Ni no Kata - Karamiatta Toge",
+    "sheet": "Respiração do Veneno.md:L180-L193",
     "maneuver": {
       "label": "Única",
       "mode": "one",
@@ -23,7 +23,8 @@
     },
     "requiredBreathingLevel": 1,
     "levelsShared": false,
-    "note": "Ni no Kata - Karamiatta Toge Tipo de Manobra: Única O praticante lança espinhos reais impregnados de toxina por um corte, estocada ou projétil. Utiliza um teste normal de Acerto contra Esquiva, sem permitir Bloqueio. Se acertar, causa dano Perfurante, aplica Doses e Restrição de Movimentos. Com arma à distância, um disparo se fragmenta em espinhos e consome uma munição. Para escapar, o alvo gasta sua Ação de Movimento e testa FOR (C.D. 12 + DEX do praticante). A restrição termina no máximo ao fim do segundo turno do alvo após a aplicação.",
+    "niveisSaoQuantidade": false,
+    "note": "",
     "levels": [
       {
         "level": 1,
@@ -31,12 +32,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Veneno.md",
+        "mechanic": "ataque",
         "cost": {
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -44,21 +45,75 @@
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
+          "roll": "acerto",
           "bonus": 0,
           "advantage": false,
           "count": 1,
           "perAttackRoll": false,
-          "vs": "nenhum",
+          "vs": "esquiva",
           "critical": "nenhum",
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
+        "damage": [
+          {
+            "dice": "3d8",
+            "flat": 0,
+            "attrs": [
+              "DEX"
+            ],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Perfurante",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
         "test": null,
-        "apply": [],
+        "apply": [
+          {
+            "status": "restricao",
+            "dice": "",
+            "flat": 0,
+            "amountAttrs": [],
+            "perTurn": false,
+            "duration": {
+              "turns": 2,
+              "until": ""
+            },
+            "stacking": "nenhum",
+            "condition": "acerto",
+            "once": false,
+            "test": null,
+            "recover": ""
+          }
+        ],
         "buff": [],
-        "resource": [],
+        "resource": [
+          {
+            "name": "Doses de Contaminação",
+            "target": "inimigo",
+            "gain": 2,
+            "spend": 0,
+            "cap": null,
+            "when": "acerto",
+            "per": null,
+            "condition": "",
+            "mode": "",
+            "dice": "",
+            "attrs": [],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
         "limits": {
           "perTurn": null,
           "perCombat": null,
@@ -71,8 +126,10 @@
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 1 - Causa 3d8 + DEX de Dano Perfurante. Aplica 2 Doses no total. 3 PDR."
+          "L188: Doses de Contaminação por acerto (2 no total, no recurso acima)."
         ],
+        "maneuver": null,
+        "source": "Respiração do Veneno.md:L188; Respiração do Veneno.md:L184; Respiração do Veneno.md:L186; Respiração do Veneno.md:L193",
         "note": "Nível 1 - Causa 3d8 + DEX de Dano Perfurante. Aplica 2 Doses no total. 3 PDR."
       },
       {
@@ -81,12 +138,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Veneno.md",
+        "mechanic": "ataque",
         "cost": {
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -94,21 +151,75 @@
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
+          "roll": "acerto",
           "bonus": 0,
           "advantage": false,
           "count": 1,
           "perAttackRoll": false,
-          "vs": "nenhum",
+          "vs": "esquiva",
           "critical": "nenhum",
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
+        "damage": [
+          {
+            "dice": "4d8",
+            "flat": 0,
+            "attrs": [
+              "DEX"
+            ],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Perfurante",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
         "test": null,
-        "apply": [],
+        "apply": [
+          {
+            "status": "restricao",
+            "dice": "",
+            "flat": 0,
+            "amountAttrs": [],
+            "perTurn": false,
+            "duration": {
+              "turns": 2,
+              "until": ""
+            },
+            "stacking": "nenhum",
+            "condition": "acerto",
+            "once": false,
+            "test": null,
+            "recover": ""
+          }
+        ],
         "buff": [],
-        "resource": [],
+        "resource": [
+          {
+            "name": "Doses de Contaminação",
+            "target": "inimigo",
+            "gain": 2,
+            "spend": 0,
+            "cap": null,
+            "when": "acerto",
+            "per": null,
+            "condition": "",
+            "mode": "",
+            "dice": "",
+            "attrs": [],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
         "limits": {
           "perTurn": null,
           "perCombat": null,
@@ -121,8 +232,10 @@
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 2 - Causa 4d8 + DEX de Dano Perfurante. Aplica 2 Doses no total. 3 PDR."
+          "L189: Doses de Contaminação por acerto (2 no total, no recurso acima)."
         ],
+        "maneuver": null,
+        "source": "Respiração do Veneno.md:L189; Respiração do Veneno.md:L184; Respiração do Veneno.md:L186; Respiração do Veneno.md:L193",
         "note": "Nível 2 - Causa 4d8 + DEX de Dano Perfurante. Aplica 2 Doses no total. 3 PDR."
       },
       {
@@ -131,12 +244,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Veneno.md",
+        "mechanic": "ataque",
         "cost": {
           "pdr": 4,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -144,21 +257,75 @@
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
+          "roll": "acerto",
           "bonus": 0,
           "advantage": false,
           "count": 1,
           "perAttackRoll": false,
-          "vs": "nenhum",
+          "vs": "esquiva",
           "critical": "nenhum",
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
+        "damage": [
+          {
+            "dice": "5d8",
+            "flat": 0,
+            "attrs": [
+              "DEX"
+            ],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Perfurante",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
         "test": null,
-        "apply": [],
+        "apply": [
+          {
+            "status": "restricao",
+            "dice": "",
+            "flat": 0,
+            "amountAttrs": [],
+            "perTurn": false,
+            "duration": {
+              "turns": 2,
+              "until": ""
+            },
+            "stacking": "nenhum",
+            "condition": "acerto",
+            "once": false,
+            "test": null,
+            "recover": ""
+          }
+        ],
         "buff": [],
-        "resource": [],
+        "resource": [
+          {
+            "name": "Doses de Contaminação",
+            "target": "inimigo",
+            "gain": 3,
+            "spend": 0,
+            "cap": null,
+            "when": "acerto",
+            "per": null,
+            "condition": "",
+            "mode": "",
+            "dice": "",
+            "attrs": [],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
         "limits": {
           "perTurn": null,
           "perCombat": null,
@@ -171,8 +338,10 @@
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 3 - Causa 5d8 + DEX de Dano Perfurante. Aplica 3 Doses no total; o alvo sofre -2 no primeiro teste para escapar. 4 PDR."
+          "L190: Doses de Contaminação por acerto (3 no total, no recurso acima); −2 no primeiro teste para escapar (L190)."
         ],
+        "maneuver": null,
+        "source": "Respiração do Veneno.md:L190; Respiração do Veneno.md:L184; Respiração do Veneno.md:L186; Respiração do Veneno.md:L193",
         "note": "Nível 3 - Causa 5d8 + DEX de Dano Perfurante. Aplica 3 Doses no total; o alvo sofre -2 no primeiro teste para escapar. 4 PDR."
       },
       {
@@ -181,12 +350,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Veneno.md",
+        "mechanic": "ataque",
         "cost": {
           "pdr": 5,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -194,21 +363,75 @@
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
+          "roll": "acerto",
           "bonus": 0,
           "advantage": false,
           "count": 1,
           "perAttackRoll": false,
-          "vs": "nenhum",
+          "vs": "esquiva",
           "critical": "nenhum",
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
+        "damage": [
+          {
+            "dice": "7d8",
+            "flat": 0,
+            "attrs": [
+              "DEX"
+            ],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Perfurante",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
         "test": null,
-        "apply": [],
+        "apply": [
+          {
+            "status": "restricao",
+            "dice": "",
+            "flat": 0,
+            "amountAttrs": [],
+            "perTurn": false,
+            "duration": {
+              "turns": 2,
+              "until": ""
+            },
+            "stacking": "nenhum",
+            "condition": "acerto",
+            "once": false,
+            "test": null,
+            "recover": ""
+          }
+        ],
         "buff": [],
-        "resource": [],
+        "resource": [
+          {
+            "name": "Doses de Contaminação",
+            "target": "inimigo",
+            "gain": 3,
+            "spend": 0,
+            "cap": null,
+            "when": "acerto",
+            "per": null,
+            "condition": "",
+            "mode": "",
+            "dice": "",
+            "attrs": [],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
         "limits": {
           "perTurn": null,
           "perCombat": null,
@@ -221,15 +444,20 @@
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 4 - Causa 7d8 + DEX de Dano Perfurante. Aplica 3 Doses no total; enquanto preso, o alvo recebe -2 em Esquiva contra o próximo ataque. 5 PDR."
+          "L191: Doses de Contaminação por acerto (3 no total, no recurso acima); −2 em Esquiva contra o próximo ataque enquanto preso (L191)."
         ],
+        "maneuver": null,
+        "source": "Respiração do Veneno.md:L191; Respiração do Veneno.md:L184; Respiração do Veneno.md:L186; Respiração do Veneno.md:L193",
         "note": "Nível 4 - Causa 7d8 + DEX de Dano Perfurante. Aplica 3 Doses no total; enquanto preso, o alvo recebe -2 em Esquiva contra o próximo ataque. 5 PDR."
       }
     ],
     "variants": [],
     "effects": [],
     "uncertain": [],
-    "unresolved": [],
+    "unresolved": [
+      "L186: o teste de Acerto é normal, contra Esquiva, sem Bloqueio; com arma à distância, um disparo se fragmenta e consome uma munição (regra de Defesa sem campo).",
+      "L193: para escapar, o alvo gasta a Ação de Movimento e testa FOR (CD 12 + DEX do praticante); a restrição termina no máximo ao fim do segundo turno do alvo."
+    ],
     "source": "Respiração do Veneno.md"
   },
   "folder": "cd7175f098105ef6",

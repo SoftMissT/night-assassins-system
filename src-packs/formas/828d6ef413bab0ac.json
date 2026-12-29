@@ -1,0 +1,40 @@
+{
+  "_id": "828d6ef413bab0ac",
+  "_key": "!items!828d6ef413bab0ac",
+  "name": "Passiva Especial - Regras Gerais da Respiração do Dragão",
+  "type": "breathing-passive",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_dragao.webp",
+  "system": {
+    "breathing": "dragao",
+    "order": 4,
+    "name": "Passiva Especial - Regras Gerais da Respiração do Dragão",
+    "nameJp": "",
+    "sheet": "Respiração do Dragão.md:Respiração do Dragão.md:L442-L476",
+    "kind": "regra",
+    "note": "",
+    "effects": [],
+    "uncertain": [],
+    "unresolved": [
+      "L450: bônus de Acerto da própria Respiração não passam de +2 por rolagem, salvo exceção expressa: teto sem campo.",
+      "L452: bônus de Bloqueio não passam de +3 por rolagem: teto sem campo.",
+      "L454: Fortalecimento de Draco não aumenta FOR nem ultrapassa limites: regra sem campo.",
+      "L456: Regeneração de Tiamat não recupera Dano de Ferida e não acumula: regra sem campo.",
+      "L460 e L462: Perfurante (golpes) e Concussão (explosão das Marcas) são os tipos das Formas, sem regra extra.",
+      "L476: Respirações com Sinergia (Besta, Sonhos, Lua) conforme o livro: lista não tem campo."
+    ],
+    "source": "Respiração do Dragão.md:L444;L446;L450;L452;L454;L456;L472;L476",
+    "resources": [],
+    "states": [],
+    "limits": {
+      "perTurn": null,
+      "perCombat": null,
+      "perRound": null,
+      "cooldown": null
+    }
+  },
+  "folder": "307e5b08c0c09fbe",
+  "sort": 120,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

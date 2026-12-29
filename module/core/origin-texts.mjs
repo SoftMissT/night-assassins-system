@@ -8,7 +8,6 @@
  * Rendered with effectHtml (escapes first). Pure (no Foundry globals) so it runs under node:test.
  */
 import { effectHtml } from './effect-text.mjs';
-
 export const ORIGIN_TEXTS = Object.freeze({
     origem_artista_marcial: {
         1: {
@@ -109,7 +108,6 @@ export const ORIGIN_TEXTS = Object.freeze({
         },
     },
 });
-
 export const GIFT_TEXTS = Object.freeze({
     sem_habilidade: {
         1: {
@@ -244,12 +242,10 @@ export const GIFT_TEXTS = Object.freeze({
         },
     },
 });
-
 /** Text of an Origin ability at level 1 or 6; null for an id outside the catalog (legacy vanilla sheets). */
 export function originAbilityText(originId, level) {
     return (Object.hasOwn(ORIGIN_TEXTS, originId ?? '') && ORIGIN_TEXTS[originId][level]) || null;
 }
-
 /**
  * Levels of a Habilidade Especial for the sheet, each marked unlocked once the Slayer reaches it.
  * An id outside the catalog (legacy vanilla sheets) yields an empty list.
@@ -266,7 +262,6 @@ export function giftMilestones(giftId, level) {
         }))
         .sort((a, b) => a.level - b.level);
 }
-
 /**
  * Level-1 texts the creation wizard shows, already rendered by effectHtml (escaped, like the sheet): the Origin
  * ability of level 1 (with its subtitle, if any) and the Habilidade Especial of level 1. Ids outside the catalog

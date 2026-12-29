@@ -1,9 +1,9 @@
 {
   "_id": "7c188094ccd226f9",
   "_key": "!items!7c188094ccd226f9",
-  "name": "9. 4ª Forma - O Canto dos Lobos",
+  "name": "4ª Forma - O Canto dos Lobos",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_lobo.webp",
   "system": {
     "breathing": "lobo",
     "catalogId": "lobo_04",
@@ -11,9 +11,9 @@
     "groupKey": "",
     "variantLabel": "",
     "order": 4,
-    "name": "O Canto dos Lobos",
-    "nameJp": "",
-    "sheet": "Respiração do Lobo.md:260",
+    "name": "4ª Forma - O Canto dos Lobos",
+    "nameJp": "Shi no Kata - Ōkami no Uta",
+    "sheet": "Respiração do Lobo.md:L260-L288",
     "maneuver": {
       "label": "Especial",
       "mode": "one",
@@ -23,7 +23,8 @@
     },
     "requiredBreathingLevel": 1,
     "levelsShared": false,
-    "note": "Shi no Kata - Ōkami no Uta Tipo de Manobra: Especial O praticante emite um uivo ou assobio que convoca seu Lobo Cinzento para o combate, iniciando a caçada conjunta. Se o familiar já estiver próximo, o chamado funciona como um comando de sincronização, colocando os dois em postura de combate.",
+    "niveisSaoQuantidade": false,
+    "note": "",
     "levels": [
       {
         "level": 1,
@@ -32,11 +33,11 @@
         "push": null,
         "gap": "",
         "mechanic": "texto",
-        "source": "Respiração do Lobo.md",
         "cost": {
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -61,7 +62,7 @@
         "resource": [],
         "limits": {
           "perTurn": null,
-          "perCombat": null,
+          "perCombat": 1,
           "perRound": null,
           "cooldown": null
         },
@@ -71,8 +72,10 @@
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 1 - Ativa a participação do Lobo Cinzento com 20 PDV e Mordida de 1d4. 3 PDR."
+          "L270: Lobo Cinzento ativado com 20 PDV e Mordida de 1d4 (Perfurante): valores do familiar por nível, sem campo de companheiro."
         ],
+        "maneuver": null,
+        "source": "Respiração do Lobo.md:L270; Respiração do Lobo.md:L264; Respiração do Lobo.md:L266; Respiração do Lobo.md:L278; Respiração do Lobo.md:L280",
         "note": "Nível 1 - Ativa a participação do Lobo Cinzento com 20 PDV e Mordida de 1d4. 3 PDR."
       },
       {
@@ -82,11 +85,11 @@
         "push": null,
         "gap": "",
         "mechanic": "texto",
-        "source": "Respiração do Lobo.md",
         "cost": {
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -111,7 +114,7 @@
         "resource": [],
         "limits": {
           "perTurn": null,
-          "perCombat": null,
+          "perCombat": 1,
           "perRound": null,
           "cooldown": null
         },
@@ -121,8 +124,10 @@
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 2 - O familiar possui 36 PDV e Mordida de 1d6. 3 PDR."
+          "L272: Lobo Cinzento ativado com 36 PDV e Mordida de 1d6 (Perfurante): valores do familiar por nível, sem campo de companheiro."
         ],
+        "maneuver": null,
+        "source": "Respiração do Lobo.md:L272; Respiração do Lobo.md:L264; Respiração do Lobo.md:L266; Respiração do Lobo.md:L278; Respiração do Lobo.md:L280",
         "note": "Nível 2 - O familiar possui 36 PDV e Mordida de 1d6. 3 PDR."
       },
       {
@@ -132,11 +137,11 @@
         "push": null,
         "gap": "",
         "mechanic": "texto",
-        "source": "Respiração do Lobo.md",
         "cost": {
           "pdr": 4,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -161,7 +166,7 @@
         "resource": [],
         "limits": {
           "perTurn": null,
-          "perCombat": null,
+          "perCombat": 1,
           "perRound": null,
           "cooldown": null
         },
@@ -171,8 +176,11 @@
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 3 - O familiar possui 52 PDV, Mordida de 1d8 + 1 e acesso às Presas Giratórias. 4 PDR."
+          "L274: Lobo Cinzento ativado com 52 PDV e Mordida de 1d8 + 1 (Perfurante): valores do familiar por nível, sem campo de companheiro.",
+          "L274: acesso às Presas Giratórias (técnica combinada): dependência de Nível 3 sem campo de requisito."
         ],
+        "maneuver": null,
+        "source": "Respiração do Lobo.md:L274; Respiração do Lobo.md:L264; Respiração do Lobo.md:L266; Respiração do Lobo.md:L278; Respiração do Lobo.md:L280",
         "note": "Nível 3 - O familiar possui 52 PDV, Mordida de 1d8 + 1 e acesso às Presas Giratórias. 4 PDR."
       },
       {
@@ -182,11 +190,11 @@
         "push": null,
         "gap": "",
         "mechanic": "texto",
-        "source": "Respiração do Lobo.md",
         "cost": {
           "pdr": 5,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -211,7 +219,7 @@
         "resource": [],
         "limits": {
           "perTurn": null,
-          "perCombat": null,
+          "perCombat": 1,
           "perRound": null,
           "cooldown": null
         },
@@ -221,20 +229,19 @@
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 4 - O familiar possui 68 PDV e Mordida de 1d10 + 2, mantendo suas habilidades anteriores aprimoradas. 5 PDR."
+          "L276: Lobo Cinzento ativado com 68 PDV e Mordida de 1d10 + 2 (Perfurante): valores do familiar por nível, sem campo de companheiro."
         ],
+        "maneuver": null,
+        "source": "Respiração do Lobo.md:L276; Respiração do Lobo.md:L264; Respiração do Lobo.md:L266; Respiração do Lobo.md:L278; Respiração do Lobo.md:L280",
         "note": "Nível 4 - O familiar possui 68 PDV e Mordida de 1d10 + 2, mantendo suas habilidades anteriores aprimoradas. 5 PDR."
       }
     ],
     "variants": [],
-    "effects": [
-      {
-        "name": "Regras da Forma",
-        "note": "Somente uma ativação por combate. O familiar participa usando sua ficha atual. A ativação não restaura os PDV de um lobo ferido. Se ainda estiver distante, deverá chegar ao combate por meio de seu Deslocamento normal. Não cria outro lobo caso o companheiro esteja incapacitado ou ausente. Se sua Iniciativa já tiver passado na rodada da ativação, começará a agir na rodada seguinte."
-      }
-    ],
+    "effects": [],
     "uncertain": [],
-    "unresolved": [],
+    "unresolved": [
+      "L282: a ativação não restaura PDV de um lobo ferido, não cria outro lobo e começa a agir na rodada seguinte se a Iniciativa já passou: regras de ativação sem campo."
+    ],
     "source": "Respiração do Lobo.md"
   },
   "folder": "9ce96fe9e40ac2c5",

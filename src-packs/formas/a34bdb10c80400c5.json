@@ -3,7 +3,7 @@
   "_key": "!items!a34bdb10c80400c5",
   "name": "7ª Forma - Pressão Sufocante",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_magma.webp",
   "system": {
     "breathing": "magma",
     "catalogId": "magma_07",
@@ -23,6 +23,7 @@
     },
     "requiredBreathingLevel": 1,
     "levelsShared": false,
+    "niveisSaoQuantidade": false,
     "note": "Shichi no Kata - Chissoku Atsu Tipo de Manobra: Especial O usuário detona Camadas de Magma acumuladas sobre um inimigo a até 9m. O alvo testa VIT (C.D. 10 + FDV do usuário). Se passar, recebe metade do dano da detonação, caso exista, e evita a condição. Se falhar, recebe o dano integral e o efeito descrito. As Camadas são consumidas em ambos os casos. No Nível 4, se o alvo falhar no teste de VIT por 5 ou mais, o usuário pode substituir Desorientado por Atordoamento até o fim do próximo turno do alvo, uma vez por combate. A detonação não gera novas Camadas nem Dano de Ferida.",
     "levels": [
       {
@@ -37,6 +38,7 @@
           "pdr": 2,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -73,7 +75,8 @@
         "unresolved": [
           "texto da fase 2, ainda não tipado: Nível 1 - Consome 2 Camadas de Magma. Na falha, aplica Desequilibrado. 2 PDR."
         ],
-        "note": "Nível 1 - Consome 2 Camadas de Magma. Na falha, aplica Desequilibrado. 2 PDR."
+        "note": "Nível 1 - Consome 2 Camadas de Magma. Na falha, aplica Desequilibrado. 2 PDR.",
+        "maneuver": null
       },
       {
         "level": 2,
@@ -87,6 +90,7 @@
           "pdr": 2,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -123,7 +127,8 @@
         "unresolved": [
           "texto da fase 2, ainda não tipado: Nível 2 - Consome 3 Camadas de Magma. Na falha, causa 2d6 de Dano de Concussão e aplica Desequilibrado. 2 PDR."
         ],
-        "note": "Nível 2 - Consome 3 Camadas de Magma. Na falha, causa 2d6 de Dano de Concussão e aplica Desequilibrado. 2 PDR."
+        "note": "Nível 2 - Consome 3 Camadas de Magma. Na falha, causa 2d6 de Dano de Concussão e aplica Desequilibrado. 2 PDR.",
+        "maneuver": null
       },
       {
         "level": 3,
@@ -137,6 +142,7 @@
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -173,7 +179,8 @@
         "unresolved": [
           "texto da fase 2, ainda não tipado: Nível 3 - Consome 4 Camadas de Magma. Na falha, causa 3d8 de Dano de Concussão e aplica Desorientado por 1 turno. 3 PDR."
         ],
-        "note": "Nível 3 - Consome 4 Camadas de Magma. Na falha, causa 3d8 de Dano de Concussão e aplica Desorientado por 1 turno. 3 PDR."
+        "note": "Nível 3 - Consome 4 Camadas de Magma. Na falha, causa 3d8 de Dano de Concussão e aplica Desorientado por 1 turno. 3 PDR.",
+        "maneuver": null
       },
       {
         "level": 4,
@@ -187,6 +194,7 @@
           "pdr": 4,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -223,7 +231,8 @@
         "unresolved": [
           "texto da fase 2, ainda não tipado: Nível 4 - Consome 6 Camadas de Magma. Na falha, causa 4d8 + FDV de Dano de Concussão, aplica Desorientado por 1 turno e permite tentar Empurrar o alvo 3m, mediante teste de FOR contra C.D. 10 + FDV. 4 PDR."
         ],
-        "note": "Nível 4 - Consome 6 Camadas de Magma. Na falha, causa 4d8 + FDV de Dano de Concussão, aplica Desorientado por 1 turno e permite tentar Empurrar o alvo 3m, mediante teste de FOR contra C.D. 10 + FDV. 4 PDR."
+        "note": "Nível 4 - Consome 6 Camadas de Magma. Na falha, causa 4d8 + FDV de Dano de Concussão, aplica Desorientado por 1 turno e permite tentar Empurrar o alvo 3m, mediante teste de FOR contra C.D. 10 + FDV. 4 PDR.",
+        "maneuver": null
       }
     ],
     "variants": [],

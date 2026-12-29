@@ -3,7 +3,7 @@
   "_key": "!items!5cc1ad1841cc4268",
   "name": "9º Estilo - A Tartaruga que Carrega o Mundo dos Caçadores",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_tartaruga.webp",
   "system": {
     "breathing": "tartaruga",
     "catalogId": "",
@@ -11,9 +11,9 @@
     "groupKey": "",
     "variantLabel": "",
     "order": 9,
-    "name": "A Tartaruga que Carrega o Mundo dos Caçadores",
-    "nameJp": "",
-    "sheet": "Respiração da Tartaruga.md:272",
+    "name": "9º Estilo - A Tartaruga que Carrega o Mundo dos Caçadores",
+    "nameJp": "Ku no Kata - Karyūdotachi no Sekai o Seou Kame",
+    "sheet": "Respiração da Tartaruga.md:L272-L298",
     "maneuver": {
       "label": "Completa",
       "mode": "one",
@@ -23,7 +23,8 @@
     },
     "requiredBreathingLevel": 3,
     "levelsShared": false,
-    "note": "Ku no Kata - Karyūdotachi no Sekai o Seou Kame Tipo de Manobra: Completa Requisito: Pelo menos 3 Anéis. O praticante manifesta uma enorme carapaça espiritual que forma uma Zona de Proteção ao redor dos aliados, fortalecendo suas defesas e estabilizando suas Respirações. Duração: FDV turnos, até o máximo de 3 turnos. Os Anéis são necessários para ativar a técnica, mas não são consumidos. A redução de custo aplica-se uma vez por aliado a cada turno e nunca reduz uma Forma abaixo de 1 PDR. A Zona acompanha o praticante e termina se ele ficar Inconsciente. Limitação: Não poderá ser mantida simultaneamente com o Estado Supremo Genbu. A Zona protege aliados, mas não impede inimigos de entrar ou sair dela.",
+    "niveisSaoQuantidade": false,
+    "note": "",
     "levels": [
       {
         "level": 1,
@@ -36,6 +37,7 @@
           "pdr": null,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -70,8 +72,9 @@
         "requires": [],
         "choice": [],
         "unresolved": [],
-        "source": "Respiração da Tartaruga.md",
-        "note": "Nível 1 - Não é possível utilizar."
+        "source": "Respiração da Tartaruga.md:L282",
+        "note": "Nível 1 - Não é possível utilizar.",
+        "maneuver": null
       },
       {
         "level": 2,
@@ -84,6 +87,7 @@
           "pdr": null,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -118,8 +122,9 @@
         "requires": [],
         "choice": [],
         "unresolved": [],
-        "source": "Respiração da Tartaruga.md",
-        "note": "Nível 2 - Não é possível utilizar."
+        "source": "Respiração da Tartaruga.md:L284",
+        "note": "Nível 2 - Não é possível utilizar.",
+        "maneuver": null
       },
       {
         "level": 3,
@@ -127,12 +132,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Tartaruga.md",
+        "mechanic": "utilidade",
         "cost": {
           "pdr": 8,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -164,11 +169,19 @@
         "area": null,
         "move": null,
         "range": null,
-        "requires": [],
+        "requires": [
+          {
+            "kind": "recurso-minimo",
+            "value": "Anéis:3"
+          }
+        ],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 3 - Cria uma Zona de Proteção de 6m. Aliados na área recebem +1 em testes de resistência e reduzem em 1 PDR o custo de uma Forma por turno. 8 PDR."
+          "L286: Zona de Proteção de 6 m; aliados na área recebem +1 em testes de resistência (resistência sem campo no contrato).",
+          "L286: aliados na área reduzem em 1 PDR o custo de uma Forma por turno (uma vez por aliado a cada turno, sem custo abaixo de 1 PDR, L294)."
         ],
+        "maneuver": null,
+        "source": "Respiração da Tartaruga.md:L286; Respiração da Tartaruga.md:L276; Respiração da Tartaruga.md:L278; Respiração da Tartaruga.md:L290; Respiração da Tartaruga.md:L292; Respiração da Tartaruga.md:L296; Respiração da Tartaruga.md:L298",
         "note": "Nível 3 - Cria uma Zona de Proteção de 6m. Aliados na área recebem +1 em testes de resistência e reduzem em 1 PDR o custo de uma Forma por turno. 8 PDR."
       },
       {
@@ -177,12 +190,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Tartaruga.md",
+        "mechanic": "utilidade",
         "cost": {
           "pdr": 9,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -203,7 +216,42 @@
         "damage": [],
         "test": null,
         "apply": [],
-        "buff": [],
+        "buff": [
+          {
+            "target": "aliado",
+            "stat": "esquiva",
+            "value": 2,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "enquanto-area",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "aliados na Zona (L288)",
+            "minBreathingLevel": null,
+            "when": ""
+          },
+          {
+            "target": "aliado",
+            "stat": "bloqueio",
+            "value": 2,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "enquanto-area",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "aliados na Zona (L288)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
         "resource": [],
         "limits": {
           "perTurn": null,
@@ -214,18 +262,31 @@
         "area": null,
         "move": null,
         "range": null,
-        "requires": [],
+        "requires": [
+          {
+            "kind": "recurso-minimo",
+            "value": "Anéis:3"
+          }
+        ],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 4 - Mantém os efeitos anteriores. O bônus de resistência aumenta para +2, e os aliados recebem +2 em Esquiva e Bloqueio enquanto permanecerem na área. 9 PDR."
+          "L288: mantém os efeitos do N3; o bônus de resistência sobe para +2 (resistência sem campo no contrato).",
+          "L294: redução de custo de 1 PDR por aliado a cada turno (mantida do N3)."
         ],
+        "maneuver": null,
+        "source": "Respiração da Tartaruga.md:L288; Respiração da Tartaruga.md:L276; Respiração da Tartaruga.md:L278; Respiração da Tartaruga.md:L290; Respiração da Tartaruga.md:L292; Respiração da Tartaruga.md:L296; Respiração da Tartaruga.md:L298",
         "note": "Nível 4 - Mantém os efeitos anteriores. O bônus de resistência aumenta para +2, e os aliados recebem +2 em Esquiva e Bloqueio enquanto permanecerem na área. 9 PDR."
       }
     ],
     "variants": [],
     "effects": [],
     "uncertain": [],
-    "unresolved": [],
+    "unresolved": [
+      "L290: duração de FDV turnos, até o máximo de 3 turnos (duração por atributo com teto, sem campo de teto).",
+      "L292: os Anéis são necessários para ativar, mas não são consumidos.",
+      "L296: a Zona acompanha o praticante e termina se ele ficar Inconsciente.",
+      "L298: não pode ser mantida junto com o Estado Supremo Genbu; a Zona protege aliados, não impede inimigos de entrar ou sair."
+    ],
     "source": "Respiração da Tartaruga.md"
   },
   "folder": "6accd8354b9d2da1",

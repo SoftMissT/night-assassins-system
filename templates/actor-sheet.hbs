@@ -1,0 +1,122 @@
+<form class="na-sheet na-actor-sheet" autocomplete="off">
+  <header class="na-sheet__header">
+    <img
+      class="na-sheet__portrait"
+      src="{{actor.img}}"
+      alt="{{actor.name}}"
+      data-edit="img"
+    />
+    <div class="na-sheet__identity">
+      <input
+        name="name"
+        type="text"
+        value="{{actor.name}}"
+        aria-label="Nome do Actor"
+      />
+      <span class="na-sheet__type">{{localize actorTypeLabel}}</span>
+    </div>
+    <label>{{localize "NAS.ActorSheet.Level"}}
+      <input
+        name="system.level"
+        type="number"
+        min="1"
+        max="20"
+        value="{{system.level}}"
+      /></label>
+  </header>
+
+  <nav class="na-sheet__tabs" data-group="primary">
+    {{#each tabs}}
+      <a class="item" data-tab="{{id}}" data-group="primary">{{localize
+          label
+        }}</a>
+    {{/each}}
+  </nav>
+
+  <section class="na-sheet__body">
+    <div class="tab" data-tab="pericias" data-group="primary">
+      <h2>{{localize "NAS.ActorSheet.Pericias"}}</h2>
+      <p>Perícias e proficiências entram no contrato do Passo 8.</p>
+    </div>
+    <div class="tab active" data-tab="combate" data-group="primary">
+      <h2>{{localize "NAS.ActorSheet.Attributes"}}</h2>
+      <div class="na-grid na-grid--attributes">
+        <label>VIT
+          <input
+            name="system.attributes.vit"
+            type="number"
+            value="{{attributes.vit}}"
+          /></label>
+        <label>DEX
+          <input
+            name="system.attributes.dex"
+            type="number"
+            value="{{attributes.dex}}"
+          /></label>
+        <label>FOR
+          <input
+            name="system.attributes.for"
+            type="number"
+            value="{{attributes.for}}"
+          /></label>
+        <label>CAR
+          <input
+            name="system.attributes.car"
+            type="number"
+            value="{{attributes.car}}"
+          /></label>
+        <label>FDV
+          <input
+            name="system.attributes.fdv"
+            type="number"
+            value="{{attributes.fdv}}"
+          /></label>
+        <label>INT
+          <input
+            name="system.attributes.int"
+            type="number"
+            value="{{attributes.int}}"
+          /></label>
+        <label>SAB
+          <input
+            name="system.attributes.sab"
+            type="number"
+            value="{{attributes.sab}}"
+          /></label>
+      </div>
+      <h2>{{localize "NAS.ActorSheet.Resources"}}</h2>
+      <div class="na-grid na-grid--resources">
+        <label>{{localize "NAS.ActorSheet.PDV"}}
+          <input
+            name="system.resources.pdv.value"
+            type="number"
+            value="{{resources.pdv.value}}"
+          />
+          /
+          {{resources.pdv.max}}</label>
+        {{#if resources.pdr}}<label>{{localize "NAS.ActorSheet.PDR"}}
+            <input
+              name="system.resources.pdr.value"
+              type="number"
+              value="{{resources.pdr.value}}"
+            />
+            /
+            {{resources.pdr.max}}</label>{{/if}}
+        {{#if resources.pdk}}<label>{{localize "NAS.ActorSheet.PDK"}}
+            <input
+              name="system.resources.pdk.value"
+              type="number"
+              value="{{resources.pdk.value}}"
+            />
+            /
+            {{resources.pdk.max}}</label>{{/if}}
+      </div>
+    </div>
+    <div class="tab" data-tab="skills" data-group="primary"><h2>{{localize
+          "NAS.ActorSheet.Skills"
+        }}</h2><p>Skills e Formas serão ligadas aos Items tipados.</p></div>
+    <div class="tab" data-tab="config" data-group="primary"><h2>{{localize
+          "NAS.ActorSheet.Config"
+        }}</h2><textarea name="system.notes">{{system.notes}}</textarea></div>
+  </section>
+</form>

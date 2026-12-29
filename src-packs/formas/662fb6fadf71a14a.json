@@ -1,0 +1,192 @@
+{
+  "_id": "662fb6fadf71a14a",
+  "_key": "!items!662fb6fadf71a14a",
+  "name": "Passiva Especial - Pétalas da Tormenta",
+  "type": "breathing-passive",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_tormenta.webp",
+  "system": {
+    "breathing": "tormenta",
+    "order": 1,
+    "name": "Passiva Especial - Pétalas da Tormenta",
+    "nameJp": "",
+    "sheet": "Respiração da Tormenta.md:Respiração da Tormenta.md:L15-L43",
+    "kind": "passiva",
+    "note": "",
+    "effects": [],
+    "uncertain": [],
+    "unresolved": [
+      "L41: Consumo Especial: gastar 2 Pétalas antes de Forma ofensiva para aplicar Desequilibrado a um inimigo atingido; o gasto de recurso não tem campo para aplicar status.",
+      "L33: Lâmina Escarlate \"uma vez por rodada\": limite por rodada do dano de patamar não tem campo.",
+      "L35: Ângulo de Ruptura muda a direção do Empurrão: deslocamento forçado com direção não tem campo.",
+      "L43: a perda por Inconsciência não tem gatilho próprio no recurso (só o fim do combate)."
+    ],
+    "source": "Respiração da Tormenta.md:L23;L25;L29;L31;L33;L35;L37;L41;L43",
+    "resources": [
+      {
+        "name": "Pétalas da Tormenta",
+        "unit": "Pétala",
+        "cap": 5,
+        "gains": [
+          {
+            "when": "acerto",
+            "amount": 1,
+            "faixa": null,
+            "per": null,
+            "damageTypes": [],
+            "condition": "Forma ofensiva acertada; ataque contra vários inimigos concede só uma Pétala pelo acerto da Forma (L23, L25)",
+            "bonusIfSwitch": 0
+          },
+          {
+            "when": "acerto-critico",
+            "amount": 1,
+            "faixa": null,
+            "per": null,
+            "damageTypes": [],
+            "condition": "adicional em Acerto Crítico (L23)",
+            "bonusIfSwitch": 0
+          },
+          {
+            "when": "dano-sofrido",
+            "amount": 1,
+            "faixa": null,
+            "per": null,
+            "damageTypes": [],
+            "condition": "a 6ª Forma absorver pelo menos 8 pontos de dano (L23); a Barreira da Tormenta conta do mesmo jeito (L230)",
+            "bonusIfSwitch": 0
+          }
+        ],
+        "losses": [
+          {
+            "when": "combate",
+            "amount": null,
+            "condition": "fim do combate ou praticante Inconsciente (L43)"
+          }
+        ],
+        "spends": [],
+        "tiers": [
+          {
+            "at": 1,
+            "buff": [
+              {
+                "target": "self",
+                "stat": "deslocamento",
+                "value": 1.5,
+                "dice": "",
+                "attr": "",
+                "attrNeg": false,
+                "attrOpt": [],
+                "attrHalf": false,
+                "duration": "ataque",
+                "turns": null,
+                "turnsAttr": "",
+                "stacking": "soma",
+                "condition": "Passo Residual: após acertar uma Forma, 1,5 m sem Ataque de Oportunidade do alvo atingido; uma vez por rodada (L29)",
+                "minBreathingLevel": null,
+                "when": ""
+              }
+            ],
+            "damage": [],
+            "apply": [],
+            "note": ""
+          },
+          {
+            "at": 2,
+            "buff": [
+              {
+                "target": "self",
+                "stat": "acerto",
+                "value": 1,
+                "dice": "",
+                "attr": "",
+                "attrNeg": false,
+                "attrOpt": [],
+                "attrHalf": false,
+                "duration": "ataque",
+                "turns": null,
+                "turnsAttr": "",
+                "stacking": "soma",
+                "condition": "Ritmo Cortante: Forma diferente da utilizada no turno anterior (L31)",
+                "minBreathingLevel": null,
+                "when": ""
+              }
+            ],
+            "damage": [],
+            "apply": [],
+            "note": ""
+          },
+          {
+            "at": 3,
+            "buff": [],
+            "damage": [
+              {
+                "dice": "1d8",
+                "flat": 0,
+                "attrs": [],
+                "weapon": null,
+                "perUnit": null,
+                "flatPerUnit": 0,
+                "type": "Impacto",
+                "scope": "alvo",
+                "when": "acerto",
+                "perTarget": false,
+                "ignoresResistance": false,
+                "afterMultiplier": false,
+                "trigger": null,
+                "breathingLevel": null,
+                "maxOnCrit": false
+              }
+            ],
+            "apply": [],
+            "note": "Lâmina Escarlate: Forma encadeada causa +1d8 de Impacto a um dos inimigos atingidos, uma vez por rodada (L33)"
+          },
+          {
+            "at": 4,
+            "buff": [],
+            "damage": [],
+            "apply": [],
+            "note": "Ângulo de Ruptura: ao Empurrar um inimigo com Forma, altera a direção em até 90°, sem aumentar a distância (L35)"
+          },
+          {
+            "at": 5,
+            "buff": [],
+            "damage": [
+              {
+                "dice": "2d8",
+                "flat": 0,
+                "attrs": [],
+                "weapon": null,
+                "perUnit": null,
+                "flatPerUnit": 0,
+                "type": "Impacto",
+                "scope": "alvo",
+                "when": "acerto",
+                "perTarget": false,
+                "ignoresResistance": false,
+                "afterMultiplier": false,
+                "trigger": null,
+                "breathingLevel": null,
+                "maxOnCrit": false
+              }
+            ],
+            "apply": [],
+            "note": "Florescimento: a Lâmina Escarlate passa a 2d8 e permite ativar o Olho da Tormenta (L37)"
+          }
+        ],
+        "recover": null,
+        "clearsAt": "combate"
+      }
+    ],
+    "states": [],
+    "limits": {
+      "perTurn": null,
+      "perCombat": null,
+      "perRound": 2,
+      "cooldown": null
+    }
+  },
+  "folder": "5124018bf4f94378",
+  "sort": 80,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

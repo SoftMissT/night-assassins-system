@@ -14,7 +14,6 @@
  *  - source: "manual", the passive that wrote it (passives clean their own entries) or "forma:<id>" (Breathing Form).
  */
 import { ticksNext } from './status-ticks.mjs';
-
 export const REMINDER_SCOPES = Object.freeze({
     todos: 'Toda rolagem',
     acerto: 'Acerto',
@@ -88,7 +87,6 @@ export function reminderSummary(r) {
         .filter(Boolean)
         .join(' · ');
 }
-
 /**
  * Turn-limited reminders lose one turn at each start of their owner's turn, with the status-ticks rule (`ticksNext`):
  * the ones that reach 0 leave. Reminders without `turns` are kept as they are.
@@ -98,9 +96,15 @@ export function tickReminderTurns(reminders) {
     const next = new Map(ticksNext(list.filter((r) => r.turns > 0)).map((t) => [t.id, t.turns]));
     return list.flatMap((r) => {
         if (!(r.turns > 0)) return [r];
-        return next.has(r.id) ? [{ ...r, turns: next.get(r.id) }] : [];
+        return next.has(r.id)
+            ? [
+                  {
+                      ...r,
+                      turns: next.get(r.id),
+                  },
+              ]
+            : [];
     });
 }
-
 /** A combat that ends takes its turn-limited reminders with it (a Form used out of combat never ticks there). */
 export const dropTimedReminders = (reminders) => (reminders ?? []).filter((r) => !(r.turns > 0));

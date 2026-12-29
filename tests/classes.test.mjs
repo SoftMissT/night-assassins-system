@@ -8,6 +8,8 @@ import {
     RESERVED_CLASS_LEVELS,
     activeBenefits,
     classMilestones,
+    earlyCreationClassOptions,
+    resolveEarlyCreationClass,
     findClass,
     hasBenefit,
     unlockedBenefits,
@@ -16,9 +18,7 @@ import {
 import { LEVELS } from '../module/core/levels.mjs';
 import { classRank } from '../module/core/progression.mjs';
 import { POISON_CLASS_ID } from '../module/core/veneno.mjs';
-
 const RANKS = ['C', 'B', 'A', 'S', 'SS'];
-
 test('classes: the 5 specializations use the ids already stored on actors', () => {
     assert.deepEqual(
         CLASSES.map((c) => [c.id, c.name]),
@@ -32,7 +32,6 @@ test('classes: the 5 specializations use the ids already stored on actors', () =
     );
     assert.equal(CLASS_IDS.veneno, POISON_CLASS_ID);
 });
-
 test('classes: rank milestones are 4/6/8/11/12', () => {
     assert.deepEqual(
         RANK_MILESTONES.map((m) => [m.rank, m.level]),
@@ -45,7 +44,6 @@ test('classes: rank milestones are 4/6/8/11/12', () => {
         ]
     );
 });
-
 test('classes: unlocked ranks agree with classRank and with the catalog on levels 1-20', () => {
     for (let level = 1; level <= 20; level++) {
         const top = unlockedRanks(level).at(-1) ?? null;
@@ -53,7 +51,6 @@ test('classes: unlocked ranks agree with classRank and with the catalog on level
         assert.equal(top, LEVELS[level].classRank, `level ${level}`);
     }
 });
-
 test('classes: each class has one benefit per rank, with unique ids and valid replacements', () => {
     const ids = CLASSES.flatMap((c) => c.benefits.map((b) => b.id));
     assert.equal(ids.length, 25);
@@ -75,7 +72,6 @@ test('classes: each class has one benefit per rank, with unique ids and valid re
         }
     }
 });
-
 test('classes: benefits unlock one by one', () => {
     for (const { id } of CLASSES) {
         assert.deepEqual(
@@ -88,7 +84,6 @@ test('classes: benefits unlock one by one', () => {
     assert.equal(hasBenefit(CLASS_IDS.kakushi, 11, 'injecao-de-adrenalina'), true);
     assert.equal(hasBenefit(CLASS_IDS.mestreBatalha, 12, 'amparar'), false);
 });
-
 test('classes: reserved levels 16 and 20 add nothing to level 12', () => {
     assert.deepEqual(RESERVED_CLASS_LEVELS, [16, 20]);
     for (const { id } of CLASSES) {
@@ -96,7 +91,6 @@ test('classes: reserved levels 16 and 20 add nothing to level 12', () => {
             assert.deepEqual(unlockedBenefits(id, level), unlockedBenefits(id, 12));
     }
 });
-
 test('classes: a replaced benefit leaves the active list (+4 never adds to +2)', () => {
     const active = (id, level) => activeBenefits(id, level).map((b) => b.id);
     assert.deepEqual(active(CLASS_IDS.mestreBatalha, 4), ['ataque-dilacerador']);
@@ -108,7 +102,6 @@ test('classes: a replaced benefit leaves the active list (+4 never adds to +2)',
         'forja-de-variacoes',
     ]);
 });
-
 test('classes: milestones expose level and state; unknown class is empty', () => {
     assert.deepEqual(
         classMilestones(CLASS_IDS.companheiroOni, 8).map((m) => [m.level, m.unlocked]),
@@ -125,7 +118,6 @@ test('classes: milestones expose level and state; unknown class is empty', () =>
         assert.deepEqual(unlockedBenefits(id, 20), []);
     }
 });
-
 test('creation exception: only Companheiro de Oni and Usuário de Duas Respirações may be taken at level 1', () => {
     assert.deepEqual(
         [...EARLY_CREATION_CLASS_IDS].sort(),
@@ -133,5 +125,40 @@ test('creation exception: only Companheiro de Oni and Usuário de Duas Respiraç
     );
     for (const id of [CLASS_IDS.mestreBatalha, CLASS_IDS.veneno, CLASS_IDS.kakushi]) {
         assert.equal(EARLY_CREATION_CLASS_IDS.includes(id), false);
+    }
+});
+test('creation select lists only the two exception classes, never the other three', () => {
+    const options = earlyCreationClassOptions(CLASS_IDS.duasRespiracoes);
+    assert.deepEqual(
+        options.map((o) => o.id).sort(),
+        [CLASS_IDS.companheiroOni, CLASS_IDS.duasRespiracoes].sort()
+    );
+    assert.deepEqual(
+        options.map((o) => o.name).sort(),
+        ['Companheiro de Oni', 'Usuário de Duas Respirações'].sort()
+    );
+    assert.deepEqual(
+        options.filter((o) => o.selected).map((o) => o.id),
+        [CLASS_IDS.duasRespiracoes]
+    );
+    assert.equal(
+        earlyCreationClassOptions().some((o) => o.selected),
+        false
+    );
+});
+test('creation saves a level-1 class only for the two exceptions and only when the GM allows it', () => {
+    for (const id of EARLY_CREATION_CLASS_IDS) {
+        assert.equal(resolveEarlyCreationClass(id, true), id);
+        assert.equal(resolveEarlyCreationClass(id, false), null);
+    }
+    for (const id of [
+        CLASS_IDS.mestreBatalha,
+        CLASS_IDS.veneno,
+        CLASS_IDS.kakushi,
+        '',
+        undefined,
+        'inexistente',
+    ]) {
+        assert.equal(resolveEarlyCreationClass(id, true), null);
     }
 });

@@ -4,7 +4,7 @@
  * Defaults vêm de SPEC (module/core/forms-item.mjs): só o que a ficha diz é passado.
  */
 
-const COST0 = Object.freeze({ pdr: null, pdrVariable: null, pdrCondition: 'sempre', extras: [], upkeep: null, pdv: null });
+const COST0 = Object.freeze({ pdr: null, pdrVariable: null, pdrCondition: 'sempre', pdrSucesso: null, extras: [], upkeep: null, pdv: null });
 const ATTACK0 = Object.freeze({
     attrs: [],
     critMin: null,
@@ -68,6 +68,8 @@ export const nivel = (level, src, mechanic, o = {}) => ({
     requires: o.requires ?? [],
     choice: o.choice ?? [],
     unresolved: o.unresolved ?? [],
+    // Manobra própria do nível (null = vale a do Item). Nunca descartada em silêncio: o gerador confere.
+    maneuver: o.maneuver ?? null,
 });
 
 /** Dano: dados `NdM` (ou '' para dano fixo/da arma), tipo, escopo e quando acontece. */
@@ -166,6 +168,7 @@ export const manobra = (label, mode, keys) => ({ label, mode, keys });
 export const forma = (o) => ({
     ordinal: o.ordinal,
     itemKey: o.itemKey,
+    catalogId: o.catalogId ?? '',
     groupKey: o.groupKey ?? '',
     variantLabel: o.variantLabel ?? '',
     name: o.name,
@@ -174,6 +177,7 @@ export const forma = (o) => ({
     maneuver: o.maneuver,
     requiredBreathingLevel: o.requiredBreathingLevel ?? 1,
     levelsShared: o.levelsShared ?? false,
+    niveisSaoQuantidade: o.niveisSaoQuantidade ?? false,
     levels: o.levels,
     uncertain: o.uncertain ?? [],
     unresolved: o.unresolved ?? [],
@@ -188,7 +192,7 @@ export const passiva = (o) => ({
     order: o.order,
     src: o.src,
     note: '',
-    effects: [],
+    effects: o.effects ?? [],
     uncertain: o.uncertain ?? [],
     unresolved: o.unresolved ?? [],
     resources: o.resources ?? [],

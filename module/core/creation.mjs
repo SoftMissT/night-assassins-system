@@ -14,12 +14,10 @@ export const MAX_POOL_ATTEMPTS = 3;
  */
 export const CREATION_CATALOG_VERSION = 3;
 export const D22_CATALOG_VERSION = 2;
-
 /** Die the Origin was rolled on, by the catalog version stored at creation (only version 2 used the d22). */
 export function originDie(catalogVersion) {
     return Number(catalogVersion) === D22_CATALOG_VERSION ? 'd22' : 'd12';
 }
-
 /** 1d100 result → Gift id (Habilidades Especiais table). */
 export function giftFromD100(n) {
     const v = Number(n);

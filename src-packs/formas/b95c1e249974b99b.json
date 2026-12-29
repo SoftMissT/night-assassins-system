@@ -3,7 +3,7 @@
   "_key": "!items!b95c1e249974b99b",
   "name": "5º Estilo - Radar Noturno",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_sonhos.webp",
   "system": {
     "breathing": "sonhos",
     "catalogId": "sonhos_06",
@@ -11,9 +11,9 @@
     "groupKey": "",
     "variantLabel": "",
     "order": 5,
-    "name": "Radar Noturno",
-    "nameJp": "",
-    "sheet": "Respiração do Sonhos.md:183",
+    "name": "5º Estilo - Radar Noturno",
+    "nameJp": "Go no Kata - Naitorēdā",
+    "sheet": "Respiração do Sonhos.md:L183-L204",
     "maneuver": {
       "label": "Única",
       "mode": "one",
@@ -23,7 +23,8 @@
     },
     "requiredBreathingLevel": 1,
     "levelsShared": false,
-    "note": "Go no Kata - Naitorēdā Tipo de Manobra: Única O praticante concentra sua percepção na Nichirin, utilizando as oscilações de sua Respiração para identificar a presença aproximada de Onis. O praticante realiza SAB contra CD 12 para determinar a direção aproximada de um Oni dentro do alcance. A técnica não revela automaticamente a identidade, a distância exata ou a posição precisa do alvo. Barreiras que impeçam completamente a percepção sobrenatural também podem impedir a detecção. Os bônus aplicam-se somente à tentativa de localização feita durante a ativação.",
+    "niveisSaoQuantidade": false,
+    "note": "",
     "levels": [
       {
         "level": 1,
@@ -32,11 +33,11 @@
         "push": null,
         "gap": "",
         "mechanic": "texto",
-        "source": "Respiração do Sonhos.md",
         "cost": {
           "pdr": 2,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -55,7 +56,20 @@
           "conditionalBonus": []
         },
         "damage": [],
-        "test": null,
+        "test": {
+          "attr": "SAB",
+          "cd": {
+            "base": 12,
+            "attrs": [],
+            "levelHalf": false,
+            "fromRoll": "",
+            "perDamage": null
+          },
+          "onSuccess": "nada",
+          "onFail": "nada",
+          "once": "nenhum",
+          "who": "self"
+        },
         "apply": [],
         "buff": [],
         "resource": [],
@@ -67,12 +81,17 @@
         },
         "area": null,
         "move": null,
-        "range": null,
+        "range": {
+          "m": 60,
+          "target": ""
+        },
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 1: Detecta presença em até 60m; +1 em SAB para rastreamento. 2 PDR."
+          "L191: detecção de presença de Oni a até 60 m: o contrato não tem efeito de localização; o bônus de SAB para rastreamento não está em BUFF_STATS."
         ],
+        "maneuver": null,
+        "source": "Respiração do Sonhos.md:L191",
         "note": "Nível 1: Detecta presença em até 60m; +1 em SAB para rastreamento. 2 PDR."
       },
       {
@@ -82,11 +101,11 @@
         "push": null,
         "gap": "",
         "mechanic": "texto",
-        "source": "Respiração do Sonhos.md",
         "cost": {
           "pdr": 2,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -105,7 +124,20 @@
           "conditionalBonus": []
         },
         "damage": [],
-        "test": null,
+        "test": {
+          "attr": "SAB",
+          "cd": {
+            "base": 12,
+            "attrs": [],
+            "levelHalf": false,
+            "fromRoll": "",
+            "perDamage": null
+          },
+          "onSuccess": "nada",
+          "onFail": "nada",
+          "once": "nenhum",
+          "who": "self"
+        },
         "apply": [],
         "buff": [],
         "resource": [],
@@ -117,12 +149,17 @@
         },
         "area": null,
         "move": null,
-        "range": null,
+        "range": {
+          "m": 150,
+          "target": ""
+        },
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 2: Alcance de 150m; +2 em SAB. 2 PDR."
+          "L193: detecção de presença de Oni a até 150 m: o contrato não tem efeito de localização; o bônus de SAB para rastreamento não está em BUFF_STATS."
         ],
+        "maneuver": null,
+        "source": "Respiração do Sonhos.md:L193",
         "note": "Nível 2: Alcance de 150m; +2 em SAB. 2 PDR."
       },
       {
@@ -132,11 +169,11 @@
         "push": null,
         "gap": "",
         "mechanic": "texto",
-        "source": "Respiração do Sonhos.md",
         "cost": {
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -155,7 +192,20 @@
           "conditionalBonus": []
         },
         "damage": [],
-        "test": null,
+        "test": {
+          "attr": "SAB",
+          "cd": {
+            "base": 12,
+            "attrs": [],
+            "levelHalf": false,
+            "fromRoll": "",
+            "perDamage": null
+          },
+          "onSuccess": "nada",
+          "onFail": "nada",
+          "once": "nenhum",
+          "who": "self"
+        },
         "apply": [],
         "buff": [],
         "resource": [],
@@ -167,12 +217,17 @@
         },
         "area": null,
         "move": null,
-        "range": null,
+        "range": {
+          "m": 300,
+          "target": ""
+        },
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 3: Alcance de 300m; +3 em SAB. 3 PDR."
+          "L195: detecção de presença de Oni a até 300 m: o contrato não tem efeito de localização; o bônus de SAB para rastreamento não está em BUFF_STATS."
         ],
+        "maneuver": null,
+        "source": "Respiração do Sonhos.md:L195",
         "note": "Nível 3: Alcance de 300m; +3 em SAB. 3 PDR."
       },
       {
@@ -182,11 +237,11 @@
         "push": null,
         "gap": "",
         "mechanic": "texto",
-        "source": "Respiração do Sonhos.md",
         "cost": {
           "pdr": 4,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -205,7 +260,20 @@
           "conditionalBonus": []
         },
         "damage": [],
-        "test": null,
+        "test": {
+          "attr": "SAB",
+          "cd": {
+            "base": 12,
+            "attrs": [],
+            "levelHalf": false,
+            "fromRoll": "",
+            "perDamage": null
+          },
+          "onSuccess": "nada",
+          "onFail": "nada",
+          "once": "nenhum",
+          "who": "self"
+        },
         "apply": [],
         "buff": [],
         "resource": [],
@@ -217,19 +285,27 @@
         },
         "area": null,
         "move": null,
-        "range": null,
+        "range": {
+          "m": 500,
+          "target": ""
+        },
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 4: Alcance de 500m; +4 em SAB. 4 PDR."
+          "L197: detecção de presença de Oni a até 500 m: o contrato não tem efeito de localização; o bônus de SAB para rastreamento não está em BUFF_STATS."
         ],
+        "maneuver": null,
+        "source": "Respiração do Sonhos.md:L197",
         "note": "Nível 4: Alcance de 500m; +4 em SAB. 4 PDR."
       }
     ],
     "variants": [],
     "effects": [],
     "uncertain": [],
-    "unresolved": [],
+    "unresolved": [
+      "L202: a técnica não revela identidade, distância exata nem posição precisa; barreiras que impedem a percepção sobrenatural também impedem a detecção: limite de informação sem campo.",
+      "L204: os bônus de SAB valem só na tentativa de localização feita durante a ativação: escopo sem campo."
+    ],
     "source": "Respiração do Sonhos.md"
   },
   "folder": "6cafa36ed3e82c28",

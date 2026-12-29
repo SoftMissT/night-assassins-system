@@ -1,0 +1,39 @@
+{
+  "_id": "357beb24c7c58336",
+  "_key": "!items!357beb24c7c58336",
+  "name": "Passiva Especial - Sinfonia Explosiva",
+  "type": "breathing-passive",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_som.webp",
+  "system": {
+    "breathing": "som",
+    "order": 6,
+    "name": "Passiva Especial - Sinfonia Explosiva",
+    "nameJp": "",
+    "sheet": "Respiração do Som.md:Respiração do Som.md:L108-L119",
+    "kind": "tecnica",
+    "note": "",
+    "effects": [],
+    "uncertain": [],
+    "unresolved": [
+      "L110: Tipo de Manobra: Ataque. L111: Custo 40 BPM.",
+      "L113: explosão em cone de 4,5 m (sem campo de área para passiva).",
+      "L115: 2d8 de Concussão + 2d6 de Dano Sonoro.",
+      "L117: o componente de Concussão exige Acerto contra a Defesa de cada alvo; o Sonoro é resistido por VIT, com metade em sucesso.",
+      "L119: quem falhar na resistência sonora também recebe Desequilibrado."
+    ],
+    "source": "Respiração do Som.md:L110;L111;L113;L115;L117;L119",
+    "resources": [],
+    "states": [],
+    "limits": {
+      "perTurn": null,
+      "perCombat": null,
+      "perRound": null,
+      "cooldown": null
+    }
+  },
+  "folder": "30e9357d6e8fa3ab",
+  "sort": 130,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

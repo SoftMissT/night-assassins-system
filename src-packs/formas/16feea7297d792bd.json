@@ -1,0 +1,50 @@
+{
+  "_id": "16feea7297d792bd",
+  "_key": "!items!16feea7297d792bd",
+  "name": "Passiva Especial - Finalização Especial - A Última Mentira é a Verdade",
+  "type": "breathing-passive",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_raposa.webp",
+  "system": {
+    "breathing": "raposa",
+    "order": 4,
+    "name": "Passiva Especial - Finalização Especial - A Última Mentira é a Verdade",
+    "nameJp": "",
+    "sheet": "Respiração da Raposa.md:Respiração da Raposa.md:L135-L151",
+    "kind": "tecnica",
+    "note": "",
+    "effects": [
+      {
+        "name": "Ataque com Vantagem",
+        "note": "Nível 4, 6 PDR: Vantagem no Acerto; se acertar, valor máximo dos dados da arma mais 6d10 Cortante e FDV (L145)"
+      },
+      {
+        "name": "Restrição de Reações",
+        "note": "alvo Distraído ou Desorientado não usa Reações defensivas contra a finalização; demais Defesas seguem as regras (L147)"
+      },
+      {
+        "name": "Encerramento",
+        "note": "o estado Nona Cauda termina e o praticante recebe 1 Ponto de Exaustão (L149)"
+      }
+    ],
+    "uncertain": [],
+    "unresolved": [
+      "L141: requisito de Nona Cauda ativa: sem campo de requisito de estado.",
+      "L145: 6d10 Cortante e FDV e o máximo dos dados da arma: dano da finalização não transcrito como campo de dano em passiva.",
+      "L151: a finalização pertence à passiva Nona Cauda e não substitui a 9ª Forma oficial: observação sem campo."
+    ],
+    "source": "Respiração da Raposa.md:L139;L141;L145;L147;L149;L151",
+    "resources": [],
+    "states": [],
+    "limits": {
+      "perTurn": null,
+      "perCombat": null,
+      "perRound": null,
+      "cooldown": null
+    }
+  },
+  "folder": "7821d3e6a2596827",
+  "sort": 150,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

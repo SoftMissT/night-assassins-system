@@ -1,0 +1,135 @@
+{
+  "_id": "5eb7b0925809985b",
+  "_key": "!items!5eb7b0925809985b",
+  "name": "Passiva Especial - Ceifador das Trevas",
+  "type": "breathing-passive",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_sombras.webp",
+  "system": {
+    "breathing": "sombras",
+    "order": 1,
+    "name": "Passiva Especial - Ceifador das Trevas",
+    "nameJp": "Dāku Rīpā",
+    "sheet": "Respiração das Sombras.md:L228-L270",
+    "kind": "passiva",
+    "note": "",
+    "effects": [],
+    "uncertain": [],
+    "unresolved": [
+      "L232: requisito de Nível 3 de Personagem: a passiva não tem campo de requisito de personagem.",
+      "L236 e L252: limite de almas = CAR atual + Nível de Respiração atual: o teto depende de atributos; cap fica null e o cálculo é pendência.",
+      "L242: +1 de CAR permanente: CAR não é stat de BUFF_STATS.",
+      "L246: a 5ª Forma passa a somar CAR (máx. +2) ao dano adicional e substitui o +2 do 3º patamar: substituição de benefício não tipada.",
+      "L248: +1d4 de Concussão por Alma no Buraco Negro: dado por unidade sem campo no contrato.",
+      "L260: uma eliminação por combate concede alma: limite por combate não tem campo no ganho.",
+      "L262: somente adversários relevantes, efetivamente enfrentados, concedem alma; criaturas invocadas para benefício não contam: seleção de alvo não tipada."
+    ],
+    "source": "Respiração das Sombras.md:L232;L234;L236;L240;L242;L244;L246;L248;L252;L254;L260;L262;L264;L266;L268;L270",
+    "resources": [
+      {
+        "name": "Almas Ceifadas",
+        "unit": "alma",
+        "cap": null,
+        "gains": [
+          {
+            "when": "uso",
+            "amount": 1,
+            "faixa": null,
+            "per": null,
+            "damageTypes": [],
+            "condition": "ao finalizar um inimigo com o Buraco Negro (7ª Forma); no máximo uma por combate (L234, L260)",
+            "bonusIfSwitch": 0
+          }
+        ],
+        "losses": [],
+        "spends": [],
+        "tiers": [
+          {
+            "at": 1,
+            "buff": [
+              {
+                "target": "self",
+                "stat": "acerto",
+                "value": 1,
+                "dice": "",
+                "attr": "",
+                "attrNeg": false,
+                "attrOpt": [],
+                "attrHalf": false,
+                "duration": "enquanto-acumulo",
+                "turns": null,
+                "turnsAttr": "",
+                "stacking": "soma",
+                "condition": "ataques e técnicas da Respiração das Sombras (L240)",
+                "minBreathingLevel": null,
+                "when": ""
+              }
+            ],
+            "damage": [],
+            "apply": [],
+            "note": "1 Inimigo: +1 em Acerto com ataques e técnicas da Respiração das Sombras (L240)."
+          },
+          {
+            "at": 2,
+            "buff": [],
+            "damage": [],
+            "apply": [],
+            "note": "2 Inimigos: +1 de CAR permanente, respeitando o limite de características (L242). CAR não é stat de buff no contrato: pendência."
+          },
+          {
+            "at": 3,
+            "buff": [],
+            "damage": [
+              {
+                "dice": "",
+                "flat": 2,
+                "attrs": [],
+                "weapon": null,
+                "perUnit": null,
+                "flatPerUnit": 0,
+                "type": "indefinido",
+                "scope": "proximo-ataque",
+                "when": "acerto",
+                "perTarget": false,
+                "ignoresResistance": false,
+                "afterMultiplier": false,
+                "trigger": null,
+                "breathingLevel": null,
+                "maxOnCrit": false
+              }
+            ],
+            "apply": [],
+            "note": "3 Inimigos: +2 de dano no primeiro ataque bem-sucedido de cada turno (L244)."
+          },
+          {
+            "at": 4,
+            "buff": [],
+            "damage": [],
+            "apply": [],
+            "note": "4 Inimigos: a 5ª Forma passa a acrescentar CAR ao dano adicional, até +2, substituindo o +2 do 3º patamar quando utilizado (L246). Substituição não tipada."
+          },
+          {
+            "at": 5,
+            "buff": [],
+            "damage": [],
+            "apply": [],
+            "note": "5 Inimigos ou mais: o Buraco Negro recebe +1d4 de Concussão por Alma acumulada, incluindo as quatro primeiras (L248). Dado por unidade sem campo."
+          }
+        ],
+        "recover": null,
+        "clearsAt": ""
+      }
+    ],
+    "states": [],
+    "limits": {
+      "perTurn": null,
+      "perCombat": null,
+      "perRound": null,
+      "cooldown": null
+    }
+  },
+  "folder": "ef3ea93fa6890ce6",
+  "sort": 70,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

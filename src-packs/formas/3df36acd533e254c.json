@@ -3,7 +3,7 @@
   "_key": "!items!3df36acd533e254c",
   "name": "4ª Forma - Coração de Gelo - Intensificação - Onda Térmica",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_neve.webp",
   "system": {
     "breathing": "neve",
     "catalogId": "",
@@ -23,6 +23,7 @@
     },
     "requiredBreathingLevel": 3,
     "levelsShared": false,
+    "niveisSaoQuantidade": false,
     "note": "",
     "levels": [
       {
@@ -36,6 +37,7 @@
           "pdr": null,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -71,7 +73,8 @@
         "choice": [],
         "unresolved": [],
         "source": "",
-        "note": "Sem linha na ficha para este nível."
+        "note": "Sem linha na ficha para este nível.",
+        "maneuver": null
       },
       {
         "level": 2,
@@ -84,6 +87,7 @@
           "pdr": null,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -119,7 +123,8 @@
         "choice": [],
         "unresolved": [],
         "source": "",
-        "note": "Sem linha na ficha para este nível."
+        "note": "Sem linha na ficha para este nível.",
+        "maneuver": null
       },
       {
         "level": 3,
@@ -132,6 +137,7 @@
           "pdr": null,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [
             {
               "kind": "exaustao",
@@ -265,6 +271,7 @@
         "requires": [],
         "choice": [],
         "unresolved": [],
+        "maneuver": null,
         "source": "Respiração da Neve.md:L158; Respiração da Neve.md:L154; Respiração da Neve.md:L156; Respiração da Neve.md:L162; Respiração da Neve.md:L136; Respiração da Neve.md:L140; Respiração da Neve.md:L146; Respiração da Neve.md:L148",
         "note": "Nível 3 - Até 3 inimigos a 5 metros devem realizar um teste de VIT contra CD 8 + CAR do usuário. Em caso de falha, recebem 2 Congelar; em caso de sucesso, recebem 1 Congelar."
       },
@@ -279,6 +286,7 @@
           "pdr": null,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [
             {
               "kind": "exaustao",
@@ -412,6 +420,7 @@
         "requires": [],
         "choice": [],
         "unresolved": [],
+        "maneuver": null,
         "source": "Respiração da Neve.md:L160; Respiração da Neve.md:L154; Respiração da Neve.md:L156; Respiração da Neve.md:L162; Respiração da Neve.md:L136; Respiração da Neve.md:L140; Respiração da Neve.md:L146; Respiração da Neve.md:L148",
         "note": "Nível 4 - Efeito anterior, porém a onda térmica pode atingir até 4 inimigos a 5 metros."
       }

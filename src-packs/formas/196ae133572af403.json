@@ -3,7 +3,7 @@
   "_key": "!items!196ae133572af403",
   "name": "2ª Forma - Névoa de Oito Camadas",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_nevoa.webp",
   "system": {
     "breathing": "nevoa",
     "catalogId": "nevoa_02",
@@ -23,6 +23,7 @@
     },
     "requiredBreathingLevel": 1,
     "levelsShared": false,
+    "niveisSaoQuantidade": false,
     "note": "",
     "levels": [
       {
@@ -36,6 +37,7 @@
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -109,6 +111,7 @@
         "requires": [],
         "choice": [],
         "unresolved": [],
+        "maneuver": null,
         "source": "Respiração da Névoa.md:L101; Respiração da Névoa.md:L99; Respiração da Névoa.md:L109; Respiração da Névoa.md:L111",
         "note": "Nível 1 - Realiza uma rolagem de Acerto. Se acertar, causa 3d6 Cortante + dano normal da arma uma vez. 3 PDR."
       },
@@ -123,6 +126,7 @@
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -196,6 +200,7 @@
         "requires": [],
         "choice": [],
         "unresolved": [],
+        "maneuver": null,
         "source": "Respiração da Névoa.md:L103; Respiração da Névoa.md:L99; Respiração da Névoa.md:L109; Respiração da Névoa.md:L111",
         "note": "Nível 2 - O dano aumenta para 4d6 Cortante + dano normal da arma uma vez. 3 PDR."
       },
@@ -210,6 +215,7 @@
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -283,6 +289,7 @@
         "requires": [],
         "choice": [],
         "unresolved": [],
+        "maneuver": null,
         "source": "Respiração da Névoa.md:L105; Respiração da Névoa.md:L99; Respiração da Névoa.md:L109; Respiração da Névoa.md:L111",
         "note": "Nível 3 - O dano aumenta para 5d6 Cortante + dano normal da arma uma vez. 3 PDR."
       },
@@ -297,6 +304,7 @@
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -370,6 +378,7 @@
         "requires": [],
         "choice": [],
         "unresolved": [],
+        "maneuver": null,
         "source": "Respiração da Névoa.md:L107; Respiração da Névoa.md:L99; Respiração da Névoa.md:L109; Respiração da Névoa.md:L111",
         "note": "Nível 4 - O dano aumenta para 6d6 Cortante + dano normal da arma uma vez. 3 PDR."
       }

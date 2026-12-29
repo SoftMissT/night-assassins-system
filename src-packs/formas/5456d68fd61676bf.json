@@ -3,7 +3,7 @@
   "_key": "!items!5456d68fd61676bf",
   "name": "8ª Forma - Cristalização Absoluta",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_cristal.webp",
   "system": {
     "breathing": "cristal",
     "catalogId": "",
@@ -11,9 +11,9 @@
     "groupKey": "",
     "variantLabel": "",
     "order": 8,
-    "name": "Cristalização Absoluta",
-    "nameJp": "",
-    "sheet": "Respiração do Cristal.md:357",
+    "name": "8ª Forma - Cristalização Absoluta",
+    "nameJp": "Hachi no Kata - Zettai Kesshō",
+    "sheet": "Respiração do Cristal.md:L357-L402",
     "maneuver": {
       "label": "Completa",
       "mode": "one",
@@ -23,7 +23,8 @@
     },
     "requiredBreathingLevel": 3,
     "levelsShared": false,
-    "note": "Hachi no Kata - Zettai Kesshō Tipo de Manobra: Completa O praticante concentra toda a pressão e a velocidade de sua respiração em um único instante. Uma estrutura cristalina translúcida envolve seu corpo e sua Nichirin antes de se fragmentar em direção ao adversário, produzindo um golpe de grande poder destrutivo. O ataque é realizado contra um único inimigo, exigindo uma rolagem normal de Acerto contra sua Defesa.",
+    "niveisSaoQuantidade": false,
+    "note": "",
     "levels": [
       {
         "level": 1,
@@ -36,6 +37,7 @@
           "pdr": null,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -70,8 +72,9 @@
         "requires": [],
         "choice": [],
         "unresolved": [],
-        "source": "Respiração do Cristal.md",
-        "note": "Nível 1 - Não é possível utilizar."
+        "source": "Respiração do Cristal.md:L367",
+        "note": "Nível 1 - Não é possível utilizar.",
+        "maneuver": null
       },
       {
         "level": 2,
@@ -84,6 +87,7 @@
           "pdr": null,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -118,8 +122,9 @@
         "requires": [],
         "choice": [],
         "unresolved": [],
-        "source": "Respiração do Cristal.md",
-        "note": "Nível 2 - Não é possível utilizar."
+        "source": "Respiração do Cristal.md:L369",
+        "note": "Nível 2 - Não é possível utilizar.",
+        "maneuver": null
       },
       {
         "level": 3,
@@ -127,12 +132,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Cristal.md",
+        "mechanic": "ataque",
         "cost": {
           "pdr": 9,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -140,7 +145,7 @@
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
+          "roll": "acerto",
           "bonus": 0,
           "advantage": false,
           "count": 1,
@@ -150,14 +155,133 @@
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
-        "test": null,
-        "apply": [],
-        "buff": [],
+        "damage": [
+          {
+            "dice": "4d10",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Cortante",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          },
+          {
+            "dice": "1d8",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Fogo",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          },
+          {
+            "dice": "1d6",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Perfurante",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": {
+          "attr": "VIT",
+          "cd": {
+            "base": 10,
+            "attrs": [
+              "FDV"
+            ],
+            "levelHalf": false,
+            "fromRoll": "",
+            "perDamage": null
+          },
+          "onSuccess": "nada",
+          "onFail": "status",
+          "once": "nenhum",
+          "who": "alvo"
+        },
+        "apply": [
+          {
+            "status": "sangramento",
+            "dice": "1d4",
+            "flat": 0,
+            "amountAttrs": [],
+            "perTurn": false,
+            "duration": {
+              "turns": 1,
+              "until": ""
+            },
+            "stacking": "nenhum",
+            "condition": "falha-no-teste",
+            "once": false,
+            "test": null,
+            "recover": ""
+          }
+        ],
+        "buff": [
+          {
+            "target": "self",
+            "stat": "esquiva",
+            "value": -1,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": 1,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "após a execução, até o início do próximo turno (L402)",
+            "minBreathingLevel": null,
+            "when": ""
+          },
+          {
+            "target": "self",
+            "stat": "bloqueio",
+            "value": -1,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": 1,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "após a execução, até o início do próximo turno (L402)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
         "resource": [],
         "limits": {
           "perTurn": null,
-          "perCombat": null,
+          "perCombat": 1,
           "perRound": null,
           "cooldown": null
         },
@@ -166,9 +290,9 @@
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 3 - Realiza um ataque que causa 4d10 de Dano Cortante + 1d8 de Dano de Fogo + 1d6 de Dano Perfurante. O golpe ignora até 3 pontos de Redução de Dano Física. 9 PDR."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração do Cristal.md:L371; Respiração do Cristal.md:L375; Respiração do Cristal.md:L379; Respiração do Cristal.md:L381; Respiração do Cristal.md:L402",
         "note": "Nível 3 - Realiza um ataque que causa 4d10 de Dano Cortante + 1d8 de Dano de Fogo + 1d6 de Dano Perfurante. O golpe ignora até 3 pontos de Redução de Dano Física. 9 PDR."
       },
       {
@@ -177,12 +301,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Cristal.md",
+        "mechanic": "ataque",
         "cost": {
           "pdr": 10,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -190,7 +314,7 @@
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
+          "roll": "acerto",
           "bonus": 0,
           "advantage": false,
           "count": 1,
@@ -200,14 +324,133 @@
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
-        "test": null,
-        "apply": [],
-        "buff": [],
+        "damage": [
+          {
+            "dice": "5d10",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Cortante",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          },
+          {
+            "dice": "2d8",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Fogo",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          },
+          {
+            "dice": "1d8",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Perfurante",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": {
+          "attr": "VIT",
+          "cd": {
+            "base": 10,
+            "attrs": [
+              "FDV"
+            ],
+            "levelHalf": false,
+            "fromRoll": "",
+            "perDamage": null
+          },
+          "onSuccess": "nada",
+          "onFail": "status",
+          "once": "nenhum",
+          "who": "alvo"
+        },
+        "apply": [
+          {
+            "status": "sangramento",
+            "dice": "1d4",
+            "flat": 0,
+            "amountAttrs": [],
+            "perTurn": false,
+            "duration": {
+              "turns": 2,
+              "until": ""
+            },
+            "stacking": "nenhum",
+            "condition": "falha-no-teste",
+            "once": false,
+            "test": null,
+            "recover": ""
+          }
+        ],
+        "buff": [
+          {
+            "target": "self",
+            "stat": "esquiva",
+            "value": -1,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": 1,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "após a execução, até o início do próximo turno (L402)",
+            "minBreathingLevel": null,
+            "when": ""
+          },
+          {
+            "target": "self",
+            "stat": "bloqueio",
+            "value": -1,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": 1,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "após a execução, até o início do próximo turno (L402)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
         "resource": [],
         "limits": {
           "perTurn": null,
-          "perCombat": null,
+          "perCombat": 1,
           "perRound": null,
           "cooldown": null
         },
@@ -216,25 +459,24 @@
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 4 - O dano aumenta para 5d10 Cortante + 2d8 de Fogo + 1d8 Perfurante. O golpe ignora até 4 pontos de Redução de Dano Física. 10 PDR."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração do Cristal.md:L373; Respiração do Cristal.md:L375; Respiração do Cristal.md:L379; Respiração do Cristal.md:L383; Respiração do Cristal.md:L402",
         "note": "Nível 4 - O dano aumenta para 5d10 Cortante + 2d8 de Fogo + 1d8 Perfurante. O golpe ignora até 4 pontos de Redução de Dano Física. 10 PDR."
       }
     ],
     "variants": [],
-    "effects": [
-      {
-        "name": "Fragmentação Interna",
-        "note": "Se o ataque acertar, o inimigo realiza VIT contra CD 10 + FDV do praticante. Nível 3 - Falha: recebe Sangramento de 1d4 por 1 turno. Nível 4 - Falha: recebe Sangramento de 1d4 por 2 turnos."
-      },
-      {
-        "name": "Restrições",
-        "note": "Somente uma utilização por combate. O ataque não ignora Resistências espirituais ou imunidades. A redução ignorada é aplicada uma única vez ao ataque, não separadamente para cada tipo de dano. O Dano de Fogo continua sujeito às proteções específicas contra esse tipo de dano. O Sangramento não acumula dados com outros Sangramentos da Respiração do Cristal. O praticante não recebe Invisibilidade ou imunidade durante a execução. A técnica não aplica Dano de Ferida. Após a execução, o praticante sofre −1 em Esquiva e Bloqueio até o início de seu próximo turno, devido ao esforço necessário para concentrar e liberar a cristalização."
-      }
-    ],
+    "effects": [],
     "uncertain": [],
-    "unresolved": [],
+    "unresolved": [
+      "L373: ignora até 4 pontos de Redução de Dano Física (N4) e até 3 (N3, L371): ignorar parte da RD não tem campo no dano.",
+      "L389: não ignora Resistências espirituais nem imunidades: regra sem campo.",
+      "L391: a redução ignorada vale uma vez no ataque, não para cada tipo: sem campo.",
+      "L393: o Dano de Fogo segue as proteções contra Fogo: regra sem campo.",
+      "L395: Sangramento não acumula com outros Sangramentos do Cristal: sem campo.",
+      "L397: sem Invisibilidade nem imunidade durante a execução: sem campo.",
+      "L402: após a execução, −1 em Esquiva e Bloqueio até o início do próximo turno: tipado como buff nos N3 e N4."
+    ],
     "source": "Respiração do Cristal.md"
   },
   "folder": "1a24346554931729",

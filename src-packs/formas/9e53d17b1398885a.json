@@ -1,19 +1,19 @@
 {
   "_id": "9e53d17b1398885a",
   "_key": "!items!9e53d17b1398885a",
-  "name": "1º Estilo Dança das Borboletas: Gracejar",
+  "name": "1º Estilo - Dança das Borboletas: Gracejar",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_inseto.webp",
   "system": {
     "breathing": "insetos",
     "catalogId": "insetos_02",
     "itemKey": "insetos.1",
-    "groupKey": "",
+    "groupKey": "insetos.1",
     "variantLabel": "",
     "order": 1,
-    "name": "Estilo Dança das Borboletas: Gracejar",
-    "nameJp": "",
-    "sheet": "Respiração dos Insetos.md:34",
+    "name": "1º Estilo - Dança das Borboletas: Gracejar",
+    "nameJp": "Chō no Mai Tawamure",
+    "sheet": "Respiração dos Insetos.md:L34-L48",
     "maneuver": {
       "label": "Especial",
       "mode": "one",
@@ -23,7 +23,8 @@
     },
     "requiredBreathingLevel": 1,
     "levelsShared": false,
-    "note": "Chō no Mai Tawamure Tipo de Manobra: Especial Nível · Ataques Adicionais · Penalidade de Dano · Vantagem · Efeito Extra · Custo [!note] Nível 3 Variações O Nível 3 possui duas variações. A Variação 2 é exclusiva de Usuários de Veneno. Podem ser usadas individualmente ou ambas juntas, pagando os custos separadamente.",
+    "niveisSaoQuantidade": false,
+    "note": "",
     "levels": [
       {
         "level": 1,
@@ -31,12 +32,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração dos Insetos.md",
+        "mechanic": "ataque-extra",
         "cost": {
           "pdr": 2,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -44,20 +45,60 @@
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
+          "roll": "acerto",
           "bonus": 0,
           "advantage": false,
           "count": 1,
           "perAttackRoll": false,
-          "vs": "nenhum",
+          "vs": "defesa",
           "critical": "nenhum",
-          "extraAttacks": 0,
+          "extraAttacks": 2,
           "conditionalBonus": []
         },
-        "damage": [],
+        "damage": [
+          {
+            "dice": "",
+            "flat": -2,
+            "attrs": [],
+            "weapon": {
+              "mode": "soma",
+              "multiplier": 1,
+              "attrsBefore": []
+            },
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "da-arma",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
         "test": null,
         "apply": [],
-        "buff": [],
+        "buff": [
+          {
+            "target": "self",
+            "stat": "vantagem-acerto",
+            "value": 1,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "ataque",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "nao-acumula",
+            "condition": "primeiro ataque da ação (L41-L45)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
         "resource": [],
         "limits": {
           "perTurn": null,
@@ -70,9 +111,9 @@
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 1 · +2 · −2 por acerto · 1º ataque · 2 PDR"
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração dos Insetos.md:L41; Respiração dos Insetos.md:L37; Respiração dos Insetos.md:L39; Respiração dos Insetos.md:L47",
         "note": "Nível 1 · +2 · −2 por acerto · 1º ataque · 2 PDR"
       },
       {
@@ -81,12 +122,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração dos Insetos.md",
+        "mechanic": "ataque-extra",
         "cost": {
           "pdr": 2,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -94,20 +135,60 @@
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
+          "roll": "acerto",
           "bonus": 0,
           "advantage": false,
           "count": 1,
           "perAttackRoll": false,
-          "vs": "nenhum",
+          "vs": "defesa",
           "critical": "nenhum",
-          "extraAttacks": 0,
+          "extraAttacks": 3,
           "conditionalBonus": []
         },
-        "damage": [],
+        "damage": [
+          {
+            "dice": "",
+            "flat": -2,
+            "attrs": [],
+            "weapon": {
+              "mode": "soma",
+              "multiplier": 1,
+              "attrsBefore": []
+            },
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "da-arma",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
         "test": null,
         "apply": [],
-        "buff": [],
+        "buff": [
+          {
+            "target": "self",
+            "stat": "vantagem-acerto",
+            "value": 1,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "ataque",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "nao-acumula",
+            "condition": "primeiro ataque da ação (L41-L45)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
         "resource": [],
         "limits": {
           "perTurn": null,
@@ -120,9 +201,9 @@
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 2 · +3 · −2 por acerto · 1º ataque · 2 PDR"
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração dos Insetos.md:L42; Respiração dos Insetos.md:L37; Respiração dos Insetos.md:L39; Respiração dos Insetos.md:L47",
         "note": "Nível 2 · +3 · −2 por acerto · 1º ataque · 2 PDR"
       },
       {
@@ -131,12 +212,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração dos Insetos.md",
+        "mechanic": "ataque-extra",
         "cost": {
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -144,20 +225,60 @@
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
+          "roll": "acerto",
           "bonus": 0,
           "advantage": false,
           "count": 1,
           "perAttackRoll": false,
-          "vs": "nenhum",
+          "vs": "defesa",
           "critical": "nenhum",
-          "extraAttacks": 0,
+          "extraAttacks": 3,
           "conditionalBonus": []
         },
-        "damage": [],
+        "damage": [
+          {
+            "dice": "",
+            "flat": -2,
+            "attrs": [],
+            "weapon": {
+              "mode": "soma",
+              "multiplier": 1,
+              "attrsBefore": []
+            },
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "da-arma",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
         "test": null,
         "apply": [],
-        "buff": [],
+        "buff": [
+          {
+            "target": "self",
+            "stat": "vantagem-acerto",
+            "value": 1,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "ataque",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "nao-acumula",
+            "condition": "primeiro ataque da ação (L41-L45)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
         "resource": [],
         "limits": {
           "perTurn": null,
@@ -171,9 +292,11 @@
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 3 (V1) · +3 · −2 por acerto · 1º ataque · Se acertar todos os ataques: teste de CAR vs. FDV do inimigo; sucesso → Amedrontado por turnos = CAR · 3 PDR Nível 3 (V2) (Usuário de Veneno) · +3 · −2 por acerto · 1º ataque · Dano de Veneno aumenta em CAR durante 2 turnos · 2 PDR"
+          "L43: se acertar todos os ataques, o próprio usuário faz teste de CAR contra o FDV do inimigo; sucesso = Amedrontado por CAR turnos (o teste é do usuário, com CD do alvo, e a condição \"todos os ataques\" e a duração por CAR não têm campo)."
         ],
-        "note": "Nível 3 (V1) · +3 · −2 por acerto · 1º ataque · Se acertar todos os ataques: teste de CAR vs. FDV do inimigo; sucesso → Amedrontado por turnos = CAR · 3 PDR Nível 3 (V2) (Usuário de Veneno) · +3 · −2 por acerto · 1º ataque · Dano de Veneno aumenta em CAR durante 2 turnos · 2 PDR"
+        "maneuver": null,
+        "source": "Respiração dos Insetos.md:L43; Respiração dos Insetos.md:L37; Respiração dos Insetos.md:L39; Respiração dos Insetos.md:L47",
+        "note": "Nível 3 (V1) · +3 · −2 por acerto · 1º ataque · Se acertar todos os ataques: teste de CAR vs. FDV do inimigo; sucesso → Amedrontado por turnos = CAR · 3 PDR"
       },
       {
         "level": 4,
@@ -181,12 +304,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração dos Insetos.md",
+        "mechanic": "ataque-extra",
         "cost": {
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -194,20 +317,60 @@
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
+          "roll": "acerto",
           "bonus": 0,
           "advantage": false,
           "count": 1,
           "perAttackRoll": false,
-          "vs": "nenhum",
+          "vs": "defesa",
           "critical": "nenhum",
-          "extraAttacks": 0,
+          "extraAttacks": 3,
           "conditionalBonus": []
         },
-        "damage": [],
+        "damage": [
+          {
+            "dice": "",
+            "flat": -1,
+            "attrs": [],
+            "weapon": {
+              "mode": "soma",
+              "multiplier": 1,
+              "attrsBefore": []
+            },
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "da-arma",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
         "test": null,
         "apply": [],
-        "buff": [],
+        "buff": [
+          {
+            "target": "self",
+            "stat": "vantagem-acerto",
+            "value": 1,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "ataque",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "nao-acumula",
+            "condition": "primeiro ataque da ação (L41-L45)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
         "resource": [],
         "limits": {
           "perTurn": null,
@@ -221,18 +384,20 @@
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 4 · +3 · −1 por acerto · 1º ataque · Efeitos das variações anteriores (se aplicável) · 3 PDR"
+          "L45: Efeitos das variações anteriores (se aplicável): o Nível 4 herda o Amedrontado (V1) e o veneno (V2) quando eles forem usados; sem campo de herança."
         ],
+        "maneuver": null,
+        "source": "Respiração dos Insetos.md:L45; Respiração dos Insetos.md:L37; Respiração dos Insetos.md:L39; Respiração dos Insetos.md:L47",
         "note": "Nível 4 · +3 · −1 por acerto · 1º ataque · Efeitos das variações anteriores (se aplicável) · 3 PDR"
       }
     ],
     "variants": [],
     "effects": [],
-    "uncertain": [
-      "Nível 3 com duas variações e custos próprios (V1: 3 PDR, L43; V2: 2 PDR, L44): o PDR do nível é o da V1; a V2 fica no texto.",
-      "dois conjuntos de níveis na mesma Forma (modos): textos juntos em cada nível; PDR do primeiro conjunto"
+    "uncertain": [],
+    "unresolved": [
+      "L39: a tabela tem a coluna \"Custo\" em PDR por nível: lido por linha.",
+      "L47: as duas variações do Nível 3 podem ser usadas individualmente ou juntas, pagando os custos separadamente."
     ],
-    "unresolved": [],
     "source": "Respiração dos Insetos.md"
   },
   "folder": "b496dc6aa2d8defd",

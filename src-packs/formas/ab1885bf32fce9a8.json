@@ -1,9 +1,9 @@
 {
   "_id": "ab1885bf32fce9a8",
   "_key": "!items!ab1885bf32fce9a8",
-  "name": "8ª Forma - Corte da Primeira Ventania - 2ª Variação - Cortes Circulares",
+  "name": "8º Estilo - Corte da Primeira Ventania - 2ª Variação - Cortes Circulares",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_vento.webp",
   "system": {
     "breathing": "vento",
     "catalogId": "",
@@ -11,7 +11,7 @@
     "groupKey": "vento.8",
     "variantLabel": "2ª Variação - Cortes Circulares",
     "order": 8,
-    "name": "8ª Forma - Corte da Primeira Ventania - 2ª Variação - Cortes Circulares",
+    "name": "8º Estilo - Corte da Primeira Ventania - 2ª Variação - Cortes Circulares",
     "nameJp": "Hachi no Kata - Sho Rekkaza Kiri",
     "sheet": "Respiração do Vento.md:L450-L489",
     "maneuver": {
@@ -23,6 +23,7 @@
     },
     "requiredBreathingLevel": 3,
     "levelsShared": false,
+    "niveisSaoQuantidade": false,
     "note": "",
     "levels": [
       {
@@ -36,6 +37,7 @@
           "pdr": null,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -71,7 +73,8 @@
         "choice": [],
         "unresolved": [],
         "source": "Respiração do Vento.md:L477",
-        "note": "Nível 1 - Não é possível utilizar esta técnica."
+        "note": "Nível 1 - Não é possível utilizar esta técnica.",
+        "maneuver": null
       },
       {
         "level": 2,
@@ -84,6 +87,7 @@
           "pdr": null,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -119,7 +123,8 @@
         "choice": [],
         "unresolved": [],
         "source": "Respiração do Vento.md:L479",
-        "note": "Nível 2 - Não é possível utilizar esta técnica."
+        "note": "Nível 2 - Não é possível utilizar esta técnica.",
+        "maneuver": null
       },
       {
         "level": 3,
@@ -132,6 +137,7 @@
           "pdr": 6,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -191,6 +197,7 @@
         "requires": [],
         "choice": [],
         "unresolved": [],
+        "maneuver": null,
         "source": "Respiração do Vento.md:L473; Respiração do Vento.md:L475; Respiração do Vento.md:L481; Respiração do Vento.md:L485; Respiração do Vento.md:L487",
         "note": "2ª Variação - Cortes Circulares"
       },
@@ -205,6 +212,7 @@
           "pdr": 6,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -266,6 +274,7 @@
         "unresolved": [
           "L483: o limite de três inimigos é escrito no Nível 3; o Nível 4 só aumenta o alcance. Mantido 3 (incerto)."
         ],
+        "maneuver": null,
         "source": "Respiração do Vento.md:L473; Respiração do Vento.md:L475; Respiração do Vento.md:L483; Respiração do Vento.md:L485; Respiração do Vento.md:L487",
         "note": "2ª Variação - Cortes Circulares"
       }

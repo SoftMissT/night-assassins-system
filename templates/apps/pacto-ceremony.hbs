@@ -1,0 +1,126 @@
+<div class="nas-pacto-wizard">
+  <nav class="nas-wizard-steps" aria-label="Etapas da Cerimônia">
+    {{#each steps}}
+      <span class="nas-step {{#if active}}is-active{{/if}} {{#if done}}is-done{{/if}}">
+        <b>{{n}}</b> {{label}}
+      </span>
+    {{/each}}
+  </nav>
+
+  {{#if isStep.[0]}}
+    <section class="nas-panel">
+      <h3 class="nas-panel-title"><i class="fa-solid fa-box-archive"></i> Escolha da Urna &amp; Demônio Único</h3>
+      <p class="nas-muted">Selecione uma das 14 Armas das Urnas ou preencha uma nova arma/Demônio. PDR nunca é usado por poderes demoníacos.</p>
+      <div class="nas-urna-roster">
+        {{#each urnaWeapons}}
+          <button type="button" class="nas-urna-chip" data-action="pickUrna" data-index="{{@index}}">
+            <strong>{{weapon}}</strong> <small>{{demon}}</small>
+          </button>
+        {{/each}}
+      </div>
+      <div class="nas-grid nas-grid-2">
+        <label class="nas-dialog-field">Arma de Pacto<input type="text" name="weaponName" value="{{c.weaponName}}" placeholder="ex.: Yamato"></label>
+        <label class="nas-dialog-field">Demônio Único<input type="text" name="demonName" value="{{c.demonName}}" placeholder="ex.: Kairen"></label>
+        <label class="nas-dialog-field">Forma Familiar (animal, desde Estágio I)<input type="text" name="familiarForm" value="{{c.familiarForm}}" placeholder="ex.: Corvo espiritual, Lobo branco..."></label>
+        <label class="nas-dialog-field">Koe (Voz/Nome da Lâmina — distinto do Demônio)<input type="text" name="koe" value="{{c.koe}}" placeholder="opcional"></label>
+        <label class="nas-dialog-field">Mod. Disputa de Vontades (Demônio)<input type="number" name="demonWillMod" value="{{c.demonWillMod}}"></label>
+        <label class="nas-dialog-field">CD Individual da Ruptura Temporária<input type="number" name="rupturaCd" min="1" value="{{c.rupturaCd}}"></label>
+      </div>
+      <label class="nas-check"><input type="checkbox" name="aetherion" {{checked c.aetherion}}> <span><strong>Núcleo de Liga: Aetherion</strong> (+1 Acerto em Ataques Padrão)</span></label>
+    </section>
+  {{/if}}
+
+  {{#if isStep.[1]}}
+    <section class="nas-panel">
+      <h3 class="nas-panel-title"><i class="fa-solid fa-scale-balanced"></i> Teste do Peso &amp; Mundo Interior <span class="nas-panel-meta">opcionais · não substituem o desafio do Demônio (v3.0 §2)</span></h3>
+      <div class="nas-stack">
+        <p><strong>A · Teste do Peso (Kang Jinhyuk):</strong> FDV ({{fdv}}) vs CD {{weightCd}}.
+          <button type="button" class="nas-inline-btn" data-action="rollWeight" {{#if c.busy}}disabled{{/if}}>Rolar Teste do Peso</button>
+          {{#if c.weightTotal}}<span>Resultado: <strong>{{c.weightTotal}}</strong> (Mundo Interior: {{c.weightMode}})</span>{{/if}}
+        </p>
+        <label class="nas-dialog-field">B · Resposta à Urna
+          <select name="urnaResponse">
+            {{#each urnaResponses}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{name}}</option>{{/each}}
+          </select>
+        </label>
+        <label class="nas-check">
+          <input type="checkbox" name="namedLie" {{checked c.namedLie}}>
+          <span><strong>Nomeou a mentira da isca em voz alta</strong> (concede Vantagem no Mundo Interior e Marco <em>Isca Nomeada</em>)</span>
+        </label>
+        <p><strong>C · Mundo Interior:</strong> FDV ({{fdv}}) vs CD {{innerWorldCd}}.
+          <button type="button" class="nas-inline-btn" data-action="rollInnerWorld" {{#if c.busy}}disabled{{/if}}>Rolar Mundo Interior</button>
+          {{#if c.innerWorldTotal}}<span>Resultado: <strong>{{c.innerWorldTotal}}</strong> — {{#if c.innerWorldPassed}}O rosto rasga!{{else}}Falha (pacto torto){{/if}}</span>{{/if}}
+        </p>
+      </div>
+    </section>
+  {{/if}}
+
+  {{#if isStep.[2]}}
+    <section class="nas-panel nas-ritual-stage">
+      <h3 class="nas-panel-title"><i class="fa-solid fa-droplet"></i> D · Ritual de Sangue</h3>
+      <p class="nas-muted">Declare o juramento da arma e sele o sangue sobre a Urna. Ao selar, a animação cinematográfica da Urna toca em tela cheia para a mesa.</p>
+      <label class="nas-dialog-field">Declaração / Juramento do Pacto
+        <textarea name="declaration" rows="3" placeholder="Diga a resposta verdadeira do portador à pergunta da arma...">{{c.declaration}}</textarea>
+      </label>
+      <label class="nas-check">
+        <input type="checkbox" name="costlyDeclaration" {{checked c.costlyDeclaration}}>
+        <span>Decisão que custa algo real ao portador (concede Marco <em>Declaração</em>)</span>
+      </label>
+      {{#if pdv.costApplies}}
+        <p class="nas-muted">Custo de PDV do Ritual de Sangue: PDV atual <strong>{{pdv.current}}</strong> → <strong>{{pdv.after}}</strong> (10%, mínimo 1). Cobrado ao concluir o Pacto, uma única vez.</p>
+      {{else}}
+        <p class="nas-muted">Sem custo de PDV: o Pacto já foi registrado antes.</p>
+      {{/if}}
+      <div class="nas-ritual-cta">
+        <button type="button" class="nas-btn-crimson" data-action="playRitual" {{#if c.busy}}disabled{{/if}}>
+          <i class="fa-solid fa-fire"></i> Selar Ritual de Sangue (Animação da Urna)
+        </button>
+      </div>
+    </section>
+  {{/if}}
+
+  {{#if isStep.[3]}}
+    <section class="nas-panel">
+      <h3 class="nas-panel-title"><i class="fa-solid fa-dice-d20"></i> E · Cerimônia &amp; F · Primeiro Toque</h3>
+      <div class="nas-stack">
+        <p>
+          <button type="button" class="nas-inline-btn" data-action="rollCeremony" {{#if c.busy}}disabled{{/if}}><i class="fa-solid fa-dice-d20"></i> Rolar Cerimônia (1d20 / 3d20 / 3d20)</button>
+          <button type="button" class="nas-inline-btn" data-action="rollColor" {{#if c.busy}}disabled{{/if}}><i class="fa-solid fa-palette"></i> Rolar Batismo (1d6) e Cor (1d12)</button>
+        </p>
+        <div class="nas-grid nas-grid-3">
+          <div><small class="nas-muted">Postura (1d20)</small><br><strong>{{c.posture}}{{#unless c.posture}}—{{/unless}}</strong></div>
+          <div><small class="nas-muted">Intensidade (3d20)</small><br><strong>{{c.intensityLabel}}{{#unless c.intensityLabel}}—{{/unless}}</strong></div>
+          <div><small class="nas-muted">Gatilho (3d20)</small><br><strong>{{c.trigger}}{{#unless c.trigger}}—{{/unless}}</strong></div>
+        </div>
+        <div class="nas-grid nas-grid-2">
+          <label class="nas-dialog-field">Batismo de Forja (1d6)
+            <select name="baptism">
+              {{#each baptisms}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{name}}</option>{{/each}}
+            </select>
+          </label>
+          <label class="nas-dialog-field">Cor da Lâmina (1d12)
+            <select name="color">
+              <option value="">—</option>
+              {{#each colors}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{d12}} · {{name}} ({{trait}})</option>{{/each}}
+            </select>
+          </label>
+        </div>
+        {{#if selectedColor}}
+          <p class="nas-color-preview" style="border-left: 4px solid {{selectedColor.hex}}; padding-left: 10px;">
+            <strong>{{selectedColor.name}} ({{selectedColor.trait}}):</strong> {{selectedColor.passive}}<br>
+            <small class="nas-muted">Dom Ativo: {{selectedColor.activeGift}}</small>
+          </p>
+        {{/if}}
+      </div>
+    </section>
+  {{/if}}
+
+  <footer class="nas-wizard-footer">
+    <button type="button" data-action="back" {{#if first}}disabled{{/if}}>Voltar</button>
+    {{#if last}}
+      <button type="button" class="nas-btn-crimson" data-action="finish"><i class="fa-solid fa-check"></i> Concluir Pacto Inicial</button>
+    {{else}}
+      <button type="button" data-action="next">Próximo</button>
+    {{/if}}
+  </footer>
+</div>

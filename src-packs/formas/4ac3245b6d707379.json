@@ -1,9 +1,9 @@
 {
   "_id": "4ac3245b6d707379",
   "_key": "!items!4ac3245b6d707379",
-  "name": "8ª Forma - Corte da Primeira Ventania - 1ª Variação - Corte da Primeira Ventania",
+  "name": "8º Estilo - Corte da Primeira Ventania - 1ª Variação - Corte da Primeira Ventania",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_vento.webp",
   "system": {
     "breathing": "vento",
     "catalogId": "vento_09",
@@ -11,7 +11,7 @@
     "groupKey": "vento.8",
     "variantLabel": "1ª Variação - Corte da Primeira Ventania",
     "order": 8,
-    "name": "8ª Forma - Corte da Primeira Ventania - 1ª Variação - Corte da Primeira Ventania",
+    "name": "8º Estilo - Corte da Primeira Ventania - 1ª Variação - Corte da Primeira Ventania",
     "nameJp": "Hachi no Kata - Sho Rekkaza Kiri",
     "sheet": "Respiração do Vento.md:L450-L471",
     "maneuver": {
@@ -23,6 +23,7 @@
     },
     "requiredBreathingLevel": 3,
     "levelsShared": false,
+    "niveisSaoQuantidade": false,
     "note": "",
     "levels": [
       {
@@ -36,6 +37,7 @@
           "pdr": null,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -71,7 +73,8 @@
         "choice": [],
         "unresolved": [],
         "source": "Respiração do Vento.md:L466",
-        "note": "Nível 1 - Não é possível utilizar esta técnica."
+        "note": "Nível 1 - Não é possível utilizar esta técnica.",
+        "maneuver": null
       },
       {
         "level": 2,
@@ -84,6 +87,7 @@
           "pdr": null,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -119,7 +123,8 @@
         "choice": [],
         "unresolved": [],
         "source": "Respiração do Vento.md:L467",
-        "note": "Nível 2 - Não é possível utilizar esta técnica."
+        "note": "Nível 2 - Não é possível utilizar esta técnica.",
+        "maneuver": null
       },
       {
         "level": 3,
@@ -132,6 +137,7 @@
           "pdr": 6,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -192,6 +198,7 @@
         "requires": [],
         "choice": [],
         "unresolved": [],
+        "maneuver": null,
         "source": "Respiração do Vento.md:L460; Respiração do Vento.md:L462; Respiração do Vento.md:L468; Respiração do Vento.md:L471",
         "note": "1ª Variação - Corte da Primeira Ventania"
       },
@@ -206,6 +213,7 @@
           "pdr": 6,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -266,6 +274,7 @@
         "requires": [],
         "choice": [],
         "unresolved": [],
+        "maneuver": null,
         "source": "Respiração do Vento.md:L460; Respiração do Vento.md:L462; Respiração do Vento.md:L469; Respiração do Vento.md:L471",
         "note": "1ª Variação - Corte da Primeira Ventania"
       }

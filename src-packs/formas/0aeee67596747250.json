@@ -1,9 +1,9 @@
 {
   "_id": "0aeee67596747250",
   "_key": "!items!0aeee67596747250",
-  "name": "3ª Forma - Pele de Pedra / Flechas de Pedra - Modalidade 1 - Defesa Circular",
+  "name": "3º Estilo - Pele de Pedra / Flechas de Pedra - Modalidade 1 - Defesa Circular",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_pedra.webp",
   "system": {
     "breathing": "pedra",
     "catalogId": "pedra_03",
@@ -11,7 +11,7 @@
     "groupKey": "pedra.3",
     "variantLabel": "Modalidade 1 - Defesa Circular",
     "order": 3,
-    "name": "3ª Forma - Pele de Pedra / Flechas de Pedra - Modalidade 1 - Defesa Circular",
+    "name": "3º Estilo - Pele de Pedra / Flechas de Pedra - Modalidade 1 - Defesa Circular",
     "nameJp": "San no Kata - Ganku no Hadae / Sutōn'arō",
     "sheet": "Respiração da Pedra.md:L100-L128",
     "maneuver": {
@@ -23,6 +23,7 @@
     },
     "requiredBreathingLevel": 1,
     "levelsShared": false,
+    "niveisSaoQuantidade": false,
     "note": "",
     "levels": [
       {
@@ -36,6 +37,7 @@
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -94,6 +96,7 @@
           "DEX"
         ],
         "unresolved": [],
+        "maneuver": null,
         "source": "Respiração da Pedra.md:L116; Respiração da Pedra.md:L110; Respiração da Pedra.md:L112; Respiração da Pedra.md:L114; Respiração da Pedra.md:L124; Respiração da Pedra.md:L126",
         "note": "Nível 1 - Reduz o Acerto de um ataque inimigo em 1 + FOR ou DEX. 3 PDR."
       },
@@ -108,6 +111,7 @@
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -166,6 +170,7 @@
           "DEX"
         ],
         "unresolved": [],
+        "maneuver": null,
         "source": "Respiração da Pedra.md:L118; Respiração da Pedra.md:L110; Respiração da Pedra.md:L112; Respiração da Pedra.md:L114; Respiração da Pedra.md:L124; Respiração da Pedra.md:L126",
         "note": "Nível 2 - A redução aumenta para 2 + FOR ou DEX e poderá afetar até 2 ataques da mesma sequência. 3 PDR."
       },
@@ -180,6 +185,7 @@
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -255,6 +261,7 @@
           "DEX"
         ],
         "unresolved": [],
+        "maneuver": null,
         "source": "Respiração da Pedra.md:L120; Respiração da Pedra.md:L110; Respiração da Pedra.md:L112; Respiração da Pedra.md:L114; Respiração da Pedra.md:L124; Respiração da Pedra.md:L126",
         "note": "Nível 3 - Igual ao nível anterior, afetando até 3 ataques. Também recebe +1 em Bloqueio contra o agressor durante 2 turnos. 3 PDR."
       },
@@ -269,6 +276,7 @@
           "pdr": 4,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -368,6 +376,7 @@
         "unresolved": [
           "L128: o contra-ataque do Nível 4 ocorre uma vez por ativação e exige o agressor ao alcance da arma: sem limite por ativação no contrato."
         ],
+        "maneuver": null,
         "source": "Respiração da Pedra.md:L122; Respiração da Pedra.md:L110; Respiração da Pedra.md:L112; Respiração da Pedra.md:L114; Respiração da Pedra.md:L124; Respiração da Pedra.md:L126",
         "note": "Nível 4 - Igual ao nível anterior, afetando até 4 ataques. Caso o agressor erre um ataque afetado, poderá realizar imediatamente um Ataque Padrão contra ele. 4 PDR."
       }

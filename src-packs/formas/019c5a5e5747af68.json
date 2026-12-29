@@ -1,0 +1,39 @@
+{
+  "_id": "019c5a5e5747af68",
+  "_key": "!items!019c5a5e5747af68",
+  "name": "Passiva Especial - Regras Gerais da Respiração da Tormenta",
+  "type": "breathing-passive",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_tormenta.webp",
+  "system": {
+    "breathing": "tormenta",
+    "order": 3,
+    "name": "Passiva Especial - Regras Gerais da Respiração da Tormenta",
+    "nameJp": "",
+    "sheet": "Respiração da Tormenta.md:Respiração da Tormenta.md:L300-L332",
+    "kind": "regra",
+    "note": "",
+    "effects": [],
+    "uncertain": [],
+    "unresolved": [
+      "L308: Dano de Impacto ignora RD de escudos e barreiras comuns, mas não RD natural: regra de RD por tipo não tem campo.",
+      "L310: Dano Trovejante não pode ser reduzido parcialmente: regra de redução parcial não tem campo.",
+      "L314: Dano Sonoro não pode ser Esquivado nem Bloqueado: regra de dano sem defesa não tem campo.",
+      "L330: encadeamento de Formas diferentes em turnos seguidos não concede ação adicional: regra de contagem não tem campo.",
+      "L332: uma Reação por rodada, salvo regra que permita outra: limite de Reação por rodada não tem campo."
+    ],
+    "source": "Respiração da Tormenta.md:L302;L308;L310;L314;L316;L330;L332",
+    "resources": [],
+    "states": [],
+    "limits": {
+      "perTurn": null,
+      "perCombat": null,
+      "perRound": null,
+      "cooldown": null
+    }
+  },
+  "folder": "5124018bf4f94378",
+  "sort": 100,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

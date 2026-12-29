@@ -3,7 +3,7 @@
   "_key": "!items!17277bc7d824c1f2",
   "name": "3ª Forma - Bomba de Gás",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_veneno.webp",
   "system": {
     "breathing": "veneno",
     "catalogId": "veneno_04",
@@ -11,9 +11,9 @@
     "groupKey": "",
     "variantLabel": "",
     "order": 3,
-    "name": "Bomba de Gás",
-    "nameJp": "",
-    "sheet": "Respiração do Veneno.md:199",
+    "name": "3ª Forma - Bomba de Gás",
+    "nameJp": "San no Kata - Gasuponpu",
+    "sheet": "Respiração do Veneno.md:L199-L223",
     "maneuver": {
       "label": "Ataque",
       "mode": "one",
@@ -23,7 +23,8 @@
     },
     "requiredBreathingLevel": 1,
     "levelsShared": false,
-    "note": "San no Kata - Gasuponpu Tipo de Manobra: Ataque O praticante desfere um golpe que libera uma explosão química ou dispara uma munição que detona em gás venenoso. Pode ser executada do solo. Faz uma rolagem normal de Acerto com +2 de bônus contra um inimigo no alcance da arma. Ao acertar, aplica 2 Doses no total e cria uma nuvem tóxica com 1,5m de raio no ponto atingido. A nuvem dura até o início do próximo turno do praticante, obscurece a visão através de sua área e causa 1d6 de Envenenamento, ou 2d6 no Nível 4, quando uma criatura entra ou inicia seu turno nela, no máximo uma vez por rodada. Não aplica Doses por esse dano. Inimigos e aliados podem sofrer o efeito; o praticante é protegido pela Imunidade Alta.",
+    "niveisSaoQuantidade": false,
+    "note": "",
     "levels": [
       {
         "level": 1,
@@ -31,34 +32,71 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Veneno.md",
+        "mechanic": "ataque",
         "cost": {
           "pdr": 2,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
         },
         "attack": {
           "attrs": [],
-          "critMin": null,
-          "roll": "nenhum",
-          "bonus": 0,
+          "critMin": 18,
+          "roll": "acerto",
+          "bonus": 2,
           "advantage": false,
           "count": 1,
           "perAttackRoll": false,
-          "vs": "nenhum",
+          "vs": "defesa",
           "critical": "nenhum",
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
+        "damage": [
+          {
+            "dice": "4d8",
+            "flat": 0,
+            "attrs": [
+              "DEX"
+            ],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Concussão",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
         "test": null,
         "apply": [],
         "buff": [],
-        "resource": [],
+        "resource": [
+          {
+            "name": "Doses de Contaminação",
+            "target": "inimigo",
+            "gain": 2,
+            "spend": 0,
+            "cap": null,
+            "when": "acerto",
+            "per": null,
+            "condition": "",
+            "mode": "",
+            "dice": "",
+            "attrs": [],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
         "limits": {
           "perTurn": null,
           "perCombat": null,
@@ -71,8 +109,10 @@
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 1 - Causa 4d8 + DEX de Dano de Concussão. 2 PDR."
+          "Doses: 2 Doses no total ao criar a nuvem (L205), no recurso acima; a nuvem em si não tem campo."
         ],
+        "maneuver": null,
+        "source": "Respiração do Veneno.md:L207; Respiração do Veneno.md:L203; Respiração do Veneno.md:L205",
         "note": "Nível 1 - Causa 4d8 + DEX de Dano de Concussão. 2 PDR."
       },
       {
@@ -81,34 +121,71 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Veneno.md",
+        "mechanic": "ataque",
         "cost": {
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
         },
         "attack": {
           "attrs": [],
-          "critMin": null,
-          "roll": "nenhum",
-          "bonus": 0,
+          "critMin": 18,
+          "roll": "acerto",
+          "bonus": 2,
           "advantage": false,
           "count": 1,
           "perAttackRoll": false,
-          "vs": "nenhum",
+          "vs": "defesa",
           "critical": "nenhum",
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
+        "damage": [
+          {
+            "dice": "5d8",
+            "flat": 0,
+            "attrs": [
+              "DEX"
+            ],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Concussão",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
         "test": null,
         "apply": [],
         "buff": [],
-        "resource": [],
+        "resource": [
+          {
+            "name": "Doses de Contaminação",
+            "target": "inimigo",
+            "gain": 2,
+            "spend": 0,
+            "cap": null,
+            "when": "acerto",
+            "per": null,
+            "condition": "",
+            "mode": "",
+            "dice": "",
+            "attrs": [],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
         "limits": {
           "perTurn": null,
           "perCombat": null,
@@ -121,8 +198,10 @@
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 2 - Causa 5d8 + DEX de Dano de Concussão. 3 PDR."
+          "Doses: 2 Doses no total ao criar a nuvem (L205), no recurso acima; a nuvem em si não tem campo."
         ],
+        "maneuver": null,
+        "source": "Respiração do Veneno.md:L208; Respiração do Veneno.md:L203; Respiração do Veneno.md:L205",
         "note": "Nível 2 - Causa 5d8 + DEX de Dano de Concussão. 3 PDR."
       },
       {
@@ -131,34 +210,71 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Veneno.md",
+        "mechanic": "ataque",
         "cost": {
           "pdr": 4,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
         },
         "attack": {
           "attrs": [],
-          "critMin": null,
-          "roll": "nenhum",
-          "bonus": 0,
+          "critMin": 18,
+          "roll": "acerto",
+          "bonus": 2,
           "advantage": false,
           "count": 1,
           "perAttackRoll": false,
-          "vs": "nenhum",
+          "vs": "defesa",
           "critical": "nenhum",
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
+        "damage": [
+          {
+            "dice": "6d10",
+            "flat": 0,
+            "attrs": [
+              "DEX"
+            ],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Concussão",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
         "test": null,
         "apply": [],
         "buff": [],
-        "resource": [],
+        "resource": [
+          {
+            "name": "Doses de Contaminação",
+            "target": "inimigo",
+            "gain": 2,
+            "spend": 0,
+            "cap": null,
+            "when": "acerto",
+            "per": null,
+            "condition": "",
+            "mode": "",
+            "dice": "",
+            "attrs": [],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
         "limits": {
           "perTurn": null,
           "perCombat": null,
@@ -171,8 +287,10 @@
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 3 - Causa 6d10 + DEX de Dano de Concussão. 4 PDR."
+          "Doses: 2 Doses no total ao criar a nuvem (L205), no recurso acima; a nuvem em si não tem campo."
         ],
+        "maneuver": null,
+        "source": "Respiração do Veneno.md:L209; Respiração do Veneno.md:L203; Respiração do Veneno.md:L205",
         "note": "Nível 3 - Causa 6d10 + DEX de Dano de Concussão. 4 PDR."
       },
       {
@@ -181,34 +299,71 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Veneno.md",
+        "mechanic": "ataque",
         "cost": {
           "pdr": 5,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
         },
         "attack": {
           "attrs": [],
-          "critMin": null,
-          "roll": "nenhum",
-          "bonus": 0,
+          "critMin": 18,
+          "roll": "acerto",
+          "bonus": 2,
           "advantage": false,
           "count": 1,
           "perAttackRoll": false,
-          "vs": "nenhum",
+          "vs": "defesa",
           "critical": "nenhum",
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
+        "damage": [
+          {
+            "dice": "8d10",
+            "flat": 0,
+            "attrs": [
+              "DEX"
+            ],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Concussão",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
         "test": null,
         "apply": [],
         "buff": [],
-        "resource": [],
+        "resource": [
+          {
+            "name": "Doses de Contaminação",
+            "target": "inimigo",
+            "gain": 2,
+            "spend": 0,
+            "cap": null,
+            "when": "acerto",
+            "per": null,
+            "condition": "",
+            "mode": "",
+            "dice": "",
+            "attrs": [],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
         "limits": {
           "perTurn": null,
           "perCombat": null,
@@ -221,20 +376,21 @@
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 4 - Causa 8d10 + DEX de Dano de Concussão. 5 PDR."
+          "Doses: 2 Doses no total ao criar a nuvem (L205), no recurso acima; a nuvem em si não tem campo."
         ],
+        "maneuver": null,
+        "source": "Respiração do Veneno.md:L210; Respiração do Veneno.md:L203; Respiração do Veneno.md:L205",
         "note": "Nível 4 - Causa 8d10 + DEX de Dano de Concussão. 5 PDR."
       }
     ],
     "variants": [],
-    "effects": [
-      {
-        "name": "Crítico Especial",
-        "note": "Ao obter 18, 19 ou 20 natural, desde que acerte, o dano do golpe é dobrado normalmente e role 1d4: 1 - O alvo perde metade do deslocamento em seu próximo turno. 2 - O alvo recebe Cegueira Parcial até o fim do próximo turno. 3 - O alvo não pode recuperar PDV até o início do próximo turno. 4 - O alvo testa VIT (C.D. 10 + CAR do usuário). Se falhar, fica Paralisado até o início do próximo turno. Um aliado das Respirações [[Respiração das Flores]], [[Respiração dos Insetos]] ou [[Respiração da Serpente]] pode realizar um teste de Furtividade com Vantagem contra um alvo acertado pela Forma."
-      }
-    ],
+    "effects": [],
     "uncertain": [],
-    "unresolved": [],
+    "unresolved": [
+      "L205: rolagem normal de Acerto com +2 de bônus contra um inimigo no alcance; cria nuvem tóxica de 1,5 m de raio no ponto atingido; a Defesa é a padrão (a ficha não diz outra).",
+      "L212: a nuvem dura até o início do próximo turno do praticante, obscurece a visão e causa 1d6 de Envenenamento (2d6 no Nível 4) ao entrar ou iniciar o turno nela, uma vez por rodada; sem Doses; o praticante é protegido pela Imunidade Alta.",
+      "L216-L223: Crítico Especial com 18, 19 ou 20 natural que acerta (critMin 18 acima): dobra o dano e rola 1d4 (1: metade do deslocamento; 2: Cegueira Parcial; 3: sem recuperar PDV; 4: VIT CD 10 + CAR ou Paralisado). Aliado de Flores, Insetos ou Serpente faz Furtividade com Vantagem (L223)."
+    ],
     "source": "Respiração do Veneno.md"
   },
   "folder": "cd7175f098105ef6",

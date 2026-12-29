@@ -1,0 +1,44 @@
+{
+  "_id": "81414537cc282aca",
+  "_key": "!items!81414537cc282aca",
+  "name": "Passiva Especial - Sensação de Queda",
+  "type": "breathing-passive",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_aranha.webp",
+  "system": {
+    "breathing": "aranha",
+    "order": 1,
+    "name": "Passiva Especial - Sensação de Queda",
+    "nameJp": "",
+    "sheet": "Respiração da Aranha.md:Respiração da Aranha.md:L70-L76",
+    "kind": "passiva",
+    "note": "",
+    "effects": [
+      {
+        "name": "Ataque Padrão adicional",
+        "note": "ao aplicar uma variação da 1ª Forma, 1 Ataque Padrão adicional contra o mesmo inimigo (L72)"
+      },
+      {
+        "name": "Nova variação",
+        "note": "para acrescentar outra variação, paga o dobro do PDR normal (L74)"
+      }
+    ],
+    "uncertain": [],
+    "unresolved": [
+      "L76: limite de 1 Ataque Padrão adicional por turno, sem gerar outro pela mesma passiva: limite sem campo."
+    ],
+    "source": "Respiração da Aranha.md:L72;L74;L76",
+    "resources": [],
+    "states": [],
+    "limits": {
+      "perTurn": null,
+      "perCombat": null,
+      "perRound": null,
+      "cooldown": null
+    }
+  },
+  "folder": "ac0d25f3cf9e59c9",
+  "sort": 90,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

@@ -1,0 +1,284 @@
+{
+  "_id": "d3bfbb4d41a55f9c",
+  "_key": "!items!d3bfbb4d41a55f9c",
+  "name": "5ª Forma - Eclipse Verdadeiro - Eclipse Lunar",
+  "type": "form",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_eclipse.webp",
+  "system": {
+    "breathing": "eclipse",
+    "catalogId": "eclipse_05",
+    "itemKey": "eclipse.5.1",
+    "groupKey": "eclipse.5",
+    "variantLabel": "Eclipse Lunar",
+    "order": 5,
+    "name": "5ª Forma - Eclipse Verdadeiro - Eclipse Lunar",
+    "nameJp": "Go no Kata - Shin no Nisshoku",
+    "sheet": "Respiração do Eclipse.md:L292-L379",
+    "maneuver": {
+      "label": "Completa",
+      "mode": "one",
+      "keys": [
+        "completa"
+      ]
+    },
+    "requiredBreathingLevel": 1,
+    "levelsShared": false,
+    "niveisSaoQuantidade": false,
+    "note": "",
+    "levels": [
+      {
+        "level": 1,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "cost": {
+          "pdr": 6,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "pdrSucesso": null,
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": 1,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": {
+          "shape": "circulo",
+          "radius": 6,
+          "length": null,
+          "maxTargets": 1,
+          "includesAllies": true,
+          "turns": 3
+        },
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "L308-L320: área de 6 m ou 9 m, aliados escolhidos na ativação e 3 turnos do praticante; uma vez por combate (área de duração por fase sem campo)."
+        ],
+        "maneuver": null,
+        "source": "Respiração do Eclipse.md:L308; Respiração do Eclipse.md:L298; Respiração do Eclipse.md:L300; Respiração do Eclipse.md:L316; Respiração do Eclipse.md:L318; Respiração do Eclipse.md:L320; Respiração do Eclipse.md:L330; Respiração do Eclipse.md:L344; Respiração do Eclipse.md:L354; Respiração do Eclipse.md:L366",
+        "note": "Nível 1 - Cria o Eclipse em uma área de 6m de raio, beneficiando o praticante e até 1 aliado escolhido. 6 PDR."
+      },
+      {
+        "level": 2,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "cost": {
+          "pdr": 7,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "pdrSucesso": null,
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": 1,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": {
+          "shape": "circulo",
+          "radius": 9,
+          "length": null,
+          "maxTargets": 2,
+          "includesAllies": true,
+          "turns": 3
+        },
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "L310-L320: área de 9 m, até 2 aliados escolhidos na ativação, 3 turnos e uma vez por combate (sem campo de área de duração por fase)."
+        ],
+        "maneuver": null,
+        "source": "Respiração do Eclipse.md:L310; Respiração do Eclipse.md:L298; Respiração do Eclipse.md:L300; Respiração do Eclipse.md:L316; Respiração do Eclipse.md:L318; Respiração do Eclipse.md:L320; Respiração do Eclipse.md:L330; Respiração do Eclipse.md:L344; Respiração do Eclipse.md:L354; Respiração do Eclipse.md:L366",
+        "note": "Nível 2 - A área aumenta para 9m de raio, beneficiando o praticante e até 2 aliados. 7 PDR."
+      },
+      {
+        "level": 3,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "cost": {
+          "pdr": 8,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "pdrSucesso": null,
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": 1,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": {
+          "shape": "circulo",
+          "radius": 9,
+          "length": null,
+          "maxTargets": 3,
+          "includesAllies": true,
+          "turns": 3
+        },
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "L312-L320: área de 9 m, até 3 aliados escolhidos na ativação, 3 turnos e uma vez por combate (sem campo de área de duração por fase)."
+        ],
+        "maneuver": null,
+        "source": "Respiração do Eclipse.md:L312; Respiração do Eclipse.md:L298; Respiração do Eclipse.md:L300; Respiração do Eclipse.md:L316; Respiração do Eclipse.md:L318; Respiração do Eclipse.md:L320; Respiração do Eclipse.md:L330; Respiração do Eclipse.md:L344; Respiração do Eclipse.md:L354; Respiração do Eclipse.md:L366",
+        "note": "Nível 3 - Mantém a área de 9m e poderá beneficiar o praticante e até 3 aliados. 8 PDR."
+      },
+      {
+        "level": 4,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "texto",
+        "cost": {
+          "pdr": 9,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "pdrSucesso": null,
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": 1,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": {
+          "shape": "circulo",
+          "radius": 9,
+          "length": null,
+          "maxTargets": 3,
+          "includesAllies": true,
+          "turns": 3
+        },
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "L314: fortalece a terceira fase da manifestação escolhida; no Nível 4 o ataque coordenado do aliado recebe +1 em Acerto (L364)."
+        ],
+        "maneuver": null,
+        "source": "Respiração do Eclipse.md:L314; Respiração do Eclipse.md:L298; Respiração do Eclipse.md:L300; Respiração do Eclipse.md:L316; Respiração do Eclipse.md:L318; Respiração do Eclipse.md:L320; Respiração do Eclipse.md:L330; Respiração do Eclipse.md:L354; Respiração do Eclipse.md:L364; Respiração do Eclipse.md:L366",
+        "note": "Nível 4 - Mantém os efeitos anteriores e fortalece a terceira fase da manifestação escolhida. 9 PDR."
+      }
+    ],
+    "variants": [],
+    "effects": [],
+    "uncertain": [],
+    "unresolved": [
+      "L302-L304: a escolha Eclipse Lunar ou Solar vale por toda a duração; a Variação Lunar está nesta Forma.",
+      "L330-L340 (1ª fase, Anular, turno da ativação): cada beneficiado reduz em 1 PDR o custo da próxima técnica de Respiração nesta fase (mínimo 1 PDR); uma vez por personagem.",
+      "L344-L350 (2ª fase, Parcial): +1 na próxima Esquiva ou Bloqueio antes da 3ª fase; termina após a rolagem.",
+      "L354-L364 (3ª fase, Completa): Ultra-Combo Lunar com um aliado beneficiado, que gasta Reação e 2 PDR para um Ataque Padrão; Nível 4: +1 em Acerto.",
+      "L366-L378: somente um aliado no ataque coordenado; não substitui o Ataque Padrão por técnica; não concede ações; não se repete na mesma manifestação; não altera o Ultra-Combo das regras gerais.",
+      "L308-L320: área de 6 m (Nível 1) ou 9 m (Níveis 2-4); aliados escolhidos na ativação precisam permanecer na área; duração de 3 turnos do praticante; uma utilização por combate."
+    ],
+    "source": "Respiração do Eclipse.md"
+  },
+  "folder": "86afac68038de8eb",
+  "sort": 40,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

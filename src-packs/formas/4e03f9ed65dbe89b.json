@@ -3,7 +3,7 @@
   "_key": "!items!4e03f9ed65dbe89b",
   "name": "8ª Forma - Olho do Céu",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_estrelas.webp",
   "system": {
     "breathing": "estrelas",
     "catalogId": "",
@@ -11,9 +11,9 @@
     "groupKey": "",
     "variantLabel": "",
     "order": 8,
-    "name": "Olho do Céu",
-    "nameJp": "",
-    "sheet": "Respiração das Estrelas.md:285",
+    "name": "8ª Forma - Olho do Céu",
+    "nameJp": "Hachi no Kata - Tenkū no Me",
+    "sheet": "Respiração das Estrelas.md:L285-L309",
     "maneuver": {
       "label": "Especial",
       "mode": "one",
@@ -23,7 +23,8 @@
     },
     "requiredBreathingLevel": 1,
     "levelsShared": false,
-    "note": "Hachi no Kata - Tenkū no Me Tipo de Manobra: Especial Requisito: Pelo menos 5 Constelações. Área: Raio de 18m. O praticante conecta seus pontos luminosos, criando um mapa celestial que acompanha a movimentação dos inimigos e identifica posições ocultas. Duração: 1 + FDV turnos, até o máximo de 5 turnos. Ao revelar inimigos efetivamente ocultos, recebe 1 Constelação por inimigo, até o máximo de 2 por ativação. A Forma revela posições, mas não remove automaticamente condições sobrenaturais de Inalvejável nem permite atacar através de barreiras fechadas.",
+    "niveisSaoQuantidade": false,
+    "note": "",
     "levels": [
       {
         "level": 1,
@@ -31,12 +32,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração das Estrelas.md",
+        "mechanic": "utilidade",
         "cost": {
           "pdr": 5,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -65,14 +66,26 @@
           "perRound": null,
           "cooldown": null
         },
-        "area": null,
+        "area": {
+          "shape": "circulo",
+          "radius": 18,
+          "length": null,
+          "maxTargets": null,
+          "includesAllies": false,
+          "turns": null
+        },
         "move": null,
         "range": null,
-        "requires": [],
-        "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 1 - Revela a posição de inimigos ocultos por Furtividade comum dentro da área. 5 PDR."
+        "requires": [
+          {
+            "kind": "recurso-minimo",
+            "value": "Constelações: 5 (L291)"
+          }
         ],
+        "choice": [],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração das Estrelas.md:L297; Respiração das Estrelas.md:L295; Respiração das Estrelas.md:L305; Respiração das Estrelas.md:L307; Respiração das Estrelas.md:L309",
         "note": "Nível 1 - Revela a posição de inimigos ocultos por Furtividade comum dentro da área. 5 PDR."
       },
       {
@@ -81,12 +94,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração das Estrelas.md",
+        "mechanic": "utilidade",
         "cost": {
           "pdr": 6,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -115,14 +128,26 @@
           "perRound": null,
           "cooldown": null
         },
-        "area": null,
+        "area": {
+          "shape": "circulo",
+          "radius": 18,
+          "length": null,
+          "maxTargets": null,
+          "includesAllies": false,
+          "turns": null
+        },
         "move": null,
         "range": null,
-        "requires": [],
-        "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 2 - Impede que inimigos revelados recebam benefícios de Furtividade contra o praticante enquanto permanecerem identificados. 6 PDR."
+        "requires": [
+          {
+            "kind": "recurso-minimo",
+            "value": "Constelações: 5 (L291)"
+          }
         ],
+        "choice": [],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração das Estrelas.md:L299; Respiração das Estrelas.md:L295; Respiração das Estrelas.md:L305; Respiração das Estrelas.md:L307; Respiração das Estrelas.md:L309",
         "note": "Nível 2 - Impede que inimigos revelados recebam benefícios de Furtividade contra o praticante enquanto permanecerem identificados. 6 PDR."
       },
       {
@@ -131,12 +156,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração das Estrelas.md",
+        "mechanic": "utilidade",
         "cost": {
           "pdr": 7,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -165,14 +190,26 @@
           "perRound": null,
           "cooldown": null
         },
-        "area": null,
+        "area": {
+          "shape": "circulo",
+          "radius": 18,
+          "length": null,
+          "maxTargets": null,
+          "includesAllies": false,
+          "turns": null
+        },
         "move": null,
         "range": null,
-        "requires": [],
-        "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 3 - Os inimigos revelados recebem Desvantagem no primeiro ataque contra o praticante durante a próxima rodada. 7 PDR."
+        "requires": [
+          {
+            "kind": "recurso-minimo",
+            "value": "Constelações: 5 (L291)"
+          }
         ],
+        "choice": [],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração das Estrelas.md:L301; Respiração das Estrelas.md:L295; Respiração das Estrelas.md:L305; Respiração das Estrelas.md:L307; Respiração das Estrelas.md:L309",
         "note": "Nível 3 - Os inimigos revelados recebem Desvantagem no primeiro ataque contra o praticante durante a próxima rodada. 7 PDR."
       },
       {
@@ -181,12 +218,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração das Estrelas.md",
+        "mechanic": "utilidade",
         "cost": {
           "pdr": 8,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -215,21 +252,38 @@
           "perRound": null,
           "cooldown": null
         },
-        "area": null,
+        "area": {
+          "shape": "circulo",
+          "radius": 18,
+          "length": null,
+          "maxTargets": null,
+          "includesAllies": false,
+          "turns": null
+        },
         "move": null,
         "range": null,
-        "requires": [],
-        "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 4 - Permite compartilhar com aliados a localização dos inimigos identificados. 8 PDR."
+        "requires": [
+          {
+            "kind": "recurso-minimo",
+            "value": "Constelações: 5 (L291)"
+          }
         ],
+        "choice": [],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração das Estrelas.md:L303; Respiração das Estrelas.md:L295; Respiração das Estrelas.md:L305; Respiração das Estrelas.md:L307; Respiração das Estrelas.md:L309",
         "note": "Nível 4 - Permite compartilhar com aliados a localização dos inimigos identificados. 8 PDR."
       }
     ],
     "variants": [],
     "effects": [],
     "uncertain": [],
-    "unresolved": [],
+    "unresolved": [
+      "L305: duração de 1 + FDV turnos, máximo 5: duração por atributo com teto não tem campo na área.",
+      "L301: N3, inimigos revelados recebem Desvantagem no primeiro ataque contra o praticante na próxima rodada: Desvantagem não tem campo em buff.",
+      "L309: a Forma revela posições, mas não remove Inalvejável nem permite atacar através de barreiras fechadas: sem campo.",
+      "L307: 1 Constelação por inimigo efetivamente oculto revelado, máximo 2 por ativação: ganho condicional sem campo, removido do nível (pendência)."
+    ],
     "source": "Respiração das Estrelas.md"
   },
   "folder": "ed06aa77dd53468d",

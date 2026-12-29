@@ -1,0 +1,48 @@
+{
+  "_id": "e7b1ae77840d941b",
+  "_key": "!items!e7b1ae77840d941b",
+  "name": "Passiva Especial - Olho da Tormenta",
+  "type": "breathing-passive",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_tormenta.webp",
+  "system": {
+    "breathing": "tormenta",
+    "order": 2,
+    "name": "Passiva Especial - Olho da Tormenta",
+    "nameJp": "",
+    "sheet": "Respiração da Tormenta.md:Respiração da Tormenta.md:L47-L76",
+    "kind": "estado",
+    "note": "",
+    "effects": [],
+    "uncertain": [],
+    "unresolved": [
+      "L51: Tipo de Manobra Única da ativação: passiva não tem campo de manobra.",
+      "L57: a ativação consome as 5 Pétalas: gasto de recurso para estado não tem campo nesta passiva.",
+      "L59: duração de FOR turnos com teto de 3: duração por atributo com máximo não tem campo.",
+      "L63: 1d6 de Impacto aos inimigos que iniciarem o turno a até 4,5 m, uma vez por turno: dano de campo por turno não tem campo.",
+      "L65: Empurrão de 3 m em Forma ofensiva bem-sucedida, sem teste; usa a maior distância se a Forma já Empurrar: efeito de campo sobre Forma não tem campo.",
+      "L67: imunidade a Derrubado e Empurrado durante o estado: imunidade de estado não tem campo (só de nível).",
+      "L70: no primeiro dano do campo, cada inimigo faz VIT contra a CD da Tormenta; falha: Derrubado: teste de campo não tem campo.",
+      "L72: o campo não causa Atordoamento: exceção de status não tipada.",
+      "L74: não acumula Pétalas durante o estado: bloqueio de ganho não tem campo."
+    ],
+    "source": "Respiração da Tormenta.md:L53;L57;L59;L63;L65;L67;L70;L72;L74;L76",
+    "resources": [],
+    "states": [
+      {
+        "name": "Olho da Tormenta",
+        "effects": []
+      }
+    ],
+    "limits": {
+      "perTurn": null,
+      "perCombat": 1,
+      "perRound": null,
+      "cooldown": null
+    }
+  },
+  "folder": "5124018bf4f94378",
+  "sort": 90,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

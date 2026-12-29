@@ -3,7 +3,7 @@
   "_key": "!items!ae3843218e194c8d",
   "name": "3ª Forma - Dança das Lâminas",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_sombras.webp",
   "system": {
     "breathing": "sombras",
     "catalogId": "sombras_03",
@@ -11,9 +11,9 @@
     "groupKey": "",
     "variantLabel": "",
     "order": 3,
-    "name": "Dança das Lâminas",
-    "nameJp": "",
-    "sheet": "Respiração das Sombras.md:78",
+    "name": "3ª Forma - Dança das Lâminas",
+    "nameJp": "San no Kata - Burēdo Dansu",
+    "sheet": "Respiração das Sombras.md:L78-L102",
     "maneuver": {
       "label": "Especial",
       "mode": "one",
@@ -23,7 +23,8 @@
     },
     "requiredBreathingLevel": 1,
     "levelsShared": false,
-    "note": "San no Kata - Burēdo Dansu Tipo de Manobra: Especial O praticante cria uma duplicata sombria que acompanha seus movimentos, reproduzindo parte de seus golpes. Duração: 2 turnos, incluindo o da ativação. Limite: Uma duplicata ativa. A sombra não possui ações próprias e não realiza rolagens independentes de Acerto. Seu dano adicional é aplicado uma única vez por turno, independentemente da quantidade de golpes. Não acumula seus benefícios com a 5ª ou a 6ª Forma.",
+    "niveisSaoQuantidade": false,
+    "note": "",
     "levels": [
       {
         "level": 1,
@@ -31,12 +32,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração das Sombras.md",
+        "mechanic": "dano-proximo-ataque",
         "cost": {
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -54,7 +55,25 @@
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
+        "damage": [
+          {
+            "dice": "1d4",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Cortante",
+            "scope": "proximo-ataque",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
         "test": null,
         "apply": [],
         "buff": [],
@@ -70,9 +89,9 @@
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 1 - A sombra acrescenta 1d4 de Dano Cortante ao primeiro Ataque Padrão bem-sucedido de cada turno. 3 PDR."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração das Sombras.md:L86; Respiração das Sombras.md:L84; Respiração das Sombras.md:L98; Respiração das Sombras.md:L100; Respiração das Sombras.md:L102",
         "note": "Nível 1 - A sombra acrescenta 1d4 de Dano Cortante ao primeiro Ataque Padrão bem-sucedido de cada turno. 3 PDR."
       },
       {
@@ -81,12 +100,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração das Sombras.md",
+        "mechanic": "dano-proximo-ataque",
         "cost": {
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -104,7 +123,25 @@
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
+        "damage": [
+          {
+            "dice": "1d6",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Cortante",
+            "scope": "proximo-ataque",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
         "test": null,
         "apply": [],
         "buff": [],
@@ -120,9 +157,9 @@
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 2 - O dano adicional aumenta para 1d6. 3 PDR."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração das Sombras.md:L88; Respiração das Sombras.md:L84; Respiração das Sombras.md:L98; Respiração das Sombras.md:L100; Respiração das Sombras.md:L102",
         "note": "Nível 2 - O dano adicional aumenta para 1d6. 3 PDR."
       },
       {
@@ -131,12 +168,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração das Sombras.md",
+        "mechanic": "dano-proximo-ataque",
         "cost": {
           "pdr": 4,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -154,7 +191,25 @@
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
+        "damage": [
+          {
+            "dice": "2d4",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Cortante",
+            "scope": "proximo-ataque",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
         "test": null,
         "apply": [],
         "buff": [],
@@ -170,9 +225,9 @@
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 3 - O dano adicional aumenta para 2d4. 4 PDR."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração das Sombras.md:L90; Respiração das Sombras.md:L84; Respiração das Sombras.md:L98; Respiração das Sombras.md:L100; Respiração das Sombras.md:L102",
         "note": "Nível 3 - O dano adicional aumenta para 2d4. 4 PDR."
       },
       {
@@ -181,12 +236,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração das Sombras.md",
+        "mechanic": "dano-proximo-ataque",
         "cost": {
           "pdr": 5,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -204,7 +259,25 @@
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
+        "damage": [
+          {
+            "dice": "2d6",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Cortante",
+            "scope": "proximo-ataque",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
         "test": null,
         "apply": [],
         "buff": [],
@@ -221,15 +294,21 @@
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 4 - O dano adicional aumenta para 2d6 e também pode acompanhar Técnicas de Ataque contra um único alvo. 5 PDR."
+          "L92: o Nível 4 também acompanha Técnicas de Ataque contra um único alvo: escopo de técnica não tipado."
         ],
+        "maneuver": null,
+        "source": "Respiração das Sombras.md:L92; Respiração das Sombras.md:L84; Respiração das Sombras.md:L98; Respiração das Sombras.md:L100; Respiração das Sombras.md:L102",
         "note": "Nível 4 - O dano adicional aumenta para 2d6 e também pode acompanhar Técnicas de Ataque contra um único alvo. 5 PDR."
       }
     ],
     "variants": [],
     "effects": [],
     "uncertain": [],
-    "unresolved": [],
+    "unresolved": [
+      "L94 e L96: duração de 2 turnos (incluindo a ativação) e \"uma duplicata ativa\": o estado da sombra não tem campo.",
+      "L100: o dano adicional vale uma vez por turno, sem multiplicar por golpes: limite de dano por turno não tem campo.",
+      "L102 e L277: não acumula com a 5ª ou a 6ª Forma (apenas uma fortalecimento ofensivo fica ativa): exclusão mútua não tipada."
+    ],
     "source": "Respiração das Sombras.md"
   },
   "folder": "ef3ea93fa6890ce6",

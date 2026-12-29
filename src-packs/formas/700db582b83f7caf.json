@@ -3,7 +3,7 @@
   "_key": "!items!700db582b83f7caf",
   "name": "3ª Forma - Expansão de Névoa",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_nevoa.webp",
   "system": {
     "breathing": "nevoa",
     "catalogId": "nevoa_03",
@@ -23,6 +23,7 @@
     },
     "requiredBreathingLevel": 1,
     "levelsShared": false,
+    "niveisSaoQuantidade": false,
     "note": "",
     "levels": [
       {
@@ -36,6 +37,7 @@
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -90,6 +92,7 @@
         "unresolved": [
           "L122: soma com Nível de Exterminador (L122): o Nível de Exterminador e o SAB não têm campo de atributo no contrato."
         ],
+        "maneuver": null,
         "source": "Respiração da Névoa.md:L122; Respiração da Névoa.md:L130; Respiração da Névoa.md:L132; Respiração da Névoa.md:L134",
         "note": "Nível 1 - Reduz o dano de um ataque recebido em 1d6 + Nível de Exterminador. 3 PDR."
       },
@@ -104,6 +107,7 @@
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -158,6 +162,7 @@
         "unresolved": [
           "L124: soma com Nível de Exterminador (L124): o Nível de Exterminador e o SAB não têm campo de atributo no contrato."
         ],
+        "maneuver": null,
         "source": "Respiração da Névoa.md:L124; Respiração da Névoa.md:L130; Respiração da Névoa.md:L132; Respiração da Névoa.md:L134",
         "note": "Nível 2 - Reduz o dano de um ataque recebido em 1d6 + Nível de Exterminador. 3 PDR."
       },
@@ -172,6 +177,7 @@
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -226,6 +232,7 @@
         "unresolved": [
           "L126: soma com Nível de Exterminador e SAB (L126): o Nível de Exterminador e o SAB não têm campo de atributo no contrato."
         ],
+        "maneuver": null,
         "source": "Respiração da Névoa.md:L126; Respiração da Névoa.md:L130; Respiração da Névoa.md:L132; Respiração da Névoa.md:L134",
         "note": "Nível 3 - A redução passa a ser 1d6 + Nível de Exterminador + SAB. 3 PDR."
       },
@@ -240,6 +247,7 @@
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -294,6 +302,7 @@
         "unresolved": [
           "L128: soma com Nível de Exterminador e SAB (L128): o Nível de Exterminador e o SAB não têm campo de atributo no contrato."
         ],
+        "maneuver": null,
         "source": "Respiração da Névoa.md:L128; Respiração da Névoa.md:L130; Respiração da Névoa.md:L132; Respiração da Névoa.md:L134",
         "note": "Nível 4 - A redução é 1d6 + Nível de Exterminador + SAB. 3 PDR."
       }

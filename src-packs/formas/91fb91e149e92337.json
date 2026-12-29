@@ -1,0 +1,46 @@
+{
+  "_id": "91fb91e149e92337",
+  "_key": "!items!91fb91e149e92337",
+  "name": "Passiva Especial - Marcação da Presa",
+  "type": "breathing-passive",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_lobo.webp",
+  "system": {
+    "breathing": "lobo",
+    "order": 2,
+    "name": "Passiva Especial - Marcação da Presa",
+    "nameJp": "",
+    "sheet": "Respiração do Lobo.md:Respiração do Lobo.md:L70-L88",
+    "kind": "passiva",
+    "note": "",
+    "effects": [
+      {
+        "name": "Presa Marcada",
+        "note": "ao acertar uma Mordida, o inimigo recebe Presa Marcada até o fim do próximo turno do familiar; nova Mordida renova (L74-L80)"
+      },
+      {
+        "name": "Rastro",
+        "note": "+2 em testes de SAB para seguir ou identificar os rastros da presa enquanto a condição durar (L78)"
+      }
+    ],
+    "uncertain": [],
+    "unresolved": [
+      "L84: somente uma Presa Marcada por familiar; marcar outro inimigo encerra a anterior: limite sem campo.",
+      "L86: a condição não concede Acerto automático nem impede Furtividade: restrição sem campo.",
+      "L88: a Marcação não causa dano adicional e é diferente das Marcas do Predador: informação sem campo."
+    ],
+    "source": "Respiração do Lobo.md:L74;L76;L78;L80;L86;L88",
+    "resources": [],
+    "states": [],
+    "limits": {
+      "perTurn": null,
+      "perCombat": null,
+      "perRound": null,
+      "cooldown": null
+    }
+  },
+  "folder": "9ce96fe9e40ac2c5",
+  "sort": 20,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

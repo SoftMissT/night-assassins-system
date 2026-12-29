@@ -1,9 +1,9 @@
 {
   "_id": "3f8d536cc0d620f2",
   "_key": "!items!3f8d536cc0d620f2",
-  "name": "1ª Forma - Coagulação Sanguínea - Modo Coagulação Protetora",
+  "name": "1º Pacto - Coagulação Sanguínea - Modo Coagulação Protetora",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_sangue.webp",
   "system": {
     "breathing": "sangue",
     "catalogId": "",
@@ -11,7 +11,7 @@
     "groupKey": "sangue.1",
     "variantLabel": "Modo Coagulação Protetora",
     "order": 1,
-    "name": "1ª Forma - Coagulação Sanguínea - Modo Coagulação Protetora",
+    "name": "1º Pacto - Coagulação Sanguínea - Modo Coagulação Protetora",
     "nameJp": "Saisho no Kyotei Ketsueki Gyōko",
     "sheet": "Respiração do Sangue.md:L155-L164",
     "maneuver": {
@@ -23,6 +23,7 @@
     },
     "requiredBreathingLevel": 1,
     "levelsShared": false,
+    "niveisSaoQuantidade": false,
     "note": "",
     "levels": [
       {
@@ -36,6 +37,7 @@
           "pdr": 1,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -88,6 +90,7 @@
         "requires": [],
         "choice": [],
         "unresolved": [],
+        "maneuver": null,
         "source": "Respiração do Sangue.md:L157; Respiração do Sangue.md:L155; Respiração do Sangue.md:L162",
         "note": "Nível 1 - Reduz 1d4 + metade da VIT do praticante (arredondada para cima). Custo: 1 PDR."
       },
@@ -102,6 +105,7 @@
           "pdr": 2,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -154,6 +158,7 @@
         "requires": [],
         "choice": [],
         "unresolved": [],
+        "maneuver": null,
         "source": "Respiração do Sangue.md:L158; Respiração do Sangue.md:L155; Respiração do Sangue.md:L162",
         "note": "Nível 2 - Reduz 2d4 + metade da VIT do praticante (arredondada para cima). Custo: 2 PDR."
       },
@@ -168,6 +173,7 @@
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -220,6 +226,7 @@
         "requires": [],
         "choice": [],
         "unresolved": [],
+        "maneuver": null,
         "source": "Respiração do Sangue.md:L159; Respiração do Sangue.md:L155; Respiração do Sangue.md:L162",
         "note": "Nível 3 - Reduz 3d4 + metade da VIT do praticante (arredondada para cima). Custo: 3 PDR."
       },
@@ -234,6 +241,7 @@
           "pdr": 4,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -286,6 +294,7 @@
         "requires": [],
         "choice": [],
         "unresolved": [],
+        "maneuver": null,
         "source": "Respiração do Sangue.md:L160; Respiração do Sangue.md:L155; Respiração do Sangue.md:L162",
         "note": "Nível 4 - Reduz 4d4 + metade da VIT do praticante (arredondada para cima). Custo: 4 PDR."
       }

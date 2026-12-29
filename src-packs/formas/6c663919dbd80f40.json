@@ -3,7 +3,7 @@
   "_key": "!items!6c663919dbd80f40",
   "name": "8ª Forma - Cortina da Serpente",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_veneno.webp",
   "system": {
     "breathing": "veneno",
     "catalogId": "",
@@ -11,9 +11,9 @@
     "groupKey": "",
     "variantLabel": "",
     "order": 8,
-    "name": "Cortina da Serpente",
-    "nameJp": "",
-    "sheet": "Respiração do Veneno.md:292",
+    "name": "8ª Forma - Cortina da Serpente",
+    "nameJp": "Hachi no Kata - Dokuhebi no Tobari",
+    "sheet": "Respiração do Veneno.md:L292-L307",
     "maneuver": {
       "label": "Especial",
       "mode": "one",
@@ -23,7 +23,8 @@
     },
     "requiredBreathingLevel": 1,
     "levelsShared": false,
-    "note": "Hachi no Kata - Dokuhebi no Tobari Tipo de Manobra: Especial Com um corte horizontal, movimento da arma ou disparo de cápsula, o praticante abre a Câmara de Dispersão e arrasta uma cortina física de veneno através do terreno. A cortina tem 1,5 metro de largura e aproximadamente 2,5 metros de altura, permanece durante 2 turnos do usuário, contando o da criação, e pode ser orientada em linha reta ou em uma curva simples sem atravessar paredes. Criaturas que entrarem ou iniciarem seu turno na cortina sofrem o dano descrito abaixo, no máximo uma vez por rodada. A cortina não aplica Doses automaticamente. Os ataques que atravessarem sua extensão sofrem -2 em Acerto quando dependerem de visão, mas isso não cria Cobertura Total. A cortina atinge aliados que a atravessarem fora de um corredor seguro. Correntes de vento intensas ou neutralização equivalente podem encerrá-la antecipadamente, a critério do Mestre. O praticante pode manter até duas áreas de veneno entre Bomba de Gás, Cortina da Serpente e Domínio da Morte; ao criar outra, a área ativa mais antiga desaparece.",
+    "niveisSaoQuantidade": false,
+    "note": "",
     "levels": [
       {
         "level": 1,
@@ -31,12 +32,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Veneno.md",
+        "mechanic": "ataque-area",
         "cost": {
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -54,7 +55,25 @@
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
+        "damage": [
+          {
+            "dice": "1d6",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Envenenamento",
+            "scope": "area",
+            "when": "inicio-do-turno",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
         "test": null,
         "apply": [],
         "buff": [],
@@ -65,14 +84,23 @@
           "perRound": null,
           "cooldown": null
         },
-        "area": null,
+        "area": {
+          "shape": "linha",
+          "radius": null,
+          "length": 4.5,
+          "maxTargets": null,
+          "includesAllies": true,
+          "turns": 2
+        },
         "move": null,
         "range": null,
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 1 - Cria uma cortina de até 4,5 metros de comprimento, que causa 1d6 de Dano de Envenenamento por exposição. 3 PDR."
+          "L302: exposição ao entrar ou iniciar o turno na cortina, uma vez por rodada."
         ],
+        "maneuver": null,
+        "source": "Respiração do Veneno.md:L302; Respiração do Veneno.md:L298; Respiração do Veneno.md:L300; Respiração do Veneno.md:L307",
         "note": "Nível 1 - Cria uma cortina de até 4,5 metros de comprimento, que causa 1d6 de Dano de Envenenamento por exposição. 3 PDR."
       },
       {
@@ -81,12 +109,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Veneno.md",
+        "mechanic": "ataque-area",
         "cost": {
           "pdr": 4,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -104,7 +132,25 @@
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
+        "damage": [
+          {
+            "dice": "2d6",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Envenenamento",
+            "scope": "area",
+            "when": "inicio-do-turno",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
         "test": null,
         "apply": [],
         "buff": [],
@@ -115,14 +161,23 @@
           "perRound": null,
           "cooldown": null
         },
-        "area": null,
+        "area": {
+          "shape": "linha",
+          "radius": null,
+          "length": 6,
+          "maxTargets": null,
+          "includesAllies": true,
+          "turns": 2
+        },
         "move": null,
         "range": null,
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 2 - O comprimento aumenta para 6 metros, e a exposição causa 2d6 de Dano de Envenenamento. 4 PDR."
+          "L303: exposição ao entrar ou iniciar o turno na cortina, uma vez por rodada."
         ],
+        "maneuver": null,
+        "source": "Respiração do Veneno.md:L303; Respiração do Veneno.md:L298; Respiração do Veneno.md:L300; Respiração do Veneno.md:L307",
         "note": "Nível 2 - O comprimento aumenta para 6 metros, e a exposição causa 2d6 de Dano de Envenenamento. 4 PDR."
       },
       {
@@ -131,12 +186,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Veneno.md",
+        "mechanic": "ataque-area",
         "cost": {
           "pdr": 5,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -154,10 +209,61 @@
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
-        "test": null,
+        "damage": [
+          {
+            "dice": "3d6",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Envenenamento",
+            "scope": "area",
+            "when": "inicio-do-turno",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": {
+          "attr": "VIT",
+          "cd": {
+            "base": 10,
+            "attrs": [
+              "CAR"
+            ],
+            "levelHalf": false,
+            "fromRoll": "",
+            "perDamage": null
+          },
+          "onSuccess": "nada",
+          "onFail": "nada",
+          "once": "nenhum",
+          "who": "alvo"
+        },
         "apply": [],
-        "buff": [],
+        "buff": [
+          {
+            "target": "alvo",
+            "stat": "deslocamento",
+            "value": -1.5,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "perde 1,5 m de deslocamento no próximo turno (L304-L305)",
+            "minBreathingLevel": null,
+            "when": "falha-no-teste"
+          }
+        ],
         "resource": [],
         "limits": {
           "perTurn": null,
@@ -165,14 +271,23 @@
           "perRound": null,
           "cooldown": null
         },
-        "area": null,
+        "area": {
+          "shape": "linha",
+          "radius": null,
+          "length": 9,
+          "maxTargets": null,
+          "includesAllies": true,
+          "turns": 2
+        },
         "move": null,
         "range": null,
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 3 - O comprimento aumenta para 9 metros, e a exposição causa 3d6 de Dano de Envenenamento. Uma criatura que falhar em VIT (C.D. 10 + CAR) ao sofrer a exposição perde 1,5 metro de deslocamento em seu próximo turno. 5 PDR."
+          "L304: exposição ao entrar ou iniciar o turno na cortina, uma vez por rodada."
         ],
+        "maneuver": null,
+        "source": "Respiração do Veneno.md:L304; Respiração do Veneno.md:L298; Respiração do Veneno.md:L300; Respiração do Veneno.md:L307",
         "note": "Nível 3 - O comprimento aumenta para 9 metros, e a exposição causa 3d6 de Dano de Envenenamento. Uma criatura que falhar em VIT (C.D. 10 + CAR) ao sofrer a exposição perde 1,5 metro de deslocamento em seu próximo turno. 5 PDR."
       },
       {
@@ -181,12 +296,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Veneno.md",
+        "mechanic": "ataque-area",
         "cost": {
           "pdr": 6,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -204,10 +319,61 @@
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
-        "test": null,
+        "damage": [
+          {
+            "dice": "4d6",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Envenenamento",
+            "scope": "area",
+            "when": "inicio-do-turno",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": {
+          "attr": "VIT",
+          "cd": {
+            "base": 10,
+            "attrs": [
+              "CAR"
+            ],
+            "levelHalf": false,
+            "fromRoll": "",
+            "perDamage": null
+          },
+          "onSuccess": "nada",
+          "onFail": "nada",
+          "once": "nenhum",
+          "who": "alvo"
+        },
         "apply": [],
-        "buff": [],
+        "buff": [
+          {
+            "target": "alvo",
+            "stat": "deslocamento",
+            "value": -1.5,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "perde 1,5 m de deslocamento no próximo turno (L304-L305)",
+            "minBreathingLevel": null,
+            "when": "falha-no-teste"
+          }
+        ],
         "resource": [],
         "limits": {
           "perTurn": null,
@@ -215,21 +381,34 @@
           "perRound": null,
           "cooldown": null
         },
-        "area": null,
+        "area": {
+          "shape": "linha",
+          "radius": null,
+          "length": 12,
+          "maxTargets": null,
+          "includesAllies": true,
+          "turns": 2
+        },
         "move": null,
         "range": null,
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 4 - O comprimento aumenta para 12 metros, e a exposição causa 4d6 de Dano de Envenenamento. O teste e a perda de deslocamento do Nível 3 permanecem. O usuário pode criar um corredor livre de veneno de 1,5 metro de largura em um trecho escolhido da cortina. 6 PDR."
+          "L305: exposição ao entrar ou iniciar o turno na cortina, uma vez por rodada; pode criar um corredor livre de veneno de 1,5 m de largura."
         ],
+        "maneuver": null,
+        "source": "Respiração do Veneno.md:L305; Respiração do Veneno.md:L298; Respiração do Veneno.md:L300; Respiração do Veneno.md:L307",
         "note": "Nível 4 - O comprimento aumenta para 12 metros, e a exposição causa 4d6 de Dano de Envenenamento. O teste e a perda de deslocamento do Nível 3 permanecem. O usuário pode criar um corredor livre de veneno de 1,5 metro de largura em um trecho escolhido da cortina. 6 PDR."
       }
     ],
     "variants": [],
     "effects": [],
     "uncertain": [],
-    "unresolved": [],
+    "unresolved": [
+      "L298: 1,5 m de largura e cerca de 2,5 m de altura; dura 2 turnos do usuário (contando o da criação); pode seguir em linha reta ou em curva simples sem atravessar paredes.",
+      "L300: quem entra ou inicia o turno na cortina sofre o dano, uma vez por rodada; a cortina não aplica Doses; ataques que atravessam sofrem −2 em Acerto quando dependem de visão, sem Cobertura Total.",
+      "L307: aliados que atravessam fora de um corredor seguro são atingidos; vento intenso pode encerrá-la; até duas áreas persistentes (3ª, 8ª e 10ª) ao mesmo tempo."
+    ],
     "source": "Respiração do Veneno.md"
   },
   "folder": "cd7175f098105ef6",

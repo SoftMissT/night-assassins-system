@@ -1,0 +1,140 @@
+{
+  "_id": "c10fe4cf5665f523",
+  "_key": "!items!c10fe4cf5665f523",
+  "name": "Passiva Especial - Devoção Absoluta",
+  "type": "breathing-passive",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_amor.webp",
+  "system": {
+    "breathing": "amor",
+    "order": 1,
+    "name": "Passiva Especial - Devoção Absoluta",
+    "nameJp": "",
+    "sheet": "Respiração do Amor.md:Respiração do Amor.md:L26-L56",
+    "kind": "passiva",
+    "note": "",
+    "effects": [],
+    "uncertain": [],
+    "unresolved": [
+      "L30: Fonte de Amor Eterno: vínculo com um aliado, escolhido fora de combate, com um único vínculo por vez: sem campo.",
+      "L32: +1 em testes sociais de CAR, INT e SAB para o aliado da Fonte, enquanto o praticante estiver presente: sem campo social.",
+      "L54: Retribuição Apaixonada: +1 em Acerto contra o agressor até o fim do próximo turno do praticante, sem acumular consigo: duração e não acúmulo sem campo."
+    ],
+    "source": "Respiração do Amor.md:L28;L30;L32;L36;L38;L40;L42;L44;L46;L48;L50;L52;L54;L56",
+    "resources": [
+      {
+        "name": "Fervor",
+        "unit": "pontos",
+        "cap": 6,
+        "gains": [
+          {
+            "when": "acerto",
+            "amount": 1,
+            "faixa": null,
+            "per": null,
+            "damageTypes": [],
+            "condition": "ao acertar pelo menos um ataque de uma Forma da Respiração do Amor (L40)",
+            "bonusIfSwitch": 0
+          },
+          {
+            "when": "bloqueio",
+            "amount": 1,
+            "faixa": null,
+            "per": null,
+            "damageTypes": [],
+            "condition": "ao proteger a Fonte de Amor Eterno com sucesso (L40)",
+            "bonusIfSwitch": 0
+          }
+        ],
+        "losses": [
+          {
+            "when": "combate",
+            "amount": null,
+            "condition": "desaparece ao final do combate ou quando o praticante fica Inconsciente (L50)"
+          }
+        ],
+        "spends": [
+          {
+            "stat": "dano-final",
+            "value": 0,
+            "dice": "1d6",
+            "rate": 2,
+            "condition": "Devoção Absoluta, 6 Fervor: 2 Fervor por +1d6 Cortante em ataque bem-sucedido, uma vez por rodada (L48)"
+          }
+        ],
+        "tiers": [
+          {
+            "at": 2,
+            "buff": [
+              {
+                "target": "self",
+                "stat": "esquiva",
+                "value": 1,
+                "dice": "",
+                "attr": "",
+                "attrNeg": false,
+                "attrOpt": [],
+                "attrHalf": false,
+                "duration": "combate",
+                "turns": null,
+                "turnsAttr": "",
+                "stacking": "soma",
+                "condition": "2 Fervor: Dedicação (L44)",
+                "minBreathingLevel": null,
+                "when": ""
+              }
+            ],
+            "damage": [],
+            "apply": [],
+            "note": ""
+          },
+          {
+            "at": 4,
+            "buff": [
+              {
+                "target": "self",
+                "stat": "acerto",
+                "value": 1,
+                "dice": "",
+                "attr": "",
+                "attrNeg": false,
+                "attrOpt": [],
+                "attrHalf": false,
+                "duration": "combate",
+                "turns": null,
+                "turnsAttr": "",
+                "stacking": "soma",
+                "condition": "4 Fervor: Ardor, com técnicas do Amor (L46)",
+                "minBreathingLevel": null,
+                "when": ""
+              }
+            ],
+            "damage": [],
+            "apply": [],
+            "note": ""
+          },
+          {
+            "at": 6,
+            "buff": [],
+            "damage": [],
+            "apply": [],
+            "note": "6 Fervor: Devoção Absoluta, consome 2 Fervor para +1d6 Cortante (L48)"
+          }
+        ],
+        "recover": null,
+        "clearsAt": "combate"
+      }
+    ],
+    "states": [],
+    "limits": {
+      "perTurn": null,
+      "perCombat": null,
+      "perRound": 2,
+      "cooldown": null
+    }
+  },
+  "folder": "eb8834add5ea4769",
+  "sort": 80,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

@@ -1,9 +1,9 @@
 {
   "_id": "0455dae5c033a69f",
   "_key": "!items!0455dae5c033a69f",
-  "name": "6ª Forma - Genética Aprimorada - Modo Regeneração",
+  "name": "6º Pacto - Genética Aprimorada - Modo Regeneração",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_sangue.webp",
   "system": {
     "breathing": "sangue",
     "catalogId": "",
@@ -11,7 +11,7 @@
     "groupKey": "sangue.6",
     "variantLabel": "Modo Regeneração",
     "order": 6,
-    "name": "6ª Forma - Genética Aprimorada - Modo Regeneração",
+    "name": "6º Pacto - Genética Aprimorada - Modo Regeneração",
     "nameJp": "Dai Roku Kyotei Kyōka Sareta Iden-gaku",
     "sheet": "Respiração do Sangue.md:L297-L311",
     "maneuver": {
@@ -23,6 +23,7 @@
     },
     "requiredBreathingLevel": 1,
     "levelsShared": false,
+    "niveisSaoQuantidade": false,
     "note": "",
     "levels": [
       {
@@ -36,6 +37,7 @@
           "pdr": 2,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -87,6 +89,7 @@
         "requires": [],
         "choice": [],
         "unresolved": [],
+        "maneuver": null,
         "source": "Respiração do Sangue.md:L301; Respiração do Sangue.md:L299; Respiração do Sangue.md:L309; Respiração do Sangue.md:L311",
         "note": "Nível 1 - Recupera 1d4 PDV no início de cada um dos dois turnos do alvo indicados na técnica. Custo: 2 PDR."
       },
@@ -101,6 +104,7 @@
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -152,6 +156,7 @@
         "requires": [],
         "choice": [],
         "unresolved": [],
+        "maneuver": null,
         "source": "Respiração do Sangue.md:L303; Respiração do Sangue.md:L299; Respiração do Sangue.md:L309; Respiração do Sangue.md:L311",
         "note": "Nível 2 - Recupera 1d6 PDV no início de cada um dos dois turnos do alvo indicados na técnica. Custo: 3 PDR."
       },
@@ -166,6 +171,7 @@
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -217,6 +223,7 @@
         "requires": [],
         "choice": [],
         "unresolved": [],
+        "maneuver": null,
         "source": "Respiração do Sangue.md:L305; Respiração do Sangue.md:L299; Respiração do Sangue.md:L309; Respiração do Sangue.md:L311",
         "note": "Nível 3 - Recupera 1d8 PDV no início de cada um dos dois turnos do alvo indicados na técnica. Custo: 3 PDR."
       },
@@ -231,6 +238,7 @@
           "pdr": 4,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -282,6 +290,7 @@
         "requires": [],
         "choice": [],
         "unresolved": [],
+        "maneuver": null,
         "source": "Respiração do Sangue.md:L307; Respiração do Sangue.md:L299; Respiração do Sangue.md:L309; Respiração do Sangue.md:L311",
         "note": "Nível 4 - Recupera 1d10 PDV no início de cada um dos dois turnos do alvo indicados na técnica. Custo: 4 PDR."
       }

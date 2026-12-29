@@ -1,0 +1,39 @@
+{
+  "_id": "b79ae912672dc7df",
+  "_key": "!items!b79ae912672dc7df",
+  "name": "Passiva Especial - Pergaminhos da Lua",
+  "type": "breathing-passive",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_lua.webp",
+  "system": {
+    "breathing": "lua",
+    "order": 1,
+    "name": "Passiva Especial - Pergaminhos da Lua",
+    "nameJp": "",
+    "sheet": "Respiração da Lua.md:L26-L60",
+    "kind": "regra",
+    "note": "",
+    "effects": [],
+    "uncertain": [],
+    "unresolved": [
+      "L30: cada Forma exige 3 Fragmentos de Conhecimento: regra implementada na tarefa A1 (ver recursos-lua.md), não nesta transcrição.",
+      "L42: o teste de INT ou SAB contra CD do Mestre: a escolha do atributo e a CD não têm campo no contrato.",
+      "L52: o teste de FOR, DEX ou VIT conforme a Forma, contra CD do Mestre: a escolha por Forma não tem campo.",
+      "L58: aprender uma Forma não concede acesso às demais: limitação registrada no recurso Pergaminhos.",
+      "L60: as dezesseis Formas exigem 48 Fragmentos de Conhecimento: total de conferência."
+    ],
+    "source": "Respiração da Lua.md:L28;L30;L32;L34;L36;L40;L42;L44;L46;L48;L50;L52;L54;L56;L58;L60",
+    "resources": [],
+    "states": [],
+    "limits": {
+      "perTurn": null,
+      "perCombat": null,
+      "perRound": null,
+      "cooldown": null
+    }
+  },
+  "folder": "48fba345606960c8",
+  "sort": 160,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

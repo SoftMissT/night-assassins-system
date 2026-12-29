@@ -3,7 +3,7 @@
   "_key": "!items!cee9c2219507abb7",
   "name": "5ª Forma - Mar de Nuvens Neblinadas",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_nevoa.webp",
   "system": {
     "breathing": "nevoa",
     "catalogId": "nevoa_05",
@@ -23,6 +23,7 @@
     },
     "requiredBreathingLevel": 1,
     "levelsShared": false,
+    "niveisSaoQuantidade": false,
     "note": "",
     "levels": [
       {
@@ -36,6 +37,7 @@
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -93,6 +95,7 @@
         "unresolved": [
           "L174: uma rolagem de Acerto para cada inimigo escolhido (até 3): o contrato tem count fixo; alvos escolhidos e nuvem de 6 m (L178) não são tipados."
         ],
+        "maneuver": null,
         "source": "Respiração da Névoa.md:L166; Respiração da Névoa.md:L164; Respiração da Névoa.md:L174; Respiração da Névoa.md:L176; Respiração da Névoa.md:L178",
         "note": "Nível 1 - Move-se até 3 metros e ataca até três inimigos ao alcance da arma. Cada alvo atingido sofre 3d6 Cortante. 3 PDR."
       },
@@ -107,6 +110,7 @@
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -164,6 +168,7 @@
         "unresolved": [
           "L174: uma rolagem de Acerto para cada inimigo escolhido (até 3): o contrato tem count fixo; alvos escolhidos e nuvem de 6 m (L178) não são tipados."
         ],
+        "maneuver": null,
         "source": "Respiração da Névoa.md:L168; Respiração da Névoa.md:L164; Respiração da Névoa.md:L174; Respiração da Névoa.md:L176; Respiração da Névoa.md:L178",
         "note": "Nível 2 - Mantém o deslocamento e os alvos. Cada alvo atingido sofre 4d6 Cortante. 3 PDR."
       },
@@ -178,6 +183,7 @@
           "pdr": 4,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -235,6 +241,7 @@
         "unresolved": [
           "L174: uma rolagem de Acerto para cada inimigo escolhido (até 3): o contrato tem count fixo; alvos escolhidos e nuvem de 6 m (L178) não são tipados."
         ],
+        "maneuver": null,
         "source": "Respiração da Névoa.md:L170; Respiração da Névoa.md:L164; Respiração da Névoa.md:L174; Respiração da Névoa.md:L176; Respiração da Névoa.md:L178",
         "note": "Nível 3 - Mantém o deslocamento e os alvos. Cada alvo atingido sofre 5d6 Cortante. 4 PDR."
       },
@@ -249,6 +256,7 @@
           "pdr": 5,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -306,6 +314,7 @@
         "unresolved": [
           "L174: uma rolagem de Acerto para cada inimigo escolhido (até 3): o contrato tem count fixo; alvos escolhidos e nuvem de 6 m (L178) não são tipados."
         ],
+        "maneuver": null,
         "source": "Respiração da Névoa.md:L172; Respiração da Névoa.md:L164; Respiração da Névoa.md:L174; Respiração da Névoa.md:L176; Respiração da Névoa.md:L178",
         "note": "Nível 4 - Mantém o deslocamento e os alvos. Cada alvo atingido sofre 6d6 Cortante. 5 PDR."
       }

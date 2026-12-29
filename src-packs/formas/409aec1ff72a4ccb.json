@@ -1,9 +1,9 @@
 {
   "_id": "409aec1ff72a4ccb",
   "_key": "!items!409aec1ff72a4ccb",
-  "name": "9ª Forma - Tufão Idaten",
+  "name": "9º Estilo - Tufão Idaten",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_vento.webp",
   "system": {
     "breathing": "vento",
     "catalogId": "vento_10",
@@ -11,7 +11,7 @@
     "groupKey": "",
     "variantLabel": "",
     "order": 9,
-    "name": "9ª Forma - Tufão Idaten",
+    "name": "9º Estilo - Tufão Idaten",
     "nameJp": "Ku no Kata - Idaten Taifū",
     "sheet": "Respiração do Vento.md:L493-L538;L594-L602",
     "maneuver": {
@@ -24,6 +24,7 @@
     },
     "requiredBreathingLevel": 4,
     "levelsShared": false,
+    "niveisSaoQuantidade": false,
     "note": "",
     "levels": [
       {
@@ -37,6 +38,7 @@
           "pdr": null,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -72,7 +74,8 @@
         "choice": [],
         "unresolved": [],
         "source": "Respiração do Vento.md:L509",
-        "note": "Nível 1 - Não é possível utilizar esta técnica."
+        "note": "Nível 1 - Não é possível utilizar esta técnica.",
+        "maneuver": null
       },
       {
         "level": 2,
@@ -85,6 +88,7 @@
           "pdr": null,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -120,7 +124,8 @@
         "choice": [],
         "unresolved": [],
         "source": "Respiração do Vento.md:L510",
-        "note": "Nível 2 - Não é possível utilizar esta técnica."
+        "note": "Nível 2 - Não é possível utilizar esta técnica.",
+        "maneuver": null
       },
       {
         "level": 3,
@@ -133,6 +138,7 @@
           "pdr": null,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -168,7 +174,8 @@
         "choice": [],
         "unresolved": [],
         "source": "Respiração do Vento.md:L511",
-        "note": "Nível 3 - Não é possível utilizar esta técnica."
+        "note": "Nível 3 - Não é possível utilizar esta técnica.",
+        "maneuver": null
       },
       {
         "level": 4,
@@ -181,6 +188,7 @@
           "pdr": 8,
           "pdrVariable": null,
           "pdrCondition": "sucesso-preparacao",
+          "pdrSucesso": null,
           "extras": [
             {
               "kind": "exaustao",
@@ -365,6 +373,7 @@
         "unresolved": [
           "L522: Sangramento Profundo \"pode intensificar outros ferimentos\" de Formas diferentes do Vento; a regra de intensificação não está nesta ficha."
         ],
+        "maneuver": null,
         "source": "Respiração do Vento.md:L499; Respiração do Vento.md:L503; Respiração do Vento.md:L505; Respiração do Vento.md:L507; Respiração do Vento.md:L512; Respiração do Vento.md:L514; Respiração do Vento.md:L516; Respiração do Vento.md:L518; Respiração do Vento.md:L520; Respiração do Vento.md:L522; Respiração do Vento.md:L526; Respiração do Vento.md:L528; Respiração do Vento.md:L530; Respiração do Vento.md:L532; Respiração do Vento.md:L536; Respiração do Vento.md:L538",
         "note": "Requisitos: DEX 4 ou superior e Nível 4 de Respiração."
       }

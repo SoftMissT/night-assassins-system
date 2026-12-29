@@ -1,19 +1,25 @@
 {
   "_id": "7179f9f2ed64ac11",
   "_key": "!items!7179f9f2ed64ac11",
-  "name": "Regras Gerais",
+  "name": "Passiva Especial - Regras Gerais",
   "type": "breathing-passive",
-  "img": "icons/svg/book.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_amor.webp",
   "system": {
     "breathing": "amor",
     "order": 2,
-    "name": "Regras Gerais",
+    "name": "Passiva Especial - Regras Gerais",
     "nameJp": "",
-    "sheet": "Respiração do Amor.md:278",
+    "sheet": "Respiração do Amor.md:Respiração do Amor.md:L278-L304",
     "kind": "regra",
-    "note": "Armas: A Respiração pode ser utilizada com armas compatíveis com suas técnicas. Uma Nichirin flexível permite representar os cortes extensos característicos de Mitsuri. A extensão do alcance por técnica não permite atravessar obstáculos sólidos. Fervor: Máximo de 6 pontos, com ganho limitado a 2 por rodada. Benefícios desaparecem quando a quantidade atual fica abaixo do requisito correspondente. Ataques Adicionais: A 1ª Forma concede, no máximo, 3 ataques adicionais em uma única Ação de Ataque, no Nível 4. Bônus de Acerto: Benefícios da própria Respiração do Amor não podem conceder mais de +2 em Acerto ao mesmo personagem por acúmulo de técnicas. Bônus decorrentes de outras fontes seguem suas respectivas regras. Dano Adicional de Fervor: Limitado a +1d6 em um ataque bem-sucedido por rodada, mediante consumo de 2 Fervor. Efeitos de Contato: Aplicam-se uma vez por ação, salvo exceção expressa. Dano Cortante: Aplicado pelos golpes de lâmina, chicotadas e cortes sinuosos. Sangramento: Causa o dano indicado no início do turno do inimigo, enquanto durar. Desequilibrado: Aplica −2 na próxima Defesa. Desorientado: Aplica −2 em Acerto e impede Reações durante 1 turno. Reações: Limitadas a uma por rodada, salvo exceção expressa das regras gerais do sistema. Respiração da Recuperação: Nenhuma Forma concede utilizações ilimitadas ou ignora suas restrições normais. Fonte de Amor Eterno: Somente um aliado poderá possuir o vínculo de cada praticante por vez.",
+    "note": "",
     "effects": [],
     "uncertain": [],
+    "unresolved": [
+      "L286: os benefícios da própria Respiração não concedem mais de +2 em Acerto ao mesmo personagem por acúmulo de técnicas: teto global sem campo.",
+      "L288: dano adicional de Fervor limitado a +1d6 em um ataque bem-sucedido por rodada, com 2 Fervor: limite já coberto em limits.perRound e spends da passiva Devoção Absoluta.",
+      "L300: Reações limitadas a uma por rodada, salvo exceção expressa: limite de Reação do sistema, sem campo nesta Respiração."
+    ],
+    "source": "Respiração do Amor.md:L282;L284;L286;L288;L290;L292;L294;L296;L298;L300;L302;L304",
     "resources": [],
     "states": [],
     "limits": {
@@ -21,9 +27,7 @@
       "perCombat": null,
       "perRound": null,
       "cooldown": null
-    },
-    "unresolved": [],
-    "source": "Respiração do Amor.md"
+    }
   },
   "folder": "eb8834add5ea4769",
   "sort": 90,

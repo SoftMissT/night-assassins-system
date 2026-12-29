@@ -3,7 +3,7 @@
   "_key": "!items!d7de03013777cf2c",
   "name": "5ª Forma - Avalanche Negativa",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_neve.webp",
   "system": {
     "breathing": "neve",
     "catalogId": "neve_05",
@@ -23,6 +23,7 @@
     },
     "requiredBreathingLevel": 1,
     "levelsShared": false,
+    "niveisSaoQuantidade": false,
     "note": "",
     "levels": [
       {
@@ -36,6 +37,7 @@
           "pdr": 2,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -109,6 +111,7 @@
           "L196: Sinergia com Nevasca: 1d4 de dano adicional ao aliado furtivo, uma vez por execução bem-sucedida; depende de estado do alvo.",
           "L200: com Frio Extremo ativo, a Ressonância pode acrescentar 1 Congelar: efeito de outra passiva, não tipado aqui."
         ],
+        "maneuver": null,
         "source": "Respiração da Neve.md:L188; Respiração da Neve.md:L184; Respiração da Neve.md:L186",
         "note": "Nível 1 - Recebe +1 em Acerto e causa 2d6 de dano. 2 PDR."
       },
@@ -123,6 +126,7 @@
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -196,6 +200,7 @@
           "L196: Sinergia com Nevasca: 1d4 de dano adicional ao aliado furtivo, uma vez por execução bem-sucedida; depende de estado do alvo.",
           "L200: com Frio Extremo ativo, a Ressonância pode acrescentar 1 Congelar: efeito de outra passiva, não tipado aqui."
         ],
+        "maneuver": null,
         "source": "Respiração da Neve.md:L190; Respiração da Neve.md:L184; Respiração da Neve.md:L186",
         "note": "Nível 2 - Recebe +1 em Acerto e causa 4d8 de dano. 3 PDR."
       },
@@ -210,6 +215,7 @@
           "pdr": 4,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -283,6 +289,7 @@
           "L196: Sinergia com Nevasca: 1d4 de dano adicional ao aliado furtivo, uma vez por execução bem-sucedida; depende de estado do alvo.",
           "L200: com Frio Extremo ativo, a Ressonância pode acrescentar 1 Congelar: efeito de outra passiva, não tipado aqui."
         ],
+        "maneuver": null,
         "source": "Respiração da Neve.md:L192; Respiração da Neve.md:L184; Respiração da Neve.md:L186",
         "note": "Nível 3 - Recebe +2 em Acerto e causa 6d10 de dano. 4 PDR."
       },
@@ -297,6 +304,7 @@
           "pdr": 5,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -370,6 +378,7 @@
           "L196: Sinergia com Nevasca: 1d4 de dano adicional ao aliado furtivo, uma vez por execução bem-sucedida; depende de estado do alvo.",
           "L200: com Frio Extremo ativo, a Ressonância pode acrescentar 1 Congelar: efeito de outra passiva, não tipado aqui."
         ],
+        "maneuver": null,
         "source": "Respiração da Neve.md:L194; Respiração da Neve.md:L184; Respiração da Neve.md:L186",
         "note": "Nível 4 - Recebe +2 em Acerto e causa 8d10 de dano. 5 PDR."
       }

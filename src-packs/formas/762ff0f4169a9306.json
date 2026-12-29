@@ -1,9 +1,9 @@
 {
   "_id": "762ff0f4169a9306",
   "_key": "!items!762ff0f4169a9306",
-  "name": "3ª Forma - Pele de Pedra / Flechas de Pedra - Modalidade 2 - Barreira Sísmica",
+  "name": "3º Estilo - Pele de Pedra / Flechas de Pedra - Modalidade 2 - Barreira Sísmica",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_pedra.webp",
   "system": {
     "breathing": "pedra",
     "catalogId": "",
@@ -11,7 +11,7 @@
     "groupKey": "pedra.3",
     "variantLabel": "Modalidade 2 - Barreira Sísmica",
     "order": 3,
-    "name": "3ª Forma - Pele de Pedra / Flechas de Pedra - Modalidade 2 - Barreira Sísmica",
+    "name": "3º Estilo - Pele de Pedra / Flechas de Pedra - Modalidade 2 - Barreira Sísmica",
     "nameJp": "San no Kata - Ganku no Hadae / Sutōn'arō",
     "sheet": "Respiração da Pedra.md:L130-L162",
     "maneuver": {
@@ -23,6 +23,7 @@
     },
     "requiredBreathingLevel": 1,
     "levelsShared": false,
+    "niveisSaoQuantidade": false,
     "note": "",
     "levels": [
       {
@@ -36,6 +37,7 @@
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -88,6 +90,7 @@
         "requires": [],
         "choice": [],
         "unresolved": [],
+        "maneuver": null,
         "source": "Respiração da Pedra.md:L134; Respiração da Pedra.md:L132; Respiração da Pedra.md:L142; Respiração da Pedra.md:L144; Respiração da Pedra.md:L146",
         "note": "Nível 1 - Reduz o dano recebido em 1d6 + FOR. 3 PDR."
       },
@@ -102,6 +105,7 @@
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -154,6 +158,7 @@
         "requires": [],
         "choice": [],
         "unresolved": [],
+        "maneuver": null,
         "source": "Respiração da Pedra.md:L136; Respiração da Pedra.md:L132; Respiração da Pedra.md:L142; Respiração da Pedra.md:L144; Respiração da Pedra.md:L146",
         "note": "Nível 2 - A redução aumenta para 2d6 + FOR. 3 PDR."
       },
@@ -168,6 +173,7 @@
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -220,6 +226,7 @@
         "requires": [],
         "choice": [],
         "unresolved": [],
+        "maneuver": null,
         "source": "Respiração da Pedra.md:L138; Respiração da Pedra.md:L132; Respiração da Pedra.md:L142; Respiração da Pedra.md:L144; Respiração da Pedra.md:L146",
         "note": "Nível 3 - A redução aumenta para 3d6 + FOR. 3 PDR."
       },
@@ -234,6 +241,7 @@
           "pdr": 4,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -286,6 +294,7 @@
         "requires": [],
         "choice": [],
         "unresolved": [],
+        "maneuver": null,
         "source": "Respiração da Pedra.md:L140; Respiração da Pedra.md:L132; Respiração da Pedra.md:L142; Respiração da Pedra.md:L144; Respiração da Pedra.md:L146",
         "note": "Nível 4 - A redução aumenta para 4d6 + FOR. 4 PDR."
       }

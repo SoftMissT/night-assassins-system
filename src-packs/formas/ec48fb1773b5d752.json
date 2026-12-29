@@ -3,7 +3,7 @@
   "_key": "!items!ec48fb1773b5d752",
   "name": "13ª Forma - Colar da Princesa da Lua",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_lua.webp",
   "system": {
     "breathing": "lua",
     "catalogId": "lua_13",
@@ -11,9 +11,9 @@
     "groupKey": "",
     "variantLabel": "",
     "order": 13,
-    "name": "Colar da Princesa da Lua",
-    "nameJp": "",
-    "sheet": "Respiração da Lua.md:412",
+    "name": "13ª Forma - Colar da Princesa da Lua",
+    "nameJp": "Jū San no Kata - Tsuki no Ōjo no Nekkuresu",
+    "sheet": "Respiração da Lua.md:L412-L448",
     "maneuver": {
       "label": "Completa",
       "mode": "one",
@@ -23,7 +23,8 @@
     },
     "requiredBreathingLevel": 4,
     "levelsShared": false,
-    "note": "Jū San no Kata - Tsuki no Ōjo no Nekkuresu Tipo de Manobra: Completa Requisitos: Nível 4 de Respiração e menos de 20 PDV. Custo Fixo: 10 PDR. O praticante circula o inimigo em velocidade extrema, executando um corte a partir de um ângulo imprevisível. Primeiro, realiza uma rolagem de 1d12 para determinar a intensidade do ataque. Em seguida, executa uma rolagem de Acerto normal contra o Bloqueio do inimigo. Esquiva não poderá ser utilizada. Resultado 1 a 3 - Causa 6d6 de Dano Cortante. Resultado 4 a 6 - Causa 9d6 de Dano Cortante. Resultado 7 a 9 - Causa 12d6 de Dano Cortante. Resultado 10 ou 11 - Causa 15d6 de Dano Cortante. Resultado 12 - Causa 20d6 de Dano Cortante. Limite: Uma utilização por combate. Caso não consiga acertar o inimigo, não causará dano.",
+    "niveisSaoQuantidade": false,
+    "note": "",
     "levels": [
       {
         "level": 1,
@@ -36,6 +37,7 @@
           "pdr": null,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -70,8 +72,9 @@
         "requires": [],
         "choice": [],
         "unresolved": [],
-        "source": "Respiração da Lua.md",
-        "note": "Nível 1 - Não é possível utilizar esta técnica."
+        "source": "Respiração da Lua.md:L428",
+        "note": "Nível 1 - Não é possível utilizar esta técnica.",
+        "maneuver": null
       },
       {
         "level": 2,
@@ -84,6 +87,7 @@
           "pdr": null,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -118,8 +122,9 @@
         "requires": [],
         "choice": [],
         "unresolved": [],
-        "source": "Respiração da Lua.md",
-        "note": "Nível 2 - Não é possível utilizar esta técnica."
+        "source": "Respiração da Lua.md:L430",
+        "note": "Nível 2 - Não é possível utilizar esta técnica.",
+        "maneuver": null
       },
       {
         "level": 3,
@@ -132,6 +137,7 @@
           "pdr": null,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -166,8 +172,9 @@
         "requires": [],
         "choice": [],
         "unresolved": [],
-        "source": "Respiração da Lua.md",
-        "note": "Nível 3 - Não é possível utilizar esta técnica."
+        "source": "Respiração da Lua.md:L432",
+        "note": "Nível 3 - Não é possível utilizar esta técnica.",
+        "maneuver": null
       },
       {
         "level": 4,
@@ -176,11 +183,11 @@
         "push": null,
         "gap": "",
         "mechanic": "texto",
-        "source": "Respiração da Lua.md",
         "cost": {
           "pdr": 10,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -205,25 +212,36 @@
         "resource": [],
         "limits": {
           "perTurn": null,
-          "perCombat": null,
+          "perCombat": 1,
           "perRound": null,
           "cooldown": null
         },
         "area": null,
         "move": null,
         "range": null,
-        "requires": [],
+        "requires": [
+          {
+            "kind": "nivel-respiracao",
+            "value": "4 (L418)"
+          }
+        ],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 4 - O dano será determinado pelo resultado do 1d12:"
+          "L424 e L434: rolagem de 1d12 define a intensidade do dano; os dados das faixas (L436-L444) estão tipados só como dado de conferência (o nível é texto, sem executor): 1 a 3 → 6d6 (L436); 4 a 6 → 9d6 (L438); 7 a 9 → 12d6 (L440); 10 ou 11 → 15d6 (L442); 12 → 20d6 (L444), todos Cortante: a escolha por resultado de dado não tem campo, e a tabela não é tipada.",
+          "L426: o ataque é uma rolagem de Acerto contra o Bloqueio do inimigo; Esquiva não pode ser usada: defesa restrita, sem campo.",
+          "L448: sem Acerto, não causa dano: regra de falha, sem campo."
         ],
-        "note": "Nível 4 - O dano será determinado pelo resultado do 1d12:"
+        "maneuver": null,
+        "source": "Respiração da Lua.md:L418; Respiração da Lua.md:L420; Respiração da Lua.md:L422; Respiração da Lua.md:L426; Respiração da Lua.md:L446; Respiração da Lua.md:L448",
+        "note": "Requisitos: Nível 4 de Respiração e menos de 20 PDV."
       }
     ],
     "variants": [],
     "effects": [],
     "uncertain": [],
-    "unresolved": [],
+    "unresolved": [
+      "L418: requisito de menos de 20 PDV atual: o contrato não tem requisito de PDV atual."
+    ],
     "source": "Respiração da Lua.md"
   },
   "folder": "48fba345606960c8",

@@ -1,9 +1,9 @@
 {
   "_id": "a5fb2cbf9542dc5c",
   "_key": "!items!a5fb2cbf9542dc5c",
-  "name": "2ª Forma - Hemodiálise",
+  "name": "2º Pacto - Hemodiálise",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_sangue.webp",
   "system": {
     "breathing": "sangue",
     "catalogId": "sangue_02",
@@ -11,7 +11,7 @@
     "groupKey": "",
     "variantLabel": "",
     "order": 2,
-    "name": "2ª Forma - Hemodiálise",
+    "name": "2º Pacto - Hemodiálise",
     "nameJp": "Dai Ni Kyotei Ketsueki Tōseki",
     "sheet": "Respiração do Sangue.md:L168-L189",
     "maneuver": {
@@ -24,6 +24,7 @@
     },
     "requiredBreathingLevel": 1,
     "levelsShared": false,
+    "niveisSaoQuantidade": false,
     "note": "",
     "levels": [
       {
@@ -39,6 +40,7 @@
           "pdr": 2,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -92,6 +94,7 @@
         "requires": [],
         "choice": [],
         "unresolved": [],
+        "maneuver": null,
         "source": "Respiração do Sangue.md:L177; Respiração do Sangue.md:L173; Respiração do Sangue.md:L175; Respiração do Sangue.md:L185; Respiração do Sangue.md:L189",
         "note": "Nível 1 - Recupera 1d6 + VIT de PDV e remove Envenenamento ativo. Custo: 2 PDR."
       },
@@ -109,6 +112,7 @@
           "pdr": 2,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -162,6 +166,7 @@
         "requires": [],
         "choice": [],
         "unresolved": [],
+        "maneuver": null,
         "source": "Respiração do Sangue.md:L179; Respiração do Sangue.md:L173; Respiração do Sangue.md:L175; Respiração do Sangue.md:L185; Respiração do Sangue.md:L189",
         "note": "Nível 2 - Recupera 1d8 + VIT de PDV e remove Envenenamento e Sangramento ativos. Custo: 2 PDR."
       },
@@ -179,6 +184,7 @@
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -232,6 +238,15 @@
         "requires": [],
         "choice": [],
         "unresolved": [],
+        "maneuver": {
+          "label": "Ataque, Única ou Reação",
+          "mode": "or",
+          "keys": [
+            "ataque",
+            "única",
+            "reação"
+          ]
+        },
         "source": "Respiração do Sangue.md:L181; Respiração do Sangue.md:L173; Respiração do Sangue.md:L175; Respiração do Sangue.md:L185; Respiração do Sangue.md:L189",
         "note": "Nível 3 - Recupera 2d6 + VIT de PDV. Remove Envenenamento e Sangramento ativos, além de 1 efeito negativo removível aplicado por técnica ou Kekkijutsu. Custo: 3 PDR."
       },
@@ -249,6 +264,7 @@
           "pdr": 4,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -302,15 +318,22 @@
         "requires": [],
         "choice": [],
         "unresolved": [],
+        "maneuver": {
+          "label": "Ataque, Única ou Reação",
+          "mode": "or",
+          "keys": [
+            "ataque",
+            "única",
+            "reação"
+          ]
+        },
         "source": "Respiração do Sangue.md:L183; Respiração do Sangue.md:L173; Respiração do Sangue.md:L175; Respiração do Sangue.md:L185; Respiração do Sangue.md:L189",
         "note": "Nível 4 - Recupera 2d8 + VIT de PDV. Remove Envenenamento, Sangramento, 1 efeito negativo removível de técnica ou Kekkijutsu e 1 nível de Exaustão. Não reverte morte já consumada. Custo: 4 PDR."
       }
     ],
     "variants": [],
     "effects": [],
-    "uncertain": [
-      "L171: a partir do nível 3, também pode ser usada como Reação (L185); a manobra de Reação não é uma das manobras de Forma tipadas aqui."
-    ],
+    "uncertain": [],
     "unresolved": [
       "L187: amplificação com 2 PDV para +1d6 de cura: dado de amplificação fora desta linha, não tipado.",
       "L189: limites: Dano Necrótico, Ferida e Corrupção não são curados; Cura em 0 PDV aplica as consequências (regra geral)."

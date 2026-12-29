@@ -1,0 +1,15 @@
+{
+  "_id": "b0c1a3993cce4b8b",
+  "_key": "!macros!b0c1a3993cce4b8b",
+  "name": "Resetar Ficha (Mestre)",
+  "type": "script",
+  "scope": "global",
+  "img": "icons/svg/skull.svg",
+  "command": "if (!game.user.isGM) return ui.notifications.warn('Somente o Mestre.');\nconst { pickActor } = await import('/systems/night-assassins/module/apps/gm-macros.mjs');\nconst { resetCharacter } = await import('/systems/night-assassins/module/apps/character-reset.mjs');\nconst actor = await pickActor({ types: ['slayer', 'oni'], title: 'Resetar Ficha' });\nif (!actor) return;\nawait resetCharacter(actor, actor.type === 'oni' ? 'oni' : 'slayer');\n",
+  "folder": null,
+  "sort": 500,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

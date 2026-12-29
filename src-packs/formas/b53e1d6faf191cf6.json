@@ -3,7 +3,7 @@
   "_key": "!items!b53e1d6faf191cf6",
   "name": "3º Estilo - Pular e Matar",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_aranha.webp",
   "system": {
     "breathing": "aranha",
     "catalogId": "aranha_03",
@@ -11,9 +11,9 @@
     "groupKey": "",
     "variantLabel": "",
     "order": 3,
-    "name": "Pular e Matar",
-    "nameJp": "",
-    "sheet": "Respiração da Aranha.md:100",
+    "name": "3º Estilo - Pular e Matar",
+    "nameJp": "San no Kata - Janpu Shite Korosu",
+    "sheet": "Respiração da Aranha.md:L100-L126",
     "maneuver": {
       "label": "Ataque",
       "mode": "one",
@@ -23,7 +23,8 @@
     },
     "requiredBreathingLevel": 1,
     "levelsShared": false,
-    "note": "San no Kata - Janpu Shite Korosu Tipo de Manobra: Ataque O praticante abandona temporariamente sua postura defensiva e realiza uma ofensiva feroz, utilizando seus movimentos disponíveis para desferir o maior número possível de ataques. Ao executar a técnica, realiza um Ataque Padrão e poderá converter sua Ação de Movimento e sua Ação Especial ainda disponíveis em um Ataque Padrão adicional cada. Ações Únicas e Reações não poderão ser convertidas. Guarda Exposta: Após utilizar esta técnica, recebe -2 nas rolagens de Esquiva e Bloqueio até o início de seu próximo turno. Combinação com o 2º Estilo: Caso utilize Pular e Matar após Disparada, o limiar necessário para obter um Acerto Crítico será reduzido em 1 para cada Nível de Respiração. Por exemplo, no Nível 3, o limiar crítico da arma será reduzido em 3 pontos. O benefício não concede ataques adicionais além daqueles permitidos pelas ações convertidas.",
+    "niveisSaoQuantidade": false,
+    "note": "",
     "levels": [
       {
         "level": 1,
@@ -31,12 +32,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Aranha.md",
+        "mechanic": "ataque-extra",
         "cost": {
           "pdr": 2,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -44,20 +45,55 @@
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
+          "roll": "acerto",
           "bonus": 0,
           "advantage": false,
           "count": 1,
           "perAttackRoll": false,
           "vs": "nenhum",
           "critical": "nenhum",
-          "extraAttacks": 0,
+          "extraAttacks": 2,
           "conditionalBonus": []
         },
         "damage": [],
         "test": null,
         "apply": [],
-        "buff": [],
+        "buff": [
+          {
+            "target": "self",
+            "stat": "esquiva",
+            "value": -2,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": 1,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "Guarda Exposta: após usar a técnica (L120)",
+            "minBreathingLevel": null,
+            "when": ""
+          },
+          {
+            "target": "self",
+            "stat": "bloqueio",
+            "value": -2,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": 1,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "Guarda Exposta: após usar a técnica (L120)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
         "resource": [],
         "limits": {
           "perTurn": null,
@@ -71,8 +107,10 @@
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 1 - Poderá converter as ações indicadas em ataques adicionais. 2 PDR."
+          "L112: Converte Movimento e Ação Especial em até 2 ataques adicionais (L108); sem bônus de Acerto. A quantidade de ataques depende das ações Movimento e Especial disponíveis: extraAttacks é o máximo."
         ],
+        "maneuver": null,
+        "source": "Respiração da Aranha.md:L112; Respiração da Aranha.md:L108; Respiração da Aranha.md:L120",
         "note": "Nível 1 - Poderá converter as ações indicadas em ataques adicionais. 2 PDR."
       },
       {
@@ -81,12 +119,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Aranha.md",
+        "mechanic": "ataque-extra",
         "cost": {
           "pdr": 2,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -94,20 +132,72 @@
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
+          "roll": "acerto",
           "bonus": 0,
           "advantage": false,
           "count": 1,
           "perAttackRoll": false,
           "vs": "nenhum",
           "critical": "nenhum",
-          "extraAttacks": 0,
+          "extraAttacks": 2,
           "conditionalBonus": []
         },
         "damage": [],
         "test": null,
         "apply": [],
-        "buff": [],
+        "buff": [
+          {
+            "target": "self",
+            "stat": "acerto",
+            "value": 1,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "",
+            "minBreathingLevel": null,
+            "when": ""
+          },
+          {
+            "target": "self",
+            "stat": "esquiva",
+            "value": -2,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": 1,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "Guarda Exposta: após usar a técnica (L120)",
+            "minBreathingLevel": null,
+            "when": ""
+          },
+          {
+            "target": "self",
+            "stat": "bloqueio",
+            "value": -2,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": 1,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "Guarda Exposta: após usar a técnica (L120)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
         "resource": [],
         "limits": {
           "perTurn": null,
@@ -121,8 +211,10 @@
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 2 - Igual ao nível anterior, recebendo +1 nas rolagens de Acerto até o final do turno. 2 PDR."
+          "L114: +1 de Acerto até o fim do turno (L114). A quantidade de ataques depende das ações Movimento e Especial disponíveis: extraAttacks é o máximo."
         ],
+        "maneuver": null,
+        "source": "Respiração da Aranha.md:L114; Respiração da Aranha.md:L108; Respiração da Aranha.md:L120",
         "note": "Nível 2 - Igual ao nível anterior, recebendo +1 nas rolagens de Acerto até o final do turno. 2 PDR."
       },
       {
@@ -131,12 +223,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Aranha.md",
+        "mechanic": "ataque-extra",
         "cost": {
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -144,20 +236,72 @@
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
+          "roll": "acerto",
           "bonus": 0,
           "advantage": false,
           "count": 1,
           "perAttackRoll": false,
           "vs": "nenhum",
           "critical": "nenhum",
-          "extraAttacks": 0,
+          "extraAttacks": 2,
           "conditionalBonus": []
         },
         "damage": [],
         "test": null,
         "apply": [],
-        "buff": [],
+        "buff": [
+          {
+            "target": "self",
+            "stat": "acerto",
+            "value": 2,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "",
+            "minBreathingLevel": null,
+            "when": ""
+          },
+          {
+            "target": "self",
+            "stat": "esquiva",
+            "value": -2,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": 1,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "Guarda Exposta: após usar a técnica (L120)",
+            "minBreathingLevel": null,
+            "when": ""
+          },
+          {
+            "target": "self",
+            "stat": "bloqueio",
+            "value": -2,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": 1,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "Guarda Exposta: após usar a técnica (L120)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
         "resource": [],
         "limits": {
           "perTurn": null,
@@ -171,8 +315,10 @@
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 3 - O bônus de Acerto aumenta para +2. 3 PDR."
+          "L116: +2 de Acerto até o fim do turno (L116). A quantidade de ataques depende das ações Movimento e Especial disponíveis: extraAttacks é o máximo."
         ],
+        "maneuver": null,
+        "source": "Respiração da Aranha.md:L116; Respiração da Aranha.md:L108; Respiração da Aranha.md:L120",
         "note": "Nível 3 - O bônus de Acerto aumenta para +2. 3 PDR."
       },
       {
@@ -181,12 +327,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Aranha.md",
+        "mechanic": "ataque-extra",
         "cost": {
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -194,20 +340,89 @@
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
+          "roll": "acerto",
           "bonus": 0,
           "advantage": false,
           "count": 1,
           "perAttackRoll": false,
           "vs": "nenhum",
           "critical": "nenhum",
-          "extraAttacks": 0,
+          "extraAttacks": 2,
           "conditionalBonus": []
         },
         "damage": [],
         "test": null,
         "apply": [],
-        "buff": [],
+        "buff": [
+          {
+            "target": "self",
+            "stat": "acerto",
+            "value": 2,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "",
+            "minBreathingLevel": null,
+            "when": ""
+          },
+          {
+            "target": "self",
+            "stat": "dano-final",
+            "value": 2,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "",
+            "minBreathingLevel": null,
+            "when": ""
+          },
+          {
+            "target": "self",
+            "stat": "esquiva",
+            "value": -2,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": 1,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "Guarda Exposta: após usar a técnica (L120)",
+            "minBreathingLevel": null,
+            "when": ""
+          },
+          {
+            "target": "self",
+            "stat": "bloqueio",
+            "value": -2,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": 1,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "Guarda Exposta: após usar a técnica (L120)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
         "resource": [],
         "limits": {
           "perTurn": null,
@@ -221,19 +436,24 @@
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 4 - Igual ao nível anterior, acrescentando +2 de dano por ataque bem-sucedido até o final do turno. 3 PDR."
+          "L118: +2 de Acerto e +2 de dano por ataque bem-sucedido até o fim do turno (L118). A quantidade de ataques depende das ações Movimento e Especial disponíveis: extraAttacks é o máximo."
         ],
+        "maneuver": null,
+        "source": "Respiração da Aranha.md:L118; Respiração da Aranha.md:L108; Respiração da Aranha.md:L120",
         "note": "Nível 4 - Igual ao nível anterior, acrescentando +2 de dano por ataque bem-sucedido até o final do turno. 3 PDR."
       }
     ],
     "variants": [],
     "effects": [],
     "uncertain": [],
-    "unresolved": [],
+    "unresolved": [
+      "L110: Ações Únicas e Reações não podem ser convertidas: regra de conversão sem campo.",
+      "L122: combinação com o 2º Estilo reduz o limiar de Acerto Crítico em 1 por Nível de Respiração: efeito não tipado."
+    ],
     "source": "Respiração da Aranha.md"
   },
   "folder": "ac0d25f3cf9e59c9",
-  "sort": 20,
+  "sort": 40,
   "flags": {},
   "effects": [],
   "_stats": {}

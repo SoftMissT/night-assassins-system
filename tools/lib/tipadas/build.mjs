@@ -7,8 +7,8 @@
  * (primeira linha citada do nível, em texto puro).
  */
 import { compendioId } from '../compendio.mjs';
-import { plainLine, slugOf } from '../formas.mjs';
-import { gap as gapLevel } from './base.mjs';
+import { nomeDaForma, plainLine, rotulosDaFicha, slugOf } from '../formas.mjs';
+import { gap as gapLevel, manobra } from './base.mjs';
 
 const refsOf = (src) => src.split(';').map((s) => Number(s.replace(/\D/g, ''))).filter(Boolean);
 
@@ -24,16 +24,24 @@ function contractLevel(lv, file, lines) {
     return { ...rest, source: refs.map((n) => `${file}:L${n}`).join('; '), note };
 }
 
-/** Item de Forma da transcrição. `variants` fica vazio: variação é Item próprio (mesmo groupKey). */
-function formItem(key, forma, file, lines) {
-    const displayName = `${forma.ordinal}ª Forma - ${forma.name}${forma.variantLabel ? ` - ${forma.variantLabel}` : ''}`;
+/**
+ * Item de Forma da transcrição. `variants` fica vazio: variação é Item próprio (mesmo groupKey).
+ * `rotulos` = rotulosDaFicha(source): o rótulo ("Estilo", "Forma", "Pacto"...) e o gênero vêm da ficha, não do código.
+ */
+function formItem(key, forma, file, lines, rotulos) {
+    const displayName = nomeDaForma({
+        ordinal: forma.ordinal,
+        rotulo: rotulos.get(forma.ordinal),
+        nome: forma.name,
+        variante: forma.variantLabel,
+    });
     return {
         id: compendioId('formas.form', forma.itemKey),
         type: 'form',
         name: displayName,
         system: {
             breathing: key,
-            catalogId: '',
+            catalogId: forma.catalogId ?? '',
             itemKey: forma.itemKey,
             groupKey: forma.groupKey,
             variantLabel: forma.variantLabel,
@@ -45,6 +53,7 @@ function formItem(key, forma, file, lines) {
             // Desbloqueio = primeiro nível com texto na ficha (Nível 1 de lacuna exige Respiração 2 etc.).
             requiredBreathingLevel: Math.min(...forma.levels.filter((l) => l.gap === '').map((l) => l.level)),
             levelsShared: forma.levelsShared,
+            niveisSaoQuantidade: forma.niveisSaoQuantidade ?? false,
             note: '',
             levels: forma.levels.map((lv) => contractLevel(lv, file, lines)),
             variants: [],
@@ -70,7 +79,7 @@ function passiveItem(key, p, file) {
             sheet: `${file}:${p.sheet}`,
             kind: p.kind,
             note: '',
-            effects: [],
+            effects: p.effects ?? [],
             uncertain: p.uncertain,
             unresolved: p.unresolved,
             source: `${file}:${p.src}`,
@@ -81,15 +90,29 @@ function passiveItem(key, p, file) {
     };
 }
 
-function comboItem(key, c, file, lines) {
+/**
+ * Nome de exibição do combo. O nome-base da transcrição ("Combinação 1ª + 9ª") continua sendo a chave do _id
+ * (slugOf), então trocar o rótulo não muda o _id. Ordinais e gênero vêm da ficha: "Combinação 1º + 9º Estilo".
+ */
+const COMBO_BASE_RE = /^Combinação (\d+)[ºª] \+ (\d+)[ºª]$/;
+function nomeDoCombo(base, rotulos) {
+    const m = COMBO_BASE_RE.exec(base);
+    if (!m) return base;
+    const a = rotulos.get(Number(m[1]));
+    const b = rotulos.get(Number(m[2]));
+    if (!a || !b || a.label !== b.label) throw new Error(`combo "${base}": rótulos das Formas não batem na ficha`);
+    return `Combinação ${m[1]}${a.gender} + ${m[2]}${b.gender} ${a.label}`;
+}
+
+function comboItem(key, c, file, lines, rotulos) {
     return {
         id: compendioId('formas.combo', `${key}.${slugOf(c.name)}`),
         type: 'form-combo',
-        name: c.name,
+        name: nomeDoCombo(c.name, rotulos),
         system: {
             breathing: key,
             order: c.order,
-            name: c.name,
+            name: nomeDoCombo(c.name, rotulos),
             sheet: c.sheet,
             steps: c.steps.map((s) => ({ form: s.form, role: s.role, note: s.note })),
             levels: (c.levels ?? []).map((lv) => contractLevel(lv, file, lines)),
@@ -111,13 +134,38 @@ function comboItem(key, c, file, lines) {
  * Itens de uma Respiração com transcrição tipada. `spec` = { KEY, FILE, PASSIVAS, FORMAS, COMBOS }.
  * `source` = texto da ficha (para `note` e as linhas citadas).
  */
+/**
+ * Manobras que a ficha dá ao Item (ou ao nível) e que o transcritor não pegou sozinho. Casam pelo nome da Forma na
+ * fonte; a linha da fonte fica no comentário. Forma sem "Tipo de Manobra" na ficha: Fluxo, marcada como passiva.
+ */
+const MANOBRAS_DA_FONTE = {
+    // Respiração das Flores.md:L48-L52 (Tipo de Manobra: Reação)
+    'Pétalas Caindo': manobra('Reação', 'one', ['reação']),
+    // Respiração das Flores.md:L280 (Tipo de Manobra: Única)
+    'Olhos de Lírios Escarlates Equinociais': manobra('Única', 'one', ['única']),
+    // Respiração do Macaco.md:L244 (Tipo de Manobra: Ataque)
+    'Forma do Conselho: O Macaco que Roubou o Raio de Deus': manobra('Ataque', 'one', ['ataque']),
+    // Respiração do Som.md:L331-L334 (Tipo de Manobra: Completa)
+    'Técnica Final da Partitura - Tomorrowland': manobra('Completa', 'one', ['completa']),
+    // Respiração do Lobo.md:L143-L146 (Tipo de Manobra: Ataque do familiar): o praticante não gasta ação própria (L183)
+    'Técnica Combinada - Presas Giratórias': manobra('Ataque do familiar', 'one', []),
+    // Respiração da Nevasca.md:L243 e L257: sem Tipo de Manobra na ficha; executa logo após a 4ª Forma (passiva, sem ação própria)
+    'Fluxo - Dezembro': manobra('Fluxo (sem Tipo de Manobra na ficha; após a 4ª Forma)', 'one', ['passiva']),
+    'Fluxo - Corrida do Luar': manobra('Fluxo (sem Tipo de Manobra na ficha)', 'one', ['passiva']),
+};
+
 export function buildTyped(spec, source) {
     const file = spec.FILE;
+    for (const f of [...spec.FORMAS, ...spec.COMBOS]) {
+        const m = MANOBRAS_DA_FONTE[f.name];
+        if (m) for (const l of f.levels ?? []) if (!l.maneuver) l.maneuver = m;
+    }
     const lines = linesOf(source);
+    const rotulos = rotulosDaFicha(source);
     const items = [
-        ...spec.FORMAS.map((f) => formItem(spec.KEY, f, spec.FILE, lines)),
+        ...spec.FORMAS.map((f) => formItem(spec.KEY, f, spec.FILE, lines, rotulos)),
         ...spec.PASSIVAS.map((p) => passiveItem(spec.KEY, p, spec.FILE)),
-        ...spec.COMBOS.map((c) => comboItem(spec.KEY, c, spec.FILE, lines)),
+        ...spec.COMBOS.map((c) => comboItem(spec.KEY, c, spec.FILE, lines, rotulos)),
     ];
     // Trechos sem Item (frontmatter, introdução, rodapé): declarados em LORE, com o tipo.
     const skipped = (spec.LORE ?? []).map((l) => ({ title: l.title, kind: l.kind, from: l.from, to: l.to }));
@@ -160,7 +208,7 @@ function legacyLevel(l, file) {
         gap: '',
         mechanic: 'texto',
         source: file,
-        cost: { pdr: l.pdr ?? null, pdrVariable: null, pdrCondition: 'sempre', extras: [], upkeep: null, pdv: null },
+        cost: { pdr: l.pdr ?? null, pdrVariable: null, pdrCondition: 'sempre', pdrSucesso: null, extras: [], upkeep: null, pdv: null },
         attack: { attrs: [], critMin: null, roll: 'nenhum', bonus: 0, advantage: false, count: 1, perAttackRoll: false, vs: 'nenhum', critical: 'nenhum', extraAttacks: 0, conditionalBonus: [] },
         damage: [],
         test: null,
@@ -202,6 +250,7 @@ export function legacyItems(items, { key, file }) {
                     maneuver: s.maneuver,
                     requiredBreathingLevel: s.requiredBreathingLevel,
                     levelsShared: s.levelsShared,
+                    niveisSaoQuantidade: s.niveisSaoQuantidade ?? false,
                     note: s.note,
                     levels: s.levels.map((l) => legacyLevel(l, file)),
                     variants: s.variants.map((v) => ({

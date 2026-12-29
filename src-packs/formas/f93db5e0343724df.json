@@ -1,0 +1,295 @@
+{
+  "_id": "f93db5e0343724df",
+  "_key": "!items!f93db5e0343724df",
+  "name": "Técnica Combinada - Presas Giratórias",
+  "type": "form-combo",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_lobo.webp",
+  "system": {
+    "breathing": "lobo",
+    "order": 1,
+    "name": "Técnica Combinada - Presas Giratórias",
+    "sheet": "Respiração do Lobo.md:L143-L183",
+    "steps": [],
+    "levels": [
+      {
+        "level": 1,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "intencional",
+        "mechanic": null,
+        "cost": {
+          "pdr": null,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "pdrSucesso": null,
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [],
+        "maneuver": {
+          "label": "Ataque do familiar",
+          "mode": "one",
+          "keys": []
+        },
+        "source": "Respiração do Lobo.md:L147",
+        "note": "Disponível: Nível 3 de Respiração ou superior."
+      },
+      {
+        "level": 2,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "intencional",
+        "mechanic": null,
+        "cost": {
+          "pdr": null,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "pdrSucesso": null,
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "nenhum",
+          "bonus": 0,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [],
+        "maneuver": {
+          "label": "Ataque do familiar",
+          "mode": "one",
+          "keys": []
+        },
+        "source": "Respiração do Lobo.md:L147",
+        "note": "Disponível: Nível 3 de Respiração ou superior."
+      },
+      {
+        "level": 3,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "ataque",
+        "cost": {
+          "pdr": 2,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "pdrSucesso": null,
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "acerto",
+          "bonus": 1,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [
+          {
+            "dice": "1d6",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Perfurante",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "L171: teste de VIT do alvo contra CD 10 + FOR do familiar (falha: Desequilibrado): atributo do familiar sem campo; não aplicado."
+        ],
+        "maneuver": {
+          "label": "Ataque do familiar",
+          "mode": "one",
+          "keys": []
+        },
+        "source": "Respiração do Lobo.md:L167; Respiração do Lobo.md:L151; Respiração do Lobo.md:L155; Respiração do Lobo.md:L165; Respiração do Lobo.md:L171",
+        "note": "Nível 3 - O familiar executa sua Mordida com +1 em Acerto e acrescenta +1d6 de Dano Perfurante se acertar."
+      },
+      {
+        "level": 4,
+        "remove": [],
+        "immunity": [],
+        "push": null,
+        "gap": "",
+        "mechanic": "ataque",
+        "cost": {
+          "pdr": 2,
+          "pdrVariable": null,
+          "pdrCondition": "sempre",
+          "pdrSucesso": null,
+          "extras": [],
+          "upkeep": null,
+          "pdv": null
+        },
+        "attack": {
+          "attrs": [],
+          "critMin": null,
+          "roll": "acerto",
+          "bonus": 1,
+          "advantage": false,
+          "count": 1,
+          "perAttackRoll": false,
+          "vs": "nenhum",
+          "critical": "nenhum",
+          "extraAttacks": 0,
+          "conditionalBonus": []
+        },
+        "damage": [
+          {
+            "dice": "1d8",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Perfurante",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
+        "test": null,
+        "apply": [],
+        "buff": [],
+        "resource": [],
+        "limits": {
+          "perTurn": null,
+          "perCombat": null,
+          "perRound": null,
+          "cooldown": null
+        },
+        "area": null,
+        "move": null,
+        "range": null,
+        "requires": [],
+        "choice": [],
+        "unresolved": [
+          "L171: teste de VIT do alvo contra CD 10 + FOR do familiar (falha: Desequilibrado): atributo do familiar sem campo; não aplicado."
+        ],
+        "maneuver": {
+          "label": "Ataque do familiar",
+          "mode": "one",
+          "keys": []
+        },
+        "source": "Respiração do Lobo.md:L169; Respiração do Lobo.md:L151; Respiração do Lobo.md:L155; Respiração do Lobo.md:L165; Respiração do Lobo.md:L171",
+        "note": "Nível 4 - Mantém +1 em Acerto e aumenta o dano adicional para +1d8 Perfurante."
+      }
+    ],
+    "fixedCost": 2,
+    "costUnit": "PDR do praticante",
+    "limit": "uma utilização por combate (L153)",
+    "limits": {
+      "perTurn": null,
+      "perCombat": null,
+      "perRound": null,
+      "cooldown": null
+    },
+    "requires": "Nível 3 de Respiração; praticante e familiar a até 3 m; alvo atingido pelo praticante na rodada atual ou anterior (L159-L161)",
+    "finisher": "",
+    "note": "",
+    "uncertain": [],
+    "unresolved": [
+      "L177: não substitui a ação de movimento e não concede ataque adicional ao praticante: restrições sem campo.",
+      "L179: não ignora RD nem Resistências do alvo: restrição sem campo."
+    ],
+    "source": "Respiração do Lobo.md"
+  },
+  "folder": "9ce96fe9e40ac2c5",
+  "sort": 50,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

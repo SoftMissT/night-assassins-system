@@ -1,0 +1,39 @@
+{
+  "_id": "2d85983cb00748e3",
+  "_key": "!items!2d85983cb00748e3",
+  "name": "Passiva Especial - Ferrão Venenoso",
+  "type": "breathing-passive",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_inseto.webp",
+  "system": {
+    "breathing": "insetos",
+    "order": 1,
+    "name": "Passiva Especial - Ferrão Venenoso",
+    "nameJp": "",
+    "sheet": "Respiração dos Insetos.md:L21-L30",
+    "kind": "passiva",
+    "note": "",
+    "effects": [],
+    "uncertain": [],
+    "unresolved": [
+      "L23: ao aplicar dano do tipo Veneno, pode gastar 1 PDR para escolher um dos efeitos abaixo (custo de PDR da passiva sem campo de escolha).",
+      "L25: o inimigo fica impossibilitado de regenerar vida durante o próximo turno dele, por qualquer fonte.",
+      "L26: o inimigo perde 2 PDR (dano de PDR ao alvo, sem campo de PDR perdido).",
+      "L27: concede um teste de Respiração da Recuperação a um único aliado à escolha, que deve ser usado logo; se bem-sucedido, cura metade do resultado normal (arredonda para cima).",
+      "L30: aliados elegíveis: usuários de Flores, Serpente, Veneno ou Grama (sinergia com Insetos)."
+    ],
+    "source": "Respiração dos Insetos.md:L23;L25;L26;L27;L29;L30",
+    "resources": [],
+    "states": [],
+    "limits": {
+      "perTurn": null,
+      "perCombat": null,
+      "perRound": null,
+      "cooldown": null
+    }
+  },
+  "folder": "b496dc6aa2d8defd",
+  "sort": 60,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

@@ -3,7 +3,7 @@
   "_key": "!items!f4d9cd6ab604f032",
   "name": "7º Estilo - Teoria do Caos",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_sonhos.webp",
   "system": {
     "breathing": "sonhos",
     "catalogId": "sonhos_08",
@@ -11,9 +11,9 @@
     "groupKey": "",
     "variantLabel": "",
     "order": 7,
-    "name": "Teoria do Caos",
-    "nameJp": "",
-    "sheet": "Respiração do Sonhos.md:237",
+    "name": "7º Estilo - Teoria do Caos",
+    "nameJp": "Shichi no Kata - Kaosu Riron",
+    "sheet": "Respiração do Sonhos.md:L237-L262",
     "maneuver": {
       "label": "Especial",
       "mode": "one",
@@ -23,7 +23,8 @@
     },
     "requiredBreathingLevel": 2,
     "levelsShared": false,
-    "note": "Shichi no Kata - Kaosu Riron Tipo de Manobra: Especial O praticante manifesta uma energia onírica ao redor de sua Nichirin, recuperando parte da vitalidade conforme seus golpes atingem o inimigo. Requisito: Nível 2 de Respiração. Ao final de cada turno, recupera PDV equivalente a 25% do dano direto causado com sua Nichirin, arredondado para cima, respeitando o limite do nível. Não considera danos contínuos, dano causado por aliados ou ataques que não utilizem a Nichirin. A recuperação não ultrapassa o PDV máximo. A técnica não pode acumular seus efeitos com outra ativação.",
+    "niveisSaoQuantidade": false,
+    "note": "",
     "levels": [
       {
         "level": 1,
@@ -36,6 +37,7 @@
           "pdr": null,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -70,8 +72,9 @@
         "requires": [],
         "choice": [],
         "unresolved": [],
-        "source": "Respiração do Sonhos.md",
-        "note": "Nível 1: Indisponível."
+        "source": "Respiração do Sonhos.md:L247",
+        "note": "Nível 1: Indisponível.",
+        "maneuver": null
       },
       {
         "level": 2,
@@ -79,12 +82,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Sonhos.md",
+        "mechanic": "recurso",
         "cost": {
           "pdr": 5,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -106,7 +109,24 @@
         "test": null,
         "apply": [],
         "buff": [],
-        "resource": [],
+        "resource": [
+          {
+            "name": "PDV",
+            "target": "self",
+            "gain": 0,
+            "spend": 0,
+            "cap": 4,
+            "when": "turno",
+            "per": null,
+            "condition": "25% do dano direto com a Nichirin, arredondado para cima, até 4 PDV por turno (L256)",
+            "mode": "",
+            "dice": "",
+            "attrs": [],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
         "limits": {
           "perTurn": null,
           "perCombat": null,
@@ -116,11 +136,16 @@
         "area": null,
         "move": null,
         "range": null,
-        "requires": [],
-        "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 2: Recupera até 4 PDV por turno. Duração: 2 turnos. 5 PDR."
+        "requires": [
+          {
+            "kind": "nivel-respiracao",
+            "value": "2"
+          }
         ],
+        "choice": [],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração do Sonhos.md:L249",
         "note": "Nível 2: Recupera até 4 PDV por turno. Duração: 2 turnos. 5 PDR."
       },
       {
@@ -129,12 +154,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Sonhos.md",
+        "mechanic": "recurso",
         "cost": {
           "pdr": 6,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -156,7 +181,24 @@
         "test": null,
         "apply": [],
         "buff": [],
-        "resource": [],
+        "resource": [
+          {
+            "name": "PDV",
+            "target": "self",
+            "gain": 0,
+            "spend": 0,
+            "cap": 6,
+            "when": "turno",
+            "per": null,
+            "condition": "25% do dano direto com a Nichirin, arredondado para cima, até 6 PDV por turno (L256)",
+            "mode": "",
+            "dice": "",
+            "attrs": [],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
         "limits": {
           "perTurn": null,
           "perCombat": null,
@@ -166,11 +208,16 @@
         "area": null,
         "move": null,
         "range": null,
-        "requires": [],
-        "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 3: Recupera até 6 PDV por turno. Duração: 2 turnos. 6 PDR."
+        "requires": [
+          {
+            "kind": "nivel-respiracao",
+            "value": "2"
+          }
         ],
+        "choice": [],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração do Sonhos.md:L251",
         "note": "Nível 3: Recupera até 6 PDV por turno. Duração: 2 turnos. 6 PDR."
       },
       {
@@ -179,12 +226,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Sonhos.md",
+        "mechanic": "recurso",
         "cost": {
           "pdr": 7,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -206,7 +253,24 @@
         "test": null,
         "apply": [],
         "buff": [],
-        "resource": [],
+        "resource": [
+          {
+            "name": "PDV",
+            "target": "self",
+            "gain": 0,
+            "spend": 0,
+            "cap": 8,
+            "when": "turno",
+            "per": null,
+            "condition": "25% do dano direto com a Nichirin, arredondado para cima, até 8 PDV por turno (L256)",
+            "mode": "",
+            "dice": "",
+            "attrs": [],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
         "limits": {
           "perTurn": null,
           "perCombat": null,
@@ -216,18 +280,28 @@
         "area": null,
         "move": null,
         "range": null,
-        "requires": [],
-        "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 4: Recupera até 8 PDV por turno. Duração: 3 turnos. 7 PDR."
+        "requires": [
+          {
+            "kind": "nivel-respiracao",
+            "value": "2"
+          }
         ],
+        "choice": [],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração do Sonhos.md:L253",
         "note": "Nível 4: Recupera até 8 PDV por turno. Duração: 3 turnos. 7 PDR."
       }
     ],
     "variants": [],
     "effects": [],
     "uncertain": [],
-    "unresolved": [],
+    "unresolved": [
+      "L249: duração de 2 turnos (Níveis 2 e 3) e de 3 turnos (Nível 4): o recurso não tem campo de duração.",
+      "L256: a recuperação é 25% do dano direto com a Nichirin, arredondado para cima, até o teto do nível: fração do dano sem campo (gain é fixo e cap é o teto).",
+      "L258: não considera danos contínuos, dano causado por aliados nem ataques sem a Nichirin: escopo de dano sem campo.",
+      "L262: não acumula efeitos com outra ativação: limite de sobreposição sem campo."
+    ],
     "source": "Respiração do Sonhos.md"
   },
   "folder": "6cafa36ed3e82c28",

@@ -3,7 +3,7 @@
   "_key": "!items!1aed86fcda840ca8",
   "name": "7ª Forma - Constelação Nova",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_estrelas.webp",
   "system": {
     "breathing": "estrelas",
     "catalogId": "",
@@ -11,9 +11,9 @@
     "groupKey": "",
     "variantLabel": "",
     "order": 7,
-    "name": "Constelação Nova",
-    "nameJp": "",
-    "sheet": "Respiração das Estrelas.md:255",
+    "name": "7ª Forma - Constelação Nova",
+    "nameJp": "Shichi no Kata - Shin Seiza",
+    "sheet": "Respiração das Estrelas.md:L255-L281",
     "maneuver": {
       "label": "Ataque",
       "mode": "one",
@@ -23,7 +23,8 @@
     },
     "requiredBreathingLevel": 1,
     "levelsShared": false,
-    "note": "Shichi no Kata - Shin Seiza Tipo de Manobra: Ataque Requisito: Pelo menos 4 Constelações. Alcance: 18m. O praticante reúne as trajetórias acumuladas e as concentra em uma explosão de luz contra um único inimigo. A Forma consome todas as Constelações disponíveis ao ser declarada. O ataque exige uma única rolagem de Acerto. Caso reduza o alvo a zero PDV, recupera 2 Constelações nos Níveis 1 e 2, ou 3 Constelações nos Níveis 3 e 4. No Nível 4, se consumir exatamente 7 Constelações, a explosão atinge também inimigos em um raio de 6m do alvo principal, causando metade do dano aos alvos secundários atingidos.",
+    "niveisSaoQuantidade": false,
+    "note": "",
     "levels": [
       {
         "level": 1,
@@ -31,12 +32,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração das Estrelas.md",
+        "mechanic": "ataque",
         "cost": {
           "pdr": 5,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -44,7 +45,7 @@
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
+          "roll": "acerto",
           "bonus": 0,
           "advantage": false,
           "count": 1,
@@ -54,11 +55,68 @@
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
+        "damage": [
+          {
+            "dice": "1d6",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": {
+              "unit": "constelacao",
+              "attr": "",
+              "min": 4,
+              "max": null
+            },
+            "flatPerUnit": 0,
+            "type": "Concussão",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          },
+          {
+            "dice": "1d8",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Concussão",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
         "test": null,
         "apply": [],
         "buff": [],
-        "resource": [],
+        "resource": [
+          {
+            "name": "Constelações",
+            "target": "self",
+            "gain": 0,
+            "spend": 0,
+            "cap": null,
+            "when": "uso",
+            "per": null,
+            "condition": "consome todas as Constelações ao declarar (L267)",
+            "mode": "",
+            "dice": "",
+            "attrs": [],
+            "spendAll": true,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
         "limits": {
           "perTurn": null,
           "perCombat": null,
@@ -67,12 +125,20 @@
         },
         "area": null,
         "move": null,
-        "range": null,
-        "requires": [],
-        "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 1 - Causa 1d6 por Constelação consumida + 1d8 de Concussão. 5 PDR."
+        "range": {
+          "m": 18,
+          "target": "inimigo"
+        },
+        "requires": [
+          {
+            "kind": "recurso-minimo",
+            "value": "Constelações: 4 (L261)"
+          }
         ],
+        "choice": [],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração das Estrelas.md:L269; Respiração das Estrelas.md:L277; Respiração das Estrelas.md:L279; Respiração das Estrelas.md:L281",
         "note": "Nível 1 - Causa 1d6 por Constelação consumida + 1d8 de Concussão. 5 PDR."
       },
       {
@@ -81,12 +147,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração das Estrelas.md",
+        "mechanic": "ataque",
         "cost": {
           "pdr": 6,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -94,7 +160,7 @@
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
+          "roll": "acerto",
           "bonus": 0,
           "advantage": false,
           "count": 1,
@@ -104,11 +170,68 @@
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
+        "damage": [
+          {
+            "dice": "1d8",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": {
+              "unit": "constelacao",
+              "attr": "",
+              "min": 4,
+              "max": null
+            },
+            "flatPerUnit": 0,
+            "type": "Concussão",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          },
+          {
+            "dice": "1d8",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Concussão",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
         "test": null,
         "apply": [],
         "buff": [],
-        "resource": [],
+        "resource": [
+          {
+            "name": "Constelações",
+            "target": "self",
+            "gain": 0,
+            "spend": 0,
+            "cap": null,
+            "when": "uso",
+            "per": null,
+            "condition": "consome todas as Constelações ao declarar (L267)",
+            "mode": "",
+            "dice": "",
+            "attrs": [],
+            "spendAll": true,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
         "limits": {
           "perTurn": null,
           "perCombat": null,
@@ -117,12 +240,20 @@
         },
         "area": null,
         "move": null,
-        "range": null,
-        "requires": [],
-        "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 2 - O dano aumenta para 1d8 por Constelação + 1d8. 6 PDR."
+        "range": {
+          "m": 18,
+          "target": "inimigo"
+        },
+        "requires": [
+          {
+            "kind": "recurso-minimo",
+            "value": "Constelações: 4 (L261)"
+          }
         ],
+        "choice": [],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração das Estrelas.md:L271; Respiração das Estrelas.md:L277; Respiração das Estrelas.md:L279; Respiração das Estrelas.md:L281",
         "note": "Nível 2 - O dano aumenta para 1d8 por Constelação + 1d8. 6 PDR."
       },
       {
@@ -131,12 +262,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração das Estrelas.md",
+        "mechanic": "ataque",
         "cost": {
           "pdr": 7,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -144,7 +275,7 @@
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
+          "roll": "acerto",
           "bonus": 0,
           "advantage": false,
           "count": 1,
@@ -154,11 +285,68 @@
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
+        "damage": [
+          {
+            "dice": "1d10",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": {
+              "unit": "constelacao",
+              "attr": "",
+              "min": 4,
+              "max": null
+            },
+            "flatPerUnit": 0,
+            "type": "Concussão",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          },
+          {
+            "dice": "2d8",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Concussão",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
         "test": null,
         "apply": [],
         "buff": [],
-        "resource": [],
+        "resource": [
+          {
+            "name": "Constelações",
+            "target": "self",
+            "gain": 0,
+            "spend": 0,
+            "cap": null,
+            "when": "uso",
+            "per": null,
+            "condition": "consome todas as Constelações ao declarar (L267)",
+            "mode": "",
+            "dice": "",
+            "attrs": [],
+            "spendAll": true,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
         "limits": {
           "perTurn": null,
           "perCombat": null,
@@ -167,12 +355,20 @@
         },
         "area": null,
         "move": null,
-        "range": null,
-        "requires": [],
-        "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 3 - O dano aumenta para 1d10 por Constelação + 2d8 e ignora até 4 pontos de RD física. 7 PDR."
+        "range": {
+          "m": 18,
+          "target": "inimigo"
+        },
+        "requires": [
+          {
+            "kind": "recurso-minimo",
+            "value": "Constelações: 4 (L261)"
+          }
         ],
+        "choice": [],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração das Estrelas.md:L273; Respiração das Estrelas.md:L277; Respiração das Estrelas.md:L279; Respiração das Estrelas.md:L281",
         "note": "Nível 3 - O dano aumenta para 1d10 por Constelação + 2d8 e ignora até 4 pontos de RD física. 7 PDR."
       },
       {
@@ -181,12 +377,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração das Estrelas.md",
+        "mechanic": "ataque",
         "cost": {
           "pdr": 9,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -194,7 +390,7 @@
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
+          "roll": "acerto",
           "bonus": 0,
           "advantage": false,
           "count": 1,
@@ -204,11 +400,70 @@
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
+        "damage": [
+          {
+            "dice": "1d12",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": {
+              "unit": "constelacao",
+              "attr": "",
+              "min": 4,
+              "max": null
+            },
+            "flatPerUnit": 0,
+            "type": "Concussão",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          },
+          {
+            "dice": "2d10",
+            "flat": 0,
+            "attrs": [
+              "FDV"
+            ],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Concussão",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
         "test": null,
         "apply": [],
         "buff": [],
-        "resource": [],
+        "resource": [
+          {
+            "name": "Constelações",
+            "target": "self",
+            "gain": 0,
+            "spend": 0,
+            "cap": null,
+            "when": "uso",
+            "per": null,
+            "condition": "consome todas as Constelações ao declarar (L267)",
+            "mode": "",
+            "dice": "",
+            "attrs": [],
+            "spendAll": true,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
         "limits": {
           "perTurn": null,
           "perCombat": null,
@@ -217,19 +472,31 @@
         },
         "area": null,
         "move": null,
-        "range": null,
-        "requires": [],
-        "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 4 - O dano aumenta para 1d12 por Constelação + 2d10 + FDV e ignora até 6 pontos de RD física. 9 PDR."
+        "range": {
+          "m": 18,
+          "target": "inimigo"
+        },
+        "requires": [
+          {
+            "kind": "recurso-minimo",
+            "value": "Constelações: 4 (L261)"
+          }
         ],
+        "choice": [],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração das Estrelas.md:L275; Respiração das Estrelas.md:L277; Respiração das Estrelas.md:L279; Respiração das Estrelas.md:L281",
         "note": "Nível 4 - O dano aumenta para 1d12 por Constelação + 2d10 + FDV e ignora até 6 pontos de RD física. 9 PDR."
       }
     ],
     "variants": [],
     "effects": [],
     "uncertain": [],
-    "unresolved": [],
+    "unresolved": [
+      "L273 e L275: ignora até 4 e até 6 pontos de RD física: ignorar parte da RD não tem campo.",
+      "L281: no N4, consumir exatamente 7 Constelações estende a explosão a inimigos em raio de 6 m, com metade do dano: área secundária sem campo.",
+      "L279: ao reduzir o alvo a 0 PDV, recupera 2 (N1 e N2) ou 3 (N3 e N4) Constelações: ganho condicional sem campo, removido do nível (pendência)."
+    ],
     "source": "Respiração das Estrelas.md"
   },
   "folder": "ed06aa77dd53468d",

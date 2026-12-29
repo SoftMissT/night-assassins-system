@@ -1,19 +1,26 @@
 {
   "_id": "d51c2d39464cd99b",
   "_key": "!items!d51c2d39464cd99b",
-  "name": "Maestrias de Pintura",
+  "name": "Passiva Especial - Maestrias de Pintura",
   "type": "breathing-passive",
-  "img": "icons/svg/book.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_tinta.webp",
   "system": {
     "breathing": "tinta",
     "order": 3,
-    "name": "Maestrias de Pintura",
+    "name": "Passiva Especial - Maestrias de Pintura",
     "nameJp": "",
-    "sheet": "Respiração da Tinta.md:85",
+    "sheet": "Respiração da Tinta.md:Respiração da Tinta.md:L85-L93",
     "kind": "regra",
-    "note": "Nível 10 - Tinta Indelével: Kanjis hostis passam a durar até o final do segundo turno do alvo. Nível 15 - Mistura: Permite combinar duas cores diferentes em um único Kanji, ocupando um espaço de manutenção. 4 PDR. Somente um Kanji combinado poderá ser mantido por vez. Nível 20 - Pintura Suprema: O alcance dos Kanjis aumenta para 18m. Inicia cada combate com três Kanjis de cores aleatórias, respeitando o limite de manutenção.",
+    "note": "",
     "effects": [],
     "uncertain": [],
+    "unresolved": [
+      "L87: Tinta Indelével (Nível 10): Kanjis hostis duram até o fim do segundo turno do alvo: duração sem campo.",
+      "L89: Mistura (Nível 15): combina duas cores em um Kanji ocupando um espaço, por 4 PDR: custo fora de Forma sem campo.",
+      "L91: somente um Kanji combinado pode ser mantido por vez: limite sem campo.",
+      "L93: Pintura Suprema (Nível 20): alcance de 18 m e três Kanjis de cores aleatórias no início do combate: sem campo."
+    ],
+    "source": "Respiração da Tinta.md:L87;L89;L91;L93",
     "resources": [],
     "states": [],
     "limits": {
@@ -21,9 +28,7 @@
       "perCombat": null,
       "perRound": null,
       "cooldown": null
-    },
-    "unresolved": [],
-    "source": "Respiração da Tinta.md"
+    }
   },
   "folder": "849df7619d38ed0e",
   "sort": 120,

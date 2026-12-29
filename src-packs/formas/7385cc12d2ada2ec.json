@@ -3,7 +3,7 @@
   "_key": "!items!7385cc12d2ada2ec",
   "name": "6ª Presa - Presas Brutais",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_besta.webp",
   "system": {
     "breathing": "besta",
     "catalogId": "besta_06",
@@ -11,9 +11,9 @@
     "groupKey": "",
     "variantLabel": "",
     "order": 6,
-    "name": "Presas Brutais",
-    "nameJp": "",
-    "sheet": "Respiração da Besta.md:136",
+    "name": "6ª Presa - Presas Brutais",
+    "nameJp": "Roku no Kiba - Ranguigami",
+    "sheet": "Respiração da Besta.md:L136-L156",
     "maneuver": {
       "label": "Única",
       "mode": "one",
@@ -23,7 +23,8 @@
     },
     "requiredBreathingLevel": 3,
     "levelsShared": false,
-    "note": "Roku no Kiba - Ranguigami Tipo de Manobra: Única O praticante concentra toda a sua ferocidade em um golpe destinado a decapitar um inimigo enfraquecido. Requisito: O ataque deverá atingir o inimigo, e o Mestre deverá confirmar que o alvo possui PDV suficiente para permitir a decapitação. Cura por Sinergia: Ao finalizar um inimigo com esta técnica, os aliados pertencentes às Respirações de sinergia recuperam PDV igual à FDV + CAR do praticante da Besta. Respirações de Sinergia: Serpente, Lobo, Dragão e Raposa.",
+    "niveisSaoQuantidade": false,
+    "note": "",
     "levels": [
       {
         "level": 1,
@@ -36,6 +37,7 @@
           "pdr": null,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -70,8 +72,9 @@
         "requires": [],
         "choice": [],
         "unresolved": [],
-        "source": "Respiração da Besta.md",
-        "note": "Nível 1 - Não é possível utilizar esta técnica."
+        "source": "Respiração da Besta.md:L144",
+        "note": "Nível 1 - Não é possível utilizar esta técnica.",
+        "maneuver": null
       },
       {
         "level": 2,
@@ -84,6 +87,7 @@
           "pdr": null,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -118,8 +122,9 @@
         "requires": [],
         "choice": [],
         "unresolved": [],
-        "source": "Respiração da Besta.md",
-        "note": "Nível 2 - Não é possível utilizar esta técnica."
+        "source": "Respiração da Besta.md:L146",
+        "note": "Nível 2 - Não é possível utilizar esta técnica.",
+        "maneuver": null
       },
       {
         "level": 3,
@@ -128,11 +133,11 @@
         "push": null,
         "gap": "",
         "mechanic": "texto",
-        "source": "Respiração da Besta.md",
         "cost": {
           "pdr": 4,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -140,7 +145,7 @@
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
+          "roll": "acerto",
           "bonus": 0,
           "advantage": false,
           "count": 1,
@@ -167,8 +172,10 @@
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 3 - Ao acertar um inimigo com 25 PDV ou menos, poderá utilizar esta técnica para decapitá-lo e finalizar o combate contra ele. 4 PDR."
+          "L148: decapitação ao acertar (PDV do alvo até 25) e Cura por Sinergia (FDV + CAR aos aliados de sinergia, L154): ganho condicional à finalização e limite de PDV sem campo; texto transcrito, sem mecânica de executor."
         ],
+        "maneuver": null,
+        "source": "Respiração da Besta.md:L148; Respiração da Besta.md:L152; Respiração da Besta.md:L154; Respiração da Besta.md:L156",
         "note": "Nível 3 - Ao acertar um inimigo com 25 PDV ou menos, poderá utilizar esta técnica para decapitá-lo e finalizar o combate contra ele. 4 PDR."
       },
       {
@@ -178,11 +185,11 @@
         "push": null,
         "gap": "",
         "mechanic": "texto",
-        "source": "Respiração da Besta.md",
         "cost": {
           "pdr": 5,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -190,7 +197,7 @@
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
+          "roll": "acerto",
           "bonus": 0,
           "advantage": false,
           "count": 1,
@@ -217,15 +224,22 @@
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 4 - O limite aumenta para 35 PDV ou menos. 5 PDR."
+          "L150: decapitação ao acertar (PDV do alvo até 35) e Cura por Sinergia (FDV + CAR aos aliados de sinergia, L154): ganho condicional à finalização e limite de PDV sem campo; texto transcrito, sem mecânica de executor."
         ],
+        "maneuver": null,
+        "source": "Respiração da Besta.md:L150; Respiração da Besta.md:L152; Respiração da Besta.md:L154; Respiração da Besta.md:L156",
         "note": "Nível 4 - O limite aumenta para 35 PDV ou menos. 5 PDR."
       }
     ],
     "variants": [],
     "effects": [],
     "uncertain": [],
-    "unresolved": [],
+    "unresolved": [
+      "L148: decapitar e finalizar o combate contra o inimigo com 25 PDV ou menos (N3), e 35 (N4): finalização e limite de PDV do alvo não têm campo.",
+      "L152: o ataque deve atingir e o Mestre confirma o PDV do alvo: confirmação do Mestre sem campo.",
+      "L154: Cura por Sinergia: ao finalizar, aliados de Respirações de sinergia recuperam FDV + CAR do praticante (tipado como recurso aliados-compativeis).",
+      "L156: Respirações de Sinergia: Serpente, Lobo, Dragão e Raposa: lista de compatibilidade sem campo."
+    ],
     "source": "Respiração da Besta.md"
   },
   "folder": "0eb9f7f8748557ff",

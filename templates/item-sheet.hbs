@@ -1,0 +1,13 @@
+<form class="na-sheet na-item-sheet" autocomplete="off">
+  <header class="na-sheet__header">
+    <img class="na-sheet__portrait" src="{{item.img}}" alt="{{item.name}}" data-edit="img" />
+    <input name="name" type="text" value="{{item.name}}" aria-label="Nome do Item" />
+  </header>
+  <div class="na-grid">
+    <label>{{localize "NAS.ItemSheet.Damage"}} <input name="system.damage" type="text" value="{{system.damage}}" /></label>
+    <label>{{localize "NAS.ItemSheet.DamageType"}} <input name="system.damageType" type="text" value="{{system.damageType}}" /></label>
+    <label>{{localize "NAS.ItemSheet.Critical"}} <input name="system.critical" type="number" min="1" max="20" value="{{system.critical}}" /></label>
+    <label>{{localize "NAS.ItemSheet.ActionCost"}} <input name="system.actionCost" type="text" value="{{system.actionCost}}" /></label>
+  </div>
+  <label>{{localize "NAS.ItemSheet.Description"}} <textarea name="system.description">{{system.description}}</textarea></label>
+</form>

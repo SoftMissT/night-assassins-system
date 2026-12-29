@@ -3,7 +3,7 @@
   "_key": "!items!7514d456c1868702",
   "name": "3ª Hora - Fora de Frequência",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_tempo.webp",
   "system": {
     "breathing": "tempo",
     "catalogId": "tempo_03",
@@ -11,9 +11,9 @@
     "groupKey": "",
     "variantLabel": "",
     "order": 3,
-    "name": "Fora de Frequência",
-    "nameJp": "",
-    "sheet": "Respiração do Tempo.md:67",
+    "name": "3ª Hora - Fora de Frequência",
+    "nameJp": "San no Jikan - Shūhasū Han'i-gai",
+    "sheet": "Respiração do Tempo.md:L67-L87",
     "maneuver": {
       "label": "Ataque",
       "mode": "one",
@@ -23,7 +23,8 @@
     },
     "requiredBreathingLevel": 1,
     "levelsShared": false,
-    "note": "San no Jikan - Shūhasū Han'i-gai Tipo de Manobra: Ataque Um ataque executado com acelerações e desacelerações imprevisíveis. Recebe −2 em Acerto para ampliar o dano. O limite indicado aplica-se apenas ao dano adicional desta Forma. Acertos Críticos seguem as regras normais e não duplicam efeitos de contato.",
+    "niveisSaoQuantidade": false,
+    "note": "",
     "levels": [
       {
         "level": 1,
@@ -31,12 +32,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Tempo.md",
+        "mechanic": "ataque",
         "cost": {
           "pdr": 2,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -44,8 +45,8 @@
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
-          "bonus": 0,
+          "roll": "acerto",
+          "bonus": -2,
           "advantage": false,
           "count": 1,
           "perAttackRoll": false,
@@ -54,7 +55,31 @@
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
+        "damage": [
+          {
+            "dice": "",
+            "flat": 0,
+            "attrs": [
+              "DEX"
+            ],
+            "weapon": {
+              "mode": "soma",
+              "multiplier": 1,
+              "attrsBefore": []
+            },
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "da-arma",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
         "test": null,
         "apply": [],
         "buff": [],
@@ -70,9 +95,9 @@
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 1: Dano adicional de DEX, máximo 4. 2 PDR."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração do Tempo.md:L76; Respiração do Tempo.md:L70; Respiração do Tempo.md:L72; Respiração do Tempo.md:L74; Respiração do Tempo.md:L85; Respiração do Tempo.md:L87",
         "note": "Nível 1: Dano adicional de DEX, máximo 4. 2 PDR."
       },
       {
@@ -81,12 +106,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Tempo.md",
+        "mechanic": "ataque",
         "cost": {
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -94,8 +119,8 @@
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
-          "bonus": 0,
+          "roll": "acerto",
+          "bonus": -2,
           "advantage": false,
           "count": 1,
           "perAttackRoll": false,
@@ -104,7 +129,32 @@
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
+        "damage": [
+          {
+            "dice": "",
+            "flat": 0,
+            "attrs": [
+              "DEX",
+              "FDV"
+            ],
+            "weapon": {
+              "mode": "soma",
+              "multiplier": 1,
+              "attrsBefore": []
+            },
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "da-arma",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
         "test": null,
         "apply": [],
         "buff": [],
@@ -120,9 +170,9 @@
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 2: DEX + FDV, máximo 6. 3 PDR."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração do Tempo.md:L78; Respiração do Tempo.md:L70; Respiração do Tempo.md:L72; Respiração do Tempo.md:L74; Respiração do Tempo.md:L85; Respiração do Tempo.md:L87",
         "note": "Nível 2: DEX + FDV, máximo 6. 3 PDR."
       },
       {
@@ -131,12 +181,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Tempo.md",
+        "mechanic": "ataque",
         "cost": {
           "pdr": 4,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -144,8 +194,8 @@
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
-          "bonus": 0,
+          "roll": "acerto",
+          "bonus": -2,
           "advantage": false,
           "count": 1,
           "perAttackRoll": false,
@@ -154,7 +204,33 @@
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
+        "damage": [
+          {
+            "dice": "",
+            "flat": 0,
+            "attrs": [
+              "DEX",
+              "FDV",
+              "FOR"
+            ],
+            "weapon": {
+              "mode": "soma",
+              "multiplier": 1,
+              "attrsBefore": []
+            },
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "da-arma",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
         "test": null,
         "apply": [],
         "buff": [],
@@ -170,9 +246,9 @@
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 3: DEX + FDV + FOR, máximo 8. 4 PDR."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração do Tempo.md:L80; Respiração do Tempo.md:L70; Respiração do Tempo.md:L72; Respiração do Tempo.md:L74; Respiração do Tempo.md:L85; Respiração do Tempo.md:L87",
         "note": "Nível 3: DEX + FDV + FOR, máximo 8. 4 PDR."
       },
       {
@@ -181,12 +257,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Tempo.md",
+        "mechanic": "ataque",
         "cost": {
           "pdr": 5,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -194,8 +270,8 @@
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
-          "bonus": 0,
+          "roll": "acerto",
+          "bonus": -2,
           "advantage": false,
           "count": 1,
           "perAttackRoll": false,
@@ -204,7 +280,34 @@
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
+        "damage": [
+          {
+            "dice": "",
+            "flat": 0,
+            "attrs": [
+              "DEX",
+              "FDV",
+              "FOR",
+              "INT"
+            ],
+            "weapon": {
+              "mode": "soma",
+              "multiplier": 1,
+              "attrsBefore": []
+            },
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "da-arma",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
         "test": null,
         "apply": [],
         "buff": [],
@@ -220,20 +323,23 @@
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 4: DEX + FDV + FOR + INT, máximo 10. 5 PDR."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração do Tempo.md:L82; Respiração do Tempo.md:L70; Respiração do Tempo.md:L72; Respiração do Tempo.md:L74; Respiração do Tempo.md:L85; Respiração do Tempo.md:L87",
         "note": "Nível 4: DEX + FDV + FOR + INT, máximo 10. 5 PDR."
       }
     ],
     "variants": [],
     "effects": [],
     "uncertain": [],
-    "unresolved": [],
+    "unresolved": [
+      "L76-L82: o limite (máximo 4, 6, 8 e 10) aplica-se só ao dano adicional desta Forma; o campo de limite de dano não existe no contrato.",
+      "L87: acertos críticos seguem as regras normais e não duplicam efeitos de contato."
+    ],
     "source": "Respiração do Tempo.md"
   },
   "folder": "6af11245b33e6ef3",
-  "sort": 10,
+  "sort": 20,
   "flags": {},
   "effects": [],
   "_stats": {}

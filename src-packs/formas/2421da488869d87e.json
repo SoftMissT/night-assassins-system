@@ -3,7 +3,7 @@
   "_key": "!items!2421da488869d87e",
   "name": "1º Estilo - Casco que Absorve o Mar",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_tartaruga.webp",
   "system": {
     "breathing": "tartaruga",
     "catalogId": "",
@@ -11,9 +11,9 @@
     "groupKey": "",
     "variantLabel": "",
     "order": 1,
-    "name": "Casco que Absorve o Mar",
-    "nameJp": "",
-    "sheet": "Respiração da Tartaruga.md:62",
+    "name": "1º Estilo - Casco que Absorve o Mar",
+    "nameJp": "Ichi no Kata - Umi o Suikōmu Kōra",
+    "sheet": "Respiração da Tartaruga.md:L62-L80",
     "maneuver": {
       "label": "Reação",
       "mode": "one",
@@ -23,7 +23,8 @@
     },
     "requiredBreathingLevel": 1,
     "levelsShared": false,
-    "note": "Ichi no Kata - Umi o Suikōmu Kōra Tipo de Manobra: Reação O praticante concentra a Respiração em sua defesa, formando uma carapaça espiritual capaz de absorver o impacto de um ataque. Se o Bloqueio impedir completamente o dano, recebe 1 Anel, mesmo que o ataque tenha sido direcionado ao próprio praticante. Limite: Esse ganho especial pode ocorrer uma vez por rodada.",
+    "niveisSaoQuantidade": false,
+    "note": "",
     "levels": [
       {
         "level": 1,
@@ -31,12 +32,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Tartaruga.md",
+        "mechanic": "reacao-bloqueio",
         "cost": {
           "pdr": 1,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -57,12 +58,47 @@
         "damage": [],
         "test": null,
         "apply": [],
-        "buff": [],
-        "resource": [],
+        "buff": [
+          {
+            "target": "self",
+            "stat": "bloqueio",
+            "value": 2,
+            "dice": "",
+            "attr": "FDV",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "ataque",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "+FDV no Bloqueio (L70-L76)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
+        "resource": [
+          {
+            "name": "Anéis",
+            "target": "self",
+            "gain": 1,
+            "spend": 0,
+            "cap": null,
+            "when": "bloqueio",
+            "per": null,
+            "condition": "Bloqueio que impede completamente o dano, mesmo se o ataque era contra o próprio praticante (L78)",
+            "mode": "",
+            "dice": "",
+            "attrs": [],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
         "limits": {
           "perTurn": null,
           "perCombat": null,
-          "perRound": null,
+          "perRound": 1,
           "cooldown": null
         },
         "area": null,
@@ -70,9 +106,9 @@
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 1 - Recebe +2 + FDV em um Bloqueio. 1 PDR."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração da Tartaruga.md:L70; Respiração da Tartaruga.md:L66; Respiração da Tartaruga.md:L68; Respiração da Tartaruga.md:L78; Respiração da Tartaruga.md:L80",
         "note": "Nível 1 - Recebe +2 + FDV em um Bloqueio. 1 PDR."
       },
       {
@@ -81,12 +117,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Tartaruga.md",
+        "mechanic": "reacao-bloqueio",
         "cost": {
           "pdr": 2,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -107,12 +143,47 @@
         "damage": [],
         "test": null,
         "apply": [],
-        "buff": [],
-        "resource": [],
+        "buff": [
+          {
+            "target": "self",
+            "stat": "bloqueio",
+            "value": 3,
+            "dice": "",
+            "attr": "FDV",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "ataque",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "+FDV no Bloqueio (L70-L76)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
+        "resource": [
+          {
+            "name": "Anéis",
+            "target": "self",
+            "gain": 1,
+            "spend": 0,
+            "cap": null,
+            "when": "bloqueio",
+            "per": null,
+            "condition": "Bloqueio que impede completamente o dano, mesmo se o ataque era contra o próprio praticante (L78)",
+            "mode": "",
+            "dice": "",
+            "attrs": [],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
         "limits": {
           "perTurn": null,
           "perCombat": null,
-          "perRound": null,
+          "perRound": 1,
           "cooldown": null
         },
         "area": null,
@@ -120,9 +191,9 @@
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 2 - O bônus aumenta para +3 + FDV. 2 PDR."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração da Tartaruga.md:L72; Respiração da Tartaruga.md:L66; Respiração da Tartaruga.md:L68; Respiração da Tartaruga.md:L78; Respiração da Tartaruga.md:L80",
         "note": "Nível 2 - O bônus aumenta para +3 + FDV. 2 PDR."
       },
       {
@@ -131,12 +202,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Tartaruga.md",
+        "mechanic": "reacao-bloqueio",
         "cost": {
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -157,12 +228,64 @@
         "damage": [],
         "test": null,
         "apply": [],
-        "buff": [],
-        "resource": [],
+        "buff": [
+          {
+            "target": "self",
+            "stat": "bloqueio",
+            "value": 4,
+            "dice": "",
+            "attr": "FDV",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "ataque",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "+FDV no Bloqueio (L70-L76)",
+            "minBreathingLevel": null,
+            "when": ""
+          },
+          {
+            "target": "self",
+            "stat": "bloqueio",
+            "value": 1,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "proximo-ataque",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "próximo Bloqueio após um Bloqueio bem-sucedido, até o início do próximo turno (L74)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
+        "resource": [
+          {
+            "name": "Anéis",
+            "target": "self",
+            "gain": 1,
+            "spend": 0,
+            "cap": null,
+            "when": "bloqueio",
+            "per": null,
+            "condition": "Bloqueio que impede completamente o dano, mesmo se o ataque era contra o próprio praticante (L78)",
+            "mode": "",
+            "dice": "",
+            "attrs": [],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
         "limits": {
           "perTurn": null,
           "perCombat": null,
-          "perRound": null,
+          "perRound": 1,
           "cooldown": null
         },
         "area": null,
@@ -170,9 +293,9 @@
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 3 - O bônus aumenta para +4 + FDV. Após um Bloqueio bem-sucedido, recebe +1 no próximo Bloqueio até o início do seu próximo turno. 3 PDR."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração da Tartaruga.md:L74; Respiração da Tartaruga.md:L66; Respiração da Tartaruga.md:L68; Respiração da Tartaruga.md:L78; Respiração da Tartaruga.md:L80",
         "note": "Nível 3 - O bônus aumenta para +4 + FDV. Após um Bloqueio bem-sucedido, recebe +1 no próximo Bloqueio até o início do seu próximo turno. 3 PDR."
       },
       {
@@ -181,12 +304,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Tartaruga.md",
+        "mechanic": "reacao-bloqueio",
         "cost": {
           "pdr": 4,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -207,12 +330,64 @@
         "damage": [],
         "test": null,
         "apply": [],
-        "buff": [],
-        "resource": [],
+        "buff": [
+          {
+            "target": "self",
+            "stat": "bloqueio",
+            "value": 5,
+            "dice": "",
+            "attr": "FDV",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "ataque",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "+FDV no Bloqueio (L70-L76)",
+            "minBreathingLevel": null,
+            "when": ""
+          },
+          {
+            "target": "self",
+            "stat": "bloqueio",
+            "value": 2,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "proximo-ataque",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "substitui",
+            "condition": "o benefício no próximo Bloqueio passa a +2, substituindo o +1 (L76)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
+        "resource": [
+          {
+            "name": "Anéis",
+            "target": "self",
+            "gain": 1,
+            "spend": 0,
+            "cap": null,
+            "when": "bloqueio",
+            "per": null,
+            "condition": "Bloqueio que impede completamente o dano, mesmo se o ataque era contra o próprio praticante (L78)",
+            "mode": "",
+            "dice": "",
+            "attrs": [],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
         "limits": {
           "perTurn": null,
           "perCombat": null,
-          "perRound": null,
+          "perRound": 1,
           "cooldown": null
         },
         "area": null,
@@ -220,9 +395,9 @@
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 4 - O bônus aumenta para +5 + FDV. O benefício no próximo Bloqueio aumenta para +2. 4 PDR."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração da Tartaruga.md:L76; Respiração da Tartaruga.md:L66; Respiração da Tartaruga.md:L68; Respiração da Tartaruga.md:L78; Respiração da Tartaruga.md:L80",
         "note": "Nível 4 - O bônus aumenta para +5 + FDV. O benefício no próximo Bloqueio aumenta para +2. 4 PDR."
       }
     ],

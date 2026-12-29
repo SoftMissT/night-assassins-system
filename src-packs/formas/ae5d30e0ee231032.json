@@ -3,7 +3,7 @@
   "_key": "!items!ae5d30e0ee231032",
   "name": "5º Estilo - O Brilho dos Olhos Mortos",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_aranha.webp",
   "system": {
     "breathing": "aranha",
     "catalogId": "aranha_05",
@@ -11,9 +11,9 @@
     "groupKey": "",
     "variantLabel": "",
     "order": 5,
-    "name": "O Brilho dos Olhos Mortos",
-    "nameJp": "",
-    "sheet": "Respiração da Aranha.md:154",
+    "name": "5º Estilo - O Brilho dos Olhos Mortos",
+    "nameJp": "Go no Kata - Shinda Me no Kagayaki",
+    "sheet": "Respiração da Aranha.md:L154-L172",
     "maneuver": {
       "label": "Especial",
       "mode": "one",
@@ -23,7 +23,8 @@
     },
     "requiredBreathingLevel": 1,
     "levelsShared": false,
-    "note": "Go no Kata - Shinda Me no Kagayaki Tipo de Manobra: Especial O praticante entra em um estado de concentração intensa, percebendo movimentos e ameaças ao seu redor com maior precisão. Os efeitos permanecem ativos por até 5 minutos, encerrando-se antecipadamente ao final do primeiro turno de combate após sua ativação. Os bônus são temporários e desaparecem quando a técnica termina.",
+    "niveisSaoQuantidade": false,
+    "note": "",
     "levels": [
       {
         "level": 1,
@@ -32,11 +33,11 @@
         "push": null,
         "gap": "",
         "mechanic": "texto",
-        "source": "Respiração da Aranha.md",
         "cost": {
           "pdr": 1,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -71,8 +72,10 @@
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 1 - Recebe +1 em SAB e DEX. 1 PDR."
+          "L164: +1 em SAB e DEX (L164). Atributos e Iniciativa não são alvos de buff no contrato."
         ],
+        "maneuver": null,
+        "source": "Respiração da Aranha.md:L164; Respiração da Aranha.md:L158; Respiração da Aranha.md:L172",
         "note": "Nível 1 - Recebe +1 em SAB e DEX. 1 PDR."
       },
       {
@@ -82,11 +85,11 @@
         "push": null,
         "gap": "",
         "mechanic": "texto",
-        "source": "Respiração da Aranha.md",
         "cost": {
           "pdr": 2,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -121,8 +124,10 @@
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 2 - Os bônus aumentam para +2 em SAB e DEX. 2 PDR."
+          "L166: +2 em SAB e DEX (L166). Atributos e Iniciativa não são alvos de buff no contrato."
         ],
+        "maneuver": null,
+        "source": "Respiração da Aranha.md:L166; Respiração da Aranha.md:L158; Respiração da Aranha.md:L172",
         "note": "Nível 2 - Os bônus aumentam para +2 em SAB e DEX. 2 PDR."
       },
       {
@@ -132,11 +137,11 @@
         "push": null,
         "gap": "",
         "mechanic": "texto",
-        "source": "Respiração da Aranha.md",
         "cost": {
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -171,8 +176,10 @@
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 3 - Igual ao nível anterior, recebendo também +3 em Iniciativa. 3 PDR."
+          "L168: +2 em SAB e DEX e +3 em Iniciativa (L168). Atributos e Iniciativa não são alvos de buff no contrato."
         ],
+        "maneuver": null,
+        "source": "Respiração da Aranha.md:L168; Respiração da Aranha.md:L158; Respiração da Aranha.md:L172",
         "note": "Nível 3 - Igual ao nível anterior, recebendo também +3 em Iniciativa. 3 PDR."
       },
       {
@@ -182,11 +189,11 @@
         "push": null,
         "gap": "",
         "mechanic": "texto",
-        "source": "Respiração da Aranha.md",
         "cost": {
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -221,19 +228,23 @@
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 4 - Mantém +2 em SAB e DEX, aumentando o bônus de Iniciativa para +5. 3 PDR."
+          "L170: +2 em SAB e DEX e +5 em Iniciativa (L170). Atributos e Iniciativa não são alvos de buff no contrato."
         ],
+        "maneuver": null,
+        "source": "Respiração da Aranha.md:L170; Respiração da Aranha.md:L158; Respiração da Aranha.md:L172",
         "note": "Nível 4 - Mantém +2 em SAB e DEX, aumentando o bônus de Iniciativa para +5. 3 PDR."
       }
     ],
     "variants": [],
     "effects": [],
     "uncertain": [],
-    "unresolved": [],
+    "unresolved": [
+      "L162: duração de até 5 minutos, encerrada no fim do primeiro turno de combate: duração em minutos sem campo."
+    ],
     "source": "Respiração da Aranha.md"
   },
   "folder": "ac0d25f3cf9e59c9",
-  "sort": 40,
+  "sort": 60,
   "flags": {},
   "effects": [],
   "_stats": {}

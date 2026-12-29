@@ -3,7 +3,7 @@
   "_key": "!items!cfd2ea5184f0bdcb",
   "name": "6ª Forma - Estrela Cadente",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_estrelas.webp",
   "system": {
     "breathing": "estrelas",
     "catalogId": "",
@@ -11,11 +11,11 @@
     "groupKey": "",
     "variantLabel": "",
     "order": 6,
-    "name": "Estrela Cadente",
-    "nameJp": "",
-    "sheet": "Respiração das Estrelas.md:225",
+    "name": "6ª Forma - Estrela Cadente",
+    "nameJp": "Roku no Kata - Nagareboshi",
+    "sheet": "Respiração das Estrelas.md:L225-L251",
     "maneuver": {
-      "label": "Completa e Ataque no turno seguinte",
+      "label": "Completa e Ataque",
       "mode": "and",
       "keys": [
         "completa",
@@ -24,7 +24,8 @@
     },
     "requiredBreathingLevel": 1,
     "levelsShared": false,
-    "note": "Roku no Kata - Nagareboshi Tipo de Manobra: Completa e Ataque no turno seguinte Requisito: Pelo menos 3 Constelações. Alcance: 30m. O praticante marca um inimigo com uma trajetória luminosa, concentrando sua energia para executar um disparo de precisão no próximo turno. No primeiro turno, utiliza sua Ação Completa para carregar a técnica. No segundo, utiliza sua Ação de Ataque para disparar com Vantagem. O alvo ainda poderá utilizar suas Defesas normalmente. O carregamento termina caso o praticante fique Atordoado ou Inconsciente antes do disparo.",
+    "niveisSaoQuantidade": false,
+    "note": "",
     "levels": [
       {
         "level": 1,
@@ -32,12 +33,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração das Estrelas.md",
+        "mechanic": "ataque",
         "cost": {
           "pdr": 5,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -45,9 +46,9 @@
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
+          "roll": "acerto",
           "bonus": 0,
-          "advantage": false,
+          "advantage": true,
           "count": 1,
           "perAttackRoll": false,
           "vs": "nenhum",
@@ -55,10 +56,69 @@
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
+        "damage": [
+          {
+            "dice": "",
+            "flat": 0,
+            "attrs": [],
+            "weapon": {
+              "mode": "soma",
+              "multiplier": 1,
+              "attrsBefore": []
+            },
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "da-arma",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          },
+          {
+            "dice": "2d8",
+            "flat": 0,
+            "attrs": [
+              "FDV"
+            ],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Perfurante",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
         "test": null,
         "apply": [],
-        "buff": [],
+        "buff": [
+          {
+            "target": "self",
+            "stat": "rd",
+            "value": 0,
+            "dice": "",
+            "attr": "FDV",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": 1,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "durante a carga (L237, L239, L241, L243)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
         "resource": [],
         "limits": {
           "perTurn": null,
@@ -68,12 +128,20 @@
         },
         "area": null,
         "move": null,
-        "range": null,
-        "requires": [],
-        "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 1 - Durante a carga, recebe RD igual à FDV. O disparo causa dano máximo dos dados da arma + 2d8 Perfurante + FDV. 5 PDR."
+        "range": {
+          "m": 30,
+          "target": "inimigo"
+        },
+        "requires": [
+          {
+            "kind": "recurso-minimo",
+            "value": "Constelações: 3 (L231)"
+          }
         ],
+        "choice": [],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração das Estrelas.md:L237; Respiração das Estrelas.md:L233; Respiração das Estrelas.md:L245; Respiração das Estrelas.md:L247; Respiração das Estrelas.md:L249; Respiração das Estrelas.md:L251",
         "note": "Nível 1 - Durante a carga, recebe RD igual à FDV. O disparo causa dano máximo dos dados da arma + 2d8 Perfurante + FDV. 5 PDR."
       },
       {
@@ -82,12 +150,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração das Estrelas.md",
+        "mechanic": "ataque",
         "cost": {
           "pdr": 6,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -95,9 +163,9 @@
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
+          "roll": "acerto",
           "bonus": 0,
-          "advantage": false,
+          "advantage": true,
           "count": 1,
           "perAttackRoll": false,
           "vs": "nenhum",
@@ -105,10 +173,69 @@
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
+        "damage": [
+          {
+            "dice": "",
+            "flat": 0,
+            "attrs": [],
+            "weapon": {
+              "mode": "soma",
+              "multiplier": 1,
+              "attrsBefore": []
+            },
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "da-arma",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          },
+          {
+            "dice": "3d8",
+            "flat": 0,
+            "attrs": [
+              "FDV"
+            ],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Perfurante",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
         "test": null,
         "apply": [],
-        "buff": [],
+        "buff": [
+          {
+            "target": "self",
+            "stat": "rd",
+            "value": 2,
+            "dice": "",
+            "attr": "FDV",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": 1,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "durante a carga (L237, L239, L241, L243)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
         "resource": [],
         "limits": {
           "perTurn": null,
@@ -118,12 +245,20 @@
         },
         "area": null,
         "move": null,
-        "range": null,
-        "requires": [],
-        "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 2 - A RD aumenta para FDV + 2. O dano adicional aumenta para 3d8. 6 PDR."
+        "range": {
+          "m": 30,
+          "target": "inimigo"
+        },
+        "requires": [
+          {
+            "kind": "recurso-minimo",
+            "value": "Constelações: 3 (L231)"
+          }
         ],
+        "choice": [],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração das Estrelas.md:L239; Respiração das Estrelas.md:L233; Respiração das Estrelas.md:L245; Respiração das Estrelas.md:L247; Respiração das Estrelas.md:L249; Respiração das Estrelas.md:L251",
         "note": "Nível 2 - A RD aumenta para FDV + 2. O dano adicional aumenta para 3d8. 6 PDR."
       },
       {
@@ -132,12 +267,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração das Estrelas.md",
+        "mechanic": "ataque",
         "cost": {
           "pdr": 7,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -145,9 +280,9 @@
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
+          "roll": "acerto",
           "bonus": 0,
-          "advantage": false,
+          "advantage": true,
           "count": 1,
           "perAttackRoll": false,
           "vs": "nenhum",
@@ -155,10 +290,69 @@
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
+        "damage": [
+          {
+            "dice": "",
+            "flat": 0,
+            "attrs": [],
+            "weapon": {
+              "mode": "soma",
+              "multiplier": 1,
+              "attrsBefore": []
+            },
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "da-arma",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          },
+          {
+            "dice": "4d8",
+            "flat": 0,
+            "attrs": [
+              "FDV"
+            ],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Perfurante",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
         "test": null,
         "apply": [],
-        "buff": [],
+        "buff": [
+          {
+            "target": "self",
+            "stat": "rd",
+            "value": 4,
+            "dice": "",
+            "attr": "FDV",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": 1,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "durante a carga (L237, L239, L241, L243)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
         "resource": [],
         "limits": {
           "perTurn": null,
@@ -168,12 +362,20 @@
         },
         "area": null,
         "move": null,
-        "range": null,
-        "requires": [],
-        "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 3 - A RD aumenta para FDV + 4. O dano adicional aumenta para 4d8. 7 PDR."
+        "range": {
+          "m": 30,
+          "target": "inimigo"
+        },
+        "requires": [
+          {
+            "kind": "recurso-minimo",
+            "value": "Constelações: 3 (L231)"
+          }
         ],
+        "choice": [],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração das Estrelas.md:L241; Respiração das Estrelas.md:L233; Respiração das Estrelas.md:L245; Respiração das Estrelas.md:L247; Respiração das Estrelas.md:L249; Respiração das Estrelas.md:L251",
         "note": "Nível 3 - A RD aumenta para FDV + 4. O dano adicional aumenta para 4d8. 7 PDR."
       },
       {
@@ -182,12 +384,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração das Estrelas.md",
+        "mechanic": "ataque",
         "cost": {
           "pdr": 8,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -195,9 +397,9 @@
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
+          "roll": "acerto",
           "bonus": 0,
-          "advantage": false,
+          "advantage": true,
           "count": 1,
           "perAttackRoll": false,
           "vs": "nenhum",
@@ -205,10 +407,69 @@
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
+        "damage": [
+          {
+            "dice": "",
+            "flat": 0,
+            "attrs": [],
+            "weapon": {
+              "mode": "soma",
+              "multiplier": 1,
+              "attrsBefore": []
+            },
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "da-arma",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          },
+          {
+            "dice": "6d8",
+            "flat": 0,
+            "attrs": [
+              "FDV"
+            ],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Perfurante",
+            "scope": "alvo",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
         "test": null,
         "apply": [],
-        "buff": [],
+        "buff": [
+          {
+            "target": "self",
+            "stat": "rd",
+            "value": 6,
+            "dice": "",
+            "attr": "FDV",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": 1,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "durante a carga (L237, L239, L241, L243)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
         "resource": [],
         "limits": {
           "perTurn": null,
@@ -218,19 +479,31 @@
         },
         "area": null,
         "move": null,
-        "range": null,
-        "requires": [],
-        "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 4 - A RD aumenta para FDV + 6. O dano adicional aumenta para 6d8. 8 PDR."
+        "range": {
+          "m": 30,
+          "target": "inimigo"
+        },
+        "requires": [
+          {
+            "kind": "recurso-minimo",
+            "value": "Constelações: 3 (L231)"
+          }
         ],
+        "choice": [],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração das Estrelas.md:L243; Respiração das Estrelas.md:L233; Respiração das Estrelas.md:L245; Respiração das Estrelas.md:L247; Respiração das Estrelas.md:L249; Respiração das Estrelas.md:L251",
         "note": "Nível 4 - A RD aumenta para FDV + 6. O dano adicional aumenta para 6d8. 8 PDR."
       }
     ],
     "variants": [],
     "effects": [],
     "uncertain": [],
-    "unresolved": [],
+    "unresolved": [
+      "L237: \"dano máximo dos dados da arma\": o dado da arma não tem valor máximo fixo (maxOnCrit só cobre Acerto Crítico): sem campo.",
+      "L245-L247: a carga usa a Ação Completa no primeiro turno e o disparo a Ação de Ataque no segundo: sem campo de turno de carga.",
+      "L251: o carregamento termina se o praticante ficar Atordoado ou Inconsciente antes do disparo: condição sem campo."
+    ],
     "source": "Respiração das Estrelas.md"
   },
   "folder": "ed06aa77dd53468d",

@@ -1,0 +1,158 @@
+{
+  "_id": "21d2ac610f266124",
+  "_key": "!items!21d2ac610f266124",
+  "name": "Passiva Especial - Dança das Mil Pétalas",
+  "type": "breathing-passive",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_flor.webp",
+  "system": {
+    "breathing": "flores",
+    "order": 1,
+    "name": "Passiva Especial - Dança das Mil Pétalas",
+    "nameJp": "",
+    "sheet": "Respiração das Flores.md:Respiração das Flores.md:L26-L46",
+    "kind": "passiva",
+    "note": "",
+    "effects": [],
+    "uncertain": [],
+    "unresolved": [
+      "L38: a perda de Pétala ao sofrer dano é limitada a uma vez por rodada: perda() não tem limite por rodada.",
+      "L46: os benefícios são cumulativos e dependem da quantidade atual: patamares somam, sem substituição."
+    ],
+    "source": "Respiração das Flores.md:L30;L32;L34;L36;L38;L40;L42;L44;L46",
+    "resources": [
+      {
+        "name": "Pétalas Rubras",
+        "unit": "pétalas",
+        "cap": 6,
+        "gains": [
+          {
+            "when": "acerto",
+            "amount": 1,
+            "faixa": null,
+            "per": null,
+            "damageTypes": [],
+            "condition": "ao acertar pelo menos um ataque de uma Forma (L34)",
+            "bonusIfSwitch": 0
+          },
+          {
+            "when": "esquiva",
+            "amount": 1,
+            "faixa": null,
+            "per": null,
+            "damageTypes": [],
+            "condition": "defesa bem-sucedida com a 2ª ou 6ª Forma (L34)",
+            "bonusIfSwitch": 0
+          },
+          {
+            "when": "acerto-critico",
+            "amount": 1,
+            "faixa": null,
+            "per": null,
+            "damageTypes": [],
+            "condition": "Acerto Crítico (L34); uma mesma ocorrência não concede mais de uma Pétala",
+            "bonusIfSwitch": 0
+          }
+        ],
+        "losses": [
+          {
+            "when": "dano-sofrido",
+            "amount": 1,
+            "condition": "ao sofrer dano de ataque inimigo, no máximo uma vez por rodada (L38)"
+          }
+        ],
+        "spends": [],
+        "tiers": [
+          {
+            "at": 2,
+            "buff": [
+              {
+                "target": "self",
+                "stat": "esquiva",
+                "value": 1,
+                "dice": "",
+                "attr": "",
+                "attrNeg": false,
+                "attrOpt": [],
+                "attrHalf": false,
+                "duration": "combate",
+                "turns": null,
+                "turnsAttr": "",
+                "stacking": "soma",
+                "condition": "2 Pétalas: Broto (L40)",
+                "minBreathingLevel": null,
+                "when": ""
+              }
+            ],
+            "damage": [],
+            "apply": [],
+            "note": ""
+          },
+          {
+            "at": 4,
+            "buff": [
+              {
+                "target": "self",
+                "stat": "acerto",
+                "value": 1,
+                "dice": "",
+                "attr": "",
+                "attrNeg": false,
+                "attrOpt": [],
+                "attrHalf": false,
+                "duration": "combate",
+                "turns": null,
+                "turnsAttr": "",
+                "stacking": "soma",
+                "condition": "4 Pétalas: Florescimento, com técnicas das Flores (L42)",
+                "minBreathingLevel": null,
+                "when": ""
+              }
+            ],
+            "damage": [],
+            "apply": [],
+            "note": ""
+          },
+          {
+            "at": 6,
+            "buff": [],
+            "damage": [
+              {
+                "dice": "1d6",
+                "flat": 0,
+                "attrs": [],
+                "weapon": null,
+                "perUnit": null,
+                "flatPerUnit": 0,
+                "type": "Cortante",
+                "scope": "alvo",
+                "when": "acerto",
+                "perTarget": false,
+                "ignoresResistance": false,
+                "afterMultiplier": false,
+                "trigger": null,
+                "breathingLevel": null,
+                "maxOnCrit": false
+              }
+            ],
+            "apply": [],
+            "note": "6 Pétalas: Pleno Florescimento, o primeiro ataque bem-sucedido de cada turno causa +1d6 Cortante (L44)"
+          }
+        ],
+        "recover": null,
+        "clearsAt": "combate"
+      }
+    ],
+    "states": [],
+    "limits": {
+      "perTurn": null,
+      "perCombat": null,
+      "perRound": 2,
+      "cooldown": null
+    }
+  },
+  "folder": "ebf54b14668a0ee0",
+  "sort": 130,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

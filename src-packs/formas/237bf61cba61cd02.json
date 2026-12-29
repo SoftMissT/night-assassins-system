@@ -3,7 +3,7 @@
   "_key": "!items!237bf61cba61cd02",
   "name": "4º Estilo - Tempestade de Areia",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_areia.webp",
   "system": {
     "breathing": "areia",
     "catalogId": "areia_04",
@@ -11,9 +11,9 @@
     "groupKey": "",
     "variantLabel": "",
     "order": 4,
-    "name": "Tempestade de Areia",
-    "nameJp": "",
-    "sheet": "Respiração da Areia.md:92",
+    "name": "4º Estilo - Tempestade de Areia",
+    "nameJp": "Shi no Kata - Sunaarashi",
+    "sheet": "Respiração da Areia.md:L92-L110",
     "maneuver": {
       "label": "Ataque",
       "mode": "one",
@@ -23,7 +23,8 @@
     },
     "requiredBreathingLevel": 1,
     "levelsShared": true,
-    "note": "Shi no Kata - Sunaarashi Tipo de Manobra: Ataque Custo Fixo: 6 PDR O praticante cria uma tempestade de areia ao redor de um inimigo, comprometendo sua visão e dificultando suas Defesas. O alvo recebe uma penalidade de 1d4 em Esquiva e Bloqueio durante um número de turnos igual à FDV do praticante. A tempestade possui 15 metros de diâmetro e acompanha o inimigo afetado. Ocultação: Enquanto permanecer dentro da tempestade, o praticante da Areia fica Invisível. Ataques Padrão e técnicas de alvo único direcionados a ele falham automaticamente, mas ataques em área ainda poderão atingi-lo. Dissipação: A tempestade termina ao final de sua duração ou caso o inimigo afetado cause, em um único ataque, dano igual ou superior a 10 + VIT do praticante. A penalidade defensiva de 1d4 é determinada na ativação e permanece durante toda a duração da tempestade.",
+    "niveisSaoQuantidade": false,
+    "note": "",
     "levels": [
       {
         "level": 1,
@@ -32,11 +33,11 @@
         "push": null,
         "gap": "",
         "mechanic": "texto",
-        "source": "Respiração da Areia.md",
         "cost": {
           "pdr": 6,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -71,9 +72,11 @@
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: (sem texto)"
+          "Tempestade de Areia: penalidade, ocultação e dissipação sem campo no contrato; ver pendências do Item (L102-L110)."
         ],
-        "note": ""
+        "maneuver": null,
+        "source": "Respiração da Areia.md:L98; Respiração da Areia.md:L100; Respiração da Areia.md:L104; Respiração da Areia.md:L106; Respiração da Areia.md:L108",
+        "note": "Custo Fixo: 6 PDR"
       },
       {
         "level": 2,
@@ -82,11 +85,11 @@
         "push": null,
         "gap": "",
         "mechanic": "texto",
-        "source": "Respiração da Areia.md",
         "cost": {
           "pdr": 6,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -121,9 +124,11 @@
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: (sem texto)"
+          "Tempestade de Areia: penalidade, ocultação e dissipação sem campo no contrato; ver pendências do Item (L102-L110)."
         ],
-        "note": ""
+        "maneuver": null,
+        "source": "Respiração da Areia.md:L98; Respiração da Areia.md:L100; Respiração da Areia.md:L104; Respiração da Areia.md:L106; Respiração da Areia.md:L108",
+        "note": "Custo Fixo: 6 PDR"
       },
       {
         "level": 3,
@@ -132,11 +137,11 @@
         "push": null,
         "gap": "",
         "mechanic": "texto",
-        "source": "Respiração da Areia.md",
         "cost": {
           "pdr": 6,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -171,9 +176,11 @@
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: (sem texto)"
+          "Tempestade de Areia: penalidade, ocultação e dissipação sem campo no contrato; ver pendências do Item (L102-L110)."
         ],
-        "note": ""
+        "maneuver": null,
+        "source": "Respiração da Areia.md:L98; Respiração da Areia.md:L100; Respiração da Areia.md:L104; Respiração da Areia.md:L106; Respiração da Areia.md:L108",
+        "note": "Custo Fixo: 6 PDR"
       },
       {
         "level": 4,
@@ -182,11 +189,11 @@
         "push": null,
         "gap": "",
         "mechanic": "texto",
-        "source": "Respiração da Areia.md",
         "cost": {
           "pdr": 6,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -221,15 +228,23 @@
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: (sem texto)"
+          "Tempestade de Areia: penalidade, ocultação e dissipação sem campo no contrato; ver pendências do Item (L102-L110)."
         ],
-        "note": ""
+        "maneuver": null,
+        "source": "Respiração da Areia.md:L98; Respiração da Areia.md:L100; Respiração da Areia.md:L104; Respiração da Areia.md:L106; Respiração da Areia.md:L108",
+        "note": "Custo Fixo: 6 PDR"
       }
     ],
     "variants": [],
     "effects": [],
     "uncertain": [],
-    "unresolved": [],
+    "unresolved": [
+      "L102: o alvo recebe penalidade de 1d4 em Esquiva e Bloqueio durante um número de turnos igual à FDV do praticante; a penalidade é negativa e é fixada na ativação (sinal e dado de penalidade sem campo).",
+      "L104: a tempestade tem 15 m de diâmetro e acompanha o inimigo afetado: área móvel sem campo.",
+      "L106: enquanto o praticante estiver na tempestade, fica Invisível; ataques padrão e de alvo único contra ele falham, ataques em área ainda acertam (invisibilidade do próprio usuário sem campo).",
+      "L108: a tempestade termina no fim da duração ou se o inimigo causar, em um único ataque, dano igual ou superior a 10 + VIT do praticante: término por dano sem campo.",
+      "L110: a penalidade defensiva de 1d4 é determinada na ativação e permanece durante toda a duração (ver L102): dado de penalidade fora dos dados tipados."
+    ],
     "source": "Respiração da Areia.md"
   },
   "folder": "2c285404b10519f9",

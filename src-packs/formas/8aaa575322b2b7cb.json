@@ -1,9 +1,9 @@
 {
   "_id": "8aaa575322b2b7cb",
   "_key": "!items!8aaa575322b2b7cb",
-  "name": "6ª Forma - Genética Aprimorada - Modo Fortalecimento",
+  "name": "6º Pacto - Genética Aprimorada - Modo Fortalecimento",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_sangue.webp",
   "system": {
     "breathing": "sangue",
     "catalogId": "sangue_07",
@@ -11,7 +11,7 @@
     "groupKey": "sangue.6",
     "variantLabel": "Modo Fortalecimento",
     "order": 6,
-    "name": "6ª Forma - Genética Aprimorada - Modo Fortalecimento",
+    "name": "6º Pacto - Genética Aprimorada - Modo Fortalecimento",
     "nameJp": "Dai Roku Kyotei Kyōka Sareta Iden-gaku",
     "sheet": "Respiração do Sangue.md:L273-L295",
     "maneuver": {
@@ -23,6 +23,7 @@
     },
     "requiredBreathingLevel": 1,
     "levelsShared": false,
+    "niveisSaoQuantidade": false,
     "note": "",
     "levels": [
       {
@@ -36,6 +37,7 @@
           "pdr": 2,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -108,6 +110,7 @@
           "Bloqueio"
         ],
         "unresolved": [],
+        "maneuver": null,
         "source": "Respiração do Sangue.md:L287; Respiração do Sangue.md:L283; Respiração do Sangue.md:L285; Respiração do Sangue.md:L295",
         "note": "Nível 1 - Recebe +1 de Esquiva ou Bloqueio (à escolha) e 1 de redução de dano por acerto redutível. Custo: 2 PDR."
       },
@@ -122,6 +125,7 @@
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -194,6 +198,7 @@
           "Bloqueio"
         ],
         "unresolved": [],
+        "maneuver": null,
         "source": "Respiração do Sangue.md:L289; Respiração do Sangue.md:L283; Respiração do Sangue.md:L285; Respiração do Sangue.md:L295",
         "note": "Nível 2 - Recebe +2 de Esquiva ou Bloqueio (à escolha) e 2 de redução de dano por acerto redutível. Custo: 3 PDR."
       },
@@ -208,6 +213,7 @@
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -282,6 +288,7 @@
         "unresolved": [
           "L291-L293: imune a novas aplicações de Vulnerável e Exaustão durante a duração: imunidade não tipada."
         ],
+        "maneuver": null,
         "source": "Respiração do Sangue.md:L291; Respiração do Sangue.md:L283; Respiração do Sangue.md:L285; Respiração do Sangue.md:L295",
         "note": "Nível 3 - Recebe +2 de Esquiva ou Bloqueio (à escolha) e 2 de redução de dano por acerto redutível. Imune a novas aplicações de Vulnerável e Exaustão provenientes de ataques ou técnicas durante a duração. Custo: 3 PDR."
       },
@@ -296,6 +303,7 @@
           "pdr": 4,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -371,6 +379,7 @@
           "L291-L293: imune a novas aplicações de Vulnerável e Exaustão durante a duração: imunidade não tipada.",
           "L293: deslocamento padrão dobrado: multiplicador de deslocamento não tipado."
         ],
+        "maneuver": null,
         "source": "Respiração do Sangue.md:L293; Respiração do Sangue.md:L283; Respiração do Sangue.md:L285; Respiração do Sangue.md:L295",
         "note": "Nível 4 - Recebe +2 de Esquiva ou Bloqueio (à escolha) e 2 de redução de dano por acerto redutível. É imune a novas aplicações de Vulnerável e Exaustão provenientes de ataques ou técnicas durante o efeito e tem o deslocamento padrão dobrado. Custo: 4 PDR."
       }

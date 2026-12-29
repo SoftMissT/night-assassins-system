@@ -3,7 +3,7 @@
   "_key": "!items!6ee2fbb21a8860fa",
   "name": "5º Estilo - Nostalgia",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_grama.webp",
   "system": {
     "breathing": "grama",
     "catalogId": "grama_05",
@@ -11,9 +11,9 @@
     "groupKey": "",
     "variantLabel": "",
     "order": 5,
-    "name": "Nostalgia",
-    "nameJp": "",
-    "sheet": "Respiração da Grama.md:122",
+    "name": "5º Estilo - Nostalgia",
+    "nameJp": "Go no Kata - Natsukashisa",
+    "sheet": "Respiração da Grama.md:L124-L142",
     "maneuver": {
       "label": "Completa",
       "mode": "one",
@@ -23,7 +23,8 @@
     },
     "requiredBreathingLevel": 1,
     "levelsShared": false,
-    "note": "Go no Kata - Natsukashisa Tipo de Manobra: Completa O praticante entra em uma meditação profunda, harmonizando sua respiração com a natureza para recuperar vitalidade e energia. A meditação começa com uma Ação Completa e deverá permanecer ininterrupta até o início de seu próximo turno. Interrupção: Caso receba qualquer dano antes de concluir a meditação, incluindo Sangramento ou Envenenamento, a técnica será cancelada e não recuperará recursos. Custo de PDR: Não especificado no material original.",
+    "niveisSaoQuantidade": false,
+    "note": "",
     "levels": [
       {
         "level": 1,
@@ -31,12 +32,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Grama.md",
+        "mechanic": "recurso",
         "cost": {
           "pdr": null,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -58,7 +59,40 @@
         "test": null,
         "apply": [],
         "buff": [],
-        "resource": [],
+        "resource": [
+          {
+            "name": "PDR",
+            "target": "self",
+            "gain": 2,
+            "spend": 0,
+            "cap": null,
+            "when": "uso",
+            "per": null,
+            "condition": "ao concluir a meditação: 2 PDR (L132)",
+            "mode": "",
+            "dice": "",
+            "attrs": [],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          },
+          {
+            "name": "PDV",
+            "target": "self",
+            "gain": 2,
+            "spend": 0,
+            "cap": null,
+            "when": "uso",
+            "per": null,
+            "condition": "ao concluir a meditação: 2 PDV (L132)",
+            "mode": "",
+            "dice": "",
+            "attrs": [],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
         "limits": {
           "perTurn": null,
           "perCombat": null,
@@ -70,9 +104,9 @@
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 1 - Recupera 2 PDR e 2 PDV ao concluir a meditação."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração da Grama.md:L132; Respiração da Grama.md:L142",
         "note": "Nível 1 - Recupera 2 PDR e 2 PDV ao concluir a meditação."
       },
       {
@@ -81,12 +115,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Grama.md",
+        "mechanic": "recurso",
         "cost": {
           "pdr": null,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -108,7 +142,40 @@
         "test": null,
         "apply": [],
         "buff": [],
-        "resource": [],
+        "resource": [
+          {
+            "name": "PDR",
+            "target": "self",
+            "gain": 5,
+            "spend": 0,
+            "cap": null,
+            "when": "uso",
+            "per": null,
+            "condition": "ao concluir a meditação: 5 PDR (L134)",
+            "mode": "",
+            "dice": "",
+            "attrs": [],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          },
+          {
+            "name": "PDV",
+            "target": "self",
+            "gain": 5,
+            "spend": 0,
+            "cap": null,
+            "when": "uso",
+            "per": null,
+            "condition": "ao concluir a meditação: 5 PDV (L134)",
+            "mode": "",
+            "dice": "",
+            "attrs": [],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
         "limits": {
           "perTurn": null,
           "perCombat": null,
@@ -120,9 +187,9 @@
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 2 - A recuperação aumenta para 5 PDR e 5 PDV."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração da Grama.md:L134",
         "note": "Nível 2 - A recuperação aumenta para 5 PDR e 5 PDV."
       },
       {
@@ -131,12 +198,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Grama.md",
+        "mechanic": "recurso",
         "cost": {
           "pdr": null,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -158,7 +225,40 @@
         "test": null,
         "apply": [],
         "buff": [],
-        "resource": [],
+        "resource": [
+          {
+            "name": "PDR",
+            "target": "self",
+            "gain": 7,
+            "spend": 0,
+            "cap": null,
+            "when": "uso",
+            "per": null,
+            "condition": "ao concluir a meditação: 7 PDR (L136)",
+            "mode": "",
+            "dice": "",
+            "attrs": [],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          },
+          {
+            "name": "PDV",
+            "target": "self",
+            "gain": 7,
+            "spend": 0,
+            "cap": null,
+            "when": "uso",
+            "per": null,
+            "condition": "ao concluir a meditação: 7 PDV (L136)",
+            "mode": "",
+            "dice": "",
+            "attrs": [],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
         "limits": {
           "perTurn": null,
           "perCombat": null,
@@ -170,9 +270,9 @@
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 3 - A recuperação aumenta para 7 PDR e 7 PDV."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração da Grama.md:L136",
         "note": "Nível 3 - A recuperação aumenta para 7 PDR e 7 PDV."
       },
       {
@@ -181,12 +281,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Grama.md",
+        "mechanic": "recurso",
         "cost": {
           "pdr": null,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -208,7 +308,40 @@
         "test": null,
         "apply": [],
         "buff": [],
-        "resource": [],
+        "resource": [
+          {
+            "name": "PDR",
+            "target": "self",
+            "gain": 10,
+            "spend": 0,
+            "cap": null,
+            "when": "uso",
+            "per": null,
+            "condition": "ao concluir a meditação: 10 PDR (L138)",
+            "mode": "",
+            "dice": "",
+            "attrs": [],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          },
+          {
+            "name": "PDV",
+            "target": "self",
+            "gain": 10,
+            "spend": 0,
+            "cap": null,
+            "when": "uso",
+            "per": null,
+            "condition": "ao concluir a meditação: 10 PDV (L138)",
+            "mode": "",
+            "dice": "",
+            "attrs": [],
+            "spendAll": false,
+            "trigger": null,
+            "breathingLevel": null
+          }
+        ],
         "limits": {
           "perTurn": null,
           "perCombat": null,
@@ -220,18 +353,19 @@
         "range": null,
         "requires": [],
         "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 4 - A recuperação aumenta para 10 PDR e 10 PDV."
-        ],
+        "unresolved": [],
+        "maneuver": null,
+        "source": "Respiração da Grama.md:L138",
         "note": "Nível 4 - A recuperação aumenta para 10 PDR e 10 PDV."
       }
     ],
     "variants": [],
     "effects": [],
-    "uncertain": [
-      "custo de PDR da Forma \"Não especificado no material original\" (L142): PDR nulo, sem valor inventado."
+    "uncertain": [],
+    "unresolved": [
+      "L140: interrupção por qualquer dano (inclusive Sangramento ou Envenenamento) cancela a meditação sem recuperar: condição de interrupção sem campo.",
+      "L142: custo de PDR não especificado na fonte: cost.pdr fica nulo. A recuperação de L132-L138 é ao concluir a meditação (início do próximo turno) e cancela com dano: não é aplicada automaticamente (o cartão mostra o valor)."
     ],
-    "unresolved": [],
     "source": "Respiração da Grama.md"
   },
   "folder": "b8f22d415cdbe802",

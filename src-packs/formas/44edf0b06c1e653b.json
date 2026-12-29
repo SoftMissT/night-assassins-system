@@ -1,0 +1,134 @@
+{
+  "_id": "44edf0b06c1e653b",
+  "_key": "!items!44edf0b06c1e653b",
+  "name": "Passiva Especial - Arte dos Cinco Elementos",
+  "type": "breathing-passive",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_tinta.webp",
+  "system": {
+    "breathing": "tinta",
+    "order": 1,
+    "name": "Passiva Especial - Arte dos Cinco Elementos",
+    "nameJp": "",
+    "sheet": "Respiração da Tinta.md:Respiração da Tinta.md:L15-L59",
+    "kind": "passiva",
+    "note": "",
+    "effects": [],
+    "uncertain": [],
+    "unresolved": [
+      "L25: custo de 2 PDR por Kanji individual e 4 PDR para zona de 3 m de raio: custo fora de Forma sem campo.",
+      "L29: Amarelo - Luz: +2 em Percepção visual: estatística fora de BUFF_STATS (a +1 em primeira Defesa está em states).",
+      "L41: espaços de manutenção por Nível de Personagem (1 a 5 Kanjis, L45-L53): capacidade sem campo de contador (patamares de recurso usam at como quantidade, não como nível).",
+      "L33: Branco - Proteção: Redução de Dano físico igual à FDV, limitada a 4: RD por atributo com teto sem campo.",
+      "L35: Roxo - Caos: ativa a Roleta do Caos uma vez por turno; teste de FDV contra a CD da Tinta quando aplicado direto no inimigo: ver a passiva Roleta do Caos.",
+      "L37: Verde - Vida: 1d4 + metade da FDV no início do turno do aliado, até três recuperações: recuperação periódica com contagem sem campo.",
+      "L39: Vermelho - Força: dano adicional de Concussão igual à FOR, limitado a +4, no primeiro ataque do aliado; em armas ignora 1 de RD física: sem campo.",
+      "L43: manutenção por Nível de Personagem (espaços); Kanjis hostis duram até o fim do próximo turno do alvo: duração por Kanji sem campo.",
+      "L55: Kanjis individuais permanecem até o fim do combate, forem removidos ou substituídos: limpeza por Kanji sem campo (clearsAt cobre o combate).",
+      "L57: zona de 3 m de raio por 4 PDR, dura 2 turnos, afeta aliados e ocupa um espaço; só uma zona por vez: zona sem campo.",
+      "L59: efeitos da mesma cor não se acumulam sobre um mesmo alvo: sem campo."
+    ],
+    "source": "Respiração da Tinta.md:L21;L23;L25;L29;L31;L33;L35;L37;L39;L43;L45;L47;L49;L51;L53;L55;L57;L59",
+    "resources": [],
+    "states": [
+      {
+        "name": "Kanji Azul (Fluxo)",
+        "effects": [
+          {
+            "target": "aliado",
+            "stat": "acerto",
+            "value": 2,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": 1,
+            "turnsAttr": "",
+            "stacking": "nao-acumula",
+            "condition": "Azul - Fluxo: primeiro ataque de cada turno do aliado (L31)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ]
+      },
+      {
+        "name": "Kanji Amarelo (Luz)",
+        "effects": [
+          {
+            "target": "aliado",
+            "stat": "defesa",
+            "value": 1,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": 1,
+            "turnsAttr": "",
+            "stacking": "nao-acumula",
+            "condition": "Amarelo - Luz: +1 na primeira Defesa de cada turno (L29)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ]
+      },
+      {
+        "name": "Kanji Branco (Proteção)",
+        "effects": [
+          {
+            "target": "aliado",
+            "stat": "rd",
+            "value": 0,
+            "dice": "",
+            "attr": "FDV",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "combate",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "nao-acumula",
+            "condition": "Branco - Proteção: RD física igual à FDV do praticante, limitada a 4 (L33)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ]
+      },
+      {
+        "name": "Kanji Vermelho (Força)",
+        "effects": [
+          {
+            "target": "aliado",
+            "stat": "dano-final",
+            "value": 0,
+            "dice": "",
+            "attr": "FOR",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": 1,
+            "turnsAttr": "",
+            "stacking": "nao-acumula",
+            "condition": "Vermelho - Força: Concussão igual à FOR no primeiro ataque bem-sucedido, limitada a +4 (L39)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ]
+      }
+    ],
+    "limits": {
+      "perTurn": null,
+      "perCombat": null,
+      "perRound": null,
+      "cooldown": null
+    }
+  },
+  "folder": "849df7619d38ed0e",
+  "sort": 100,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

@@ -1,7 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import { sourceOpts } from './helpers/source-docs.mjs';
 import { GIFTS, ORIGINS, originMilestones } from '../module/core/progression.mjs';
 import {
     GIFT_TEXTS,
@@ -11,7 +12,6 @@ import {
     originAbilityText,
 } from '../module/core/origin-texts.mjs';
 import { effectHtml } from '../module/core/effect-text.mjs';
-
 const DOCS = fileURLToPath(new URL('../plans/docs-sistema/01 - Regras Base/', import.meta.url));
 const ORIGIN_FILES = {
     origem_artista_marcial: 'Artista Marcial',
@@ -34,7 +34,6 @@ const norm = (t) =>
         .replace(/^(\s*)[*-] /gm, '$1• ')
         .replace(/`([^`\n]+)`/g, '$1')
         .trim();
-
 test('every Origin has rules text at levels 1 and 6, and only those', () => {
     assert.deepEqual(Object.keys(ORIGIN_TEXTS), Object.keys(ORIGINS));
     for (const [id, levels] of Object.entries(ORIGIN_TEXTS)) {
@@ -43,7 +42,6 @@ test('every Origin has rules text at levels 1 and 6, and only those', () => {
             assert.ok(originAbilityText(id, lvl)?.text.length > 40, `${id} ${lvl}`);
     }
 });
-
 test('every Habilidade Especial has text at its levels: Sem Habilidade 1; the others 1, 6 and 12', () => {
     assert.deepEqual(Object.keys(GIFT_TEXTS), Object.keys(GIFTS));
     for (const [id, levels] of Object.entries(GIFT_TEXTS)) {
@@ -58,7 +56,6 @@ test('every Habilidade Especial has text at its levels: Sem Habilidade 1; the ot
         }
     }
 });
-
 test('gift levels unlock by Slayer level; Origin texts pair with originMilestones', () => {
     assert.deepEqual(
         giftMilestones('tsuyoi', 6).map(({ level, name, unlocked }) => [level, name, unlocked]),
@@ -77,7 +74,6 @@ test('gift levels unlock by Slayer level; Origin texts pair with originMilestone
     assert.equal(originAbilityText('origem_samurai', 6).subtitle, 'O Golpe do Desembainhar');
     assert.equal(originAbilityText('origem_corsario', 1).subtitle, 'A Arte do Golpe Sujo');
 });
-
 test('legacy vanilla ids and empty ids yield no text and do not throw', () => {
     for (const id of [
         'vanilla_aldeao',
@@ -93,7 +89,6 @@ test('legacy vanilla ids and empty ids yield no text and do not throw', () => {
     }
     assert.equal(originAbilityText('origem_ninja', 12), null, 'no Origin ability at 12');
 });
-
 test('rendered texts are escaped HTML with no raw markdown markers', () => {
     const html = effectHtml(GIFT_TEXTS.marca_do_destino[12].text);
     assert.match(html, /<h4 class="nas-eff-h">Custo A Marca é Visível<\/h4>/);
@@ -106,7 +101,6 @@ test('rendered texts are escaped HTML with no raw markdown markers', () => {
     assert.equal(all.length, 12 * 2 + 1 + 9 * 3);
     for (const { text } of all) assert.ok(!/\*|`|###/.test(effectHtml(text)), text.slice(0, 40));
 });
-
 test('creation wizard: level-1 Origin and Habilidade Especial texts, escaped like the sheet', () => {
     for (const originId of Object.keys(ORIGINS)) {
         for (const giftId of Object.keys(GIFTS)) {
@@ -136,12 +130,15 @@ test('creation wizard: level-1 Origin and Habilidade Especial texts, escaped lik
     ]) {
         assert.deepEqual(
             creationLevelOneTexts(id, id),
-            { originSubtitle: '', originHtml: '', giftHtml: '' },
+            {
+                originSubtitle: '',
+                originHtml: '',
+                giftHtml: '',
+            },
             String(id)
         );
     }
 });
-
 test('creation template shows the level-1 texts unescaped only from the pre-rendered fields; gift.effect is gone', () => {
     const hbs = read(
         fileURLToPath(new URL('../templates/apps/slayer-creation.hbs', import.meta.url))
@@ -154,7 +151,6 @@ test('creation template shows the level-1 texts unescaped only from the pre-rend
     const app = read(fileURLToPath(new URL('../module/apps/slayer-creation.mjs', import.meta.url)));
     assert.match(app, /levelOne: creationLevelOneTexts\(s\.originId, s\.gift\)/);
 });
-
 test('Marca do Destino 12 carries the Custo section and leaves out the Marca do Caçador interactions', () => {
     const t = GIFT_TEXTS.marca_do_destino[12].text;
     assert.ok(t.includes('### Custo A Marca é Visível'));
@@ -167,7 +163,6 @@ test('Marca do Destino 12 carries the Custo section and leaves out the Marca do 
     ])
         assert.ok(!t.includes(excluded), excluded);
 });
-
 test('Tsuyoi keeps the table (+2/+3/+4) and the PDV calculation is untouched by the texts', () => {
     assert.match(GIFT_TEXTS.tsuyoi[1].text, /^\+2 PDV máximo por nível/);
     assert.match(GIFT_TEXTS.tsuyoi[6].text, /\+3 PDV\/nível/);
@@ -177,11 +172,9 @@ test('Tsuyoi keeps the table (+2/+3/+4) and the PDV calculation is untouched by 
         'the loose note below the table is not used'
     );
 });
-
-const originDocs = existsSync(`${DOCS}Origens`);
 test(
     "Origin texts match the 'Habilidades Especiais' section of each Origin file verbatim",
-    { skip: !originDocs && 'plans/docs-sistema ausente (pasta ignorada pelo git)' },
+    sourceOpts(),
     () => {
         for (const [id, file] of Object.entries(ORIGIN_FILES)) {
             const md = read(`${DOCS}Origens/${file}.md`);
@@ -212,11 +205,9 @@ test(
         }
     }
 );
-
-const giftDoc = existsSync(`${DOCS}Habilidades Especiais.md`);
 test(
     'Habilidade Especial texts match the level tables of Habilidades Especiais.md',
-    { skip: !giftDoc && 'plans/docs-sistema ausente (pasta ignorada pelo git)' },
+    sourceOpts(),
     () => {
         const md = read(`${DOCS}Habilidades Especiais.md`);
         const rows = md
@@ -234,7 +225,10 @@ test(
                 .filter((r) => r.length === 3)
                 .map(([lvl, name, effect]) => [
                     name.replace(/\*\*/g, ''),
-                    { lvl: lvl.replace(/\*\*/g, ''), effect },
+                    {
+                        lvl: lvl.replace(/\*\*/g, ''),
+                        effect,
+                    },
                 ])
         );
         for (const [id, levels] of Object.entries(GIFT_TEXTS)) {

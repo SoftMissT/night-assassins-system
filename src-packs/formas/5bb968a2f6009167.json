@@ -1,9 +1,9 @@
 {
   "_id": "5bb968a2f6009167",
   "_key": "!items!5bb968a2f6009167",
-  "name": "4ª Forma - Tempestade Crescente de Poeira - 1º Uso - Ofensiva Crescente",
+  "name": "4º Estilo - Tempestade Crescente de Poeira - 1º Uso - Ofensiva Crescente",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_vento.webp",
   "system": {
     "breathing": "vento",
     "catalogId": "vento_05",
@@ -11,7 +11,7 @@
     "groupKey": "vento.4",
     "variantLabel": "1º Uso - Ofensiva Crescente",
     "order": 4,
-    "name": "4ª Forma - Tempestade Crescente de Poeira - 1º Uso - Ofensiva Crescente",
+    "name": "4º Estilo - Tempestade Crescente de Poeira - 1º Uso - Ofensiva Crescente",
     "nameJp": "Shi no Kata - Shōjō Sajinran",
     "sheet": "Respiração do Vento.md:L284-L312",
     "maneuver": {
@@ -23,6 +23,7 @@
     },
     "requiredBreathingLevel": 1,
     "levelsShared": false,
+    "niveisSaoQuantidade": false,
     "note": "",
     "levels": [
       {
@@ -36,6 +37,7 @@
           "pdr": 4,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -89,6 +91,7 @@
         "unresolved": [
           "L300: \"interrupção de cura\" mapeada para supressao_cura (statuses.mjs). Equivalência a confirmar; a restrição só impede ações de recuperação de PDV (L310)."
         ],
+        "maneuver": null,
         "source": "Respiração do Vento.md:L294; Respiração do Vento.md:L296; Respiração do Vento.md:L298; Respiração do Vento.md:L300; Respiração do Vento.md:L302; Respiração do Vento.md:L310; Respiração do Vento.md:L312",
         "note": "1º Uso - Ofensiva Crescente"
       },
@@ -103,6 +106,7 @@
           "pdr": 4,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -156,6 +160,7 @@
         "unresolved": [
           "L300: \"interrupção de cura\" mapeada para supressao_cura (statuses.mjs). Equivalência a confirmar."
         ],
+        "maneuver": null,
         "source": "Respiração do Vento.md:L294; Respiração do Vento.md:L296; Respiração do Vento.md:L298; Respiração do Vento.md:L300; Respiração do Vento.md:L304; Respiração do Vento.md:L310; Respiração do Vento.md:L312",
         "note": "1º Uso - Ofensiva Crescente"
       },
@@ -170,6 +175,7 @@
           "pdr": 5,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -224,6 +230,7 @@
           "L300: \"interrupção de cura\" mapeada para supressao_cura (statuses.mjs). Equivalência a confirmar.",
           "L306: +2 PDK por Kekkijutsu enquanto a interrupção estiver ativa; o contrato ainda não tem campo de custo de Kekkijutsu."
         ],
+        "maneuver": null,
         "source": "Respiração do Vento.md:L294; Respiração do Vento.md:L296; Respiração do Vento.md:L298; Respiração do Vento.md:L300; Respiração do Vento.md:L306; Respiração do Vento.md:L310; Respiração do Vento.md:L312",
         "note": "1º Uso - Ofensiva Crescente"
       },
@@ -238,6 +245,7 @@
           "pdr": 5,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -292,6 +300,7 @@
           "L300: \"interrupção de cura\" mapeada para supressao_cura (statuses.mjs). Equivalência a confirmar.",
           "L308: aumento do custo de Kekkijutsus (+2 PDK) mantido; o contrato ainda não tem campo de custo de Kekkijutsu."
         ],
+        "maneuver": null,
         "source": "Respiração do Vento.md:L294; Respiração do Vento.md:L296; Respiração do Vento.md:L298; Respiração do Vento.md:L300; Respiração do Vento.md:L308; Respiração do Vento.md:L310; Respiração do Vento.md:L312",
         "note": "1º Uso - Ofensiva Crescente"
       }

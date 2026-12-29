@@ -1,0 +1,44 @@
+{
+  "_id": "af300e0951bb1bcc",
+  "_key": "!items!af300e0951bb1bcc",
+  "name": "Passiva Especial - Vínculo Inquebrável - Força da Matilha",
+  "type": "breathing-passive",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_lobo.webp",
+  "system": {
+    "breathing": "lobo",
+    "order": 4,
+    "name": "Passiva Especial - Vínculo Inquebrável - Força da Matilha",
+    "nameJp": "",
+    "sheet": "Respiração do Lobo.md:Respiração do Lobo.md:L186-L198",
+    "kind": "passiva",
+    "note": "",
+    "effects": [
+      {
+        "name": "Integrante permanente",
+        "note": "o familiar recebe os bônus de característica da 1ª Forma (Força da Matilha) a até 9 m, sem ocupar vaga de aliado beneficiado (L192-L194)"
+      },
+      {
+        "name": "Formas faltam na fonte",
+        "note": "L202-L234: as demais 7 Formas (1ª, 2ª, 3ª, 5ª, 6ª, 7ª e 8ª) faltam na fonte (apenas citadas em Interação com as Formas, sem níveis nem custos)."
+      }
+    ],
+    "uncertain": [],
+    "unresolved": [
+      "L196: os bônus da 1ª Forma valem para os testes e efeitos da característica escolhida; as demais 7 Formas (1ª, 2ª, 3ª, 5ª, 6ª, 7ª e 8ª) faltam na fonte (L202-L234)."
+    ],
+    "source": "Respiração do Lobo.md:L190;L192;L194;L196;L198",
+    "resources": [],
+    "states": [],
+    "limits": {
+      "perTurn": null,
+      "perCombat": null,
+      "perRound": null,
+      "cooldown": null
+    }
+  },
+  "folder": "9ce96fe9e40ac2c5",
+  "sort": 40,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

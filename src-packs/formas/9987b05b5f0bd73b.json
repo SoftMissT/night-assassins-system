@@ -1,19 +1,19 @@
 {
   "_id": "9987b05b5f0bd73b",
   "_key": "!items!9987b05b5f0bd73b",
-  "name": "3º Estilo Brilho da Meia-Noite",
+  "name": "3º Estilo - Brilho da Meia-Noite",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_vagalume.webp",
   "system": {
     "breathing": "vagalume",
     "catalogId": "vagalume_04",
     "itemKey": "vagalume.3",
-    "groupKey": "",
+    "groupKey": "vagalume.3",
     "variantLabel": "",
     "order": 3,
-    "name": "Estilo Brilho da Meia-Noite",
-    "nameJp": "",
-    "sheet": "Respiração do Vagalume.md:91",
+    "name": "3º Estilo - Brilho da Meia-Noite",
+    "nameJp": "San no Kata Mayonaka no Kagayaki",
+    "sheet": "Respiração do Vagalume.md:L91-L103",
     "maneuver": {
       "label": "Completa",
       "mode": "one",
@@ -23,7 +23,8 @@
     },
     "requiredBreathingLevel": 1,
     "levelsShared": false,
-    "note": "San no Kata Mayonaka no Kagayaki Tipo de Manobra: Completa O usuário cessa todo movimento e entra em completa tranquilidade, defletindo, bloqueando e cortando qualquer ataque com velocidade imperceptível. Golpes rápidos e numerosos podem ultrapassar o limite de ataques cobertos. Nível · Bônus de Esquiva · Limite de Ataques Cobertos · Custo",
+    "niveisSaoQuantidade": false,
+    "note": "",
     "levels": [
       {
         "level": 1,
@@ -31,12 +32,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Vagalume.md",
+        "mechanic": "utilidade",
         "cost": {
           "pdr": 2,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -57,7 +58,25 @@
         "damage": [],
         "test": null,
         "apply": [],
-        "buff": [],
+        "buff": [
+          {
+            "target": "self",
+            "stat": "esquiva",
+            "value": 2,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "bônus de Esquiva contra até 2 ataques (limite de ataques cobertos, L100)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
         "resource": [],
         "limits": {
           "perTurn": null,
@@ -71,8 +90,10 @@
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 1 · +2 · 2 ataques · 2 PDR"
+          "L100: limite de ataques cobertos (2) sem campo no contrato: o bônus de Esquiva vale só para esse número de ataques."
         ],
+        "maneuver": null,
+        "source": "Respiração do Vagalume.md:L100; Respiração do Vagalume.md:L94; Respiração do Vagalume.md:L96; Respiração do Vagalume.md:L98",
         "note": "Nível 1 · +2 · 2 ataques · 2 PDR"
       },
       {
@@ -81,12 +102,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Vagalume.md",
+        "mechanic": "utilidade",
         "cost": {
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -107,7 +128,25 @@
         "damage": [],
         "test": null,
         "apply": [],
-        "buff": [],
+        "buff": [
+          {
+            "target": "self",
+            "stat": "esquiva",
+            "value": 2,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "bônus de Esquiva contra até 3 ataques (limite de ataques cobertos, L101)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
         "resource": [],
         "limits": {
           "perTurn": null,
@@ -121,8 +160,10 @@
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 2 · +2 · 3 ataques · 3 PDR"
+          "L101: limite de ataques cobertos (3) sem campo no contrato: o bônus de Esquiva vale só para esse número de ataques."
         ],
+        "maneuver": null,
+        "source": "Respiração do Vagalume.md:L101; Respiração do Vagalume.md:L94; Respiração do Vagalume.md:L96; Respiração do Vagalume.md:L98",
         "note": "Nível 2 · +2 · 3 ataques · 3 PDR"
       },
       {
@@ -131,12 +172,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Vagalume.md",
+        "mechanic": "utilidade",
         "cost": {
           "pdr": 4,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -157,7 +198,25 @@
         "damage": [],
         "test": null,
         "apply": [],
-        "buff": [],
+        "buff": [
+          {
+            "target": "self",
+            "stat": "esquiva",
+            "value": 3,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "bônus de Esquiva contra até 4 ataques (limite de ataques cobertos, L102)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
         "resource": [],
         "limits": {
           "perTurn": null,
@@ -171,8 +230,10 @@
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 3 · +3 · 4 ataques · 4 PDR"
+          "L102: limite de ataques cobertos (4) sem campo no contrato: o bônus de Esquiva vale só para esse número de ataques."
         ],
+        "maneuver": null,
+        "source": "Respiração do Vagalume.md:L102; Respiração do Vagalume.md:L94; Respiração do Vagalume.md:L96; Respiração do Vagalume.md:L98",
         "note": "Nível 3 · +3 · 4 ataques · 4 PDR"
       },
       {
@@ -181,12 +242,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração do Vagalume.md",
+        "mechanic": "utilidade",
         "cost": {
           "pdr": 5,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -207,7 +268,25 @@
         "damage": [],
         "test": null,
         "apply": [],
-        "buff": [],
+        "buff": [
+          {
+            "target": "self",
+            "stat": "esquiva",
+            "value": 3,
+            "dice": "",
+            "attr": "",
+            "attrNeg": false,
+            "attrOpt": [],
+            "attrHalf": false,
+            "duration": "turno",
+            "turns": null,
+            "turnsAttr": "",
+            "stacking": "soma",
+            "condition": "bônus de Esquiva contra até 5 ataques (limite de ataques cobertos, L103)",
+            "minBreathingLevel": null,
+            "when": ""
+          }
+        ],
         "resource": [],
         "limits": {
           "perTurn": null,
@@ -221,230 +300,19 @@
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 4 · +3 · 5 ataques · 5 PDR"
+          "L103: limite de ataques cobertos (5) sem campo no contrato: o bônus de Esquiva vale só para esse número de ataques."
         ],
+        "maneuver": null,
+        "source": "Respiração do Vagalume.md:L103; Respiração do Vagalume.md:L94; Respiração do Vagalume.md:L96; Respiração do Vagalume.md:L98",
         "note": "Nível 4 · +3 · 5 ataques · 5 PDR"
       }
     ],
-    "variants": [
-      {
-        "label": "Variação Brilho da Luz do Dia",
-        "maneuver": {
-          "label": "Completa + Única",
-          "mode": "and",
-          "keys": [
-            "completa",
-            "única"
-          ]
-        },
-        "levels": [
-          {
-            "level": 1,
-            "remove": [],
-            "immunity": [],
-            "push": null,
-            "gap": "",
-            "mechanic": "texto",
-            "source": "Respiração do Vagalume.md",
-            "cost": {
-              "pdr": 8,
-              "pdrVariable": null,
-              "pdrCondition": "sempre",
-              "extras": [],
-              "upkeep": null,
-              "pdv": null
-            },
-            "attack": {
-              "attrs": [],
-              "critMin": null,
-              "roll": "nenhum",
-              "bonus": 0,
-              "advantage": false,
-              "count": 1,
-              "perAttackRoll": false,
-              "vs": "nenhum",
-              "critical": "nenhum",
-              "extraAttacks": 0,
-              "conditionalBonus": []
-            },
-            "damage": [],
-            "test": null,
-            "apply": [],
-            "buff": [],
-            "resource": [],
-            "limits": {
-              "perTurn": null,
-              "perCombat": null,
-              "perRound": null,
-              "cooldown": null
-            },
-            "area": null,
-            "move": null,
-            "range": null,
-            "requires": [],
-            "choice": [],
-            "unresolved": [
-              "texto da fase 2, ainda não tipado: (sem texto)"
-            ],
-            "note": ""
-          },
-          {
-            "level": 2,
-            "remove": [],
-            "immunity": [],
-            "push": null,
-            "gap": "",
-            "mechanic": "texto",
-            "source": "Respiração do Vagalume.md",
-            "cost": {
-              "pdr": 8,
-              "pdrVariable": null,
-              "pdrCondition": "sempre",
-              "extras": [],
-              "upkeep": null,
-              "pdv": null
-            },
-            "attack": {
-              "attrs": [],
-              "critMin": null,
-              "roll": "nenhum",
-              "bonus": 0,
-              "advantage": false,
-              "count": 1,
-              "perAttackRoll": false,
-              "vs": "nenhum",
-              "critical": "nenhum",
-              "extraAttacks": 0,
-              "conditionalBonus": []
-            },
-            "damage": [],
-            "test": null,
-            "apply": [],
-            "buff": [],
-            "resource": [],
-            "limits": {
-              "perTurn": null,
-              "perCombat": null,
-              "perRound": null,
-              "cooldown": null
-            },
-            "area": null,
-            "move": null,
-            "range": null,
-            "requires": [],
-            "choice": [],
-            "unresolved": [
-              "texto da fase 2, ainda não tipado: (sem texto)"
-            ],
-            "note": ""
-          },
-          {
-            "level": 3,
-            "remove": [],
-            "immunity": [],
-            "push": null,
-            "gap": "",
-            "mechanic": "texto",
-            "source": "Respiração do Vagalume.md",
-            "cost": {
-              "pdr": 8,
-              "pdrVariable": null,
-              "pdrCondition": "sempre",
-              "extras": [],
-              "upkeep": null,
-              "pdv": null
-            },
-            "attack": {
-              "attrs": [],
-              "critMin": null,
-              "roll": "nenhum",
-              "bonus": 0,
-              "advantage": false,
-              "count": 1,
-              "perAttackRoll": false,
-              "vs": "nenhum",
-              "critical": "nenhum",
-              "extraAttacks": 0,
-              "conditionalBonus": []
-            },
-            "damage": [],
-            "test": null,
-            "apply": [],
-            "buff": [],
-            "resource": [],
-            "limits": {
-              "perTurn": null,
-              "perCombat": null,
-              "perRound": null,
-              "cooldown": null
-            },
-            "area": null,
-            "move": null,
-            "range": null,
-            "requires": [],
-            "choice": [],
-            "unresolved": [
-              "texto da fase 2, ainda não tipado: (sem texto)"
-            ],
-            "note": ""
-          },
-          {
-            "level": 4,
-            "remove": [],
-            "immunity": [],
-            "push": null,
-            "gap": "",
-            "mechanic": "texto",
-            "source": "Respiração do Vagalume.md",
-            "cost": {
-              "pdr": 8,
-              "pdrVariable": null,
-              "pdrCondition": "sempre",
-              "extras": [],
-              "upkeep": null,
-              "pdv": null
-            },
-            "attack": {
-              "attrs": [],
-              "critMin": null,
-              "roll": "nenhum",
-              "bonus": 0,
-              "advantage": false,
-              "count": 1,
-              "perAttackRoll": false,
-              "vs": "nenhum",
-              "critical": "nenhum",
-              "extraAttacks": 0,
-              "conditionalBonus": []
-            },
-            "damage": [],
-            "test": null,
-            "apply": [],
-            "buff": [],
-            "resource": [],
-            "limits": {
-              "perTurn": null,
-              "perCombat": null,
-              "perRound": null,
-              "cooldown": null
-            },
-            "area": null,
-            "move": null,
-            "range": null,
-            "requires": [],
-            "choice": [],
-            "unresolved": [
-              "texto da fase 2, ainda não tipado: (sem texto)"
-            ],
-            "note": ""
-          }
-        ],
-        "note": "San no Kata Nikkō Kagayaki Tipo de Manobra: Completa + Única Custo Fixo: 8 PDR Variação ofensiva do Brilho da Meia-Noite. O usuário inicia a 3ª Forma e aparece repentinamente atrás do oponente (sem gastar o PDR do Meia-Noite), desencadeando uma barragem retardada de golpes que lacera o inimigo antes de invocar vagalumes que atacam com tremenda força. O inimigo ainda pode usar esquiva ou bloqueio e os ataques ainda precisam ser desferidos. [!tip] Bônus por Uso Anterior Caso já tenha utilizado o 3º Estilo comum neste combate, além da oportunidade de 5 ataques, ganha um bônus de acerto igual aos bônus de esquiva da variação comum trocando Esquiva por Acerto preservando o limite de ataques que mantém o bônus. [!warning] Acúmulos por Acerto Não se Somam O número de Centelhas aplicadas é igual ao número de acertos acumulados. Os acúmulos de cada acerto não se somam entre si. Acertos · Dano · Centelhas Aplicadas 1 · 1d4 + 1 · 2 2 · 2d4 + 2 · 3 3 · 3d4 + 4 · 4 4 · 4d4 + 8 · 5 5 · 5d4 + 10 · 6"
-      }
-    ],
+    "variants": [],
     "effects": [],
     "uncertain": [],
-    "unresolved": [],
+    "unresolved": [
+      "L96: o usuário para todo movimento e defende, bloqueia e corta com velocidade imperceptível; golpes numerosos podem passar do limite de ataques cobertos (regra de limite sem campo)."
+    ],
     "source": "Respiração do Vagalume.md"
   },
   "folder": "bef6726cec78c634",

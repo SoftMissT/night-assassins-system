@@ -3,7 +3,7 @@
   "_key": "!items!8bcf572120829d5d",
   "name": "1ª Forma - Metalizado",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_metal.webp",
   "system": {
     "breathing": "metal",
     "catalogId": "metal_01",
@@ -23,6 +23,7 @@
     },
     "requiredBreathingLevel": 1,
     "levelsShared": false,
+    "niveisSaoQuantidade": false,
     "note": "",
     "levels": [
       {
@@ -36,6 +37,7 @@
           "pdr": 2,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -88,6 +90,7 @@
         "requires": [],
         "choice": [],
         "unresolved": [],
+        "maneuver": null,
         "source": "Respiração do Metal.md:L87; Respiração do Metal.md:L81; Respiração do Metal.md:L83; Respiração do Metal.md:L91; Respiração do Metal.md:L93",
         "note": "Nível 1 - Ganha bônus de Bloqueio igual à metade da VIT, arredondada para cima, durante 2 turnos. 2 PDR."
       },
@@ -102,6 +105,7 @@
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -154,6 +158,7 @@
         "requires": [],
         "choice": [],
         "unresolved": [],
+        "maneuver": null,
         "source": "Respiração do Metal.md:L88; Respiração do Metal.md:L81; Respiração do Metal.md:L83; Respiração do Metal.md:L91; Respiração do Metal.md:L93",
         "note": "Nível 2 - Ganha bônus de Bloqueio igual à VIT durante 2 turnos. 3 PDR."
       },
@@ -168,6 +173,7 @@
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -220,6 +226,7 @@
         "requires": [],
         "choice": [],
         "unresolved": [],
+        "maneuver": null,
         "source": "Respiração do Metal.md:L89; Respiração do Metal.md:L81; Respiração do Metal.md:L83; Respiração do Metal.md:L91; Respiração do Metal.md:L93",
         "note": "Nível 3 - Ganha bônus de Bloqueio igual à VIT durante 3 turnos. 3 PDR."
       },
@@ -234,6 +241,7 @@
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -286,6 +294,7 @@
         "requires": [],
         "choice": [],
         "unresolved": [],
+        "maneuver": null,
         "source": "Respiração do Metal.md:L90; Respiração do Metal.md:L81; Respiração do Metal.md:L83; Respiração do Metal.md:L91; Respiração do Metal.md:L93",
         "note": "Nível 4 - Ganha bônus de Bloqueio igual à VIT durante 4 turnos. 3 PDR."
       }

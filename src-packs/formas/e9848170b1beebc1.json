@@ -1,0 +1,40 @@
+{
+  "_id": "e9848170b1beebc1",
+  "_key": "!items!e9848170b1beebc1",
+  "name": "Passiva Especial - Regras Gerais da Respiração do Eclipse",
+  "type": "breathing-passive",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_eclipse.webp",
+  "system": {
+    "breathing": "eclipse",
+    "order": 3,
+    "name": "Passiva Especial - Regras Gerais da Respiração do Eclipse",
+    "nameJp": "",
+    "sheet": "Respiração do Eclipse.md:Respiração do Eclipse.md:L473-L525",
+    "kind": "regra",
+    "note": "",
+    "effects": [],
+    "uncertain": [],
+    "unresolved": [
+      "L477-L485: a União Solar-Lunar e o Pseudo-Anoitecer usam a Reação; Luz e Sombra usa Ação de Ataque; Eclipse Escaldante usa Ação Única; Eclipse Verdadeiro usa Ação Completa só na ativação; nenhuma Forma concede Ação Única adicional.",
+      "L489-L495: dados adicionais de amplificação valem uma vez por efeito; ampliar uma técnica não concede novos efeitos de contato, Marcas, Sangramentos ou status; Acertos Críticos não geram ataques adicionais.",
+      "L499: bônus de Acerto ou Defesa da própria Respiração não passam de +2 na mesma rolagem, salvo quando a Forma disser outro valor.",
+      "L501-L503: uma União Solar-Lunar não amplia outra, nem o Eclipse Verdadeiro; ativações repetidas não acumulam bônus.",
+      "L507-L511: Supressão (impede Kekkijutsus) é diferente da condição Suprimido; Eclipse Escaldante aplica Supressão.",
+      "L515-L525: o Eclipse Verdadeiro dura três turnos do praticante (incluindo a ativação); as fases avançam no início de cada turno; somente um Eclipse ativo por praticante; não gera luz solar verdadeira."
+    ],
+    "source": "Respiração do Eclipse.md:L477;L479;L481;L483;L485;L489;L491;L493;L495;L499;L501;L503;L507;L509;L511;L515;L517;L519;L521;L523;L525",
+    "resources": [],
+    "states": [],
+    "limits": {
+      "perTurn": null,
+      "perCombat": null,
+      "perRound": null,
+      "cooldown": null
+    }
+  },
+  "folder": "86afac68038de8eb",
+  "sort": 80,
+  "flags": {},
+  "effects": [],
+  "_stats": {}
+}

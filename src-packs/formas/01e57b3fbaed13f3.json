@@ -3,7 +3,7 @@
   "_key": "!items!01e57b3fbaed13f3",
   "name": "6ª Forma - Tudo É uma Questão de Perspectiva",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_luz.webp",
   "system": {
     "breathing": "luz",
     "catalogId": "luz_07",
@@ -11,9 +11,9 @@
     "groupKey": "",
     "variantLabel": "",
     "order": 6,
-    "name": "Tudo É uma Questão de Perspectiva",
-    "nameJp": "",
-    "sheet": "Respiração da Luz.md:180",
+    "name": "6ª Forma - Tudo É uma Questão de Perspectiva",
+    "nameJp": "Roku no Kata - Subete wa Mikata no Mondai",
+    "sheet": "Respiração da Luz.md:L180-L212",
     "maneuver": {
       "label": "Completa + Especial + Única",
       "mode": "and",
@@ -25,7 +25,8 @@
     },
     "requiredBreathingLevel": 3,
     "levelsShared": false,
-    "note": "Roku no Kata - Subete wa Mikata no Mondai Tipo de Manobra: Completa + Especial + Única O praticante movimenta-se rapidamente ao redor de seus aliados, deixando rastros luminosos que confundem seus inimigos e alteram a percepção dos ataques. Ao executar a técnica, deverá escolher um dos dois efeitos abaixo.",
+    "niveisSaoQuantidade": false,
+    "note": "",
     "levels": [
       {
         "level": 1,
@@ -38,6 +39,7 @@
           "pdr": null,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -72,8 +74,9 @@
         "requires": [],
         "choice": [],
         "unresolved": [],
-        "source": "Respiração da Luz.md",
-        "note": "Nível 1 - Não é possível utilizar esta técnica."
+        "source": "Respiração da Luz.md:L190; Respiração da Luz.md:L188",
+        "note": "Nível 1 - Não é possível utilizar esta técnica.",
+        "maneuver": null
       },
       {
         "level": 2,
@@ -86,6 +89,7 @@
           "pdr": null,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -120,8 +124,9 @@
         "requires": [],
         "choice": [],
         "unresolved": [],
-        "source": "Respiração da Luz.md",
-        "note": "Nível 2 - Não é possível utilizar esta técnica."
+        "source": "Respiração da Luz.md:L192; Respiração da Luz.md:L188",
+        "note": "Nível 2 - Não é possível utilizar esta técnica.",
+        "maneuver": null
       },
       {
         "level": 3,
@@ -130,11 +135,11 @@
         "push": null,
         "gap": "",
         "mechanic": "texto",
-        "source": "Respiração da Luz.md",
         "cost": {
           "pdr": 4,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -167,10 +172,16 @@
         "move": null,
         "range": null,
         "requires": [],
-        "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 3 - Escolhe entre recuperar SAB + INT de PDV dos aliados afetados por Dano Necrótico ou transformar Acertos Críticos inimigos em Erros Críticos durante 3 turnos. 4 PDR."
+        "choice": [
+          "Efeito A: recuperar SAB + INT de PDV de aliados com Dano Necrótico",
+          "Efeito B: Reversão de Críticos por 3 turnos"
         ],
+        "unresolved": [
+          "L194: escolhe um dos dois efeitos: Cura Necrótica (SAB + INT de PDV) ou Reversão de Críticos por 3 turnos (inimigos a até 6 m).",
+          "L212: consome Movimento, Ataque, Especial e Única, preservando a Reação: sem campo."
+        ],
+        "maneuver": null,
+        "source": "Respiração da Luz.md:L194; Respiração da Luz.md:L188; Respiração da Luz.md:L198; Respiração da Luz.md:L200; Respiração da Luz.md:L202; Respiração da Luz.md:L204; Respiração da Luz.md:L206; Respiração da Luz.md:L208; Respiração da Luz.md:L210; Respiração da Luz.md:L212",
         "note": "Nível 3 - Escolhe entre recuperar SAB + INT de PDV dos aliados afetados por Dano Necrótico ou transformar Acertos Críticos inimigos em Erros Críticos durante 3 turnos. 4 PDR."
       },
       {
@@ -180,11 +191,11 @@
         "push": null,
         "gap": "",
         "mechanic": "texto",
-        "source": "Respiração da Luz.md",
         "cost": {
           "pdr": 6,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -217,26 +228,27 @@
         "move": null,
         "range": null,
         "requires": [],
-        "choice": [],
-        "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 4 - A recuperação aumenta para SAB + INT + CAR de PDV. A duração da reversão de críticos aumenta para 5 turnos. 6 PDR."
+        "choice": [
+          "Efeito A: recuperar SAB + INT + CAR de PDV de aliados com Dano Necrótico",
+          "Efeito B: Reversão de Críticos por 5 turnos"
         ],
+        "unresolved": [
+          "L196: escolhe um dos dois efeitos: Cura Necrótica (SAB + INT + CAR de PDV) ou Reversão de Críticos por 5 turnos.",
+          "L212: consome Movimento, Ataque, Especial e Única, preservando a Reação: sem campo."
+        ],
+        "maneuver": null,
+        "source": "Respiração da Luz.md:L196; Respiração da Luz.md:L188; Respiração da Luz.md:L198; Respiração da Luz.md:L200; Respiração da Luz.md:L202; Respiração da Luz.md:L204; Respiração da Luz.md:L206; Respiração da Luz.md:L208; Respiração da Luz.md:L210; Respiração da Luz.md:L212",
         "note": "Nível 4 - A recuperação aumenta para SAB + INT + CAR de PDV. A duração da reversão de críticos aumenta para 5 turnos. 6 PDR."
       }
     ],
     "variants": [],
-    "effects": [
-      {
-        "name": "Efeito A - Cura Necrótica",
-        "note": "Aliados a até 6m que tenham sofrido Dano Necrótico recuperam a quantidade de PDV indicada. A recuperação acontece uma vez, no momento da ativação da técnica."
-      },
-      {
-        "name": "Efeito B - Reversão de Críticos",
-        "note": "Durante a duração da técnica, o primeiro Acerto Crítico realizado por cada inimigo afetado em uma rodada será transformado em Erro Crítico. Os inimigos deverão estar a até 6m do praticante no momento da ativação. A reversão não modifica ataques que já tenham sido completamente resolvidos. Custo de Ações: A execução consome as Ações de Movimento, Ataque, Especial e Única do praticante, preservando sua Reação."
-      }
-    ],
+    "effects": [],
     "uncertain": [],
-    "unresolved": [],
+    "unresolved": [
+      "L212: a execução consome as Ações de Movimento, Ataque, Especial e Única, preservando a Reação: custo de ações sem campo.",
+      "L198-L202 (Efeito A): Cura Necrótica em aliados a até 6 m que sofreram Dano Necrótico; Dano Necrótico não é tipo de dano do contrato.",
+      "L204-L210 (Efeito B): Reversão de Críticos em inimigos a até 6 m: o primeiro Acerto Crítico por inimigo em uma rodada vira Erro Crítico; sem campo de duração por nível."
+    ],
     "source": "Respiração da Luz.md"
   },
   "folder": "e63abe30e7a7f1c9",

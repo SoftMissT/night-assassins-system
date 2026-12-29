@@ -19,6 +19,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { catalogIdOfFormItem } from '../module/core/breathing.mjs';
 import { buildAll, sheetsAvailable, SHEETS_DIR } from './build-formas-sources.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -43,12 +44,26 @@ const COMPOSITE_PATTERNS = [
 /** `true` quando a nota do nível descreve um custo composto (não mexe no número). */
 export const isComposite = (note) => COMPOSITE_PATTERNS.some((re) => re.test(String(note ?? '')));
 
+/**
+ * Exceções de custo variável ou condicional: o Item grava um número que a fonte não dá como custo do nível.
+ * Ficam como estão no catálogo (decisão do coordenador, 2026-12-28), com a linha da fonte:
+ * - flores_01 N2–N4 (Respiração das Flores.md:L62-L86): "pagando 1 PDR por semente ativada"; N2–N4 são o número de sementes.
+ * - tempo_08 N3–N4 (Respiração do Tempo.md:L192-L220): "Pode gastar 2 PDR para receber +3", custo por uso; o nível não tem custo fixo.
+ */
+export const CUSTO_VARIAVEL_FONTE = Object.freeze([
+    'flores_01 N2',
+    'flores_01 N3',
+    'flores_01 N4',
+    'tempo_08 N3',
+    'tempo_08 N4',
+]);
+
 /** Quebra o catálogo em pares de Forma (catálogo x Item) e classifica cada nível. */
 export function planPdrSync(catalog, items) {
     const plan = { changes: [], kept: [], composite: [], ambiguous: [], gap: [], noItem: [], noLevel: [], equal: 0, uncertainReadings: [] };
     for (const [key, list] of Object.entries(catalog.forms ?? {})) {
         for (const c of list) {
-            const f = items.find((i) => i.type === 'form' && i.system.catalogId === c.id);
+            const f = items.find((i) => i.type === 'form' && catalogIdOfFormItem(i.system) === c.id);
             if (!f) {
                 plan.noItem.push(`${c.id}: "${c.name}" sem Item de Forma (passiva, combo ou só no catálogo)`);
                 continue;
@@ -65,9 +80,26 @@ export function planPdrSync(catalog, items) {
                 if (il.gap === 'intencional') return plan.gap.push({ ...where, reason: 'lacuna na ficha' });
                 if (il.cost.pdr === null) return plan.kept.push({ ...where, reason: 'custo nulo no Item (ficha sem custo numérico)', note: il.note });
                 if (isComposite(il.note)) return plan.composite.push({ ...where, reason: 'custo composto', note: il.note });
+                if (CUSTO_VARIAVEL_FONTE.includes(`${c.id} N${n}`))
+                    return plan.composite.push({ ...where, reason: 'custo variável ou condicional (exceção registrada, fonte)', note: il.note });
                 if (cl.cost === il.cost.pdr) return void (plan.equal += 1);
                 // Variações ou modos com custo diferente para o mesmo nível: o catálogo tem um custo só por nível, então não escolhe.
-                const rival = [...new Set([il.cost.pdr, ...f.system.variants.map((v) => v.levels[n - 1]).filter((l) => l && l.gap === '' && l.cost.pdr !== null).map((l) => l.cost.pdr)])];
+                const siblings = f.system.groupKey
+                    ? items.filter((i) => i.type === 'form' && i.system.groupKey === f.system.groupKey && i._id !== f._id)
+                    : [];
+                const rival = [
+                    ...new Set([
+                        il.cost.pdr,
+                        ...f.system.variants
+                            .map((v) => v.levels[n - 1])
+                            .filter((l) => l && l.gap === '' && l.cost.pdr !== null)
+                            .map((l) => l.cost.pdr),
+                        ...siblings
+                            .map((s) => s.system.levels[n - 1])
+                            .filter((l) => l && l.gap === '' && l.cost.pdr !== null)
+                            .map((l) => l.cost.pdr),
+                    ]),
+                ];
                 const modes = f.system.uncertain.some((u) => /dois conjuntos|custos próprios|duas variações/i.test(u));
                 if (rival.length > 1 || modes)
                     return plan.ambiguous.push({ ...where, item: il.cost.pdr, reason: `custos concorrentes na ficha (${rival.join(' / ') || 'modos'})`, note: il.note });

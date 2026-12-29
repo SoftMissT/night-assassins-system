@@ -3,7 +3,7 @@
   "_key": "!items!98d772474c0d144d",
   "name": "1ª Forma - Lua Negra, Palácio Vespertino",
   "type": "form",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/night-assassins/assets/icons/breathing/resp_lua.webp",
   "system": {
     "breathing": "lua",
     "catalogId": "lua_01",
@@ -11,9 +11,9 @@
     "groupKey": "",
     "variantLabel": "",
     "order": 1,
-    "name": "Lua Negra, Palácio Vespertino",
-    "nameJp": "",
-    "sheet": "Respiração da Lua.md:90",
+    "name": "1ª Forma - Lua Negra, Palácio Vespertino",
+    "nameJp": "Ichi no Kata - Yamizuki, Yoi no Miya",
+    "sheet": "Respiração da Lua.md:L90-L116",
     "maneuver": {
       "label": "Reação",
       "mode": "one",
@@ -23,7 +23,8 @@
     },
     "requiredBreathingLevel": 1,
     "levelsShared": false,
-    "note": "Ichi no Kata - Yamizuki, Yoi no Miya Tipo de Manobra: Reação O praticante desembainha sua arma em um movimento extremamente rápido, executando um corte crescente que intercepta o ataque inimigo. Requisito: Estar com a arma embainhada. Durante seu turno, poderá gastar uma Ação Única para prepará-la novamente. Ao receber um ataque, poderá utilizar esta Forma no lugar de Esquiva ou Bloqueio. O praticante realiza uma rolagem de Acerto contra a rolagem de Acerto do inimigo. Falha: Caso perca a disputa, recebe o ataque inimigo normalmente. Empate: Por ser o personagem defensor, o praticante vence a disputa. A Forma não concede bônus permanentes de Acerto ou Iniciativa.",
+    "niveisSaoQuantidade": false,
+    "note": "",
     "levels": [
       {
         "level": 1,
@@ -31,12 +32,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Lua.md",
+        "mechanic": "reacao-contra-ataque",
         "cost": {
           "pdr": 2,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -44,7 +45,7 @@
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
+          "roll": "acerto",
           "bonus": 0,
           "advantage": false,
           "count": 1,
@@ -54,7 +55,25 @@
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
+        "damage": [
+          {
+            "dice": "2d6",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Cortante",
+            "scope": "contra-ataque",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
         "test": null,
         "apply": [],
         "buff": [],
@@ -71,8 +90,10 @@
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 1 - Se vencer a disputa, anula o ataque recebido e causa 2d6 de Dano Cortante. 2 PDR."
+          "L112: se perder a disputa, o praticante recebe o ataque inimigo normalmente: resultado de falha, sem campo."
         ],
+        "maneuver": null,
+        "source": "Respiração da Lua.md:L104; Respiração da Lua.md:L92; Respiração da Lua.md:L96; Respiração da Lua.md:L98; Respiração da Lua.md:L100; Respiração da Lua.md:L102; Respiração da Lua.md:L112; Respiração da Lua.md:L114; Respiração da Lua.md:L116",
         "note": "Nível 1 - Se vencer a disputa, anula o ataque recebido e causa 2d6 de Dano Cortante. 2 PDR."
       },
       {
@@ -81,12 +102,12 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Lua.md",
+        "mechanic": "reacao-contra-ataque",
         "cost": {
           "pdr": 2,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
@@ -94,8 +115,8 @@
         "attack": {
           "attrs": [],
           "critMin": null,
-          "roll": "nenhum",
-          "bonus": 0,
+          "roll": "acerto",
+          "bonus": 1,
           "advantage": false,
           "count": 1,
           "perAttackRoll": false,
@@ -104,7 +125,25 @@
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
+        "damage": [
+          {
+            "dice": "2d6",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Cortante",
+            "scope": "contra-ataque",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
         "test": null,
         "apply": [],
         "buff": [],
@@ -121,8 +160,10 @@
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 2 - Igual ao nível anterior, recebendo +1 na rolagem de Acerto. 2 PDR."
+          "L112: herdado do Nível 1: se perder a disputa, o praticante recebe o ataque inimigo normalmente."
         ],
+        "maneuver": null,
+        "source": "Respiração da Lua.md:L106; Respiração da Lua.md:L104; Respiração da Lua.md:L92; Respiração da Lua.md:L96; Respiração da Lua.md:L98; Respiração da Lua.md:L100; Respiração da Lua.md:L102; Respiração da Lua.md:L112; Respiração da Lua.md:L114; Respiração da Lua.md:L116",
         "note": "Nível 2 - Igual ao nível anterior, recebendo +1 na rolagem de Acerto. 2 PDR."
       },
       {
@@ -131,21 +172,23 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Lua.md",
+        "mechanic": "reacao-contra-ataque",
         "cost": {
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
         },
         "attack": {
-          "attrs": [],
+          "attrs": [
+            "CAR"
+          ],
           "critMin": null,
-          "roll": "nenhum",
-          "bonus": 0,
+          "roll": "acerto",
+          "bonus": 1,
           "advantage": false,
           "count": 1,
           "perAttackRoll": false,
@@ -154,7 +197,25 @@
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
+        "damage": [
+          {
+            "dice": "2d6",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Cortante",
+            "scope": "contra-ataque",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
         "test": null,
         "apply": [],
         "buff": [],
@@ -171,8 +232,10 @@
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 3 - Igual ao nível anterior, acrescentando CAR à rolagem de Acerto. 3 PDR."
+          "L112: herdado do Nível 1: se perder a disputa, o praticante recebe o ataque inimigo normalmente."
         ],
+        "maneuver": null,
+        "source": "Respiração da Lua.md:L108; Respiração da Lua.md:L104; Respiração da Lua.md:L92; Respiração da Lua.md:L96; Respiração da Lua.md:L98; Respiração da Lua.md:L100; Respiração da Lua.md:L102; Respiração da Lua.md:L112; Respiração da Lua.md:L114; Respiração da Lua.md:L116",
         "note": "Nível 3 - Igual ao nível anterior, acrescentando CAR à rolagem de Acerto. 3 PDR."
       },
       {
@@ -181,21 +244,23 @@
         "immunity": [],
         "push": null,
         "gap": "",
-        "mechanic": "texto",
-        "source": "Respiração da Lua.md",
+        "mechanic": "reacao-contra-ataque",
         "cost": {
           "pdr": 3,
           "pdrVariable": null,
           "pdrCondition": "sempre",
+          "pdrSucesso": null,
           "extras": [],
           "upkeep": null,
           "pdv": null
         },
         "attack": {
-          "attrs": [],
+          "attrs": [
+            "CAR"
+          ],
           "critMin": null,
-          "roll": "nenhum",
-          "bonus": 0,
+          "roll": "acerto",
+          "bonus": 1,
           "advantage": false,
           "count": 1,
           "perAttackRoll": false,
@@ -204,7 +269,25 @@
           "extraAttacks": 0,
           "conditionalBonus": []
         },
-        "damage": [],
+        "damage": [
+          {
+            "dice": "3d6",
+            "flat": 0,
+            "attrs": [],
+            "weapon": null,
+            "perUnit": null,
+            "flatPerUnit": 0,
+            "type": "Cortante",
+            "scope": "contra-ataque",
+            "when": "acerto",
+            "perTarget": false,
+            "ignoresResistance": false,
+            "afterMultiplier": false,
+            "trigger": null,
+            "breathingLevel": null,
+            "maxOnCrit": false
+          }
+        ],
         "test": null,
         "apply": [],
         "buff": [],
@@ -221,15 +304,22 @@
         "requires": [],
         "choice": [],
         "unresolved": [
-          "texto da fase 2, ainda não tipado: Nível 4 - Igual ao nível anterior, porém o dano aumenta para 3d6 Cortante. 3 PDR."
+          "L112: herdado do Nível 1: se perder a disputa, o praticante recebe o ataque inimigo normalmente."
         ],
+        "maneuver": null,
+        "source": "Respiração da Lua.md:L110; Respiração da Lua.md:L92; Respiração da Lua.md:L96; Respiração da Lua.md:L98; Respiração da Lua.md:L100; Respiração da Lua.md:L102; Respiração da Lua.md:L112; Respiração da Lua.md:L114; Respiração da Lua.md:L116",
         "note": "Nível 4 - Igual ao nível anterior, porém o dano aumenta para 3d6 Cortante. 3 PDR."
       }
     ],
     "variants": [],
     "effects": [],
     "uncertain": [],
-    "unresolved": [],
+    "unresolved": [
+      "L98: requisito de estar com a arma embainhada; gastar uma Ação Única no turno para prepará-la: requisito de estado da arma não tem campo.",
+      "L100: pode ser usada no lugar de Esquiva ou Bloqueio: defesa alternativa, sem campo.",
+      "L114: empate na disputa vence o defensor (o praticante): regra de desempate não tem campo.",
+      "L116: a Forma não concede bônus permanentes de Acerto nem de Iniciativa: negação, sem efeito tipado."
+    ],
     "source": "Respiração da Lua.md"
   },
   "folder": "48fba345606960c8",

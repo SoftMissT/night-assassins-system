@@ -1,0 +1,15 @@
+{
+  "_id": "ce770965d70e3e0f",
+  "_key": "!macros!ce770965d70e3e0f",
+  "name": "Liberar Descanso da Cena (Mestre)",
+  "type": "script",
+  "scope": "global",
+  "img": "icons/svg/book.svg",
+  "command": "if (!game.user.isGM) return ui.notifications.warn('Somente o Mestre.');\nconst { pickActor } = await import('/systems/night-assassins/module/apps/gm-macros.mjs');\nconst { releaseRest } = await import('/systems/night-assassins/module/apps/combat-actions.mjs');\nconst actor = await pickActor({ types: ['slayer'], title: 'Liberar Descanso da Cena' });\nif (!actor) return;\nawait releaseRest(actor);\n",
+  "folder": null,
+  "sort": 900,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}
