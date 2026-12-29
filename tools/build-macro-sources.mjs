@@ -19,6 +19,8 @@ export const OUT_DIR = join(ROOT, 'src-packs', 'macros-sistema');
 /** Primeira linha de toda macro do Mestre: sem GM, o aviso é o único efeito. */
 export const GM_GUARD = "if (!game.user.isGM) return ui.notifications.warn('Somente o Mestre.');";
 const MODULE = '/systems/night-assassins/module';
+const MACRO_ICON_DIR = 'systems/night-assassins/assets/icons/macros';
+const macroIcon = (file) => `${MACRO_ICON_DIR}/${file}`;
 const pick = `const { pickActor } = await import('${MODULE}/apps/gm-macros.mjs');`;
 const pickBoth = `const { pickActor, pickChoice } = await import('${MODULE}/apps/gm-macros.mjs');`;
 /** Macros do Mestre. `slug` vira o _id; `lines` é o corpo do comando depois da guarda. */
@@ -26,7 +28,7 @@ const MACROS = [
     {
         slug: 'criar-respiracao',
         name: 'Criar Respiração (Mestre)',
-        img: 'icons/svg/windmill.svg',
+        img: macroIcon('na-corrigir-respiracoes_icon.webp'),
         lines: [
             pickBoth,
             `const { BreathingCreator } = await import('${MODULE}/apps/breathing-creator.mjs');`,
@@ -42,7 +44,7 @@ const MACROS = [
     {
         slug: 'cerimonia-do-pacto',
         name: 'Cerimônia do Pacto (Mestre)',
-        img: 'icons/svg/aura.svg',
+        img: macroIcon('na-oni-blood-gift_icon.webp'),
         lines: [
             pick,
             `const { PactoCeremonyApp } = await import('${MODULE}/apps/pacto-ceremony.mjs');`,
@@ -55,7 +57,7 @@ const MACROS = [
     {
         slug: 'pacto-avancar-liberacao',
         name: 'Pacto: Avançar Liberação / Requisitos (Mestre)',
-        img: 'icons/svg/upgrade.svg',
+        img: macroIcon('na-usar-kekki_icon.webp'),
         lines: [
             pick,
             `const { advancePactoStage } = await import('${MODULE}/sheets/slayer-sheet.mjs');`,
@@ -67,7 +69,7 @@ const MACROS = [
     {
         slug: 'descer-de-nivel',
         name: 'Descer de Nível (Mestre)',
-        img: 'icons/svg/downgrade.svg',
+        img: macroIcon('na-attribute-level-snapshot_icon.webp'),
         lines: [
             pick,
             `const { levelDown, oniLevelDown } = await import('${MODULE}/apps/level-down.mjs');`,
@@ -79,7 +81,7 @@ const MACROS = [
     {
         slug: 'resetar-ficha',
         name: 'Resetar Ficha (Mestre)',
-        img: 'icons/svg/skull.svg',
+        img: macroIcon('na-gerenciar-estados-avancados_icon.webp'),
         lines: [
             pick,
             `const { resetCharacter } = await import('${MODULE}/apps/character-reset.mjs');`,
@@ -91,7 +93,7 @@ const MACROS = [
     {
         slug: 'enviar-item-dinheiro',
         name: 'Enviar Item/Dinheiro (Mestre)',
-        img: 'icons/svg/chest.svg',
+        img: macroIcon('na-telefone_icon.webp'),
         lines: [
             pickBoth,
             `const { startItemTrade, startMoneyTrade } = await import('${MODULE}/apps/trade.mjs');`,
@@ -111,7 +113,7 @@ const MACROS = [
     {
         slug: 'liberar-trocas',
         name: 'Liberar Trocas a Jogadores (Mestre)',
-        img: 'icons/svg/coins.svg',
+        img: macroIcon('na-corrigir-armas_icon.webp'),
         lines: [
             pick,
             `const { setTradeOpen } = await import('${MODULE}/apps/trade.mjs');`,
@@ -125,7 +127,7 @@ const MACROS = [
     {
         slug: 'descanso',
         name: 'Descanso (Mestre)',
-        img: 'icons/svg/sun.svg',
+        img: macroIcon('na-gerenciar-descanso_icon.webp'),
         lines: [
             pickBoth,
             `const { takeRest } = await import('${MODULE}/apps/combat-actions.mjs');`,
@@ -139,7 +141,7 @@ const MACROS = [
     {
         slug: 'liberar-descanso-da-cena',
         name: 'Liberar Descanso da Cena (Mestre)',
-        img: 'icons/svg/book.svg',
+        img: macroIcon('na-gerenciar-acoes_icon.webp'),
         lines: [
             pick,
             `const { releaseRest } = await import('${MODULE}/apps/combat-actions.mjs');`,
@@ -151,7 +153,7 @@ const MACROS = [
     {
         slug: 'treino-mansao-borboleta',
         name: 'Treino da Mansão Borboleta (Mestre)',
-        img: 'icons/svg/aura.svg',
+        img: macroIcon('na-gerenciar-interludio_icon.webp'),
         lines: [
             pickBoth,
             `const { marcarTreinoMansao } = await import('${MODULE}/apps/combat-actions.mjs');`,
@@ -168,7 +170,7 @@ const MACROS = [
     {
         slug: 'pergaminhos-conceder-fragmento',
         name: 'Pergaminhos: conceder Fragmento (Mestre)',
-        img: 'icons/svg/book.svg',
+        img: macroIcon('na-resp-usar-forma_icon.webp'),
         lines: [
             `const { pickActor, pickChoice, pickPergaminhoCds } = await import('${MODULE}/apps/gm-macros.mjs');`,
             `const { BREATHINGS, FORMS } = await import('${MODULE}/core/breathing.mjs');`,
@@ -197,7 +199,7 @@ const MACROS = [
     {
         slug: 'abrir-diario-j',
         name: 'Abrir Diário J (Mestre)',
-        img: 'icons/svg/book.svg',
+        img: macroIcon('na-gm-control_icon.webp'),
         lines: [
             `const { pickChoice } = await import('${MODULE}/apps/gm-macros.mjs');`,
             `const { abrirDiarioJ } = await import('${MODULE}/apps/journal-hud.mjs');`,
@@ -223,7 +225,7 @@ const MACROS = [
     {
         slug: 'conceder-marco',
         name: 'Conceder Marco (Mestre)',
-        img: 'icons/svg/upgrade.svg',
+        img: macroIcon('na-marca-cacador_icon.webp'),
         lines: [
             `const { pickActor, pickMarcoInput } = await import('${MODULE}/apps/gm-macros.mjs');`,
             `const { MARCOS_FLAG_KEY, MARCOS_FLAG_SCOPE, aplicarMarco, formatarCardMarco, listarMarcosDoNivel } = await import('${MODULE}/core/marcos.mjs');`,
@@ -244,7 +246,7 @@ const MACROS = [
     {
         slug: 'pdv-pdk-em-lote',
         name: 'PDV/PDK em lote (Mestre)',
-        img: 'icons/svg/blood.svg',
+        img: macroIcon('na-gerenciar-vida-morte_icon.webp'),
         lines: [
             `const { NO_TOKENS_HINT, pickBatchResourceDelta } = await import('${MODULE}/apps/gm-macros.mjs');`,
             `const { aplicarDeltaEmLote, formatarCardLote } = await import('${MODULE}/core/batch-resources.mjs');`,

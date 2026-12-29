@@ -118,11 +118,15 @@ export function flameHeatEffects(points) {
         formula: dice ? `${dice}d8` : '',
         exhaustion: (p >= 20 ? 1 : 0) + (p >= 40 ? 1 : 0),
         stunTest: p >= 50,
+        rengokuBonus: p >= 60,
     };
 }
 /** CD of the VIT test at 50 Brasas: 8 + FOR do praticante + metade do nível (floor). */
 export const flameStunCd = (forca, level) =>
     8 + Math.trunc(Number(forca) || 0) + Math.floor((Number(level) || 0) / 2);
+/** Dano adicional de Rengoku quando o alvo alcança 60 Brasas Ardentes: FDV × FOR do praticante. */
+export const flameRengokuBonus = (fdv, forca) =>
+    Math.max(0, Math.trunc(Number(fdv) || 0)) * Math.max(0, Math.trunc(Number(forca) || 0));
 /**
  * Dano Solar on an Oni (Tipos de Dano.md): Regeneração Suprimida during its next two turns, never renewed or stacked,
  * and one full turn without it before it can be applied again. One counter tells it all: 4 on the hit, −1 at the start

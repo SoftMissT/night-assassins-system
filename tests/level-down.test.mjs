@@ -475,3 +475,8 @@ test('Templates: o nível vira selo (sem input) e os botões de Subir, Descer e 
     assert.ok(oni.includes('data-action="levelUp"'), 'oni: falta o botão Subir de nível');
     assert.ok(slayer.includes('data-action="levelUp"'), 'slayer: falta o botão Subir de nível');
 });
+test('level-up.mjs: sem tags HTML ou interpolações quebradas nos selects do modal', () => {
+    const src = readFileSync(join(ROOT, 'module/apps/level-up.mjs'), 'utf8');
+    assert.equal(/<\s+\/|\$\s+\{|<\s+option\b/.test(src), false);
+    assert.ok(src.includes('<option value="${id}">${name}</option>'));
+});

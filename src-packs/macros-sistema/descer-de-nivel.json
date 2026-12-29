@@ -4,7 +4,7 @@
   "name": "Descer de Nível (Mestre)",
   "type": "script",
   "scope": "global",
-  "img": "icons/svg/downgrade.svg",
+  "img": "systems/night-assassins/assets/icons/macros/na-attribute-level-snapshot_icon.webp",
   "command": "if (!game.user.isGM) return ui.notifications.warn('Somente o Mestre.');\nconst { pickActor } = await import('/systems/night-assassins/module/apps/gm-macros.mjs');\nconst { levelDown, oniLevelDown } = await import('/systems/night-assassins/module/apps/level-down.mjs');\nconst actor = await pickActor({ types: ['slayer', 'oni'], title: 'Descer de Nível' });\nif (!actor) return;\nawait (actor.type === 'oni' ? oniLevelDown(actor) : levelDown(actor));\n",
   "folder": null,
   "sort": 400,

@@ -43,7 +43,7 @@ test('Fogo Fátuo: tiers of the legacy table, heat capped at 60', () => {
     assert.equal(flameTier(60).multiplier, 2);
     assert.equal(flameTier(60).selfDamage, 2);
     assert.equal(addFlameHeat(58, 'chamas_06'), 60);
-    assert.equal(addFlameHeat(0, 'chamas_07'), 0);
+    assert.equal(addFlameHeat(0, 'chamas_07'), 5); // 7º Estilo (L262): +5 Fogo Fátuo na arma
     assert.equal(flameMultiplied('2d4 + 3', flameTier(60)), 'floor((2d4 + 3) * 2)');
     assert.equal(flameMultiplied('2d4', flameTier(10)), '2d4');
 });

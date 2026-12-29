@@ -776,7 +776,7 @@
                         <li class="naj-livro-row" data-livro-page data-title="{{titulo}}">
                           <button type="button" class="naj-livro-page{{#if ativa}} is-ativa{{/if}}" data-action="selectLivroPage" data-key="{{key}}"{{#if ativa}} aria-current="page"{{/if}}>{{titulo}}</button>
                           {{#if @root.isGM}}
-                            <span class="naj-livro-state is-{{estado}}">{{rotulo}}</span>
+                            <span class="naj-livro-state is-{{estado}}" title="{{rotulo}}">{{rotuloCurto}}</span>
                             <button type="button" class="naj-livro-eye" data-action="livroPagina" data-key="{{key}}" data-to="{{#if (eq estado "visivel")}}oculto{{else}}visivel{{/if}}" title="{{#if (eq estado "so-mestre")}}Liberar aos jogadores{{else if (eq estado "visivel")}}Ocultar dos jogadores{{else}}Mostrar aos jogadores{{/if}}" aria-label="{{#if (eq estado "so-mestre")}}Liberar {{titulo}} aos jogadores{{else if (eq estado "visivel")}}Ocultar {{titulo}} dos jogadores{{else}}Mostrar {{titulo}} aos jogadores{{/if}}"><i class="fa-solid {{#if (eq estado "visivel")}}fa-eye{{else}}fa-eye-slash{{/if}}" aria-hidden="true"></i></button>
                           {{/if}}
                         </li>
@@ -785,6 +785,11 @@
                   </div>
                 {{/each}}
               </nav>
+              {{#if isGM}}{{#if system.showErrorLog}}
+                <div class="naj-livro-gm-tools">
+                  <button type="button" class="naj-add" data-action="openErrorLog"><i class="fa-solid fa-bug" aria-hidden="true"></i> Registro de Erros</button>
+                </div>
+              {{/if}}{{/if}}
             </aside>
             <article class="naj-livro-leitura" data-livro-leitura aria-live="polite">
               {{#if system.livro.selecionada}}
@@ -804,59 +809,6 @@
               {{/if}}
             </article>
           </section>
-
-          <section class="naj-sys-card">
-            <h2 class="naj-list-title"><i class="fa-solid fa-keyboard" aria-hidden="true"></i> Atalhos</h2>
-            {{#if system.shortcuts.length}}
-              <dl class="naj-keys">
-                {{#each system.shortcuts}}<div><dt><kbd>{{key}}</kbd></dt><dd>{{label}}</dd></div>{{/each}}
-              </dl>
-            {{else}}
-              <p class="naj-side-empty">Nenhum atalho registrado.</p>
-            {{/if}}
-          </section>
-
-          <section class="naj-sys-card naj-sys-ref" aria-label="Referência do sistema">
-            <h2 class="naj-list-title"><i class="fa-solid fa-scroll" aria-hidden="true"></i> Referência do sistema</h2>
-            <p class="naj-sys-text">Lido do código do sistema, só para consulta. Versão <strong>{{system.reference.version}}</strong>.</p>
-
-            <h3 class="naj-group-title">Classes de missão (Guia §1)</h3>
-            <table class="naj-ref-table">
-              <thead><tr><th>Classe</th><th>Perigo</th><th>Salário Base</th></tr></thead>
-              <tbody>{{#each system.reference.classes}}<tr><td>{{label}}</td><td>{{danger}}</td><td>{{base}}</td></tr>{{/each}}</tbody>
-            </table>
-
-            <h3 class="naj-group-title">Moedas de Honra</h3>
-            <div class="naj-coin-row">
-              <p class="naj-sys-text">Total do grupo: <strong>{{system.reference.honor.total}}</strong></p>
-              <p class="naj-sys-text">{{system.reference.honor.currency.name}} do grupo: <strong>{{system.reference.honor.currency.symbol}} {{system.reference.honor.moneyTotal}}</strong></p>
-            </div>
-            {{#if system.reference.honor.byActor.length}}
-              <ul class="naj-honor-list">{{#each system.reference.honor.byActor}}<li><span>{{name}}</span> <strong>{{coins}}</strong> <small>{{symbol}} {{money}}</small></li>{{/each}}</ul>
-            {{/if}}
-
-            <h3 class="naj-group-title">Trocas entre fichas</h3>
-            <p class="naj-sys-text">{{#if isGM}}Registro do grupo, últimas 20.{{else}}Só as trocas em que você enviou ou em que uma das suas fichas participou.{{/if}}</p>
-            {{#if system.reference.honor.trades.length}}
-              <ul class="naj-honor-list naj-trade-list">{{#each system.reference.honor.trades}}<li><small>{{when}}</small> <span>{{text}}</span></li>{{/each}}</ul>
-            {{else}}
-              <p class="naj-sys-text">Nenhuma troca registrada.</p>
-            {{/if}}
-
-            <h3 class="naj-group-title">Patentes por nível</h3>
-            <ul class="naj-ref-list">{{#each system.reference.patentes}}<li><span>Nível {{from}}{{#unless (eq from to)}}–{{to}}{{/unless}}</span> {{label}}</li>{{/each}}</ul>
-
-            <h3 class="naj-group-title">Ranks de Oni por nível</h3>
-            <ul class="naj-ref-list">{{#each system.reference.oniRanks}}<li><span>Nível {{from}}{{#unless (eq from to)}}–{{to}}{{/unless}}</span> {{label}}</li>{{/each}}</ul>
-          </section>
-
-          {{#if isGM}}{{#if system.showErrorLog}}
-            <section class="naj-sys-card naj-sys-gm">
-              <h2 class="naj-list-title"><i class="fa-solid fa-bug" aria-hidden="true"></i> Registro de Erros</h2>
-              <p class="naj-sys-text">Falhas do sistema capturadas nesta sessão, para mandar ao desenvolvedor.</p>
-              <button type="button" class="naj-add" data-action="openErrorLog"><i class="fa-solid fa-bug" aria-hidden="true"></i> Abrir Registro de Erros</button>
-            </section>
-          {{/if}}{{/if}}
         </div>
       {{/if}}
 

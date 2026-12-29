@@ -4,7 +4,7 @@
   "name": "Pacto: Avançar Liberação / Requisitos (Mestre)",
   "type": "script",
   "scope": "global",
-  "img": "icons/svg/upgrade.svg",
+  "img": "systems/night-assassins/assets/icons/macros/na-usar-kekki_icon.webp",
   "command": "if (!game.user.isGM) return ui.notifications.warn('Somente o Mestre.');\nconst { pickActor } = await import('/systems/night-assassins/module/apps/gm-macros.mjs');\nconst { advancePactoStage } = await import('/systems/night-assassins/module/sheets/slayer-sheet.mjs');\nconst actor = await pickActor({ types: ['slayer'], title: 'Pacto: Avançar Liberação' });\nif (!actor) return;\nawait advancePactoStage(actor);\n",
   "folder": null,
   "sort": 300,

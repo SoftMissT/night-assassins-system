@@ -2,7 +2,11 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { WEAPONS } from '../module/core/weapons.mjs';
-import { buildWeaponDocuments, weaponDocumentId } from '../tools/build-weapon-pack-sources.mjs';
+import {
+    buildWeaponDocuments,
+    buildWeaponFolders,
+    weaponDocumentId,
+} from '../tools/build-weapon-pack-sources.mjs';
 
 const root = new URL('../', import.meta.url);
 const catalog = JSON.parse(readFileSync(new URL('module/catalogs/weapons.json', root), 'utf8'));
@@ -46,4 +50,14 @@ test('texto das armas sem marcação markdown sobrando ("**", "*(")', () => {
     for (const doc of buildWeaponDocuments().values()) walk(doc);
     const sobras = strings.filter((s) => s.includes('*') || /\[\[|^#{1,6} /.test(s));
     assert.deepEqual(sobras, []);
+});
+
+test('compêndio de armas organiza todas as 98 armas em pastas por tipo', () => {
+    const folders = buildWeaponFolders();
+    const folderIds = new Set(folders.map((f) => f._id));
+    assert.equal(folders.length, 5);
+    const documents = buildWeaponDocuments();
+    for (const doc of documents.values()) {
+        assert.ok(folderIds.has(doc.folder), `${doc.name}: pasta inválida (${doc.folder})`);
+    }
 });

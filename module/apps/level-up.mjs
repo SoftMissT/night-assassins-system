@@ -83,10 +83,8 @@ export async function levelUp(actor) {
         : '';
     const classSelect = needClass
         ? `<label>Classe / Especialização (Rank C)<select name="classId">${CLASSES.map(
-              ({ id, name }) => ` < option value = "${id}" > $ {
-		name
-	} < /option>`
-          ).join('')}</select > < /label>`
+              ({ id, name }) => `<option value="${id}">${name}</option>`
+          ).join('')}</select></label>`
         : '';
     const l14Select = need14
         ? `<label>Escolha permanente do nível 14<select name="level14"><option value="pdv">+VIT×3 PDV (+${current.vit * 3})</option><option value="pdr">+FDV×2 PDR (+${current.fdv * 2})</option></select></label>`

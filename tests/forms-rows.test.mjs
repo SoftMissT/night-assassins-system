@@ -241,4 +241,19 @@ describe('linhas da lista única', () => {
         assert.equal(rows[0].route, 'catalog');
         assert.equal(rows[0].usable, true);
     });
+    test('Forma do catálogo em removedCatalogIds não reaparece após exclusão do Item', () => {
+        const rows = techniqueRows({
+            items: [],
+            levels: {
+                chamas: 1,
+            },
+            catalogRows: [catRow('chamas_01'), catRow('chamas_02')],
+            primaryKey: 'chamas',
+            removedCatalogIds: ['chamas_01'],
+        });
+        assert.deepEqual(
+            rows.map((r) => r.catalogId),
+            ['chamas_02']
+        );
+    });
 });

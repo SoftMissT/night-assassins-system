@@ -63,6 +63,7 @@ import { damageTerm, naturalResult } from '../core/checks.mjs';
 import { effectHtml } from '../core/effect-text.mjs';
 import { DAMAGE_TYPES, normalizeDamageType } from '../core/damage.mjs';
 import { animateBars, makeTabs, maximizeSheet, minimizeSheet } from './sheet-ui.mjs';
+import { restoreScrollPositions, saveScrollPositions } from './slayer-sheet.mjs';
 import { guardActions } from '../apps/error-log.mjs';
 const { HandlebarsApplicationMixin, DialogV2 } = foundry.applications.api;
 const { ActorSheetV2 } = foundry.applications.sheets;
@@ -268,7 +269,7 @@ export class OniSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
     static PARTS = {
         body: {
             template: 'systems/night-assassins/templates/actor/oni-sheet.hbs',
-            scrollable: ['.nas-tab'],
+            scrollable: ['.nas-tab', '.nas-identity', '.nas-forms-wrap'],
         },
     };
     /** Estrutura editável só com a ficha editável e destravada nesta instância. */
@@ -568,9 +569,14 @@ export class OniSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
             canReset: this.isEditable,
         };
     }
+    async _preRender(context, options) {
+        await super._preRender(context, options);
+        this._savedScroll = saveScrollPositions(this.element);
+    }
     async _onRender(context, options) {
         await super._onRender(context, options);
         animateBars(this);
+        restoreScrollPositions(this.element, this._savedScroll);
     }
     /** Minimize/restore through sheet-ui, as in the Slayer sheet. */
     async minimize(...args) {

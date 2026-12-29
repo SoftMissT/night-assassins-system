@@ -41,11 +41,14 @@ test('pack de origem gerado tem o dobro de armas (98: 49 originais + 49 de trein
     const dir = new URL('build/compendium/armas-cacador/', root);
     if (existsSync(dir)) {
         const files = readdirSync(dir).filter((f) => f.endsWith('.json'));
-        assert.equal(files.length, 98, 'diretório build/compendium/armas-cacador tem 98 JSONs');
-
         const parsed = files.map((f) => JSON.parse(readFileSync(new URL(f, dir), 'utf8')));
-        const originais = parsed.filter((d) => !d.system.training);
-        const treino = parsed.filter((d) => d.system.training === true);
+        const items = parsed.filter((d) => String(d._key ?? '').startsWith('!items!'));
+        const folders = parsed.filter((d) => String(d._key ?? '').startsWith('!folders!'));
+        assert.equal(items.length, 98, 'diretório build/compendium/armas-cacador tem 98 armas');
+        assert.equal(folders.length, 5, 'diretório build/compendium/armas-cacador tem 5 pastas');
+
+        const originais = items.filter((d) => !d.system.training);
+        const treino = items.filter((d) => d.system.training === true);
         assert.equal(originais.length, 49);
         assert.equal(treino.length, 49);
     } else {

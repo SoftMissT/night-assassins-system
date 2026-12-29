@@ -3,9 +3,17 @@
  * drop) está em module/core/forms-items-sync.mjs e é testada no Node. Aqui ficam a leitura do compêndio (em cache),
  * a escrita no ator e a fila por ator, para dois updates seguidos não criarem o mesmo Item duas vezes.
  */
-import { breathingLevelsOf, dropDecision, planBreathingSync } from '../core/forms-items-sync.mjs';
-import { allowedInPatch } from '../core/breathing.mjs';
-import { ITEM_TYPES } from '../core/forms-item.mjs';
+import {
+    FLAG_SCOPE,
+    REMOVED_CATALOG_FLAG,
+    REMOVED_FORMS_FLAG,
+    breathingLevelsOf,
+    dropDecision,
+    formItemIdentity,
+    planBreathingSync,
+} from '../core/forms-items-sync.mjs';
+import { allowedInPatch, catalogExecIdOf, catalogIdSubstituido } from '../core/breathing.mjs';
+import { FORM_TYPE, ITEM_TYPES } from '../core/forms-item.mjs';
 import { breathingIconPath } from '../core/breathing-icons.mjs';
 import { SYSTEM_ID } from './rolls.mjs';
 /** Documentos do compêndio `formas` como objetos (um por Forma, Combinação ou Passiva). Cache da sessão. */
@@ -48,6 +56,7 @@ async function syncActor(actor) {
         levels,
         existing: techniquesOf(actor),
         patch: allowedInPatch,
+        removed: actor.getFlag(FLAG_SCOPE, REMOVED_FORMS_FLAG) ?? [],
     });
     if (!toCreate.length) return [];
     return actor.createEmbeddedDocuments('Item', toCreate.map(creationData));
@@ -109,9 +118,38 @@ export function dropTypedForm(actor, source) {
         const [created] = await actor.createEmbeddedDocuments('Item', [
             creationData(source.toObject()),
         ]);
+        await clearRemovedForm(actor, source);
         ui.notifications.info(`${source.name} entrou na ficha de ${actor.name}.`);
         return created ?? null;
     });
+}
+function catalogIdsForForm(item) {
+    if (item?.type !== FORM_TYPE) return [];
+    const sys = item.system ?? {};
+    return [catalogExecIdOf(sys), catalogIdSubstituido(sys)].filter(Boolean);
+}
+async function updateFlagList(actor, key, entries, add) {
+    if (!entries.length) return;
+    const prev = actor.getFlag(FLAG_SCOPE, key) ?? [];
+    const target = new Set(entries);
+    const next = add
+        ? [...new Set([...prev, ...entries])]
+        : prev.filter((entry) => !target.has(entry));
+    if (next.length !== prev.length) await actor.setFlag(FLAG_SCOPE, key, next);
+}
+async function setRemovedFormState(actor, item, removed) {
+    if (actor?.type !== 'slayer' || !ITEM_TYPES.includes(item?.type)) return;
+    const id = formItemIdentity(item.type, item.system, item.name);
+    await updateFlagList(actor, REMOVED_FORMS_FLAG, [id], removed);
+    await updateFlagList(actor, REMOVED_CATALOG_FLAG, catalogIdsForForm(item), removed);
+}
+/** Registra uma Forma/Combinação/Passiva removida manualmente para que a sincronização não a recrie. */
+export function recordRemovedForm(actor, item) {
+    return setRemovedFormState(actor, item, true);
+}
+/** Limpa o bloqueio de remoção quando o jogador arrasta a Forma de volta para a ficha. */
+export function clearRemovedForm(actor, item) {
+    return setRemovedFormState(actor, item, false);
 }
 /** Backfill no carregamento: Caçadores que já têm Respiração ganham as Formas liberadas (só o GM ativo roda). */
 export async function backfillTypedForms() {

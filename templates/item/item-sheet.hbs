@@ -33,15 +33,97 @@
 {{#if isFormData}}
 <div class="nas-item-app">
   <header class="nas-item-head">
+    {{#if item.img}}<img class="nas-item-img" src="{{item.img}}" alt="">{{/if}}
     <div class="nas-item-title">
       <h1 class="nas-item-name-ro">{{item.name}}</h1>
-      <span class="nas-item-kind">{{formTypeLabel}} · {{system.breathing}}</span>
+      <span class="nas-item-kind">{{formTypeLabel}} · {{system.breathing}}{{#if system.nameJp}} · {{system.nameJp}}{{/if}}</span>
     </div>
   </header>
   <section class="nas-item-body">
-    {{#if isForm}}<dl class="nas-item-stats"><dt>Manobra</dt><dd>{{system.maneuver.label}}</dd><dt>Desbloqueio</dt><dd>Nível {{system.requiredBreathingLevel}} de Respiração</dd></dl>{{/if}}
-    <p class="nas-item-desc">{{system.note}}</p>
-    <p class="nas-muted">Somente leitura. Quando a Forma tem catálogo, a ficha executa pela regra do catálogo.</p>
+    {{#if isForm}}
+      <dl class="nas-item-facts nas-item-stats">
+        <dt>Manobra</dt><dd>{{system.maneuver.label}}</dd>
+        <dt>Desbloqueio</dt><dd>{{#if system.niveisSaoQuantidade}}Por quantidade (1 a 4){{else}}Nível {{system.requiredBreathingLevel}} de Respiração{{/if}}</dd>
+      </dl>
+    {{/if}}
+    {{#if isFormCombo}}
+      <dl class="nas-item-facts nas-item-stats">
+        {{#if system.fixedCost}}<dt>Custo fixo</dt><dd>{{system.fixedCost}}{{#if system.costUnit}} {{system.costUnit}}{{/if}}</dd>{{/if}}
+        {{#if system.requires}}<dt>Requisito</dt><dd>{{system.requires}}</dd>{{/if}}
+        {{#if system.finisher}}<dt>Finalizador</dt><dd>{{system.finisher}}</dd>{{/if}}
+        {{#if system.limit}}<dt>Limite</dt><dd>{{system.limit}}</dd>{{/if}}
+      </dl>
+    {{/if}}
+    {{#if formNoteHTML}}
+      <div class="nas-item-desc">{{{formNoteHTML}}}</div>
+    {{/if}}
+    {{#if formLevels.length}}
+      <section class="nas-panel">
+        <h3 class="nas-panel-title">Níveis</h3>
+        <div class="nas-item-levels">
+          {{#each formLevels}}
+            <article class="nas-item-level {{#if isGap}}is-gap{{/if}}">
+              <header class="nas-item-level-head">
+                <strong>Nível {{level}}</strong>
+                {{#if isGap}}
+                  <span class="nas-item-badge is-gap">Lacuna intencional</span>
+                {{else}}
+                  <span class="nas-item-badge">{{cost}}</span>
+                {{/if}}
+                {{#if maneuver}}<span class="nas-muted">· {{maneuver}}</span>{{/if}}
+              </header>
+              {{#unless isGap}}
+                <dl class="nas-item-level-meta">
+                  {{#if damage}}<dt>Dano</dt><dd>{{damage}}</dd>{{/if}}
+                  {{#if tests}}<dt>Teste</dt><dd>{{tests}}</dd>{{/if}}
+                  {{#if statuses}}<dt>Status</dt><dd>{{statuses}}</dd>{{/if}}
+                  {{#if buffs}}<dt>Bônus</dt><dd>{{buffs}}</dd>{{/if}}
+                  {{#if resources}}<dt>Recurso</dt><dd>{{resources}}</dd>{{/if}}
+                  {{#if rangeArea}}<dt>Alcance / Área</dt><dd>{{rangeArea}}</dd>{{/if}}
+                </dl>
+              {{/unless}}
+              {{#if summary}}<p class="nas-item-level-note">{{summary}}</p>{{/if}}
+              {{#if unresolved.length}}
+                <ul class="nas-item-list nas-muted">
+                  {{#each unresolved}}<li>{{this}}</li>{{/each}}
+                </ul>
+              {{/if}}
+            </article>
+          {{/each}}
+        </div>
+      </section>
+    {{/if}}
+    {{#if passiveEffects.length}}
+      <section class="nas-panel">
+        <h3 class="nas-panel-title">Efeitos</h3>
+        <ul class="nas-item-list">
+          {{#each passiveEffects}}
+            <li><strong>{{name}}</strong>{{#if note}}: {{note}}{{/if}}</li>
+          {{/each}}
+        </ul>
+      </section>
+    {{/if}}
+    {{#if comboSteps.length}}
+      <section class="nas-panel">
+        <h3 class="nas-panel-title">Passos da Combinação</h3>
+        <ol class="nas-item-list">
+          {{#each comboSteps}}
+            <li><strong>{{form}}</strong>{{#if role}} ({{role}}){{/if}}{{#if note}} — {{note}}{{/if}}</li>
+          {{/each}}
+        </ol>
+      </section>
+    {{/if}}
+    {{#if formUnresolved.length}}
+      <section class="nas-panel">
+        <h3 class="nas-panel-title">Notas de Regra</h3>
+        <ul class="nas-item-list nas-muted">
+          {{#each formUnresolved}}<li>{{this}}</li>{{/each}}
+        </ul>
+      </section>
+    {{/if}}
+    {{#unless hasFormDetails}}
+      <p class="nas-muted">Somente leitura. Quando a Forma tem catálogo, a ficha executa pela regra do catálogo.</p>
+    {{/unless}}
   </section>
 </div>
 {{else}}

@@ -4,7 +4,7 @@
   "name": "PDV/PDK em lote (Mestre)",
   "type": "script",
   "scope": "global",
-  "img": "icons/svg/blood.svg",
+  "img": "systems/night-assassins/assets/icons/macros/na-gerenciar-vida-morte_icon.webp",
   "command": "if (!game.user.isGM) return ui.notifications.warn('Somente o Mestre.');\nconst { NO_TOKENS_HINT, pickBatchResourceDelta } = await import('/systems/night-assassins/module/apps/gm-macros.mjs');\nconst { aplicarDeltaEmLote, formatarCardLote } = await import('/systems/night-assassins/module/core/batch-resources.mjs');\nconst { chatNotice } = await import('/systems/night-assassins/module/apps/rolls.mjs');\nconst actors = (canvas?.tokens?.controlled ?? []).map((t) => t.actor).filter(Boolean);\nif (!actors.length) return ui.notifications.warn(NO_TOKENS_HINT);\nconst choice = await pickBatchResourceDelta({ title: 'PDV/PDK em lote', count: actors.length });\nif (!choice) return;\nif (!choice.delta) return ui.notifications.warn('Informe um delta diferente de zero.');\nconst resultado = aplicarDeltaEmLote(actors, choice.resource, choice.delta);\nfor (const entry of resultado.applied) {\n    await entry.actor.update({ [entry.path]: entry.after });\n}\nif (!resultado.applied.length) {\n    return ui.notifications.warn(resultado.skipped[0]?.reason ?? 'Nenhuma ficha elegível.');\n}\nawait chatNotice(resultado.applied[0].actor, formatarCardLote(resultado));\nui.notifications.info(resultado.label + ' atualizado em ' + resultado.applied.length + ' ficha(s).');\n",
   "folder": null,
   "sort": 1400,

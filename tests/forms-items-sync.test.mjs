@@ -456,3 +456,42 @@ describe('ação gasta por uma Forma-Item (maneuver)', () => {
         assert.deepEqual(actionsToSpend(itemActionSpec(undefined), {}), []);
     });
 });
+describe('remoção manual de Forma (removed)', () => {
+    test('planBreathingSync não recria Formas já removidas manualmente', () => {
+        const sources = [
+            {
+                type: FORM_TYPE,
+                name: 'Esquentar',
+                system: {
+                    breathing: 'chamas',
+                    itemKey: 'chamas.1',
+                    requiredBreathingLevel: 1,
+                },
+            },
+            {
+                type: FORM_TYPE,
+                name: 'Chama Alta',
+                system: {
+                    breathing: 'chamas',
+                    itemKey: 'chamas.2',
+                    requiredBreathingLevel: 1,
+                },
+            },
+        ];
+        const removed = [
+            formItemIdentity(sources[0].type, sources[0].system, sources[0].name),
+        ];
+        const toCreate = planBreathingSync({
+            sources,
+            levels: {
+                chamas: 1,
+            },
+            existing: [],
+            removed,
+        });
+        assert.deepEqual(
+            toCreate.map((s) => s.name),
+            ['Chama Alta']
+        );
+    });
+});

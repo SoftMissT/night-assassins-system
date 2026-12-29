@@ -12,6 +12,8 @@
 import { FORM_TYPE, COMBO_TYPE, PASSIVE_TYPE, ITEM_TYPES } from './forms-item.mjs';
 /** Escopo das flags do sistema (`flags.night-assassins`). Igual a SYSTEM_ID em module/apps/rolls.mjs. */
 export const FLAG_SCOPE = 'night-assassins';
+export const REMOVED_FORMS_FLAG = 'removedForms';
+export const REMOVED_CATALOG_FLAG = 'removedCatalogForms';
 export const KEKKIJUTSU_TYPE = 'kekkijutsu';
 /** Ícone do Kekkijutsu: o do núcleo do Foundry (`assets/` não vai para a instância de teste). */
 export const KEKKIJUTSU_IMG = 'icons/svg/blood.svg';
@@ -100,10 +102,17 @@ export function isUnlocked(source, levels = {}, formsIndex = new Map()) {
  * identidade) não entra de novo, e a mesma identidade repetida no pacote entra uma vez só.
  * `sources`: objetos `{ type, name, system }` do pacote. `existing`: Itens do ator com o mesmo formato.
  */
-export function planBreathingSync({ sources = [], levels = {}, existing = [], patch = null } = {}) {
+export function planBreathingSync({
+    sources = [],
+    levels = {},
+    existing = [],
+    patch = null,
+    removed = [],
+} = {}) {
     const have = new Set(
         existing.map((item) => formItemIdentity(item.type, item.system, item.name))
     );
+    const skip = new Set(removed);
     const formsIndex = buildFormsIndex(sources);
     const toCreate = [];
     for (const src of sources) {
@@ -112,7 +121,7 @@ export function planBreathingSync({ sources = [], levels = {}, existing = [], pa
         if (patch && !patch(src.system?.breathing)) continue;
         if (!isUnlocked(src, levels, formsIndex)) continue;
         const id = formItemIdentity(src.type, src.system, src.name);
-        if (have.has(id)) continue;
+        if (have.has(id) || skip.has(id)) continue;
         have.add(id);
         toCreate.push(src);
     }

@@ -4,6 +4,27 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
 ## [Não publicado]
 
+## [1.0.1] - 2026-12-29
+
+### Adicionado
+
+- **Compêndio de Armas organizado em pastas (`armas-cacador`):** todas as 98 armas (49 originais + 49 de treino) agora ficam separadas em 5 pastas por tipo (`Corpo a Corpo (Nichirin)`, `À Distância (Nichirin)`, `Híbridas (Nichirin)`, `Armas Especiais` e `Armas de Treino`); seletor "Adicionar arma do catálogo" também agrupado por tipo e categoria.
+- **Botão de Teste de Morte na ficha do Caçador:** ação `deathTest` exposta diretamente no painel `Vida e morte`.
+- **Passiva da Respiração das Chamas automatizada:** `Brasas Ardentes` / `Fogo Fátuo` automatizados em `combat-actions.mjs`, `status-ticks.mjs` e `passives.mjs`.
+- **Ícones próprios nas macros do sistema (`macros-sistema`):** todas as 15 macros do Mestre agora usam as artes em `assets/icons/macros/*.webp`.
+
+### Alterado
+
+- **Diário J — Livro do Sistema e alinhamento:** `Referência do sistema` (Classes de missão, Moedas de Honra, Trocas, Patentes, Ranks de Oni) e `Atalhos` integrados como capítulo **Referência da Mesa** dentro do próprio Livro do Sistema; botão de `Registro de Erros` (GM) movido para o rodapé do índice; leitor `.naj-split` / `.naj-sheet` centralizado em telas largas; capítulos e visual do Livro do Sistema refinados.
+- **Ficha de Item de Forma:** exibição estruturada em 4 níveis no template `item-sheet.hbs`.
+
+### Corrigido
+
+- **Rolagem da ficha ao editar/clicar:** `PARTS.body.scrollable` ampliado para `.nas-identity`, `.nas-inv-list`, `.nas-inv-detail` e `.nas-forms-wrap`, com restauração síncrona e via `requestAnimationFrame` em `SlayerSheet` e `OniSheet`.
+- **Modal de subida de nível (`level-up.mjs`):** corrigidas tags HTML e interpolações quebradas no `<select>` de Classe / Especialização (Rank C).
+- **Exclusão permanente de Formas:** Formas removidas manualmente pelo usuário são registradas em `flags.night-assassins.removedForms` / `removedCatalogForms`, impedindo que sejam recriadas pela sincronização ou reexibidas como linhas de catálogo sem botão de exclusão (arrastar novamente do compêndio limpa o bloqueio).
+- **Inventário e diálogos:** removidos traços `—` repetidos em linhas vazias do inventário e ajustada largura mínima dos diálogos para o seletor de Visibilidade.
+
 ## [1.0.0] - 2026-12-29
 
 ### Adicionado

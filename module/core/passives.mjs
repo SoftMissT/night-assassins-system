@@ -18,31 +18,39 @@ export function isPassiveForm(form) {
     return /^Passiva\b/i.test(String(form?.name ?? '')) || form?.action?.label === 'Passiva';
 }
 /* ---------------------------------------------------------------- Chamas ---------------------------------------------------------------- */
-/** Weapon heat (Fogo Fátuo) and enemy heat (Brasas) of each Chamas technique (legacy FLAME_FORMS). */
+/** Weapon heat (Fogo Fátuo) and enemy heat (Brasas Ardentes) of each Chamas technique (Respiração da Chamas.md). */
 export const FLAME_HEAT = Object.freeze({
     chamas_02: {
-        weapon: 2,
+        weapon: 4,
         enemy: 0,
     },
     chamas_03: {
-        weapon: 3,
-        enemy: 2,
+        weapon: 5,
+        enemy: 7,
     },
     chamas_04: {
-        weapon: 2,
+        weapon: 4,
         enemy: 0,
     },
     chamas_05: {
-        weapon: 3,
-        enemy: 3,
+        weapon: 6,
+        enemy: 9,
     },
     chamas_06: {
-        weapon: 4,
-        enemy: 4,
+        weapon: 7,
+        enemy: 11,
+    },
+    chamas_07: {
+        weapon: 5,
+        enemy: 7,
+    },
+    chamas_08: {
+        weapon: 5,
+        enemy: 0,
     },
     chamas_09: {
-        weapon: 4,
-        enemy: 4,
+        weapon: 8,
+        enemy: 13,
     },
 });
 export const FLAME_MAX_HEAT = 60;

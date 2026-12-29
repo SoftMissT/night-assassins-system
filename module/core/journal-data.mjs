@@ -1036,6 +1036,81 @@ function rangesOf(label) {
     }
     return out;
 }
+function escapeRefHtml(text) {
+    return String(text ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+}
+function referenceBookChapter({ reference, shortcuts = [], isGM = false }) {
+    const classesRows = (reference.classes ?? [])
+        .map(
+            (c) =>
+                `<tr><td>${escapeRefHtml(c.label)}</td><td>${escapeRefHtml(c.danger)}</td><td>${escapeRefHtml(c.base)}</td></tr>`
+        )
+        .join('');
+    const honor = reference.honor ?? { total: 0, byActor: [], trades: [] };
+    const currencyName = escapeRefHtml(honor.currency?.name ?? 'Moeda');
+    const currencySymbol = escapeRefHtml(honor.currency?.symbol ?? '');
+    const byActorHtml = honor.byActor?.length
+        ? `<ul>${honor.byActor
+              .map(
+                  (a) =>
+                      `<li><strong>${escapeRefHtml(a.name)}:</strong> ${escapeRefHtml(a.coins)} Moedas de Honra (${escapeRefHtml(a.symbol ?? '')} ${escapeRefHtml(a.money ?? 0)})</li>`
+              )
+              .join('')}</ul>`
+        : '';
+    const tradesHtml = honor.trades?.length
+        ? `<ul>${honor.trades
+              .map(
+                  (t) =>
+                      `<li><small>${escapeRefHtml(t.when)}</small> — ${escapeRefHtml(t.text)}</li>`
+              )
+              .join('')}</ul>`
+        : '<p>Nenhuma troca registrada.</p>';
+    const patentesHtml = (reference.patentes ?? [])
+        .map(
+            (p) =>
+                `<li><strong>Nível ${escapeRefHtml(p.from)}${p.from !== p.to ? `–${escapeRefHtml(p.to)}` : ''}:</strong> ${escapeRefHtml(p.label)}</li>`
+        )
+        .join('');
+    const oniRanksHtml = (reference.oniRanks ?? [])
+        .map(
+            (r) =>
+                `<li><strong>Nível ${escapeRefHtml(r.from)}${r.from !== r.to ? `–${escapeRefHtml(r.to)}` : ''}:</strong> ${escapeRefHtml(r.label)}</li>`
+        )
+        .join('');
+    const refHtml = [
+        `<p>Lido do código do sistema, só para consulta. Versão <strong>${escapeRefHtml(reference.version)}</strong>.</p>`,
+        `<h2>Classes de missão (Guia §1)</h2>`,
+        `<table><thead><tr><th>Classe</th><th>Perigo</th><th>Salário Base</th></tr></thead><tbody>${classesRows}</tbody></table>`,
+        `<h2>Moedas de Honra</h2>`,
+        `<div class="naj-coin-row"><p class="naj-sys-text">Total do grupo: <strong>${escapeRefHtml(honor.total ?? 0)}</strong></p><p class="naj-sys-text">${currencyName} do grupo: <strong>${currencySymbol} ${escapeRefHtml(honor.moneyTotal ?? 0)}</strong></p></div>`,
+        byActorHtml,
+        `<h2>Trocas entre fichas</h2>`,
+        `<p>${isGM ? 'Registro do grupo, últimas 20.' : 'Só as trocas em que você enviou ou em que uma das suas fichas participou.'}</p>`,
+        tradesHtml,
+        `<h2>Patentes por nível</h2><ul>${patentesHtml}</ul>`,
+        `<h2>Ranks de Oni por nível</h2><ul>${oniRanksHtml}</ul>`,
+    ].join('');
+    const shortcutsHtml = shortcuts.length
+        ? `<table><thead><tr><th>Tecla</th><th>Ação</th></tr></thead><tbody>${shortcuts
+              .map(
+                  (s) =>
+                      `<tr><td><kbd>${escapeRefHtml(s.key)}</kbd></td><td>${escapeRefHtml(s.label)}</td></tr>`
+              )
+              .join('')}</tbody></table>`
+        : '<p>Nenhum atalho registrado.</p>';
+    return {
+        id: 'referencia-mesa',
+        titulo: 'Referência da Mesa',
+        paginas: [
+            { id: 'referencia-sistema', titulo: 'Referência do Sistema', html: refHtml },
+            { id: 'atalhos-diario', titulo: 'Atalhos do Diário', html: shortcutsHtml },
+        ],
+    };
+}
 export function referenceData({
     version = '',
     honor = {
@@ -1195,28 +1270,40 @@ export function buildContext(
             actors: [],
             selectedId: '',
         },
-        system: {
-            shortcuts,
-            showErrorLog: isGM,
-            reference: referenceData({
+        system: (() => {
+            const reference = referenceData({
                 version,
                 honor: honor ?? {
                     total: 0,
                     byActor: [],
                 },
-            }),
-            // Livro do Sistema: o jogador recebe o catálogo público e as páginas do Mestre já reveladas; o catálogo do
-            // Mestre só entra com isGM (livroSistemaView ignora `mestre` para o jogador).
-            livro: livroSistemaView({
-                catalogo: livro?.catalogo ?? null,
-                mestre: livro?.mestre ?? null,
-                state: normalizarEstado(livro?.state),
-                isGM,
-                selecionada: livro?.selecionada ?? '',
-                ultimaLida: livro?.ultimaLida ?? '',
-                abertos: livro?.abertos ?? null,
-            }),
-        },
+            });
+            const catalogo = livro?.catalogo
+                ? {
+                      ...livro.catalogo,
+                      capitulos: [
+                          ...(livro.catalogo.capitulos ?? []),
+                          referenceBookChapter({ reference, shortcuts, isGM }),
+                      ],
+                  }
+                : null;
+            return {
+                shortcuts,
+                showErrorLog: isGM,
+                reference,
+                // Livro do Sistema: o jogador recebe o catálogo público e as páginas do Mestre já reveladas; o catálogo do
+                // Mestre só entra com isGM (livroSistemaView ignora `mestre` para o jogador).
+                livro: livroSistemaView({
+                    catalogo,
+                    mestre: livro?.mestre ?? null,
+                    state: normalizarEstado(livro?.state),
+                    isGM,
+                    selecionada: livro?.selecionada ?? '',
+                    ultimaLida: livro?.ultimaLida ?? '',
+                    abertos: livro?.abertos ?? null,
+                }),
+            };
+        })(),
     };
 }
 // Mapa: a view é { z, x, y } aplicada como translate(x, y) scale(z) com origem no canto da superfície.

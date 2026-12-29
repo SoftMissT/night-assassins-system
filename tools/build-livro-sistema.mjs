@@ -27,20 +27,37 @@ const unir = (textos) => textos.filter(Boolean).join('\n\n---\n\n');
 
 /** Tabela de recursos das Respirações (tabela "Regras do Sistema" do J), gerada do código do sistema. */
 export function recursosMarkdown() {
-    const rows = Object.entries(BREATHING_RESOURCE_DEFS)
-        .map(([key, def]) => {
-            const max = def.max == null ? 'sem teto fixo' : String(def.max);
-            const round = def.perRoundMax != null ? `${def.perRoundMax}/rodada` : '—';
-            const clears = def.clearsAt === 'nunca' ? 'nunca (permanente)' : (def.clearsAt ?? 'combate');
-            return `| ${key} | ${def.name} | ${def.min ?? 0}–${max} | ${round} | ${clears} |`;
-        })
-        .join('\n');
-    return [
+    const resourceRows = [];
+    const stateRows = [];
+    for (const [key, def] of Object.entries(BREATHING_RESOURCE_DEFS)) {
+        for (const r of def.resources ?? []) {
+            const max = r.max == null ? 'sem teto fixo' : String(r.max);
+            const round = r.perRoundMax != null ? `${r.perRoundMax}/rodada` : '—';
+            const clears = r.clearsAt === 'nunca' ? 'nunca (permanente)' : (r.clearsAt ?? 'combate');
+            resourceRows.push(`| ${key} | ${r.name} | ${r.min ?? 0}–${max} | ${round} | ${clears} |`);
+        }
+        for (const s of def.states ?? []) {
+            stateRows.push(`| ${key} | ${s.name} | ${s.hint ?? '—'} |`);
+        }
+    }
+    const parts = [
         '## Recursos Especiais das Respirações (no Praticante)',
         '',
         '| Respiração | Recurso | Faixa | Limite/rodada | Limpa |',
         '| --- | --- | --- | --- | --- |',
-        rows,
+        ...resourceRows,
+    ];
+    if (stateRows.length) {
+        parts.push(
+            '',
+            '### Estados Especiais das Respirações',
+            '',
+            '| Respiração | Estado | Regra |',
+            '| --- | --- | --- |',
+            ...stateRows
+        );
+    }
+    parts.push(
         '',
         '### Recursos no Alvo (controle na cena/token)',
         '',
@@ -48,8 +65,9 @@ export function recursosMarkdown() {
         '- **Acúmulos de Centelha** (`vagalume`)',
         '- **Acúmulos de Mumificação** (`areia`)',
         '- **Marcas do Dragão** (`dragao`)',
-        '- **Anéis de Cerco** (`serpente`)',
-    ].join('\n');
+        '- **Anéis de Cerco** (`serpente`)'
+    );
+    return parts.join('\n');
 }
 
 /** Regra de Pergaminhos (Lua, Sol, Sombras e Tempo): linhas 26 a 86 da Respiração da Lua, já filtradas para o jogador. */

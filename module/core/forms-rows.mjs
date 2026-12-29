@@ -216,6 +216,7 @@ export function techniqueRows({
     catalogRows = [],
     primaryKey = '',
     pergaminhos = null,
+    removedCatalogIds = [],
 } = {}) {
     const techniques = items.filter((i) => ITEM_TYPES.includes(i.type));
     const formsIndex = buildFormsIndex(
@@ -247,8 +248,9 @@ export function techniqueRows({
         if (item.type === FORM_TYPE) covered.add(catalogIdSubstituido(sys));
         rows.push(typedRow(item, levels, formsIndex, primaryKey));
     }
+    const skipCatalog = new Set(removedCatalogIds);
     for (const cat of catalogRows) {
-        if (!covered.has(cat.id)) rows.push(catalogRow(cat));
+        if (!covered.has(cat.id) && !skipCatalog.has(cat.id)) rows.push(catalogRow(cat));
     }
     return rows
         .map((row) => aplicarPergaminho(row, pergaminhos))

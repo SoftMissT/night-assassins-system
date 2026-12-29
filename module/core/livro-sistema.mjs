@@ -16,6 +16,12 @@ export const ROTULO = Object.freeze({
     oculto: 'Oculto',
     'so-mestre': 'Só Mestre (não revelado)',
 });
+export const ROTULO_CURTO = Object.freeze({
+    visivel: 'Público',
+    oculto: 'Oculto',
+    'so-mestre': 'Mestre',
+});
+const ROMANOS = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII', 'XIII', 'XIV', 'XV'];
 const AVISO_PACK = 'não está disponível neste mundo';
 const CHAVE = /^(cap|pag):[\w-]+$/;
 
@@ -177,6 +183,7 @@ export function livroSistemaView({
                 titulo: p.titulo,
                 estado,
                 rotulo: ROTULO[estado],
+                rotuloCurto: ROTULO_CURTO[estado],
                 grupo: 'base',
                 capituloKey: chaveCapitulo(cap.id),
                 html: p.html,
@@ -209,6 +216,7 @@ export function livroSistemaView({
                 titulo: p.titulo,
                 estado,
                 rotulo: ROTULO[estado],
+                rotuloCurto: ROTULO_CURTO[estado],
                 grupo: 'mestre',
                 capituloKey: MESTRE_GRUPO,
                 html: revelada ? partesDoRevelado(revelada).corpo : p.html,
@@ -252,10 +260,12 @@ export function livroSistemaView({
         null;
     const indice = visiveis.indexOf(escolhida);
     const ativoEm = (cap) => Boolean(escolhida && cap.paginas.some((p) => p.key === escolhida.key));
-    const indiceFinal = capitulos.map((cap) => {
+    const indiceFinal = capitulos.map((cap, idx) => {
         const ativo = ativoEm(cap);
+        const numero = cap.key === MESTRE_GRUPO ? '★' : (ROMANOS[idx] ?? String(idx + 1));
         return {
             ...cap,
+            numero,
             ativo,
             aberto: abertos === null ? ativo : abertos.includes(cap.key),
             paginas: cap.paginas.map((p) => ({ ...p, ativa: escolhida?.key === p.key })),

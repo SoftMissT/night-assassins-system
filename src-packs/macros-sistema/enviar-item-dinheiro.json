@@ -4,7 +4,7 @@
   "name": "Enviar Item/Dinheiro (Mestre)",
   "type": "script",
   "scope": "global",
-  "img": "icons/svg/chest.svg",
+  "img": "systems/night-assassins/assets/icons/macros/na-telefone_icon.webp",
   "command": "if (!game.user.isGM) return ui.notifications.warn('Somente o Mestre.');\nconst { pickActor, pickChoice } = await import('/systems/night-assassins/module/apps/gm-macros.mjs');\nconst { startItemTrade, startMoneyTrade } = await import('/systems/night-assassins/module/apps/trade.mjs');\nconst { TRADE_ITEM_TYPES } = await import('/systems/night-assassins/module/core/trade.mjs');\nconst kind = await pickChoice({ title: 'Enviar Item/Dinheiro', prompt: 'O que enviar? O destino é escolhido no diálogo do envio.', choices: { item: 'Item (arma ou equipamento)', money: 'Dinheiro' } });\nif (!kind) return;\nconst source = await pickActor({ types: ['slayer'], title: 'Enviar Item/Dinheiro' });\nif (!source) return;\nif (kind === 'money') return startMoneyTrade({ source });\nconst items = source.items.contents.filter((i) => TRADE_ITEM_TYPES.includes(i.type));\nif (!items.length) return ui.notifications.warn(source.name + ' não tem Item para enviar.');\nconst itemId = await pickChoice({ title: 'Enviar Item', prompt: 'Qual Item de ' + source.name + '?', choices: Object.fromEntries(items.map((i) => [i.id, i.name])) });\nif (!itemId) return;\nreturn startItemTrade({ source, item: source.items.get(itemId) });\n",
   "folder": null,
   "sort": 600,

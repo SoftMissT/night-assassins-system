@@ -4,7 +4,7 @@
   "name": "Descanso (Mestre)",
   "type": "script",
   "scope": "global",
-  "img": "icons/svg/sun.svg",
+  "img": "systems/night-assassins/assets/icons/macros/na-gerenciar-descanso_icon.webp",
   "command": "if (!game.user.isGM) return ui.notifications.warn('Somente o Mestre.');\nconst { pickActor, pickChoice } = await import('/systems/night-assassins/module/apps/gm-macros.mjs');\nconst { takeRest } = await import('/systems/night-assassins/module/apps/combat-actions.mjs');\nconst actor = await pickActor({ types: ['slayer'], title: 'Descanso' });\nif (!actor) return;\nconst type = await pickChoice({ title: 'Descanso', prompt: 'Qual descanso aplicar a ' + actor.name + '?', choices: { campo: 'Campo (2h)', completo: 'Completo (8h)', profunda: 'Profunda (24h+)' } });\nif (!type) return;\nawait takeRest(actor, type);\n",
   "folder": null,
   "sort": 800,

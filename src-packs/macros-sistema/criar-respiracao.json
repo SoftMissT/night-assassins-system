@@ -4,7 +4,7 @@
   "name": "Criar Respiração (Mestre)",
   "type": "script",
   "scope": "global",
-  "img": "icons/svg/windmill.svg",
+  "img": "systems/night-assassins/assets/icons/macros/na-corrigir-respiracoes_icon.webp",
   "command": "if (!game.user.isGM) return ui.notifications.warn('Somente o Mestre.');\nconst { pickActor, pickChoice } = await import('/systems/night-assassins/module/apps/gm-macros.mjs');\nconst { BreathingCreator } = await import('/systems/night-assassins/module/apps/breathing-creator.mjs');\nconst actor = await pickActor({ types: ['slayer'], title: 'Criar Respiração' });\nif (!actor) return;\nconst slot = await pickChoice({ title: 'Criar Respiração', prompt: 'Qual Respiração de ' + actor.name + '?', choices: { primary: 'Primária', secondary: 'Secundária (Usuário de Duas Respirações)' } });\nif (!slot) return;\nconst secondary = slot === 'secondary';\nconst app = foundry.applications.instances.get('nas-breathing-' + (secondary ? 'secondary-' : '') + actor.id) ?? new BreathingCreator(actor, { secondary });\nawait app.render({ force: true });\n",
   "folder": null,
   "sort": 100,

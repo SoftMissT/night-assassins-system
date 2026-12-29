@@ -4,7 +4,7 @@
   "name": "Conceder Marco (Mestre)",
   "type": "script",
   "scope": "global",
-  "img": "icons/svg/upgrade.svg",
+  "img": "systems/night-assassins/assets/icons/macros/na-marca-cacador_icon.webp",
   "command": "if (!game.user.isGM) return ui.notifications.warn('Somente o Mestre.');\nconst { pickActor, pickMarcoInput } = await import('/systems/night-assassins/module/apps/gm-macros.mjs');\nconst { MARCOS_FLAG_KEY, MARCOS_FLAG_SCOPE, aplicarMarco, formatarCardMarco, listarMarcosDoNivel } = await import('/systems/night-assassins/module/core/marcos.mjs');\nconst { chatNotice } = await import('/systems/night-assassins/module/apps/rolls.mjs');\nconst actor = await pickActor({ types: ['slayer', 'oni'], title: 'Conceder Marco' });\nif (!actor) return;\nconst sugestoes = listarMarcosDoNivel(actor.type, actor.system?.level);\nconst entrada = await pickMarcoInput({ actor, sugestoes, title: 'Conceder Marco: ' + actor.name });\nif (!entrada) return;\nconst atuais = actor.getFlag(MARCOS_FLAG_SCOPE, MARCOS_FLAG_KEY) ?? [];\nconst res = aplicarMarco(atuais, entrada);\nif (!res.ok) return ui.notifications.warn(res.reason);\nawait actor.setFlag(MARCOS_FLAG_SCOPE, MARCOS_FLAG_KEY, res.marcos);\nawait chatNotice(actor, formatarCardMarco(actor.name, res.registro));\nui.notifications.info(actor.name + ': marco \"' + res.registro.titulo + '\" registrado.');\n",
   "folder": null,
   "sort": 1300,

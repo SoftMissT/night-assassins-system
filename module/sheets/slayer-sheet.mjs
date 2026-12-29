@@ -20,7 +20,8 @@ import { originDie } from '../core/creation.mjs';
 import { BONUS_CHANNELS, CHANNEL_LABELS, METALS } from '../core/bonuses.mjs';
 import { catalogExecIdOf, formsFor, isOutOfPatch } from '../core/breathing.mjs';
 import { effectHtml } from '../core/effect-text.mjs';
-import { COMBAT_TESTS } from '../core/checks.mjs';
+import { COMBAT_TESTS, naturalResult } from '../core/checks.mjs';
+import { deathTestResult } from '../core/combat.mjs';
 import { STATUSES } from '../core/statuses.mjs';
 import {
     concentracaoBloqueio,
@@ -32,7 +33,7 @@ import {
 import { defenseWithoutBonus, statusModifiers } from '../core/status-rules.mjs';
 import { SlayerCreationApp } from '../apps/slayer-creation.mjs';
 import { PactoCeremonyApp, playUrnaAnimation } from '../apps/pacto-ceremony.mjs';
-import { SYSTEM_ID, chatNotice, rollToChat, nasDialog, nasConfirm } from '../apps/rolls.mjs';
+import { SYSTEM_ID, chatNotice, postCard, rollToChat, nasDialog, nasConfirm } from '../apps/rolls.mjs';
 import { setTradeOpen, startItemTrade, startMoneyTrade } from '../apps/trade.mjs';
 import { TRADE_ITEM_TYPES } from '../core/trade.mjs';
 import {
@@ -56,8 +57,12 @@ import {
     worldCurrency,
 } from '../settings.mjs';
 import { askFormItemLevel, useFormItem } from '../apps/form-item-use.mjs';
-import { dropTypedForm } from '../apps/forms-items-sync.mjs';
-import { breathingLevelsOf } from '../core/forms-items-sync.mjs';
+import { dropTypedForm, recordRemovedForm, syncTypedForms } from '../apps/forms-items-sync.mjs';
+import {
+    FLAG_SCOPE,
+    REMOVED_CATALOG_FLAG,
+    breathingLevelsOf,
+} from '../core/forms-items-sync.mjs';
 import { catalogRowsOf, groupTechniques, techniqueRows } from '../core/forms-rows.mjs';
 import {
     DOMINIO_ATRIBUTOS,
@@ -144,6 +149,58 @@ const esc = (t) =>
                 "'": '&#39;',
             })[c]
     );
+/** Rótulo do tipo específico da arma no Inventário (separa por tipo e indica treino). */
+export function weaponTypeLabel(s = {}) {
+    const raw = String(s?.type ?? '').trim();
+    const base = raw || (s?.category === 'especial' ? 'Arma especial' : 'Arma');
+    return s?.training ? `${base} (Treino)` : base;
+}
+/** Salva scrollTop/scrollLeft de todos os containers roláveis dentro da janela antes do re-render. */
+export function saveScrollPositions(root) {
+    if (!root) return [];
+    const saved = [];
+    const escapeCss = (s) => globalThis.CSS?.escape?.(s) ?? String(s).replace(/([^\w-])/g, '\\$1');
+    const all = [root, ...root.querySelectorAll('*')];
+    for (const el of all) {
+        if (!(el.scrollTop > 0 || el.scrollLeft > 0)) continue;
+        let selector = null;
+        if (el !== root) {
+            if (el.dataset?.tab) selector = `[data-tab="${escapeCss(el.dataset.tab)}"]`;
+            else {
+                const cls =
+                    typeof el.className === 'string'
+                        ? el.className
+                              .trim()
+                              .split(/\s+/)
+                              .filter((c) => c && c !== 'is-entering')
+                              .slice(0, 2)
+                              .map(escapeCss)
+                              .join('.')
+                        : '';
+                selector = cls ? `${el.tagName.toLowerCase()}.${cls}` : el.tagName.toLowerCase();
+            }
+        }
+        const index = selector ? [...root.querySelectorAll(selector)].indexOf(el) : 0;
+        if (index >= 0) saved.push({ selector, index, top: el.scrollTop, left: el.scrollLeft });
+    }
+    return saved;
+}
+/** Restaura scrollTop/scrollLeft salvos por saveScrollPositions após o re-render. */
+export function restoreScrollPositions(root, saved) {
+    if (!root || !saved?.length) return;
+    const apply = () => {
+        if (!root.isConnected && root.isConnected !== undefined) return;
+        for (const { selector, index, top, left } of saved) {
+            const target = selector === null ? root : root.querySelectorAll(selector)[index];
+            if (!target) continue;
+            target.scrollTop = top;
+            target.scrollLeft = left;
+        }
+    };
+    apply();
+    if (typeof globalThis.requestAnimationFrame === 'function')
+        globalThis.requestAnimationFrame(apply);
+}
 /** Visibilidade do familiar (v3.0 §3.3). `oculto` = card só para Mestre e donos. */
 const FAMILIAR_VISIBILITY_OPTIONS = Object.freeze([
     {
@@ -562,6 +619,7 @@ export class SlayerSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
                 useFreeze: this._onUseFreeze,
                 windLongRest: this._onWindLongRest,
                 stabilize: this._onStabilize,
+                deathTest: this._onDeathTest,
                 rest: this._onRest,
                 restRelease: this._onRestRelease,
                 field: this._onField,
@@ -606,7 +664,13 @@ export class SlayerSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
     static PARTS = {
         body: {
             template: 'systems/night-assassins/templates/actor/slayer-sheet.hbs',
-            scrollable: ['.nas-tab'],
+            scrollable: [
+                '.nas-tab',
+                '.nas-identity',
+                '.nas-inv-list',
+                '.nas-inv-detail',
+                '.nas-forms-wrap',
+            ],
         },
     };
     async _prepareContext(options) {
@@ -727,6 +791,7 @@ export class SlayerSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
                     catalogRows: this._catalogRows(d),
                     primaryKey: d.breathing?.key ?? '',
                     pergaminhos: actor.getFlag(PERGAMINHO_FLAG_SCOPE, PERGAMINHO_FLAG_KEY) ?? {},
+                    removedCatalogIds: actor.getFlag(FLAG_SCOPE, REMOVED_CATALOG_FLAG) ?? [],
                 })
             ).map((group) => ({
                 ...group,
@@ -1101,15 +1166,24 @@ export class SlayerSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
             foundry.applications.ux.TextEditor.implementation.enrichHTML(html ?? '', {
                 relativeTo: item,
             });
-        // Mockup order: weapons, consumables, equipment, materials, mission items; then manual sort, then name.
+        // Mockup order: weapons (ordered by type), consumables, equipment, materials, mission items; then manual sort, then name.
         const ORDER = ['weapon', 'consumivel', 'equipamento', 'material', 'missao'];
         const rank = (i) => ORDER.indexOf(i.type === 'weapon' ? 'weapon' : i.system.category);
         const items = actor.items.contents
             .filter((i) => i.type === 'weapon' || i.type === 'gear')
-            .sort(
-                (a, b) =>
-                    rank(a) - rank(b) || a.sort - b.sort || a.name.localeCompare(b.name, 'pt-BR')
-            );
+            .sort((a, b) => {
+                const r = rank(a) - rank(b);
+                if (r !== 0) return r;
+                if (a.type === 'weapon' && b.type === 'weapon') {
+                    const t = weaponTypeLabel(a.system).localeCompare(
+                        weaponTypeLabel(b.system),
+                        'pt-BR',
+                        { sensitivity: 'base' }
+                    );
+                    if (t !== 0) return t;
+                }
+                return a.sort - b.sort || a.name.localeCompare(b.name, 'pt-BR');
+            });
         if (!items.some((i) => i.id === this._nasInv.selected))
             this._nasInv.selected = items[0]?.id ?? null;
         const rows = await Promise.all(
@@ -1118,7 +1192,7 @@ export class SlayerSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
                 const isWeapon = item.type === 'weapon';
                 const meta = isWeapon
                     ? {
-                          label: s.category === 'especial' ? 'Arma especial' : 'Arma Nichirin',
+                          label: weaponTypeLabel(s),
                           icon: 'fa-khanda',
                       }
                     : (GEAR_CATEGORIES[s.category] ?? GEAR_CATEGORIES.equipamento);
@@ -1126,28 +1200,36 @@ export class SlayerSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
                 const proficient = isWeapon && weaponProficient(sys, item);
                 const facts = isWeapon
                     ? [
-                          {
-                              label: 'Perfil',
-                              value: profile?.name || '—',
-                          },
-                          {
-                              label: 'Dano',
-                              value: profile ? profileLabel(s, profile, sys.level) : '—',
-                          },
-                          {
-                              label: 'Crítico',
-                              value: profile
-                                  ? `${weaponThreshold(actor, item, profile)}–20${s.stoneBreak ? ` (Quebra ${s.stoneBreak})` : ''}`
-                                  : '—',
-                          },
-                          {
-                              label: 'Alcance',
-                              value: s.range || '—',
-                          },
-                          {
-                              label: 'Propriedades',
-                              value: s.properties || '—',
-                          },
+                          profile?.name
+                              ? {
+                                    label: 'Perfil',
+                                    value: profile.name,
+                                }
+                              : null,
+                          profile
+                              ? {
+                                    label: 'Dano',
+                                    value: profileLabel(s, profile, sys.level),
+                                }
+                              : null,
+                          profile
+                              ? {
+                                    label: 'Crítico',
+                                    value: `${weaponThreshold(actor, item, profile)}–20${s.stoneBreak ? ` (Quebra ${s.stoneBreak})` : ''}`,
+                                }
+                              : null,
+                          s.range
+                              ? {
+                                    label: 'Alcance',
+                                    value: s.range,
+                                }
+                              : null,
+                          s.properties
+                              ? {
+                                    label: 'Propriedades',
+                                    value: s.properties,
+                                }
+                              : null,
                           {
                               label: 'Proficiência',
                               value: proficient ? 'Sim' : 'Não: sem atributo no acerto e no dano',
@@ -1189,7 +1271,7 @@ export class SlayerSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
                     typeLabel: meta.label,
                     typeIcon: meta.icon,
                     quantity: s.quantity,
-                    weight: s.weight ? kg(s.weight) : '—',
+                    weight: s.weight ? kg(s.weight) : '',
                     total: s.quantity * s.weight,
                     rarity: s.rarity,
                     rarityLabel: RARITIES[s.rarity] ?? s.rarity,
@@ -1255,7 +1337,7 @@ export class SlayerSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
             SlayerSheet.DEFAULT_OPTIONS.position
         );
     }
-    /** Guarda quais <details data-keep> estavam abertos: a mudança de um campo re-renderiza a ficha e fecharia o bloco. */
+    /** Guarda quais <details data-keep> estavam abertos e a posição de rolagem: re-render fecha blocos e zera scrollTop. */
     async _preRender(context, options) {
         await super._preRender(context, options);
         this._openKeep = new Set(
@@ -1263,6 +1345,7 @@ export class SlayerSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
                 (el) => el.dataset.keep
             )
         );
+        this._savedScroll = saveScrollPositions(this.element);
     }
     async _onRender(context, options) {
         await super._onRender(context, options);
@@ -1270,6 +1353,17 @@ export class SlayerSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
             el.open = this._openKeep?.has(el.dataset.keep) ?? false;
         });
         animateBars(this);
+        restoreScrollPositions(this.element, this._savedScroll);
+        if (this.isEditable) {
+            const levels = breathingLevelsOf(this.document.system.derived);
+            const syncKey = JSON.stringify(levels);
+            if (Object.keys(levels).length && syncKey !== this._lastSyncedBreathing) {
+                this._lastSyncedBreathing = syncKey;
+                syncTypedForms(this.document).catch((error) =>
+                    console.error('[night-assassins] liberação de Formas falhou', error)
+                );
+            }
+        }
         const search = this.element.querySelector('.nas-inv-search input');
         if (search) {
             // Nameless field: keep it out of submitOnChange and filter as the user types.
@@ -1367,7 +1461,10 @@ export class SlayerSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
             content: `<p>Descartar <strong>${item.name.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`)}</strong>${item.system.quantity > 1 ? ` (${item.system.quantity} unidades)` : ''}? Não dá para desfazer.</p>`,
             rejectClose: false,
         });
-        if (ok) await item.delete();
+        if (ok) {
+            await item.delete();
+            if (ITEM_TYPES.includes(item.type)) await recordRemovedForm(this.document, item);
+        }
     }
     static async _onAddCatalogWeapon() {
         if (!this.isEditable) return;
@@ -1600,6 +1697,107 @@ export class SlayerSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
         if (!this.isEditable) return;
         await stabilize(this.document);
     }
+    static async _onDeathTest() {
+        const actor = this.document;
+        if (!this.isEditable || actor.system.death?.dead || actor.statuses.has('morto')) return;
+        const sys = actor.system;
+        const roll = await rollToChat('1d20', actor, `Teste de Morte · ${actor.name} · 1d20 puro`);
+        const natural = naturalResult(roll.dice[0]?.results ?? []);
+        const res = deathTestResult(natural, {
+            marks: sys.death?.marks ?? 0,
+            vit: sys.derived.attributes.vit,
+        });
+        if (res.result === 'stabilized') {
+            await postCard(
+                actor,
+                `<div class="nas-chat-card"><h3>Teste de Morte · ${esc(actor.name)}</h3><p>${esc(actor.name)} está estabilizado e não precisa rolar Teste de Morte.</p></div>`
+            );
+            return;
+        }
+        if (res.result === 'wake') {
+            const heal = (await new foundry.dice.Roll(res.pdvFormula).evaluate()).total;
+            const ex = await applyExhaustion(actor, res.exhaustion, { keepPdv: true });
+            if (ex >= 8) {
+                await postCard(
+                    actor,
+                    `<div class="nas-chat-card"><p><strong>${esc(actor.name)}</strong> chega à <strong>Exaustão 8</strong> ao voltar de 0 PDV: morte (Vida e Morte §11). Não desperta.</p></div>`
+                );
+                return;
+            }
+            for (const id of ['beira_da_morte', 'estabilizado'])
+                if (actor.statuses.has(id)) await actor.toggleStatusEffect(id, { active: false });
+            await actor.update({
+                'system.resources.pdv.value': Math.max(
+                    sys.resources.pdv.value ?? 0,
+                    (sys.resources.pdv.value ?? 0) + heal
+                ),
+                'system.death.marks': 0,
+            });
+            await postCard(
+                actor,
+                `<div class="nas-chat-card"><h3>Teste de Morte · ${esc(actor.name)}</h3>
+          <p>O corpo luta para continuar vivo. Resultado <strong>${natural}</strong> (natural).</p>
+          <p><strong>1 natural:</strong> ${esc(actor.name)} desperta com <strong>${heal}</strong> PDV (1d4 + VIT) e <strong>+1 Exaustão</strong>. As Marcas de Morte somem.</p></div>`
+            );
+            return;
+        }
+        if (res.result === 'hold') {
+            await postCard(
+                actor,
+                `<div class="nas-chat-card"><h3>Teste de Morte · ${esc(actor.name)}</h3>
+          <p>O corpo luta para continuar vivo. Resultado <strong>${natural}</strong> (natural).</p>
+          <p>${esc(actor.name)} segura a vida. Nada muda.</p></div>`
+            );
+            return;
+        }
+        const postDeathImminent = async (reason) => {
+            if (actor.system.death?.determinationUsed) {
+                await actor.toggleStatusEffect('morto', { active: true });
+                await postCard(
+                    actor,
+                    `<div class="nas-chat-card"><p><strong>${esc(actor.name)}</strong> morreu: Determinação Final já usada neste combate.</p></div>`
+                );
+                return;
+            }
+            await postCard(
+                actor,
+                `<div class="nas-chat-card"><h3>Morte iminente · ${esc(actor.name)}</h3>
+          <p>${reason}</p>
+          <div class="nas-chat-buttons"><button type="button" data-nas-final-stand="${actor.uuid}"><i class="fa-solid fa-fire"></i> Determinação Final</button></div>
+          <p class="nas-muted">O jogador declara o Motivo Forte e clica. Se desistir, o Mestre marca o status Morto.</p></div>`
+            );
+        };
+        if (res.result === 'mark') {
+            await actor.update({ 'system.death.marks': res.marks });
+            if (res.death) {
+                const dfAvailable = !actor.system.death?.determinationUsed;
+                await postCard(
+                    actor,
+                    `<div class="nas-chat-card"><h3>Teste de Morte · ${esc(actor.name)}</h3>
+            <p>O corpo luta para continuar vivo. Resultado <strong>${natural}</strong> (natural).</p>
+            <p>${esc(actor.name)} ganha <strong>1 Marca de Morte</strong> (${res.marks}/3).</p>
+            ${dfAvailable ? `<p><strong>3 Marcas de Morte:</strong> a morte chega; tente a Determinação Final no cartão abaixo.</p>` : ''}</div>`
+                );
+                await postDeathImminent(`${esc(actor.name)} chega a <strong>3 Marcas de Morte</strong>.`);
+            } else {
+                await postCard(
+                    actor,
+                    `<div class="nas-chat-card"><h3>Teste de Morte · ${esc(actor.name)}</h3>
+            <p>O corpo luta para continuar vivo. Resultado <strong>${natural}</strong> (natural).</p>
+            <p>${esc(actor.name)} ganha <strong>1 Marca de Morte</strong> (${res.marks}/3).</p></div>`
+                );
+            }
+            return;
+        }
+        const dfAvailable = !actor.system.death?.determinationUsed;
+        await postCard(
+            actor,
+            `<div class="nas-chat-card"><h3>Teste de Morte · ${esc(actor.name)}</h3>
+        <p>O corpo luta para continuar vivo. Resultado <strong>20</strong> (natural).</p>
+        <p><strong>20 natural:</strong> a morte chega. ${dfAvailable ? `${esc(actor.name)} pode tentar a <strong>Determinação Final</strong>.` : 'Determinação Final já usada neste combate.'}</p></div>`
+        );
+        await postDeathImminent('A morte chega. <strong>20 natural</strong>.');
+    }
     /** Descanso (Mecanica de Descanso.md): 1 benefício por cena; o botão bloqueia enquanto `rest.done`. */
     static async _onRest(event, target) {
         if (!this.isEditable) return;
@@ -1757,8 +1955,12 @@ export class SlayerSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
             this.document.system,
             event.currentTarget.value
         );
-        if (ok) await this.document.update(update);
-        else {
+        if (ok) {
+            await this.document.update(update);
+            syncTypedForms(this.document).catch((error) =>
+                console.error('[night-assassins] liberação de Formas falhou', error)
+            );
+        } else {
             ui.notifications.warn(errors.map((key) => game.i18n.localize(key)).join(' '));
             await this.render();
         }

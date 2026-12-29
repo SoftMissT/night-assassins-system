@@ -4,7 +4,7 @@
   "name": "Abrir Diário J (Mestre)",
   "type": "script",
   "scope": "global",
-  "img": "icons/svg/book.svg",
+  "img": "systems/night-assassins/assets/icons/macros/na-gm-control_icon.webp",
   "command": "if (!game.user.isGM) return ui.notifications.warn('Somente o Mestre.');\nconst { pickChoice } = await import('/systems/night-assassins/module/apps/gm-macros.mjs');\nconst { abrirDiarioJ } = await import('/systems/night-assassins/module/apps/journal-hud.mjs');\nconst { TABS } = await import('/systems/night-assassins/module/core/journal-data.mjs');\nconst aba = await pickChoice({ title: 'Abrir Diário J', prompt: 'Qual aba abrir?', choices: Object.fromEntries(TABS.map((t) => [t.id, t.label])) });\nif (!aba) return;\nlet personagemId = null;\nif (aba === 'personagem') {\n    const actors = (game.actors?.contents ?? []).filter((a) => a.type === 'slayer' || a.type === 'oni');\n    if (actors.length) {\n        const users = game.users?.contents ?? [];\n        const ownerOf = (actor) => users.find((u) => !u.isGM && u.character?.id === actor.id)?.name;\n        const choices = Object.fromEntries([['__default__', '(Padrão do Diário)'], ...actors.map((a) => { const u = ownerOf(a); return [a.id, u ? a.name + ' — ' + u : a.name]; })]);\n        const picked = await pickChoice({ title: 'Abrir Diário J — Personagem', prompt: 'Qual personagem/usuário exibir?', choices });\n        if (!picked) return;\n        if (picked !== '__default__') personagemId = picked;\n    }\n}\nconst opened = abrirDiarioJ(aba, { personagemId });\nif (!opened) return ui.notifications.warn('Feche a janela aberta antes de continuar.');\n",
   "folder": null,
   "sort": 1200,

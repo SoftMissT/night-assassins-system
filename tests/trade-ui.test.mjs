@@ -57,7 +57,7 @@ describe('moedas lado a lado', () => {
     });
 
     test('o Diário J põe os dois totais lado a lado', () => {
-        const journal = file('templates/apps/journal-hud/journal-hud.hbs');
+        const journal = file('module/core/journal-data.mjs');
         assert.match(journal, /<div class="naj-coin-row">\s*<p class="naj-sys-text">Total do grupo/);
         assert.ok(hasNorm(file('styles/journal-hud.css'), '.naj-coin-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));'));
     });

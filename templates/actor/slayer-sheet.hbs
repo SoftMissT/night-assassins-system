@@ -600,6 +600,10 @@
               <button type="button" class="nas-inline-btn" data-action="stabilize" {{#unless editable}}disabled{{/unless}} data-tooltip="Ação Única do aliado: 1d20 + INT ou SAB contra CD 12 nos alvos marcados. Pausa os Testes de Morte."><i class="fa-solid fa-shield" aria-hidden="true"></i> Estabilizar alvo</button>
             </div>
             <div class="nas-death-row">
+              <span class="nas-death-label">Teste de Morte</span>
+              <button type="button" class="nas-inline-btn" data-action="deathTest" {{#unless editable}}disabled{{/unless}} {{#if system.death.dead}}disabled{{/if}} data-tooltip="1d20 puro no início do turno à beira da morte: 1 acorda (1d4 + VIT, +1 Exaustão), 2–10 nada, 11–19 +1 Marca, 20 mata."><i class="fa-solid fa-dice-d20" aria-hidden="true"></i> Teste de Morte</button>
+            </div>
+            <div class="nas-death-row">
               <span class="nas-death-label">Marcas de morte</span>
               <span class="nas-pips" aria-label="{{system.death.marks}} de 3 Marcas de Morte">{{#each deathPips}}<i class="fa-solid fa-skull {{#if on}}is-on{{/if}}" aria-hidden="true"></i>{{/each}}</span>
               <span class="nas-stepper">
@@ -721,7 +725,7 @@
                       <td><span class="nas-inv-item"><img src="{{img}}" alt=""><span class="nas-rarity-{{rarity}}">{{name}}</span>{{#if equipped}}<i class="fa-solid fa-hand-fist nas-equipped" data-tooltip="Equipado" aria-label="Equipado"></i>{{/if}}</span></td>
                       <td><span class="nas-inv-type"><i class="fa-solid {{typeIcon}}" aria-hidden="true"></i> {{typeLabel}}</span>{{#if isWeapon}} <span class="nas-prof-state{{#if proficient}} is-active{{/if}}" data-tooltip="{{#if proficient}}Proficiente: o atributo entra no acerto e no dano{{else}}Não proficiente: sem atributo no acerto e no dano{{/if}}">{{#if proficient}}Proficiente{{else}}Não proficiente{{/if}}</span>{{/if}}</td>
                       <td class="nas-num">{{quantity}}</td>
-                      <td class="nas-num">{{weight}}</td>
+                      <td class="nas-num">{{#if weight}}{{weight}}{{else}}—{{/if}}</td>
                       <td class="nas-num"><span class="nas-row-actions">
                         {{#if isWeapon}}
                           {{#if equipped}}<button type="button" class="nas-icon-btn" data-action="attackWeapon" data-tooltip="Atacar" aria-label="Atacar com {{name}}"><i class="fa-solid fa-khanda"></i></button>
@@ -750,7 +754,7 @@
                   <div>
                     <strong class="nas-rarity-{{rarity}}">{{name}}</strong>
                     <span class="nas-muted">{{typeLabel}}{{#if equipped}} · equipado{{/if}}</span>
-                    <dl><div><dt>Quantidade</dt><dd>{{quantity}}</dd></div><div><dt>Peso</dt><dd>{{weight}}</dd></div><div><dt>Raridade</dt><dd class="nas-rarity-{{rarity}}">{{rarityLabel}}</dd></div></dl>
+                    <dl><div><dt>Quantidade</dt><dd>{{quantity}}</dd></div>{{#if weight}}<div><dt>Peso</dt><dd>{{weight}}</dd></div>{{/if}}<div><dt>Raridade</dt><dd class="nas-rarity-{{rarity}}">{{rarityLabel}}</dd></div></dl>
                   </div>
                 </header>
                 {{#if descriptionHTML}}<div class="nas-inv-desc">{{{descriptionHTML}}}</div>{{/if}}

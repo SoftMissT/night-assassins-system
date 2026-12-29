@@ -197,9 +197,12 @@ import {
 } from './rolls.mjs';
 import { custoNoResumo, effectHtml, manobraDoEfeito, resumoDoNivel } from '../core/effect-text.mjs';
 import {
+    FLAME_HEAT_MAX,
     TICK_STATUSES,
     addTick,
     flameHeatEffects,
+    flameRengokuBonus,
+    flameStunCd,
     isOpenTick,
     solarLockHit,
     solarLockTurn,
@@ -893,8 +896,9 @@ export function formDamageButtonHtml({
     mode = '',
     sacrificio = '',
     vitCd = null,
+    brasas = 0,
 }) {
-    return `<div class="nas-chat-buttons"><button type="button" data-nas-form-damage="${actorUuid}" data-formula="${esc(formula)}" data-label="${esc(label)}" data-sacrificio="${esc(sacrificio)}" data-vitcd="${vitCd ?? ''}" data-types="${esc(JSON.stringify(types))}" data-wound="${wound == null ? '' : esc(String(wound))}" data-wound-formula="${esc(woundFormula)}" data-multiplier="${multiplier}" data-manual="${esc(manual)}" data-reminders="${esc(JSON.stringify(reminders))}" data-mode="${esc(mode)}"><i class="fa-solid fa-burst"></i> Dano da Forma</button></div>`;
+    return `<div class="nas-chat-buttons"><button type="button" data-nas-form-damage="${actorUuid}" data-formula="${esc(formula)}" data-label="${esc(label)}" data-sacrificio="${esc(sacrificio)}" data-vitcd="${vitCd ?? ''}" data-brasas="${brasas || ''}" data-types="${esc(JSON.stringify(types))}" data-wound="${wound == null ? '' : esc(String(wound))}" data-wound-formula="${esc(woundFormula)}" data-multiplier="${multiplier}" data-manual="${esc(manual)}" data-reminders="${esc(JSON.stringify(reminders))}" data-mode="${esc(mode)}"><i class="fa-solid fa-burst"></i> Dano da Forma</button></div>`;
 }
 
 /** Arma de treino equipada (Rito da Batalha de Patente L19 e L64): nenhuma Forma rola dano com ela. */
@@ -1065,6 +1069,19 @@ export async function useForm(actor, form, level, manual = '', { reminders, mess
     // Nível de cura, teste ou efeito (catálogo: kind): não oferece "Dano da Forma", mesmo que o campo damage tenha dado.
     if (entry.kind) formula = '';
     if (formula && tier?.techniqueDie) formula = `${formula} + ${tier.techniqueDie}`;
+    const isChamasOffense =
+        hasBreathingKey(sys.derived, 'chamas') && Boolean(formula) && !entry.kind;
+    const brasasGain = isChamasOffense ? FLAME_HEAT[form.id]?.enemy || 1 : 0;
+    if (isChamasOffense && form.id === 'chamas_09') {
+        const targets = targetActors().filter((t) => t.type === 'slayer' || t.type === 'oni');
+        const hits60 = targets.some(
+            (t) => Math.min(FLAME_HEAT_MAX, readFlameHeat(t) + brasasGain) >= FLAME_HEAT_MAX
+        );
+        const rengokuExtra = hits60
+            ? flameRengokuBonus(sys.derived?.attributes?.fdv, sys.derived?.attributes?.for)
+            : 0;
+        if (rengokuExtra > 0) formula = `${formula} + ${rengokuExtra}`;
+    }
     // Rito da Batalha de Patente (L64): com arma de treino a Forma não rola dano (nem cobra o PDV do Sacrifício, que cai após ele).
     const treino = treinoEquipado(actor);
     if (treino) formula = '';
@@ -1118,6 +1135,7 @@ export async function useForm(actor, form, level, manual = '', { reminders, mess
                   mode: messageMode ?? '',
                   sacrificio,
                   vitCd: cdVitFromText(entry.effect, actor),
+                  brasas: brasasGain,
               })
             : '';
     const hitHtml = hit
@@ -1162,6 +1180,8 @@ export async function useForm(actor, form, level, manual = '', { reminders, mess
             vitCd: cdVitFromText(entry.effect, actor),
         });
         if (sacrificio) await sacrificioCost(actor, sacrificio);
+        if (brasasGain > 0)
+            await applyBrasasArdentes(actor, targetActors(), brasasGain, { messageMode });
         await consumeUsed(actor, ids);
     }
     await formPassives(actor, form, flame);
@@ -1314,8 +1334,7 @@ async function applyInfection(actor, messageMode) {
 
 /** Passives fed by using a Form: Chamas heats the equipped weapon; Neve's 1st Form stacks Congelar. */
 async function formPassives(actor, form, flameWeapon) {
-    const key = actor.system.derived.breathing?.key;
-    if (key === 'chamas' && FLAME_HEAT[form.id]) {
+    if (hasBreathingKey(actor.system.derived, 'chamas') && FLAME_HEAT[form.id]) {
         if (!flameWeapon)
             return ui.notifications.info('Fogo Fátuo: equipe uma arma para acumular Esquentar.');
         const heat = addFlameHeat(flameWeapon.system.heat, form.id);
@@ -2164,28 +2183,9 @@ async function afterHitDamage(
             );
         }
     }
-    // Chamas · Brasas Ardentes: todo ataque/técnica ACERTADO dá +1 ponto no inimigo (faixas 5/10/20/30/40/50).
+    // Chamas · Brasas Ardentes: todo ataque/técnica ACERTADO dá +1 ponto no inimigo (faixas 5/10/20/30/40/50/60).
     if (hasBreathingKey(actor.system.derived, 'chamas')) {
-        for (const t of targetActors()) {
-            if (t.type !== 'slayer' || !t.isOwner) continue;
-            const before = flameHeatEffects(t.system.passives.flameHeat);
-            const heat = Math.min(60, t.system.passives.flameHeat + 1);
-            const fx = flameHeatEffects(heat);
-            await t.update({ 'system.passives.flameHeat': heat });
-            const dmg = (fx.damage5 - before.damage5) * 5;
-            // Brasas são consequência do acerto, não um ataque: a Última Chance não se aplica (L69).
-            if (dmg) await applyToActor(t, dmg, false, [], { naoEAtaque: true });
-            if (fx.exhaustion > before.exhaustion)
-                await applyExhaustion(t, fx.exhaustion - before.exhaustion);
-            if (fx.stun2 && !before.stun2) {
-                await t.toggleStatusEffect('atordoado', { active: true });
-                await postCard(
-                    actor,
-                    `<div class="nas-chat-card"><p><strong>Brasas Ardentes:</strong> ${esc(t.name)} chegou a ${heat} pontos e fica <strong>Atordoado por 2 turnos</strong>.</p></div>`,
-                    messageMode
-                );
-            }
-        }
+        await applyBrasasArdentes(actor, targetActors(), 1, { messageMode });
     }
     // Veneno · Artista do Venefício: crítico → envenenamento = nível de Respiração por 2 turnos (acumula com outra origem).
     if (crit && actor.system.derived.breathing?.key === 'veneno') {
@@ -2347,15 +2347,43 @@ export async function useGear(actor, item) {
 
 /** Catalog picker: copies a ported weapon into the actor as an embedded Item (the GM can still edit it). */
 export async function addWeaponFromCatalog(actor) {
-    const group = (cat, label) =>
-        `<optgroup label="${label}">${WEAPONS.filter((w) => w.category === cat)
-            .map((w) => `<option value="${w.id}">${esc(w.name)} · ${esc(w.type)}</option>`)
-            .join('')}</optgroup>`;
+    const norm = (s) =>
+        String(s ?? '')
+            .normalize('NFD')
+            .replace(/[\u0300-\u036f]/g, '')
+            .toLowerCase();
+    const groups = [
+        {
+            label: 'Corpo a Corpo (Nichirin)',
+            match: (w) => w.category === 'basica' && norm(w.type).includes('corpo'),
+        },
+        {
+            label: 'À Distância (Nichirin)',
+            match: (w) => w.category === 'basica' && norm(w.type).includes('distancia'),
+        },
+        {
+            label: 'Híbridas (Nichirin)',
+            match: (w) => w.category === 'basica' && norm(w.type).includes('hibrid'),
+        },
+        {
+            label: 'Armas Especiais',
+            match: (w) => w.category === 'especial',
+        },
+    ];
+    const optgroups = groups
+        .map(({ label, match }) => {
+            const list = WEAPONS.filter(match).sort((a, b) => a.name.localeCompare(b.name, 'pt-BR'));
+            if (!list.length) return '';
+            return `<optgroup label="${label}">${list
+                .map((w) => `<option value="${w.id}">${esc(w.name)} · ${esc(w.type)}</option>`)
+                .join('')}</optgroup>`;
+        })
+        .join('');
     const id = await DialogV2.wait(
         nasDialog({
             window: { title: 'Adicionar arma do catálogo' },
             content: `<div class="nas-dialog"><label class="nas-dialog-field">Arma
-      <select name="weapon">${group('basica', 'Armas Nichirin')}${group('especial', 'Armas especiais')}</select></label></div>`,
+      <select name="weapon">${optgroups}</select></label></div>`,
             buttons: [
                 {
                     action: 'add',
@@ -3571,50 +3599,164 @@ async function applyTicks(actor) {
     // A marca é consumida neste início de turno, com ou sem tick de veneno.
     let venenoIgnorado = Boolean(sys.suporte?.recuperacao?.venenoIgnorado);
     if (venenoIgnorado) await actor.update({ 'system.suporte.recuperacao.venenoIgnorado': false });
-    if (!ticks.length) return;
-    const rest = [];
-    for (const t of ticks) {
-        // Duração aberta (Corroído, Em Chamas) acaba quando o status sai (água, tratamento, ação de apagar): sem status, sem dano.
-        if (isOpenTick(t) && !actor.statuses.has(t.id)) continue;
-        if (t.id === 'envenenado' && venenoIgnorado) {
-            venenoIgnorado = false;
+    if (ticks.length) {
+        const rest = [];
+        for (const t of ticks) {
+            // Duração aberta (Corroído, Em Chamas) acaba quando o status sai (água, tratamento, ação de apagar): sem status, sem dano.
+            if (isOpenTick(t) && !actor.statuses.has(t.id)) continue;
+            if (t.id === 'envenenado' && venenoIgnorado) {
+                venenoIgnorado = false;
+                rest.push(isOpenTick(t) ? { ...t } : { ...t, turns: t.turns - 1 });
+                continue;
+            }
+            let amount = 0;
+            try {
+                amount = (await new foundry.dice.Roll(t.formula).evaluate()).total;
+            } catch {
+                amount = 0;
+            }
+            if (amount > 0) {
+                // Veneno · Imunidade Alta: envenenamentos causam 50% menos dano no usuário (arredonda para cima).
+                const poison = t.id === 'envenenado' && sys.derived.breathing?.key === 'veneno';
+                const dealt = poison ? Math.ceil(amount / 2) : amount;
+                const type =
+                    t.id === 'envenenado'
+                        ? ['envenenamento']
+                        : t.id === 'corroido'
+                          ? ['acido']
+                          : t.id === 'em_chamas'
+                            ? ['fogo']
+                            : ['sangramento'];
+                // tick: dano contínuo não é ataque (sem Vulnerável, sem corroer RD de novo, sem reaplicar o status).
+                await applyToActor(actor, dealt, false, type, { force: true, tick: true });
+                const label = TICK_STATUSES[t.id]?.label ?? 'dano contínuo';
+                await postCard(
+                    actor,
+                    `<div class="nas-chat-card"><p>${esc(actor.name)} sofre <strong>${dealt}</strong> de dano (${esc(label)}) no início do turno.</p></div>`
+                );
+            }
             rest.push(isOpenTick(t) ? { ...t } : { ...t, turns: t.turns - 1 });
-            continue;
         }
-        let amount = 0;
-        try {
-            amount = (await new foundry.dice.Roll(t.formula).evaluate()).total;
-        } catch {
-            amount = 0;
+        const alive = rest.filter((t) => isOpenTick(t) || t.turns > 0);
+        await actor.update({ 'system.ticks': alive });
+        for (const id of ['sangramento', 'hemorragia', 'envenenado', 'corroido', 'em_chamas']) {
+            if (!alive.some((t) => t.id === id) && actor.statuses.has(id))
+                await actor.toggleStatusEffect(id, { active: false });
         }
-        if (amount > 0) {
-            // Veneno · Imunidade Alta: envenenamentos causam 50% menos dano no usuário (arredonda para cima).
-            const poison = t.id === 'envenenado' && sys.derived.breathing?.key === 'veneno';
-            const dealt = poison ? Math.ceil(amount / 2) : amount;
-            const type =
-                t.id === 'envenenado'
-                    ? ['envenenamento']
-                    : t.id === 'corroido'
-                      ? ['acido']
-                      : t.id === 'em_chamas'
-                        ? ['fogo']
-                        : ['sangramento'];
-            // tick: dano contínuo não é ataque (sem Vulnerável, sem corroer RD de novo, sem reaplicar o status).
-            await applyToActor(actor, dealt, false, type, { force: true, tick: true });
-            const label = TICK_STATUSES[t.id]?.label ?? 'dano contínuo';
+    }
+    // Chamas · Brasas Ardentes: dano recorrente de Fogo (1d8..8d8) no início de cada turno do inimigo.
+    await applyBrasasArdentesTurn(actor);
+}
+
+/** Lê os Pontos de Brasas Ardentes de um Slayer ou Oni (system.passives.flameHeat ou flags['night-assassins'].flameHeat). */
+export function readFlameHeat(actor) {
+    const sysHeat = Number(actor?.system?.passives?.flameHeat) || 0;
+    const flagHeat =
+        Number(
+            actor?.getFlag?.(SYSTEM_ID, 'flameHeat') ?? actor?.flags?.[SYSTEM_ID]?.flameHeat
+        ) || 0;
+    return Math.max(0, Math.min(FLAME_HEAT_MAX, Math.max(sysHeat, flagHeat)));
+}
+
+/**
+ * Aplica Pontos de Brasas Ardentes em alvos válidos (slayer ou oni) e dispara efeitos únicos de patamar
+ * (5: Queimando; 20/40: +1 Exaustão; 50: teste de VIT CD 8 + FOR + floor(Nível/2) ou Atordoado por 1 turno).
+ */
+export async function applyBrasasArdentes(actor, targets, gain = 1, { messageMode } = {}) {
+    const add = Math.max(0, Math.trunc(Number(gain) || 0));
+    if (!add) return [];
+    const sys = actor.system ?? {};
+    const source = {
+        for: Number(sys.derived?.attributes?.for) || 0,
+        level: Number(sys.level) || 1,
+        fdv: Number(sys.derived?.attributes?.fdv) || 0,
+    };
+    const results = [];
+    for (const t of targets ?? []) {
+        if (!t || (t.type !== 'slayer' && t.type !== 'oni')) continue;
+        const prev = readFlameHeat(t);
+        const heat = Math.min(FLAME_HEAT_MAX, prev + add);
+        if (!t.isOwner) {
             await postCard(
                 actor,
-                `<div class="nas-chat-card"><p>${esc(actor.name)} sofre <strong>${dealt}</strong> de dano (${esc(label)}) no início do turno.</p></div>`
+                `<div class="nas-chat-card"><p class="nas-muted"><strong>Brasas Ardentes:</strong> ${esc(t.name)} (sem permissão de edição) deve receber +${heat - prev} ponto(s) (${prev} → ${heat}/60) — o Mestre aplica.</p></div>`,
+                messageMode
+            );
+            results.push({ target: t, prev, heat, pendingGm: true });
+            continue;
+        }
+        const before = flameHeatEffects(prev);
+        const fx = flameHeatEffects(heat);
+        const patch = {
+            [`flags.${SYSTEM_ID}.flameHeat`]: heat,
+            [`flags.${SYSTEM_ID}.flameHeatSource`]: source,
+        };
+        if (t.system?.passives?.flameHeat !== undefined) {
+            patch['system.passives.flameHeat'] = heat;
+        }
+        await t.update(patch);
+        if (prev < 5 && heat >= 5) {
+            await postCard(
+                actor,
+                `<div class="nas-chat-card"><p><strong>Brasas Ardentes:</strong> ${esc(t.name)} chegou a ${heat} pontos e está <strong>Queimando</strong> (1d8 de Dano de Fogo por turno).</p></div>`,
+                messageMode
             );
         }
-        rest.push(isOpenTick(t) ? { ...t } : { ...t, turns: t.turns - 1 });
+        if (fx.exhaustion > before.exhaustion) {
+            await applyExhaustion(t, fx.exhaustion - before.exhaustion);
+        }
+        if (fx.stunTest && !before.stunTest) {
+            const cd = flameStunCd(source.for, source.level);
+            const vit =
+                Number(t.system?.derived?.attributes?.vit ?? t.system?.attributes?.vit?.value ?? 0) ||
+                0;
+            const vitRoll = await rollToChat(
+                `1d20 + ${vit}`,
+                t,
+                `Brasas Ardentes (50 Pontos): teste de VIT CD ${cd}`,
+                { messageMode }
+            );
+            const passou = (vitRoll?.total ?? 0) >= cd;
+            if (!passou) {
+                await t.toggleStatusEffect('atordoado', { active: true });
+                if (t.system?.statusTimers !== undefined) {
+                    await t.update({ 'system.statusTimers.atordoado': 1 });
+                }
+            }
+            await postCard(
+                actor,
+                `<div class="nas-chat-card"><p><strong>Brasas Ardentes (50 Pontos):</strong> ${esc(t.name)} rolou VIT <strong>${vitRoll?.total ?? 0}</strong> contra CD <strong>${cd}</strong> — <strong>${passou ? 'resistiu (não fica Atordoado)' : 'falhou e fica Atordoado por 1 turno'}</strong>.</p></div>`,
+                messageMode
+            );
+        }
+        results.push({ target: t, prev, heat });
     }
-    const alive = rest.filter((t) => isOpenTick(t) || t.turns > 0);
-    await actor.update({ 'system.ticks': alive });
-    for (const id of ['sangramento', 'hemorragia', 'envenenado', 'corroido', 'em_chamas']) {
-        if (!alive.some((t) => t.id === id) && actor.statuses.has(id))
-            await actor.toggleStatusEffect(id, { active: false });
+    return results;
+}
+
+/** Rola e aplica o dano recorrente de Brasas Ardentes (1d8..8d8 Fogo) no início do turno do afetado. */
+export async function applyBrasasArdentesTurn(actor) {
+    const heat = readFlameHeat(actor);
+    const fx = flameHeatEffects(heat);
+    if (!fx.formula) return 0;
+    let amount = 0;
+    try {
+        amount = (await new foundry.dice.Roll(fx.formula).evaluate()).total;
+    } catch {
+        amount = 0;
     }
+    if (amount > 0) {
+        await applyToActor(actor, amount, false, ['fogo'], {
+            force: true,
+            tick: true,
+            naoEAtaque: true,
+        });
+        await postCard(
+            actor,
+            `<div class="nas-chat-card"><p><strong>Brasas Ardentes (${heat}/60):</strong> ${esc(actor.name)} sofre <strong>${amount}</strong> de Dano de Fogo (${esc(fx.formula)}) no início do turno.</p></div>`
+        );
+    }
+    return amount;
 }
 
 /**
@@ -4249,6 +4391,11 @@ async function rollFormDamageCard(btn, message) {
         );
     if (!btn.dataset.sacrificio) {
         await rolarDano();
+        const brasas = Number(btn.dataset.brasas) || 0;
+        if (brasas > 0)
+            await applyBrasasArdentes(actor, targetActors(), brasas, {
+                messageMode: btn.dataset.mode || undefined,
+            });
         await consumeUsed(actor, ids);
         return;
     }
@@ -5803,8 +5950,20 @@ export function registerCombatAutomation() {
                     'desnorteado',
                     'encorajado',
                 ];
-                for (const a of combat.combatants.map((c) => c.actor).filter(Boolean))
+                for (const a of combat.combatants.map((c) => c.actor).filter(Boolean)) {
                     await expireStatuses(a, fimDeCombate);
+                    // Chamas · Brasas Ardentes: zera ao término do combate (para Caçador e Oni).
+                    const clearHeat = {};
+                    if (a.system?.passives?.flameHeat) clearHeat['system.passives.flameHeat'] = 0;
+                    if (a.getFlag?.(SYSTEM_ID, 'flameHeat') || a.flags?.[SYSTEM_ID]?.flameHeat)
+                        clearHeat[`flags.${SYSTEM_ID}.flameHeat`] = 0;
+                    if (
+                        a.getFlag?.(SYSTEM_ID, 'flameHeatSource') ||
+                        a.flags?.[SYSTEM_ID]?.flameHeatSource
+                    )
+                        clearHeat[`flags.${SYSTEM_ID}.flameHeatSource`] = null;
+                    if (Object.keys(clearHeat).length) await a.update(clearHeat);
+                }
                 for (const a of slayers(combat)) {
                     await a.update({
                         'system.resources.folego.value': a.system.resources.folego.max ?? 0,

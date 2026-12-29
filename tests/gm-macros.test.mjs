@@ -62,7 +62,7 @@ describe('pack de macros: conteúdo gerado', () => {
         for (const doc of generated.map(({ doc }) => doc))
             assert.match(doc.name, /\(Mestre\)$/, doc.name);
     });
-    test('toda macro é script, global, com ownership padrão NONE (só o GM vê) e ícone do Foundry', () => {
+    test('toda macro é script, global, com ownership padrão NONE (só o GM vê) e ícone próprio', () => {
         for (const doc of every) {
             assert.equal(doc.type, 'script', doc.name);
             assert.equal(doc.scope, 'global', doc.name);
@@ -73,7 +73,11 @@ describe('pack de macros: conteúdo gerado', () => {
                 },
                 doc.name
             );
-            assert.match(doc.img, /^icons\/svg\/[\w-]+\.svg$/, doc.name);
+            assert.match(
+                doc.img,
+                /^systems\/night-assassins\/assets\/icons\/macros\/[\w-]+\.webp$/,
+                doc.name
+            );
         }
     });
     test('todo comando começa com a guarda de GM e a mensagem exata do operador', () => {
@@ -119,6 +123,14 @@ describe('pack de macros: conteúdo gerado', () => {
     test('o Registro de Erros mantém o _id e o nome de antes', () => {
         assert.equal(registro._id, 'naRegistroErros1');
         assert.equal(registro.name, 'Registro de Erros');
+    });
+    test('todo ícone de macro em systems/night-assassins/ aponta para um arquivo existente', () => {
+        const prefix = 'systems/night-assassins/';
+        for (const doc of every) {
+            assert.ok(doc.img?.startsWith(prefix), `${doc.name}: img fora do sistema (${doc.img})`);
+            const file = new URL(doc.img.slice(prefix.length), root);
+            assert.ok(existsSync(file), `${doc.name}: ícone ausente em ${doc.img}`);
+        }
     });
 });
 describe('ficha do Caçador: sem criação de Respiração (agora é macro do Mestre)', () => {
