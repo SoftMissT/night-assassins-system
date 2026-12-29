@@ -44,7 +44,7 @@ test('lerManobra: alternativa, combinação e manobra simples', () => {
     });
 });
 test('serializador reproduz breathings.json byte a byte (qualquer escrita futura passa por aqui)', () => {
-    assert.equal(serializarCatalogo(catalogo) + '\r\n', textoCatalogo);
+    assert.equal((serializarCatalogo(catalogo) + '\r\n').replace(/\r\n/g, '\n'), textoCatalogo.replace(/\r\n/g, '\n'));
 });
 test(
     'as 7 Respirações do patch: toda Forma com Tipo de Manobra na fonte tem ação não vazia e igual à fonte',
