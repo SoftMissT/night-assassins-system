@@ -44,6 +44,10 @@ export const LIVRO_BASE_EXCLUDED = Object.freeze([
         path: '05 - Armas e Pactos/Ascensao_Nefilim_v2.0.md',
         reason: 'duplicata da Nefilim acima (mesmo texto, só travessões diferentes): a abertura iria ao livro; a fonte do Diário J é a outra',
     },
+    {
+        path: '01 - Regras Base/Origens.md',
+        reason: 'compilado antigo das 12 origens; cada origem já tem página própria em 01 - Regras Base/Origens/*.md',
+    },
 ]);
 /**
  * Conteúdo só de Mestre: sai do Livro Base e vai para o pack `livro-mestre` (PLAYER: NONE).

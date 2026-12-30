@@ -2,7 +2,19 @@
 
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
-## [Não publicado]
+## [1.0.4] - 2026-12-30
+
+### Adicionado
+
+- **Diário J · Livro do Sistema em livro aberto (`NABook`):** motor completo de duas folhas com sombra de lombada, cabeçalho corrente, numeração de páginas, paginação horizontal (`←`/`→` e teclado), ajuste de fonte (`A−`/`A+`), Sumário em colunas com busca e controles de visibilidade do Mestre, selos Kanji e cor por capítulo, além de composição editorial automática (Formas em losango, níveis em círculo + pílula de PDR, capitular, mote e quadros).
+
+### Corrigido
+
+- **Ficha de jogador · Formas:** a aba Combate separa as Formas por Respiração e ordena cada seção pelo numeral, com as variações junto da Forma correspondente.
+- **Respiração do Metal · Forjado na Batalha:** acertos confirmados aplicam o estágio de FOR e FDV, com duração de oito turnos. A 8ª Forma consome as cargas e encerra o bônus. A ficha indica Magnetismo quando FOR ou VIT chega a 6.
+- **Exaustão (níveis 1–8):** adicionada a trilha de Exaustão (0–8) com stepper e resumo dos efeitos cumulativos na ficha Slayer, sincronizada com o chip/ícone `Exaustão`, registro das fontes de penalidade em `DEX`, `Acerto` e `Dano Fixo` e correção de `applyExhaustion` para respeitar a exceção de Onis no nível 8 (não morrem).
+- **Ficha Slayer · Atributos Temporários:** movidos para barra horizontal compacta na aba **Combate**, logo abaixo de *Ações do turno*.
+- **Diário J · Livro do Sistema (14 capítulos canônicos e sem duplicatas):** separados `Classes` e `Dons do Sangue`, `Metais e Cores da Nichirin` alimentado pelo **Aetherion** canônico (`A Alma da Lâmina v3.1` + `Liga Universal de Convergência`, sem legado *Seis Metais* nem vanilla), excluído o compilado duplicado `Origens.md` na fonte (`livro-base` e `livro-sistema.json`) e removidos travessões (`—`) de títulos, placeholders e labels.
 
 ## [1.0.3] - 2026-12-29
 

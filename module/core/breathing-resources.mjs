@@ -28,6 +28,12 @@ export const BREATHING_RESOURCE_DEFS = Object.freeze({
                 name: 'Metal Branco',
                 hint: 'Requer 6 Pontos de Temperatura; Temperatura não aumenta durante o estado.',
             },
+            {
+                key: 'magnetismo',
+                name: 'Magnetismo',
+                automatic: true,
+                hint: 'FOR ou VIT 6+. Escolha até um inimigo: a Ação de Ataque dele deve incluir você entre os alvos e respeitar os requisitos e o alcance da técnica.',
+            },
         ],
     }),
     sangue: Object.freeze({

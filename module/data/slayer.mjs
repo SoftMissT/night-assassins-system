@@ -92,6 +92,7 @@ import {
 	mergedBreathingResourceDefs,
 	metalTemperaturaBlockBonus,
 } from '../core/breathing-resources.mjs';
+import { bonusForjado, FORJADO_TURNOS, magnetismoAtivo } from '../core/metal-forge.mjs';
 /**
  * Slayer data. Persisted: what the player chooses or spends. Derived (prepareDerivedData): attribute totals with
  * sources, bonus channels, maxima, patente, Breathing level and class rank (rules in module/core).
@@ -632,6 +633,13 @@ export class SlayerData extends foundry.abstract.TypeDataModel {
 			}),
 			// Breathing passives state (module/core/passives.mjs).
 			passives: new f.SchemaField({
+				forjaMetal: new f.SchemaField({
+					combate: new f.StringField({ initial: '', blank: true }),
+					ativacao: new f.StringField({ initial: '', blank: true }),
+					turnos: int(0, { min: 0, max: FORJADO_TURNOS }),
+					confirmados: new f.ArrayField(new f.StringField({ blank: false })),
+				}),
+				forjaFinalMetal: new f.StringField({ initial: '', blank: true }),
 				freeze: int(0, {
 					min: 0,
 					max: 5,
@@ -827,6 +835,17 @@ export class SlayerData extends foundry.abstract.TypeDataModel {
 				} : null,
 			].filter(Boolean);
 		}
+		const breathing = resolveBreathing(this.breathing, this.customBreathing);
+		const secondaryBreathing = resolveBreathing(this.secondaryBreathing, this.customSecondaryBreathing);
+		const hasMetal = breathing?.key === 'metal' || secondaryBreathing?.key === 'metal';
+		if (hasMetal) {
+			const forjado = bonusForjado(this.passives?.forjaMetal, this.breathingResources);
+			for (const [id, value] of Object.entries(forjado)) {
+				if (!value) continue;
+				attributes[id] += value;
+				attributeSources[id].push({ label: 'Forjado na Batalha', value });
+			}
+		}
 		const bLevel = breathingLevel(level);
 		const mtPerceptible = !this.parent?.statuses?.has('inconsciente');
 		const mtState = {
@@ -844,7 +863,13 @@ export class SlayerData extends foundry.abstract.TypeDataModel {
 		});
 		// Exaustão (Tipos de Status): nível 1 = -1 em ataque e dano; nível 2 = Destreza -2.
 		const ex = exhaustionEffects(this.death.exhaustion);
-		if (ex.dex) attributes.dex = Math.max(0, attributes.dex + ex.dex);
+		if (ex.dex) {
+			attributes.dex = Math.max(0, attributes.dex + ex.dex);
+			attributeSources.dex.push({
+				label: `Exaustão nível ${ex.level}`,
+				value: ex.dex,
+			});
+		}
 		// Forma Proibida da Lua: -2 DEX até o final do combate (falha no VIT CD 12).
 		const luaDex = Math.min(0, Math.trunc(Number(this.luaPenalidadeDex) || 0));
 		if (luaDex) {
@@ -855,7 +880,13 @@ export class SlayerData extends foundry.abstract.TypeDataModel {
 			});
 		}
 		for (const ch of ['acerto', 'danoFixo']) {
-			if (ex[ch] && bonuses[ch]) bonuses[ch].total += ex[ch];
+			if (ex[ch] && bonuses[ch]) {
+				bonuses[ch].total += ex[ch];
+				bonuses[ch].sources.push({
+					label: `Exaustão nível ${ex.level}`,
+					value: ex[ch],
+				});
+			}
 		}
 		const max = level < 1 ? {
 			pdv: null,
@@ -964,9 +995,6 @@ export class SlayerData extends foundry.abstract.TypeDataModel {
 		}
 		// A current value never exceeds its maximum (the max can drop: Metal removed, lower adjustment, GM edit).
 		for (const r of Object.values(this.resources)) r.value = clampToMax(r.value, r.max);
-		const breathing = resolveBreathing(this.breathing, this.customBreathing);
-		const secondaryBreathing = resolveBreathing(this.secondaryBreathing, this.customSecondaryBreathing);
-		const hasMetal = breathing?.key === 'metal' || secondaryBreathing?.key === 'metal';
 		const metalTempBonus = hasMetal ? metalTemperaturaBlockBonus(this.breathingResources?.temperatura) : 0;
 		if (metalTempBonus && bonuses.bloqueio) {
 			bonuses.bloqueio.total += metalTempBonus;
@@ -1124,7 +1152,7 @@ export class SlayerData extends foundry.abstract.TypeDataModel {
 					})),
 					states: defs.states.map((s) => ({
 						...s,
-						active: stateSet.has(s.key),
+						active: s.key === 'magnetismo' ? magnetismoAtivo(attributes) : stateSet.has(s.key),
 					})),
 				};
 			})(),

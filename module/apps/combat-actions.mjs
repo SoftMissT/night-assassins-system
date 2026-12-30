@@ -38,6 +38,8 @@ import {
     hasBreathingKey,
     MARE_RAIO_M,
 } from '../core/breathing-resources.mjs';
+import { ACERTOS_FORJADOS, acertosForjados, FORJADO_ID, FORJA_FINAL_ID, novaForja } from '../core/metal-forge.mjs';
+import { ativacaoForja, combateDaForja, confirmarAcertoForjado, forjaDoGolpe } from './metal-forge.mjs';
 import { MARCA_RESISTANCES, resetMarcaCombatUses } from '../core/marca.mjs';
 import {
     PERGAMINHO_FLAG_SCOPE,
@@ -950,7 +952,16 @@ export async function useForm(actor, form, level, manual = '', { reminders, mess
     // Último Sacrifício (Respiração do Sangue, 8º Pacto, L348-L396): uma vez por combate, qualquer modo. Modo II exige
     // PDV 5 ou mais e VIT 3 ou mais ao ativar (L382-L384).
     const ultimo = form.id === 'sangue_09' || form.id === 'sangue_10';
-    const combatKey = game.combat?.started ? game.combat.id : '';
+    const combatKey = combateDaForja();
+    const forjado = form.id === FORJADO_ID;
+    const forjaFinal = form.id === FORJA_FINAL_ID;
+    const acumulados = forjaFinal ? acertosForjados(sys.breathingResources) : 0;
+    const forjaConfirmavel = forjado || forjaFinal ? '' : forjaDoGolpe(actor);
+    const attributesForjaFinal = forjaFinal ? { ...sys.derived.attributes } : null;
+    if (forjaFinal && acumulados < 2)
+        return ui.notifications.warn(`${form.name}: exige pelo menos 2 Acertos Forjados.`);
+    if (forjaFinal && combatKey && sys.passives?.forjaFinalMetal === combatKey)
+        return ui.notifications.warn(`${form.name}: uma vez por combate.`);
     if (ultimo && combatKey && sys.passives?.ultimoSacrificio === combatKey)
         return ui.notifications.warn(`${form.name}: uma vez por combate, qualquer modo.`);
     if (
@@ -1029,6 +1040,15 @@ export async function useForm(actor, form, level, manual = '', { reminders, mess
     for (const k of spend) update[`system.actions.${k}`] = true;
     if (form.id === 'sangue_02' && rodada) update['system.passives.hemodialise'] = rodada;
     if (ultimo && combatKey) update['system.passives.ultimoSacrificio'] = combatKey;
+    if (forjado) {
+        update['system.passives.forjaMetal'] = ativacaoForja(combatKey);
+        update[`system.breathingResources.${ACERTOS_FORJADOS}`] = 0;
+    }
+    if (forjaFinal) {
+        update[`system.breathingResources.${ACERTOS_FORJADOS}`] = 0;
+        update['system.passives.forjaMetal'] = novaForja();
+        if (combatKey) update['system.passives.forjaFinalMetal'] = combatKey;
+    }
     // Veneno · Nuvem Tóxica: buff de 2 turnos no usuário (dano extra somado no ataque padrão).
     if (form.id === 'veneno_02' && sys.derived.breathing?.key === 'veneno')
         update['system.passives.toxicCloud'] = { level: entry.level, turns: 2 };
@@ -1063,9 +1083,10 @@ export async function useForm(actor, form, level, manual = '', { reminders, mess
     const tier = flame ? flameTier(flame.system.heat) : null;
     const { wound, woundFormula, ...damage } = formDamage(
         { ...entry, damage: picked },
-        sys.derived.attributes
+        attributesForjaFinal ?? sys.derived.attributes
     );
     let { formula } = damage;
+    if (forjaFinal && formula) formula += ` + ${acumulados}d${entry.level === 4 ? 10 : 8}`;
     // Nível de cura, teste ou efeito (catálogo: kind): não oferece "Dano da Forma", mesmo que o campo damage tenha dado.
     if (entry.kind) formula = '';
     if (formula && tier?.techniqueDie) formula = `${formula} + ${tier.techniqueDie}`;
@@ -1087,7 +1108,7 @@ export async function useForm(actor, form, level, manual = '', { reminders, mess
     if (treino) formula = '';
     // Forma que rola acerto antes do dano (formHitRule), com ou sem dano: o dano, se houver, sai pelo botão do card,
     // depois do acerto. Bomba de Gás (veneno_04) tem o próprio botão de acerto no card; Forma sem acerto rola o dano já.
-    const hitFirst = form.id !== 'veneno_04' && formHitRule(form, entry).rollsHit;
+    const hitFirst = !forjado && form.id !== 'veneno_04' && formHitRule(form, entry).rollsHit;
     // Damage reminders ("+2 no próximo dano") and visibility, like the damage dialog.
     // A própria Forma não leva os buffs que ela acabou de dar (neve_06 N4: o FDV é do ataque com a arma, não da explosão).
     const ids = (reminders ?? readReminderIds(null, actor, 'dano')).filter(
@@ -1103,7 +1124,7 @@ export async function useForm(actor, form, level, manual = '', { reminders, mess
     if (hitFirst) {
         const roll = await rollToChat(
             formHitFormula(
-                sys.derived.attributes,
+                attributesForjaFinal ?? sys.derived.attributes,
                 (sys.derived.bonuses?.acerto?.total ?? 0) + acertoStatusTotal(actor.statuses)
             ),
             actor,
@@ -1150,6 +1171,7 @@ export async function useForm(actor, form, level, manual = '', { reminders, mess
         `<div class="nas-chat-card"><h3>${esc(form.name)}</h3>
       <p>${form.nameJp ? `<em>${esc(form.nameJp)}</em> · ` : ''}Nível ${entry.level} (Respiração ${sys.derived.breathingLevel}) · ${cost} PDR${illumination ? ` · Iluminação: ${esc(ILLUMINATION_MASTERIES[illumination]?.label ?? illumination)}` : ''} · ${esc(actionText)}</p>
       <p class="nas-effect">${effectHtml(formEffectLine(form, entry))}</p>
+      ${forjado ? '<p><strong>Forjado na Batalha:</strong> ativo por 8 turnos. Confirme os golpes acertados para acumular os bônus.</p>' : ''}
       ${hitHtml}
       ${illumination ? `<p class="nas-muted"><strong>Iluminação Marcial:</strong> ${esc(ILLUMINATION_MASTERIES[illumination]?.effect ?? '')}</p>` : ''}
       ${entry.kind ? `<p class="nas-muted"><strong>${esc(rotuloSemDano(entry.kind))}</strong> · sem dano de ataque</p>` : ''}
@@ -1164,7 +1186,8 @@ export async function useForm(actor, form, level, manual = '', { reminders, mess
               ? `<div class="nas-chat-buttons"><button type="button" data-nas-supressao-eclipse="${actor.uuid}" data-level="${entry.level}"><i class="fa-solid fa-moon"></i> Golpes acertados: aplicar Supressão</button></div>`
               : ''
       }</div>`,
-        messageMode
+        messageMode,
+        forjaConfirmavel && hitFirst && formula ? { forjaMetal: { ativacao: forjaConfirmavel } } : null
     );
     if (formula && !hitFirst && form.id !== 'veneno_04') {
         const mods = rollModifiers(actor, { scope: 'dano', ids });
@@ -1680,9 +1703,11 @@ async function attackRoll(
         of,
         hammer = false,
         corteAntecipado = false,
+        chaveGolpeExtra = '',
     }
 ) {
     const sys = actor.system;
+    const forja = item && !item.system?.training ? forjaDoGolpe(actor) : '';
     const profile = weaponProfile(item);
     const proficient = !item || weaponProficient(sys, item);
     const flame = flameTierOf(actor, item);
@@ -1759,7 +1784,7 @@ async function attackRoll(
         : of > 1
           ? ''
           : `<button type="button" data-nas-weapon="damage" ${data} data-crit="${crit || autoCrit ? 1 : 0}" data-secondary="${secondary ? 1 : 0}" data-hammer="${hammer ? 1 : 0}" data-corte="${corteAntecipado ? 1 : 0}"><i class="fa-solid fa-burst"></i> Acertou: rolar dano</button>`;
-    await postCard(
+    const card = await postCard(
         actor,
         `<div class="nas-chat-card nas-attack-card${crit ? ' is-crit' : ''}">
       <h3>${hammer ? 'Martelo do Julgamento · ' : ''}${esc(item?.name ?? 'Acerto')}</h3><p>${item ? esc(profile.name) : 'Sem arma'}${secondary ? ' · 2º golpe' : ''}${of > 1 ? ` · tentativa ${index}/${of}` : ''} · Acerto <strong>${roll.total}</strong> (natural ${nat ?? '—'})</p>
@@ -1771,9 +1796,10 @@ async function attackRoll(
         ${item && !secondary && !hammer && !corteAntecipado && profile.attacks > 1 ? `<button type="button" data-nas-weapon="second" ${data}><i class="fa-solid fa-khanda"></i> 2º golpe</button>` : ''}
         ${unity}
       </div>${isTraining ? ritoAtaqueHtml(actor, { acaoId: acaoRito, total: roll.total, natural: nat, threshold, messageMode: messageMode ?? '' }) : ''}<p class="nas-muted">${of > 1 ? 'Confirme o acerto no diálogo da sequência.' : 'O Mestre compara com a defesa do alvo. Shift-clique rola sem diálogo.'}</p></div>`,
-        messageMode
+        messageMode,
+        forja ? { forjaMetal: { ativacao: forja, chave: chaveGolpeExtra } } : null
     );
-    return { roll, crit: crit || autoCrit, natural: nat, threshold, name };
+    return { roll, crit: crit || autoCrit, natural: nat, threshold, name, forja, chaveGolpe: chaveGolpeExtra || card?.id };
 }
 
 /** Ação de Ataque já gasta neste turno: o golpe com arma não abre diálogo nem rola (ver attackWithWeapon). */
@@ -1844,6 +1870,7 @@ export async function attackWithWeapon(actor, item, opts = {}) {
             of: attempts,
             hammer,
             corteAntecipado,
+            chaveGolpeExtra: opts.chaveGolpeExtra,
         });
         if (attempts === 1) break;
         const d = await confirmHit({
@@ -1857,7 +1884,8 @@ export async function attackWithWeapon(actor, item, opts = {}) {
             name: last.name,
         });
         if (!d || d.stop) break;
-        if (d.hit && !item?.system?.training)
+        if (d.hit && !item?.system?.training) {
+            await confirmarAcertoForjado(actor, last.forja, last.chaveGolpe);
             await damageFlow(actor, item, {
                 crit: last.crit,
                 secondary,
@@ -1865,6 +1893,7 @@ export async function attackWithWeapon(actor, item, opts = {}) {
                 hammer,
                 corteAntecipado,
             });
+        }
         if (!d.continue) break;
     }
     await consumeUsed(actor, ids);
@@ -2901,14 +2930,22 @@ async function applyToActorInner(
  */
 export async function applyExhaustion(actor, n = 1, { keepPdv = false } = {}) {
     const cur = actor.system.death?.exhaustion ?? 0;
-    const step = exhaustionStep(cur, n, actor.system.resources.pdv.value, { keepPdv });
+    const step = exhaustionStep(cur, n, actor.system.resources.pdv.value, {
+        keepPdv,
+        oni: actor.type === 'oni',
+    });
     const next = step.exhaustion;
     const update = { 'system.death.exhaustion': next };
     if (step.halved) update['system.resources.pdv.value'] = step.pdv; // Nível 5: metade do PDV atual
     await actor.update(update);
-    if (step.vulneravel) await actor.toggleStatusEffect('vulneravel', { active: true });
-    if (step.atordoado) await actor.toggleStatusEffect('atordoado', { active: true });
-    if (step.dead) await actor.toggleStatusEffect('morto', { active: true }); // Nível 8: Morte
+    if (typeof actor.toggleStatusEffect === 'function') {
+        const hasEx = actor.statuses?.has?.('exaustao');
+        if (next >= 1 && !hasEx) await actor.toggleStatusEffect('exaustao', { active: true });
+        else if (next === 0 && hasEx) await actor.toggleStatusEffect('exaustao', { active: false });
+        if (step.vulneravel) await actor.toggleStatusEffect('vulneravel', { active: true });
+        if (step.atordoado) await actor.toggleStatusEffect('atordoado', { active: true });
+        if (step.dead) await actor.toggleStatusEffect('morto', { active: true }); // Nível 8: Morte (Onis não morrem)
+    }
     if (next !== cur) ui.notifications.info(`${actor.name}: Exaustão ${cur} → ${next}.`);
     return next;
 }
@@ -3479,6 +3516,12 @@ export async function takeRest(actor, type) {
         });
     }
     await actor.update(update);
+    if (
+        eff.exhaustion === 0 &&
+        actor.statuses?.has?.('exaustao') &&
+        typeof actor.toggleStatusEffect === 'function'
+    )
+        await actor.toggleStatusEffect('exaustao', { active: false });
     for (const id of eff.statuses)
         if (actor.statuses.has(id)) await actor.toggleStatusEffect(id, { active: false });
     if (
@@ -4366,6 +4409,7 @@ async function rollFormDamageCard(btn, message) {
         ui.notifications.warn('Arma de treino: a Forma não rola dano.');
         return 'recusado';
     }
+    await confirmarAcertoForjado(actor, message?.flags?.[SYSTEM_ID]?.forjaMetal?.ativacao, message?.id);
     const ids = JSON.parse(btn.dataset.reminders || '[]');
     const mods = rollModifiers(actor, { scope: 'dano', ids });
     const label = [btn.dataset.label, ...mods.chosen.map((r) => `${r.label} ${r.bonus}`)]
@@ -5626,11 +5670,17 @@ export function registerCombatAutomation() {
                                     ? { secondary: true }
                                     : { hammer: true };
                             const opts = ev.shiftKey ? {} : await askAttack(actor, item, extra);
-                            if (opts) await attackWithWeapon(actor, item, { ...opts, ...extra });
+                            if (opts) await attackWithWeapon(actor, item, {
+                                ...opts,
+                                ...extra,
+                                chaveGolpeExtra: message.id ? `${message.id}:${btn.dataset.nasWeapon}` : '',
+                            });
                             return;
                         }
                         if (item?.system?.training)
                             return ui.notifications.warn('Arma de treino: sem dano.');
+                        const forja = message.flags?.[SYSTEM_ID]?.forjaMetal;
+                        await confirmarAcertoForjado(actor, forja?.ativacao, forja?.chave || message.id);
                         await damageFlow(actor, item, {
                             crit: btn.dataset.crit === '1',
                             secondary: btn.dataset.secondary === '1',
@@ -5879,6 +5929,9 @@ export function registerCombatAutomation() {
                 }
                 // Névoa · Véu Nebuloso dura até o início do próximo turno; Marca · Reflexo Marcado reseta por rodada.
                 const turnCleanup = {};
+                const forja = a.system.passives?.forjaMetal;
+                if (forja?.turnos > 0 && forja.combate === combat.id)
+                    turnCleanup['system.passives.forjaMetal.turnos'] = forja.turnos - 1;
                 const curStates = a.system.breathingStates ?? [];
                 if (curStates.includes('veu-nebuloso')) {
                     turnCleanup['system.breathingStates'] = curStates.filter(
@@ -5974,6 +6027,8 @@ export function registerCombatAutomation() {
                             a.system.breathingResources
                         ),
                         'system.breathingStates': [],
+                        'system.passives.forjaMetal': novaForja(),
+                        'system.passives.forjaFinalMetal': '',
                         // Congelar (Neve): os acúmulos saem com o combate. A fonte (Respiração da Neve.md L46-60; Tipos de Status.md
                         // L524-527) não diz se persistem depois; decisão do coordenador, registrada no relatório. O espelho em
                         // breathingResources.congelar já sai por clearBreathingResourcesOnCombatEnd.

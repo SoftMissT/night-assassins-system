@@ -182,85 +182,89 @@ function parseEstagios(integracaoMd) {
 export function buildMetaisNichirin({ docs = DOCS } = {}) {
     const metaisMd = readCanonical(docs, METAIS_SOURCES.metais);
     const aetherionMd = readCanonical(docs, METAIS_SOURCES.aetherion);
-    const integracaoMd = readCanonical(docs, METAIS_SOURCES.integracao);
+    const hasIntegracao = existsSync(join(docs, METAIS_SOURCES.integracao));
+    const integracaoMd = hasIntegracao ? readCanonical(docs, METAIS_SOURCES.integracao) : '';
     const metais = parseMetais(metaisMd);
     const cores = parseCores(aetherionMd);
-    // Batismo: consolidação v3.1 (§4) + ritual completo de forja e Koe (Parte I de Cor & Integração).
+    // Batismo: consolidação v3.1 (§4) + ritual completo de forja e Koe (quando Cor & Integração existir).
     const batismoV31 = extractSection(aetherionMd, /^## 4\. Batismo\b/, /^## 5\. Evolução\b/);
-    const batismoParteI = extractSection(
-        integracaoMd,
-        /^# PARTE I O BATISMO: A FORJA COMO RITUAL\b/,
-        /^#### PARTE II O IMPRINTING\b/
-    )
-        .replace(/\n+---\s*$/, '')
-        .trim();
+    const batismoParteI = hasIntegracao
+        ? extractSection(
+              integracaoMd,
+              /^# PARTE I O BATISMO: A FORJA COMO RITUAL\b/,
+              /^#### PARTE II O IMPRINTING\b/
+          )
+              .replace(/\n+---\s*$/, '')
+              .trim()
+        : '';
     const batismo = {
         id: 'batismo',
         titulo: 'Batismo de Forja e Memória',
-        texto: `${batismoV31}\n\n---\n\n${batismoParteI}`,
+        texto: batismoParteI ? `${batismoV31}\n\n---\n\n${batismoParteI}` : batismoV31,
     };
-    // Integração: 4 estágios + seções completas de forja/Núcleo de Liga, Imprinting/Jinzen,
-    // Evolução 1–20, Névoa Espiritual e Notas para o Mestre.
-    const estagios = parseEstagios(integracaoMd);
-    const parteII = extractSection(
-        integracaoMd,
-        /^#### PARTE II O IMPRINTING\b/,
-        /^# PARTE III OS QUATRO ESTÁGIOS DE INTEGRAÇÃO\b/
-    )
-        .replace(/\n+---\s*$/, '')
-        .trim();
-    const parteIII = extractSection(
-        integracaoMd,
-        /^# PARTE III OS QUATRO ESTÁGIOS DE INTEGRAÇÃO\b/,
-        /^# PARTE IV AS CORES E SEUS DONS\b/
-    )
-        .replace(/\n+---\s*$/, '')
-        .trim();
     const evolucaoV31 = extractSection(
         aetherionMd,
         /^## 5\. Evolução da Alma\b/,
         /^## 6\. Regras gerais\b/
     );
-    const parteV = extractSection(
-        integracaoMd,
-        /^# PARTE V A NÉVOA ESPIRITUAL E A RECALIBRAÇÃO\b/,
-        /^### PARTE VI NOTAS PARA O MESTRE\b/
-    )
-        .replace(/\n+---\s*$/, '')
-        .trim();
-    const parteVI = extractSection(
-        integracaoMd,
-        /^### PARTE VI NOTAS PARA O MESTRE\b/,
-        /^# TABELA DE REFERÊNCIA RÁPIDA CORES\b/
-    )
-        .replace(/\n+---\s*$/, '')
-        .trim();
+    const estagios = hasIntegracao
+        ? parseEstagios(integracaoMd)
+        : [
+              { id: 'dualidade', numero: 1, nome: 'Dualidade', titulo: 'Estágio I Dualidade', texto: evolucaoV31 },
+              { id: 'simbiose', numero: 2, nome: 'Simbiose', titulo: 'Estágio II Simbiose', texto: evolucaoV31 },
+              { id: 'unificacao', numero: 3, nome: 'Unificação', titulo: 'Estágio III Unificação', texto: evolucaoV31 },
+              { id: 'identidade', numero: 4, nome: 'Identidade', titulo: 'Estágio IV Identidade', texto: evolucaoV31 },
+          ];
+    const parteII = hasIntegracao
+        ? extractSection(
+              integracaoMd,
+              /^#### PARTE II O IMPRINTING\b/,
+              /^# PARTE III OS QUATRO ESTÁGIOS DE INTEGRAÇÃO\b/
+          )
+              .replace(/\n+---\s*$/, '')
+              .trim()
+        : '';
+    const parteIII = hasIntegracao
+        ? extractSection(
+              integracaoMd,
+              /^# PARTE III OS QUATRO ESTÁGIOS DE INTEGRAÇÃO\b/,
+              /^# PARTE IV AS CORES E SEUS DONS\b/
+          )
+              .replace(/\n+---\s*$/, '')
+              .trim()
+        : '';
+    const parteV = hasIntegracao
+        ? extractSection(
+              integracaoMd,
+              /^# PARTE V A NÉVOA ESPIRITUAL E A RECALIBRAÇÃO\b/,
+              /^### PARTE VI NOTAS PARA O MESTRE\b/
+          )
+              .replace(/\n+---\s*$/, '')
+              .trim()
+        : '';
+    const parteVI = hasIntegracao
+        ? extractSection(
+              integracaoMd,
+              /^### PARTE VI NOTAS PARA O MESTRE\b/,
+              /^# TABELA DE REFERÊNCIA RÁPIDA CORES\b/
+          )
+              .replace(/\n+---\s*$/, '')
+              .trim()
+        : '';
     const secoesIntegracao = [
         {
             id: 'forja-escolha-e-nucleo',
             titulo: 'Forja, Escolha do Metal e Núcleo de Liga',
             texto: metaisMd,
         },
-        {
-            id: 'imprinting-e-jinzen',
-            titulo: 'O Imprinting e o Jinzen',
-            texto: parteII,
-        },
+        ...(parteII ? [{ id: 'imprinting-e-jinzen', titulo: 'O Imprinting e o Jinzen', texto: parteII }] : []),
         {
             id: 'evolucao-da-alma',
             titulo: 'Evolução da Alma (níveis 1 a 20)',
-            texto: `${evolucaoV31}\n\n---\n\n${parteIII}`,
+            texto: parteIII ? `${evolucaoV31}\n\n---\n\n${parteIII}` : evolucaoV31,
         },
-        {
-            id: 'nevoa-espiritual',
-            titulo: 'A Névoa Espiritual e a Recalibração',
-            texto: parteV,
-        },
-        {
-            id: 'notas-para-o-mestre',
-            titulo: 'Notas para o Mestre',
-            texto: parteVI,
-        },
+        ...(parteV ? [{ id: 'nevoa-espiritual', titulo: 'A Névoa Espiritual e a Recalibração', texto: parteV }] : []),
+        ...(parteVI ? [{ id: 'notas-para-o-mestre', titulo: 'Notas para o Mestre', texto: parteVI }] : []),
     ];
     const integracao = {
         id: 'integracao',

@@ -44,7 +44,7 @@ const SEGREDOS_REGRAS = [
     'Regra final para o Mestre',
     'O Mestre rolou o Batismo em segredo',
 ];
-const SEGREDOS_NICHIRIN = ['Dom Oculto', 'Batismo de Forja', 'Liga Universal de Convergência'];
+const SEGREDOS_NICHIRIN = ['Dom Oculto', 'Batismo de Forja'];
 /** Fontes só do Livro do Mestre: em nenhum JSON público do jogador. */
 const SO_NO_PACK = [
     'plans/docs-sistema/05 - Armas e Pactos/Consequência - Sangue Inocente.md',

@@ -193,3 +193,38 @@ test('SlayerSheet sincroniza Formas automaticamente no render e na troca de Resp
     const slayerSrc = await fs.readFile(path.resolve('module/sheets/slayer-sheet.mjs'), 'utf8');
     assert.match(slayerSrc, /syncTypedForms\(this\.document\)/);
 });
+
+test('Exaustão 1–8: trilha na ficha Slayer, sync de ícone e exceção de Oni no nível 8', async () => {
+    const tpl = await fs.readFile(path.resolve('templates/actor/slayer-sheet.hbs'), 'utf8');
+    const sheetSrc = await fs.readFile(path.resolve('module/sheets/slayer-sheet.mjs'), 'utf8');
+    assert.match(tpl, /data-action="exhaustion"/);
+    assert.match(tpl, /exhaustionPips/);
+    assert.match(sheetSrc, /exhaustion:\s*this\._onExhaustion/);
+
+    const { makeActor, reset } = await import('./helpers/foundry-stubs.mjs');
+    const { applyExhaustion } = await import('../module/apps/combat-actions.mjs');
+    reset();
+    const slayer = makeActor({ type: 'slayer', system: { resources: { pdv: { value: 20, max: 20 } } } });
+    await applyExhaustion(slayer, 1);
+    assert.equal(slayer.system.death.exhaustion, 1);
+    assert.equal(slayer.statuses.has('exaustao'), true);
+    await applyExhaustion(slayer, 4); // chega ao nível 5 -> metade do PDV atual (20 -> 10)
+    assert.equal(slayer.system.death.exhaustion, 5);
+    assert.equal(slayer.system.resources.pdv.value, 10);
+    await applyExhaustion(slayer, 3); // chega ao nível 8 -> Vulnerável, Atordoado e Morto
+    assert.equal(slayer.system.death.exhaustion, 8);
+    assert.equal(slayer.statuses.has('vulneravel'), true);
+    assert.equal(slayer.statuses.has('atordoado'), true);
+    assert.equal(slayer.statuses.has('morto'), true);
+    await applyExhaustion(slayer, -8); // zerar apaga o status exaustao
+    assert.equal(slayer.system.death.exhaustion, 0);
+    assert.equal(slayer.statuses.has('exaustao'), false);
+
+    const oni = makeActor({ system: { resources: { pdv: { value: 40, max: 40 } } } });
+    oni.type = 'oni';
+    await applyExhaustion(oni, 8);
+    assert.equal(oni.system.death.exhaustion, 8);
+    assert.equal(oni.system.resources.pdv.value, 20);
+    assert.equal(oni.statuses.has('exaustao'), true);
+    assert.equal(oni.statuses.has('morto'), false, 'Oni não morre por Exaustão 8');
+});

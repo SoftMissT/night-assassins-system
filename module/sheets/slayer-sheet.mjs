@@ -65,7 +65,7 @@ import {
     REMOVED_CATALOG_FLAG,
     breathingLevelsOf,
 } from '../core/forms-items-sync.mjs';
-import { catalogRowsOf, groupTechniques, techniqueRows } from '../core/forms-rows.mjs';
+import { catalogRowsOf, groupTechniquesByBreathing, techniqueRows } from '../core/forms-rows.mjs';
 import {
     DOMINIO_ATRIBUTOS,
     ESTUDO_ATRIBUTOS,
@@ -78,6 +78,7 @@ import {
     registrarEstudo,
 } from '../core/pergaminhos.mjs';
 import { ITEM_TYPES } from '../core/forms-item.mjs';
+import { EXHAUSTION_LEVELS } from '../core/status-ticks.mjs';
 import { breathingIconPath } from '../core/breathing-icons.mjs';
 import { clampBreathingResource, formSideInfo } from '../core/breathing-resources.mjs';
 import {
@@ -589,6 +590,7 @@ export class SlayerSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
                 resetTurn: this._onResetTurn,
                 deathMark: this._onDeathMark,
                 fall: this._onFall,
+                exhaustion: this._onExhaustion,
                 toggleEpic: this._onToggleEpic,
                 selfDamage: this._onSelfDamage,
                 startCreation: this._onStartCreation,
@@ -790,7 +792,7 @@ export class SlayerSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
             // Moeda do mundo (nome e símbolo) para o bloco de dinheiro do Inventário.
             currency: worldCurrency(),
             breathingPassives: this._passivesContext(forms),
-            techniqueGroups: groupTechniques(
+            techniqueGroups: groupTechniquesByBreathing(
                 techniqueRows({
                     items: actor.items.contents,
                     levels: breathingLevelsOf(d),
@@ -798,7 +800,8 @@ export class SlayerSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
                     primaryKey: d.breathing?.key ?? '',
                     pergaminhos: actor.getFlag(PERGAMINHO_FLAG_SCOPE, PERGAMINHO_FLAG_KEY) ?? {},
                     removedCatalogIds: actor.getFlag(FLAG_SCOPE, REMOVED_CATALOG_FLAG) ?? [],
-                })
+                }),
+                { primary: breathing, secondary: d.secondaryBreathing }
             ).map((group) => ({
                 ...group,
                 rows: group.rows.map((row) => ({
@@ -872,6 +875,13 @@ export class SlayerSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
                 n,
                 on: data.death.marks >= n,
             })),
+            exhaustionPips: EXHAUSTION_LEVELS.map((row) => ({
+                ...row,
+                on: (data.death.exhaustion ?? 0) >= row.level,
+            })),
+            exhaustionActiveEffects: EXHAUSTION_LEVELS.filter(
+                (row) => (data.death.exhaustion ?? 0) >= row.level
+            ),
             statusGroups: groups.map((g) => ({
                 name: g,
                 statuses: STATUSES.filter((s) => s.group === g).map((s) => ({
@@ -1845,7 +1855,16 @@ export class SlayerSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
     }
     static async _onToggleStatus(event, target) {
         if (!this.isEditable) return;
-        await this.document.toggleStatusEffect(target.dataset.status);
+        const id = target.dataset.status;
+        if (id === 'exaustao') {
+            const cur = this.document.system.death?.exhaustion ?? 0;
+            if (this.document.statuses.has('exaustao')) {
+                if (cur > 0) return applyExhaustion(this.document, -cur);
+            } else if (cur === 0) {
+                return applyExhaustion(this.document, 1);
+            }
+        }
+        await this.document.toggleStatusEffect(id);
     }
     static async _onToggleAction(event, target) {
         const key = target.dataset.key;
@@ -1895,6 +1914,12 @@ export class SlayerSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
         await this.document.update({
             'system.death.falls': falls,
         });
+    }
+    static async _onExhaustion(event, target) {
+        if (!this.isEditable) return;
+        const delta = Math.trunc(Number(target.dataset.delta) || 0);
+        if (!delta) return;
+        await applyExhaustion(this.document, delta);
     }
     /** Ação Épica: spends 5 Fôlego and restores all PDR (Mecanicas_Centrais §Ação Épica); undo only by GM. */
     static async _onToggleEpic() {

@@ -22,7 +22,7 @@ describe('Diário J — Rito da Patente e Armas de Treino (aba SISTEMA)', () => 
     });
 
     test('Livro do Sistema inclui o Rito da Patente e o catálogo com as 49 armas de treino no capítulo 02 - Combate', () => {
-        const combate = LIVRO_SISTEMA.capitulos.find((c) => c.titulo === '02 - Combate');
+        const combate = LIVRO_SISTEMA.capitulos.find((c) => c.titulo === 'Combate');
         assert.ok(combate, 'capítulo 02 - Combate presente');
 
         const ritoPage = combate.paginas.find((p) => norm(p.titulo).includes('Rito da Batalha de Patente'));
@@ -51,7 +51,7 @@ describe('Diário J — Rito da Patente e Armas de Treino (aba SISTEMA)', () => 
     });
 
     test('buildContext entrega a página Armas de Treino no Livro do Sistema quando selecionada', () => {
-        const combate = LIVRO_SISTEMA.capitulos.find((c) => c.titulo === '02 - Combate');
+        const combate = LIVRO_SISTEMA.capitulos.find((c) => c.titulo === 'Combate');
         const armasPage = combate.paginas.find((p) => p.titulo === 'Armas de Treino');
         const onSystem = buildContext(
             {},

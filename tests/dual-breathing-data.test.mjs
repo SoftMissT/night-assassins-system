@@ -93,6 +93,33 @@ const NO_SLOTS = {
     derivada: 0,
     composta: 0,
 };
+test('Forjado na Batalha modifica totais da ficha e Magnetismo acompanha FOR ou VIT finais', () => {
+    for (const [hits, forBonus, fdvBonus] of [[0, 0, 0], [1, 1, 0], [2, 1, 1], [3, 2, 1], [4, 2, 2]]) {
+        const actor = open({
+            level: 6,
+            classId: DUAL,
+            breathing: 'sangue',
+            secondaryBreathing: 'metal',
+            attributes: { for: 5, vit: 4, fdv: 3 },
+            breathingResources: { 'acertos-forjados': hits },
+            passives: { forjaMetal: { turnos: 4 } },
+        });
+        assert.equal(actor.derived.attributes.for, 5 + forBonus);
+        assert.equal(actor.derived.attributes.fdv, 3 + fdvBonus);
+        assert.equal(actor.derived.breathingTrackers.states.find((s) => s.key === 'magnetismo').active, hits > 0);
+        const fonteFor = actor.derived.attributeSources.for.find((s) => s.label === 'Forjado na Batalha');
+        assert.equal(fonteFor?.value ?? 0, forBonus);
+    }
+    const depois = open({
+        level: 6,
+        breathing: 'metal',
+        attributes: { for: 5, vit: 6, fdv: 3 },
+        breathingResources: { 'acertos-forjados': 4 },
+    });
+    assert.equal(depois.derived.attributes.for, 5, 'contador guardado sem duração não altera FOR');
+    assert.equal(depois.derived.attributes.fdv, 3);
+    assert.equal(depois.derived.breathingTrackers.states.find((s) => s.key === 'magnetismo').active, true);
+});
 test('ficha antiga sem os campos abre com os padrões vazios', () => {
     const data = open({
         level: 8,

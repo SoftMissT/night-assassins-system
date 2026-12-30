@@ -167,6 +167,7 @@ test('exclusões do Livro Base: HUB de status, Marca v6, PESQUISA e Nefilim, cad
             '10 - Sistema Player/01 - PESQUISA - Solo Leveling System.md',
             '05 - Armas e Pactos/Ascensão Nefilim As Sete Runas Primordiais.md',
             '05 - Armas e Pactos/Ascensao_Nefilim_v2.0.md',
+            '01 - Regras Base/Origens.md',
         ]
     );
     assert.ok(LIVRO_BASE_EXCLUDED.every((e) => e.reason.length > 0));

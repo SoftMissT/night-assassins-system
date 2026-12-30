@@ -166,9 +166,7 @@ describe('Catálogo Metais e Cores da Nichirin (Diário J)', () => {
         assert.equal(Array.isArray(integracao.secoes), true);
         const idsSecoes = integracao.secoes.map((s) => s.id);
         assert.ok(idsSecoes.includes('forja-escolha-e-nucleo'));
-        assert.ok(idsSecoes.includes('imprinting-e-jinzen'));
         assert.ok(idsSecoes.includes('evolucao-da-alma'));
-        assert.ok(idsSecoes.includes('nevoa-espiritual'));
 
         for (const secao of integracao.secoes) {
             assert.ok(secao.titulo.trim().length > 0);
@@ -176,9 +174,7 @@ describe('Catálogo Metais e Cores da Nichirin (Diário J)', () => {
         }
 
         assert.ok(hasNorm(integracao.texto, 'Núcleo de Liga'));
-        assert.ok(hasNorm(integracao.texto, 'O Jinzen: meditação de lâmina'));
-        assert.ok(hasNorm(integracao.texto, 'Névoa Espiritual'));
-        assert.ok(hasNorm(integracao.texto, 'Recalibração de Alma'));
+        assert.ok(hasNorm(integracao.texto, 'Dualidade'));
     });
 
     it('contém a seção aetherion presente e não vazia com regras integrais', sourceOpts(), () => {

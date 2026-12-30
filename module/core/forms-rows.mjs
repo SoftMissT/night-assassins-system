@@ -6,7 +6,7 @@
  * (buffs, Veneno, Congelar e escolha de dano só existem lá). Um Item sem catálogo executa pela regra tipada.
  *
  * `catalogRows` chega pronto da ficha (mesma forma da tabela de catálogo que existia): { id, name, nameJp, breathing,
- * secondary, unlocked, req, levels, cost, damage, effect, detail, action, affordable }.
+ * order, variantOrder, secondary, unlocked, req, levels, cost, damage, effect, detail, action, affordable }.
  */
 import { COMBO_TYPE, FORM_TYPE, PASSIVE_TYPE, ITEM_TYPES } from './forms-item.mjs';
 import { buildFormsIndex, isUnlocked, requiredLevelOf } from './forms-items-sync.mjs';
@@ -14,6 +14,7 @@ import {
     catalogExecIdOf,
     catalogIdSubstituido,
     damageLabel,
+    findBreathing,
     formActionAt,
     formEffectLine,
     formsFor,
@@ -31,6 +32,35 @@ const KIND_ORDER = {
     combinacao: 1,
     passiva: 2,
 };
+const NO_ORDINAL = Number.MAX_SAFE_INTEGER;
+// Ordinais do livro quando a posição no catálogo legado não coincide com a da Forma na ficha.
+const CATALOG_FORM_ORDER = new Map([
+    // A passiva Esquentar ocupa a primeira posição no catálogo e é o 3º Estilo no livro.
+    ['chamas_02', { order: 1 }],
+    ['chamas_03', { order: 2 }],
+    // O catálogo do Corvo reserva a posição 3 para Dom Natural, ausente da lista.
+    ['corvo_04', { order: 1 }],
+    ['corvo_05', { order: 2 }],
+    ['corvo_06', { order: 3 }],
+    ['corvo_07', { order: 4 }],
+    ['corvo_08', { order: 5 }],
+    ['corvo_09', { order: 6 }],
+    // O catálogo lista o Modo II antes do Modo I. Ambos pertencem ao 8º Pacto.
+    ['sangue_09', { order: 8, variantOrder: 2 }],
+    ['sangue_10', { order: 8, variantOrder: 1 }],
+]);
+
+function formOrdinal(order, name) {
+    const fromTitle = Number(String(name ?? '').match(/^\s*(\d+)\s*[ºª]/)?.[1]);
+    if (fromTitle > 0) return fromTitle;
+    const ordinal = Number(order);
+    return Number.isInteger(ordinal) && ordinal > 0 ? ordinal : null;
+}
+
+function variantOrder({ itemKey = '', groupKey = '' }) {
+    const prefix = `${groupKey}.`;
+    return groupKey && itemKey.startsWith(prefix) ? Number(itemKey.slice(prefix.length)) || 0 : 0;
+}
 /** Uma linha de texto curta: sem quebras e com reticências no limite. */
 export function shortText(text, max = SHORT) {
     const t = String(text ?? '')
@@ -130,6 +160,8 @@ function typedRow(item, levels, formsIndex, primaryKey) {
         kind,
         name: item.name,
         nameJp: sys.nameJp ?? '',
+        order: formOrdinal(sys.order, item.name),
+        variantOrder: variantOrder(sys),
         breathing: sys.breathing ?? '',
         secondary: active && sys.breathing !== primaryKey,
         active,
@@ -157,6 +189,8 @@ function catalogRow(row) {
         kind: 'forma',
         name: row.name,
         nameJp: row.nameJp ?? '',
+        order: formOrdinal(row.order, row.name),
+        variantOrder: row.variantOrder,
         breathing: row.breathing ?? '',
         secondary: Boolean(row.secondary),
         active: true,
@@ -236,6 +270,8 @@ export function techniqueRows({
             rows.push({
                 ...catalogRow({
                     ...cat,
+                    order: formOrdinal(sys.order, item.name) ?? cat.order,
+                    variantOrder: variantOrder(sys) || cat.variantOrder,
                     unlocked: cat.unlocked && Object.hasOwn(levels, sys.breathing),
                 }),
                 key: `item:${item.id}`,
@@ -276,6 +312,48 @@ export function groupTechniques(rows = []) {
         }))
         .filter((group) => group.rows.length);
 }
+/** Na ficha, cada Respiração tem sua seção, com as Formas na sequência dos numerais. */
+export function groupTechniquesByBreathing(rows, { primary, secondary } = {}) {
+    const groups = new Map();
+    const otherRows = [];
+    for (const row of rows) {
+        if (row.kind !== 'forma') {
+            otherRows.push(row);
+            continue;
+        }
+        const key = row.breathing;
+        if (!groups.has(key)) {
+            const source = [primary, secondary].find((breathing) => breathing?.key === key);
+            groups.set(key, {
+                label: source?.name || findBreathing(key)?.name || key || 'Sem Respiração',
+                rows: [],
+            });
+        }
+        groups.get(key).rows.push(row);
+    }
+
+    const compareNames = (a, b) => a.localeCompare(b, 'pt-BR', { numeric: true });
+    const priority = (key) => {
+        if (key === primary?.key) return 0;
+        if (key === secondary?.key) return 1;
+        return key ? 2 : 3;
+    };
+
+    const breathingGroups = [...groups.entries()]
+        .sort(
+            ([keyA, a], [keyB, b]) => priority(keyA) - priority(keyB) || compareNames(a.label, b.label)
+        )
+        .map(([, group]) => ({
+            label: group.label,
+            rows: group.rows.sort(
+                (a, b) =>
+                    (a.order ?? NO_ORDINAL) - (b.order ?? NO_ORDINAL) ||
+                    (a.variantOrder ?? 0) - (b.variantOrder ?? 0) ||
+                    compareNames(a.name, b.name)
+            ),
+        }));
+    return [...breathingGroups, ...groupTechniques(otherRows)];
+}
 /**
  * Linhas do catálogo das Respirações ativas (Formas que nenhum Item cobre). `pdr` é o PDR atual: marca quais
  * níveis a Forma consegue pagar. Pura: a ficha e o Diário J usam a mesma regra.
@@ -305,13 +383,19 @@ export function catalogRowsOf(d = {}, pdr = 0, { sistema = null, rodada = 0 } = 
     return sides
         .filter(({ source }) => source)
         .filter(({ source, secondary }) => !secondary || source.key !== d.breathing?.key)
-        .flatMap(({ source, level, secondary }) =>
-            formsFor(source, level)
+        .flatMap(({ source, level, secondary }) => {
+            const forms = formsFor(source, level);
+            // A ordem do catálogo também conta passivas sem numeral, como no pareamento do compêndio.
+            const passives = forms.filter((f) => /^Passiva\b/i.test(f.name));
+            return forms
                 .filter((f) => !f.passive)
                 .map((f) => ({
                     id: f.id,
                     name: f.name,
                     nameJp: f.nameJp,
+                    order:
+                        f.order && f.order - passives.filter((passive) => passive.order < f.order).length,
+                    ...CATALOG_FORM_ORDER.get(f.id),
                     breathing: source.key ?? '',
                     secondary,
                     unlocked: f.unlocked,
@@ -335,6 +419,6 @@ export function catalogRowsOf(d = {}, pdr = 0, { sistema = null, rodada = 0 } = 
                         return acao?.keys?.length ? acao.label : '—';
                     })(),
                     affordable: f.available.some((l) => pdr >= custoDo(l)),
-                }))
-        );
+                }));
+        });
 }

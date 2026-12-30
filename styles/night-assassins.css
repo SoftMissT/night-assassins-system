@@ -1955,6 +1955,41 @@
 .nas-sheet .nas-action-strip .nas-subhead {
     margin: 0;
 }
+.nas-sheet .nas-temp-attr-strip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+}
+.nas-sheet .nas-temp-attr-strip .nas-subhead {
+    margin: 0;
+    white-space: nowrap;
+}
+.nas-sheet .nas-temp-attr-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 8px;
+    flex: 1 1 auto;
+}
+.nas-sheet .nas-temp-attr-field {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    margin: 0;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--na-muted);
+}
+.nas-sheet .nas-temp-attr-field input[type='number'] {
+    width: 48px;
+    height: 26px;
+    padding: 2px 4px;
+    text-align: center;
+    font-weight: 700;
+}
 .nas-sheet .nas-reminder-chip {
     padding: 3px 10px;
     border: 1px solid var(--na-line);
@@ -3835,6 +3870,9 @@
 }
 .nas-sheet .nas-forms-table th:nth-child(6) {
     width: 20%;
+}
+.nas-sheet .nas-forms-table .nas-form-group th {
+    position: static;
 }
 .nas-sheet .nas-forms-table .nas-form-row td {
     vertical-align: middle;

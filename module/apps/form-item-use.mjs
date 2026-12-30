@@ -25,6 +25,8 @@ import {
     instintoNebulosoBonus,
     planDamageSummary,
 } from '../core/breathing-resources.mjs';
+import { ACERTOS_FORJADOS, FORJADO_ID, FORJA_FINAL_ID, novaForja } from '../core/metal-forge.mjs';
+import { ativacaoForja, combateDaForja, confirmarAcertoForjado, forjaDoGolpe } from './metal-forge.mjs';
 import {
     buffLabel,
     custoComTeste,
@@ -315,6 +317,8 @@ async function executarGolpesHachiren(
     let usados = guardado.rodada === rodada ? Number(guardado.usados) || 0 : 0;
     let energia = Number(energiaInicial) || 0;
     const golpes = [];
+    const forja = forjaDoGolpe(actor);
+    const idForja = forja ? novoIdAcao(actor, 'hachiren') : '';
     for (let i = 1; i <= count; i++) {
         const formulaAcerto = formulaDoGolpe(formHitFormula(sys.derived?.attributes, bonusAcerto), {
             energiaAtual: energia,
@@ -349,6 +353,7 @@ async function executarGolpesHachiren(
         usados = ganho.ganhosNaRodada;
         energia += ganho.ganho;
         if (acertou) {
+            if (!weapon.system.training) await confirmarAcertoForjado(actor, forja, `${idForja}:${i}`);
             const base = golpeUsaArma(i) ? armaFormula : demais;
             const formulaDano = extraAcerto ? `${base} + ${extraAcerto}` : base;
             await rollDamage(
@@ -395,6 +400,14 @@ export async function useFormItem(
         return null;
     }
     const sys = actor.system;
+    const formaMetal = item.system?.breathing === 'metal';
+    const forjado = formaMetal && (item.system.itemKey === 'metal.5' || item.system.catalogId === FORJADO_ID);
+    const forjaFinal = formaMetal && (item.system.itemKey === 'metal.8' || item.system.catalogId === FORJA_FINAL_ID);
+    const combateForja = combateDaForja();
+    if (forjaFinal && combateForja && sys.passives?.forjaFinalMetal === combateForja)
+        return ui.notifications.warn(`${item.name}: uma vez por combate.`);
+    const forjaConfirmavel = forjado || forjaFinal ? '' : forjaDoGolpe(actor);
+    const attributesForjaFinal = forjaFinal ? { ...sys.derived?.attributes } : null;
     const levelObj = (item.system?.levels ?? []).find((l) => l.level === Number(level));
     if (!levelObj) return ui.notifications.warn(`${item.name}: nível ${level} não encontrado.`);
     // Rito da Batalha de Patente (L71, §5.8): com arma de treino, Forma que não se executa no duelo só é demonstrada.
@@ -544,7 +557,9 @@ export async function useFormItem(
     });
     // Hachiren: a Energia cresce por golpe que acerta (até 2 por rodada), e não uma vez por execução.
     const recursosDoPlano = plan.resource.filter(
-        (r) => !/^(pdr|pdv)$/i.test(r.name) && !(hachiren && /energia/i.test(r.name))
+        (r) => !/^(pdr|pdv)$/i.test(r.name) &&
+            !(hachiren && /energia/i.test(r.name)) &&
+            !(forjado && keyOf(r.name) === ACERTOS_FORJADOS)
     );
     // Recuperação com dado (cristal_02: +1 e 1d4 de PDV ao ativar): o dado sai no chat e soma à recuperação.
     for (const x of rec.imediatas) {
@@ -568,6 +583,15 @@ export async function useFormItem(
         ),
         'system.breathingResources': nextRes,
     };
+    if (forjado) {
+        update['system.passives.forjaMetal'] = ativacaoForja(combateForja);
+        nextRes[ACERTOS_FORJADOS] = 0;
+    }
+    if (forjaFinal) {
+        update['system.passives.forjaMetal'] = novaForja();
+        nextRes[ACERTOS_FORJADOS] = 0;
+        if (combateForja) update['system.passives.forjaFinalMetal'] = combateForja;
+    }
     if (conc.descontoRodada) update['system.suporte.concentracao.descontoRodada'] = conc.rodadaUso;
     const pdvDepois = (sys.resources?.pdv?.value ?? 0) - pdvCost;
     if (pdvCost || totImediato.pdv)
@@ -715,7 +739,7 @@ export async function useFormItem(
         catalogRolls,
     });
     // Hachiren rola cada golpe no executor próprio (abaixo), não no acerto único da Forma.
-    const hitFirst = hitFirstPlano && !hachiren;
+    const hitFirst = hitFirstPlano && !hachiren && !forjado;
     const hits = [];
     if (hitFirst) {
         // Mesma fórmula do catálogo (formHitFormula): melhor entre FOR e DEX, mais o canal de Acerto.
@@ -733,7 +757,7 @@ export async function useFormItem(
         const count = Math.max(1, Number(plan.attack?.count) || 1);
         for (let i = 1; i <= count; i++) {
             const roll = await rollToChat(
-                formulaDoAcertoDoPlano(formHitFormula(sys.derived?.attributes, acerto), plan),
+                formulaDoAcertoDoPlano(formHitFormula(attributesForjaFinal ?? sys.derived?.attributes, acerto), plan),
                 actor,
                 `${item.name} · Acerto${instinto ? ` (+${instinto} Instinto Nebuloso)` : ''}${count > 1 ? ` (${i}/${count})` : ''}`,
                 {
@@ -801,12 +825,14 @@ export async function useFormItem(
             <h3>${esc(item.name)} <small>Nível ${level}</small></h3>
             <p>${esc(breathingNameOf(item.system?.breathing))} · ${pdrCost} PDR${pdvCost ? ` + ${pdvCost} PDV` : ''} · ${esc(item.system?.maneuver?.label || actionSpec.label || 'Ação')}</p>
             ${efeito ? `<p class="nas-effect">${esc(efeito)}</p>` : ''}
+            ${forjado ? '<p><strong>Forjado na Batalha:</strong> ativo por 8 turnos. Confirme os golpes acertados para acumular os bônus.</p>' : ''}
             ${lines.join('')}
             ${hitHtml}
             ${treino ? formaTreinoHtml(actor, { acerto: hitFirst, mode: messageMode, rito: ritoCartao, crit: Boolean(hits.some((h) => h.natural >= 20)), acaoId: acaoRito }) + ritoFormaExtraHtml(actor, ritoCartao, { acaoId: acaoRito, messageMode: messageMode ?? '' }) : ''}
             ${damageButton}
         </div>`,
-        messageMode
+        messageMode,
+        forjaConfirmavel && hitFirst && formula ? { forjaMetal: { ativacao: forjaConfirmavel } } : null
     );
     if (formula && !hitFirst) {
         await rollDamage(actor, formula, `${item.name} (N${level})`, dmg.types, manual, {

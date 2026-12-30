@@ -81,7 +81,7 @@ describe('A5 — Metais e Cores da Nichirin no Diário J e Ficha Slayer', () => 
         assert.ok(cap, 'capítulo Metais e Cores da Nichirin presente');
         assert.deepEqual(
             cap.paginas.map((p) => p.titulo),
-            ['Seis Metais', '12 Cores']
+            ['A Alma da Lâmina: Aetherion e as 12 Cores', 'Aetherion: Liga Universal de Convergência']
         );
 
         for (const page of cap.paginas) {
@@ -91,10 +91,9 @@ describe('A5 — Metais e Cores da Nichirin no Diário J e Ficha Slayer', () => 
         }
 
         const byTitle = Object.fromEntries(cap.paginas.map((p) => [p.titulo, p.html]));
-        assert.ok(hasNorm(byTitle['Seis Metais'], 'Ferro de Areia Solar'));
-        assert.ok(hasNorm(byTitle['Seis Metais'], 'Ferro Negro de Relicário'));
-        assert.ok(hasNorm(byTitle['12 Cores'], 'a espada silenciosa'));
-        assert.ok(hasNorm(byTitle['12 Cores'], 'Postura Azul'));
+        assert.ok(hasNorm(byTitle['A Alma da Lâmina: Aetherion e as 12 Cores'], 'Aetherion'));
+        assert.ok(hasNorm(byTitle['A Alma da Lâmina: Aetherion e as 12 Cores'], 'Postura Azul'));
+        assert.ok(hasNorm(byTitle['Aetherion: Liga Universal de Convergência'], 'Mithril'));
 
         // Mestre também vê a versão completa (Batismo, Integração, Aetherion e Dom Oculto) no grupo Mestre
         const grupoMestre = ctx.system.livro.capitulos.find((c) => c.id === 'mestre');
@@ -121,7 +120,7 @@ describe('A5 — Metais e Cores da Nichirin no Diário J e Ficha Slayer', () => 
                 ctx.system.livro.capitulos.some((c) => c.id === 'mestre'),
                 false
             );
-            assert.doesNotMatch(JSON.stringify(ctx), /Dom Oculto|Liga Universal de Convergência/);
+            assert.doesNotMatch(JSON.stringify(ctx), /Dom Oculto|Batismo de Forja/);
         }
     });
 

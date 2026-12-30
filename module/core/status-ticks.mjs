@@ -84,6 +84,16 @@ export const tickFormulas = (ticks) => (ticks ?? []).map((t) => t.formula);
  * Exhaustion levels (Tipos de Status.md, trilha de Exaustão 1–8).
  * Numeric effects applied in derived data; the rest are event effects (see combat-actions).
  */
+export const EXHAUSTION_LEVELS = Object.freeze([
+    { level: 1, effect: 'Dano e rolagem de ataque -1' },
+    { level: 2, effect: 'DEX -2' },
+    { level: 3, effect: 'Enraizamento: não pode usar Ação de Movimento' },
+    { level: 4, effect: 'Desvantagem nas rolagens de acerto' },
+    { level: 5, effect: 'Perde metade do PDV atual ao atingir este nível' },
+    { level: 6, effect: 'Vulnerável a qualquer ataque' },
+    { level: 7, effect: 'Atordoamento' },
+    { level: 8, effect: 'Morte (Onis: -3 em Acerto/Defesa e não recuperam vida)' },
+]);
 export function exhaustionEffects(level) {
     const n = Math.max(0, Math.min(8, Math.trunc(Number(level) || 0)));
     return {

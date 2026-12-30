@@ -1,6 +1,7 @@
 // Diário J: janela sem moldura, settings de mundo, Fechamento e pagamento de missão, facções, teclas J/Esc e
 // refresh por socket.
 import { loadMestre, mestreCarregado } from './journal-mestre.mjs';
+import { NABook } from './livro-book.mjs';
 import { computeReward } from '../core/mission-rewards.mjs';
 import {
     ENTRY_KINDS,
@@ -1724,8 +1725,12 @@ export class JournalHud extends HandlebarsApplicationMixin(ApplicationV2) {
     focusNote = null;
     /** Cursor do editor antes de um re-render (o core devolve o foco, não a posição). */
     noteCaret = null;
+    livroBook = null;
+    livroUi = { tocOpen: false, spread: 0, fontSize: 15, searchQuery: '', openAtLastSpread: false };
     /** A frameless element has no core transition: waiting for one would stall the close. Grava o rascunho antes. */
     async close(options = {}) {
+        this.livroBook?.destroy();
+        this.livroBook = null;
         this.stampId = null;
         // O rascunho já está em memória: grava em paralelo, sem segurar o fechamento.
         const saving = saveNoteDraft(this).catch((error) =>
@@ -1835,21 +1840,34 @@ export class JournalHud extends HandlebarsApplicationMixin(ApplicationV2) {
         this.#restoreNoteFocus();
         this.stampId = null; // o carimbo vale só para o render que segue a transição
     }
-    /** Livro do Sistema: texto da página selecionada (sanitizado), rolagem, busca e lembrança da última página. */
+    /** Livro do Sistema: monta o leitor de livro aberto (duas folhas + Sumário) com controles de visibilidade do GM. */
     #renderLivroBody(context) {
+        this.livroBook?.destroy();
+        this.livroBook = null;
         if (this.tab !== 'system') return;
-        const corpo = this.element?.querySelector?.('[data-livro-body]');
-        const nav = this.element?.querySelector?.('[data-livro-nav]');
-        if (!corpo) return;
-        const html = context?.system?.livro?.selecionada?.html ?? '';
-        corpo.innerHTML = foundry.utils.cleanHTML?.(html) ?? html;
-        if (this.livroReset) corpo.scrollTop = 0;
-        else if (this.livroScroll) corpo.scrollTop = this.livroScroll.body;
-        if (nav && this.livroScroll) nav.scrollTop = this.livroScroll.nav;
-        this.livroReset = false;
-        const busca = this.element.querySelector('[data-livro-busca]');
-        if (busca) busca.value = this.livroBusca ?? '';
-        this.#aplicarBusca();
+        const mount = this.element?.querySelector?.('[data-livro-mount]');
+        if (!mount) return;
+        this.livroBook = new NABook(mount, context?.system?.livro, {
+            isGM: Boolean(context?.isGM),
+            showErrorLog: Boolean(context?.system?.showErrorLog),
+            tocOpen: this.livroUi.tocOpen,
+            spread: this.livroUi.spread,
+            openAtLastSpread: this.livroUi.openAtLastSpread,
+            fontSize: this.livroUi.fontSize,
+            searchQuery: this.livroUi.searchQuery,
+            onStateChange: (st) => {
+                this.livroUi = { ...this.livroUi, ...st, openAtLastSpread: false };
+            },
+            onSelectPage: async (key, { last = false } = {}) => {
+                this.livroSelecionada = key;
+                this.livroUi = { ...this.livroUi, tocOpen: false, spread: 0, openAtLastSpread: Boolean(last) };
+                game.user
+                    .setFlag(SYSTEM_ID, SYSTEM_BOOK_LAST_READ, key)
+                    .catch((error) => reportError(error, { app: 'JournalHud', action: 'livroUltimaLida' }));
+                await this.render();
+            },
+        });
+        this.livroUi.openAtLastSpread = false;
     }
     /** Busca no índice sem redesenhar: esconde páginas que não casam e abre os capítulos com resultado. */
     #aplicarBusca() {

@@ -189,6 +189,13 @@
           </div>
           <small class="nas-muted">resetam no início do seu turno</small>
         </section>
+        <section class="nas-panel nas-panel-compact nas-temp-attr-strip" aria-label="Atributos temporários">
+          <span class="nas-subhead"><i class="fa-solid fa-hourglass" aria-hidden="true"></i> Atributos temporários</span>
+          <div class="nas-temp-attr-row">
+            {{#each attributes}}<label class="nas-temp-attr-field"><span>{{name}}</span><input type="number" name="system.attributeBonus.{{id}}" value="{{lookup ../system.attributeBonus id}}" {{#unless ../editable}}disabled{{/unless}}></label>{{/each}}
+          </div>
+          <small class="nas-muted">Bônus de Marca, Respiração ou efeitos passageiros (não entram no PDV/PDR)</small>
+        </section>
         {{#if reminders.length}}
           <section class="nas-panel nas-panel-compact nas-reminder-strip">
             <span class="nas-subhead"><i class="fa-solid fa-bell" aria-hidden="true"></i> Lembretes</span>
@@ -227,18 +234,26 @@
                 </span>
               {{/each}}
               {{#each breathingTrackers.states}}
-                <button type="button" class="nas-pacto-badge {{#if active}}is-active{{/if}}" data-action="toggleBreathingState" data-key="{{key}}" data-tooltip="{{hint}}" {{#unless ../editable}}disabled{{/unless}}>
-                  <i class="fa-solid fa-sparkles" aria-hidden="true"></i> {{name}} {{#if active}}(ATIVO){{/if}}
-                </button>
+                {{#if automatic}}
+                  <span class="nas-pacto-badge {{#if active}}is-active{{/if}}" data-tooltip="{{hint}}" tabindex="0">{{name}} {{#if active}}(ATIVO){{else}}(INATIVO){{/if}}</span>
+                {{else}}
+                  <button type="button" class="nas-pacto-badge {{#if active}}is-active{{/if}}" data-action="toggleBreathingState" data-key="{{key}}" data-tooltip="{{hint}}" {{#unless ../editable}}disabled{{/unless}}>
+                    <i class="fa-solid fa-sparkles" aria-hidden="true"></i> {{name}} {{#if active}}(ATIVO){{/if}}
+                  </button>
+                {{/if}}
               {{/each}}
             </div>
           {{else}}
             {{#if breathingTrackers.states.length}}
               <div class="nas-tracker-bar">
                 {{#each breathingTrackers.states}}
-                  <button type="button" class="nas-pacto-badge {{#if active}}is-active{{/if}}" data-action="toggleBreathingState" data-key="{{key}}" data-tooltip="{{hint}}" {{#unless ../editable}}disabled{{/unless}}>
-                    <i class="fa-solid fa-sparkles" aria-hidden="true"></i> {{name}} {{#if active}}(ATIVO){{/if}}
-                  </button>
+                  {{#if automatic}}
+                    <span class="nas-pacto-badge {{#if active}}is-active{{/if}}" data-tooltip="{{hint}}" tabindex="0">{{name}} {{#if active}}(ATIVO){{else}}(INATIVO){{/if}}</span>
+                  {{else}}
+                    <button type="button" class="nas-pacto-badge {{#if active}}is-active{{/if}}" data-action="toggleBreathingState" data-key="{{key}}" data-tooltip="{{hint}}" {{#unless ../editable}}disabled{{/unless}}>
+                      <i class="fa-solid fa-sparkles" aria-hidden="true"></i> {{name}} {{#if active}}(ATIVO){{/if}}
+                    </button>
+                  {{/if}}
                 {{/each}}
               </div>
             {{/if}}
@@ -248,9 +263,9 @@
             <div class="nas-table-wrap nas-forms-wrap">
               <table class="nas-table nas-forms-table">
                 <thead><tr><th>Forma</th><th>Níveis</th><th>Ação</th><th>PDR</th><th>Dano</th><th></th></tr></thead>
-                <tbody>
-                  {{#each techniqueGroups}}
-                    <tr class="nas-form-group"><th colspan="6">{{label}}</th></tr>
+                {{#each techniqueGroups}}
+                  <tbody>
+                    <tr class="nas-form-group"><th colspan="6" scope="rowgroup">{{label}}</th></tr>
                     {{#each rows}}
                       {{#if passive}}
                         <tr class="nas-form-row">
@@ -280,8 +295,8 @@
                         </tr>
                       {{/if}}
                     {{/each}}
-                  {{/each}}
-                </tbody>
+                  </tbody>
+                {{/each}}
               </table>
             </div>
           {{else}}
@@ -633,6 +648,20 @@
                 <button type="button" data-action="fall" data-delta="1" aria-label="Adicionar queda" {{#unless editable}}disabled{{/unless}}>+</button>
               </span>
             </div>
+            <div class="nas-death-row">
+              <span class="nas-death-label">Exaustão</span>
+              <span class="nas-pips" aria-label="{{system.death.exhaustion}} de 8 níveis de Exaustão">{{#each exhaustionPips}}<i class="fa-solid fa-circle {{#if on}}is-on{{/if}}" title="Nível {{level}}: {{effect}}" aria-hidden="true"></i>{{/each}}</span>
+              <span class="nas-stepper">
+                <button type="button" data-action="exhaustion" data-delta="-1" aria-label="Reduzir Exaustão" {{#unless editable}}disabled{{/unless}}>−</button>
+                <strong>{{system.death.exhaustion}} / 8</strong>
+                <button type="button" data-action="exhaustion" data-delta="1" aria-label="Aumentar Exaustão" {{#unless editable}}disabled{{/unless}}>+</button>
+              </span>
+            </div>
+            {{#if exhaustionActiveEffects.length}}
+              <p class="nas-note"><strong>Efeitos cumulativos ativos:</strong> {{#each exhaustionActiveEffects}}<span>N{{level}}: {{effect}}</span>{{#unless @last}} · {{/unless}}{{/each}}</p>
+            {{else}}
+              <p class="nas-muted nas-note">Trilha de Exaustão (1–8): efeitos acumulam até um Descanso Longo (Completo −2, Profundo zera).</p>
+            {{/if}}
             <p class="nas-muted nas-note">Dano aplicado leva a 0 PDV sozinho: entra À Beira da Morte e conta a queda (1ª = 0 Marcas, 2ª = 1, 3ª = 2, 4ª = morte).</p>
           </div>
         </section>
@@ -817,35 +846,26 @@
             {{/each}}
           </div>
         </section>
-        <div class="nas-grid nas-grid-2">
-          <section class="nas-panel">
-            <h3 class="nas-panel-title"><i class="fa-solid fa-hourglass" aria-hidden="true"></i> Atributos temporários</h3>
+        <section class="nas-panel">
+          <h3 class="nas-panel-title"><i class="fa-solid fa-user-shield" aria-hidden="true"></i> Correções do Mestre</h3>
+          {{#if gmEditable}}
             <div class="nas-bonus-grid nas-bonus-grid-7">
-              {{#each attributes}}<label>{{name}}<input type="number" name="system.attributeBonus.{{id}}" value="{{lookup ../system.attributeBonus id}}" {{#unless ../editable}}disabled{{/unless}}></label>{{/each}}
+              {{#each attributes}}<label>{{name}} <small>criação</small><input type="number" min="0" name="system.attributes.{{id}}" value="{{base}}"></label>{{/each}}
             </div>
-            <p class="nas-muted nas-note">Bônus de Marca, Respiração ou efeitos passageiros. Não entram no PDV/PDR.</p>
-          </section>
-          <section class="nas-panel">
-            <h3 class="nas-panel-title"><i class="fa-solid fa-user-shield" aria-hidden="true"></i> Correções do Mestre</h3>
-            {{#if gmEditable}}
-              <div class="nas-bonus-grid nas-bonus-grid-7">
-                {{#each attributes}}<label>{{name}} <small>criação</small><input type="number" min="0" name="system.attributes.{{id}}" value="{{base}}"></label>{{/each}}
-              </div>
-              <div class="nas-bonus-grid nas-bonus-grid-7">
-                {{#each attributes}}<label>{{name}} <small>bônus fixo</small><input type="number" name="system.attributeFixedBonus.{{id}}" value="{{lookup ../system.attributeFixedBonus id}}"></label>{{/each}}
-              </div>
-              <div class="nas-fields">
-                <label>Origem<select name="system.originId"><option value="">—</option>{{#each origins}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{name}}</option>{{/each}}</select></label>
-                <label>Habilidade Especial<select name="system.gift"><option value="">—</option>{{#each gifts}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{name}}</option>{{/each}}</select></label>
-                <label>Classe<select name="system.classId"><option value="">—</option>{{#each classes}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{name}}</option>{{/each}}</select></label>
-                <label>Respiração<select name="system.breathing"><option value="">—</option>{{#each breathings}}<option value="{{name}}" {{#if selected}}selected{{/if}}>{{name}}</option>{{/each}}</select></label>
-              </div>
-              {{#each resources}}<label class="nas-inline-field">{{name}} (ajuste do máximo) <input type="number" name="system.resources.{{id}}.bonus" value="{{bonus}}"></label>{{/each}}
-            {{else}}
-              <p class="nas-muted">Só o Mestre corrige criação, Origem, Dom, Classe e Respiração.</p>
-            {{/if}}
-          </section>
-        </div>
+            <div class="nas-bonus-grid nas-bonus-grid-7">
+              {{#each attributes}}<label>{{name}} <small>bônus fixo</small><input type="number" name="system.attributeFixedBonus.{{id}}" value="{{lookup ../system.attributeFixedBonus id}}"></label>{{/each}}
+            </div>
+            <div class="nas-fields">
+              <label>Origem<select name="system.originId"><option value="">Selecionar</option>{{#each origins}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{name}}</option>{{/each}}</select></label>
+              <label>Habilidade Especial<select name="system.gift"><option value="">Selecionar</option>{{#each gifts}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{name}}</option>{{/each}}</select></label>
+              <label>Classe<select name="system.classId"><option value="">Selecionar</option>{{#each classes}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{name}}</option>{{/each}}</select></label>
+              <label>Respiração<select name="system.breathing"><option value="">Selecionar</option>{{#each breathings}}<option value="{{name}}" {{#if selected}}selected{{/if}}>{{name}}</option>{{/each}}</select></label>
+            </div>
+            {{#each resources}}<label class="nas-inline-field">{{name}} (ajuste do máximo) <input type="number" name="system.resources.{{id}}.bonus" value="{{bonus}}"></label>{{/each}}
+          {{else}}
+            <p class="nas-muted">Só o Mestre corrige criação, Origem, Dom, Classe e Respiração.</p>
+          {{/if}}
+        </section>
         <section class="nas-panel">
           <h3 class="nas-panel-title"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> Versão</h3>
           <dl class="nas-readouts"><div><dt>Sistema</dt><dd>Night Assassins {{versions.system}} · Foundry {{versions.core}}</dd></div></dl>

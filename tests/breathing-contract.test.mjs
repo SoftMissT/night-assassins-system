@@ -684,6 +684,10 @@ test('execução simulada: usar cada Forma em cada nível gasta PDR e ação, po
                     },
                     system: {
                         // PDV alto: o Sacrifício Escarlate (sangue_09) exige PDV 5 ou mais e VIT 3 ou mais (L382-L384).
+                        // Acertos Forjados: a 8ª Forma do Metal (metal_09) exige pelo menos 2 Acertos Forjados.
+                        breathingResources: {
+                            'acertos-forjados': 2,
+                        },
                         resources: {
                             pdr: {
                                 value: 99,
@@ -766,10 +770,13 @@ test('execução simulada: usar cada Forma em cada nível gasta PDR e ação, po
                     continue;
                 }
                 const rolled = log.rolls.reduce((sum, formula) => sum + maximum(formula), 0);
+                // 8ª Forma do Metal (metal_09) consome os 2 Acertos Forjados do fixture (+2d8 no nv. 3, +2d10 no nv. 4).
+                const expectedDamage =
+                    form.id === 'metal_09' ? `${damage} + ${level >= 4 ? '2d10' : '2d8'}` : damage;
                 assert.equal(
                     rolled,
-                    maximum(damage),
-                    `${label}: rolou "${log.rolls.join(' | ')}", catálogo diz "${damage}"`
+                    maximum(expectedDamage),
+                    `${label}: rolou "${log.rolls.join(' | ')}", catálogo diz "${expectedDamage}"`
                 );
                 assert.equal(
                     log.rolls.length,

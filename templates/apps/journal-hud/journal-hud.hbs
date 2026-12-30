@@ -486,13 +486,13 @@
                         {{#if (or breathing @root.isGM)}}
                           <div class="{{#unless fieldVis.breathing}}is-field-hidden{{/unless}}">
                             <dt>Respiração / Kekkijutsu {{#if @root.isGM}}<button type="button" class="naj-field-eye" data-action="dossierFieldToggle" data-id="{{id}}" data-field="breathing" aria-pressed="{{#if fieldVis.breathing}}true{{else}}false{{/if}}" title="{{#if fieldVis.breathing}}Respiração visível aos jogadores{{else}}Respiração oculta dos jogadores{{/if}}"><i class="fa-solid {{#if fieldVis.breathing}}fa-eye{{else}}fa-eye-slash{{/if}}" aria-hidden="true"></i></button>{{/if}}</dt>
-                            <dd>{{#if breathing}}{{breathing}}{{else}}<span class="naj-muted">—</span>{{/if}}</dd>
+                            <dd>{{#if breathing}}{{breathing}}{{else}}<span class="naj-muted">Não informado</span>{{/if}}</dd>
                           </div>
                         {{/if}}
                         {{#if (or rank @root.isGM)}}
                           <div class="{{#unless fieldVis.rank}}is-field-hidden{{/unless}}">
                             <dt>Patente / Rank {{#if @root.isGM}}<button type="button" class="naj-field-eye" data-action="dossierFieldToggle" data-id="{{id}}" data-field="rank" aria-pressed="{{#if fieldVis.rank}}true{{else}}false{{/if}}" title="{{#if fieldVis.rank}}Patente/Rank visível aos jogadores{{else}}Patente/Rank oculto dos jogadores{{/if}}"><i class="fa-solid {{#if fieldVis.rank}}fa-eye{{else}}fa-eye-slash{{/if}}" aria-hidden="true"></i></button>{{/if}}</dt>
-                            <dd>{{#if rank}}{{rank}}{{else}}<span class="naj-muted">—</span>{{/if}}</dd>
+                            <dd>{{#if rank}}{{rank}}{{else}}<span class="naj-muted">Não informado</span>{{/if}}</dd>
                           </div>
                         {{/if}}
                         {{#if threat}}
@@ -826,74 +826,7 @@
 
       {{!-- ================= SISTEMA ================= --}}
       {{#if (eq activeTab "system")}}
-        <div class="naj-system">
-          <section class="naj-livro" aria-label="Livro do Sistema">
-            <aside class="naj-livro-index" aria-label="Índice do Livro do Sistema">
-              <header class="naj-livro-head">
-                <h2 class="naj-list-title"><i class="fa-solid fa-book" aria-hidden="true"></i> Livro do Sistema</h2>
-                <label class="naj-livro-busca">
-                  <span class="naj-sr">Buscar no índice</span>
-                  <input type="search" class="naj-livro-input" data-livro-busca placeholder="Buscar no índice" autocomplete="off">
-                </label>
-              </header>
-              {{#if system.livro.mestreIndisponivel}}<p class="naj-livro-aviso"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> Livro do Mestre indisponível neste mundo (pack livro-mestre não montado).</p>{{/if}}
-              <nav class="naj-livro-nav" data-livro-nav aria-label="Capítulos">
-                {{#each system.livro.capitulos}}
-                  <div class="naj-livro-cap{{#if ativo}} is-ativo{{/if}}" data-livro-cap data-key="{{key}}" data-aberto="{{#if aberto}}true{{else}}false{{/if}}">
-                    <div class="naj-livro-cap-head">
-                      <button type="button" class="naj-livro-cap-toggle" data-action="toggleLivroCapitulo" data-key="{{key}}" aria-expanded="{{#if aberto}}true{{else}}false{{/if}}" aria-controls="naj-livro-lista-{{id}}">
-                        {{#if numero}}<span class="naj-livro-num">{{numero}}</span>{{/if}}
-                        <span class="naj-livro-cap-titulo">{{titulo}}</span>
-                        <i class="fa-solid fa-chevron-right naj-livro-chev" aria-hidden="true"></i>
-                      </button>
-                      {{#if @root.isGM}}
-                        {{#if (eq key "grupo:mestre")}}
-                          <button type="button" class="naj-livro-eye" data-action="livroCapitulo" data-key="{{key}}" data-to="visivel" title="Liberar todas as páginas do Mestre" aria-label="Liberar todas as páginas do Mestre"><i class="fa-solid fa-lock-open" aria-hidden="true"></i></button>
-                          <button type="button" class="naj-livro-eye" data-action="livroCapitulo" data-key="{{key}}" data-to="oculto" title="Desliberar todas as páginas do Mestre" aria-label="Desliberar todas as páginas do Mestre"><i class="fa-solid fa-lock" aria-hidden="true"></i></button>
-                        {{else}}
-                          <button type="button" class="naj-livro-eye" data-action="livroCapitulo" data-key="{{key}}" data-to="{{#if (eq estado "visivel")}}oculto{{else}}visivel{{/if}}" title="{{#if (eq estado "visivel")}}Ocultar capítulo inteiro{{else}}Mostrar capítulo inteiro{{/if}}" aria-label="{{#if (eq estado "visivel")}}Ocultar capítulo {{titulo}}{{else}}Mostrar capítulo {{titulo}}{{/if}}"><i class="fa-solid {{#if (eq estado "visivel")}}fa-eye{{else}}fa-eye-slash{{/if}}" aria-hidden="true"></i></button>
-                        {{/if}}
-                      {{/if}}
-                    </div>
-                    <ul class="naj-livro-pages" id="naj-livro-lista-{{id}}" data-livro-lista{{#unless aberto}} hidden{{/unless}}>
-                      {{#each paginas}}
-                        <li class="naj-livro-row" data-livro-page data-title="{{titulo}}">
-                          <button type="button" class="naj-livro-page{{#if ativa}} is-ativa{{/if}}" data-action="selectLivroPage" data-key="{{key}}"{{#if ativa}} aria-current="page"{{/if}}><span class="naj-livro-pnum">{{numero}}</span><span class="naj-livro-ptext">{{titulo}}</span></button>
-                          {{#if @root.isGM}}
-                            <span class="naj-livro-state is-{{estado}}" title="{{rotulo}}">{{rotuloCurto}}</span>
-                            <button type="button" class="naj-livro-eye" data-action="livroPagina" data-key="{{key}}" data-to="{{#if (eq estado "visivel")}}oculto{{else}}visivel{{/if}}" title="{{#if (eq estado "so-mestre")}}Liberar aos jogadores{{else if (eq estado "visivel")}}Ocultar dos jogadores{{else}}Mostrar aos jogadores{{/if}}" aria-label="{{#if (eq estado "so-mestre")}}Liberar {{titulo}} aos jogadores{{else if (eq estado "visivel")}}Ocultar {{titulo}} dos jogadores{{else}}Mostrar {{titulo}} aos jogadores{{/if}}"><i class="fa-solid {{#if (eq estado "visivel")}}fa-eye{{else}}fa-eye-slash{{/if}}" aria-hidden="true"></i></button>
-                          {{/if}}
-                        </li>
-                      {{/each}}
-                    </ul>
-                  </div>
-                {{/each}}
-              </nav>
-              {{#if isGM}}{{#if system.showErrorLog}}
-                <div class="naj-livro-gm-tools">
-                  <button type="button" class="naj-add" data-action="openErrorLog"><i class="fa-solid fa-bug" aria-hidden="true"></i> Registro de Erros</button>
-                </div>
-              {{/if}}{{/if}}
-            </aside>
-            <article class="naj-livro-leitura" data-livro-leitura aria-live="polite">
-              {{#if system.livro.selecionada}}
-                <header class="naj-livro-cabecalho">
-                  <p class="naj-livro-crumb">{{system.livro.selecionada.capitulo}}</p>
-                  <h2 class="naj-livro-titulo">{{system.livro.selecionada.titulo}}</h2>
-                  {{#if isGM}}<p class="naj-livro-estado is-{{system.livro.selecionada.estado}}">{{system.livro.selecionada.rotulo}}</p>{{/if}}
-                </header>
-                <div class="naj-livro-body naj-reference-body" data-livro-body></div>
-                <footer class="naj-livro-passos">
-                  <button type="button" class="naj-add" data-action="selectLivroPage" data-key="{{system.livro.anterior}}"{{#unless system.livro.anterior}} disabled{{/unless}}><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Anterior</button>
-                  <span class="naj-livro-posicao">Página {{system.livro.selecionada.numero}} de {{system.livro.total}}</span>
-                  <button type="button" class="naj-add" data-action="selectLivroPage" data-key="{{system.livro.proxima}}"{{#unless system.livro.proxima}} disabled{{/unless}}>Próxima <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
-                </footer>
-              {{else}}
-                <p class="naj-side-empty">Nenhuma página visível.{{#if isGM}} Mostre uma página ou capítulo no índice para os jogadores.{{/if}}</p>
-              {{/if}}
-            </article>
-          </section>
-        </div>
+        <div class="naj-system" data-livro-mount></div>
       {{/if}}
 
     </main>

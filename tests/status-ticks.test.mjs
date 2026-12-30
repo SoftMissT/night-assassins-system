@@ -2,6 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
     addTick,
+    EXHAUSTION_LEVELS,
     exhaustionEffects,
     flameHeatEffects,
     flameStunCd,
@@ -65,6 +66,15 @@ test('exhaustion numeric effects by level', () => {
     assert.deepEqual(exhaustionEffects(2).dex, -2);
     assert.equal(exhaustionEffects(4).disadvantageOnAttack, true);
     assert.deepEqual(exhaustionEffects(9).level, 8);
+    assert.equal(EXHAUSTION_LEVELS.length, 8);
+    assert.match(EXHAUSTION_LEVELS[0].effect, /-1/);
+    assert.match(EXHAUSTION_LEVELS[1].effect, /DEX -2/);
+    assert.match(EXHAUSTION_LEVELS[2].effect, /Enraizamento/);
+    assert.match(EXHAUSTION_LEVELS[3].effect, /Desvantagem/);
+    assert.match(EXHAUSTION_LEVELS[4].effect, /metade do PDV/);
+    assert.match(EXHAUSTION_LEVELS[5].effect, /Vulnerável/);
+    assert.match(EXHAUSTION_LEVELS[6].effect, /Atordoamento/);
+    assert.match(EXHAUSTION_LEVELS[7].effect, /Morte/);
 });
 
 test('Brasas (revisão de 27/10/2026): só a maior faixa queima; Exaustão em 20 e 40; teste de VIT em 50', () => {

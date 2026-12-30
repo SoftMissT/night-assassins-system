@@ -4,8 +4,15 @@
  */
 import { describe, test } from 'node:test';
 import assert from 'node:assert/strict';
-import { groupTechniques, techniqueRows } from '../module/core/forms-rows.mjs';
+import {
+    catalogRowsOf,
+    groupTechniques,
+    groupTechniquesByBreathing,
+    techniqueRows,
+} from '../module/core/forms-rows.mjs';
+import { findBreathing } from '../module/core/breathing.mjs';
 import { FORM_TYPE, PASSIVE_TYPE, COMBO_TYPE } from '../module/core/forms-item.mjs';
+import ceuEmChamas from '../src-packs/formas/bb70c88f2bb64c7c.json' with { type: 'json' };
 const lvl = (level, extra = {}) => ({
     level,
     mechanic: 'dano-simples',
@@ -229,6 +236,116 @@ describe('linhas da lista única', () => {
             ['forma', 'combinacao', 'passiva']
         );
         assert.deepEqual(groupTechniques([]), []);
+        assert.deepEqual(
+            groupTechniquesByBreathing(rows).map(({ label, rows }) => [label, rows[0].kind]),
+            [
+                ['Respiração das Chamas', 'forma'],
+                ['Combinações', 'combinacao'],
+                ['Passivas', 'passiva'],
+            ]
+        );
+    });
+    test('ficha separa as Respirações e ordena Formas de catálogo, Itens e variações pelo numeral', () => {
+        const primary = findBreathing('vento');
+        const secondary = findBreathing('agua');
+        const catalogRows = catalogRowsOf({
+            breathing: primary,
+            breathingLevel: 1,
+            secondaryBreathing: secondary,
+            secondaryLevel: 1,
+        }).filter(({ id }) => ['vento_02', 'vento_04', 'agua_01', 'agua_02', 'agua_10'].includes(id));
+        const rows = techniqueRows({
+            items: [
+                form('variant2', '3º Estilo - Ataque', {
+                    breathing: 'vento',
+                    itemKey: 'vento.3.2',
+                    groupKey: 'vento.3',
+                    order: 3,
+                }),
+                form('variant1', '3º Estilo - Zéfiro', {
+                    breathing: 'vento',
+                    catalogId: 'vento_04',
+                    itemKey: 'vento.3.1',
+                    groupKey: 'vento.3',
+                    order: 3,
+                }),
+                form('typed', '2º Estilo - Garras do Vento Puro', {
+                    breathing: 'vento',
+                    order: 2,
+                    requiredBreathingLevel: 4,
+                }),
+                form('linked', '1º Estilo - Estilo antigo', {
+                    breathing: 'agua',
+                    catalogId: 'agua_01',
+                    order: 1,
+                }),
+                form('old', '3º Estilo - Estilo antigo', { breathing: 'agua', order: 1 }),
+                form('unnumbered', 'Acrobacia', { breathing: 'agua' }),
+                form('inactive', '1ª Forma - Fluxo de Neve', { breathing: 'neve', order: 1 }),
+            ],
+            levels: { vento: 1, agua: 1 },
+            catalogRows,
+            primaryKey: primary.key,
+        });
+        const groups = groupTechniquesByBreathing(rows, { primary, secondary });
+        assert.deepEqual(groups.map(({ label, rows }) => [label, rows.map(({ key }) => key)]), [
+            ['Respiração do Vento', ['cat:vento_02', 'item:typed', 'item:variant1', 'item:variant2']],
+            ['Respiração da Água', ['item:linked', 'cat:agua_02', 'item:old', 'cat:agua_10', 'item:unnumbered']],
+            ['Respiração da Neve', ['item:inactive']],
+        ]);
+        assert.equal(groups[0].rows[1].unlocked, false);
+        assert.equal(groups[1].rows[0].route, 'catalog');
+        assert.equal(groups[2].rows[0].active, false);
+    });
+    test('misturar o 2º Estilo das Chamas como Item com o 1º do catálogo preserva a ordem', () => {
+        const primary = findBreathing('chamas');
+        const rows = techniqueRows({
+            items: [{ ...ceuEmChamas, id: ceuEmChamas._id }],
+            levels: { chamas: 4 },
+            catalogRows: catalogRowsOf({ breathing: primary, breathingLevel: 4 }),
+            primaryKey: primary.key,
+        });
+        const [group] = groupTechniquesByBreathing(rows, { primary });
+        assert.deepEqual(
+            group.rows.slice(0, 3).map(({ catalogId, order, source }) => [catalogId, order, source]),
+            [
+                ['chamas_02', 1, 'catalog'],
+                ['chamas_03', 2, 'item'],
+                ['chamas_04', 4, 'catalog'],
+            ]
+        );
+    });
+    test('o catálogo do Corvo preserva os ordinais sem a posição reservada a Dom Natural', () => {
+        const breathing = findBreathing('corvo');
+        const rows = catalogRowsOf({ breathing, breathingLevel: 4 });
+        assert.deepEqual(rows.map(({ order }) => order), [1, 2, 3, 4, 5, 6]);
+    });
+    test('os Modos I e II do 8º Pacto mantêm a ordem mesmo sem os Itens', () => {
+        const primary = findBreathing('sangue');
+        const mode1 = form('mode1', '8º Pacto - Última Transfusão', {
+            breathing: 'sangue',
+            catalogId: 'sangue_10',
+            itemKey: 'sangue.8.1',
+            groupKey: 'sangue.8',
+            order: 8,
+        });
+        const mode2 = form('mode2', '8º Pacto - Sacrifício Escarlate', {
+            breathing: 'sangue',
+            catalogId: 'sangue_09',
+            itemKey: 'sangue.8.2',
+            groupKey: 'sangue.8',
+            order: 8,
+        });
+        const catalogRows = catalogRowsOf({ breathing: primary, breathingLevel: 1 }).filter(({ id }) =>
+            ['sangue_08', 'sangue_09', 'sangue_10'].includes(id)
+        );
+        for (const items of [[], [mode1], [mode2], [mode2, mode1]]) {
+            const rows = techniqueRows({ items, levels: { sangue: 1 }, catalogRows, primaryKey: primary.key });
+            const [group] = groupTechniquesByBreathing(rows, { primary });
+            assert.deepEqual(group.rows.map(({ catalogId }) => catalogId), ['sangue_08', 'sangue_10', 'sangue_09']);
+            assert.deepEqual(group.rows.map(({ order }) => order), [7, 8, 8]);
+            assert.ok(group.rows.every(({ route }) => route === 'catalog'));
+        }
     });
     test('Forma do catálogo sem Item entra como linha de catálogo, executável', () => {
         const rows = techniqueRows({

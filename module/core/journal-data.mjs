@@ -954,7 +954,7 @@ export function closingFormHtml({ mission, candidates = [], status = 'done' }) {
         };
         return (
             `<div class="naj-close-row"><input type="text" name="sec${i}Label" placeholder="Objetivo secundário ${i + 1}" value="${escapeHtml(s.label)}">` +
-            sel(`sec${i}Size`, SECONDARY_SIZES, s.size, '—') +
+            sel(`sec${i}Size`, SECONDARY_SIZES, s.size, 'Selecionar') +
             '</div>'
         );
     });
@@ -1013,7 +1013,7 @@ export function closingFormHtml({ mission, candidates = [], status = 'done' }) {
   <p class="naj-close-head">Fechamento · ${escapeHtml(title)} · <strong>${escapeHtml(mission.title)}</strong></p>
   <fieldset><legend>Classe</legend>
     <div class="naj-close-row"><label>Oficial ${sel('officialClass', CLASS_LABELS, official, null)}</label>
-    <label>Real ${sel('realClass', Object.fromEntries(MISSION_CLASSES.map((c) => [c, `Classe ${c}`])), reward.realClass ?? '', '—')}</label>
+    <label>Real ${sel('realClass', Object.fromEntries(MISSION_CLASSES.map((c) => [c, `Classe ${c}`])), reward.realClass ?? '', 'Selecionar')}</label>
     <label>Prova ${sel('proof', Object.fromEntries(Object.entries(PROOF_LEVELS).map(([k, v]) => [k, v.label])), reward.proof, null)}</label></div>
   </fieldset>
   <fieldset><legend>Bônus</legend>
@@ -1206,7 +1206,7 @@ function referenceBookChapter({ reference, shortcuts = [], isGM = false }) {
         ? `<ul>${honor.trades
               .map(
                   (t) =>
-                      `<li><small>${escapeRefHtml(t.when)}</small> — ${escapeRefHtml(t.text)}</li>`
+                      `<li><small>${escapeRefHtml(t.when)}</small>: ${escapeRefHtml(t.text)}</li>`
               )
               .join('')}</ul>`
         : '<p>Nenhuma troca registrada.</p>';
