@@ -2,6 +2,18 @@
 
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
+## [1.0.5] - 2026-12-30
+
+### Adicionado
+
+- **Diário J · Dossiês com dados ao vivo da ficha ligada:** dossiês vinculados a um Ator (`Slayer` ou `Oni`) preenchem automaticamente **Respiração / Kekkijutsu** (incluindo Secundária), **Patente / Rank**, **Origem / Classe / Dom** (como traços), **Retrato** e **Descrição** direto da ficha, sem sobrescrever campos editados manualmente e respeitando os olhinhos de visibilidade.
+- **Diário J · Quadro de Conexões (Canvas e Nódulos) em Onis e NPCs:** quadro investigativo interativo (`module/core/dossier-graph.mjs` + `module/apps/dossier-canvas.mjs`) com pan/zoom, nódulos arrastáveis, curvas SVG Bézier com rótulos e 5 cores, organização automática e filtro estrito de privacidade para jogadores.
+
+### Corrigido
+
+- **Diário J · Livro do Sistema (`NABook`) no tema Laca Escarlate:** unificadas as fontes (`Cinzel` + `Signika` + `Yu Mincho`) e a paleta translúcida sobre o eclipse com o restante do sistema.
+- **Diário J · preservação de rolagem nos olhinhos:** clicar em qualquer olhinho no Sumário do Livro (`.nab-toc`) ou nas listas/dossiês não faz mais a tela voltar para o topo.
+
 ## [1.0.4] - 2026-12-30
 
 ### Adicionado

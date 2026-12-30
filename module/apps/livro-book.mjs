@@ -24,6 +24,7 @@ export class NABook {
             isGM = false,
             showErrorLog = false,
             tocOpen = false,
+            tocScroll = 0,
             spread = 0,
             openAtLastSpread = false,
             fontSize = 15,
@@ -128,6 +129,7 @@ export class NABook {
 
         this.buildToc();
         this.showToc(this.tocOpen, { silent: true });
+        if (Number(tocScroll) > 0) this.toc.scrollTop = Number(tocScroll);
 
         if (typeof ResizeObserver === 'function') {
             this.ro = new ResizeObserver(() => {

@@ -735,6 +735,52 @@ export function addActorToFaction(bestiary, factionId, actor, newId) {
         created: true,
     };
 }
+/**
+ * Enriquece um dossiê com dados ao vivo da ficha do Ator ligado (Respiração/Kekkijutsu, Patente/Rank,
+ * Origem/Classe como traços, retrato e descrição), sem sobrescrever campos preenchidos manualmente no dossiê.
+ */
+export function enrichDossierFromActor(entry, actor) {
+    if (!entry || !actor) return entry;
+    const sys = actor.system ?? {};
+    const der = sys.derived ?? {};
+    const isOni = actor.type === 'oni';
+
+    let liveBreathing = '';
+    if (isOni) {
+        liveBreathing = clip(sys.kekkijutsu?.name || der.kekkijutsuRank || '', 120);
+    } else {
+        const primary = der.breathing?.name || sys.breathing || '';
+        const secondary = der.secondaryBreathing?.name || sys.secondaryBreathing || '';
+        liveBreathing = clip(secondary ? `${primary} / ${secondary}` : primary, 120);
+    }
+
+    const liveRank = clip(
+        isOni
+            ? der.rank || der.specializationRank || sys.rank || (sys.level ? `Nível ${sys.level}` : '')
+            : der.patente || (sys.level ? `Nível ${sys.level}` : ''),
+        120
+    );
+
+    const liveTraits = isOni
+        ? [der.origin?.name, der.specialization?.name].filter(Boolean)
+        : [der.origin?.name, der.class?.name, der.gift?.name].filter(Boolean);
+
+    const liveText = isOni
+        ? String(sys.notes ?? '').trim()
+        : String(sys.bio?.notes || sys.bio?.history || sys.bio?.appearance || '').trim();
+
+    const defaultImg = !entry.image || /mystery-man\.svg$/i.test(entry.image);
+    const liveImg = defaultImg && actor.img ? actor.img : entry.image;
+
+    return {
+        ...entry,
+        image: liveImg,
+        breathing: entry.breathing || liveBreathing,
+        rank: entry.rank || liveRank,
+        traits: entry.traits?.length ? entry.traits : liveTraits,
+        text: entry.text || liveText,
+    };
+}
 /** Tira o dossiê da facção: volta para Sem facção. O dossiê e a ficha ligada continuam. */
 export const removeFromFaction = (bestiary, id) =>
     bestiary.map((b) =>

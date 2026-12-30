@@ -2,6 +2,19 @@
 // refresh por socket.
 import { loadMestre, mestreCarregado } from './journal-mestre.mjs';
 import { NABook } from './livro-book.mjs';
+import { DossierCanvas } from './dossier-canvas.mjs';
+import {
+    EDGE_COLORS,
+    addGraphEdge,
+    addGraphNode,
+    autoLayoutGraph,
+    graphView,
+    moveGraphNode,
+    normalizeGraph,
+    removeGraphEdge,
+    removeGraphNode,
+    updateGraphEdge,
+} from '../core/dossier-graph.mjs';
 import { computeReward } from '../core/mission-rewards.mjs';
 import {
     ENTRY_KINDS,
@@ -16,6 +29,7 @@ import {
     closingFormHtml,
     closingPlan,
     deleteFactionPlan,
+    enrichDossierFromActor,
     entryData,
     entryFormHtml,
     escapeHtml,
@@ -85,6 +99,7 @@ const SETTINGS = {
     lore: Array,
     bestiary: Array,
     factions: Array,
+    connections: Object,
     mapImage: String,
 };
 const FACTION_COLOR = '#d9a25a';
@@ -1508,6 +1523,11 @@ const ACTIONS = {
         if (this.noteDraft?.id === id) this.noteDraft = null;
         await changeNotes((list) => removeRecord(list, id));
     },
+    async bestiaryMode(event, target) {
+        const mode = target?.dataset?.mode === 'graph' ? 'graph' : 'list';
+        this.bestiaryGraphMode = mode === 'graph';
+        await this.render();
+    },
     async openErrorLog() {
         if (!game.user.isGM) return;
         await this.close(); // the sheet would open behind the journal
@@ -1725,12 +1745,18 @@ export class JournalHud extends HandlebarsApplicationMixin(ApplicationV2) {
     focusNote = null;
     /** Cursor do editor antes de um re-render (o core devolve o foco, não a posição). */
     noteCaret = null;
+    scrollSnapshot = null;
     livroBook = null;
-    livroUi = { tocOpen: false, spread: 0, fontSize: 15, searchQuery: '', openAtLastSpread: false };
+    dossierCanvas = null;
+    bestiaryGraphMode = false;
+    graphPan = { x: 0, y: 0, z: 1 };
+    livroUi = { tocOpen: false, tocScroll: 0, spread: 0, fontSize: 15, searchQuery: '', openAtLastSpread: false };
     /** A frameless element has no core transition: waiting for one would stall the close. Grava o rascunho antes. */
     async close(options = {}) {
         this.livroBook?.destroy();
         this.livroBook = null;
+        this.dossierCanvas?.destroy();
+        this.dossierCanvas = null;
         this.stampId = null;
         // O rascunho já está em memória: grava em paralelo, sem segurar o fechamento.
         const saving = saveNoteDraft(this).catch((error) =>
@@ -1819,9 +1845,15 @@ export class JournalHud extends HandlebarsApplicationMixin(ApplicationV2) {
     /** Guarda o cursor do editor: um refresh pelo socket no meio da digitação não o manda para o começo. */
     async _preRender(context, options) {
         await super._preRender?.(context, options);
-        const nav = this.element?.querySelector?.('[data-livro-nav]');
-        const corpo = this.element?.querySelector?.('[data-livro-body]');
-        if (nav || corpo) this.livroScroll = { nav: nav?.scrollTop ?? 0, body: corpo?.scrollTop ?? 0 };
+        if (this.element) {
+            this.scrollSnapshot = {};
+            for (const sel of ['.naj-list', '.naj-reader', '.naj-personagem', '.naj-map-side']) {
+                const el = this.element.querySelector?.(sel);
+                if (el && el.scrollTop > 0) this.scrollSnapshot[sel] = el.scrollTop;
+            }
+            const toc = this.element.querySelector?.('.nab-toc');
+            if (toc) this.livroUi.tocScroll = toc.scrollTop;
+        }
         const active = this.element?.ownerDocument?.activeElement;
         this.noteCaret =
             active && NOTE_FIELDS[active.name] && this.element.contains(active)
@@ -1836,7 +1868,15 @@ export class JournalHud extends HandlebarsApplicationMixin(ApplicationV2) {
         await super._onRender(context, options);
         this.#bindMap();
         this.#renderLivroBody(context);
+        this.#renderDossierCanvas(context);
         this.#renderNichirinPersonagem(context);
+        if (this.element && this.scrollSnapshot) {
+            for (const [sel, top] of Object.entries(this.scrollSnapshot)) {
+                const el = this.element.querySelector?.(sel);
+                if (el) el.scrollTop = top;
+            }
+            this.scrollSnapshot = null;
+        }
         this.#restoreNoteFocus();
         this.stampId = null; // o carimbo vale só para o render que segue a transição
     }
@@ -1851,6 +1891,7 @@ export class JournalHud extends HandlebarsApplicationMixin(ApplicationV2) {
             isGM: Boolean(context?.isGM),
             showErrorLog: Boolean(context?.system?.showErrorLog),
             tocOpen: this.livroUi.tocOpen,
+            tocScroll: this.livroUi.tocScroll,
             spread: this.livroUi.spread,
             openAtLastSpread: this.livroUi.openAtLastSpread,
             fontSize: this.livroUi.fontSize,
@@ -1868,6 +1909,151 @@ export class JournalHud extends HandlebarsApplicationMixin(ApplicationV2) {
             },
         });
         this.livroUi.openAtLastSpread = false;
+    }
+    /** Quadro de Conexões (Canvas e Nódulos) da aba ONIS E NPCS. */
+    #renderDossierCanvas(context) {
+        this.dossierCanvas?.destroy();
+        this.dossierCanvas = null;
+        if (this.tab !== 'bestiary' || !this.bestiaryGraphMode) return;
+        const mount = this.element?.querySelector?.('[data-dossier-canvas]');
+        if (!mount) return;
+        const allDossiers = (context?.bestiary?.groups ?? []).flatMap((g) => g.items ?? []);
+        const rawGraph = read('connections');
+        const view = graphView(rawGraph, allDossiers, {
+            isGM: Boolean(context?.isGM),
+            factions: factionsNow(),
+        });
+        const saveGraph = async (next) => {
+            await write('connections', next);
+        };
+        this.dossierCanvas = new DossierCanvas(mount, view, {
+            isGM: Boolean(context?.isGM),
+            pan: this.graphPan,
+            onPanChange: (pan) => {
+                this.graphPan = pan;
+            },
+            onOpenDossier: async (dossierId) => {
+                this.selected.bestiary = dossierId;
+                this.bestiaryGraphMode = false;
+                await this.render();
+            },
+            onMoveNode: async (nodeId, x, y) => {
+                if (!game.user.isGM) return;
+                await saveGraph(moveGraphNode(read('connections'), nodeId, x, y));
+            },
+            onRemoveNode: async (nodeId) => {
+                if (!game.user.isGM) return;
+                await saveGraph(removeGraphNode(read('connections'), nodeId));
+            },
+            onAutoLayout: async () => {
+                if (!game.user.isGM) return;
+                await saveGraph(autoLayoutGraph(read('connections'), allDossiers));
+            },
+            onAddNode: async () => {
+                if (!game.user.isGM || !view.unplaced.length) return;
+                const opts = view.unplaced
+                    .map((d) => `<option value="${escapeHtml(d.id)}">${escapeHtml(d.title)}</option>`)
+                    .join('');
+                const picked = await whileEditing(this, () =>
+                    nasDialog({
+                        window: { title: 'Adicionar dossiê ao quadro' },
+                        content: `<form class="nas-dialog-form"><label>Dossiê<select name="dossierId">${opts}</select></label></form>`,
+                        buttons: [
+                            {
+                                action: 'add',
+                                label: 'Adicionar',
+                                default: true,
+                                callback: (_ev, _btn, dlg) => dlg.element.querySelector('[name="dossierId"]')?.value,
+                            },
+                            { action: 'cancel', label: 'Cancelar' },
+                        ],
+                    })
+                );
+                if (!picked || picked === 'cancel') return;
+                await saveGraph(addGraphNode(read('connections'), picked, { id: `n_${foundry.utils.randomID()}` }));
+            },
+            onCreateEdge: async (from, to) => {
+                if (!game.user.isGM) return;
+                const colorOpts = EDGE_COLORS.map(
+                    (c) => `<option value="${c.id}">${escapeHtml(c.label)}</option>`
+                ).join('');
+                const res = await whileEditing(this, () =>
+                    nasDialog({
+                        window: { title: 'Nova conexão entre nódulos' },
+                        content:
+                            `<form class="nas-dialog-form">` +
+                            `<label>Relação / Rótulo<input type="text" name="label" placeholder="Ex.: Mestre, Rival, Aliado, Traiu..." maxlength="60"></label>` +
+                            `<label>Cor da linha<select name="color">${colorOpts}</select></label>` +
+                            `<label class="nas-check"><input type="checkbox" name="visible" checked> Visível para jogadores</label>` +
+                            `</form>`,
+                        buttons: [
+                            {
+                                action: 'save',
+                                label: 'Conectar',
+                                default: true,
+                                callback: (_ev, _btn, dlg) => ({
+                                    label: dlg.element.querySelector('[name="label"]')?.value ?? '',
+                                    color: dlg.element.querySelector('[name="color"]')?.value ?? EDGE_COLORS[1].id,
+                                    visible: Boolean(dlg.element.querySelector('[name="visible"]')?.checked),
+                                }),
+                            },
+                            { action: 'cancel', label: 'Cancelar' },
+                        ],
+                    })
+                );
+                if (!res || res === 'cancel') return;
+                await saveGraph(
+                    addGraphEdge(read('connections'), {
+                        id: `e_${foundry.utils.randomID()}`,
+                        from,
+                        to,
+                        ...res,
+                    })
+                );
+            },
+            onEditEdge: async (edgeId) => {
+                if (!game.user.isGM) return;
+                const edge = normalizeGraph(read('connections')).edges.find((e) => e.id === edgeId);
+                if (!edge) return;
+                const colorOpts = EDGE_COLORS.map(
+                    (c) =>
+                        `<option value="${c.id}" ${c.id === edge.color ? 'selected' : ''}>${escapeHtml(c.label)}</option>`
+                ).join('');
+                const res = await whileEditing(this, () =>
+                    nasDialog({
+                        window: { title: 'Editar conexão' },
+                        content:
+                            `<form class="nas-dialog-form">` +
+                            `<label>Relação / Rótulo<input type="text" name="label" value="${escapeHtml(edge.label)}" maxlength="60"></label>` +
+                            `<label>Cor da linha<select name="color">${colorOpts}</select></label>` +
+                            `<label class="nas-check"><input type="checkbox" name="visible" ${edge.visible ? 'checked' : ''}> Visível para jogadores</label>` +
+                            `</form>`,
+                        buttons: [
+                            {
+                                action: 'save',
+                                label: 'Salvar',
+                                default: true,
+                                callback: (_ev, _btn, dlg) => ({
+                                    op: 'save',
+                                    label: dlg.element.querySelector('[name="label"]')?.value ?? '',
+                                    color: dlg.element.querySelector('[name="color"]')?.value ?? edge.color,
+                                    visible: Boolean(dlg.element.querySelector('[name="visible"]')?.checked),
+                                }),
+                            },
+                            {
+                                action: 'delete',
+                                label: 'Apagar',
+                                callback: () => ({ op: 'delete' }),
+                            },
+                            { action: 'cancel', label: 'Cancelar' },
+                        ],
+                    })
+                );
+                if (!res || res === 'cancel') return;
+                if (res.op === 'delete') await saveGraph(removeGraphEdge(read('connections'), edgeId));
+                else await saveGraph(updateGraphEdge(read('connections'), edgeId, res));
+            },
+        });
     }
     /** Busca no índice sem redesenhar: esconde páginas que não casam e abre os capítulos com resultado. */
     #aplicarBusca() {
@@ -2090,6 +2276,18 @@ export class JournalHud extends HandlebarsApplicationMixin(ApplicationV2) {
     }
     contextFor() {
         const data = Object.fromEntries(Object.keys(SETTINGS).map((key) => [key, read(key)]));
+        // Enriquece dossiês ligados a fichas com dados ao vivo (Respiração/Kekkijutsu, Patente/Rank, Origem/Classe, retrato e notas).
+        if (Array.isArray(data.bestiary)) {
+            data.bestiary = data.bestiary.map((entry) => {
+                if (!entry?.actorUuid) return entry;
+                const actor =
+                    (typeof fromUuidSync === 'function' ? fromUuidSync(entry.actorUuid) : null) ??
+                    game.actors?.get?.(String(entry.actorUuid).split('.').pop());
+                return actor?.documentName === 'Actor' || actor?.system
+                    ? enrichDossierFromActor(entry, actor)
+                    : entry;
+            });
+        }
         data.notes = withNoteDraft(readNotes(), this.noteDraft);
         data.noteFolders = readNoteFolders();
         const context = buildContext(data, this, {
@@ -2104,6 +2302,7 @@ export class JournalHud extends HandlebarsApplicationMixin(ApplicationV2) {
             personagem: personagemContext(this.personagemId),
             livro: this.#livroContexto(),
         });
+        context.bestiaryGraphMode = Boolean(this.bestiaryGraphMode);
         // Segunda camada: o HTML do registro aberto (Crônica/Lore) passa também pelo cleanHTML do Foundry.
         for (const key of ENTRY_KINDS) {
             const selected = context[key].selected;

@@ -538,6 +538,7 @@ test('glue: settings de mundo, teclas, socket, permissões e releitura após o d
     assert.deepEqual(Object.keys(registered.settings).sort(), [
         'journal.bestiary',
         'journal.chronicle',
+        'journal.connections',
         'journal.factions',
         'journal.lore',
         'journal.mapImage',

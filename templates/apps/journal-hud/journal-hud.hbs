@@ -386,8 +386,16 @@
         {{> najCodex data=lore kind="lore" label="Lore" icon="fa-book-open" emptyTitle="Nenhum segredo revelado ainda." emptyHint=(ifThen isGM "Crie o primeiro texto em Novo registro." "O que o Corpo descobrir sobre o mundo fica aqui.")}}
       {{/if}}
 
-      {{!-- ================= ONIS E NPCS (dossiês por facção) ================= --}}
+      {{!-- ================= ONIS E NPCS (dossiês por facção + Quadro de Conexões) ================= --}}
       {{#if (eq activeTab "bestiary")}}
+        {{#if bestiaryGraphMode}}
+          <div class="naj-bestiary-graph-wrap">
+            <div class="naj-bestiary-modebar">
+              <button type="button" class="naj-add" data-action="bestiaryMode" data-mode="list"><i class="fa-solid fa-book-skull" aria-hidden="true"></i> Voltar aos Dossiês</button>
+            </div>
+            <div class="naj-graph-mount" data-dossier-canvas></div>
+          </div>
+        {{else}}
         {{#unless bestiary.groups.length}}
           <div class="naj-page-empty">
             {{> najEmpty icon="fa-book-skull" title="Nenhum rosto conhecido ainda." hint=(ifThen isGM "Crie uma facção e depois um dossiê em Novo dossiê." "Onis enfrentados e aliados encontrados aparecem aqui.") addKind="bestiary" addLabel="Novo dossiê"}}
@@ -397,13 +405,14 @@
           <section class="naj-list" aria-label="Onis e NPCs por facção">
             <header class="naj-list-head">
               <h2 class="naj-list-title"><i class="fa-solid fa-book-skull" aria-hidden="true"></i> Onis e NPCs</h2>
-              {{#if isGM}}
-                <span class="naj-head-tools">
+              <span class="naj-head-tools">
+                <button type="button" class="naj-add" data-action="bestiaryMode" data-mode="graph" title="Abrir Quadro de Conexões (Canvas e Nódulos)"><i class="fa-solid fa-circle-nodes" aria-hidden="true"></i> Conexões</button>
+                {{#if isGM}}
                   <button type="button" class="naj-add" data-action="factionCreate"><i class="fa-solid fa-flag" aria-hidden="true"></i> Nova facção</button>
                   <button type="button" class="naj-add" data-action="openActorDirectory" title="Abre a lista de Atores por cima do diário, para arrastar até uma facção"><i class="fa-solid fa-users" aria-hidden="true"></i> Lista de Atores</button>
                   <button type="button" class="naj-add" data-action="create" data-kind="bestiary"><i class="fa-solid fa-plus" aria-hidden="true"></i> Novo dossiê</button>
-                </span>
-              {{/if}}
+                {{/if}}
+              </span>
             </header>
             <div class="naj-groups naj-faction-groups">
               {{#each bestiary.groups}}
@@ -544,6 +553,7 @@
           </article>
         </div>
         {{/unless}}
+        {{/if}}
       {{/if}}
 
       {{!-- ================= ANOTAÇÕES ================= --}}
